@@ -118,7 +118,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (1 Square).</p>",
+    "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (1 Square).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +47 here, +42 printed — the block uses the Colossal size bonus, not its own size's</li><li>Turbolaser, Battery: +3 here with all 2 guns firing, +5 printed</li><li>Tractor Beam, Battery: +3 here with all 2 guns firing, +5 printed</li></ul>",
     "escapePods": 122
   },
   "prototypeToken": {

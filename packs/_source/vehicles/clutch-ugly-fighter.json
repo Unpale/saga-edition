@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Built to the Unreliable vehicle template.</p>"
+    "notes": "<p>Built to the Unreliable vehicle template.</p><p><strong>Differences from the printed block</strong></p><ul><li>Ion Cannons: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "Clutch Ugly Fighter",

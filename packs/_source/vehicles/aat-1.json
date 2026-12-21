@@ -76,7 +76,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Weakness: Ion Vulnerability.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Weakness: Ion Vulnerability.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Cannons, Repeating: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Missile Launcher: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "AAT-1",

@@ -125,7 +125,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p>",
+    "notes": "<p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Flat-footed: 11 here, 12 printed</li><li>Grapple: +73 here, +68 printed</li></ul>",
     "escapePods": 282
   },
   "prototypeToken": {

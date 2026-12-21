@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Cover not given (left at the default).</p>"
+    "notes": "<p>Cover not given (left at the default).</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Light Laser Cannons: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Concussion Missiles: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "Droid Tri-Fighter",

@@ -90,7 +90,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p>",
+    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p><p><strong>Differences from the printed block</strong></p><ul><li>Flat-footed: 18 here, 14 printed</li><li>Proton Torpedoes: +11 here, +13 printed</li></ul>",
     "escapePods": 3
   },
   "prototypeToken": {

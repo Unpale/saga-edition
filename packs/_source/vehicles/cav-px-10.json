@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Medium Blaster Cannon: +10 here, +9 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "CAV PX-10",

@@ -125,7 +125,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Built to the Archaic vehicle template.</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p>",
+    "notes": "<p>Built to the Archaic vehicle template.</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 253 here, 126 printed</li><li>Grapple: +75 here, +65 printed — the block uses the Colossal size bonus, not its own size's</li><li>Turbolaser, Battery: +13 here with all 5 guns firing, +11 printed</li><li>Light Turbolaser, Quad, Battery: +13 here with all 5 guns firing, +11 printed</li><li>Light Turbolasers: +5 here, +3 printed</li></ul>",
     "escapePods": 2402
   },
   "prototypeToken": {

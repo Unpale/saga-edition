@@ -132,7 +132,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Fotia's Fire Cannon: range not given.</p><p>Fotia's Fire Cannon: 2d10x2 for 2 subsequent rounds.</p><p>Attack options: Focused Fire (1 Square).</p>",
+    "notes": "<p>Fotia's Fire Cannon: range not given.</p><p>Fotia's Fire Cannon: 2d10x2 for 2 subsequent rounds.</p><p>Attack options: Focused Fire (1 Square).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +45 here, +40 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 85
   },
   "prototypeToken": {

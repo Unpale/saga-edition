@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Laser Cannons, Triple: only on the Belbullab-22.</p><p>Heavy Laser Cannons, Triple: only on the Belbullab-23/Belbullab-24.</p><p>Concussion Missiles: only on the Belbullab-24.</p>"
+    "notes": "<p>Laser Cannons, Triple: only on the Belbullab-22.</p><p>Heavy Laser Cannons, Triple: only on the Belbullab-23/Belbullab-24.</p><p>Concussion Missiles: only on the Belbullab-24.</p><p><strong>Differences from the printed block</strong></p><ul><li>Flat-footed: 15 here, 17 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Belbullab Heavy Starfighter",

@@ -76,7 +76,7 @@
         "cover": ""
       }
     ],
-    "notes": ""
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +2 here, +4 printed</li><li>Laser Cannons: +5 here, +3 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "H-60 Tempest Bomber",

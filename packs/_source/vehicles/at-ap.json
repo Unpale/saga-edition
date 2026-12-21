@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Mass-Driver Cannon: range not given.</p><p>Payload: 50 Mass-Driver Microprojectailes.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Mass-Driver Cannon: range not given.</p><p>Payload: 50 Mass-Driver Microprojectailes.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +4 here, +7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "AT-AP",

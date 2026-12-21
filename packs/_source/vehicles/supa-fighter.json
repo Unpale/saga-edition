@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Medium Concussion Missiles).</p>"
+    "notes": "<p>Attack options: Fire-Link (Medium Concussion Missiles).</p><p><strong>Differences from the printed block</strong></p><ul><li>Medium Laser Cannons, Double: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Medium Ion Cannons: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Medium Concussion Missiles: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "Supa Fighter",

@@ -104,7 +104,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Focused Fire (1 Square).</p><p>Special actions: Tactical Fire.</p>",
+    "notes": "<p>Attack options: Focused Fire (1 Square).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +52 here, +47 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 110
   },
   "prototypeToken": {

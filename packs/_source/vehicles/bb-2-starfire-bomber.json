@@ -83,7 +83,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Ion Bomb: range not given.</p><p>Ion Bomb: atmosphere only.</p>"
+    "notes": "<p>Ion Bomb: range not given.</p><p>Ion Bomb: atmosphere only.</p><p><strong>Differences from the printed block</strong></p><ul><li>Proton Torpedo Salvo: +6 here, +11 printed</li><li>Ion Bomb: +6 here, +0 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "BB-2 Starfire Bomber",

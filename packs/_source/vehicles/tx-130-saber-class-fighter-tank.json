@@ -104,7 +104,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Missile Launcher: fired by the copilot or gunner.</p><p>Special actions: Battlefield Effects.</p><p>With its droid aboard: Mechanics +12, Perception +12, Use Computer +12.</p>"
+    "notes": "<p>Missile Launcher: fired by the copilot or gunner.</p><p>Special actions: Battlefield Effects.</p><p>With its droid aboard: Mechanics +12, Perception +12, Use Computer +12.</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannons: +4 here, +3 printed</li><li>Medium Laser Cannons, Twin: +2 here, +1 printed</li><li>Composite Beam Cannon: +2 here, +1 printed</li><li>Missile Launcher: +2 here, +1 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "TX-130 Saber-Class Fighter Tank",

@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Crew: 2 (Sirona Okeefe as Pilot, RX-13 as Copilot).</p>",
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Crew: 2 (Sirona Okeefe as Pilot, RX-13 as Copilot).</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -3 here, +3 printed</li><li>Light Laser Cannons, Double: +4 here, +9 printed</li></ul>",
     "escapePods": 2
   },
   "prototypeToken": {

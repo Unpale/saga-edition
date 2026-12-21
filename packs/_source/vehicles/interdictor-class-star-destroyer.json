@@ -139,7 +139,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Gravity Well Projector: 4x4 squares (starship scale).</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p>",
+    "notes": "<p>Gravity Well Projector: 4x4 squares (starship scale).</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +74 here, +64 printed — the block uses the Colossal size bonus, not its own size's</li><li>Gravity Well Projector: +6 here, +12 printed</li></ul>",
     "escapePods": 361
   },
   "prototypeToken": {

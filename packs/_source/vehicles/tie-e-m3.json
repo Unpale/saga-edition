@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Crew: 1 (Remote Controlled; Skilled Crew Quality).</p>"
+    "notes": "<p>Crew: 1 (Remote Controlled; Skilled Crew Quality).</p><p><strong>Differences from the printed block</strong></p><ul><li>Concussion Missiles: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "TIE-E M3",

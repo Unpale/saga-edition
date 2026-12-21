@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Attack options: Harpoon Gun.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Also counts as a speeder.</p><p>Attack options: Harpoon Gun.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannon, Double: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "Modified T-47 Airspeeder",

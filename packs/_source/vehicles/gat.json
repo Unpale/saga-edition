@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +9 here, +6 printed</li><li>Grapple: +28 here, +25 printed</li><li>Medium Laser Cannons: +9 here, +6 printed</li><li>Missile Launcher: +9 here, +6 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "GAT",

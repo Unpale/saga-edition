@@ -97,7 +97,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Moves also: 2 Squares (Climbing).</p><p>Bomblet Generator: range not given.</p><p>Heavy Repeating Blasters: range not given.</p><p>Heavy Repeating Blasters: 2-square autofire.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Moves also: 2 Squares (Climbing).</p><p>Bomblet Generator: range not given.</p><p>Heavy Repeating Blasters: range not given.</p><p>Heavy Repeating Blasters: 2-square autofire.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Flat-footed: 10 here, 8 printed</li><li>Bomblet Generator: +8 here, +6 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Heavy Repeating Blasters: +6 here, +1 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "UT-AT",

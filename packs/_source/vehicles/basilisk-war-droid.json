@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Melee: Claws +11 (1d8+9).</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Also counts as a speeder.</p><p>Melee: Claws +11 (1d8+9).</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Light Laser Cannons: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Light Concussion Missiles: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Space Mines: +6 here, +5 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Basilisk War Droid",

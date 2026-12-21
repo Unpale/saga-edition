@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Moves also: Immobile (Firing Mode).</p><p>Antivehicle Cannon: range not given.</p>"
+    "notes": "<p>Moves also: Immobile (Firing Mode).</p><p>Antivehicle Cannon: range not given.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +20 here, +6 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "AV-7 Antivehicle Cannon",

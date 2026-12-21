@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +11 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Aerosled Mk III",

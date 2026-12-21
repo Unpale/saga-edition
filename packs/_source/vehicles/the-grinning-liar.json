@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Crew: 2 (Chak as Pilot, Kee as Copilot).</p>",
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Crew: 2 (Chak as Pilot, Kee as Copilot).</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 78 here, 88 printed</li><li>Initiative: +0 here, +2 printed</li><li>Grapple: +38 here, +42 printed</li><li>Medium Laser Cannons: +3 here, +5 printed</li></ul>",
     "escapePods": 1
   },
   "prototypeToken": {

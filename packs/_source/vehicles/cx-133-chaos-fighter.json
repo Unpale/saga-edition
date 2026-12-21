@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p>"
+    "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p><p><strong>Differences from the printed block</strong></p><ul><li>Light Laser Cannons: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "CX-133 Chaos Fighter",

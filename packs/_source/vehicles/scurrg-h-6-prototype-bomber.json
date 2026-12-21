@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Laser Turret: range not given.</p><p>Energy Bomblet: range not given.</p><p>Payload: Energy Bomblet Generator.</p>"
+    "notes": "<p>Laser Turret: range not given.</p><p>Energy Bomblet: range not given.</p><p>Payload: Energy Bomblet Generator.</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Turret: +5 here, +7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Scurrg H-6 Prototype Bomber",

@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +5 here, +6 printed</li><li>Grapple: +15 here, +20 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "CS-1 Cargo Sled",

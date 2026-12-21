@@ -97,7 +97,7 @@
         "cover": ""
       }
     ],
-    "notes": "",
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 42 here, 28 printed</li><li>Damage threshold: 92 here, 78 printed</li></ul>",
     "escapePods": 6
   },
   "prototypeToken": {

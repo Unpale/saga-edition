@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Heavy Repeating Blaster: range not given.</p><p>Heavy Repeating Blaster: 2-square autofire.</p><p>Missile Launcher: thermal detonator ; 7d10x2 concussion missile ; 6d10x2 homing missile ; 9d10x2 dumbfire torpedo.</p><p>Payload: 48 Thermal Detonators.</p><p>Payload: 4 Homing Missiles.</p><p>Payload: 2 Dumbfire Torpedoes.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Heavy Repeating Blaster: range not given.</p><p>Heavy Repeating Blaster: 2-square autofire.</p><p>Missile Launcher: thermal detonator ; 7d10x2 concussion missile ; 6d10x2 homing missile ; 9d10x2 dumbfire torpedo.</p><p>Payload: 48 Thermal Detonators.</p><p>Payload: 4 Homing Missiles.</p><p>Payload: 2 Dumbfire Torpedoes.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Heavy Repeating Blaster: +5 here, +0 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "NR-N99 Persuader-Class Droid Enforcer",

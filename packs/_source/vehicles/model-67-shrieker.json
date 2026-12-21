@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +11 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Model 67 Shrieker",

@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": ""
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +33 here, +31 printed</li><li>Laser Cannons: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Medium Concussion Missiles: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "NovaSword Superiority Fighter",

@@ -76,7 +76,7 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p>"
+    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +33 here, +48 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "I4 Ionizer Starfighter",

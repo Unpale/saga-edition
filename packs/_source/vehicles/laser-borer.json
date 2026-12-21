@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Claws: range not given.</p><p>Laser Borer: range not given.</p><p>Laser Borer: fragmentation burst.</p><p>Melee: Claws (2) +12 (See Below).</p><p>Special actions: Battlefield Effects.</p><p>Also has: Fragmentation Burst.</p><p>Crew feats and talents: Crush, Pin.</p>"
+    "notes": "<p>Claws: range not given.</p><p>Laser Borer: range not given.</p><p>Laser Borer: fragmentation burst.</p><p>Melee: Claws (2) +12 (See Below).</p><p>Special actions: Battlefield Effects.</p><p>Also has: Fragmentation Burst.</p><p>Crew feats and talents: Crush, Pin.</p><p><strong>Differences from the printed block</strong></p><ul><li>Claws: +14 here, +12 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Laser Borer: +14 here, +12 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "Laser Borer",

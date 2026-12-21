@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Medium Laser Cannon, Double: fired by the pilot or gunner.</p><p>Attack options: Fire-Link (Light Ion Cannon).</p>",
+    "notes": "<p>Medium Laser Cannon, Double: fired by the pilot or gunner.</p><p>Attack options: Fire-Link (Light Ion Cannon).</p><p><strong>Differences from the printed block</strong></p><ul><li>Medium Laser Cannon, Double: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
     "escapePods": 1
   },
   "prototypeToken": {

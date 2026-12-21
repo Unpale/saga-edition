@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p><p>Also has: F9-TZ Cloaking Device.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p>Also has: F9-TZ Cloaking Device.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +31 here, +33 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "F9-TZ Transport",

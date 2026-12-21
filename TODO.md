@@ -389,10 +389,10 @@ Things decided on but not built yet.
   Synchronized Fire, Make a Break for It, Squadron
   Tactics, Deep-Space Gambit, Fleet Deployment, It's a Trap!, Watch This, Improved Attack Run, Uncanny Dodge for a
   vehicle, and the stealth ones.
-- **Craft that differ from their blocks (44).** Their defenses are left as the system works them out. Looked at: about ten have a
-  named or ace pilot's level in their Reflex Defense; about ten are one size step off in damage threshold alone
-  (10 points); four are off by 100 or more in one figure; the rest by 1 to 3. Nothing in them points to a rule
-  the system leaves out, but each is worth a look against its source.
+- **Craft and droids that differ from their blocks.** Checked 2026-12-21 against the rules: every figure is the system's
+  own, and where a block is wrong its sheet's notes list the difference and, where known, why (a capital ship's grapple with
+  the Colossal size bonus, the trained pilot's +2 left out, a droid's size or Hardened Systems left out of its threshold).
+  Craft with a named ace keep a generic crew, so their blocks' attacks and initiative run higher.
 - **Fighter groups.** Each weapon deals the worst damage of that weapon among the group's craft. Its craft share the leader's space.
 - **Force Points on a generic crew's rolls.** An empty station's rolls are plain: a generic crew has none.
 - **Vehicles compendium.** 451 craft: 119 planetary vehicles and 332 starships, each built from its statistics

@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +10 here, +15 printed</li><li>Grapple: +8 here, +11 printed</li><li>Laser Cannon: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "22-B Nightfalcon Speeder Bike",

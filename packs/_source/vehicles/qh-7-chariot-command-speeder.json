@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 19 here, 16 printed</li><li>Flat-footed: 15 here, 12 printed</li><li>Initiative: +8 here, +7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "QH-7 Chariot Command Speeder",

@@ -216,7 +216,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Payload: 50 Gravity Mines.</p><p>Attack options: Focused Fire (2x2 Squares), Gravity Mines.</p><p>Special actions: Tactical Fire.</p>",
+    "notes": "<p>Payload: 50 Gravity Mines.</p><p>Attack options: Focused Fire (2x2 Squares), Gravity Mines.</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +80 here, +70 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 1213
   },
   "prototypeToken": {

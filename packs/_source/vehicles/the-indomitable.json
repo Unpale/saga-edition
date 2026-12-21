@@ -188,7 +188,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Cross of Fire (See Below), Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p>Also has: Cross of Fire.</p>",
+    "notes": "<p>Attack options: Cross of Fire (See Below), Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p>Also has: Cross of Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +79 here, +69 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 838
   },
   "prototypeToken": {

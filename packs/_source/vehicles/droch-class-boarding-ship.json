@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Boarding Drill: range not given.</p><p>Special actions: Boarding Drill.</p>"
+    "notes": "<p>Boarding Drill: range not given.</p><p>Special actions: Boarding Drill.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +5 here, +4 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Droch-Class Boarding Ship",

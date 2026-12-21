@@ -83,7 +83,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p>",
+    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +68 here, +63 printed</li></ul>",
     "escapePods": 44
   },
   "prototypeToken": {

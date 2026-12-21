@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons: devastating attack penetrating attack triple crit.</p><p>Laser Cannons with Burst Fire: listed at +24, (6d10+12)x2, Devastating Attack, Penetrating Attack, Triple Crit.</p><p>Attack options: Assured Attack, Burst Fire, Devastating Attack, Dirty Fighting, Penetrating Attack, Point-Blank Shot, Prime Shot, Triple Crit, Vehicle Focus (Starfighters).</p><p>Crew: 1 (Unique).</p>"
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons: devastating attack penetrating attack triple crit.</p><p>Laser Cannons with Burst Fire: listed at +24, (6d10+12)x2, Devastating Attack, Penetrating Attack, Triple Crit.</p><p>Attack options: Assured Attack, Burst Fire, Devastating Attack, Dirty Fighting, Penetrating Attack, Point-Blank Shot, Prime Shot, Triple Crit, Vehicle Focus (Starfighters).</p><p>Crew: 1 (Unique).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 30 printed</li><li>Flat-footed: 11 here, 24 printed</li><li>Initiative: +8 here, +17 printed</li><li>Grapple: +22 here, +36 printed</li><li>Laser Cannons: +4 here, +26 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Dark Squadron TIE Fighter",

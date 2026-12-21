@@ -139,7 +139,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Focused Fire (1 Square).</p>",
+    "notes": "<p>Attack options: Focused Fire (1 Square).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +53 here, +48 printed — the block uses the Colossal size bonus, not its own size's</li><li>Tractor Beam, Battery: +13 here with all 5 guns firing, +15 printed</li></ul>",
     "escapePods": 193
   },
   "prototypeToken": {

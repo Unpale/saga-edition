@@ -69,7 +69,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Docking Gun (Blaster Cannon): character scale only.</p>",
+    "notes": "<p>Docking Gun (Blaster Cannon): character scale only.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +39 here, +6 printed</li></ul>",
     "escapePods": 2
   },
   "prototypeToken": {

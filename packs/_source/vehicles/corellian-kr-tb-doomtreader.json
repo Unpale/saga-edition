@@ -83,7 +83,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p>",
+    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -3 here, -4 printed</li><li>Grapple: +42 here, +40 printed</li><li>Laser Cannons, Dual: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
     "escapePods": 1
   },
   "prototypeToken": {

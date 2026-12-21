@@ -139,7 +139,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Focused Fire (3x3 Squares).</p>",
+    "notes": "<p>Attack options: Focused Fire (3x3 Squares).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +93 here, +78 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 375
   },
   "prototypeToken": {

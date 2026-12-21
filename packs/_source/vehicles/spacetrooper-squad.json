@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Could not read: Crew: not found.</p><p>Not given in the statistics: armor bonus, crew, crew quality (left at the default).</p><p>Moves also: Space Squad (See Below).</p><p>Also has: Space Squad.</p>"
+    "notes": "<p>Could not read: Crew: not found.</p><p>Not given in the statistics: armor bonus, crew, crew quality (left at the default).</p><p>Moves also: Space Squad (See Below).</p><p>Also has: Space Squad.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 9 here, 24 printed</li><li>Flat-footed: 8 here, 23 printed</li><li>Damage threshold: 32 here, 42 printed</li><li>Initiative: +4 here, +14 printed</li><li>Grapple: +22 here, +34 printed</li><li>Blaster Cannon: +6 here, +18 printed</li><li>Miniature Proton Torpedo Launcher: +6 here, +18 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Spacetrooper Squad",

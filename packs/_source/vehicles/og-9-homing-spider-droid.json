@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Heavy Repeating Blaster: range not given.</p><p>Heavy Repeating Blaster: 2-square autofire.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Heavy Repeating Blaster: range not given.</p><p>Heavy Repeating Blaster: 2-square autofire.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Heavy Repeating Blaster: +4 here, +1 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "OG-9 Homing Spider Droid",

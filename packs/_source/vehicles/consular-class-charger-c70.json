@@ -104,7 +104,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Focused Fire (1 Square).</p>",
+    "notes": "<p>Attack options: Focused Fire (1 Square).</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 36 here, 39 printed</li><li>Damage threshold: 136 here, 139 printed</li><li>Grapple: +53 here, +48 printed — the block uses the Colossal size bonus, not its own size's</li><li>Medium Laser Cannon, Point-Defense: +8 here with all 3 guns firing, +4 printed</li></ul>",
     "escapePods": 4
   },
   "prototypeToken": {

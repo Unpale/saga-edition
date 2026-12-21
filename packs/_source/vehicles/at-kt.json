@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Stun Cannon: range not given.</p><p>Frag Grenade: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Stun Cannon: range not given.</p><p>Frag Grenade: range not given.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 30 here, 40 printed</li><li>Stun Cannon: +8 here, +6 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "AT-KT",

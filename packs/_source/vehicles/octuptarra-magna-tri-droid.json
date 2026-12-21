@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Moves also: 4 Squares (Climbing).</p><p>Heavy Ordnance Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Moves also: 4 Squares (Climbing).</p><p>Heavy Ordnance Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 42 here, 32 printed</li><li>Heavy Ordnance Launcher: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
   },
   "prototypeToken": {
     "name": "Octuptarra Magna Tri-Droid",

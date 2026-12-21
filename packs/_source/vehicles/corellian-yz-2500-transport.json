@@ -90,7 +90,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Heavy Laser Cannons: fired by the pilot or copilot.</p><p>Attack options: Fire-Link (Heavy Laser Cannons).</p>",
+    "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Heavy Laser Cannons: fired by the pilot or copilot.</p><p>Attack options: Fire-Link (Heavy Laser Cannons).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +51 here, +46 printed — the block uses the Colossal size bonus, not its own size's</li><li>Medium Turbolaser, Double, Battery: +16 here with all 6 guns firing, +8 printed</li></ul>",
     "escapePods": 4
   },
   "prototypeToken": {
