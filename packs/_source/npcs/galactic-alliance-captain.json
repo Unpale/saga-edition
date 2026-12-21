@@ -1010,8 +1010,28 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Grants an extra +1 when using aid another, for each time {source} has taken Coordinate.",
-            "modifiers": [],
+            "text": "",
+            "modifiers": [
+              {
+                "target": "aid.given",
+                "value": 1,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": ""
+              }
+            ],
             "action": ""
           }
         ],

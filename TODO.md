@@ -480,47 +480,13 @@ compendium. A number in brackets is how many of them have it. On each actor thes
   Stealth Field Generator (2); Abominable Presence; Amphistaff Poison; Cooperative; Cover; Dark Baklash;
   Meditative Trace. (Mechanical Savant, Amorphous Nature and Illusionary Form are now traits of the Ugnaught, Ugor and
   Croke species; Tracless Tampering was Traceless Tampering misspelt.)
-- **Abilities named after something the system has (227).** A feat, talent, power or skill use of that name
-  exists and is on the actor where the block lists it as one. To check: that it does by itself what the block
-  counts on (many are tick boxes or reminders):
-  Point-Blank Shot (212); Precise Shot (94); Power Attack (74); Coordinated Attack (55); Devastating Attack
-  (49); Rapid Strike (38); Rapid Shot (37); Weapon Finesse (36); Melee Defense (34); Double Attack (33);
-  Careful Shot (29); Sneak Attack (24); Power of the Dark Side (23); Deadeye (21); Presence (21); Born Leader
-  (20); Burst Fire (20); Mighty Swing (20); Quick Draw (20); Battle Analysis (19); Cleave (18); Dastardly
-  Strike (16); Equilibrium (14); Inspire Confidence (14); Acrobatic Strike (13); Harm's Way (13); Coordinate
-  (12); Assault Tactics (11); Sniper (11); Cover Fire (10); Hyperdriven (10); Indomitable (10); Knack (10);
-  Share Talent (10); Stunning Strike (10); Far Shot (9); Fool's Luck (9); Keen Shot (9); Connections (8);
-  Demolitionist (8); Deployment Tactics (8); Improved Disarm (8); Penetrating Attack (8); Swift Power (8);
-  Force Focus (7); Gimmick (7); Redirect Shot (7); Starship Raider (7); Triple Crit (7); Channel Aggression
-  (6); Controlled Burst (6); Demand Surrender (6); Disruptive (6); Draw Fire (6); Empower Weapon (6);
-  Whirlwind Attack (6); Adept Negotiator (5); Dark Presence (5); Flurry (5); Skilled Advisor (5); Spacehound
-  (5); Telekinetic Savant (5); Visions (5); Attract Minion (4); Battle Meditation (4); Gauge Force Potential
-  (4); Gun Club (4); Hunter's Mark (4); Sith Military Training (4); Sprint (4); Surgical Expertise (4); Tech
-  Specialist (4); Triple Attack (4); Trust (4); Weaken Resolve (4); Affliction (3); Ambush (3); Attune Weapon
-  (3); Bolster Ally (3); Cybernetic Surgery (3); Force Haze (3); Hunter's Target (3); Inspire Fear I (3);
-  Surveillance (3); Telekinetic Power (3); Temptation (3); Trample (3); Ataru (2); Charm Beast (2); Combat
-  Reflexes (2); Command Beast (2); Commanding Presence (2); Cornered (2); Deceptive Shot (2); Electronic
-  Sabotage (2); Flurry Attack (2); Focused Targeting (2); Friends in Low Places (2); Greater Devastating
-  Attack (2); Impel Ally II (2); Inquisition (2); Inspire Fear III (2); Inspire Haste (2); Intimidator (2);
-  Krath Surge (2); Natural Curiosity (2); Power Blast (2); Rend (2); Riposte (2); Scavenger (2); Stellar
-  Warrior (2); Tough as Nails (2); Walk the Line (2); Accelerated Strike; Adept Spellcaster; Assured Attack;
-  Attune Armor; Blind; Burning Assault; Cast Suspicion; Collective Visions; Combat Trickery; Combined Fire;
-  Comrades in Arms; Concealed Weapon Expert; Counterpunch; Cover Bracing; Crush; Cunning Attack; Cunning
-  Strategist; Dark Healing; Dark Preservation; Dark Side Savant; Dark Side Scourge; Defensive Circle;
-  Desperate Gambit; Direct; Dirty Tactics; Dirty Tricks; Disciplined Strike; Dogfight Gunner; Drain Force;
-  Dreadful Rage; Echani Training; Educated; Escort Fighter; Experienced Brawler; Expert Shaper; Fade Away;
-  Fast Repairs; Find Openings; Fleet Deployment; Fleet Tactics; Flight; Fluster; Force Harmony; Force
-  Talisman; Forceful Blast; Fortune's Favor; Gambler; Grazing Shot; Great Cleave; Greater Force Talisman;
-  Grizzled Warrior; Hesitate; Ignite Fervor; Illusion; Impel Ally I; Improved Rapid Strike; Influential
-  Friends; Innocuous; Inspire Fear II; Instinctive Attack; Intimidating Defense; Jedi Battle Commander; Juyo;
-  Leading Feint; Lightsaber Throw; Lucky Shot; Malkite Techniques; Mandalorian Ferocity; Master Negotiator;
-  Master of Elegance; Misplaced Loyalty; Noble Fencing Style; Oath of Duty; Personal Affront; Personalized
-  Modifications; Pin; Precision Implant; Raider's Frenzy; Reactionary Attack; Relentless Attack; Republic
-  Military Training; Resilience; Ruthless; Savage Attack; Scholarly Knowledge; Sentinel Strike; Sentinel's
-  Gambit; Shared Notoriety; Shien; Silent Takedown; Single Weapon Flourish II; Skirmisher; Slowing Stun;
-  Sniper Shot; Spontaneous Skill; Squad Brutality; Squad Superiority; Strafe; Strength Implant; Strike and
-  Run; Suppression Fire; Tactical Superiority; Trailblazer; Trigger Work; Trip; Two-Faced; Unbalance Opponent;
-  Vigilance; Warrior's Awareness; Wealth; Wicked Strike; Wild Sense; Withdrawal Strike; Zero Range
+- **Abilities of the ready-made NPCs still in words.** Checked 2026-12-21: of the 227 feats and talents the blocks name,
+  about 180 act by themselves or are offered where they apply. Still a note or a status in words, each needing
+  something the system does not do yet: Harm's Way, Hyperdriven, Swift Power, Redirect Shot, Disruptive, Telekinetic
+  Savant, Dark Side Savant, Direct, Visions, Collective Visions, Trust, Impel Ally I and II, Inspire Haste, Ambush,
+  Affliction, Focused Targeting, Find Openings, Raider's Frenzy, Comrades in Arms, Dreadful Rage, Cast Suspicion,
+  Skilled Advisor, Escort Fighter, Fleet Deployment, Flight, Forceful Blast, Leading Feint, Republic Military Training,
+  Silent Takedown, Slowing Stun, Spontaneous Skill, Trailblazer, Wild Sense, Gambler, Connections, Educated, Wealth.
 - **Senses (1).** Named in the notes; nothing is applied to what the creature can see or notice:
   Poor Vision
 - **Other ways of moving (5).** Only the first speed of a block is on the actor; these are in the notes:

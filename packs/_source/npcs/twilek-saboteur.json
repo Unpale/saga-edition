@@ -1042,7 +1042,27 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 0,
+            "condition": "once per day: reroll, keep the better",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "day",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>Once per day, reroll a skill check and keep the better result. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
