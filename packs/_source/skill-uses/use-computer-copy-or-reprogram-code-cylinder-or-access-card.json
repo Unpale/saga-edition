@@ -40,6 +40,8 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Reprogram a code cylinder or access card to accept new codes, or copy its existing codes onto another cylinder or card. The device must be physically connected to an Indifferent, Friendly or Helpful computer first. The DC depends on the level of security.</p>",
-    "common": false
+    "common": false,
+    "takes": "10",
+    "takesUnit": "minute"
   }
 }

@@ -61,6 +61,8 @@
           "radiation"
         ]
       }
-    ]
+    ],
+    "takes": "8",
+    "takesUnit": "hour"
   }
 }

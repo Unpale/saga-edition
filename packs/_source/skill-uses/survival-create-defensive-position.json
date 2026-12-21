@@ -71,6 +71,8 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "takes": "10",
+    "takesUnit": "minute"
   }
 }

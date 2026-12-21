@@ -5502,7 +5502,7 @@
       "retry": "Again: {text}",
       "difficulty": "Difficulty",
       "usual": "The usual (DC {dc})",
-      "takes": "Takes",
+      "takes": "Time it takes (number or dice)",
       "usualAction": "{action} (the usual)",
       "noAction": "No action of the turn",
       "dc": "DC",
@@ -5633,7 +5633,9 @@
       "lockOnTie": "An exact tie with the attack locks blades (saber lock)",
       "bringsQuirk": "Brings a quirk waiting on the droid",
       "wipesQuirks": "Takes away the droid's software quirks",
-      "ruleOff": "{name} is an optional rule the GM has not switched on."
+      "ruleOff": "{name} is an optional rule the GM has not switched on.",
+      "takesUnit": "Unit",
+      "takesNone": "None (an action, or the GM says)"
     },
     "Load": {
       "state": {
@@ -6464,6 +6466,66 @@
       "zero": "Zero gravity",
       "lift": "to lift or move a heavy unsecured object",
       "exposure": "Long exposure: after 120 hours in zero gravity, coming back to normal gravity costs 2 persistent steps on the condition track, which last until 24 hours have passed in normal gravity"
+    },
+    "Clock": {
+      "day": "Day {n}",
+      "round": "Round {n}",
+      "inFight": "Fight",
+      "paused": "Paused",
+      "running": "Running",
+      "stopped": "Stopped",
+      "drag": "Drag to move",
+      "fold": "Fold",
+      "open": "Open",
+      "step": {
+        "60": "1m",
+        "900": "15m",
+        "1800": "30m",
+        "3600": "1h",
+        "86400": "24h"
+      },
+      "back": "Back",
+      "forward": "Forward",
+      "run": "Run with real time",
+      "stop": "Stop",
+      "rest": "Rest the party",
+      "noMoveInFight": "In a fight the clock moves with the rounds.",
+      "dayOne": "1 day",
+      "days": "{n} days",
+      "hourOne": "1 hour",
+      "hours": "{n} hours",
+      "minuteOne": "1 minute",
+      "minutes": "{n} minutes",
+      "roundOne": "1 round",
+      "rounds": "{n} rounds",
+      "now": "now",
+      "takes": "{name}: {use} takes {time}.",
+      "takesTwenty": "{name}: {use}, taking 20, takes {time}.",
+      "moveOn": "Move the clock on {time}",
+      "countdown": "Countdown",
+      "what": "For",
+      "whatHint": "Patrol arrives",
+      "howLong": "How long",
+      "unit": {
+        "round": "Rounds",
+        "minute": "Minutes",
+        "hour": "Hours",
+        "day": "Days"
+      },
+      "shown": "Players see it",
+      "start": "Start",
+      "over": "{label}: time is up.",
+      "endCountdown": "Stop the countdown",
+      "arriveCountdown": "Count down to arrival",
+      "arrives": "{name} arrives",
+      "setting": {
+        "name": "Game clock",
+        "hint": "A small clock on screen for everyone, with the GM's controls, countdowns and time banks. Off: none of it, and time moves only by the GM's rest window and the calendar."
+      },
+      "ratio": {
+        "name": "Game clock speed",
+        "hint": "How many game seconds pass for each real second while the clock runs with real time. 1 is real time; 2 is twice as fast."
+      }
     }
   }
 }

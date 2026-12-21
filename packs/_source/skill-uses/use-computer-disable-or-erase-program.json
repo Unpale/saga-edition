@@ -27,6 +27,8 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Disable or erase a program on a computer that is Helpful toward you.</p>",
-    "common": true
+    "common": true,
+    "takes": "10",
+    "takesUnit": "minute"
   }
 }

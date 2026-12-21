@@ -62,6 +62,8 @@
       }
     ],
     "bringsQuirk": false,
-    "onlyWithRule": "droidReactivation"
+    "onlyWithRule": "droidReactivation",
+    "takes": "5",
+    "takesUnit": "minute"
   }
 }

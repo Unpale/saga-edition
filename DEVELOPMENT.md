@@ -787,6 +787,20 @@ Checked live afterwards (2026-12-21), with what that turned up:
 - A reroll from an effect with `endsWhenChosen` ends the effect when used (Triangulate's allies, `within: 99`).
 - `redirects` takes "any".
 
+The game clock (module/clock.mjs; world setting `gameClock`, on by default): a floating panel, bottom left, draggable and
+foldable (client setting `clockPlace`). Players see the day and the time; the GM steps it back or forward (1m, 15m, 30m, 1h,
+24h), runs it with real time at the speed of the setting `clockRatio` (game seconds per real second; never in a fight or
+while the game is paused: the GM's client puts the running time on the world clock once a minute and when it stops), starts
+countdowns (setting `countdowns`: shown to players or the GM only, said in chat when they run out) and opens the rest window.
+In a fight it shows the round; each round is 6 seconds of it (Foundry's own). Time banks (setting `timeBanks`, `SAGA.timeBank`
+600 s): a skill use with `takes`/`takesUnit` puts its time in its character's bank; when every player character on that
+scene has some, the smallest amount moves the clock and comes out of each; past the bank's size the clock moves by what is over.
+A use longer than the bank whispers the GM how long it takes, with a button to move the clock that far; banks rest while the
+clock runs with real time. The calendar's day is the clock's date: the clock past midnight ends each day before (its due work
+done, `calendarCatchUp`), the calendar's next day moves the clock to the next morning with the party's rest, and on loading the
+calendar is lined up with the clock (`alignTo`). A hyperspace jump's card (rolled days × hyperdrive) gives the GM a countdown to
+arrival and a button to move the clock there. Going back only rewinds the clock: what was done stays done.
+
 Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button among the token tools (GM only).
 "Next morning" (to `SAGA.morningHour`) and "24 hours later" advance the world's clock, then give each chosen character (those
 a player owns, and their followers) a night's rest (`restFor`) and a new day (`newDayFor`), with one card for all. Players

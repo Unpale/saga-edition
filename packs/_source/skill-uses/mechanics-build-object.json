@@ -63,6 +63,8 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Construct an object other than a droid from raw materials costing as much as the finished object (more in remote places or for rare parts). The object starts at 0 hit points; each hour of work, make a check against the DC for its complexity, and success builds 1d8 hit points of it. It is finished at full hit points. For build time only, multiply its hit points by size: Medium x2, Large x5, Huge x10, Gargantuan x20, Colossal x50, Frigate x100, Cruiser x200, Station x500. DC modifiers are cumulative.</p>",
-    "common": false
+    "common": false,
+    "takes": "1",
+    "takesUnit": "hour"
   }
 }

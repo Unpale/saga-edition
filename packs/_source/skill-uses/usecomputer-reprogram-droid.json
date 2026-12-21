@@ -44,6 +44,8 @@
     "effects": [],
     "effectKinds": [
       "reprogram"
-    ]
+    ],
+    "takes": "30",
+    "takesUnit": "minute"
   }
 }

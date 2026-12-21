@@ -1433,6 +1433,10 @@ export class SkillUseData extends BaseItemData {
       trained: new f.BooleanField({ label: "SAGA.SkillUse.trained" }),
       // How long it takes when that is not an action of a turn.
       time: text("SAGA.SkillUse.time"),
+      // The same as numbers the clock goes by: so many (dice allowed) of a unit. Empty: an action, or the GM's to say.
+      takes: text("SAGA.SkillUse.takes"),
+      takesUnit: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.takesUnit",
+        choices: { "": "SAGA.SkillUse.takesNone", minute: "SAGA.Clock.unit.minute", hour: "SAGA.Clock.unit.hour", day: "SAGA.Clock.unit.day" } }),
       // Items it requires, by name, and who may use it.
       needs: new f.SetField(new f.StringField(), { label: "SAGA.SkillUse.needs" }),
       only: text("SAGA.SkillUse.only"),

@@ -38,6 +38,8 @@
     "retryWait": "day",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "takes": "1",
+    "takesUnit": "hour"
   }
 }

@@ -81,6 +81,8 @@
         "flatFooted": false,
         "blocksUse": true
       }
-    ]
+    ],
+    "takes": "8",
+    "takesUnit": "hour"
   }
 }

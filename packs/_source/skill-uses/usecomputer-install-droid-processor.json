@@ -28,6 +28,8 @@
     "tiers": [],
     "description": "<p>The Use Computer half of fitting or replacing a droid's processor; the other half is a Mechanics check.</p>",
     "common": false,
-    "effects": []
+    "effects": [],
+    "takes": "1",
+    "takesUnit": "day"
   }
 }

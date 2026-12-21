@@ -95,6 +95,8 @@
         "clearsPersistent": true
       }
     ],
-    "bringsQuirk": true
+    "bringsQuirk": true,
+    "takes": "1",
+    "takesUnit": "hour"
   }
 }

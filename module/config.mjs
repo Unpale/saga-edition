@@ -656,6 +656,8 @@ SAGA.droidSystemCategories = ["locomotion", "processor", "appendage", "accessory
 SAGA.droidMaintenance = { hours: 100, recharge: 1 };
 /** The hour "the next morning" is, for the GM's time window. */
 SAGA.morningHour = 6;
+/** The most a character's time bank holds (seconds): a skill use that takes longer goes to the GM as a note. */
+SAGA.timeBank = 600;
 /** Optional rule, droid quirks: a droid brought to 0 hit points is attacked with this bonus against its Fortitude Defense. */
 SAGA.droidQuirkAttack = 10;
 

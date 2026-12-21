@@ -44,6 +44,7 @@ import { registerTriggers } from "./module/triggers.mjs";
 import { registerRunning } from "./module/running.mjs";
 import { registerDowntime } from "./module/downtime.mjs";
 import { registerTime } from "./module/time.mjs";
+import { registerClock } from "./module/clock.mjs";
 import { registerHazards } from "./module/hazards.mjs";
 import { registerGrapple } from "./module/grapple.mjs";
 import { registerDeeds } from "./module/deeds.mjs";
@@ -142,6 +143,7 @@ Hooks.once("init", () => {
   registerRunning();
   registerDowntime();
   registerTime();
+  registerClock();
   registerHazards();
   registerGrapple();
   registerDeeds();

@@ -43,6 +43,11 @@ The chat follows it too (see "The chat card" below): a roll's card, and a shared
 A 3×10px amber tick in front, a line fading out behind. Every section of every window uses it. No subtitles or
 explanations beside a heading.
 
+**Floating panel** (`#saga-clock`). The one thing that sits on the map rather than in a window: the game clock. Hull
+face, a line border, no window header. A grip to drag it by (kept per user), a fold arrow, the read-out in the display face
+in cyan, and below it ordinary chips. It starts bottom left, just above the players list, and never covers more than it must:
+folded it is one line.
+
 **Chip** (`.saga-chip`). Every choice is a chip: a tick, one of a few, an amount. A square box 26px high with two
 corner brackets (top left, bottom right), panel face, faint line border, 12px text, optional dim `small` for a
 figure (`−5`, `2 swift`). This is the **bracket chip**; attack, damage and Use buttons on a sheet share its shape.

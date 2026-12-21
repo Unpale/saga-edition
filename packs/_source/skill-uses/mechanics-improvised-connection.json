@@ -29,6 +29,8 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Connect electronic devices or computers to each other without the proper cables, using improvised materials.</p>",
-    "common": false
+    "common": false,
+    "takes": "1",
+    "takesUnit": "hour"
   }
 }

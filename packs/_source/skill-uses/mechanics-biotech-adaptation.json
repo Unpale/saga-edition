@@ -38,6 +38,8 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Create mechanical connections to a Biotech device. Graft Technology (DC 25): the device counts as a normal device of its type for Mechanics and Use Computer. Mechanical Enhancements (DC 30): a grafted Biotech device or vehicle also gains the traits of one attached device of its size or smaller; only one enhancement per device, and weapons or armor cannot be attached. The Tech Specialist feat still cannot be used on it.</p>",
-    "common": false
+    "common": false,
+    "takes": "1",
+    "takesUnit": "hour"
   }
 }

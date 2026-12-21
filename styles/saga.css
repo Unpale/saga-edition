@@ -3489,3 +3489,33 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 
 /* The GM's time window: the world's clock as a read-out. */
 .saga .saga-roll-dialog .saga-readout { font-family: var(--saga-display); color: var(--saga-cyan); font-size: 16px; letter-spacing: 0.06em; margin: 0 0 6px; }
+
+/* The game clock: a small panel, bottom left by default, dragged by its grip (module/clock.mjs). */
+#saga-clock { position: fixed; z-index: 70; min-width: 168px; max-width: 290px; padding: 6px 8px; background: var(--saga-hull); border: 1px solid var(--saga-line); border-radius: 3px; color: var(--saga-text); font-family: var(--saga-body); font-size: 12px; pointer-events: auto; }
+#saga-clock .row { display: flex; align-items: center; gap: 4px; margin-top: 5px; }
+#saga-clock .row.top { margin-top: 0; gap: 8px; cursor: grab; }
+#saga-clock .grip { color: var(--saga-edge); }
+#saga-clock .readout { display: flex; align-items: baseline; gap: 6px; flex: 1; }
+#saga-clock .readout .tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--saga-dim); }
+#saga-clock .readout .time { font-family: var(--saga-display); font-size: 20px; color: var(--saga-cyan); letter-spacing: 0.04em; }
+#saga-clock .readout .secs { font-size: 11px; color: var(--saga-dim); }
+#saga-clock .state { font-size: 10px; color: var(--saga-dim); }
+#saga-clock button.fold { background: none; border: none; color: var(--saga-edge); width: 18px; height: 18px; padding: 0; line-height: 1; cursor: pointer; }
+#saga-clock button.fold:hover { color: var(--saga-amber); }
+#saga-clock .saga-chip { height: 24px; padding: 0 7px; }
+#saga-clock .saga-chip.grow { flex: 1; justify-content: center; }
+#saga-clock .chips.set { flex-wrap: nowrap; }
+#saga-clock ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+#saga-clock .banks li { display: grid; grid-template-columns: minmax(0, 1fr) 46px auto; gap: 6px; align-items: center; color: var(--saga-dim); }
+#saga-clock .banks .bar { height: 4px; background: var(--saga-well); border: 1px solid var(--saga-line); }
+#saga-clock .banks .bar i { display: block; height: 100%; background: var(--saga-cyan); }
+#saga-clock .countdowns li { display: flex; align-items: center; gap: 6px; }
+#saga-clock .countdowns li i { color: var(--saga-amber); }
+#saga-clock .countdowns li.secret .what { font-style: italic; color: var(--saga-dim); }
+#saga-clock .countdowns .what { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#saga-clock .countdowns .left { color: var(--saga-cyan); font-variant-numeric: tabular-nums; }
+#saga-clock .add-countdown { margin-top: 5px; width: 100%; justify-content: center; }
+#saga-clock button.saga-chip.on {
+  --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line));
+  background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, var(--face); background-origin: border-box;
+  color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }

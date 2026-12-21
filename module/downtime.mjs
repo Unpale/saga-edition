@@ -254,11 +254,37 @@ export async function advance() {
   return lines;
 }
 
-/** Move on until something was due, or the period is over. */
+/**
+ * The calendar's day is the clock's: the next day is the clock moved to the next morning, with the party's night of rest;
+ * the clock past midnight ends the day before (clock.mjs, calendarCatchUp).
+ */
+export async function nextDay() {
+  const { toNextMorning, calendarCatchUp } = await import("./clock.mjs"), T = await import("./time.mjs");
+  await T.passTime(toNextMorning(), T.party());
+  return calendarCatchUp();
+}
+
+/** Line the calendar up with the clock's day: its work, period and log move with it. */
+export async function alignTo(day) {
+  const s = stateNow(), off = day - s.day;
+  if ( !off || !game.user.isGM ) return;
+  s.day = day;
+  for ( const j of s.jobs ?? [] ) {
+    j.alloc = Object.fromEntries(Object.entries(j.alloc ?? {}).map(([d, h]) => [Number(d) + off, h]));
+    if ( Number.isFinite(j.end) ) j.end += off;
+  }
+  if ( s.period ) s.period = { ...s.period, from: s.period.from + off, to: s.period.to + off };
+  s.log = (s.log ?? []).map(l => ({ ...l, day: l.day + off }));
+  await game.settings.set(ID, "downtimeState", s);
+}
+
+/** Move on, a day at a time, until something was due, or the period is over. */
 export async function advanceToNext() {
   for ( let i = 0; i < 400; i++ ) {
-    const lines = await advance(), now = stateNow();
-    if ( lines?.length || (!now.jobs.length && !now.period) ) break;
+    const before = stateNow();
+    await nextDay();
+    const now = stateNow(), due = before.jobs.some(j => !now.jobs.some(k => k.id === j.id));
+    if ( due || (!now.jobs.length && !now.period) ) break;
   }
 }
 
@@ -361,7 +387,7 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
     if ( at("[data-leave]") ) return relay("downtime", { action: "leave", id: at("[data-leave]").dataset.leave, helper: at("[data-leave]").dataset.who });
     if ( at("[data-cancel]") ) return relay("downtime", { action: "cancel", id: at("[data-cancel]").dataset.cancel, force: game.user.isGM });
     if ( !game.user.isGM ) return;
-    if ( at("[data-next]") ) { at("[data-next]").disabled = true; return advance(); }
+    if ( at("[data-next]") ) { at("[data-next]").disabled = true; return nextDay(); }
     if ( at("[data-skip]") ) { at("[data-skip]").disabled = true; return advanceToNext(); }
     if ( at("[data-period]") ) return stateNow().period ? change(s => ({ ...s, period: null })) : openPeriod();
   };

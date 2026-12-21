@@ -29,6 +29,8 @@
     "description": "<p>Look for profitable work. The DC is 10 + your character level. Success finds a job that pays an extra 10% over the normal payout. Failure does not always mean no work: the margin of failure decides whether a job turns up and what it pays.</p>",
     "common": false,
     "dcFrom": "formula",
-    "dcFormula": "10 + @level"
+    "dcFormula": "10 + @level",
+    "takes": "1",
+    "takesUnit": "hour"
   }
 }

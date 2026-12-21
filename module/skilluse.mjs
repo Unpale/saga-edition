@@ -471,6 +471,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   // One more use since the last turn began.
   const again = use ? repeats(actor, use) : null;
   if ( message && again?.counts && actor.isOwner ) await actor.setFlag(ID, `repeats.${again.group}`, again.times + 1);
+  // The time it takes: to its character's time bank, or to the GM when it is longer (clock.mjs).
+  if ( message && use?.takesUnit && actor.isOwner ) await (await import("./clock.mjs")).spendTime(actor, use, { take20: /^20\b/.test(message.rolls?.[0]?.formula ?? "") });
   // How often each use is rolled is kept on the character: the panel can put the most rolled first.
   if ( message && use && actor.isOwner ) await actor.setFlag(ID, `useCounts.${use.key}`, (actor.getFlag(ID, `useCounts.${use.key}`) ?? 0) + 1);
   return message;

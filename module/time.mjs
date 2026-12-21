@@ -77,7 +77,7 @@ export async function openTime() {
 
 /** Move the clock on, then a night's rest and a new day for each of them, said on one card. */
 export async function passTime(how, actors, clears = new Set()) {
-  const delta = (how === "morning") ? untilMorning(game.time.worldTime) : DAY;
+  const delta = (typeof how === "number") ? how : (how === "morning") ? untilMorning(game.time.worldTime) : DAY;
   await game.time.advance(delta);
   const lines = [];
   for ( const actor of actors ) {
@@ -85,7 +85,7 @@ export async function passTime(how, actors, clears = new Set()) {
     const force = await newDayFor(actor, { quiet: true });
     lines.push(T(out.persistent ? "lineBlocked" : (out.healed === 1) ? "lineOne" : out.healed ? "line" : "lineNone", { name: actor.name, hp: out.healed }) + (force ? ` ${force}` : ""));
   }
-  const head = T((how === "morning") ? "toMorning" : "dayLater", { clock: clockText(game.time.worldTime) });
+  const head = T((how === "day") ? "dayLater" : "toMorning", { clock: clockText(game.time.worldTime) });
   return foundry.documents.ChatMessage.implementation.create({ content: `<div class="saga-effect-card"><p><strong>${escape(head)}</strong></p>${lines.length ? `<ul>${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>` : ""}</div>` });
 }
 
