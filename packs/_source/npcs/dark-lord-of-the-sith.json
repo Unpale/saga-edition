@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Jedi 7/Sith Apprentice 5/Sith Lord 2</p><p>Dark Side Score 14</p>"
+    "notes": "<p>Medium Human Jedi 7/Sith Apprentice 5/Sith Lord 2</p><p>Dark Side Score 14</p><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +15 here, +14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Dark Lord of the Sith",

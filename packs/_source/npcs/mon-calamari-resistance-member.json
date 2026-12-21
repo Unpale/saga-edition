@@ -73,7 +73,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Mon Calamari Nonheroic 3/Soldier 1</p>"
+    "notes": "<p>Medium Mon Calamari Nonheroic 3/Soldier 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 12 here, 11 printed</li><li>Will: 11 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Mon Calamari Resistance Member",

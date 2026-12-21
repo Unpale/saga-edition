@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 4/Noble 2</p>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 4/Noble 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Stun Bayonet: +6 here, +12 printed — used without proficiency, which the block leaves out</li><li>Heavy Blaster Rifle: +12 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Elite Senate Guard",

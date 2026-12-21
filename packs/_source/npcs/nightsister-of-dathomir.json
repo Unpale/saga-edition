@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scout 7/Force Adept 5</p><p>Dark Side Score 16</p><ul><li>Carries: Whip</li><li>Carries: Nightsister Robes</li><li>Attack: Whip* +12 (2-Square Reach) (2d4+5)</li></ul>"
+    "notes": "<p>Medium Scout 7/Force Adept 5</p><p>Dark Side Score 16</p><ul><li>Carries: Whip</li><li>Carries: Nightsister Robes</li><li>Attack: Whip* +12 (2-Square Reach) (2d4+5)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 26 here, 16 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Nightsister of Dathomir",

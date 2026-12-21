@@ -76,7 +76,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p><p><strong>Differences from the printed block</strong></p><ul><li>Vibrodagger: +8 here, +7 printed</li><li>Vibroblade: +8 here, +7 printed</li><li>Frag Grenade: +8 here, +4 printed</li><li>Reflex: 21 here, 22 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "Neo-Crusader Shock Trooper",

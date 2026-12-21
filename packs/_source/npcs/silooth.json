@@ -74,7 +74,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Huge Beast 12</p>"
+    "notes": "<p>Huge Beast 12</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 19 here, 25 printed</li><li>Will: 9 here, 15 printed</li><li>Endurance: +20 here, +10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Silooth",

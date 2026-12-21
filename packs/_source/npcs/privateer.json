@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 4/Soldier 3/Scoundrel 5</p>"
+    "notes": "<p>Medium Nonheroic 4/Soldier 3/Scoundrel 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 22 here, 21 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Privateer",

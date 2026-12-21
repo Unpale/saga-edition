@@ -96,7 +96,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 9/Jedi 5/Force Adept 1</p><p>Dark Side Score 14</p>"
+    "notes": "<p>Medium Nonheroic 9/Jedi 5/Force Adept 1</p><p>Dark Side Score 14</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 19 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Force Parasite",

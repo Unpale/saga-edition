@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Jedi 7/Melee Duelist 5/Force Adept 5</p><p>Dark Side Score 11</p><ul><li>Carries: Shadow Guard Robes</li></ul>"
+    "notes": "<p>Medium Human Jedi 7/Melee Duelist 5/Force Adept 5</p><p>Dark Side Score 11</p><ul><li>Carries: Shadow Guard Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Lightsaber Pike: +21 here, +23 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Elite Shadow Guard",

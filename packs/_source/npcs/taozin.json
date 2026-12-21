@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Gargantuan Beast 13</p><ul><li>Attack: Web +7 (See Below, 4-Square Area Attack)</li></ul>"
+    "notes": "<p>Gargantuan Beast 13</p><ul><li>Attack: Web +7 (See Below, 4-Square Area Attack)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 19 here, 32 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 9 here, 22 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "Taozin",

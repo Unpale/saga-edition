@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Near-Human Scout 6</p><ul><li>Carries: Eeook Security Uniform</li></ul>"
+    "notes": "<p>Medium Near-Human Scout 6</p><ul><li>Carries: Eeook Security Uniform</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Carbine (Retractable Stock Folded): +6 here, +7 printed</li><li>Reflex: 22 here, 23 printed</li><li>Fortitude: 18 here, 19 printed</li><li>Will: 18 here, 19 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Eeook Security Agent",

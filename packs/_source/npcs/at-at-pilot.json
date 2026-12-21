@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6</p><p>Dark Side Score 1</p>"
+    "notes": "<p>Medium Human Nonheroic 6</p><p>Dark Side Score 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 20 printed</li><li>Fortitude: 12 here, 13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "AT-AT Pilot",

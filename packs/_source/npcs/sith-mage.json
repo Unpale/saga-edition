@@ -90,7 +90,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Noble 6/Jedi 1/Sith Apprentice 1</p><p>Dark Side Score 15</p><ul><li>Feat not in the compendium: Force TrainingH (3)</li><li>Carries: Sith Talisman</li><li>Carries: Robes</li></ul>"
+    "notes": "<p>Medium Human Noble 6/Jedi 1/Sith Apprentice 1</p><p>Dark Side Score 15</p><ul><li>Feat not in the compendium: Force TrainingH (3)</li><li>Carries: Sith Talisman</li><li>Carries: Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Deception: +11 here, +16 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Mage",

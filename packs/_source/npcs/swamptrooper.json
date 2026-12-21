@@ -72,7 +72,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p><ul><li>Carries: Swamptrooper Armor</li><li>Carries: Flechette Launcher or Heavy Repeating Blaster</li><li>Carries: Rebreather</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p><ul><li>Carries: Swamptrooper Armor</li><li>Carries: Flechette Launcher or Heavy Repeating Blaster</li><li>Carries: Rebreather</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Flechette Launcher: +8 here, +7 printed</li><li>Endurance: +0 here, +10 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "Swamptrooper",

@@ -70,7 +70,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 8/Soldier 2</p>"
+    "notes": "<p>Medium Human Nonheroic 8/Soldier 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +10 here, +11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Human Soldier of Fortune",

@@ -79,7 +79,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Devaronian Nonheroic 6/Soldier 5</p><p>Dark Side Score 5</p><p>Special actions: Natural Curiosity</p>"
+    "notes": "<p>Medium Devaronian Nonheroic 6/Soldier 5</p><p>Dark Side Score 5</p><p>Special actions: Natural Curiosity</p><p><strong>Differences from the printed block</strong></p><ul><li>Climb: +13 here, +11 printed</li><li>Jump: +13 here, +11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Devaronian Hunter",

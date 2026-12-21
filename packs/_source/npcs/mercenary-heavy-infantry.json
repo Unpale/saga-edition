@@ -74,7 +74,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Soldier 4</p>"
+    "notes": "<p>Medium Soldier 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Will: 15 here, 14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Mercenary Heavy Infantry",

@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 6</p>"
+    "notes": "<p>Medium Nonheroic 6</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 13 here, 15 printed</li><li>Fortitude: 12 here, 11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Espo Trooper",

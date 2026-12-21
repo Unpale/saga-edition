@@ -92,7 +92,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scoundrel 7</p><ul><li>Carries: Datacards</li><li>Carries: Holorecorder</li></ul>"
+    "notes": "<p>Medium Human Scoundrel 7</p><ul><li>Carries: Datacards</li><li>Carries: Holorecorder</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Pistol: +7 here, +6 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Data Slicer",

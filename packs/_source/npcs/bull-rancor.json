@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Gargantuan Beast 12</p>"
+    "notes": "<p>Gargantuan Beast 12</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 16 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Bull Rancor",

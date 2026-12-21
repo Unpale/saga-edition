@@ -79,7 +79,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Yuuzhan Vong Nonheroic 6/Noble 1/Shaper 6</p><ul><li>Carries: Shaper Hand</li><li>Carries: Villip</li></ul>"
+    "notes": "<p>Medium Yuuzhan Vong Nonheroic 6/Noble 1/Shaper 6</p><ul><li>Carries: Shaper Hand</li><li>Carries: Villip</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +13 here, +18 printed</li><li>Persuasion: +12 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Yuuzhan Vong Shaper",

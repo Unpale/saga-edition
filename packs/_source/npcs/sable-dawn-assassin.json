@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Soldier 4/Scoundrel 3/Assassin 2</p><p>Dark Side Score 9</p>"
+    "notes": "<p>Medium Human Soldier 4/Scoundrel 3/Assassin 2</p><p>Dark Side Score 9</p><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Rifle: +11 here, +10 printed</li><li>Blaster Pistol: +11 here, +10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Sable Dawn Assassin",

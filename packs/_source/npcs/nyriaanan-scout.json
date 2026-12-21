@@ -86,7 +86,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Near-Human (Nyriaanan) Scout 3</p><ul><li>Carries: Machete</li><li>Carries: Native Garb</li></ul>"
+    "notes": "<p>Medium Near-Human (Nyriaanan) Scout 3</p><ul><li>Carries: Machete</li><li>Carries: Native Garb</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Sporting Blaster Rifle: +4 here, +3 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Nyriaanan Scout",

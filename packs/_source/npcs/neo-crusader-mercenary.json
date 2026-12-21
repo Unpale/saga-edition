@@ -75,7 +75,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Zabrak Nonheroic 4/Soldier 2</p><p>Speed: 8 Squares (Jet Pack)</p><p>Dark Side Score 2</p>"
+    "notes": "<p>Medium Zabrak Nonheroic 4/Soldier 2</p><p>Speed: 8 Squares (Jet Pack)</p><p>Dark Side Score 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Rifle: +7 here, +8 printed</li><li>Frag Grenade: +6 here, +7 printed</li><li>Initiative: -1 here, +6 printed</li><li>Mechanics: +9 here, +7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Neo-Crusader Mercenary",

@@ -73,7 +73,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p><ul><li>Carries: Fire-Resistant Clone Trooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p><ul><li>Carries: Fire-Resistant Clone Trooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Pistol: +9 here, +8 printed</li><li>Fortitude: 21 here, 20 printed</li><li>Initiative: +1 here, +10 printed</li><li>Pilot: +11 here, +10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Clone Blaze Trooper",

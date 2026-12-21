@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Colossal Subterranean Beast 16</p>"
+    "notes": "<p>Colossal Subterranean Beast 16</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 24 here, 40 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 9 here, 25 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Wyrm",

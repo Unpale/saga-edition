@@ -104,7 +104,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Soldier 5/Scout 1</p><p>Speed: 4 Squares (Jet Pack (Mandalorian Battle Armor))</p><p>Dark Side Score 2</p><ul><li>Carries: Light Energy Shields</li><li>Carries: Repeating Blaster Carbine (Selective Fire; Stripped Stun Setting; Extra Power Source (2), Targeting Scope (Standard)) with Vibrobayonet and Halo Lamp</li><li>Carries: Baldric</li><li>Carries: Sheath</li><li>Carries: Basilisk War Droid</li></ul>"
+    "notes": "<p>Medium Human Soldier 5/Scout 1</p><p>Speed: 4 Squares (Jet Pack (Mandalorian Battle Armor))</p><p>Dark Side Score 2</p><ul><li>Carries: Light Energy Shields</li><li>Carries: Repeating Blaster Carbine (Selective Fire; Stripped Stun Setting; Extra Power Source (2), Targeting Scope (Standard)) with Vibrobayonet and Halo Lamp</li><li>Carries: Baldric</li><li>Carries: Sheath</li><li>Carries: Basilisk War Droid</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 22 here, 23 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Neo-Crusader Clan Warrior",

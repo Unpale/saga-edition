@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Jedi 7/Jedi Knight 5/Jedi Master 3</p><ul><li>Carries: Jedi Robes</li></ul>"
+    "notes": "<p>Medium Jedi 7/Jedi Knight 5/Jedi Master 3</p><ul><li>Carries: Jedi Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Knowledge (Physical Sciences): +20 here, +15 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Jedi Sage Master",

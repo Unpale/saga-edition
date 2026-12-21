@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Huge Aquatic Beast 13</p>"
+    "notes": "<p>Huge Aquatic Beast 13</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 15 here, 28 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 11 here, 22 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Initiative: +11 here, +12 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Beck-tori",

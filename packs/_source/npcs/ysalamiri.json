@@ -73,7 +73,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Tiny Beast 1</p>"
+    "notes": "<p>Tiny Beast 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Bite: -4 here, -3 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Ysalamiri",

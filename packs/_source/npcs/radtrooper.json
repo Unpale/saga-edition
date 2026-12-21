@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 2</p><p>Dark Side Score 5</p><ul><li>Carries: Radtrooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 2</p><p>Dark Side Score 5</p><ul><li>Carries: Radtrooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 17 here, 19 printed</li><li>Will: 12 here, 14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Radtrooper",

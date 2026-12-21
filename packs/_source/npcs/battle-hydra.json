@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Airborne Beast 9</p><ul><li>Attack: Sting +12 (2-Square Reach) (1d6+7) plus Poison</li></ul>"
+    "notes": "<p>Large Airborne Beast 9</p><ul><li>Attack: Sting +12 (2-Square Reach) (1d6+7) plus Poison</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Bite: +13 here, +12 printed</li><li>Claws: +13 here, +12 printed</li><li>Fortitude: 13 here, 22 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 10 here, 19 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Initiative: +16 here, +15 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Battle Hydra",

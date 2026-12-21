@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 6/Soldier 5</p>"
+    "notes": "<p>Medium Nonheroic 6/Soldier 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 19 here, 18 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Elite Espo Trooper",

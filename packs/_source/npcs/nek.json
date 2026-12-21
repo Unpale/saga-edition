@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Beast 6</p><ul><li>Carries: Cybernetic Armor</li></ul>"
+    "notes": "<p>Medium Beast 6</p><ul><li>Carries: Cybernetic Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 19 here, 15 printed</li><li>Fortitude: 18 here, 17 printed</li><li>Will: 11 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Nek",

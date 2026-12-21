@@ -68,7 +68,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Human (Modified) Nonheroic 6</p><p>Dark Side Score 6</p>"
+    "notes": "<p>Large Human (Modified) Nonheroic 6</p><p>Dark Side Score 6</p><p><strong>Differences from the printed block</strong></p><ul><li>Vibro-Axe: +9 here, +8 printed</li><li>Reflex: 21 here, 20 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Imperial Sentinel",

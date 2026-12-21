@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p>"
+    "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 17 printed</li><li>Fortitude: 16 here, 18 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Imperial Agent",

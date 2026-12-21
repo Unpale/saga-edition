@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Noble 1</p><ul><li>Carries: Officer's Uniform</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Noble 1</p><ul><li>Carries: Officer's Uniform</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Pistol: +5 here, +6 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Clone Naval Officer",

@@ -75,7 +75,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4/Scout 2</p><p>Dark Side Score 2</p><ul><li>Carries: Shadow Trooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 4/Scout 2</p><p>Dark Side Score 2</p><ul><li>Carries: Shadow Trooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +9 here, +7 printed</li><li>Stealth: +9 here, +11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Shadow Trooper",

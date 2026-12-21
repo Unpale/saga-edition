@@ -83,7 +83,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Jedi 4/Scoundrel 2</p><p>Dark Side Score 14</p><p>Special actions: Stealth Field Generator</p><ul><li>Carries: Infra-Goggles</li><li>Carries: Sith Mask</li></ul>"
+    "notes": "<p>Medium Human Jedi 4/Scoundrel 2</p><p>Dark Side Score 14</p><p>Special actions: Stealth Field Generator</p><ul><li>Carries: Infra-Goggles</li><li>Carries: Sith Mask</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Force Pike: +5 here, +8 printed</li><li>Reflex: 22 here, 21 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Assassin",

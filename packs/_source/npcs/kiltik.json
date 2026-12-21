@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Huge Beast 14</p>"
+    "notes": "<p>Huge Beast 14</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 34 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 11 here, 25 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "Kiltik",

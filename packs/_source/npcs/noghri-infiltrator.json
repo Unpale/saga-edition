@@ -76,7 +76,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Small Noghri Scout 3/Soldier 4/Infiltrator 4</p><p>Dark Side Score 8</p><ul><li>Carries: Primitive Clothing</li></ul>"
+    "notes": "<p>Small Noghri Scout 3/Soldier 4/Infiltrator 4</p><p>Dark Side Score 8</p><ul><li>Carries: Primitive Clothing</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 31 here, 30 printed</li><li>Stealth: +18 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Noghri Infiltrator",

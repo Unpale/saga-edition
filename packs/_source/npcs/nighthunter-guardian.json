@@ -72,7 +72,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Beast 6</p><p>Dark Side Score 17</p>"
+    "notes": "<p>Medium Beast 6</p><p>Dark Side Score 17</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 14 here, 19 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 13 here, 18 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "Nighthunter Guardian",

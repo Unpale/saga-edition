@@ -67,7 +67,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 4</p><p>Speed: 6 Squares (4 Squares in Heavy Battle Armor with Helmet Package)</p><p>Dark Side Score 8</p>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 4</p><p>Speed: 6 Squares (4 Squares in Heavy Battle Armor with Helmet Package)</p><p>Dark Side Score 8</p><p><strong>Differences from the printed block</strong></p><ul><li>Vibroblade: +6 here, +11 printed — used without proficiency, which the block leaves out</li><li>Perception: +12 here, +10 printed</li><li>Persuasion: +9 here, +6 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Imperial Dungeoneer",

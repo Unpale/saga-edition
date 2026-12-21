@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Trandoshan Soldier 7/Elite Trooper 3</p><p>Dark Side Score 10</p>"
+    "notes": "<p>Medium Trandoshan Soldier 7/Elite Trooper 3</p><p>Dark Side Score 10</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 27 here, 22 printed</li><li>Will: 21 here, 20 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Trandoshan Berserker",

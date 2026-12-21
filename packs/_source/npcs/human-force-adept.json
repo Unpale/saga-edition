@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scout 3</p><ul><li>Carries: Basic Clothing</li></ul>"
+    "notes": "<p>Medium Human Scout 3</p><ul><li>Carries: Basic Clothing</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Will: 14 here, 15 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Human Force Adept",

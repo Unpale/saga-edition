@@ -74,7 +74,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Scout 3/Soldier 2</p><p>Dark Side Score 5</p><ul><li>Carries: EVO Trooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Scout 3/Soldier 2</p><p>Dark Side Score 5</p><ul><li>Carries: EVO Trooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Rifle: +10 here, +9 printed</li><li>Flechette Launcher: +10 here, +9 printed</li><li>Perception: +12 here, +10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "EVO Trooper",

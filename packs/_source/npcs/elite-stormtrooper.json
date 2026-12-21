@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 12/Soldier 2</p><p>Dark Side Score 5</p>"
+    "notes": "<p>Medium Human Nonheroic 12/Soldier 2</p><p>Dark Side Score 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 16 here, 14 printed</li><li>Will: 12 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Elite Stormtrooper",

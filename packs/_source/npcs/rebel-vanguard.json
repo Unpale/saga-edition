@@ -67,7 +67,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3</p><ul><li>Carries: HX2 Antipersonnel Mine</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3</p><ul><li>Carries: HX2 Antipersonnel Mine</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Endurance: -3 here, +7 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "Rebel Vanguard",

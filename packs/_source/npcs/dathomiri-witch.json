@@ -93,7 +93,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scout 7/Force Adept 3</p><ul><li>Carries: Force Talisman</li><li>Carries: Dathomiri Rancor Companion</li></ul>"
+    "notes": "<p>Medium Human Scout 7/Force Adept 3</p><ul><li>Carries: Force Talisman</li><li>Carries: Dathomiri Rancor Companion</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Spear: +6 here, +8 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Dathomiri Witch",

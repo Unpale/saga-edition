@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 7/Ace Pilot 7</p><ul><li>Carries: Astromech Droid</li><li>Carries: Starfighter</li></ul>"
+    "notes": "<p>Medium Scoundrel 7/Ace Pilot 7</p><ul><li>Carries: Astromech Droid</li><li>Carries: Starfighter</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Pistol: +13 here, +10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Ace Starfighter Pilot",

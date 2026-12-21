@@ -72,7 +72,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 9/Soldier 6/Elite Trooper 5</p><p>Dark Side Score 12</p><ul><li>Carries: Military Guard Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 9/Soldier 6/Elite Trooper 5</p><p>Dark Side Score 12</p><ul><li>Carries: Military Guard Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 32 here, 31 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Military Guard",

@@ -78,7 +78,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Huge Beast 10</p>"
+    "notes": "<p>Huge Beast 10</p><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +19 here, +16 printed</li><li>Survival: +14 here, +11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Watch-Beast",

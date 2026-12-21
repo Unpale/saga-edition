@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Gargantuan Beast 9</p><p>Dark Side Score 12</p>"
+    "notes": "<p>Gargantuan Beast 9</p><p>Dark Side Score 12</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 22 here, 30 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 11 here, 19 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "K'kayeh Dreambeast",

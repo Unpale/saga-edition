@@ -69,7 +69,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Huge Beast 8</p><ul><li>Attack: Tail Slap +16 (2-Square Reach) (2d6+10, See Below)</li><li>Attack: Tail Slap +11* (2-Square Reach) (2d6+20, See Below)</li></ul>"
+    "notes": "<p>Huge Beast 8</p><ul><li>Attack: Tail Slap +16 (2-Square Reach) (2d6+10, See Below)</li><li>Attack: Tail Slap +11* (2-Square Reach) (2d6+20, See Below)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +8 here, +4 printed</li><li>Perception: +8 here, +4 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Horax",

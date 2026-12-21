@@ -855,11 +855,54 @@
 
 /* ---------- Notes ---------- */
 
+.saga.sheet .bio-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 14px;
+  margin-bottom: 6px;
+}
+
+.saga.sheet .bio-details label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--saga-dim);
+}
+
+.saga.sheet .bio-details input { width: 100%; }
+
+/* Someone allowed a limited view: the picture, the name, what anyone may know and the description. */
+.saga.sheet.limited .window-content { overflow-y: auto; container-type: inline-size; }
+.saga-limited { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 18px; padding: 16px 18px 18px; }
+.saga-limited .dossier-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@container (max-width: 520px) { .saga-limited { grid-template-columns: 1fr; } }
+.saga-limited .dossier-portrait { --bracket: var(--saga-edge); position: relative; display: block; width: 100%; height: 340px; padding: 0; margin: 0;
+  border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-well); cursor: zoom-in; overflow: hidden;
+  background: linear-gradient(var(--bracket), var(--bracket)) top left / 12px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 12px no-repeat,
+    linear-gradient(var(--bracket), var(--bracket)) bottom right / 12px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 12px no-repeat, var(--saga-well); background-origin: border-box; }
+.saga-limited .dossier-portrait:hover, .saga-limited .dossier-portrait:focus-visible { --bracket: var(--saga-amber); outline: none; }
+.saga-limited .dossier-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; padding: 6px; }
+.saga-limited .dossier-name { display: flex; flex-direction: column; gap: 4px; }
+.saga-limited .dossier-name h2 { margin: 0; padding: 0 0 7px; border: 0; font-family: var(--saga-display); font-size: 22px; letter-spacing: 0.04em; color: var(--saga-text);
+  background: linear-gradient(var(--saga-amber), var(--saga-amber)) left bottom / 36px 2px no-repeat; }
+.saga-limited .dossier-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0 14px; margin: 0; }
+.saga-limited .dossier-details div { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-bottom: 1px solid var(--saga-line); }
+.saga-limited .dossier-details dd { margin: 0; font-size: 13px; color: var(--saga-text); }
+.saga-limited .block-head { margin-top: 2px; }
+.saga-limited .dossier-text { max-height: 360px; overflow-y: auto; padding: 10px 12px; border: 1px solid var(--saga-line); background: var(--saga-well); color: var(--saga-text); font-size: 13px; line-height: 1.5; }
+.saga-limited .dossier-text > :first-child { margin-top: 0; } .saga-limited .dossier-text > :last-child { margin-bottom: 0; }
+
 .saga.sheet .editor-well {
   border: 1px solid var(--saga-line);
   border-radius: 3px;
   background: var(--saga-well);
 }
+
+/* A text grows with what is written in it; the tab scrolls, not the box. */
+.saga.sheet .editor-well { flex: none; }
+.saga.sheet .editor-well prose-mirror, .saga.sheet .editor-well prose-mirror .editor-content { height: auto; overflow: visible; }
+.saga.sheet .editor-well prose-mirror .editor-content { position: static; }
 
 .saga.sheet .editor-well prose-mirror {
   min-height: 170px;

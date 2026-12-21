@@ -34,6 +34,4 @@
   <div class="npc-known">{{#each rows}}<span class="chip" data-item-id="{{id}}"><a data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}">{{name}}</a>{{#if hasLevels}}<input type="number" min="0" max="20" step="1" value="{{levels}}" data-class-levels {{#if locked}}disabled data-tooltip="{{localize 'SAGA.Npc.levelsLocked'}}"{{else}}data-tooltip="{{localize 'SAGA.Npc.levels'}}"{{/if}} aria-label="{{localize 'SAGA.Npc.levels'}}">{{/if}}<a class="remove" data-action="deleteItem" aria-label="{{localize 'COMMON.Delete'}} {{name}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a></span>{{/each}}{{#unless rows.length}}<span class="empty">{{localize "SAGA.Npc.none"}}</span>{{/unless}}</div>
   {{/each}}
 
-  <div class="block-head"><h3>{{localize "SAGA.Notes.title"}}</h3></div>
-  <div class="editor-well">{{formInput notes.field name="system.notes" value=notes.value enriched=notes.enriched toggled=true}}</div>
 </section>

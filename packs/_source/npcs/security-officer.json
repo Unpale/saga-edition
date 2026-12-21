@@ -72,7 +72,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4</p>"
+    "notes": "<p>Medium Human Nonheroic 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 15 here, 14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Security Officer",

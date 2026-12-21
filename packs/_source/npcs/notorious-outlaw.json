@@ -95,7 +95,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Scoundrel 3/Scout 4/Gunslinger 1</p><p>Dark Side Score 4</p>"
+    "notes": "<p>Medium Human Scoundrel 3/Scout 4/Gunslinger 1</p><p>Dark Side Score 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 21 printed</li><li>Acrobatics: +12 here, +11 printed</li><li>Deception: +9 here, +8 printed</li><li>Initiative: +12 here, +11 printed</li><li>Gather Information: +9 here, +8 printed</li><li>Knowledge (Galactic Lore): +11 here, +10 printed</li><li>Perception: +8 here, +7 printed</li><li>Stealth: +12 here, +11 printed</li><li>Survival: +8 here, +7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Notorious Outlaw",

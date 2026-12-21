@@ -77,7 +77,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Large Desert (Pack) Beast 3</p>"
+    "notes": "<p>Large Desert (Pack) Beast 3</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 16 here, 12 printed</li><li>Endurance: +12 here, +8 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Womp Rat Pack",

@@ -67,7 +67,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Huge Beast 8</p><p>Species traits: Trample</p>"
+    "notes": "<p>Huge Beast 8</p><p>Species traits: Trample</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 16 here, 24 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 10 here, 18 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Warbird",

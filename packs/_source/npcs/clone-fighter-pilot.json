@@ -83,7 +83,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Scoundrel 2/Ace Pilot 2</p>"
+    "notes": "<p>Medium Human Nonheroic 6/Scoundrel 2/Ace Pilot 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 21 here, 23 printed</li><li>Fortitude: 18 here, 16 printed</li><li>Perception: +13 here, +15 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Clone Fighter Pilot",

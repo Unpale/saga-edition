@@ -647,6 +647,9 @@ SAGA.looseGrip = -2;
 /** What a ranged weapon is when swung with Gun Club: a club. */
 SAGA.club = { damage: "1d6", group: "Simple Weapons" };
 /** Weapon groups that proficiency in another includes (lowercase). */
+// What a character sheet's biography asks, in order: short answers anyone looking at the character may know.
+SAGA.bioDetails = ["age", "gender", "height", "weight", "eyes", "hair", "skin", "homeworld"];
+
 SAGA.proficiencyIncludes = { "simple weapons": ["grenades", "simple weapons (melee)", "simple weapons (ranged)"], "heavy weapons": ["vehicle weapons"] };
 
 /** Who a talent's tree is open to, besides the classes that list it. */

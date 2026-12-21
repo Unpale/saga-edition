@@ -57,6 +57,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
+      showPortrait: SagaActorSheet.#showPortrait,
       rollSkill: SagaActorSheet.#rollSkill,
       skillUses: SagaActorSheet.#skillUses,
       rollAbility: SagaActorSheet.#rollAbility,
@@ -194,6 +195,28 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
   };
 
+  /** Someone allowed only a limited view sees a smaller window: the picture, the name and the description. */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+    if ( options.document?.limited ) {
+      options.position = { ...options.position, width: 720, height: "auto" };
+      options.classes = [...options.classes, "limited"];
+    }
+    return options;
+  }
+
+  /** @override */
+  _configureRenderParts(options) {
+    if ( this.actor.limited ) return { limited: { template: part("limited") } };
+    return super._configureRenderParts(options);
+  }
+
+  /** The picture, full size. */
+  static #showPortrait() {
+    const ImagePopout = foundry.applications.apps.ImagePopout;
+    return new ImagePopout({ src: this.actor.img, uuid: this.actor.uuid, window: { title: this.actor.name } }).render({ force: true });
+  }
+
   /** Items whose description is opened inline. Kept per sheet, not saved. */
   #expanded = new Set();
 
@@ -230,6 +253,11 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const context = await super._prepareContext(options);
     const actor = this.actor;
     const system = actor.system;
+    if ( actor.limited ) {
+      const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.biography ?? "", { relativeTo: actor, secrets: false });
+      const shownDetails = SAGA.bioDetails.map(key => ({ label: `SAGA.Bio.${key}`, value: (system.details?.[key] ?? "").trim() })).filter(d => d.value);
+      return Object.assign(context, { actor, description: description.trim(), shownDetails, species: system.speciesName ?? "" });
+    }
     const rows = await this.#prepareItems();
 
     Object.assign(context, { actor, system, editable: this.isEditable, isGM: game.user.isGM });
@@ -570,6 +598,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.biography = {
       field: system.schema.fields.biography, value: system.biography, enriched: await enrich(system.biography)
     };
+    context.bioDetails = SAGA.bioDetails.map(key => ({ key, label: `SAGA.Bio.${key}`, value: system.details?.[key] ?? "" }));
     return context;
   }
 
@@ -583,6 +612,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    if ( this.actor.limited ) return;
     // A right-click on gear offers to sell it (once for the window: it stays across renders).
     if ( this.isEditable && !this.element.dataset.sagaSell ) { this.element.dataset.sagaSell = "1"; (await import("../selling.mjs")).sellMenu(this); }
     this.element.querySelector("[data-open-shop]")?.addEventListener("click", async () => (await import("../shop-window.mjs")).openMarket({ actor: this.actor }));

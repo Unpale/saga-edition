@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scoundrel 7</p><ul><li>Carries: Space Transport</li><li>Carries: Various Personal Belongings</li></ul>"
+    "notes": "<p>Medium Human Scoundrel 7</p><ul><li>Carries: Space Transport</li><li>Carries: Various Personal Belongings</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 23 here, 21 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Space Transport Pilot",

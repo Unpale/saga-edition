@@ -1328,6 +1328,13 @@ talents, feats, classes, droid, starship, destiny, notes, settings. To add a tab
 Buttons use `data-action` names mapped to private static methods in `DEFAULT_OPTIONS.actions`. Rows of
 owned items share `templates/actor/item-row.hbs`.
 
+The notes tab (labelled Biography) has the short answers of `system.details` (`SAGA.bioDetails`: age, gender,
+height, weight, eyes, hair, skin, homeworld), the description (`system.biography`) and the notes. The NPC sheet has
+a Notes tab of its own with the notes and the description; a ready-made NPC's notes end with the differences from
+its printed block where the block is the one in error. Someone with Limited permission on an actor (sees it, does
+not observe it) gets `templates/actor/limited.hbs` alone, from `_configureRenderParts`: the picture (pressed, shown
+full size), the name, species, the filled-in details and the description; never the notes.
+
 ### Item sheet (`sheets/item-sheet.mjs`, `templates/item-sheet.hbs`)
 
 Opens on a **display** of the item (tiles, chips, prose, facts, history). The cog switches to editing,

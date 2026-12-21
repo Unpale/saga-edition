@@ -70,7 +70,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Small Ugnaught Nonheroic 6</p><p>Special actions: Mechanical Savant</p><ul><li>Species not in the compendium: Ugnaught</li><li>Carries: Hydrospanner</li><li>Carries: Work Coveralls</li></ul>"
+    "notes": "<p>Small Ugnaught Nonheroic 6</p><p>Special actions: Mechanical Savant</p><ul><li>Species not in the compendium: Ugnaught</li><li>Carries: Hydrospanner</li><li>Carries: Work Coveralls</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Mechanics: +14 here, +15 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Ugnaught Worker",

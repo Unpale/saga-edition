@@ -74,7 +74,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Aquatic Beast 9</p><p>Dark Side Score 14</p><ul><li>Attack: Prehensile Tongue +14 (2-Square Reach) (Grapple +19)</li></ul>"
+    "notes": "<p>Large Aquatic Beast 9</p><p>Dark Side Score 14</p><ul><li>Attack: Prehensile Tongue +14 (2-Square Reach) (Grapple +19)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 17 here, 22 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Dark Lizard Alpha",

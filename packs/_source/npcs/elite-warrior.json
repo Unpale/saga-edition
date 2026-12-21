@@ -73,7 +73,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 3/Soldier 8/Elite Trooper 5</p>"
+    "notes": "<p>Medium Nonheroic 3/Soldier 8/Elite Trooper 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Combat Gloves: +19 here, +18 printed</li><li>Gun Club: +19 here, +18 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Elite Warrior",

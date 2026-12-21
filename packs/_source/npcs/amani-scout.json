@@ -82,7 +82,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Amani Scout 3</p><p>Speed: Acceleration</p><p>Dark Side Score 2</p>"
+    "notes": "<p>Medium Amani Scout 3</p><p>Speed: Acceleration</p><p>Dark Side Score 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Spear: +6 here, +3 printed</li><li>Fortitude: 17 here, 16 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Amani Scout",

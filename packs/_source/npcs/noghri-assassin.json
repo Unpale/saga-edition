@@ -73,7 +73,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Small Noghri Soldier 3/Scoundrel 3/Scout 1</p><p>Dark Side Score 2</p><ul><li>Carries: Dark Clothing</li></ul>"
+    "notes": "<p>Small Noghri Soldier 3/Scoundrel 3/Scout 1</p><p>Dark Side Score 2</p><ul><li>Carries: Dark Clothing</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Will: 20 here, 19 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Noghri Assassin",

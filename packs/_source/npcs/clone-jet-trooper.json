@@ -72,7 +72,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 2</p><p>Speed: 6 Squares (Jet Pack)</p><ul><li>Carries: Clone Trooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 2</p><p>Speed: 6 Squares (Jet Pack)</p><ul><li>Carries: Clone Trooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +1 here, +11 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "Clone Jet Trooper",

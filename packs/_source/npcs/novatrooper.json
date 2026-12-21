@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 9</p><p>Dark Side Score 2</p><ul><li>Carries: Reinforced Stormtrooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 9</p><p>Dark Side Score 2</p><ul><li>Carries: Reinforced Stormtrooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Rifle: +8 here, +7 printed</li><li>Reflex: 17 here, 18 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Novatrooper",

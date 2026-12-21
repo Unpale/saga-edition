@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 9/Soldier 3</p><ul><li>Carries: Cobbled-Together Armor</li><li>Carries: Tattered Clothes</li></ul>"
+    "notes": "<p>Medium Nonheroic 9/Soldier 3</p><ul><li>Carries: Cobbled-Together Armor</li><li>Carries: Tattered Clothes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Spear: +13 here, +12 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Believer Zealot",

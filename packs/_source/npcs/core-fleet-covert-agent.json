@@ -85,7 +85,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scoundrel 2/Scout 3</p><p>Special actions: Tracless Tampering</p><ul><li>Talent not in the compendium: Tracless Tampering</li><li>Carries: Holorecorder</li><li>Carries: Forged ID Ships and Badges</li></ul>"
+    "notes": "<p>Medium Human Scoundrel 2/Scout 3</p><p>Special actions: Tracless Tampering</p><ul><li>Talent not in the compendium: Tracless Tampering</li><li>Carries: Holorecorder</li><li>Carries: Forged ID Ships and Badges</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Deception: +10 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Core Fleet Covert Agent",

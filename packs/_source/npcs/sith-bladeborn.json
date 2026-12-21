@@ -82,7 +82,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Jedi 4/Scoundrel 4/Melee Duelist 2</p><p>Dark Side Score 14</p><p>Special actions: Stealth Field Generator</p><ul><li>Carries: Sith Tremor Sword</li><li>Carries: Infra-Goggles</li><li>Carries: Sith Mask</li></ul>"
+    "notes": "<p>Medium Human Jedi 4/Scoundrel 4/Melee Duelist 2</p><p>Dark Side Score 14</p><p>Special actions: Stealth Field Generator</p><ul><li>Carries: Sith Tremor Sword</li><li>Carries: Infra-Goggles</li><li>Carries: Sith Mask</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 29 here, 28 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Bladeborn",

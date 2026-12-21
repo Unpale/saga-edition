@@ -78,7 +78,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Huge Airborne Beast 3</p>"
+    "notes": "<p>Huge Airborne Beast 3</p><p><strong>Differences from the printed block</strong></p><ul><li>Climb: +13 here, +12 printed</li><li>Initiative: +9 here, +8 printed</li><li>Survival: +8 here, +7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Dactillion",

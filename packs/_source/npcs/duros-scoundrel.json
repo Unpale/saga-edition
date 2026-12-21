@@ -72,7 +72,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Duros Nonheroic 3/Scoundrel 2</p><ul><li>Carries: Space Transport</li></ul>"
+    "notes": "<p>Medium Duros Nonheroic 3/Scoundrel 2</p><ul><li>Carries: Space Transport</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Pistol: +3 here, +4 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Duros Scoundrel",

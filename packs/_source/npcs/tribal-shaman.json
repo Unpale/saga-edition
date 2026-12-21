@@ -83,7 +83,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Noble 5/Scout 2/Force Adept 2</p>"
+    "notes": "<p>Medium Noble 5/Scout 2/Force Adept 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Knife: +5 here, +4 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Tribal Shaman",

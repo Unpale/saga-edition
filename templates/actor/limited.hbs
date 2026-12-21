@@ -1,0 +1,18 @@
+<div class="saga-limited">
+  <a class="dossier-portrait" role="button" tabindex="0" data-action="showPortrait" data-tooltip="{{localize 'SAGA.Bio.enlarge'}}" aria-label="{{localize 'SAGA.Bio.enlarge'}}">
+    <img src="{{actor.img}}" alt="{{actor.name}}">
+  </a>
+  <div class="dossier-body">
+    <div class="dossier-name">
+      <h2>{{actor.name}}</h2>
+      {{#if species}}<span class="eyebrow">{{species}}</span>{{/if}}
+    </div>
+    {{#if shownDetails.length}}
+    <dl class="dossier-details">{{#each shownDetails}}<div><dt class="eyebrow">{{localize label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
+    {{/if}}
+    {{#if description}}
+    <div class="block-head"><h3>{{localize "SAGA.Bio.description"}}</h3></div>
+    <div class="dossier-text">{{{description}}}</div>
+    {{/if}}
+  </div>
+</div>

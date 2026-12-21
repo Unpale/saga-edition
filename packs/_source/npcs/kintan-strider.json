@@ -74,7 +74,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Large Beast 6</p><ul><li>Carries: Tree Branch</li></ul>"
+    "notes": "<p>Large Beast 6</p><ul><li>Carries: Tree Branch</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Endurance: +14 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Kintan Strider",

@@ -144,6 +144,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
         })])
       )),
       biography: new f.HTMLField(),
+      // What anyone can see of the character: shown with the picture to those allowed only that much.
+      details: new f.SchemaField(Object.fromEntries(SAGA.bioDetails.map(key => [key, new f.StringField({ required: true, blank: true, initial: "" })]))),
       notes: new f.HTMLField()
     };
   }

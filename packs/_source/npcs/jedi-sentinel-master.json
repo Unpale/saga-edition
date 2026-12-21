@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Jedi 7/Jedi Knight 5/Jedi Master 4</p><ul><li>Carries: Jedi Robes</li></ul>"
+    "notes": "<p>Medium Jedi 7/Jedi Knight 5/Jedi Master 4</p><ul><li>Carries: Jedi Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 36 here, 31 printed</li><li>Fortitude: 35 here, 30 printed</li><li>Will: 38 here, 33 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Jedi Sentinel Master",

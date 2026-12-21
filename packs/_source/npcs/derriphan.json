@@ -82,7 +82,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Tiny Airborne Beast 8</p><p>Speed: 8 Squares (Hovering)</p><p>Dark Side Score 16</p><p>Species traits: Dark Baklash</p>"
+    "notes": "<p>Tiny Airborne Beast 8</p><p>Speed: 8 Squares (Hovering)</p><p>Dark Side Score 16</p><p>Species traits: Dark Baklash</p><p><strong>Differences from the printed block</strong></p><ul><li>Stealth: +23 here, +8 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Derriphan",

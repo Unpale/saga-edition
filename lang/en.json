@@ -590,7 +590,7 @@
       "droid": "Droid",
       "starship": "Starship",
       "destiny": "Destiny",
-      "notes": "Notes",
+      "notes": "Biography",
       "settings": "Sheet settings",
       "combat": "Combat",
       "more": "Skills and the rest"
@@ -6557,6 +6557,19 @@
       "countdown": "Power pack bomb ({name})",
       "setOff": "Set it off ({damage}, 2-square burst)",
       "nowGM": "{name}'s power pack bomb goes off at once."
+    },
+    "Bio": {
+      "title": "Biography",
+      "description": "Description",
+      "age": "Age",
+      "gender": "Gender",
+      "height": "Height",
+      "weight": "Weight",
+      "eyes": "Eyes",
+      "hair": "Hair",
+      "skin": "Skin",
+      "homeworld": "Homeworld",
+      "enlarge": "Show the picture full size"
     }
   }
 }

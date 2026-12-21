@@ -74,7 +74,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 3</p><ul><li>Carries: Datacards</li></ul>"
+    "notes": "<p>Medium Nonheroic 3</p><ul><li>Carries: Datacards</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 10 here, 11 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "Doctor",

@@ -69,7 +69,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Diminutive Beast 1</p>"
+    "notes": "<p>Diminutive Beast 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 20 here, 18 printed</li><li>Fortitude: 10 here, 11 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 9 here, 10 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Stealth: +30 here, +20 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Droch",

@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Subterranean (Swarm) Beast 4</p>"
+    "notes": "<p>Large Subterranean (Swarm) Beast 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 12 here, 16 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 13 here, 17 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
   },
   "prototypeToken": {
     "name": "Shyrack Swarm",

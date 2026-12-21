@@ -79,7 +79,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Massassi (Sith Abomination) Soldier 7/Force Adept 3</p><p>Dark Side Score 12</p><p>Special actions: Abominable Presence</p>"
+    "notes": "<p>Medium Massassi (Sith Abomination) Soldier 7/Force Adept 3</p><p>Dark Side Score 12</p><p>Special actions: Abominable Presence</p><p><strong>Differences from the printed block</strong></p><ul><li>Massassi Lanvarok: +9 here, +15 printed — used without proficiency, which the block leaves out</li><li>Reflex: 27 here, 24 printed</li><li>Fortitude: 27 here, 24 printed</li><li>Will: 25 here, 22 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Massassi Abomination",

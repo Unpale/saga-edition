@@ -80,7 +80,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Noble 3</p><ul><li>Carries: Imperial Missionary Uniform</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Noble 3</p><ul><li>Carries: Imperial Missionary Uniform</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Knowledge (Social Sciences): +14 here, +12 printed</li><li>Perception: +15 here, +13 printed</li><li>Persuasion: +15 here, +13 printed</li><li>Treat Injury: +10 here, +13 printed</li><li>Use Computer: +14 here, +12 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Imperial Missionary",

@@ -94,7 +94,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium (Shaped Beast Template) Beast 10</p>"
+    "notes": "<p>Medium (Shaped Beast Template) Beast 10</p><p><strong>Differences from the printed block</strong></p><ul><li>Club: +15 here, +17 printed</li><li>Fortitude: 16 here, 19 printed</li><li>Will: 12 here, 16 printed</li><li>Perception: +12 here, +13 printed</li><li>Survival: +12 here, +8 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Shaped Gundark",

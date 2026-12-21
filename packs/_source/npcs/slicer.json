@@ -87,7 +87,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 5</p><ul><li>Carries: 10 Datacards</li></ul>"
+    "notes": "<p>Medium Scoundrel 5</p><ul><li>Carries: 10 Datacards</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Gather Information: +8 here, +15 printed</li><li>Persuasion: +8 here, +9 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Slicer",

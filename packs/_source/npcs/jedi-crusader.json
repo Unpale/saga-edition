@@ -73,7 +73,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Jedi 7/Jedi Knight 4</p><p>Dark Side Score 1</p><ul><li>Carries: Jedi Robes</li></ul>"
+    "notes": "<p>Medium Human Jedi 7/Jedi Knight 4</p><p>Dark Side Score 1</p><ul><li>Carries: Jedi Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Use the Force: +12 here, +11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Jedi Crusader",

@@ -27,7 +27,8 @@ export class SagaNpcSheet extends SagaActorSheet {
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     combat: { template: part("combat"), scrollable: [""] },
     gear: { template: part("gear"), scrollable: [""] },
-    more: { template: part("more"), scrollable: [""] }
+    more: { template: part("more"), scrollable: [""] },
+    notes: { template: part("notes"), scrollable: [""] }
   };
 
   static TABS = {
@@ -37,7 +38,8 @@ export class SagaNpcSheet extends SagaActorSheet {
       tabs: [
         { id: "combat", icon: "fa-solid fa-crosshairs" },
         { id: "gear", icon: "fa-solid fa-toolbox" },
-        { id: "more", icon: "fa-solid fa-list-check" }
+        { id: "more", icon: "fa-solid fa-list-check" },
+        { id: "notes", icon: "fa-solid fa-book-open", label: "SAGA.Notes.title" }
       ]
     }
   };
@@ -53,6 +55,7 @@ export class SagaNpcSheet extends SagaActorSheet {
 
   /** @override */
   async _prepareContext(options) {
+    if ( this.actor.limited ) return super._prepareContext(options);
     const context = await super._prepareContext(options);
     const actor = this.actor, system = actor.system, rows = context.items ?? {};
     const classes = actor.itemTypes.class.map(c => ({ levels: c.system.levels ?? 0, nonheroic: !!c.system.nonheroic, beast: !!c.system.beast }));
@@ -94,6 +97,7 @@ export class SagaNpcSheet extends SagaActorSheet {
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    if ( this.actor.limited ) return;
     // A class's levels, typed on its tag.
     for ( const input of this.element.querySelectorAll("input[data-class-levels]") ) input.addEventListener("change", () => {
       const item = this.actor.items.get(input.closest("[data-item-id]")?.dataset.itemId);

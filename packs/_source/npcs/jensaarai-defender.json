@@ -68,7 +68,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Jedi 5/Soldier 3</p><p>Dark Side Score 1</p>"
+    "notes": "<p>Medium Jedi 5/Soldier 3</p><p>Dark Side Score 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 24 here, 26 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Jensaarai Defender",

@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 5/Noble 4/Ace Pilot 2</p><ul><li>Carries: Hold-Out Blaster Pistol Vibroblade</li><li>Carries: Space Transport or Capital Ship</li></ul>"
+    "notes": "<p>Medium Scoundrel 5/Noble 4/Ace Pilot 2</p><ul><li>Carries: Hold-Out Blaster Pistol Vibroblade</li><li>Carries: Space Transport or Capital Ship</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Vibroblade: +10 here, +9 printed</li><li>Blaster Pistol: +9 here, +8 printed</li><li>Hold-Out Blaster Pistol: +9 here, +8 printed</li><li>Will: 24 here, 23 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Pirate Captain",

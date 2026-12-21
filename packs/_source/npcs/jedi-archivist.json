@@ -85,7 +85,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Jedi 7/Jedi Knight 3</p><ul><li>Carries: Jedi Robes</li></ul>"
+    "notes": "<p>Medium Human Jedi 7/Jedi Knight 3</p><ul><li>Carries: Jedi Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +10 here, +13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Jedi Archivist",

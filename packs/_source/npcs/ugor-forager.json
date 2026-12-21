@@ -91,7 +91,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Ugor Scout 3</p><p>Special actions: Amorphous Nature</p><ul><li>Species not in the compendium: Ugor</li><li>Carries: Various Items of Value</li></ul>"
+    "notes": "<p>Medium Ugor Scout 3</p><p>Special actions: Amorphous Nature</p><ul><li>Species not in the compendium: Ugor</li><li>Carries: Various Items of Value</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Pistol: +2 here, +3 printed</li><li>Ion Pistol: +2 here, +3 printed</li><li>Will: 13 here, 14 printed</li><li>Perception: +6 here, +7 printed</li><li>Persuasion: +7 here, +8 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Ugor Forager",

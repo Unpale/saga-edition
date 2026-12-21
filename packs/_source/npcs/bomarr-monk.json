@@ -133,7 +133,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Large Nonheroic 6/Scout 3</p><ul><li>Carries: Videorecorder</li></ul>"
+    "notes": "<p>Large Nonheroic 6/Scout 3</p><ul><li>Carries: Videorecorder</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Climb: +19 here, +20 printed</li><li>Endurance: +9 here, +15 printed</li><li>Knowledge (Social Sciences): +13 here, +14 printed</li><li>Perception: +18 here, +19 printed</li><li>Persuasion: +13 here, +14 printed</li><li>Use the Force: +13 here, +14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "B'omarr Monk",

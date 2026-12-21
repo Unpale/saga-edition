@@ -68,7 +68,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Wookiee Soldier 3</p><p>Special actions: Rage (1/Day)</p>"
+    "notes": "<p>Medium Wookiee Soldier 3</p><p>Special actions: Rage (1/Day)</p><p><strong>Differences from the printed block</strong></p><ul><li>Frag Grenade: +4 here, +3 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Wookiee Freedom Fighter",

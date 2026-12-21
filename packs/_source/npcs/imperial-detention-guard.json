@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Soldier 1</p><p>Dark Side Score 3</p><ul><li>Carries: Baton</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Soldier 1</p><p>Dark Side Score 3</p><ul><li>Carries: Baton</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 14 here, 15 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Imperial Detention Guard",

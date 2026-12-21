@@ -82,7 +82,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Jedi 7/Jedi Knight 3</p><p>Attack options: Whirlwind Attack</p><ul><li>Carries: Syntherope</li><li>Carries: Jedi Robes</li></ul>"
+    "notes": "<p>Medium Human Jedi 7/Jedi Knight 3</p><p>Attack options: Whirlwind Attack</p><ul><li>Carries: Syntherope</li><li>Carries: Jedi Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Knowledge (Galactic Lore): +13 here, +12 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Jedi Shadow",

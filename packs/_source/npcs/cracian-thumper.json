@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Beast 4</p>"
+    "notes": "<p>Large Beast 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Claws: +6 here, +4 printed</li><li>Slam: +6 here, +4 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Cracian Thumper",

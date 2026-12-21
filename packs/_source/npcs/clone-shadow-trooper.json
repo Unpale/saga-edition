@@ -82,7 +82,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 1/Scout 3/Bounty Hunter 1</p><p>Dark Side Score 4</p><ul><li>Carries: Clone Trooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 1/Scout 3/Bounty Hunter 1</p><p>Dark Side Score 4</p><ul><li>Carries: Clone Trooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Frag Grenade: +9 here, +10 printed</li><li>Deception: +9 here, +6 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Clone Shadow Trooper",
