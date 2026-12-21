@@ -365,8 +365,8 @@ Things decided on but not built yet.
 - **Stock droid models.** A few things the statistics blocks name have no compendium entry and are listed
   in the droid's notes instead: the loose tools of a tool kit (circular saw, arc welder), some one-off
   weapons and systems, and four prestige classes that are stand-ins with only attack and defense numbers
-  (Elite Trooper, Officer, Melee Duelist, Commander). The first three are now the classes compendium's own; two
-  droids still carry the Commander stand-in, which has no class of its own. The LON-29's block gives base attack +7
+  (Elite Trooper, Officer, Melee Duelist, Commander). All four are now the classes compendium's own (Commander is
+  the Droid Commander). The LON-29's block gives base attack +7
   where the Officer's rules give +8.
 ## Vehicles
 
