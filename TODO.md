@@ -40,8 +40,8 @@ Things decided on but not built yet.
   `tools/authoring/stock-systems.cjs` applies it). Where a plural name deals a die or two more than any listed
   weapon it is read as fire-linked: an inference, and a four-gun fighter is priced as a linked pair. 26 more were given
   the price of a weapon with the same statistics under another name (`tools/authoring/stock-infer.cjs`). Left at nothing:
-  74 weapons with no such twin or twins that disagree (`tools/vehicle-systems-unpriced.md`), and hyperdrive classes and
-  shield ratings the list has none of (backup drives of class 12, 18, 16; shields of 120, 115, 130).
+  74 weapons with no such twin or twins that disagree (`tools/vehicle-systems-unpriced.md`); the GM sets
+  a price on a system's sheet where one is wanted.
 - Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.
 - The opening crawl has been run with one player, not with several on separate computers.
 - A droid working on itself sees the plain DC in the shop; the 5 more shows in the plan and on the project.
