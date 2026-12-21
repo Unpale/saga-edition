@@ -25,7 +25,10 @@
         "label": "Crucitorn stays in the suite",
         "trigger": "hurtThreshold",
         "regains": "power",
-        "regainsOnly": "Crucitorn"
+        "regainsOnly": "Crucitorn",
+        "triggerTags": [
+          "Crucitorn"
+        ]
       }
     ],
     "action": "",

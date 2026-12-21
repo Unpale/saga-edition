@@ -25,7 +25,7 @@
         ],
         "optional": true,
         "action": "swift",
-        "addsDamage": "1d6",
+        "addsDamage": "1d@die",
         "addsDescriptor": "darkSide",
         "uses": "1",
         "usesPer": "encounter"

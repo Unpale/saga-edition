@@ -14,7 +14,7 @@ eq("near miss", installMiss(15, 22), { state: "failed", bonus: 5, half: true });
 eq("all lost", installMiss(12, 22), { state: "todo", bonus: 0, half: false });
 eq("first custom", customNeed({ prior: 0, costMod: 5 }), { dc: 25, price: 25000, days: 5 });
 eq("third custom", customNeed({ prior: 2, costMod: 1 }), { dc: 35, price: 25000, days: 5 });
-eq("custom again", customNeed({ prior: 0, costMod: 1, tries: 1 }), { dc: 23, price: 7500, days: 2 });
+eq("custom again", customNeed({ prior: 0, costMod: 1, tries: 1 }), { dc: 23, price: 2500, days: 1 });
 eq("small design", designNeed(80000), { dc: 25, days: 30 });
 eq("a freighter", designNeed(350000), { dc: 27, days: 32 });
 eq("two designers", designNeed(350000, 2), { dc: 27, days: 30 });

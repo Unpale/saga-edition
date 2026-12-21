@@ -148,7 +148,9 @@ export function concealmentForTokens(from, target, { melee = false } = {}) {
   const kinds = sensed.map(sense => sense.kind);
   const eyeless = kinds.includes("sightless") || kinds.includes("forceSight");
   const distance = squaresApart(rect(from), space, grid);
-  const own = Math.max(them?.statuses?.has("totalConcealment") ? 2 : 0, them?.statuses?.has("concealed") ? 1 : 0,
+  // (Something on the one looking that says the other is concealed from them: Flash and Clear.)
+  const marked = !!me?.effects?.some(e => e.active && e.flags?.[ID]?.givesConcealment && them && (e.flags[ID].fromActor === them.uuid));
+  const own = Math.max(marked ? 1 : 0, them?.statuses?.has("totalConcealment") ? 2 : 0, them?.statuses?.has("concealed") ? 1 : 0,
     Math.min(2, them?.system.modifiers?.totals?.concealment ?? 0));
   const found = concealmentBetween({
     attacker: rect(from), target: space, grid, melee, zones: concealmentZones(scene, target.elevation ?? 0),

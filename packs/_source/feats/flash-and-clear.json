@@ -25,16 +25,9 @@
         "triggerWhen": [
           "area"
         ],
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -2,
-            "keep": "second",
-            "max": 1,
-            "versus": "source"
-          }
-        ],
-        "text": "{source} has concealment from you."
+        "modifiers": [],
+        "text": "{source} has concealment from you.",
+        "givesConcealment": true
       }
     ],
     "bonusTrainedSkills": 0,

@@ -185,7 +185,7 @@ class RecruitWindow extends foundry.applications.api.ApplicationV2 {
     if ( !p.species ) out.push(F("species"));
     else if ( p.species.system.variants?.length && !p.variant ) out.push(F("variant"));
     if ( !t ) return [...out, F("role")];
-    if ( !p.ability ) out.push(F("ability"));
+    if ( !p.ability && !p.species?.system.setScores ) out.push(F("ability"));
     if ( t.feats.some(e => (choicesIn(e).length > 1) && !p.feats[e]) ) out.push(F("feat"));
     if ( t.skillPicks && !p.skill ) out.push(F("skill"));
     if ( f.armorFeat && !p.armor ) out.push(F("armor"));
@@ -211,7 +211,7 @@ class RecruitWindow extends foundry.applications.api.ApplicationV2 {
     }
     if ( t ) {
       const o = copy(this.docs.get(t.id));
-      Object.assign(o.system, { ability: p.ability, only: "", grantedSkills: [...t.skills, ...(p.skill ? [p.skill] : [])], skillPicks: 0 });
+      Object.assign(o.system, { ability: p.species?.system.setScores ? "" : p.ability, only: "", grantedSkills: [...t.skills, ...(p.skill ? [p.skill] : [])], skillPicks: 0 });
       items.push(o);
       const tr = this.#trade();
       if ( tr ) {
@@ -283,7 +283,7 @@ class RecruitWindow extends foundry.applications.api.ApplicationV2 {
     out.push(part(F("role"), `<div class="roles">${this.templates.map(x => `<button type="button" data-act="template" data-value="${escape(x.id)}" class="role ${x.id === p.template ? "on" : ""}" aria-pressed="${x.id === p.template}"><img src="${escape(x.img)}" alt=""><strong>${escape(x.name)}</strong><ul>${gives(x).map(l => `<li>${escape(l)}</li>`).join("")}</ul></button>`).join("")}</div>`));
     if ( t ) {
       const held = new Set(this.#held({ trade: true }).map(low));
-      out.push(part(F("ability"), row(t.abilities.map(k => b("ability", k, `${escape(A(k))} <small>+${t.bonus}</small>`, p.ability === k, { off: (k === "con") && (sp?.droidDegree > 0) })).join(""))));
+      if ( !sp?.setScores ) out.push(part(F("ability"), row(t.abilities.map(k => b("ability", k, `${escape(A(k))} <small>+${t.bonus}</small>`, p.ability === k, { off: (k === "con") && (sp?.droidDegree > 0) })).join(""))));
       for ( const e of t.feats.filter(x => choicesIn(x).length > 1) ) out.push(part(F("feat"), row(choicesIn(e).map(c => b("feat", `${e}=>${c}`, escape(c), p.feats[e] === c)).join(""))));
       if ( t.skillPicks ) out.push(part(F("skill"), this.#skillSelect("skill", p.skill)));
       if ( f.armorFeat ) {

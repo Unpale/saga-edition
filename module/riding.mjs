@@ -2,8 +2,8 @@
  * Riding a creature. A rider has the uuid of their mount in a flag; the mount's token carries the rider's along, and what
  * the rider's talents do for a mount finds it here.
  *
- * Mounting and dismounting is a move action. A mount is a living creature at least one size larger than its rider, next to them,
- * and not a player's character.
+ * Mounting and dismounting is a move action. A mount is a beast on the rider's side, at least one size larger than its rider,
+ * next to them, and never a player's character.
  */
 import { SAGA } from "./config.mjs";
 import { relay } from "./relay.mjs";
@@ -11,6 +11,7 @@ import { takeAction } from "./turn.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { vehicleOf } from "./leading.mjs";
+import { kindOf } from "./templates.mjs";
 
 const ID = "saga-edition";
 const M = (key, data) => data ? game.i18n.format(`SAGA.Riding.${key}`, data) : game.i18n.localize(`SAGA.Riding.${key}`);
@@ -33,8 +34,10 @@ export function mountFor(actor, def) {
 /** The creature targeted, when it can be ridden by this one. */
 export function rideable(actor) {
   const me = tokenOf(actor), them = [...(game.user?.targets ?? [])][0]?.document, order = Object.keys(SAGA.sizes);
-  // (Never a player's own character: a mount is a beast.)
+  // (A mount is a beast: of a beast class, listed as one, or a creature of a beast's wits, as a beast follower is. Never a player's own character.)
   if ( !me || !them?.actor || (them.parent !== me.parent) || (them.actor === actor) || ["vehicle", "character"].includes(them.actor.type) ) return null;
+  const beast = (kindOf(them.actor) === "beast") || (!them.actor.system.hasDroidSystems && ((them.actor.system.abilities?.int?.value ?? 10) <= 2));
+  if ( !beast ) return null;
   if ( them.actor.system.hasDroidSystems || (order.indexOf(them.actor.system.size) <= order.indexOf(actor.system.size)) || (them.disposition !== me.disposition) ) return null;
   return (squaresApart(placeOf(me), placeOf(them), me.parent.grid.size) <= 1) ? them : null;
 }

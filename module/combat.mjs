@@ -152,7 +152,8 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
   async springTrap() {
     if ( !game.users.activeGM?.isSelf || !this.started || (this.round !== 1) || this.turn || this.surprise || this.getFlag(ID, "trapSeen") ) return;
     const all = this.combatants.contents.filter(c => c.actor);
-    if ( !all.length || all.some(c => c.initiative === null) ) return;
+    if ( !all.length || all.some(c => c.initiative === null) || this._trapLooking ) return;
+    this._trapLooking = true;
     await this.setFlag(ID, "trapSeen", true);
     for ( const c of all.filter(x => x.actor.system.rules?.has("springsTrap")) ) {
       const side = all.filter(x => x.token?.disposition === c.token?.disposition), others = all.filter(x => !side.includes(x));

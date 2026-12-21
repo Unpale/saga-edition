@@ -4,159 +4,23 @@ Things decided on but not built yet.
 
 ## Waiting on the owner
 
-Choices made where the rule text was unclear. For each: the rule, what is unclear, what the system does now, and the other choice.
-Numbered as they were put to the owner; any not changed is taken as confirmed and dropped.
+Questions where the rule text leaves something open. Each says what the system does now.
 
-### Talents, feats and general rules
+**Increased Agility and a character with no climb or swim speed.** The feat says your climb speed and swim speed go up by 2 squares.
+Most species have neither speed: they climb and swim with Climb and Swim checks, at part of their normal speed. What does the feat
+do for, say, a Human who takes it? Now: nothing for climbing and swimming. Other answers: a climb and swim speed of 2 squares, or a
+successful check moves them 2 squares further.
 
-**17. A swim or climb speed bonus for a character who has no swim or climb speed (Fast Swimmer, Increased Agility)**
-- The rule: Fast Swimmer says your swim speed goes up by 2 squares; Increased Agility says the same of climb and swim speed.
-- Example: a Human takes Fast Swimmer. Humans have no swim speed: they swim by making Swim checks, which move them at part of their normal speed.
-- Unclear: what does the feat do for that Human?
-- Now: nothing, since there is no swim speed to raise.
-- Other choices: it gives the Human a swim speed of 2 squares; or a successful Swim check moves them 2 squares further.
+**A droid system whose installation fails.** Putting a system on a droid (an arm, a processor, a tool) takes a Mechanics check. When
+the check fails, what happens? Now: nothing is lost, and trying again costs only the time again. For vehicle systems the rules say
+that missing by less than 10 lets you try again for half the cost with +5; should droid systems work the same way?
 
-### Force powers and Force talents
+**What attack a mine makes.** None of the mine entries says what attack roll a mine makes against those in its blast. Every mine now
+attacks at +10, the number the hazard rules give placed explosives. Is +10 right?
 
-**20. Force Storm (Acid Rain) (a power)**
-- The rule: a 3x3, 4x4, 5x5 or 6x6 square of acid rain within 12 squares, by the check.
-- Unclear: 4x4 and 6x6 have no middle square: where do they sit around the point chosen? (A design choice.)
-- Now: half a square down and to the right of it.
-- Other choice: the user places a corner instead, or moves the area on the map.
-
-**21. Improved Crucitorn (Force lore)**
-- The rule: if you used Crucitorn against an attack and its damage still goes past your damage threshold, Crucitorn is not spent.
-- Unclear: which threshold (raised by Crucitorn or not), and must Crucitorn have been used against that very hit?
-- Now: it comes back on any hit past your threshold, with Crucitorn's bonus counted if it was used.
-- Other choice: only when used against that exact hit, and the damage beats the raised threshold.
-
-**22. Improved Healing Boost (a Jedi Healer talent)**
-- The rule: Healing Boost makes Vital Transfer heal 1 more point per class level; Improved makes it 2.
-- Unclear: does Improved replace Healing Boost (2 in all) or add to it (3)?
-- Now: it replaces it: 2 more per class level in all.
-- Other choice: they add up to 3.
-
-**23. Krath Surge and Combustion (talents)**
-- The rule: each adds a die of damage to a damaging Force power (Combustion's is fire, and sets the target alight).
-- Unclear: what size is that die?
-- Now: a d6.
-- Other choice: the power's own damage die.
-
-**24. Flash and Clear (a feat)**
-- The rule: damaging a target with a burst or splash weapon gives you concealment against it until your next turn.
-- Unclear: everything concealment does (such as hiding with Stealth), or only worse attacks for that target?
-- Now: only that target's −2 on attacks against you.
-- Other choice: full concealment against that target, including the chance to hide.
-
-**25. On-Board System Link (a droid talent)**
-- The rule: plugged into a ship's systems, the droid reroutes power or recharges shields with two swift actions instead of three.
-- Unclear: should being plugged in be tracked? (A design choice.)
-- Now: it always counts as plugged in.
-- Other choice: a switch on the droid for plugged in or not.
-
-### Workstation (building and modifying)
-
-**26. Retrying a Starship Designer customization (a feat)**
-- The rule: a custom modification costs credits and a Mechanics check; a failed one may be tried again for "half again as much".
-- Unclear: does the retry cost 1.5 times the first price, or an extra half of it?
-- Now: 1.5 times the first try.
-- Other choice: half the first price.
-
-**27. Building a ship you designed (Starship Designer)**
-- The rule: designing takes at least 30 days and a DC 25 Mechanics check; nothing says what building the design takes.
-- Unclear: besides credits, what does building it cost?
-- Now: you pay for its frame (and the systems fitted), with no time and no check.
-- Other choice: the normal time and check for building a vehicle, or a time the GM sets.
-
-**28. Trading away part of a ship's frame for emplacement points**
-- The rule: a design can give up crew, passengers, cargo or supplies for emplacement points.
-- Unclear: a trade that is real but rounds to no points: offer it or not? (A design choice.)
-- Now: offered, showing +0.
-- Other choice: hide trades that give nothing.
-
-**29. A droid system that fails to go on (Modify Droid, Mechanics)**
-- The rule: fitting a droid system takes a Mechanics check (DC 15-25 by kind) and time; a failure is not described.
-- Unclear: is the part lost or damaged, and does trying again cost anything?
-- Now: nothing is lost; trying again costs only the time.
-- Other choice: the part is ruined and bought again, or the retry costs more.
-
-**30. Giving up cargo space or escape pods for emplacement points**
-- The rule: cargo (so many tons a point, by size) or escape pods (Colossal or larger) can become emplacement points; no time or check is given.
-- Unclear: does it take work time or a Mechanics check, like other modifications?
-- Now: instant, no time and no check.
-- Other choice: treated like fitting a system (time, check and workers).
-
-### Added content (hazards and drugs)
-
-**31. Mines without an attack bonus**
-- The rule: every mine that lists an attack bonus attacks at +10; a few list none.
-- Unclear: what does one with none use?
-- Now: +10, like the rest.
-- Other choice: the setter's Mechanics check, or the GM sets it.
-
-**32. "Favorable" and "unfavorable circumstances" (armor templates, backgrounds, feats, species traits)**
-- The rule: many things give "favorable circumstances" on a check without a number.
-- Unclear: what are they worth?
-- Now: +2 and −2.
-- Other choice: +5 and −5, or the GM's number each time.
-
-**33. Liquid Cable Trap (a hazard)**
-- The rule: dispensers in a doorway wrap whoever passes in hardening cable; its attack is +10.
-- Unclear: which defense does it attack?
-- Now: Reflex Defense.
-- Other choice: Fortitude Defense.
-
-**34. Spice (Nyriaan Spice and its comedown)**
-- The rule: a dose gives a second wind and a step up the condition track, then a Wisdom penalty for hours.
-- Unclear: can a droid (or another non-living creature) be affected?
-- Now: only the living.
-- Other choice: anyone who takes a dose.
-
-### Followers
-
-**35. A human follower's extra feature (follower templates)**
-- The rule: a human follower may take one feature from a second template; templates give an ability bonus, a defense bonus, a proficiency, a trained skill and a base attack progression.
-- Unclear: is the base attack progression one of the features a human can borrow?
-- Now: yes (the Aggressive template's full progression, for example).
-- Other choice: only the ability, defense, proficiency or skill.
-
-**36. The akk dog's ability scores (Akk Dog Master)**
-- The rule: the akk dog has set ability scores and is built with any follower template, each of which gives +2 to an ability.
-- Unclear: does the template's +2 go on top of the set scores, or are they final?
-- Now: on top.
-- Other choice: the set scores are final.
-
-**37. A follower given nothing to do in a round**
-- The rule: a follower that gets no action from its leader fights defensively.
-- Unclear: ordinary fighting defensively (+2 Reflex, +5 trained in Acrobatics, −5 on its attacks of opportunity), or total defense, since it makes no attack?
-- Now: ordinary fighting defensively.
-- Other choice: total defense.
-
-### Vehicle combat
-
-**38. Tactical Fire (ship tactics)**
-- The rule: instead of attacking, the ship lays fire over the squares round it, helping friends or hindering enemies "inside it"; some versions speak of a ship that "begins its turn" inside.
-- Unclear: how long does it last, and who does it affect: whoever is inside at any moment, or whoever was when it was laid?
-- Now: until the start of the ship's next turn, for whoever is inside at the moment; the versions about beginning a turn inside act at that turn's start.
-- Other choice: only those inside when it is laid, or only to the end of the round.
-
-**39. Attack run (a pilot action)**
-- The rule: move up to your speed straight at the target, then attack at +2, with −2 to the vehicle's Reflex Defense until the pilot's next turn.
-- Unclear: is the attack part of the same action as the move?
-- Now: move and attack together are one standard action.
-- Other choice: a full-round action, or a move action and a standard action.
-
-**40. Fast Attack Specialist (a Gunner talent)**
-- The rule: once an encounter, piloting a vehicle of Gargantuan size or smaller, make a full attack as a standard action.
-- Unclear: what is a pilot's full attack: extra attacks from Double Attack and the like, or one attack with each pilot weapon?
-- Now: a full attack with a weapon that allows more than one attack (Double Attack or the like).
-- Other choice: one attack with each weapon the pilot controls.
-
-**41. Gunner maneuvers used by a pilot (starship maneuvers)**
-- The rule: some starship maneuvers are for gunners.
-- Unclear: may a pilot use them with the weapons fired from the pilot's seat, or only someone at a gunner's station?
-- Now: the pilot can, with their own weapons.
-- Other choice: only from a gunner's station.
+**A human follower's borrowed feature.** A human follower picks one template (Aggressive, Defensive or Utility) and may borrow one
+thing from another template. Can that one thing be the other template's base attack bonus? For example, a Defensive follower that
+takes the Aggressive template's better base attack bonus. Now: yes.
 
 ## Topics the owner will explain
 

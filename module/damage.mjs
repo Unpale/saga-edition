@@ -278,6 +278,9 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   });
   // A vehicle that was hurt: its crew, and whoever hurt it, may have something to say to that.
   if ( (actor.type === "vehicle") && (r.taken > 0) ) Hooks.callAll("saga.vehicleHurt", actor, { ...r, threshold: thresholdWas, note, source, kind, types, ignoreDR, shieldLeft: shielded?.rating ?? 0 });
+  // What lasted only until its owner was next hurt has met that damage, and is over: those it was are told with it.
+  const met = (r.taken > 0) || (amount > 0) ? actor.effects.filter(e => e.flags?.["saga-edition"]?.endsWhenHurt) : [];
+  if ( met.length ) { r.met = [...new Set(met.flatMap(e => [e.name, e.flags["saga-edition"].of, e.flags["saga-edition"].from]).filter(Boolean))]; if ( actor.isOwner ) await actor.deleteEmbeddedDocuments("ActiveEffect", met.map(e => e.id)); }
   // What this sets off, for whoever dealt it and whoever took it.
   if ( r.outcome !== "immune" ) Hooks.callAll("saga.damaged", actor, r, { from, message, note: note?.id ?? "", again: !!again, types, kind });
   return note;

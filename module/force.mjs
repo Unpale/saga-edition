@@ -586,9 +586,15 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   if ( first && out.works && paid?.def?.onVehicle ) lines.push(await ontoVehicle(actor, item));
   // What its result moves, and how far.
   if ( first && out.works ) { const moved = await moveByPower(actor, item, total, used, aimed[0] ?? null); if ( moved ) once.push(moved); }
-  // The square it fills, as large as its result makes it: where that is not even with the one put down, half a square down and to the right.
-  const filled = (s.stays && area?.centre && out.works) ? (() => { const side = out.tier?.size || (2 * area.radius), g = canvas.scene.grid.size, off = ((side - (2 * area.radius)) % 2) ? g / 2 : 0;
-    return { kind: "square", radius: side / 2, centre: { x: area.centre.x + off, y: area.centre.y + off } }; })() : null;
+  // The square it fills, as large as its result makes it. Of another size than the one put down, its user places it again, on the grid.
+  let filled = null;
+  if ( s.stays && area?.centre && out.works ) {
+    const side = out.tier?.size || (2 * area.radius);
+    if ( (side !== 2 * area.radius) && canvas?.ready ) filled = await placeArea({ kind: "square", radius: side / 2, hint: P("placeFilled", { name: item.name, n: side }) });
+    // (Called off: it keeps the corner nearest the one put down.)
+    if ( !filled ) { const g = canvas.scene.grid.size, off = ((side - (2 * area.radius)) % 2) ? g / 2 : 0;
+      filled = { kind: "square", radius: side / 2, centre: { x: area.centre.x + off, y: area.centre.y + off } }; }
+  }
   // The Force Point spent on the power itself: what it buys, if the power worked, and none can now be added to the roll.
   if ( paid ) {
     // (What it buys against the attack it was set against needs that attack's roll beaten.)
@@ -648,7 +654,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   // Dice the paid option adds go into the power's own damage roll.
   const touched = aimed.some(t => (t.actor.system.darkSide ?? 0) >= 1) ? ["targetDarkSide"] : [], words = [item.name, "force power", ...(s.descriptors ?? []), ...(s.tags ?? [])].map(t => String(t).toLowerCase());
   const bears = rollModifiers(actor.system.modifiers?.reminders ?? [], ["power.damage"], "", { tags: words, when: touched }), flat = bears.bonus + (actor.system.modifiers?.totals?.["power.damage"] ?? 0);
-  const more = !out.works ? "" : [...used.map(o => o.def.addsDamage ? readyDice(o.def.addsDamage, formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: o.from.system.tree })) : ""), ...bears.extra, flat ? String(flat) : ""].filter(part => part && foundry.dice.Roll.validate(part)).join(" + ");
+  const more = !out.works ? "" : [...used.map(o => o.def.addsDamage ? readyDice(o.def.addsDamage.replace(/@die/g, plain.match(/d(\d+)/)?.[1] ?? "6"), formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: o.from.system.tree })) : ""), ...bears.extra, flat ? String(flat) : ""].filter(part => part && foundry.dice.Roll.validate(part)).join(" + ");
   const whole = used.reduce((n, o) => n * (o.def.totalTimes || 1), 1) * ((s.critDoubles && (natural === 20)) ? 2 : 1), summed = (base && more) ? `${base} + ${more}` : base;
   const dice = (summed && (whole !== 1)) ? `(${summed}) * ${whole}` : summed;
   // One line for each creature: whether it was beaten, and its share of any damage.

@@ -65,13 +65,14 @@
           {
             "target": "threshold",
             "value": 5,
-            "condition": "against damage from the attack or Force power Crucitorn reacted to",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "force"
           }
         ],
-        "atResult": 15
+        "atResult": 15,
+        "endsWhenHurt": true
       },
       {
         "label": "DC 20: threshold +10",
@@ -88,13 +89,14 @@
           {
             "target": "threshold",
             "value": 10,
-            "condition": "against damage from the attack or Force power Crucitorn reacted to",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "force"
           }
         ],
-        "atResult": 20
+        "atResult": 20,
+        "endsWhenHurt": true
       },
       {
         "label": "DC 25: threshold +15",
@@ -111,13 +113,14 @@
           {
             "target": "threshold",
             "value": 15,
-            "condition": "against damage from the attack or Force power Crucitorn reacted to",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "force"
           }
         ],
-        "atResult": 25
+        "atResult": 25,
+        "endsWhenHurt": true
       },
       {
         "label": "DC 30: threshold +20",
@@ -134,13 +137,14 @@
           {
             "target": "threshold",
             "value": 20,
-            "condition": "against damage from the attack or Force power Crucitorn reacted to",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "force"
           }
         ],
-        "atResult": 30
+        "atResult": 30,
+        "endsWhenHurt": true
       },
       {
         "label": "Force Point: threshold +5 more",
@@ -157,7 +161,7 @@
           {
             "target": "threshold",
             "value": 5,
-            "condition": "against damage from the attack or Force power Crucitorn reacted to",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": ""
@@ -165,7 +169,8 @@
         ],
         "atResult": 0,
         "endsOn": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "endsWhenHurt": true
       }
     ],
     "description": "<p>Used in reaction to an attack or Force power. You shut out pain, gaining a Force bonus to your damage threshold against the damage of that one attack or power; the size of the bonus depends on the check.</p>",

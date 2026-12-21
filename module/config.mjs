@@ -839,7 +839,7 @@ SAGA.yard = {
   droid: { locomotion: { dc: 25, hours: 8 }, processor: { dc: 20, hours: 8, skills: ["useComputer", "mechanics"] }, appendage: { dc: 20, hours: 1 }, accessory: { dc: 15, hours: 1 },
     tool: { dc: 15, hours: 0.25 }, weapon: 5, weaponDegrees: [1, 2, 3, 5], self: 5 },
   trait: { dc: 20, min: 1000, share: 10, per: 1000, ability: 2, shields: 5, speed: 0.25 },
-  custom: { cost: 5000, costEach: 10000, dc: 25, dcEach: 5, per: 5000, max: 3, retry: 1.5, bonus: 2, shields: 5, attack: 1 },
+  custom: { cost: 5000, costEach: 10000, dc: 25, dcEach: 5, per: 5000, max: 3, retry: 0.5, bonus: 2, shields: 5, attack: 1 },
   design: { days: 30, dc: 25, first: 100000, each: 100000 },
   hyperdrives: [15, 10, 8, 6, 5, 4, 3, 2, 1.5, 1, 0.75],
   frames: {

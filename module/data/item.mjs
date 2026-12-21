@@ -420,6 +420,10 @@ export const automation = () => ({
     within: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // Whom the attack, move or point it gives is for: its user, one ally pointed at, or every ally within those squares.
     grantTo: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "ally", "allies", "follower", "other"] }),
+    // Over once its owner next takes damage: what it gave counts against that damage (Crucitorn), and that damage is said to have met it.
+    endsWhenHurt: new f.BooleanField(),
+    // On whoever carries it, its source counts as concealed from them (Flash and Clear).
+    givesConcealment: new f.BooleanField(),
     // Given to a follower: only one of this species (Protective Reaction: the akk dog).
     followerSpecies: new f.StringField({ required: true, blank: true }),
     // Not for these (a power with the Light Side descriptor); only when the other creature carries an effect of this name.
@@ -749,6 +753,8 @@ export class SpeciesData extends BaseItemData {
       followersOnly: new f.BooleanField({ label: "SAGA.Species.followersOnly" }),
       // As a follower it has one thing of another follower template, in place of the bonus feat and skill it would have.
       followerTrade: new f.BooleanField({ label: "SAGA.Species.followerTrade" }),
+      // As a follower, its ability scores are set: the template's ability bonus is not added (the akk dog).
+      setScores: new f.BooleanField({ label: "SAGA.Species.setScores" }),
       // Skills that are class skills for this species whatever its classes.
       classSkills: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.skills).map(key => [key, `SAGA.Skill.${key}`])) }),
         { label: "SAGA.Species.classSkills" }),

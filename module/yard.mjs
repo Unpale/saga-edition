@@ -47,7 +47,7 @@ export function installMiss(total, dc) {
   return ((dc - total) < SAGA.yard.install.total) ? { state: "failed", bonus: SAGA.yard.install.bonus, half: true } : { state: "todo", bonus: 0, half: false };
 }
 
-/** A Starship Designer customization: the nth on its system (0 for the first), on a try after so many that failed. */
+/** A Starship Designer customization: the nth on its system (0 for the first), on a try after so many that failed (each again costs half). */
 export function customNeed({ prior = 0, costMod = 1, tries = 0 }) {
   const R = SAGA.yard.custom, price = Math.round((R.cost + R.costEach * prior) * costMod * (tries ? R.retry : 1));
   return { dc: R.dc + R.dcEach * prior - R.bonus * tries, price, days: Math.max(1, Math.ceil(price / R.per)) };
@@ -180,8 +180,8 @@ export function yardNeed(p, step, actor, crafter) {
   }
   if ( step.kind === "vfit" ) { const n = vfitNeed(p, step, actor, crafter); return { dc: n.dc, hours: Math.max(1, Math.round(n.days * day)), take10: true, shared: false }; }
   if ( step.kind === "vremove" ) { const n = installNeed({ ep: step.ep, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.ep }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
-  // Nothing says what giving up cargo or pods takes: it is done, with no check and no time counted.
-  if ( step.kind === "vgain" ) return { dc: 0, hours: 0, noCheck: true, take10: false, shared: false };
+  // Giving up cargo or pods is taking something out: half as long as fitting what it frees would take, with no check and no cost.
+  if ( step.kind === "vgain" ) { const n = installNeed({ ep: step.n ?? 0, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.n ?? 0 }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
   if ( step.kind === "trait" ) { const n = traitNeed(worthOf(actor)); return { dc: n.dc, hours: n.days * day, take10: false, shared: true }; }
   if ( step.kind === "custom" ) { const n = customNeed({ prior: customPrior(p, step, actor), costMod: costMod(actor), tries: step.tries ?? 0 }); return { dc: n.dc, hours: n.days * day, take10: true, shared: false }; }
   if ( step.kind === "design" ) {
@@ -458,6 +458,8 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       const fr = actor.getFlag(ID, "frame"), worse = fr.worse ?? {};
       const shown = (k, by) => { const d = frameData(fr.key, { [k]: by }); return (k === "crew") ? Y("trade.crewN", { n: d.crew }) : (k === "passengers") ? Y("trade.passengersN", { n: d.passengers }) : d[k]; };
       trades = `<div class="trades"><span class="lbl">${escape(Y("trade.heading"))}</span>${TRADES.map(k => `<div class="trade"><span class="what">${escape(Y(`trade.${k}`))}</span>${[0, 25, 50].map(by => { const pts = Math.floor(SAGA.yard.frames[fr.key].points * (SAGA.yard.worsen[by] ?? 0));
+        // (A trade that frees no points is not offered.)
+        if ( by && !pts ) return "";
         const open = tradeOpen(fr.key, k, by);
         return `<button type="button" class="${(Number(worse[k]) || 0) === by ? "on" : ""}" data-worse="${k}:${by}" ${open ? "" : "disabled"} ${!open ? `data-tooltip="${escape(Y("trade.cannot"))}"` : (by && !pts) ? `data-tooltip="${escape(Y("trade.nothing"))}"` : ""}>${escape(shown(k, by))}${by ? ` <small>${escape(Y("trade.points", { n: pts }))}</small>` : ""}</button>`; }).join("")}</div>`).join("")}</div>`;
     }

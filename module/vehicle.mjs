@@ -462,10 +462,10 @@ export function stationView(vehicle, station, view = vehicleView(vehicle)) {
     .map(item => { const w = weaponView(vehicle, item, view, station); return { ...w, attackText: signed(w.attack.total), blockedText: w.blocked ? V(`blocked.${w.blocked}`) : "",
       ammo: w.counted ? `${item.system.ammoLeft} / ${item.system.ammoCapacity}` : "", battery: w.guns > 1 ? w.guns : 0, unskilled: !w.proficient,
       severalText: (w.several > 1) ? ((w.shots === null) ? V("several", { n: w.several }) : V("severalLeft", { left: w.shots, n: w.several })) : "" }; });
-  // The starship maneuvers of whoever sits here. A pilot's are for craft that can dogfight; a gunner's are for any.
+  // The starship maneuvers of whoever sits here. A pilot's are for craft that can dogfight; a gunner's for a starship or an airspeeder, from a gunner's, pilot's or copilot's seat.
   const maneuvers = (crew.actor?.itemTypes?.maneuver ?? []).filter(item => {
     const who = item.system.crew || "pilot";
-    return (who === "gunner") ? ["gunner", "pilot", "copilot"].includes(station.role) : ((station.role === "pilot") && !!kind.dogfight);
+    return (who === "gunner") ? (["gunner", "pilot", "copilot"].includes(station.role) && SAGA.craftIs(vehicle, "starship")) : ((station.role === "pilot") && SAGA.craftIs(vehicle, "dogfight"));
   }).map(item => { const m = item.system, d = [...(m.descriptors ?? [])];
     const flown = flying(vehicle).some(x => x.pattern && (x.id === item.id));
     const blocked = flown ? "" : m.spent ? "spent" : (d.includes("dogfight") && !s.state.dogfight) ? "noDogfight" : (d.includes("force") && !crew.trained("useTheForce")) ? "noForce" : "";

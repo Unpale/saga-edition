@@ -45,7 +45,7 @@
       }
     ],
     "effects": [],
-    "description": "<p>A Large beast: Strength 16, Dexterity 8, Constitution 12, Intelligence 2, Wisdom 10, Charisma 8 before its follower template. Speed 6 squares, +2 natural armor bonus to Reflex Defense, and natural weapons for 1d6 slashing damage.</p>",
+    "description": "<p>A Large beast with set ability scores: Strength 16, Dexterity 8, Constitution 12, Intelligence 2, Wisdom 10, Charisma 8; its follower template adds no ability bonus. Speed 6 squares, +2 natural armor bonus to Reflex Defense, and natural weapons for 1d6 slashing damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
@@ -58,7 +58,8 @@
     ],
     "droidDegree": 0,
     "droidSystems": [],
-    "hands": 0
+    "hands": 0,
+    "setScores": true
   },
   "effects": [],
   "folder": null,

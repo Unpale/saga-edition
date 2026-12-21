@@ -738,7 +738,7 @@ export function registerTriggers() {
   Hooks.on("saga.damaged", (actor, r, { from = "", message = "", note = "", again = false } = {}) => {
     // (Dealt again after something answered it: what it sets off has had its turn.)
     if ( again ) return;
-    const data = { target: actor.uuid, dealer: from, message, note, r: { taken: r.taken, over: !!r.overThreshold, outcome: r.outcome ?? "" } };
+    const data = { target: actor.uuid, dealer: from, message, note, r: { taken: r.taken, over: !!r.overThreshold, outcome: r.outcome ?? "", met: r.met ?? [] } };
     return (game.user.isGM || !game.users.activeGM) ? settled(data) : relay("afterDamage", data);
   });
   const settled = async ({ target, dealer, message, note, r }) => {
@@ -749,7 +749,7 @@ export function registerTriggers() {
     // What a power's damage sets off is its own: one for weapons does not hear it, and the other way round.
     if ( by && power && !missed && (by !== them) ) await tell(by, them, [...((r.taken > 0) ? ["powerDamage"] : []), ...(keys.dealt.has("drop") ? ["powerDrop"] : [])], { tags, when: rows.length > 1 ? ["area"] : [], damage: r.taken, total: card.flags[ID].roll?.total ?? 0 });
     if ( by && !missed && (by !== them) && card?.flags?.[ID]?.roll?.card?.attack ) await settle(by, them, { ...eventOf(card, by, them, keys.dealt), damage: r.taken }, { note, attacker: by });
-    if ( by !== them ) await settle(them, by, { ...eventOf(card, them, by, keys.taken), tags, damage: r.taken }, { note, attacker: by });
+    if ( by !== them ) await settle(them, by, { ...eventOf(card, them, by, keys.taken), tags: [...tags, ...(r.met ?? [])], damage: r.taken }, { note, attacker: by });
     // What of the creature's its friends near may take on for it (an adjacent ally taking its damage).
     if ( (by !== them) && note ) {
       const ev = { ...eventOf(card, them, by, keys.taken), tags };

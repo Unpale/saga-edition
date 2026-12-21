@@ -1023,6 +1023,14 @@ and `followerSpecies` (a follower granted the attack must be of this species). A
 attack (and the other way round). The die that counts is the one after changes: a raised die (`minDie`) or a reroll that stands sets `natural`,
 and `offersAfter` re-offers what answers a natural 1, 19 or 20.
 
+Effect field `endsWhenHurt`: the effect counts against its owner's next damage and is then over; the names it went by come with that damage's
+"hurt" events as tags (`r.met`), so Improved Crucitorn's `triggerTags: ["Crucitorn"]` answers only the hit Crucitorn was used on. `givesConcealment`:
+whoever carries the effect sees its source (`fromActor`) as concealed (Flash and Clear); concealment.mjs reads it. In `addsDamage`, `@die` is the
+power's own damage die (Krath Surge: `1d@die`). A power that leaves a square of another size than the one put down has its user place it again.
+Species field `setScores`: as a follower, its template adds no ability bonus (the akk dog). A mount must be a beast (`kindOf`, or Intelligence 2
+or less and not a droid) on the rider's side. Spring the Trap is looked at once, when Begin is pressed if every Initiative is in, or else when the
+last one comes in. Giving up cargo or pods takes half the time fitting those points would; a customization tried again costs half.
+
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask
 and settles once both are known, again when either card changes. A hold is put by `holdOn`, which tells triggers "holds"/"pins" to the holder and
 "heldBy" to the held (tags: the kind, and the weapon it was begun with); `updateCombat` tells "holdingTurnStart" (holder, each held) and
