@@ -98,6 +98,30 @@ export function configureEffects() {
     const gone = item.parent.items.filter(i => i.flags?.[ID]?.givenBy === item.id).map(i => i.id);
     if ( gone.length ) item.parent.deleteEmbeddedDocuments("Item", gone);
   });
+  // Sight shared: whoever runs the one who put it there observes its carrier while it lasts (Foundry shows an
+  // observer what that token sees). What they had before is put back when it ends.
+  Hooks.on("createActiveEffect", async effect => {
+    const f = effect.flags?.[ID], them = effect.parent;
+    if ( !f?.sharesSight || !game.users.activeGM?.isSelf || !(them instanceof foundry.documents.Actor) ) return;
+    const from = fromUuidSync(f.fromActor), O = CONST.DOCUMENT_OWNERSHIP_LEVELS;
+    const users = game.users.filter(u => !u.isGM && from?.testUserPermission(u, "OWNER") && !them.testUserPermission(u, "OBSERVER"));
+    // (A token with no sight of its own has nothing to share: it is given sight while this lasts.)
+    const blind = them.getActiveTokens(false, true).filter(t => !t.sight?.enabled);
+    if ( !users.length && !blind.length ) return;
+    await effect.setFlag(ID, "sightGiven", users.map(u => ({ id: u.id, had: them.ownership?.[u.id] ?? null })));
+    if ( blind.length ) await effect.setFlag(ID, "sightLit", blind.map(t => t.uuid));
+    for ( const t of blind ) await t.update({ "sight.enabled": true });
+    if ( users.length ) await them.update(Object.fromEntries(users.map(u => [`ownership.${u.id}`, O.OBSERVER])));
+  });
+  Hooks.on("deleteActiveEffect", async effect => {
+    const given = effect.flags?.[ID]?.sightGiven, lit = effect.flags?.[ID]?.sightLit, them = effect.parent;
+    if ( !(given?.length || lit?.length) || !game.users.activeGM?.isSelf || !(them instanceof foundry.documents.Actor) ) return;
+    for ( const uuid of (lit ?? []) ) await fromUuidSync(uuid)?.update({ "sight.enabled": false });
+    if ( !given?.length ) return;
+    const ownership = { ...(them.toObject().ownership ?? {}) };
+    for ( const g of given ) { if ( g.had === null ) delete ownership[g.id]; else ownership[g.id] = g.had; }
+    await them.update({ ownership: new foundry.data.operators.ForcedReplacement(ownership) });
+  });
   // What an effect does as it ends: steps on the condition track. (Taken back with the roll that gave it, it does nothing.)
   Hooks.on("deleteActiveEffect", (effect, options) => {
     const f = effect.flags?.[ID], them = effect.parent;
@@ -183,6 +207,8 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       makesPersistent: !!def.makesPersistent, hazardTotal: def.meetsDc ? (vars.total ?? 0) : null, shotFrom: vars.shotFrom ?? null,
       // Steps it takes when it ends.
       stepsAfter: def.stepsAfter ? def.stepsAfter + useMore(source, item, "stepsAfter") : 0,
+      // Its carrier's sight is shared with whoever put it there (see shareSight).
+      sharesSight: !!def.sharesSight,
       // What it does each turn of whoever it is on, and the action it costs them.
       turnDamage: def.turnDamage ? readyDice(def.turnDamage, numbers) : "", turnHeal: def.turnHeal ? fillDice(def.turnHeal, numbers) : "", turnWhen: def.turnWhen ?? "start", turnDamageType: def.turnDamageType ?? "", losesAction: def.losesAction ?? "", blocksActions: [...(def.blocksActions ?? [])],
       // Whose side gave it: what counts for "your allies" against the one carrying it goes by this.

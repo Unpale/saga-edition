@@ -10,6 +10,9 @@ Things decided on but not built yet.
 - **Readings made for the third round, to confirm or change.** Coordinated Barrage counts every ally whose help the attack carries; an attack sent to somebody else keeps its roll and is set against their own defense;
   a mount must be a living creature larger than its rider, on its side; everyone on the scene is in a fight begun by Surprise Strike; Protective Reaction works for any follower beside the attacker, not an akk dog alone; a creature that grows takes the space of its new size;
   Combat Trance ends when a round goes by without a melee attack; the larger squares of Force Storm (Acid Rain) lie half a square down and to the right where they cannot be centred; On-Board System Link counts as always plugged in.
+- **Readings made for Wild Sense and Farseeing, to confirm or change.** Wild Sense's Use the Force check names no DC, so any
+  result reaches the beast (the GM may type one); Farseeing's 24 hours after a failure is said on its card and left to the GM,
+  since the creature reached is not on the map.
 - **Readings made for the last round of abilities, to confirm or change.** A creature denied its Dexterity bonus loses every dodge bonus too; Uncanny Luck's and Skill
   Confidence's dice count from the die as rolled; Spring the Trap looks at initiative once everybody has rolled; an increase to climb, swim or fly speed does nothing for one
   who has no such speed; Stalwart Subordinates goes on every ally within 12 squares when it is used and stays if they walk away; Improved Crucitorn answers any hit past the threshold.
@@ -469,8 +472,6 @@ or a named character's own gear was left out. Still missing, each waiting on som
 Written by `tools/authoring/list-npc-gaps.mjs` from the 531 statistics blocks behind the NPCs and Creatures
 compendium. A number in brackets is how many of them have it. On each actor these are only names in its notes.
 
-- **Abilities of the ready-made NPCs still partly in words.** Of the 227 feats and talents the blocks name, all act by
-  themselves or are offered where they apply, but for the Farseeing extras of Visions and Wild Sense.
 - **Senses (1).** Named in the notes; nothing is applied to what the creature can see or notice:
   Poor Vision
 - **Possessions with no compendium entry (158).** Named in the notes of whoever carries them. Some are

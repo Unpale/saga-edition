@@ -413,7 +413,8 @@ change the check that set it off (`addsToRoll`, `negates`: `applyToCard`), give 
 (`turnDamage`, `turnHeal`), take or give an action, change places (`swaps`), make difficult ground (`makesRough`), stand in for a Force Point (`freePoint`). `checkSkill` and `checkDc` ask a check first.
 Formulas may read `@damage`, `@force`, `@total`, `@dc`, `@die`, `@used` (`varsOf`), and a number of dice may be worked out: "(min(10, @classLevel))d6" (`readyDice`).
 
-A talent's, feat's or class's effect with `powerFor` (names, descriptors, or "*") is a way of using those powers, listed with the power's own (`powerOptions`).
+A talent's, feat's or class's effect with `powerFor` (names, descriptors, or "*") is a way of using those powers, listed with the power's own (`powerOptions`). Its `cardNote` is a line on the card when it is chosen ("@level", "@halfLevel" filled in); one that only says something puts no "In force" line (Visions).
+An effect with `sharesSight` lets whoever put it there see what its carrier sees while it lasts: effects.mjs makes the users who own the source observers of the carrier, switches on sight for its tokens that have none, and puts both back when the effect ends (`sightGiven`, `sightLit`). A skill use can say whom it is made on: `reach` (squares), `targetKind` (beast, droid, living), `attitudeAtLeast`, `oncePerTurn` (kept as `turnUse.<key>` on the actor, by `turnNow()`); what does not fit is a line in the dialog, never a refusal (`targetFacts` in skilluse.mjs). `asksTarget` posts a request for that skill to the creatures it was made on once it is made (Wild Sense: their Perception).
 
 ### Ground, pushing, withdrawing, lines (`ground.mjs`)
 

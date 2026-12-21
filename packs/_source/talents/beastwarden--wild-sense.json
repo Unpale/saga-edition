@@ -16,27 +16,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Wild Sense, swift action: perceive through a nearby beast until the end of your turn",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "swift"
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
@@ -47,7 +27,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "grantsUses": [
+      "wild-sense"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -102,6 +102,9 @@ export async function settleUse(actor, message, total, first = true) {
   const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
     vars: { total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
   if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker });
+  // Made once a turn: this turn is remembered. A check its creature makes: asked for now.
+  if ( first && item.system.oncePerTurn ) { const { turnNow } = await import("./skilluse.mjs"); if ( turnNow() ) await actor.setFlag(ID, `turnUse.${item.system.key}`, turnNow()); }
+  if ( first && item.system.asksTarget && tokens.length && (success !== false) ) { const { postCall } = await import("./skilluse.mjs"); await postCall({ skill: item.system.asksTarget, dc: null, hidden: false, actors: tokens.map(t => t.actor) }); }
   // A failure is remembered: some uses may not be tried again, or not yet.
   if ( first && item.system.retryWait && (success !== null) ) await rememberTry(actor, item.system, tokens, success);
   // Set against another's check: each creature it was made on is asked for theirs.

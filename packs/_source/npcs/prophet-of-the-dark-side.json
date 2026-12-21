@@ -1024,28 +1024,7 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.useTheForce",
-            "value": 0,
-            "type": "",
-            "condition": "Farseeing: spend a Force Point as a swift action to see the target's past or future, up to 1 year per character level",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "swift"
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>When you use Farseeing, spend a Force Point as a swift action to look into the target's past or future, up to 1 year per character level.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
@@ -1054,7 +1033,22 @@
         "forceTalent": true,
         "openTo": "forceSensitive",
         "action": "swift",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Look into the past or future",
+            "applies": "self",
+            "duration": "manual",
+            "text": "",
+            "modifiers": [],
+            "powerFor": [
+              "Farseeing"
+            ],
+            "cost": "forcePoint",
+            "action": "swift",
+            "cardNote": "Sees into the target's past or future, up to @level years away."
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1078,7 +1072,7 @@
         "tiers": [],
         "damage": "",
         "halfOnMiss": false,
-        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it.",
+        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it. On a failure, the same creature cannot be reached again for 24 hours.",
         "action": "fullRound",
         "actionTimes": 1,
         "grantsFeats": [],
@@ -1119,7 +1113,7 @@
         "tiers": [],
         "damage": "",
         "halfOnMiss": false,
-        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it.",
+        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it. On a failure, the same creature cannot be reached again for 24 hours.",
         "action": "fullRound",
         "actionTimes": 1,
         "grantsFeats": [],

@@ -1696,7 +1696,7 @@
         "tiers": [],
         "damage": "",
         "halfOnMiss": false,
-        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it.",
+        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it. On a failure, the same creature cannot be reached again for 24 hours.",
         "action": "fullRound",
         "actionTimes": 1,
         "grantsFeats": [],

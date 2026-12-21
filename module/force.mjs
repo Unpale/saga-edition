@@ -480,7 +480,8 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
         // (The condition track's penalty is in the skill's own number: one that is left out is given back.)
         const eased = [...always, ...(pick ? [pick] : [])].find(o => o.def.ignoresCondition);
         const penalty = SAGA.conditionTrack[actor.system.condition ?? 0]?.penalty ?? 0;
-        return { notes: pick ? [...said, P("optionUsed", { name: priced(pick) })] : said, fixed: [...bonus.map(o => ({ value: o.def.checkBonus, label: o.own ? (o.def.label || item.name) : o.from.name })),
+        const level = actor.system.level ?? 0, noted = pick?.def.cardNote ? [pick.def.cardNote.replace(/@halfLevel\b/g, String(Math.floor(level / 2))).replace(/@level\b/g, String(level))] : [];
+        return { notes: pick ? [...said, P("optionUsed", { name: priced(pick) }), ...noted] : said, fixed: [...bonus.map(o => ({ value: o.def.checkBonus, label: o.own ? (o.def.label || item.name) : o.from.name })),
           ...((eased && penalty) ? [{ value: -penalty, label: `${eased.from.name}: ${P("noConditionPenalty")}` }] : [])] };
       } } });
   if ( !message ) return;
@@ -597,7 +598,9 @@ export async function settlePower(actor, item, message, total, ctx, first = true
       // (What it lets its user do besides: at once, or on their next turn.)
       if ( paid.def.grants || isDeed(paid.def) ) await (await import("./triggers.mjs")).giveBesides(actor, paid.from, paid.def, { vars: { total, area: filled } });
     }
-    if ( buys ) lines.push(P("given", { name: paid.def.label || paid.from.name }));
+    // (One that only says something on the card puts nothing in force.)
+    const onlySays = paid.def.cardNote && !(paid.def.modifiers?.length) && !paid.def.text && !(paid.def.statuses?.length);
+    if ( buys && !onlySays ) lines.push(P("given", { name: paid.def.label || paid.from.name }));
     if ( first ) await message.update({ [`flags.${ID}.roll.forced`]: true });
   }
   // Using the dark side marks whoever does.

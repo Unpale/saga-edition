@@ -475,6 +475,10 @@ export const automation = () => ({
     grantUse: new f.StringField({ required: true, blank: true }),
     // A check its user must make for it to work: the skill, and the DC (a formula; @damage, @dc).
     checkSkill: new f.StringField({ required: true, blank: true }),
+    // As a way of using a power: a line on the card when it is chosen ("@level" is its user's level).
+    cardNote: new f.StringField({ required: true, blank: true }),
+    // On the creature it goes on: whoever used it sees what that creature sees, for as long as it lasts.
+    sharesSight: new f.BooleanField(),
     checkDc: new f.StringField({ required: true, blank: true }),
     // Added to the check that set it off ("1d6 + @abilities.wis.mod"), which is then judged again; or that check comes to nothing.
     addsToRoll: new f.StringField({ required: true, blank: true }),
@@ -1465,6 +1469,15 @@ export class SkillUseData extends BaseItemData {
       // Rules switched on for whoever succeeds at it, until the start of their next turn.
       // The kinds of effect it is, for the immunities of whoever it is used on.
       effectKinds: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.effectKinds.map(key => [key, `SAGA.EffectKind.${key}`])) }), { label: "SAGA.SkillUse.effectKinds" }),
+      // Whom it is made on, said in the dialog when they do not fit: so many squares away at most (0: not measured), a kind of
+      // creature, an attitude at least that good. Once a turn. A check the creature it is made on is asked for once it is made.
+      reach: int("SAGA.SkillUse.reach", 0, { min: 0 }),
+      targetKind: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.targetKind",
+        choices: { "": "SAGA.SkillUse.targetKinds.any", beast: "SAGA.SkillUse.targetKinds.beast", droid: "SAGA.SkillUse.targetKinds.droid", living: "SAGA.SkillUse.targetKinds.living" } }),
+      attitudeAtLeast: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.attitudeAtLeast",
+        choices: { "": "SAGA.Versus.none", ...Object.fromEntries(SAGA.attitudes.map(a => [a, `SAGA.Attitude.${a}`])) } }),
+      oncePerTurn: new f.BooleanField({ label: "SAGA.SkillUse.oncePerTurn" }),
+      asksTarget: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.asksTarget", choices: { "": "SAGA.Versus.none", ...skills } }),
       // For one that brings back the dead: rounds since it died (0: it does not ask).
       deadWithin: int("SAGA.SkillUse.deadWithin", 0, { min: 0 }),
       // Set against an attack, it may be for a friend beside its maker as well, at a Force Point.

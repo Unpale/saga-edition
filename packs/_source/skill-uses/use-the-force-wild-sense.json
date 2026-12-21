@@ -1,0 +1,79 @@
+{
+  "_id": "sagaKwildSense01",
+  "name": "Wild Sense",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "wild-sense",
+    "trained": true,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You perceive what the beast does, and see what it sees, until the end of your turn.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Once a turn, as a swift action, touch the mind of a beast within 12 squares that you can see and that is indifferent or better toward you. It makes a Perception check, and until the end of your turn you perceive what it does and share its line of sight.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "applies": "target",
+        "duration": "thisTurn",
+        "atResult": 1,
+        "text": "{source} perceives through this beast until the end of their turn.",
+        "modifiers": [],
+        "sharesSight": true
+      }
+    ],
+    "tags": [],
+    "granted": true,
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "shortcut": "force",
+    "retryWait": "",
+    "takes": "",
+    "consumes": [],
+    "reach": 12,
+    "targetKind": "beast",
+    "attitudeAtLeast": "indifferent",
+    "oncePerTurn": true,
+    "asksTarget": "perception",
+    "shownWhen": [],
+    "repeatPenalty": 0,
+    "repeatGroup": "",
+    "opposedSkill": "",
+    "opposedAlt": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "dcFrom": "",
+    "dcFormula": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

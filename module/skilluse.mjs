@@ -254,6 +254,28 @@ function harderBy(message, use) {
   return (m?.totals?.["answer.dc"] ?? 0) + rollModifiers(m?.reminders ?? [], ["answer.dc"], r.group ?? "", { when: [...(r.when ?? []), ...(r.aimed ? ["aim"] : [])], tags: [use.name.toLowerCase(), use.key], weaponNames: r.weaponNames ?? [] }).bonus;
 }
 
+/** The turn now being played, as a key: what may be done once a turn is counted by it. */
+export const turnNow = () => { const c = game.combat; return (c?.started) ? `${c.id}.${c.round}.${c.turn}` : ""; };
+
+/** What does not fit about the creature a use is made on (its reach, its kind, its attitude), and a use made already this turn. */
+function targetFacts(actor, use, them) {
+  const out = [], asks = use.reach || use.targetKind || use.attitudeAtLeast;
+  if ( asks && (!them || (them === actor)) ) out.push(U("noTarget"));
+  else if ( asks ) {
+    const a = actor.token ?? actor.getActiveTokens?.(false, true)[0], b = them.token ?? them.getActiveTokens?.(false, true)[0];
+    const apart = (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null;
+    if ( use.reach && (apart !== null) && (apart > use.reach) ) out.push(U("beyondReach", { n: apart, reach: use.reach }));
+    const t = them.system, droid = !!(t.hasDroidSystems || t.noConstitution);
+    const beast = classKeys(them).includes("class:beast") || (!droid && ((t.abilities?.int?.value ?? 10) <= 2));
+    const fits = { beast, droid, living: !droid && !t.noConstitution }[use.targetKind] ?? true;
+    if ( !fits ) out.push(U("notKind", { name: them.name, kind: U(`targetKinds.${use.targetKind}`) }));
+    const order = SAGA.attitudes, need = order.indexOf(use.attitudeAtLeast), has = order.indexOf(t.attitude ?? "indifferent");
+    if ( (need >= 0) && (has < need) ) out.push(U("attitudeLow", { name: them.name, attitude: game.i18n.localize(`SAGA.Attitude.${t.attitude}`), need: game.i18n.localize(`SAGA.Attitude.${use.attitudeAtLeast}`) }));
+  }
+  if ( use.oncePerTurn && turnNow() && (actor.getFlag(ID, `turnUse.${use.key}`) === turnNow()) ) out.push(U("usedThisTurn"));
+  return out;
+}
+
 /** What a character lacks for a use: the items it needs, by name. */
 function missingItems(actor, use) {
   // (What is used up by a use counts only while one is left.)
@@ -295,6 +317,8 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const offered = lastAttack ? lastAttack.flags[ID].roll.total + harderBy(lastAttack, use) : hazardDc ? hazardDc : heldDc ? heldDc : (!dcRows.length && use?.dc) ? use.dc : "";
   const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
   if ( guarded ) facts.push(U(actor.system.rules?.has("shieldsAllies") ? "forAlly" : "forAllyForce", { name: guarded.name }));
+  // Whom it is made on, where the use says: what does not fit is said, not refused.
+  if ( use ) facts.push(...targetFacts(actor, use, them));
   // Used before since the character's last turn began: each time costs the next one.
   const times = use ? repeats(actor, use).times : 0;
   if ( times ) facts.push(U("repeatedFact", { penalty: signed(use.repeatPenalty * times), times }));
