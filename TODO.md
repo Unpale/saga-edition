@@ -188,8 +188,8 @@ Things decided on but not built yet.
   Pin and Trip in one round is not refused. A character's own copies of Pin, Crush, Trip and Throw made before
   this do nothing until the feat is dragged on again.
 - **Reactions.** A creature may take only one reaction to any one action. The slip closes once one is taken; the list under the chat card still offers the rest.
-- **Tumble.** The attack-of-opportunity notice cannot tell it from ordinary movement, so it fires and says so. (To withdraw,
-  set the token's movement to Withdraw.)
+- **Tumble.** A successful check means the movement after it provokes no attacks of opportunity until the next turn.
+  (To withdraw, set the token's movement to Withdraw.)
 - **Run.** Moving up to four times speed as a full-round action (three times in heavy armor) is shown on
   the sheet but is not an action the turn's movement knows about.
 - **Tiny, Diminutive and Fine creatures.** They must enter a target's space to attack, and doing so
@@ -358,7 +358,6 @@ Things decided on but not built yet.
   or chosen by the GM), a memory wipe takes software quirks away; reactivating and salvaging are Mechanics uses. Not done:
   a hardware quirk's own removal (the part replaced or repaired by 10 more than the DC) is the item taken off by hand, and
   a quirk that comes back 1d12 days after a poor repair is not counted. Overprotective's source is not in the table: read as software.
-- **Remote processors and their receivers**: range is text only.
 - **Stock droid models.** A few things the statistics blocks name have no compendium entry and are listed
   in the droid's notes instead: the loose tools of a tool kit (circular saw, arc welder), some one-off
   weapons and systems, and four prestige classes that are stand-ins with only attack and defense numbers
@@ -389,8 +388,7 @@ Things decided on but not built yet.
   named or ace pilot's level in their Reflex Defense; about ten are one size step off in damage threshold alone
   (10 points); four are off by 100 or more in one figure; the rest by 1 to 3. Nothing in them points to a rule
   the system leaves out, but each is worth a look against its source.
-- **Fighter groups.** The group's worst damage for each weapon is not worked out (the leader's is used). Its craft share the leader's space.
-- **Tractor beams.** A hold pulls the held craft closer from the check's card, to alongside; docking is words.
+- **Fighter groups.** Each weapon deals the worst damage of that weapon among the group's craft. Its craft share the leader's space.
 - **Force Points on a generic crew's rolls.** An empty station's rolls are plain: a generic crew has none.
 - **Vehicles compendium.** 451 craft: 119 planetary vehicles and 332 starships, each built from its statistics
   block, with its weapons, shields and hyperdrive as systems and a station for each crew member who fires. The

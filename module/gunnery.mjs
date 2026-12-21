@@ -21,7 +21,7 @@ import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { paintLine, paintBlock } from "./paint.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
-import { vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName } from "./vehicle.mjs";
+import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName } from "./vehicle.mjs";
 
 const ID = "saga-edition";
 const R = () => SAGA.vehicleRules;
@@ -344,7 +344,7 @@ async function damageOf(vehicle, weapon, shot, { crit = false, margin = null } =
   // By how far it beat the defense: what a gunner's maneuver adds, and Heavy Hitter's.
   const tier = (shot.strike && (margin !== null)) ? tierAt(shot.strike.tiers, margin) : null;
   const heavy = (shot.heavy && (margin > 0)) ? Math.floor(margin / R().heavyHitter) : 0;
-  const base = shot.bigger ? biggerDice(w.damage) : w.damage, dice = moreDice(base, (shot.extra ?? 0) + (shot.dice ?? 0) + (tier?.dice ?? 0));
+  const plain = groupDamage(vehicle, weapon), base = shot.bigger ? biggerDice(plain) : plain, dice = moreDice(base, (shot.extra ?? 0) + (shot.dice ?? 0) + (tier?.dice ?? 0));
   if ( !foundry.dice.Roll.validate(dice) ) return null;
   // Everything is added before the multiplier. A critical hit multiplies the result once more.
   const bonus = wv.bonus + (shot.bonus ?? 0) + heavy, times = w.multiplier * (crit ? (shot.critTimes ?? 2) : 1);

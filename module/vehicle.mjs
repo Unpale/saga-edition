@@ -200,6 +200,20 @@ export function aboard(actor) {
 /** The other vehicles of the fighter group this one leads. */
 const groupOf = vehicle => (vehicle.system.group?.members ?? []).map(lookup).filter(v => isVehicle(v) && (v !== vehicle));
 
+/** The average of a damage formula, to tell the worse of two. */
+const meanOf = formula => { try { const lo = new foundry.dice.Roll(formula).evaluateSync({ minimize: true }).total, hi = new foundry.dice.Roll(formula).evaluateSync({ maximize: true }).total; return (lo + hi) / 2; } catch { return Infinity; } };
+
+/**
+ * The damage dice a weapon deals: for the leader of a fighter group, the worst of that weapon's among the group's craft
+ * (a craft without the weapon does not count).
+ */
+export function groupDamage(vehicle, weapon) {
+  const own = weapon.system.damage ?? "", group = groupOf(vehicle);
+  if ( !group.length || !own ) return own;
+  const theirs = group.map(v => v.items.find(i => (i.type === weapon.type) && (i.name === weapon.name))?.system.damage).filter(Boolean);
+  return [own, ...theirs].reduce((worst, d) => (meanOf(d) < meanOf(worst)) ? d : worst, own);
+}
+
 /**
  * What a crew member brings to the vehicle: a character's own numbers, or a generic crew's for an empty station.
  * @param {Actor} vehicle
@@ -347,7 +361,7 @@ export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = 
     ranges: weaponRanges(w, s.scale),
     // In a fighter group acting as a battery, every craft adds its like weapon.
     guns: w.battery + ((s.group?.benefit === "battery") ? view.group.length : 0),
-    damageText: w.tractor ? V("tractorShort") : `${w.damage || "–"}${bonus ? ` ${signed(bonus)}` : ""}${w.multiplier > 1 ? ` ×${w.multiplier}` : ""}${w.ion ? ` ${game.i18n.localize("SAGA.DamageType.ion")}` : ""}`
+    damageText: w.tractor ? V("tractorShort") : `${groupDamage(vehicle, weapon) || "–"}${bonus ? ` ${signed(bonus)}` : ""}${w.multiplier > 1 ? ` ×${w.multiplier}` : ""}${w.ion ? ` ${game.i18n.localize("SAGA.DamageType.ion")}` : ""}`
   };
 }
 
