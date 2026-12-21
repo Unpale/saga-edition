@@ -328,22 +328,77 @@
       "_id": "8c64e81eb36f0235",
       "name": "Elite Trooper",
       "type": "class",
-      "img": "icons/svg/combat.svg",
+      "img": "icons/svg/upgrade.svg",
       "system": {
         "levels": 4,
-        "hitDie": 10,
+        "hitDie": 12,
         "bab": "full",
         "reflex": 2,
         "fortitude": 4,
         "will": 0,
-        "forcePoints": 5,
-        "trainedSkills": 3,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
         "classSkills": [],
         "startingFeats": [],
-        "talentTrees": [],
-        "startingCredits": "",
-        "description": "<p>A hardy front-line fighter with the largest hit die, damage reduction that grows with level, and the ability to put off the effect of one attack.</p>",
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Camouflage",
+          "Commando",
+          "Weapon Master",
+          "Master of Teräs Käsi",
+          "Mandalorian Warrior",
+          "Critical Master",
+          "Melee Specialist",
+          "Republic Commando",
+          "Protection",
+          "Squad Leader (Elite Trooper)"
+        ],
         "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 0,
+        "minBab": 7,
+        "needSkills": [],
+        "needFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Martial Arts I",
+          "Point-Blank Shot | Flurry"
+        ],
+        "needTalents": 1,
+        "needTalentTrees": [
+          "Armor Specialist",
+          "Commando",
+          "Mercenary",
+          "Weapon Specialist"
+        ],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "",
+        "features": [
+          {
+            "level": 1,
+            "name": "Delay Damage",
+            "text": "Once per encounter, as a reaction, you can delay a single attack, ability or effect used against you. Its damage or effect does not take hold until the end of your next turn."
+          },
+          {
+            "level": 2,
+            "name": "Damage Reduction",
+            "text": "You gain damage reduction 1, reducing the damage you take from any attack by 1. It improves by 1 at every even-numbered level after 2nd (DR 2 at 4th level, up to DR 5 at 10th)."
+          }
+        ],
+        "techniqueLevels": [],
+        "secretLevels": [],
         "modifiers": [
           {
             "target": "dr",
@@ -355,6 +410,7 @@
             "useSkill": ""
           }
         ],
+        "description": "<p>A hardy front-line fighter with the largest hit die, damage reduction that grows with level, and the ability to put off the effect of one attack.</p>",
         "effects": [
           {
             "label": "Delay Damage",
@@ -371,18 +427,6 @@
             "action": "reaction",
             "uses": "1",
             "delaysDamage": true
-          }
-        ],
-        "features": [
-          {
-            "level": 1,
-            "name": "Delay Damage",
-            "text": "Once per encounter, as a reaction, you can delay a single attack, ability or effect used against you. Its damage or effect does not take hold until the end of your next turn."
-          },
-          {
-            "level": 2,
-            "name": "Damage Reduction",
-            "text": "You gain damage reduction 1, reducing the damage you take from any attack by 1. It improves by 1 at every even-numbered level after 2nd (DR 2 at 4th level, up to DR 5 at 10th)."
           }
         ]
       },

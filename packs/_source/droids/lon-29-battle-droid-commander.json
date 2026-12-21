@@ -334,22 +334,69 @@
       "_id": "e8ab980d8a688b9d",
       "name": "Officer",
       "type": "class",
-      "img": "icons/svg/combat.svg",
+      "img": "icons/svg/upgrade.svg",
       "system": {
         "levels": 2,
-        "hitDie": 10,
-        "bab": "threeQuarters",
+        "hitDie": 8,
+        "bab": "full",
         "reflex": 2,
         "fortitude": 0,
         "will": 4,
-        "forcePoints": 5,
-        "trainedSkills": 3,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
         "classSkills": [],
         "startingFeats": [],
-        "talentTrees": [],
-        "startingCredits": "",
-        "description": "<p>A military commander with a full attack progression who uses adjacent allies as cover and temporarily lends talents they know to nearby allies.</p>",
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Commando",
+          "Leadership",
+          "Military Tactics",
+          "Naval Officer",
+          "Fugitive Commander",
+          "Rebel Recruiter"
+        ],
         "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 7,
+        "minBab": 0,
+        "needSkills": [
+          "knowledgeTactics"
+        ],
+        "needFeats": [],
+        "needTalents": 1,
+        "needTalentTrees": [
+          "Leadership",
+          "Commando",
+          "Veteran"
+        ],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "Must belong to an organisation with a military or paramilitary division.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Command Cover",
+            "text": "You gain a +1 cover bonus to Reflex Defense for each ally adjacent to you. The total bonus cannot exceed one-half your class level, rounded down (+1 at 2nd level, up to +5 at 10th)."
+          },
+          {
+            "level": 2,
+            "name": "Share Talent",
+            "text": "At each even level pick a different talent you have from the Commando, Influence, Inspiration or Military Tactics tree; the pick is permanent. Once per day per chosen talent, as a standard action, grant it to allies within 10 squares who can see and hear you, up to one-half your class level (rounded down) in number, even if they lack its prerequisites. It lasts until the end of the encounter."
+          }
+        ],
+        "techniqueLevels": [],
+        "secretLevels": [],
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -363,6 +410,7 @@
             "fromLevel": 2
           }
         ],
+        "description": "<p>A military commander with a full attack progression who uses adjacent allies as cover and temporarily lends talents they know to nearby allies.</p>",
         "effects": [
           {
             "applies": "self",
@@ -385,18 +433,6 @@
           "Influence",
           "Inspiration",
           "Military Tactics"
-        ],
-        "features": [
-          {
-            "level": 2,
-            "name": "Command Cover",
-            "text": "You gain a +1 cover bonus to Reflex Defense for each ally adjacent to you. The total bonus cannot exceed one-half your class level, rounded down (+1 at 2nd level, up to +5 at 10th)."
-          },
-          {
-            "level": 2,
-            "name": "Share Talent",
-            "text": "At each even level pick a different talent you have from the Commando, Influence, Inspiration or Military Tactics tree; the pick is permanent. Once per day per chosen talent, as a standard action, grant it to allies within 10 squares who can see and hear you, up to one-half your class level (rounded down) in number, even if they lack its prerequisites. It lasts until the end of the encounter."
-          }
         ]
       },
       "effects": [],
