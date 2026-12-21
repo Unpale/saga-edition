@@ -46,6 +46,7 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
  */
 export function setsOff(def, ev, chosen = "", power = "", special = "") {
   if ( !def.trigger || !ev.keys.has(def.trigger) ) return false;
+  if ( def.triggerDamageOver && !((ev.damage ?? 0) > (ev.ownDefenses?.[def.triggerDamageOver] ?? Infinity)) ) return false;
   const when = new Set(ev.when ?? []);
   if ( [...(def.triggerWhen ?? [])].some(k => !when.has(k)) || [...(def.triggerUnless ?? [])].some(k => when.has(k)) ) return false;
   // "@specialized": a group the owner has Weapon Specialization in.
@@ -149,14 +150,15 @@ function eventOf(message, owner, other, keys) {
   return { keys, when: [...(r.when ?? []), ...(r.aimed ? ["aim"] : []), ...(r.stun ? ["stun"] : []), ...(r.forceBonus ? ["forceSpent"] : []), ...(r.area?.length ? ["area"] : []), ...(weapon ? [weapon.system.ranged ? "ranged" : "melee"] : [])], group: weapon?.system.group ?? r.group ?? "",
     sizeDiff: order.indexOf(other?.system.size) - order.indexOf(owner?.system.size), weapon: r.item ?? "",
     tags: [...(r.tags ?? []), ...(r.sources ?? []), ...(r.carried ?? []).map(c => c.name.split(":")[0]), ...(r.damageType ? [r.damageType] : [])], levelDiff: (other?.system.level ?? 0) - (owner?.system.level ?? 0), distance: (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null,
-    versus: r.verdict?.versus ?? "reflex", defense: r.verdict?.defense ?? 0, force: r.forceBonus ?? 0, total, die: Number(/d(\d+)/.exec(weapon?.system.damage ?? "")?.[1] ?? 6),
+    versus: r.verdict?.versus ?? "reflex", defense: r.verdict?.defense ?? 0, force: r.forceBonus ?? 0, total,
+    ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), die: Number(/d(\d+)/.exec(weapon?.system.damage ?? "")?.[1] ?? 6),
     beats: { fortitude: total >= (other?.system.defenses?.fortitude?.total ?? Infinity), will: total >= (other?.system.defenses?.will?.total ?? Infinity) }, ...aboutOther(other) };
 }
 
 /** What has been told of by words alone (a use, a power, a turn): an event with no attack behind it. */
 function eventFrom(owner, other, keys, { tags = [], versus = "", when = [], total = 0, damage = 0, dc = 0, message = "", from = null, skill = "" } = {}) {
   const a = tokenOf(owner), b = tokenOf(other), order = Object.keys(SAGA.sizes);
-  return { keys: new Set(keys), when, damage, dc, total, message, from, skill, levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
+  return { keys: new Set(keys), when, damage, dc, total, message, from, skill, ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
     distance: (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null,
     beats: { fortitude: total >= (other?.system.defenses?.fortitude?.total ?? Infinity), will: total >= (other?.system.defenses?.will?.total ?? Infinity) }, ...aboutOther(other) };
 }
@@ -736,7 +738,7 @@ export function registerTriggers() {
     // What a power's damage sets off is its own: one for weapons does not hear it, and the other way round.
     if ( by && power && !missed && (by !== them) ) await tell(by, them, [...((r.taken > 0) ? ["powerDamage"] : []), ...(keys.dealt.has("drop") ? ["powerDrop"] : [])], { tags, when: rows.length > 1 ? ["area"] : [], damage: r.taken, total: card.flags[ID].roll?.total ?? 0 });
     if ( by && !missed && (by !== them) && card?.flags?.[ID]?.roll?.card?.attack ) await settle(by, them, { ...eventOf(card, by, them, keys.dealt), damage: r.taken }, { note, attacker: by });
-    if ( by !== them ) await settle(them, by, { ...eventOf(card, them, by, keys.taken), tags }, { note, attacker: by });
+    if ( by !== them ) await settle(them, by, { ...eventOf(card, them, by, keys.taken), tags, damage: r.taken }, { note, attacker: by });
     // What of the creature's its friends near may take on for it (an adjacent ally taking its damage).
     if ( (by !== them) && note ) {
       const ev = { ...eventOf(card, them, by, keys.taken), tags };

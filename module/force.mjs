@@ -350,6 +350,7 @@ function penaltyFor(them, actor, def) {
 }
 
 export async function usePower(actor, item, { maintain = false, free = false, plain = false } = {}) {
+  if ( !(await import("./creatures.mjs")).mayUseForce(actor) ) return;
   if ( !actor?.isOwner || !item ) return;
   const s = item.system;
   const { always, picks: allPicks } = powerOptions(actor, item);

@@ -7,9 +7,26 @@
     "description": "<p>It takes half damage from weapons, unless the weapon deals energy damage alone or may deal energy or another type of damage. A weapon that deals energy damage together with another type still deals only half.</p>",
     "modifiers": [
       {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "Semi-Corporeal: half damage from weapons, except those dealing energy damage (alone, or energy or another type); energy and another type together: half."
+        "target": "taken.half",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "bypass": [
+          "energy"
+        ]
       }
     ]
   },

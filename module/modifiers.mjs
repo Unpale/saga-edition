@@ -85,7 +85,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, scor
   const substitutions = [];
   const pending = [];
   const reductions = [];
-  const softened = [];
+  const softened = [], moreDice = [];
   // A type of bonus this creature receives higher (Inspired): type to how much.
   const boosts = {};
   for ( const item of items ) {
@@ -140,7 +140,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, scor
       const link = {
         item: itemId, index, kind: modifier.kind ?? "", keep: modifier.keep ?? "second", rerollBonus: modifier.rerollBonus ?? 0,
         dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
-        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
+        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
         costsForce: !!modifier.costsForce, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
       };
       let target = modifier.target;
@@ -188,7 +188,9 @@ export function collectModifiers(items, resolve = () => 0, { states = null, scor
           continue;
         }
         // Damage of some kinds is halved: weighed when it lands.
-        if ( key === "taken.half" ) { softened.push({ only, when: whens, source: item.name }); continue; }
+        if ( key === "taken.half" ) { softened.push({ only, when: whens, except: [...(modifier.bypass ?? [])], source: item.name }); continue; }
+        // So many more dice of damage from attacks of these types (a vulnerability): read by the attacker's damage roll.
+        if ( key === "taken.dice" ) { moreDice.push({ only, value: amount, source: item.name }); continue; }
         if ( key.startsWith("action.") ) { reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type, source: item.name, versus: "", special: "", ...link }); continue; }
         if ( modifier.on || (key === "critRange") ) {
           reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type,
@@ -214,7 +216,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, scor
   // Dice another item makes larger.
   for ( const r of reminders ) if ( r.extraDamage && larger.has(r.source) ) r.extraDamage = bigger(r.extraDamage, larger.get(r.source));
   return {
-    totals: stack(flat, boosts), reminders, substitutions, softened, byType: bestByType(flat),
+    totals: stack(flat, boosts), reminders, substitutions, softened, moreDice, byType: bestByType(flat),
     // Dodge and deflection bonuses to Reflex Defense, for what ignores them.
     dodge: flat.filter(m => (m.target === "defense.reflex") && ["dodge", "deflection"].includes(m.type) && (m.value > 0)).reduce((sum, m) => sum + m.value, 0), pending: [...new Set(pending)],
     // Each damage reduction with the damage types that get past it: see applicableDR in module/damage.mjs.
@@ -302,7 +304,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   const typed = new Map();
   const add = raw => {
     // Counted once for each ally that stands where the rule says. With no map to count on, once.
-    const times = raw.perAlly ? Math.max(0, allies?.[raw.perAlly] ?? 1) : 1;
+    const kin = list => (list ?? []).filter(n => n.startsWith(raw.allyNamed)).length;
+    const times = raw.perAlly ? Math.max(0, raw.allyNamed ? (allies?.named ? kin(allies.named[raw.perAlly]) : 1) : (allies?.[raw.perAlly] ?? 1)) : 1;
     const r = times === 1 ? raw : { ...raw, value: raw.value * times, dice: (raw.dice ?? 0) * times };
     if ( r.extraDamage ) for ( let i = 0; i < times; i++ ) extra.push(r.extraDamage);
     if ( r.type === "dual weapon" ) { dualOffset = Math.max(dualOffset, r.value); dice += r.dice ?? 0; return; }
@@ -348,7 +351,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     // A defense that is only against certain kinds of effect.
     if ( r.versusKinds?.length && !r.versusKinds.some(kind => kinds.includes(kind)) ) continue;
     // Only with enough allies next to the target, counted on the map; with no map, one the player ticks is taken at their word.
-    if ( r.allyMin && !(allies ? ((allies.allyNearTarget ?? 0) >= r.allyMin) : r.confirm) ) continue;
+    if ( r.allyMin && !(allies ? (((r.allyNamed && allies.named) ? allies.named.allyNearTarget.filter(n => n.startsWith(r.allyNamed)).length : (allies.allyNearTarget ?? 0)) >= r.allyMin) : r.confirm) ) continue;
     // Only with an ally near enough. With no map to measure on, one the player ticks is taken at their word.
     if ( r.allyWithin && !(allies ? ((allies.nearest ?? 9999) <= r.allyWithin) : r.confirm) ) continue;
     // Only with certain weapons, by name or group; and where it names several circumstances of which one is enough.

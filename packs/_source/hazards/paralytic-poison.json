@@ -44,6 +44,7 @@
       "contact",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "bottomStatus": "immobilized"
   }
 }

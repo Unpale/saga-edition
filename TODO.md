@@ -126,24 +126,17 @@ Things decided on but not built yet.
     after a pin (the pinned creature is carried along). Still by hand: Envelop asks only that the creature is still held,
     not that it was pinned and crushed; Gray Fear Moss's damage and Fear Toxin once pinned; Head Butt's push by the margin
     of its check; Arboreal Grip.
-  - **A cone or a square for a creature's own attack.** Sonic Blast and Web are set against whoever is targeted;
-    an owned hazard's area is only a circle round the creature.
-  - **Damage multiplied or halved by what it is.** Incredible Strength and Battering Rush double it; Semi-Corporeal
-    halves it by the weapon's kind; Sonic Vulnerability adds a die to what it takes.
-  - **A state that begins or ends by itself.** A rage that starts at a damage threshold or lasts so many rounds
-    and then costs a persistent step; a cloak that ends when its wearer attacks or its turn ends; Regenerate from
-    0 hit points; Light Susceptibility while in the light.
-  - **An attack that waits.** Induce Raging Madness attacks at the start of the target's next turn, not when the
-    damage is dealt.
-  - **A rider on a hit that deals no damage.** Prehensile Tongue; it has a button.
-  - **Auras.** One does not reach whoever acts first when a fight begins, does not check line of sight, and one
-    creature under several of the same kind is attacked by each.
-  - **What is counted in hours or minutes.** Mnggal-Mnggal Seed, Rakghoul Disease's five minutes.
-  - **At the bottom of the track: immobilized, not unconscious.** Four poisons say so in words.
-  - **Counting its own kind.** Overwhelm, Pack Lord and Swarm Attack count any ally near, not only its kind.
-  - **A weapon's attack against another defense.** Attack the Mind (Will, energy damage, ignoring reduction and
-    shields) is not set on the creature's weapon.
-  - **Keeping others from the Force.** Nullify Force is a description only.
+  - **The rest act by themselves.** Sonic Blast is a cone from the creature and Web a 4-square area placed on the map;
+    Incredible Strength and Battering Rush double damage, Semi-Corporeal halves it unless it is energy alone, Sonic
+    Vulnerability adds a die; a rage begins when a hit is more than its Will and ends with a persistent step; Shadow Cloak
+    ends with an attack or the turn; Regenerate lies inert, then heals 1 a round (in a fight); Light Susceptibility comes and
+    goes with the light (where lighting is judged: the light concealment setting); Induce Raging Madness waits for the
+    target's next turn; auras check line of sight and strike once for several of a kind; four poisons immobilize instead of
+    knocking out; Overwhelm, Pack Lord and Swarm Attack count only their own kind; the Living Nightmare's slam goes against
+    Will as energy that ignores damage reduction; Nullify Force stops Force use within 6 squares. Still by hand: Web's
+    range of 20 squares is not measured; the slam still meets shields; Battering Rush's push; the Prehensile Tongue's hit
+    is a button on the card; Mnggal-Mnggal Seed's and Rakghoul Disease's hours and minutes are words; an aura does not
+    reach whoever acts first when a fight begins.
   What a prestige class gives the NPCs who have it (Delay Damage, Command Cover, Serenity, Familiar Foe and the
   like) is under Prestige classes.
 

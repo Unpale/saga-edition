@@ -405,7 +405,8 @@
           "Tendril"
         ],
         "effect": "Must include its nearest ally in an attack this turn.",
-        "trigger": "It damages a creature with a melee attack."
+        "trigger": "It damages a creature with a melee attack.",
+        "waits": true
       },
       "folder": null,
       "sort": 7000
@@ -417,12 +418,9 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>At 0 hit points or fewer it does not die but lies inert for rounds equal to half its maximum hit points (rounded down), then regains 1 hit point a round until fully healed. It cannot regenerate in vacuum or while held in a Force-blocking container.</p>",
-        "modifiers": [
-          {
-            "target": "damageTaken",
-            "value": 0,
-            "condition": "Regenerate: at 0 hit points it is inert for half its maximum hit points in rounds, then regains 1 hit point a round (not in vacuum or Force-blocking containment)."
-          }
+        "modifiers": [],
+        "rules": [
+          "regenerates"
         ]
       },
       "folder": null,

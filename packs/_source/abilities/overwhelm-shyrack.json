@@ -10,11 +10,12 @@
         "target": "attack.melee",
         "value": 2,
         "formula": "",
-        "condition": "Overwhelm: for each allied Shyrack next to both it and the target",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "",
-        "perAlly": "allyNearTarget"
+        "perAlly": "allyBoth",
+        "allyNamed": "Shyrack"
       }
     ]
   },

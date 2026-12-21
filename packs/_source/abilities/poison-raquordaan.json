@@ -29,7 +29,8 @@
         "text": "Ends the poison.",
         "ends": true
       }
-    ]
+    ],
+    "bottomStatus": "immobilized"
   },
   "flags": {
     "saga-edition": {

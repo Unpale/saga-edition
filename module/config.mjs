@@ -128,7 +128,7 @@ SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravity
   "keepsCount", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
   // Movement before and after an attack is one move; an attacker's cover from a creature is one's own as well; Block and Deflect for an ally
   // beside one, at no Force Point; two creatures grabbed at once; talents for one exotic weapon count for all.
-  "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "wanShenGrapple", "exoticAlike",
+  "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "wanShenGrapple", "lightSusceptible", "regenerates", "nullifiesForce", "exoticAlike",
   // A weapon for two hands held in one; those next to it cannot withdraw.
   "oneHandGrip", "stopsWithdrawal",
   // Skill challenges: see challenge.mjs.
@@ -278,7 +278,7 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  */
 SAGA.modifierWhen = ["natural1", "damagedByMe", "notProficient", "selfBuilt", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
   "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
-  "allyAdjacent", "allyNearTarget", "followerArmed", "noAllyCloser", "shortOrCloser",
+  "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "noAllyCloser", "shortOrCloser",
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
   "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
   "thrownWeapon", "improvised",
@@ -581,7 +581,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // The damage is stun damage; what a Force Point added to the attack goes on the damage too (so many times over).
   "damage.stun", "force.toDamage",
   // Damage taken: halved (by type or by what it is), and the threshold when it is taken in another's place.
-  "taken.half", "taken.forAlly",
+  "taken.half", "taken.dice", "taken.forAlly",
   // Force powers: added to their damage, to the hit points they give back; how many may be left out of their area.
   "power.damage", "power.heal", "power.spares",
   // The radius of the areas one's weapons and charges make.

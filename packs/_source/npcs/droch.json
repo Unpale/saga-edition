@@ -253,15 +253,9 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>While exposed to light it is -2 persistent steps down the condition track. The persistent condition ends as soon as it is out of the light.</p>",
-        "effects": [
-          {
-            "label": "Exposed to light",
-            "applies": "self",
-            "duration": "manual",
-            "steps": -2,
-            "persistent": true,
-            "text": "Out of the light, the persistent condition ends at once."
-          }
+        "effects": [],
+        "rules": [
+          "lightSusceptible"
         ]
       },
       "folder": null,

@@ -9,13 +9,24 @@
       {
         "target": "damage.all",
         "value": 0,
-        "formula": "",
-        "condition": "Pack Lord: +1 die for each Vanx next to both it and the target",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
         "dice": 1,
-        "perAlly": "allyNearTarget"
+        "perAlly": "allyBoth",
+        "allyNamed": "Vanx"
       }
     ]
   },

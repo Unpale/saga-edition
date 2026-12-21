@@ -14,7 +14,10 @@
       "Sonic",
       "Area",
       "Cone"
-    ]
+    ],
+    "area": "cone",
+    "areaRadius": 6,
+    "areaAttack": true
   },
   "flags": {
     "saga-edition": {

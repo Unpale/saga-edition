@@ -406,9 +406,26 @@
         "description": "<p>Weapons that deal sonic damage deal +1 die of damage to it.</p>",
         "modifiers": [
           {
-            "target": "damageTaken",
-            "value": 0,
-            "condition": "Sonic Vulnerability: sonic weapons deal +1 die of damage to it."
+            "target": "taken.dice",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "against": [
+              "sonic"
+            ]
           }
         ]
       },

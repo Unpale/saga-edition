@@ -997,6 +997,15 @@ takes back the holds and the prone of an earlier win first. A holder's `moveToke
 (`sagaPushed`). `takeAction` (turn.mjs) stops a pinned player creature and warns the GM. The flag `grappleUsed` { round, kind } says
 when Pin and Trip meet in one round.
 
+Creature traits (creatures.mjs): rules `lightSusceptible` (two persistent steps while `lightAt` says light, flag `lightSteps`),
+`regenerates` (damage.mjs turns "dead" into "down"; flag `regenFrom` is the round it starts healing), `nullifiesForce` (`mayUseForce`,
+called by `usePower` and by `rollUse` for Use the Force). Modifier targets `taken.half` (with `bypass`: not halved when the damage is
+all of those types) and `taken.dice` (`moreDice` on the actor, read by the attacker's damage roll for one target). A modifier's
+`allyNamed` counts only allies whose name begins so, with `perAlly` (now also `allyBoth`) or `allyMin`. Hazard fields `waits` (a
+rider effect `waitingHazard` attacks at the carrier's next turn start) and `bottomStatus`. An effect's `triggerDamageOver` names one of
+the owner's defenses the damage must exceed (events carry `ownDefenses` and, for "hurt", `damage`). An owned hazard with an `area`
+is placed from the creature's token.
+
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask
 and settles once both are known, again when either card changes. A hold is put by `holdOn`, which tells triggers "holds"/"pins" to the holder and
 "heldBy" to the held (tags: the kind, and the weapon it was begun with); `updateCombat` tells "holdingTurnStart" (holder, each held) and

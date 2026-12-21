@@ -207,7 +207,10 @@
       "type": "trait",
       "img": "icons/svg/pawprint.svg",
       "system": {
-        "description": "<p>Within 6 squares of it no one can use Force powers, techniques or secrets or make any Use the Force check, and powers from outside do not reach in; powers in use stop when their user enters. It cannot be turned off.</p>"
+        "description": "<p>Within 6 squares of it no one can use Force powers, techniques or secrets or make any Use the Force check, and powers from outside do not reach in; powers in use stop when their user enters. It cannot be turned off.</p>",
+        "rules": [
+          "nullifiesForce"
+        ]
       },
       "folder": null,
       "sort": 5000

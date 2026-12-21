@@ -120,7 +120,9 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     if ( again.noSteps ) noThreshold = true;
   }
   // Damage of a kind that is halved for this creature.
-  const eased = (amount > 0) ? (s.modifiers?.softened ?? []).find(x => (!x.only.length || x.only.some(t => types.includes(t))) && x.when.every(k => when.includes(k))) : null;
+  // (Not when the damage is all of the types it spares: a weapon of energy alone.)
+  const eased = (amount > 0) ? (s.modifiers?.softened ?? []).find(x => (!x.only.length || x.only.some(t => types.includes(t))) && x.when.every(k => when.includes(k))
+    && !((x.except ?? []).length && types.length && types.filter(t => !t.startsWith("tag:")).every(t => x.except.includes(t)))) : null;
   if ( eased ) amount = Math.floor(amount / 2);
   // Something on the creature puts its next damage off: kept on that effect until the end of its next turn.
   const delay = (amount > 0) ? actor.effects.find(e => e.flags?.["saga-edition"]?.delaysDamage && !e.flags["saga-edition"].held) : null;
@@ -205,6 +207,8 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( further ) { const to = Math.min(CONFIG.SAGA.conditionTrack.length - 1, r.condition + further); r.steps += to - r.condition; r.furtherBy = to - r.condition; r.condition = to; }
   // Inside an area where nothing is merely disabled.
   if ( (r.outcome === "down") && (actor.type === "vehicle") && under(actor, "destroysAtZero") ) r.outcome = "dead";
+  // One that regenerates does not die of damage: it lies inert (see creatures.mjs).
+  if ( (r.outcome === "dead") && s.rules?.has?.("regenerates") && !(when ?? []).includes("coupDeGrace") ) r.outcome = "down";
   // Optional rule: an attack meant to maim does not kill. What would have, leaves the target crippled and alive.
   const maimed = maim && (r.outcome === "dead");
   if ( maimed ) r.outcome = "down";

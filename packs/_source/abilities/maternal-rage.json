@@ -62,15 +62,9 @@
             "useSkill": "",
             "type": ""
           }
-        ]
-      },
-      {
-        "label": "After the rage",
-        "applies": "self",
-        "duration": "manual",
-        "steps": -1,
-        "persistent": true,
-        "text": "Removed only after 10 minutes of rest."
+        ],
+        "stepsAfter": -1,
+        "persistent": true
       }
     ]
   },

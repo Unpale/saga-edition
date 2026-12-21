@@ -114,9 +114,13 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
   }
   const update = {};
   if ( r.steps && ("condition" in actor.system) ) update["system.condition"] = Math.clamp(actor.system.condition - r.steps, 0, SAGA.conditionTrack.length - 1);
+  // (One that leaves its victim conscious at the bottom: one step short, and held by its condition.)
+  const bottomed = h.bottomStatus && (update["system.condition"] === SAGA.conditionTrack.length - 1);
+  if ( bottomed ) update["system.condition"] = SAGA.conditionTrack.length - 2;
   if ( h.persistent && r.steps && ("conditionPersistent" in actor.system) ) Object.assign(update, persistentFor(actor, hazard.name));
   if ( Object.keys(update).length ) await actor.update(update);
   if ( h.prone && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) await actor.toggleStatusEffect("prone", { active: true });
+  if ( bottomed && !actor.statuses?.has(h.bottomStatus) ) { await actor.toggleStatusEffect(h.bottomStatus, { active: true }); await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("bottomed", { name: actor.name, what: hazard.name }))}</p>` }); }
   // A hit that takes hold: its owner grabs the creature, or grapples it at once (for whoever runs the owner).
   if ( h.grabs && hazard.owner ) {
     const owner = fromUuidSync(hazard.owner), token = actor.token ?? actor.getActiveTokens()[0]?.document;
@@ -292,9 +296,11 @@ export async function useOwnedHazard(actor, item) {
     if ( !token ) return ui.notifications.warn(H("noToken", { name: actor.name }));
     tokens = nearFor(token, h.reach, h.who).filter(other => (h.who !== "unlike") || !hasLike(other.actor, item));
     if ( !tokens.length ) return ui.notifications.warn(H("nobodyNear", { name: item.name, squares: h.reach }));
-  } else if ( !game.user.targets.size && !canvas.tokens.controlled.length ) return ui.notifications.warn(H("noTargets", { name: item.name }));
+  } else if ( !h.area && !game.user.targets.size && !canvas.tokens.controlled.length ) return ui.notifications.warn(H("noTargets", { name: item.name }));
   if ( h.action && !(await takeAction(actor, h.action, { times: h.actionTimes ?? 1, what: item.name })) ) return;
   if ( h.limit ) await item.update({ "system.used": true });
+  // (An area of its own is placed on the map, a cone from the creature's side.)
+  if ( h.area && !tokens ) return hazardAttack(item, { from: tokenOf(actor) });
   return hazardAttack(item, { tokens: tokens ?? [...game.user.targets] });
 }
 
@@ -328,6 +334,9 @@ export async function ridersAfterDamage(roll, actor) {
     const h = item.system;
     if ( h.versusAttackRoll && !((roll?.total ?? 0) >= (actor.system.defenses?.[h.versusAttackRoll]?.total ?? Infinity)) ) continue;
     const die = /d\d+/.exec(weapon.system.damage ?? "")?.[0] ?? "d6";
+    // One that waits: carried by the creature until its next turn begins.
+    if ( h.waits ) { await actor.createEmbeddedDocuments("ActiveEffect", [{ name: item.name, img: item.img, description: H("waiting", { name: item.name }),
+      flags: { [ID]: { waitingHazard: { ...item.toObject(), uuid: item.uuid, owner: dealer.uuid, ownerName: dealer.name }, modifiers: [], rules: [] } } }]); continue; }
     await hazardAttack(h.weaponDice ? { ...item.toObject(), uuid: item.uuid, system: { ...h.toObject(), damage: `${h.weaponDice}${die}` } } : item, { tokens: [token] });
   }
 }
@@ -336,12 +345,16 @@ export async function ridersAfterDamage(roll, actor) {
 async function auras(combat) {
   const token = combat.combatant?.token;
   if ( !token?.actor || !token.parent ) return;
+  // Several of one kind attack it once: the first that reaches it.
+  const struck = new Set(), { inSight } = await import("./cover.mjs");
   for ( const other of token.parent.tokens ) {
     if ( (other.id === token.id) || !other.actor || other.actor.statuses?.has("dead") || other.actor.statuses?.has("unconscious") ) continue;
     for ( const item of ownedHazards(other.actor) ) {
       const h = item.system;
       if ( !(h.aura > 0) || ((h.who === "enemies") && (other.disposition === token.disposition)) || ((h.who === "unlike") && hasLike(token.actor, item)) ) continue;
-      if ( tokensNear(other, h.aura).some(t => t.id === token.id) ) await hazardAttack(item, { tokens: [token] });
+      if ( struck.has(item.name) || !tokensNear(other, h.aura).some(t => t.id === token.id) || !inSight(other, token) ) continue;
+      struck.add(item.name);
+      await hazardAttack(item, { tokens: [token] });
     }
   }
 }
@@ -420,6 +433,8 @@ export function registerHazards() {
     const token = c?.token;
     if ( !token?.actor ) return;
     for ( const e of carried(token.actor) ) if ( e.flags[ID].hazard.system.recurs === "turnStart" ) await hazardAttack(e.flags[ID].hazard, { tokens: [token], again: true });
+    // What waited for this turn attacks now, once.
+    for ( const e of token.actor.effects.filter(x => x.flags?.[ID]?.waitingHazard) ) { const w = e.flags[ID].waitingHazard; await e.delete(); await hazardAttack(w, { tokens: [token] }); }
     await auras(combat);
     // What comes back on the turn of the creature that gave it: for everyone here who carries one of its.
     for ( const other of (token.parent?.tokens ?? []) ) {

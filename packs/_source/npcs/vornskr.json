@@ -487,7 +487,8 @@
         "onDamage": [
           "Tail"
         ],
-        "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious."
+        "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious.",
+        "bottomStatus": "immobilized"
       },
       "folder": null,
       "sort": 10000

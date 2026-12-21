@@ -1777,6 +1777,7 @@ function detectSituation(actor, melee) {
     if ( target && (target.parent === from.parent) && besideWall(actor, from) && coverForTokens(target, from).reasons.some(x => !x.startsWith("creature:")) ) fixed.push("meCovered");
     if ( allies.nearAttacker ) fixed.push("allyAdjacent");
     if ( allies.nearTarget ) fixed.push("allyNearTarget");
+    if ( allies.counts.allyBoth ) fixed.push("allyBoth");
   }
   return {
     flanking: !!((melee || (from && target && flanksFromAfar(from, target))) && from && target && !target.actor?.system.rules?.has("noFlank") && flankedBy(from, target)),
@@ -1961,7 +1962,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   const less = key => (actor.system.modifiers.totals?.[key] ?? 0) + rollModifiers(actor.system.modifiers.reminders, [key], w.group, bare).bonus
     + (lent ? (lent.totals[key] ?? 0) + rollModifiers(lent.reminders, [key], w.group, bare).bonus : 0);
   // On stun the weapon deals its stun damage, which is its normal damage unless it has one of its own.
-  const dice = addDice((stun && item.system.stunDamage) ? item.system.stunDamage : ((second && item.system.damage2) ? item.system.damage2 : w.formula), w.damageDice);
+  let dice = addDice((stun && item.system.stunDamage) ? item.system.stunDamage : ((second && item.system.damage2) ? item.system.damage2 : w.formula), w.damageDice);
   // The damage types this hit deals, for damage reduction that some types get past.
   const sy = item.system;
   const types = asClub ? ["bludgeoning"] : stun ? ["stun"] : [
@@ -1969,6 +1970,9 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
     ...(sy.ion ? ["ion"] : []),
     // (What the weapon is tagged as: damage reduction against blasters alone goes by it.)
     ...[...(sy.tags ?? [])].map(tag => `tag:${String(tag).trim().toLowerCase()}`)].filter(Boolean);
+  // A target that takes more dice from these types (Sonic Vulnerability): one target only.
+  const weak = only ? (only.system.modifiers?.moreDice ?? []).filter(x => x.only.some(t => types.includes(t))).reduce((n, x) => n + (x.value || 1), 0) : 0;
+  if ( weak ) { dice = addDice(dice, weak); w.damageNotes = [...w.damageNotes, game.i18n.format("SAGA.Damage.moreDiceTaken", { name: only.name, n: weak })]; }
   const kind = (stun || less("damage.stun")) ? "stun" : (item.system.ion ? "ion" : "");
   if ( (kind === "stun") && !stun ) types.splice(0, types.length, "stun");
   const more = (w.damageExtra ?? []).filter(part => foundry.dice.Roll.validate(part)).map(part => ` + ${part}`).join("");

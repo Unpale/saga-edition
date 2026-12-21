@@ -538,7 +538,9 @@
         "keywords": [
           "Area"
         ],
-        "effect": "Immobilized until it escapes."
+        "effect": "Immobilized until it escapes.",
+        "area": "square",
+        "areaRadius": 4
       },
       "folder": null,
       "sort": 12000

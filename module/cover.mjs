@@ -327,14 +327,19 @@ export function alliesNear(attacker, target) {
   if ( !scene ) return { nearAttacker: false, nearTarget: false, closer: 0, counts: { allyAdjacent: 0, allyNearTarget: 0, nearest: 9999 } };
   const grid = scene.grid.size;
   const a = tokenRect(attacker, grid), t = (target && (target.parent === scene)) ? tokenRect(target, grid) : null;
-  const allies = scene.tokens.filter(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden
+  const mates = scene.tokens.filter(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden
     && (other.disposition === attacker.disposition) && !other.actor.system.helpless
-    && (!other.level || !attacker.level || (other.level === attacker.level))).map(other => tokenRect(other, grid));
+    && (!other.level || !attacker.level || (other.level === attacker.level)));
+  const allies = mates.map(other => tokenRect(other, grid));
   const besideAttacker = allies.filter(r => gap(r, a) < EPS).length, besideTarget = t ? allies.filter(r => gap(r, t) < EPS).length : 0;
+  // Their names, for what counts only allies of a kind; and those next to both.
+  const nameOf = i => String(mates[i].actor?.name ?? mates[i].name).toLowerCase();
+  const named = { allyAdjacent: [], allyNearTarget: [], allyBoth: [] };
+  allies.forEach((r, i) => { const byA = gap(r, a) < EPS, byT = !!t && (gap(r, t) < EPS); if ( byA ) named.allyAdjacent.push(nameOf(i)); if ( byT ) named.allyNearTarget.push(nameOf(i)); if ( byA && byT ) named.allyBoth.push(nameOf(i)); });
   // Allies that stand nearer the target than the attacker does.
   const own = t ? gap(a, t) : 0;
   const closer = t ? allies.filter(r => gap(r, t) < own - EPS).length : 0;
   // How many squares away the attacker's nearest ally is: 1 in the next square. 9999 with no ally on the map.
   const nearest = allies.length ? Math.min(...allies.map(r => Math.round(gap(r, a) / grid) + 1)) : 9999;
-  return { nearAttacker: besideAttacker > 0, nearTarget: besideTarget > 0, closer, counts: { allyAdjacent: besideAttacker, allyNearTarget: besideTarget, nearest } };
+  return { nearAttacker: besideAttacker > 0, nearTarget: besideTarget > 0, closer, counts: { allyAdjacent: besideAttacker, allyNearTarget: besideTarget, allyBoth: named.allyBoth.length, nearest, named } };
 }

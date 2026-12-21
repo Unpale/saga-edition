@@ -421,9 +421,15 @@
                 "condition": "",
                 "type": "rage"
               }
-            ]
+            ],
+            "trigger": "hurt",
+            "triggerDamageOver": "will",
+            "stepsAfter": -1,
+            "persistent": true
           }
-        ]
+        ],
+        "limit": "encounter",
+        "maxUses": 1
       },
       "folder": null,
       "sort": 6000

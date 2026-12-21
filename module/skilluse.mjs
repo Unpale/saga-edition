@@ -416,6 +416,7 @@ function repeats(actor, use) {
  * @param {object} [o.call]        The GM's request this answers
  */
 export async function rollUse(actor, skill, use, { prompt, fast = false, call = null, on = null } = {}) {
+  if ( (skill === "useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor) ) return;
   const s = actor.system.skills[skill];
   // Another skill rolled in this one's place (a talent's doing): the check is that skill's, with all that is its own.
   // One that stands in for a single use is looked at here, and taken when it is the better of the two.

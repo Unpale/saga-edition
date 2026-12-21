@@ -461,7 +461,8 @@
             "text": "Ends the poison.",
             "ends": true
           }
-        ]
+        ],
+        "bottomStatus": "immobilized"
       },
       "folder": null,
       "sort": 8000

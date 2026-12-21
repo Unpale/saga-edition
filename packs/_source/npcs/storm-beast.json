@@ -379,7 +379,10 @@
           "Sonic",
           "Area",
           "Cone"
-        ]
+        ],
+        "area": "cone",
+        "areaRadius": 6,
+        "areaAttack": true
       },
       "folder": null,
       "sort": 7000

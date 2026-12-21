@@ -864,7 +864,25 @@
           "Grapple"
         ],
         "trigger": "Pulled in by its Tentacles and pinned against its surface.",
-        "special": "Pull: opposed Grapple check each round, 1 square. Escape: opposed Strength check. Exposed skin: Fear Toxin also applies."
+        "special": "Pull: opposed Grapple check each round, 1 square. Escape: opposed Strength check. Exposed skin: Fear Toxin also applies.",
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "label": "Pulled in",
+            "trigger": "holdingTurnStart",
+            "pulls": 1,
+            "pullsStrength": true
+          }
+        ]
       },
       "folder": null,
       "sort": 16000

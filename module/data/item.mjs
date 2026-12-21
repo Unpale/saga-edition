@@ -145,7 +145,9 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   // Circumstances of the attack it is tied to: all must hold. See SAGA.modifierWhen.
   when: new f.SetField(new f.StringField({ choices: SAGA.modifierWhen })),
   // Counted once for each ally next to the target ("allyNearTarget") or next to the attacker ("allyAdjacent").
-  perAlly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "allyNearTarget", "allyAdjacent", "followerArmed"] }),
+  perAlly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "allyNearTarget", "allyAdjacent", "allyBoth", "followerArmed"] }),
+  // Only allies whose name begins so ("Womp Rat"): its own kind, for what counts allies or needs some near.
+  allyNamed: new f.StringField({ required: true, blank: true, initial: "" }),
   // Either/or: at least one of these circumstances must hold ("flanked or flat-footed"), and at least
   // one of these states ("a lightsaber or a melee weapon in hand").
   whenAny: new f.SetField(new f.StringField({ choices: SAGA.modifierWhen })),
@@ -558,6 +560,8 @@ export const automation = () => ({
     eachRound: new f.BooleanField(),
     // Only while its user is under an effect of this item (by name). Set off only by a failure of at most so much, or by one of a lower level.
     needsEffect: new f.StringField({ required: true, blank: true }),
+    // Set off by damage only when it was more than this defense of the owner's (a rage).
+    triggerDamageOver: new f.StringField({ required: true, blank: true }),
     // A hold it puts on whoever it goes on ("grab" or "grapple"), by its user; a DC to slip it with Escape Bonds (a net).
     holds: new f.StringField({ required: true, blank: true }),
     holdDc: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
@@ -1358,6 +1362,10 @@ export class HazardData extends BaseItemData {
       ignoresEquipment: new f.BooleanField({ label: "SAGA.Hazard.field.ignoresEquipment" }),
       ignoresDR: new f.BooleanField({ label: "SAGA.Hazard.field.ignoresDR" }),
       ignoresSR: new f.BooleanField({ label: "SAGA.Hazard.field.ignoresSR" }),
+      // Set off by damage, it attacks at the start of the creature's next turn, not at once.
+      waits: new f.BooleanField({ label: "SAGA.Hazard.field.waits" }),
+      // Brought to the bottom of the condition track by it: this condition, one step short of unconscious.
+      bottomStatus: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.bottomStatus" }),
       // The skills suggested against it: the check, what it needs, what success does, and whether success ends it.
       skills: new f.ArrayField(new f.SchemaField({
         skill: new f.StringField({ required: true, blank: false, initial: "treatInjury", choices: skills }),

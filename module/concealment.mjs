@@ -81,7 +81,7 @@ export function concealmentBetween({ attacker, target, grid, melee = false, zone
 }
 
 /** The light falling on a point of the viewed scene: null where lighting is not judged. */
-function lightAt(scene, point) {
+export function lightAt(scene, point) {
   try {
     if ( !globalThis.canvas?.ready || (canvas.scene !== scene) || !scene.tokenVision ) return null;
     if ( !game.settings.get(ID, "lightConcealment") ) return null;

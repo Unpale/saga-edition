@@ -383,13 +383,23 @@
         "description": "<p>Its Claw damage is doubled.</p>",
         "modifiers": [
           {
-            "target": "damage.melee",
-            "value": 0,
-            "formula": "",
-            "condition": "Incredible Strength: Claw damage is multiplied by 2",
+            "target": "damage.times",
+            "value": 2,
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
             "weaponNames": [
               "Claw"
             ]

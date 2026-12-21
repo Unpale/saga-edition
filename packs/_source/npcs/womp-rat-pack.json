@@ -251,11 +251,12 @@
             "target": "attack.melee",
             "value": 2,
             "formula": "",
-            "condition": "Overwhelm: for each allied Womp Rat next to it",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "",
-            "perAlly": "allyAdjacent"
+            "perAlly": "allyAdjacent",
+            "allyNamed": "Womp Rat"
           }
         ]
       },

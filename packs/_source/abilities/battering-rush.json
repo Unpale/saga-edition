@@ -7,13 +7,26 @@
     "description": "<p>When it charges a Large or larger vehicle and hits, it deals double damage and may push the vehicle 1 square.</p>",
     "modifiers": [
       {
-        "target": "damage.melee",
-        "value": 0,
+        "target": "damage.times",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
         "when": [
           "charge",
           "targetVehicle"
         ],
-        "condition": "Battering Rush: double damage against a Large or larger vehicle; may push it 1 square"
+        "action": ""
       }
     ]
   },

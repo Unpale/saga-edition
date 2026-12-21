@@ -526,11 +526,12 @@
             "label": "Shadow Cloak",
             "applies": "self",
             "action": "standard",
-            "duration": "manual",
+            "duration": "thisTurn",
             "statuses": [
               "totalConcealment"
             ],
-            "text": "Total concealment until it attacks or its turn ends."
+            "text": "Total concealment until it attacks or its turn ends.",
+            "endsOn": "attack"
           }
         ]
       },

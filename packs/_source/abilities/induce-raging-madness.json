@@ -11,7 +11,8 @@
       "Tendril"
     ],
     "effect": "Must include its nearest ally in an attack this turn.",
-    "trigger": "It damages a creature with a melee attack."
+    "trigger": "It damages a creature with a melee attack.",
+    "waits": true
   },
   "flags": {
     "saga-edition": {
