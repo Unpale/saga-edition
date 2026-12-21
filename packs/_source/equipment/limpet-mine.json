@@ -37,7 +37,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Attached to a vehicle or droid of Large size or larger, never to a character or a smaller droid. It ignores the damage reduction of what it is attached to. It deals 6d6 energy damage in a 1-square burst, half to those it misses. Activating it is a standard action, and it goes off one round later.</p>",
+    "description": "<p>Attached to a vehicle or droid of Large size or larger, never to a character or a smaller droid. It ignores the damage reduction of what it is attached to. It deals 6d6 energy damage to everyone in a 1-square burst, with no attack roll. Activating it is a standard action, and it goes off one round later.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Limpet Mine",

@@ -37,7 +37,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Placed on the ground in an adjacent square. It deals 8d6 piercing damage in a 2-square burst, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "description": "<p>Placed on the ground in an adjacent square. It deals 8d6 piercing damage to everyone in a 2-square burst, with no attack roll. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Flechette Mine",

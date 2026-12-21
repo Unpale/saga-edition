@@ -37,7 +37,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Reacts only to heavy targets, repulsorlift vehicles included. It deals 4d10x2 slashing damage in a 3x3-square area, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "description": "<p>Reacts only to heavy targets, repulsorlift vehicles included. It deals 4d10x2 slashing damage to everyone in a 3x3-square area, with no attack roll. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Vehicular Mine",

@@ -46,7 +46,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Fixed in the ground or to metal, and set off by a timer, a manual trigger or a tripwire. Rigging a tripwire takes a DC 10 Mechanics check, and linking further mines so that all go off together one more DC 10 check for each. It deals 6d6 piercing damage in a 6-square cone, in the direction chosen when the mine was placed, half to those it misses. Setting it is a full-round action.</p>",
+    "description": "<p>Fixed in the ground or to metal, and set off by a timer, a manual trigger or a tripwire. Rigging a tripwire takes a DC 10 Mechanics check, and linking further mines so that all go off together one more DC 10 check for each. It deals 6d6 piercing damage to everyone in a 6-square cone, in the direction chosen when the mine was placed, with no attack roll. Setting it is a full-round action.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Antipersonnel Mine",

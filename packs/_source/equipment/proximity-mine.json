@@ -37,7 +37,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Placed on the ground in an adjacent square or against a solid surface. Its sensors wake 1 round later, which leaves time to move away. It deals 6d6 energy damage in a 3-square burst, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "description": "<p>Placed on the ground in an adjacent square or against a solid surface. Its sensors wake 1 round later, which leaves time to move away. It deals 6d6 energy damage to everyone in a 3-square burst, with no attack roll. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Proximity Mine",

@@ -37,7 +37,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Concealed on or below the ground; it leaps up before it goes off. It deals 6d6 slashing damage in a 3x3-square area, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "description": "<p>Concealed on or below the ground; it leaps up before it goes off. It deals 6d6 slashing damage to everyone in a 3x3-square area, with no attack roll. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Bounding Mine",

@@ -2,17 +2,6 @@
 
 Things decided on but not built yet.
 
-## Waiting on the owner
-
-**Do mines make an attack roll at all?** The mine entries give damage and a burst, and no attack roll. The system made every mine a
-hazard that attacks everyone in its burst at +10 against Reflex Defense, half damage on a miss, after the hazards that are mines
-(Forgotten Minefield +15, Detonite +10, Repulsorlift Inhibitor +10). The mine descriptions' "half to those it misses" is that
-reading, not the entries' words. Other answers: no roll, everyone in the burst takes the damage; or something else the owner names.
-
-**A human follower's one item from another template.** The followers rules (Special Follower Types, Human Followers) let a human
-follower take one item from a follower template other than its own; the examples are a defense bonus and an ability bonus. Can that
-item be the other template's base attack progression (a Defensive follower taking Aggressive's full one)? Now: yes.
-
 ## Topics the owner will explain
 
 Put here at the owner's word, to be explained later: missiles; hacking; doors; explosives; skill challenges; storage.

@@ -37,7 +37,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Concealed on or below the ground, with a vibration sensor. It deals 4d6 slashing damage in a 2x2-square area, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "description": "<p>Concealed on or below the ground, with a vibration sensor. It deals 4d6 slashing damage to everyone in a 2x2-square area, with no attack roll. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Static Mine",
