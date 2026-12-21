@@ -1,0 +1,73 @@
+{
+  "_id": "saga5ee400cc5c97",
+  "name": "Space Travel Hazards (Moderate)",
+  "img": "icons/svg/hazard.svg",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "saga152eec6811ed",
+      "type": "text",
+      "name": "Dense dust cloud",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Dense dust cloud: Use Sensors takes -5 for every 2 squares to the target (not every 10).</p>",
+      "weight": 1,
+      "range": [
+        1,
+        8
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga224eb72cbba9",
+      "type": "text",
+      "name": "Asteroid field",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Asteroid field: a collision alarm. DC 15 Pilot check to avoid colliding with a Gargantuan object; +2 to the DC for each round before the check.</p>",
+      "weight": 1,
+      "range": [
+        9,
+        14
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga7a87c283f4f7",
+      "type": "text",
+      "name": "High radiation",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>High radiation: false contacts drop the ship out of hyperspace. The navigator plots a new course out of it at -5 on Use Computer.</p>",
+      "weight": 1,
+      "range": [
+        15,
+        18
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga577d6de446ea",
+      "type": "text",
+      "name": "Unexpected gravity field",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Unexpected gravity field: structural stress. The ship's armor bonus is 2 lower until its persistent conditions are gone.</p>",
+      "weight": 1,
+      "range": [
+        19,
+        20
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

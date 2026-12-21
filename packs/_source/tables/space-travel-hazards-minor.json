@@ -1,0 +1,73 @@
+{
+  "_id": "sagaa340d7e177eb",
+  "name": "Space Travel Hazards (Minor)",
+  "img": "icons/svg/hazard.svg",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "saga5c337738fe04",
+      "type": "text",
+      "name": "Dust cloud",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Dust cloud: sensors and communications clog. Use Sensors takes -5 for every 5 squares to the target (not every 10).</p>",
+      "weight": 1,
+      "range": [
+        1,
+        8
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagaaa24c7c2d397",
+      "type": "text",
+      "name": "Debris",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Debris: a collision alarm. DC 15 Pilot check to avoid colliding with a Huge object; +1 to the DC for each round before the check.</p>",
+      "weight": 1,
+      "range": [
+        9,
+        14
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga2dc0e51e60bd",
+      "type": "text",
+      "name": "Gravity field, too fast",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Gravity field, too fast: structural stress. The ship's armor bonus is 1 lower until its persistent conditions are gone.</p>",
+      "weight": 1,
+      "range": [
+        15,
+        18
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagaf746b3971be3",
+      "type": "text",
+      "name": "Supernova radiation",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Supernova radiation: the computers overload. Use Computer checks aboard take -5 until the ship's persistent conditions are gone.</p>",
+      "weight": 1,
+      "range": [
+        19,
+        20
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

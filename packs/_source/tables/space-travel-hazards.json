@@ -1,0 +1,73 @@
+{
+  "_id": "saga1bfbbe48a1e0",
+  "name": "Space Travel Hazards",
+  "img": "icons/svg/hazard.svg",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "<p>For a starship disabled by a badly plotted hyperspace course. Roll for the severity, then on that severity's table.</p>",
+  "results": [
+    {
+      "_id": "saga6d34aac7f4ef",
+      "type": "text",
+      "name": "Minor",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Minor: roll on Space Travel Hazards (Minor).</p>",
+      "weight": 1,
+      "range": [
+        1,
+        8
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga5eedf60db2bb",
+      "type": "text",
+      "name": "Moderate",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Moderate: roll on Space Travel Hazards (Moderate).</p>",
+      "weight": 1,
+      "range": [
+        9,
+        14
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga321fc0a3746d",
+      "type": "text",
+      "name": "Major",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Major: roll on Space Travel Hazards (Major).</p>",
+      "weight": 1,
+      "range": [
+        15,
+        19
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagacf26c4b520a0",
+      "type": "text",
+      "name": "Twice",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Twice: roll on this table two more times.</p>",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

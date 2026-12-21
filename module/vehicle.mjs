@@ -892,7 +892,24 @@ async function astrogate(vehicle, crew, view, skill = "useComputer") {
   if ( second.pass ) return say(vehicle, V("astro.caught", { name: vehicle.name }));
   const damage = mishapDamage(vehicle.system.hp.max, a.dc, second.total);
   await vehicle.update({ "system.condition": Math.min(BOTTOM(), vehicle.system.condition + 1), "system.conditionPersistent": true, "system.hp.value": Math.max(0, vehicle.system.hp.value - damage) });
-  return say(vehicle, V((vehicle.system.condition >= BOTTOM()) || (vehicle.system.hp.value <= 0) ? "astro.lost" : "astro.mishap", { name: vehicle.name, damage }));
+  const lost = (vehicle.system.condition >= BOTTOM()) || (vehicle.system.hp.value <= 0);
+  if ( lost ) return say(vehicle, V("astro.lost", { name: vehicle.name, damage }), `<div class="saga-effect-card"><button type="button" data-saga-space-hazard><i class="fa-solid fa-dice-d20" inert></i> ${escape(V("astro.hazardButton"))}</button></div>`);
+  await say(vehicle, V("astro.mishap", { name: vehicle.name, damage }));
+  const late = await new foundry.dice.Roll(`${R().astrogation.days} * @drive * 2`, { drive: view.hyperdrive }).evaluate();
+  return late.toMessage({ speaker: speakerOf(vehicle), flavor: escape(V("astro.arrivesLate", { name: vehicle.name, drive: view.hyperdrive })), flags: { [ID]: { jumped: vehicle.uuid } } });
+}
+
+/** A space travel hazard for a ship a bad course disabled: its severity, then the mishap, from the Tables compendium. On a 20, two more. */
+export async function spaceHazard(depth = 0) {
+  const pack = game.packs.get(`${ID}.tables`), docs = pack ? await pack.getDocuments() : [];
+  const byName = name => docs.find(t => t.name === name);
+  const severity = byName("Space Travel Hazards");
+  if ( !severity ) return;
+  const drawn = await severity.draw({ displayChat: true });
+  const total = drawn.roll?.total ?? 0;
+  if ( (total >= 20) && (depth < 3) ) { await spaceHazard(depth + 1); return spaceHazard(depth + 1); }
+  const which = (total <= 8) ? "Minor" : (total <= 14) ? "Moderate" : "Major";
+  return byName(`Space Travel Hazards (${which})`)?.draw({ displayChat: true });
 }
 
 /**
@@ -1081,6 +1098,13 @@ export function registerVehicle({ applyDamageTo }) {
     }
   });
 
+  // A disabled ship's space travel hazard: the GM rolls it.
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    for ( const b of html.querySelectorAll("[data-saga-space-hazard]") ) {
+      if ( !game.user.isGM ) { b.remove(); continue; }
+      b.addEventListener("click", () => { b.disabled = true; spaceHazard(); });
+    }
+  });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const flags = message.flags?.[ID];
     if ( !flags ) return;

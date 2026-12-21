@@ -451,7 +451,6 @@ or a named character's own gear was left out. Still missing, each waiting on som
   dovin basals; a dark side spirit's travel and possession; most droid makers' traits (the once-a-day and
   once-an-encounter ones are Use buttons). Area attacks by Force powers and hazards do not yet add a group's 2 dice.
 - **Total-replacement cyborgs.**
-- **The table of hyperspace mishaps.**
 
 ## What the added content leaves in words
 

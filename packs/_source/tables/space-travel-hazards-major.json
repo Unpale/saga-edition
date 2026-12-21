@@ -1,0 +1,115 @@
+{
+  "_id": "saga73f6bef25e4a",
+  "name": "Space Travel Hazards (Major)",
+  "img": "icons/svg/hazard.svg",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "saga1415f90a89a5",
+      "type": "text",
+      "name": "Dense asteroid field",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Dense asteroid field: a collision alarm. DC 15 Pilot check to avoid colliding with a Colossal object; +5 to the DC for each round before the check.</p>",
+      "weight": 1,
+      "range": [
+        1,
+        6
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga83af4d1b0b16",
+      "type": "text",
+      "name": "Superdense dust cloud",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Superdense dust cloud: Use Sensors takes -5 for every square to the target (not every 10).</p>",
+      "weight": 1,
+      "range": [
+        7,
+        10
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagaf5a8b3ea7dd4",
+      "type": "text",
+      "name": "Dumped cargo",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Dumped cargo: a collision alarm. DC 15 Pilot check to avoid a Huge object; +1 to the DC for each round before the check. Avoided, it may be salvaged: 10d10 tons, each worth 10d10 x 10 credits.</p>",
+      "weight": 1,
+      "range": [
+        11,
+        13
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagab37469595634",
+      "type": "text",
+      "name": "A Colossal ship with a dead hyperdrive",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>A Colossal ship with a dead hyperdrive: a collision alarm. DC 15 Pilot check to avoid it; +5 to the DC for each round before the check. Its crew may be alive, and in need of help or helpless.</p>",
+      "weight": 1,
+      "range": [
+        14,
+        15
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagabbae0a38246f",
+      "type": "text",
+      "name": "The edge of a black hole",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>The edge of a black hole: the hull is warped. The ship's armor bonus is 5 lower until its persistent conditions are gone.</p>",
+      "weight": 1,
+      "range": [
+        16,
+        17
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "sagaaa1278303bd6",
+      "type": "text",
+      "name": "A dense star cluster",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>A dense star cluster: the hyperdrive burns out. It is disabled; a DC 30 Mechanics check repairs it, as a class 15.</p>",
+      "weight": 1,
+      "range": [
+        18,
+        19
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "saga43338f9a9a57",
+      "type": "text",
+      "name": "Near a gas giant",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Near a gas giant: the hull plating corrodes. The ship takes 10% of its total hit points in damage more.</p>",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

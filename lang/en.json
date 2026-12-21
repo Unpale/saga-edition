@@ -4861,7 +4861,9 @@
         "recheck": "Astrogation: checking the course",
         "caught": "{name}: the error is caught before the jump. The course has to be plotted again.",
         "mishap": "{name} jumps on a bad course: one persistent step down the condition track and {damage} damage, until it has maintenance. It arrives in twice the expected time.",
-        "lost": "{name} jumps on a bad course and takes {damage} damage: it is disabled, and drops out of hyperspace somewhere between its origin and its destination."
+        "lost": "{name} jumps on a bad course and takes {damage} damage: it is disabled, and drops out of hyperspace somewhere between its origin and its destination.",
+        "arrivesLate": "{name} arrives late. Days to arrive, twice the usual, with a class {drive} hyperdrive:",
+        "hazardButton": "Roll a space travel hazard"
       },
       "tractor": {
         "grapple": "Grapple",
