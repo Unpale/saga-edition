@@ -220,7 +220,7 @@ Things decided on but not built yet.
 - **Minions.** Attract Minion and Attract Superior Minion pick a nonheroic character from the compendium, up to the level
   they allow; it joins as a character of its own, owned with its master. Its species and the rest are the compendium's.
 
-- **Feats and talents that could still be automated.** 4 are left, with the reason for each in `automation-review.md` outside the system folder: Synchronized Fire (two attackers' damage as one),
+- **Feats and talents that could still be automated.** 3 are left, with the reason for each in `automation-review.md` outside the system folder:
   Breaching Explosive (doors and walls are not targets), Quick Modification (who built a lightsaber is not kept), Vahl's Brand (part of a hit's damage cannot have a type of its own).
 - **Explosives.** A Power Pack Bomb's damage depends on the packs it is made of, so it has no hazard of its own and is rolled by hand. Mine Mastery and Skilled Demolitionist change an action and stay in words.
 - **Copies made before this.** A character's own copies of changed feats and talents keep their old fields until they are added again.
@@ -265,7 +265,6 @@ Things decided on but not built yet.
   nothing; a new actor needs the GM connected unless the player may create actors.
 - **Ledger.** Every change of a character's credits is a line in their ledger, and one character can pay another. A character sheet for a droid or an NPC has no ledger button
   unless it uses the character sheet's Equipment tab.
-- **Calendar and Foundry's clock.** To look at later: whether ending a day on the calendar should also move Foundry's world time by a day, so that effects that last hours run out and what comes back each day does.
 - **Calendar.** It is not only for downtime: the GM ends a day whenever they like. Work that takes a Mechanics check (a step of a job on the bench, hours on a project) is put
   on a shared calendar of eight working hours a day; others join as helpers, everyone rolls on the day it falls
   due, and it is decided and done when the GM ends the day. A GM setting switches it off, and help is then typed
@@ -346,8 +345,9 @@ Things decided on but not built yet.
 
 - **Fitting a system.** Each kind of system has a button for its check on the droid tab (a processor has two): it
   is rolled by a character trained in the skill, the droid itself at -5. Nothing is fitted or removed by the roll.
-- **Maintenance checks.** Past 100 running hours the droid tab has the hour's Endurance check, at its DC. Failing
-  moves the droid -1 persistent step, which a recharge takes off. Nothing asks for the check as each hour passes.
+- **Maintenance checks.** Running hours are not counted: the droid tab says the rule (a recharge every 100 hours, then an
+  Endurance check each hour, DC 10 + the hours over) and has the check, at the DC the GM says. Failing moves the droid -1
+  persistent step, which a recharge takes off.
 - **Restraining bolt.** Switching it on holds the droid still. Attaching or removing it, and a heuristic droid
   working its own loose, are skill uses.
 - **Reprogramming, memory wipes and moving a memory to a new chassis** are skill uses against the droid's Will
