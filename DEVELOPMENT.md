@@ -142,6 +142,21 @@ the real buttons, read the result, then delete what was created.
 - The player's side of anything that goes through the GM relay (section 12) has only ever been tested
   as the GM. It needs a second client to verify.
 
+### Git and releases
+
+The system folder is a git repository, published on GitHub (public, not listed on foundryvtt.com). Commits go under
+GitHub's noreply address set in the repository's own git config, never a personal email. Not in git: the built packs (LevelDB,
+made from `packs/_source`), `dist/`, and `tools/authoring/` (raw wiki data and working briefs, kept on this computer).
+
+A release, with the world shut down and the packs built:
+
+    node tools/release.mjs            # dist/saga-edition.zip and dist/system.json, manifest and download addresses set
+    node tools/release.mjs --publish  # the same, then GitHub release v<version> with both files
+
+Raise `version` in system.json first: Foundry offers an update only when the version is higher. Foundry installs from the
+manifest address `https://github.com/<owner>/<repo>/releases/latest/download/system.json`, which always gives the newest
+release. Zips are made only when asked.
+
 ### Offline tests
 
     node tools/tests/run.mjs "$LOCALAPPDATA/Programs/Foundry Virtual Tabletop/resources/app"
