@@ -875,6 +875,76 @@
       "_id": "d0762bc5527dde47",
       "folder": null,
       "sort": 13000
+    },
+    {
+      "_id": "8a41febf3d584b50",
+      "name": "Propulsion Pack",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Life Support",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 10,
+        "cost": 200,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "swift",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "moves.swim",
+            "value": 8,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "moves.swim",
+            "value": 0,
+            "formula": "",
+            "type": "",
+            "condition": "without Seatrooper Armor's stabilizing fins: 25% less",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Swift action to switch on: swim speed 8 squares until the end of your turn. It has 10 charges and can keep running, so later rounds of continuous use need no swift action. Worn without Seatrooper Armor's stabilizing fins, your swim speed is reduced by 25%.</p>",
+        "stackable": false,
+        "size": "small",
+        "charges": 10,
+        "chargesLeft": 10
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
     }
   ],
   "effects": [],

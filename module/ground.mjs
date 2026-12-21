@@ -16,6 +16,7 @@ export function configureGround() {
   const actions = CONFIG.Token.movement.actions;
   actions.sagaWithdraw = { label: "SAGA.Ground.withdraw", icon: "fa-solid fa-person-walking-arrow-right", img: "icons/svg/walk.svg", order: 0.5, speedMultiplier: 0.5, terrainAction: "walk", costMultiplier: 2 };
   actions.sagaWithdraw.getCostFunction = token => ((token?.actor?.system?.modifiers?.totals?.["withdraw.full"] > 0) || (token?.actor?.system?.rules?.has?.("slipsAway") && token.parent?.tokens?.some(t => t.actor?.effects?.some(e => (e.flags?.[ID]?.mark === "Dodge") && (e.flags[ID].fromActor === token.actor.uuid))))) ? cost => cost : (() => { const speed = token?.actor?.system?.movement?.total || 6, more = token?.actor?.system?.modifiers?.totals?.["withdraw.more"] ?? 0, n = Math.min(speed, Math.floor(speed / 2) + more); return cost => cost * speed / Math.max(1, n); })();
+  actions.sagaRun = { label: "SAGA.Ground.run", icon: "fa-solid fa-person-running", img: "icons/svg/walk.svg", order: 0.6, terrainAction: "walk" };
   // Climbing, swimming and the like, for one with a speed of that kind: a square costs as much of its speed as a square of that speed is.
   for ( const mode of ["climb", "swim", "burrow", "fly"] ) {
     const a = actions[mode], usual = a?.getCostFunction;

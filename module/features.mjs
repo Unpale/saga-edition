@@ -93,7 +93,7 @@ export async function takeGoods(actor, cls, index) {
   if ( s.goods.pays && ((actor.system.credits ?? 0) < got.cost) ) return warn("goodsCredits", { name: got.name, cost: got.cost.toLocaleString(game.i18n.lang) });
   const doc = await fromUuid(got.id), data = doc.toObject();
   delete data._id;
-  if ( got.type === "vehicle" ) { const { Actor } = foundry.documents; if ( game.user.can("ACTOR_CREATE") ) await Actor.implementation.create({ ...data, ownership: { default: 0, [game.user.id]: 3 } }); else if ( !(await relay("stationActor", { ...data, ownership: { default: 0, [game.user.id]: 3 } })) ) return; }
+  if ( got.type === "vehicle" ) { const { Actor } = foundry.documents; if ( game.user.can("ACTOR_CREATE") ) await Actor.implementation.create({ ...data, ownership: { default: 0, [game.user.id]: 3 } }); else if ( !(await relay("stationActor", { ...data, ownership: { default: 0, [game.user.id]: 3 } }, { noGM: "SAGA.Relay.noGMNew" })) ) return; }
   else await actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(data, { system: { carry: "carried" } })]);
   if ( s.goods.pays ) await actor.update({ "system.credits": (actor.system.credits ?? 0) - got.cost }, { sagaWhy: s.goods.name });
   await cls.setFlag(ID, `goods.${index}`, { spent: (s.spent ?? 0) + got.cost, level: s.levels });

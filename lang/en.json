@@ -794,6 +794,9 @@
       "secondWind": "Second wind",
       "none": "{what} takes a {action}, and none was left this turn.",
       "noneSurprise": "{what} takes a {action}. The surprise round allows a single standard, move or swift action, and it was used.",
+      "noRun": "{name} cannot run now: running takes the whole turn.",
+      "runFar": "{name} has run {moved} squares; a run covers {run}.",
+      "ran": "Ran",
       "noMove": "{name} moved with no move action left this turn.",
       "moved": "Moved",
       "cell": {
@@ -3165,7 +3168,8 @@
       "lost": "{name}'s turn has come: the readied action is lost."
     },
     "Relay": {
-      "noGM": "That needs the GM to be connected: it changes another character."
+      "noGM": "That needs the GM to be connected: it changes another character.",
+      "noGMNew": "Making a new droid or craft needs the GM to be connected, or your permission to create actors."
     },
     "Ledger": {
       "name": "Ledger",
@@ -5803,6 +5807,7 @@
     },
     "Ground": {
       "withdraw": "Withdraw",
+      "run": "Run",
       "line": "Line"
     },
     "Feature": {

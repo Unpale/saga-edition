@@ -252,7 +252,7 @@ export async function makeActor(data) {
   data.ownership = { default: 0, [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER };
   data.flags = { ...(data.flags ?? {}), [ID]: { ...(data.flags?.[ID] ?? {}), ordered: token } };
   if ( game.user.can("ACTOR_CREATE") ) return foundry.documents.Actor.implementation.create(data);
-  const id = await relay("stationActor", data);
+  const id = await relay("stationActor", data, { noGM: "SAGA.Relay.noGMNew" });
   for ( let i = 0; id && (i < 20); i++ ) { const made = game.actors.get(id) ?? game.actors.find(a => a.getFlag(ID, "ordered") === token); if ( made ) return made; await new Promise(r => setTimeout(r, 100)); }
   return null;
 }

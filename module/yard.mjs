@@ -491,7 +491,8 @@ class Yard extends foundry.applications.api.ApplicationV2 {
     const words = this.query.toLowerCase().split(/\s+/).filter(Boolean);
     const typed = this.query.trim().toLowerCase(), rank = e => { const n = e.name.toLowerCase(); return !typed ? 2 : n.startsWith(typed) ? 0 : n.includes(typed) ? 1 : 2; };
     const found = list.filter(e => (!this.cat || (e.system.category === this.cat)) && words.every(w => `${e.name} ${e.text}`.toLowerCase().includes(w))).sort((a, b) => (rank(a) - rank(b)) || a.name.localeCompare(b.name));
-    const dcOf = e => v ? R.install.dc + (e.system.emplacementPoints ?? 0) : (R.droid[e.system.category] ?? R.droid.accessory).dc;
+    const selfMore = (!v && maker && (maker.uuid === actor.uuid)) ? R.droid.self : 0;
+    const dcOf = e => v ? R.install.dc + (e.system.emplacementPoints ?? 0) : (R.droid[e.system.category] ?? R.droid.accessory).dc + selfMore;
     const wares = found.slice(0, 80).map(e => { const ep = e.system.emplacementPoints ?? 0, cost = price(e), n = this.plan.filter(x => x.uuid === e.uuid).length;
       return `<article class="ware${n ? " in" : ""}"><img src="${escape(e.img || "icons/svg/item-bag.svg")}" alt=""><div class="what"><h4>${escape(e.name)}</h4>
         <p class="meta">${v ? `<span class="pips" data-tooltip="${ep} EP">${ep ? (ep <= 6 ? "■".repeat(ep) : `${ep} EP`) : "□"}</span>` : ""}<span>${escape(catName(e.system.category))}</span><span>DC ${dcOf(e)}</span></p>

@@ -226,9 +226,9 @@
             "skillUse": "persuasion-change-attitude"
           },
           {
-            "target": "skill.all",
-            "value": 0,
-            "condition": "Cooperative: Aid Another automatically succeeds if the ally is adjacent and can hear and understand you",
+            "target": "use.sure",
+            "value": 1,
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",

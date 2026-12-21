@@ -371,6 +371,20 @@ export async function takeMovement(entry, movement = null) {
   if ( !tracking() ) return;
   const pool = { ...poolOf(entry) };
   const plain = entry.actor?.system.movement?.total ?? entry.actor?.system.speed ?? 6;
+  // Running takes the whole turn, once, and covers the run distance the sheet shows.
+  const running = (entry.token?.movementAction === "sagaRun") || !!movement?.passed?.waypoints?.some?.(w => w.action === "sagaRun");
+  if ( running ) {
+    const moved = squaresMoved(entry.token, movement, pool.raw ?? pool.moved ?? 0);
+    let next = { ...pool, raw: moved, moved };
+    if ( !pool.running ) {
+      const spent = spendAction(pool, "fullRound");
+      if ( !spent.ok ) ui.notifications.info(game.i18n.format("SAGA.Turn.noRun", { name: entry.name }));
+      else next = { ...spent.pool, raw: moved, moved, running: true, runFrom: pool.moved ?? 0 };
+    }
+    const far = entry.actor?.system.movement?.run ?? (plain * 4);
+    if ( next.running && ((moved - (next.runFrom ?? 0)) > far) ) ui.notifications.info(game.i18n.format("SAGA.Turn.runFar", { name: entry.name, moved: moved - (next.runFrom ?? 0), run: far }));
+    return entry.setFlag(ID, "actions", noted(pool, next, game.i18n.localize("SAGA.Turn.ran")));
+  }
   // (So many squares more for a move that ends beside a creature it marked for that: a quarry.)
   const marking = (entry.actor?.system.modifiers?.reminders ?? []).filter(r => (r.target === "speed") && r.marked && (r.value > 0));
   const tok = entry.token, g = tok?.parent?.grid?.size ?? 1, near = (a, b) => (Math.max(0, Math.abs(a.x - b.x) - (g * ((a.x < b.x) ? (a.width ?? 1) : (b.width ?? 1)))) < 1) && (Math.max(0, Math.abs(a.y - b.y) - (g * ((a.y < b.y) ? (a.height ?? 1) : (b.height ?? 1)))) < 1);

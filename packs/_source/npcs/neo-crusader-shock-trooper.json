@@ -1504,6 +1504,70 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "_id": "c85578da0c6c0be9",
+      "name": "Built-in Jet Pack",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Survival",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "swift",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "moves.fly",
+            "value": 4,
+            "condition": ""
+          },
+          {
+            "target": "skill.pilot",
+            "value": 0,
+            "condition": "DC 20 when landing after moving more than 12 squares in the same turn, or fall prone",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>The jet pack built into the armor: swift action to switch on, fly speed 4 squares until the end of the turn, 10 charges. Landing after more than 12 squares in a turn needs a DC 20 Pilot check or the wearer falls prone.</p>",
+        "stackable": false,
+        "size": "medium",
+        "charges": 10,
+        "chargesLeft": 10
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
     }
   ],
   "effects": [],

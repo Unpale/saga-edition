@@ -417,7 +417,7 @@ A talent's, feat's or class's effect with `powerFor` (names, descriptors, or "*"
 
 ### Ground, pushing, withdrawing, lines (`ground.mjs`)
 
-On Foundry's own features: withdrawing is a movement action (`sagaWithdraw`, half speed, provokes nothing), being pushed is its "displace" (update option `sagaPushed`), difficult ground is a
+On Foundry's own features: withdrawing is a movement action (`sagaWithdraw`, half speed, provokes nothing), and so is running (`sagaRun`: `takeMovement` in turn.mjs spends a full-round action once, marks the pool `running`, and says when the run passes `movement.run`), being pushed is its "displace" (update option `sagaPushed`), difficult ground is a
 region with its movement cost behavior, cleared with the fight; `SagaTerrain` gives the sure-footed normal cost. `placeLine` uses `canvas.regions.placeRegion`. What a move left and cost comes from the
 `moveToken` hook (`placesLeft`, `squaresOf`), so every square passed through counts.
 
@@ -1127,7 +1127,7 @@ A player cannot write to another player's actor. Anything that does (handing ove
 invoice, paying) calls `relay(op, data)`: the GM's client runs it directly, a player's client sends it
 as a user query of Foundry's (`CONFIG.queries["saga-edition.relay"]`) to the active GM's client, and waits up to 10 seconds for what it answers: false when it
 failed, else the handler's word, number or yes or no. A handler is told who asked. Handlers are registered with `onRelay(op, fn)` in
-`ledger.mjs` and `orders.mjs`. With no GM connected the player gets a warning. Tested from a player's client on 2026-12-12 (a second login
+`ledger.mjs` and `orders.mjs`. With no GM connected the player gets a warning (`relay(op, data, { noGM })` gives it in other words: making a new actor uses `SAGA.Relay.noGMNew`). Tested from a player's client on 2026-12-12 (a second login
 at `http://127.0.0.1:30000`, which keeps its own session beside the GM's at `localhost`): sending,
 working the bench, returning, paying an invoice and giving credits all work in both directions. The world
 has a player user "ZZ Player" (no password) kept for such tests.

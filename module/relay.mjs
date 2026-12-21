@@ -15,10 +15,10 @@ export function onRelay(op, fn) { handlers[op] = fn; }
  * Ask for an operation: done here when this is the GM, sent to the GM otherwise.
  * @returns {Promise<*>}  false when it could not be done; otherwise what it answered, if that is a word, a number or a yes or no, or true
  */
-export async function relay(op, data) {
+export async function relay(op, data, { noGM = "SAGA.Relay.noGM" } = {}) {
   if ( game.user.isGM ) { const answer = await handlers[op]?.(data, game.user); return plain(answer) ?? true; }
   const gm = game.users.activeGM;
-  if ( !gm ) { ui.notifications.warn("SAGA.Relay.noGM", { localize: true }); return false; }
+  if ( !gm ) { ui.notifications.warn(noGM, { localize: true }); return false; }
   const asked = gm.query(QUERY, { op, data: JSON.parse(JSON.stringify(data ?? {})) }).then(answer => answer ?? true)
     .catch(err => { console.error(`${ID} | ${op}`, err); return false; });
   return Promise.race([asked, new Promise(resolve => setTimeout(() => resolve(true), PATIENCE))]);

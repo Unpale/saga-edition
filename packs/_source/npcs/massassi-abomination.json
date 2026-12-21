@@ -1708,6 +1708,37 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "_id": "3d7bb37092317e26",
+      "name": "Abominable Presence",
+      "type": "hazard",
+      "img": "icons/svg/hazard.svg",
+      "system": {
+        "description": "<p>Any creature that starts its turn within 6 squares of it takes a -2 penalty on attack rolls; other Sith abominations do not. Fear effect.</p>",
+        "defense": "",
+        "aura": 6,
+        "who": "unlike",
+        "kinds": [
+          "mindAffecting",
+          "fear"
+        ],
+        "lasts": 1,
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": ""
+          }
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
     }
   ],
   "effects": [],

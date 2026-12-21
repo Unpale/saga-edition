@@ -45,9 +45,6 @@ Things decided on but not built yet.
   the nearest listed system's (`tools/authoring/stock-points.cjs`).
 - Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.
 - The opening crawl has been run with one player, not with several on separate computers.
-- A droid working on itself sees the plain DC in the shop; the 5 more shows in the plan and on the project.
-- A player who may not make actors is told "that needs the GM: it changes another character" when starting a
-  new droid, craft or design: the words do not fit.
 - A craft's maker is not kept, so the rule that one maker's stock craft have five spare emplacement points is
   applied only to the craft named for it.
 - Craft and droids already in a world keep the escape pods and spare points they had: only the compendium was
@@ -115,7 +112,7 @@ Things decided on but not built yet.
   done: every figure is the system's own, with no hidden adjustments; checked against the blocks, 735 of 801 attack lines
   and 3,003 of 3,259 defenses and skills match, and what is left (the blocks' own mistakes, with their causes) is in
   `tools/npc-differences.md`; nine have a
-  base attack bonus one off the block's; about 200 kinds of possession with no compendium entry (uniforms, robes,
+  base attack bonus one off the block's; about 160 kinds of possession with no compendium entry (uniforms, robes,
   some armors) are named in the notes; named individuals and heroes are left out, as are fan-made pages, squads and
   droids (which have a compendium of their own). The class of beasts is in the Classes compendium.
 - **Creature abilities.** 117 in the Creature Abilities compendium, on the creatures that have them. One that
@@ -194,8 +191,8 @@ Things decided on but not built yet.
 - **Reactions.** A creature may take only one reaction to any one action. The slip closes once one is taken; the list under the chat card still offers the rest.
 - **Tumble.** A successful check means the movement after it provokes no attacks of opportunity until the next turn.
   (To withdraw, set the token's movement to Withdraw.)
-- **Run.** Moving up to four times speed as a full-round action (three times in heavy armor) is shown on
-  the sheet but is not an action the turn's movement knows about.
+- **Run.** A kind of movement a token can be set to: the first square run takes the whole turn, and going past the
+  run distance on the sheet is said, not stopped. That a run goes in a straight line is not checked.
 - **Tiny, Diminutive and Fine creatures.** They must enter a target's space to attack, and doing so
   provokes. Not handled.
 - **A chosen target.** A talent that names one creature has an effect that marks it (its Use button, with the
@@ -364,10 +361,7 @@ Things decided on but not built yet.
   a quirk that comes back 1d12 days after a poor repair is not counted. Overprotective's source is not in the table: read as software.
 - **Stock droid models.** A few things the statistics blocks name have no compendium entry and are listed
   in the droid's notes instead: the loose tools of a tool kit (circular saw, arc welder), some one-off
-  weapons and systems, and four prestige classes that are stand-ins with only attack and defense numbers
-  (Elite Trooper, Officer, Melee Duelist, Commander). All four are now the classes compendium's own (Commander is
-  the Droid Commander). The LON-29's block gives base attack +7
-  where the Officer's rules give +8.
+  weapons and systems. The LON-29's block gives base attack +7 where the Officer's rules give +8.
 ## Vehicles
 
 - **Mounts.** A character can get on a beast, is carried along and gets off again; in a fight the mount takes its turn right
@@ -387,7 +381,7 @@ Things decided on but not built yet.
   Fire), and Fleet Coordination's extra square. Shared Shields does not look whether the ship's own shields are up.
 - **Talents and feats aboard.** Those that bear on a vehicle count by themselves or are offered when they can be used. In words only:
   Synchronized Fire, Make a Break for It, Squadron
-  Tactics, Deep-Space Gambit, Fleet Deployment, It's a Trap!, Watch This, Improved Attack Run, Uncanny Dodge for a
+  Tactics, Deep-Space Gambit, Watch This, Improved Attack Run, Uncanny Dodge for a
   vehicle, and the stealth ones.
 - **Craft and droids that differ from their blocks.** Checked 2026-12-21 against the rules: every figure is the system's
   own, and where a block is wrong its sheet's notes list the difference and, where known, why (a capital ship's grapple with
@@ -475,60 +469,46 @@ or a named character's own gear was left out. Still missing, each waiting on som
 Written by `tools/authoring/list-npc-gaps.mjs` from the 531 statistics blocks behind the NPCs and Creatures
 compendium. A number in brackets is how many of them have it. On each actor these are only names in its notes.
 
-- **Abilities the system has nothing for (8).** Attack options, special actions and species traits that are
-  no feat, talent, power or skill use of the system's. Each needs making:
-  Stealth Field Generator (2); Abominable Presence; Amphistaff Poison; Cooperative; Cover; Dark Baklash;
-  Meditative Trace. (Mechanical Savant, Amorphous Nature and Illusionary Form are now traits of the Ugnaught, Ugor and
-  Croke species; Tracless Tampering was Traceless Tampering misspelt.)
 - **Abilities of the ready-made NPCs still partly in words.** Of the 227 feats and talents the blocks name, all act by
   themselves or are offered where they apply, but for the Farseeing extras of Visions and Wild Sense.
 - **Senses (1).** Named in the notes; nothing is applied to what the creature can see or notice:
   Poor Vision
-- **Other ways of moving (5).** Only the first speed of a block is on the actor; these are in the notes:
-  Jet Pack (8); Jet Pack Mandalorian Battle Armor; Neo-Crusader Light Armor; Propulsion Pack; Running Attack
-- **Possessions with no compendium entry (204).** Named in the notes of whoever carries them. Some are
+- **Jet packs built into armor.** The Neo-Crusader and Mandalorian armors say their jet pack in words; the ready-made
+  NPCs who wear one carry a Built-in Jet Pack item that is switched on like any other.
+- **Possessions with no compendium entry (158).** Named in the notes of whoever carries them. Some are
   only clothing; some are armor or weapons the Equipment, Armor and Weapons compendiums lack:
-  Jedi Robes (16); Various Personal Belongings (15); Clone Trooper Armor (12); Officer's Uniform (9); Baton
-  (6); Holorecorder (6); Uniform (4); Enforcers (4); Datacards (4); Loincloth (4); Dark Clothing (3); Space
-  Transport (3); Detonator (3); Wing Guard Uniform (3); Holster (3); Sith Robes (3); Sith Trooper Armor (3);
-  Starfighter (2); Cloak (2); Tattered Clothes (2); Inquisitor's Robes (2); Joruba Consortium Uniform (2);
-  Tools (2); Fine Clothing (2); Coruscant Guard Armor (2); Force Talisman (2); Warning Horn (2); Warrior Tunic
-  (2); Shadow Guard Armor (2); Syntherope (2); Credits (2); Satchel (2); Krath Battle Armor (2); Military
-  Guard Armor (2); Robes (2); Primitive Clothing (2); Villip (2); Dark Robes (2); Dark Jedi Robes (2); Blaster
-  Pistol in Holster (2); Rank Insignia (2); Infra-Goggles (2); Sith Mask (2); Astromech Droid; Agricultural
-  Tools; Blast Helmet and Vest (+4 Reflex) with Integrated Comlink; Datapad with Geographic Data; ARC Trooper
-  Armor; Inquisitorius Uniform; Videorecorder; Tattered Clothing; Cobbled-Together Armor; Swoop Bike; Multiple
-  Credit Chips; Black Robes; Bounty Hunter's License; Tough-Looking Clothes; Mercenary Uniform; Fire-Resistant
-  Clone Trooper Armor; Clone Scout Trooper Armor; BARC Speeder; Commando Armor; SpecForce Uniform; Rebel
-  Commando Uniform; Forged ID Ships and Badges; Mining Equipment; Satchel for Ore Samples; Coveralls;
-  Corellian Security Uniform; Security ID; Large Club; Ragged and Stained Clothing; Light Ceremonial Armor;
-  Blood-Spattered Robes; Dark-Colored Jedi Robes; Dathomiri Rancor Companion; Traveler's Garb; Diplomat's
-  Robes; Handmaiden's Robes; Eeook Security Uniform; Blaster Rifle (Retractable Stock and Targeting Scope
-  (Standard)) with Vibrobayonet; Shadow Guard Robes; Greater Force Talisman; Blank Datacards; EVO Trooper
-  Armor; Small Axe; Leather Garments; Laser Scalpel; Alliance Uniform; Access Datacards; Clone Spacetrooper
-  Armor; Expensive Clothes; Gamorrean Warmace; Datacard; Fused Blade; Casual Clothes; Makeshift Body Armor;
-  Basic Clothing; Imperial Army Uniform; Imperial Medical Uniform; Researcher's Robes; Imperial Missionary
-  Uniform; Royal Guard Armor; Royal Guard Armor (As Ceremonial Armor with Helmet Package (+7 Reflex; +2
-  Perception, Low-Light Vision), Double Vibroblade, Heavy Blaster Pistol, Comlink (Encrypted, Long-Range,
-  Miniaturized, Holo Capability), Utility Belt with Medpac; Droid Caller; 400 unmarked Credits; ISB Uniform or
-  Street Clothes; ISB Uniform; ISB ID; Jawa Robes; Belt with Pouches containing random bits of Technology;
-  Padawan Robes; Loose-Fitting Clothes; Tree Branch; Various Trophies of Battle; Credit Chip containing 1000
-  credits; Mandalorian Light Armor; Paramilitary Uniform; Company Insignia; Miner's Suit; Fetish; Pouches of
-  Strange Powders; Cybernetic Armor; Light Energy Shields; Repeating Blaster Carbine (Selective Fire; Stripped
-  Stun Setting; Extra Power Source (2), Targeting Scope (Standard)) with Vibrobayonet and Halo Lamp; Baldric;
-  Sheath; Basilisk War Droid; Whip; Nightsister Robes; Reinforced Stormtrooper Armor; Machete; Native Garb;
-  Lab Coat; Anti-Jedi Propaganda; Dark Trooper Armor; Hold-Out Blaster Pistol Vibroblade; Space Transport or
-  Capital Ship; Coufee; None; Prison Garb; Trident; Radtrooper Armor; Ceremonial Staff; Ceremonial Uniform;
-  HX2 Antipersonnel Mine; T-65B X-Wing Starfighter; Handmaiden's Outfit; Scout Trooper Armor; Personal Speeder
-  Bike; Harpoon; KnifeCategory:Humans; Security Pass; Shadow Trooper Armor; Capital Ship; Holoprojector; Sith
-  Tremor Sword; Beads and Bones; Dirty Robes; Sith Talisman; Sith Interceptor; Sith Battle Suit; 10 Datacards;
-  Corellian YT-1300 Transport; Illicit Cargo; Datapad with Maps; Wrist-Blades or Laser Cutters; SpecForce
-  Armor; Sector Ranger Uniform; Assorted Junk; R2-Series Astromech Droid; Vehicle or Starship; Storm Commando
-  Armor; Swamptrooper Armor; Flechette Launcher or Heavy Repeating Blaster; Rebreather; R-2000 Raptor Speeder
-  Bike; Nebulon-Q Swoop Racer; Orange Cloak; Bodyguard Armor; Datapad with Inventory Disks; Trade Goods; Blast
-  Vest; Backpack; Pack with Assorted Electronic and Mechanical Equipment; Laborer's Clothing; Desert Garb and
-  Mask; Slave Garb; Worker's Clothes; Hydrospanner; Work Coveralls; Various Items of Value; Spacer's Clothes;
-  Personal Belongings; Datapad with Datacards; Fine Robes; Swoop Biker's Garb; Viper Swoop Bike; Belt; Belt
-  Pouch; Bespin Guard Uniform; R-4 Recon DroidCategory:Web Enhancements; Shaper Hand; Various personal
-  belongings
+  Jedi Robes (16); Various Personal Belongings (15); Officer's Uniform (9); Holorecorder (6); Uniform (4);
+  Enforcers (4); Datacards (4); Loincloth (4); Dark Clothing (3); Space Transport (3); Detonator (3); Wing
+  Guard Uniform (3); Holster (3); Sith Robes (3); Starfighter (2); Cloak (2); Tattered Clothes (2);
+  Inquisitor's Robes (2); Joruba Consortium Uniform (2); Tools (2); Fine Clothing (2); Warning Horn (2);
+  Syntherope (2); Credits (2); Satchel (2); Robes (2); Primitive Clothing (2); Villip (2); Dark Robes (2);
+  Dark Jedi Robes (2); Blaster Pistol in Holster (2); Rank Insignia (2); Infra-Goggles (2); Sith Mask (2);
+  Astromech Droid; Agricultural Tools; Blast Helmet and Vest (+4 Reflex) with Integrated Comlink; Datapad with
+  Geographic Data; Inquisitorius Uniform; Videorecorder; Tattered Clothing; Swoop Bike; Multiple Credit Chips;
+  Black Robes; Bounty Hunter's License; Tough-Looking Clothes; Mercenary Uniform; BARC Speeder; SpecForce
+  Uniform; Rebel Commando Uniform; Forged ID Ships and Badges; Mining Equipment; Satchel for Ore Samples;
+  Coveralls; Corellian Security Uniform; Security ID; Ragged and Stained Clothing; Blood-Spattered Robes;
+  Dark-Colored Jedi Robes; Dathomiri Rancor Companion; Traveler's Garb; Diplomat's Robes; Handmaiden's Robes;
+  Eeook Security Uniform; Blaster Rifle (Retractable Stock and Targeting Scope (Standard)) with Vibrobayonet;
+  Shadow Guard Robes; Blank Datacards; Leather Garments; Alliance Uniform; Access Datacards; Expensive
+  Clothes; Datacard; Casual Clothes; Basic Clothing; Imperial Army Uniform; Imperial Medical Uniform;
+  Researcher's Robes; Imperial Missionary Uniform; Royal Guard Armor (As Ceremonial Armor with Helmet Package
+  (+7 Reflex; +2 Perception, Low-Light Vision), Double Vibroblade, Heavy Blaster Pistol, Comlink (Encrypted,
+  Long-Range, Miniaturized, Holo Capability), Utility Belt with Medpac; Droid Caller; 400 unmarked Credits;
+  ISB Uniform or Street Clothes; ISB Uniform; ISB ID; Jawa Robes; Belt with Pouches containing random bits of
+  Technology; Padawan Robes; Loose-Fitting Clothes; Various Trophies of Battle; Credit Chip containing 1000
+  credits; Paramilitary Uniform; Company Insignia; Fetish; Pouches of Strange Powders; Light Energy Shields;
+  Repeating Blaster Carbine (Selective Fire; Stripped Stun Setting; Extra Power Source (2), Targeting Scope
+  (Standard)) with Vibrobayonet and Halo Lamp; Baldric; Sheath; Basilisk War Droid; Whip; Nightsister Robes;
+  Native Garb; Lab Coat; Anti-Jedi Propaganda; Hold-Out Blaster Pistol Vibroblade; Space Transport or Capital
+  Ship; Prison Garb; Ceremonial Uniform; HX2 Antipersonnel Mine; T-65B X-Wing Starfighter; Handmaiden's
+  Outfit; Personal Speeder Bike; Security Pass; Capital Ship; Holoprojector; Beads and Bones; Dirty Robes;
+  Sith Talisman; Sith Interceptor; 10 Datacards; Corellian YT-1300 Transport; Illicit Cargo; Datapad with
+  Maps; Wrist-Blades or Laser Cutters; Sector Ranger Uniform; Assorted Junk; R2-Series Astromech Droid;
+  Vehicle or Starship; Flechette Launcher or Heavy Repeating Blaster; Rebreather; R-2000 Raptor Speeder Bike;
+  Nebulon-Q Swoop Racer; Orange Cloak; Datapad with Inventory Disks; Trade Goods; Blast Vest; Backpack; Pack
+  with Assorted Electronic and Mechanical Equipment; Laborer's Clothing; Desert Garb and Mask; Slave Garb;
+  Worker's Clothes; Work Coveralls; Various Items of Value; Spacer's Clothes; Personal Belongings; Datapad
+  with Datacards; Fine Robes; Viper Swoop Bike; Belt; Belt Pouch; Bespin Guard Uniform; R-4 Recon Droid;
+  Shaper Hand; Various personal belongings
 <!-- npc-gaps:end -->

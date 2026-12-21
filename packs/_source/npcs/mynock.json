@@ -35,7 +35,12 @@
       "temp": 0
     },
     "speed": 10,
-    "speeds": [],
+    "speeds": [
+      {
+        "mode": "fly",
+        "squares": 10
+      }
+    ],
     "languages": [],
     "senses": [
       {
