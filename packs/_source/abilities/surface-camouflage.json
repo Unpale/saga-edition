@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAbb29df14d4a",
+  "name": "Surface Camouflage",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+5 bonus on Stealth checks in a desert.</p>",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 5,
+        "condition": "in a desert"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "K'kayeh Dreambeast"
+      ],
+      "plain": "Surface Camouflage",
+      "covers": [
+        "Surface Camouflage"
+      ]
+    }
+  }
+}

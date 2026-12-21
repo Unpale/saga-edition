@@ -1,0 +1,67 @@
+{
+  "_id": "sagaT98e7710c89c",
+  "name": "Defensive Acuity",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.melee",
+            "group": "Lightsabers",
+            "dice": 1
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 2,
+            "type": "circumstance",
+            "onlyFor": [
+              "block",
+              "deflect"
+            ]
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you fight defensively, until the end of your next turn your lightsaber attacks deal +1 die of damage and you gain +2 on Use the Force checks to Block or Deflect.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5495000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

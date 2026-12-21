@@ -1,0 +1,70 @@
+{
+  "_id": "sagaU5365bb4ed79",
+  "name": "Armor Reinforcement",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "armor",
+    "slots": 1,
+    "cost": 3000,
+    "costText": "",
+    "availability": "Common",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 2,
+        "condition": "against piercing damage",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The wearer gains damage reduction 2 against piercing damage.</p>",
+    "prefix": "Reinforced",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "material"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 69000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "sagaReb253b6c152",
+  "name": "Radiant Heat Element",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 200,
+    "costFactor": false,
+    "costText": "",
+    "weight": 20,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Radiant Heat Element on highest setting: the droid takes 1 damage each turn; characters ending their turn adjacent take 1d4 fire damage",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Radiates adjustable heat from the torso, enough to keep a companion warm, boil water or cook. On the highest setting, every character that ends its turn adjacent to the droid takes 1d4 fire damage, and the droid itself takes 1 damage each turn.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 914000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

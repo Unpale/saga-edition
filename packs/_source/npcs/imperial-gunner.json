@@ -1,0 +1,852 @@
+{
+  "_id": "sagaN301127a4237",
+  "name": "Imperial Gunner",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 6,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 11
+      },
+      "wis": {
+        "value": 9
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 2,
+    "noConstitution": false,
+    "hp": {
+      "value": 27,
+      "max": 27,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "mechanics": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true,
+        "misc": 2
+      },
+      "useComputer": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Human Nonheroic 6</p><p>Dark Side Score 1</p>"
+  },
+  "prototypeToken": {
+    "name": "Imperial Gunner",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "b2a9e52272cf9dc3",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 6,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from its list (Skill Focus and Skill Training may be taken more than once, for different skills).</p>",
+        "bonusFeatList": [],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false,
+        "startingFeatPicks": 3
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6b1db17d0a1446c0",
+      "name": "Human",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 1,
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5a2999a4ddc87a06",
+      "name": "Armor Proficiency (Light)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5233610d2f5dc362",
+      "name": "Exotic Weapon Proficiency (Blast Cannon)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Blast Cannon",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose one exotic weapon (melee or ranged); you attack with it without the -5 nonproficiency penalty. Can be taken again for a different exotic weapon.</p><p><em>Type the exotic weapon's name on this feat. Attacks with that weapon then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5bd74efdf0bec962",
+      "name": "Skill Focus (Mechanics)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "mechanics",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "082c0f87333a8f1a",
+      "name": "Skill Training (Use Computer)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useComputer",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "507dd3773f8c46b5",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "hp",
+            "value": 0,
+            "formula": "@level",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8195051d6c89a074",
+      "name": "Weapon Proficiency (Heavy Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Heavy Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6d9d55a85318e40b",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3def13bc85968446",
+      "name": "Blast Helmet and Vest",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "light",
+        "reflex": 2,
+        "fortitude": 0,
+        "maxDex": 5,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 3,
+        "cost": 500,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Standard armor with no special rules.</p>",
+        "equipped": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d9ab339ad41a333e",
+      "name": "Blast Cannon",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Blast Cannon",
+        "damage": "3d8",
+        "damageType": "energy",
+        "ranged": true,
+        "ignoresDR": false,
+        "light": false,
+        "size": "large",
+        "cost": 2000,
+        "weight": 6,
+        "availability": [
+          "military",
+          "rare"
+        ],
+        "range": "pistol",
+        "ranges": "",
+        "accuracy": "",
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "splash",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "condition": "with this weapon: no range penalties on the attack; apply them to damage instead",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "damage.ranged",
+            "value": 0,
+            "condition": "with this weapon: +1d8 against an adjacent target; 1-square splash only against nonadjacent targets",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Uses pistol ranges, but range penalties apply to damage instead of the attack roll. Deals +1d8 damage to adjacent targets; against nonadjacent targets it is a splash weapon with a 1-square splash. Its power pack lasts 5 shots.</p><p><em>Damage in full: 3d8 (Special).</em></p>",
+        "arc": false,
+        "damageTypeAlt": "",
+        "damageTypeMode": "",
+        "oneHandPenalty": false,
+        "damage2": "",
+        "thrown": false,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "lightsaber": false,
+        "exotic": true,
+        "forms": [
+          {
+            "label": "Adjacent target",
+            "note": "",
+            "attack": 0,
+            "damage": "4d8",
+            "damage2": "",
+            "damageType": "",
+            "damageTypeAlt": "",
+            "damageTypeMode": "",
+            "ranged": "",
+            "thrown": "",
+            "autofire": "",
+            "single": "",
+            "reach": null,
+            "range": "",
+            "ranges": "",
+            "accuracy": "",
+            "area": "none",
+            "areaRadius": null,
+            "stun": "",
+            "stunDamage": "",
+            "group": ""
+          },
+          {
+            "label": "Nonadjacent target",
+            "note": "Range penalties apply to damage instead of the attack roll.",
+            "attack": 0,
+            "damage": "",
+            "damage2": "",
+            "damageType": "",
+            "damageTypeAlt": "",
+            "damageTypeMode": "",
+            "ranged": "",
+            "thrown": "",
+            "autofire": "",
+            "single": "",
+            "reach": null,
+            "range": "",
+            "ranges": "",
+            "accuracy": "",
+            "area": "splash",
+            "areaRadius": 1,
+            "stun": "",
+            "stunDamage": "",
+            "group": ""
+          }
+        ],
+        "form": "",
+        "ammoType": "Power Pack",
+        "ammoCapacity": 5,
+        "ammoLeft": 5,
+        "reloadAction": "move",
+        "generator": "",
+        "onGenerator": false,
+        "stackable": false,
+        "quantity": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "abf13baa8e41472b",
+      "name": "Utility Belt",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Tools",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 4,
+        "cost": 500,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
+        "stackable": false,
+        "size": "tiny",
+        "hazard": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6c53b72096d98da5",
+      "name": "Explosive Charge",
+      "type": "equipment",
+      "img": "icons/svg/explosion.svg",
+      "system": {
+        "category": "Explosives",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 3,
+        "weight": 0.5,
+        "cost": 1500,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "restricted"
+        ],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "condition": "Explosive Charge: 10d6 energy, 1-square burst; placing it requires a Mechanics check",
+            "group": "",
+            "useSkill": "",
+            "skillUse": "mechanics-handle-explosives"
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Set explosive: 10d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Placed with a Mechanics check rather than thrown.</p><p><em>Damage 10d6*; Type Energy; Size Diminutive.</em></p>",
+        "stackable": true,
+        "size": "diminutive",
+        "plural": "Explosive Charges"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 22600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 2,
+        "hp": 27,
+        "threshold": 11,
+        "reflex": 14,
+        "fortitude": 11,
+        "will": 9,
+        "bab": 4,
+        "initiative": 5,
+        "skills": {
+          "mechanics": 13,
+          "perception": 9,
+          "useComputer": 8
+        }
+      }
+    }
+  }
+}

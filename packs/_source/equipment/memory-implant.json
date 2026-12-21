@@ -1,0 +1,98 @@
+{
+  "_id": "sagaE5d7d98409cc",
+  "name": "Memory Implant",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Implants",
+    "implant": "implant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 2000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeBureaucracy",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgePhysicalSciences",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgeSocialSciences",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "value": 0,
+        "condition": "Memory implant: may reroll and keep the better result",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Implant that lets its user reroll any Knowledge check and keep the better of the two results.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 896000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "sagaT137cdc33092",
+  "name": "Lead by Example",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Ideologue",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "condition": "against the enemy {source} damaged",
+            "group": "",
+            "useSkill": "",
+            "type": "circumstance",
+            "marked": true,
+            "markedBy": "Lead by Example",
+            "markOf": "source"
+          },
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "non-area attacks against the enemy {source} damaged: +1 die",
+            "group": "",
+            "useSkill": "",
+            "marked": true,
+            "markedBy": "Lead by Example",
+            "markOf": "source",
+            "dice": 1
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damaged by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter when you damage an enemy, all allies gain +1 on attack rolls and +1 die of damage on non-area attacks against it for the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5174000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

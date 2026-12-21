@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT81482c60757",
+  "name": "Trust",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Leadership",
+    "prerequisites": [
+      "Born Leader",
+      "Coordinate"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Give up your standard action to give one ally in sight an extra standard or move action on its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Gains an extra standard or move action on its next turn.",
+        "modifiers": [],
+        "action": "move"
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1059000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

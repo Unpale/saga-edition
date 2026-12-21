@@ -1,0 +1,95 @@
+{
+  "_id": "sagaUed394ad8215",
+  "name": "Radiation Shielding",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "armor",
+    "slots": 1,
+    "cost": 400,
+    "costText": "",
+    "availability": "Common",
+    "only": "Medium or heavy armor",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 10,
+        "condition": "against radiation attacks",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Radiation Shielding: reduce radiation damage by 5; the first time a radiation hazard would cause a persistent condition step, a DC 20 Endurance check negates it",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "condition": "Radiation Shielding: DC 20 to negate the persistent condition from radiation damage (first time per radiation hazard only)",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The wearer gains a +10 equipment bonus to Fortitude Defense against radiation attacks, and damage from a radiation attack that hits is reduced by 5. The first time a given radiation hazard would move the wearer a persistent step down the condition track, a DC 20 Endurance check negates the persistent condition. Adds 10 kg to the armor.</p>",
+    "prefix": "Rad-Shielded",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [
+      "medium",
+      "heavy"
+    ],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "weight",
+        "how": "add",
+        "value": "10",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 58000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

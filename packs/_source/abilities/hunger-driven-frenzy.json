@@ -1,0 +1,37 @@
+{
+  "_id": "sagaAb6a0d9eb270",
+  "name": "Hunger-Driven Frenzy",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>When both of its Claw attacks in a full attack hit the same target, it may move 3 squares without provoking attacks of opportunity.</p>",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "",
+        "condition": "Hunger-Driven Frenzy: if both Claws hit the same target, may move 3 squares without provoking attacks of opportunity",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "when": [
+          "fullAttack"
+        ],
+        "weaponNames": [
+          "Claw"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Avka Young"
+      ],
+      "plain": "Hunger-Driven Frenzy",
+      "covers": [
+        "Hunger-Driven Frenzy"
+      ]
+    }
+  }
+}

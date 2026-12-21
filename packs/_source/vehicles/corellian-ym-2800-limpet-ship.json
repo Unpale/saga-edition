@@ -1,0 +1,295 @@
+{
+  "_id": "sagaV02b9ee87fd1",
+  "name": "Corellian YM-2800 Limpet Ship",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 42
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 12,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 2
+    },
+    "maxVelocity": "800 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 6,
+    "quality": "skilled",
+    "passengers": 6,
+    "cargo": "125 Tons",
+    "consumables": "2 Months",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "150,000 (70,000 Used)",
+    "stations": [
+      {
+        "id": "f097e268",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "19c10f15",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "172e963f",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "171c0125",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "1d00ba11",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Plasma Beam Cutter: range not given.</p><p>Special actions: Plasma Beam Cutter.</p>",
+    "escapePods": 2
+  },
+  "prototypeToken": {
+    "name": "Corellian YM-2800 Limpet Ship",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "f34f8dab450009c9",
+      "name": "Medium Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "4000",
+        "costBase": 4000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Restricted",
+        "station": "f097e268",
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "68080b13e13caa9a",
+      "name": "Plasma Beam Cutter",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "f097e268",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "",
+        "multiplier": 1,
+        "range": "",
+        "tractor": true,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6b0a4a90f7b95575",
+      "name": "Starship Shields, SR 10",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "750 (Base)",
+        "costBase": 750,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 10,
+        "shieldCurrent": 10,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 10.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 9900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 12,
+        "flatFooted": 12,
+        "fortitude": 26,
+        "threshold": 76,
+        "hp": 120,
+        "initiative": -4,
+        "perception": 6,
+        "pilot": -4,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 38,
+        "baseAttack": 2,
+        "weapons": {
+          "Medium Laser Cannons": {
+            "attack": 6,
+            "damage": "4d10x2"
+          },
+          "Plasma Beam Cutter": {
+            "attack": 6,
+            "damage": "- (Grapple +38)",
+            "grapple": 38
+          }
+        }
+      }
+    }
+  }
+}

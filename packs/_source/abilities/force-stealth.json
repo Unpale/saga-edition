@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb8912326492",
+  "name": "Force Stealth",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Uses its Use the Force modifier in place of its Stealth modifier on Stealth checks.</p>",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "formula": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "useTheForce",
+        "type": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Nighthunter Guardian"
+      ],
+      "plain": "Force Stealth",
+      "covers": [
+        "Force Stealth"
+      ]
+    }
+  }
+}

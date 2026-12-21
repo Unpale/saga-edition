@@ -1,0 +1,99 @@
+{
+  "_id": "sagaL0d7953318cd",
+  "name": "Improved Force Light",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Force Light",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Force Light: spend a Force Point so creatures damaged by Force Light grant concealment to all other targets until the end of their next turn; a Destiny Point makes it total concealment",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Force Light"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Blinded: concealment",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Blinded by {source}'s Force Light: all other targets have concealment from you until the end of your next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "unless": [
+              "targetConcealed",
+              "targetTotalConcealment"
+            ]
+          }
+        ],
+        "cost": "forcePoint"
+      },
+      {
+        "label": "Blinded: total concealment",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Blinded by {source}'s Force Light: all other targets have total concealment from you until the end of your next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -5,
+            "unless": [
+              "targetConcealed",
+              "targetTotalConcealment"
+            ]
+          },
+          {
+            "target": "attack.all",
+            "value": -3,
+            "when": [
+              "targetConcealed"
+            ]
+          }
+        ],
+        "cost": "destinyPoint"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>You may spend a Force Point so that Force Light blinds what it harms: each creature damaged by it treats all other targets as having concealment until the end of its next turn. Spend a Destiny Point to make this total concealment.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 54000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

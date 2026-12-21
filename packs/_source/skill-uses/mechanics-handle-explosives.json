@@ -1,0 +1,54 @@
+{
+  "_id": "sagaK6e7bfcdbf18",
+  "name": "Handle Explosives",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-handle-explosives",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Set a detonator",
+        "dc": 10
+      },
+      {
+        "label": "Disarm an explosive (Security Kit)",
+        "dc": 15
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed unless the failure sets the explosive off.",
+    "success": "",
+    "failure": "Detonator: the explosive fails to go off as planned; failing by 10 or more sets it off during installation. Disarm: it stays armed; failing by 5 or more detonates it while you are adjacent.",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Placed explosive ignores the Damage Reduction of the object it is attached to."
+      },
+      {
+        "dc": 25,
+        "text": "Placed explosive deals double damage to the structure or vehicle it is placed against."
+      },
+      {
+        "dc": 35,
+        "text": "Placed explosive deals triple damage to the structure or vehicle it is placed against."
+      }
+    ],
+    "description": "<p>Connect and set a detonator, place an explosive for maximum effect against a stationary unattended object, or disarm a set explosive; each is a full-round action. When setting a detonator you may choose a disarm DC above 10; the DC to set it is then that disarm DC minus 5. For placement the GM rolls in secret and higher results do more to the structure, while other targets in the burst take normal damage. Disarming needs a Security Kit and uses DC 15 or the higher disarm DC chosen by the setter.</p>",
+    "common": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_id": "sagaBge61f8daef3",
+  "name": "Crippled",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "endurance",
+      "mechanics",
+      "treatInjury"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "threshold",
+        "value": 0,
+        "formula": "0 - @conditionPenalty",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>Moving down the condition track does not lower your damage threshold.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

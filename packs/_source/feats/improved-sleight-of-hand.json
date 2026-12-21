@@ -1,0 +1,80 @@
+{
+  "_id": "sagaF93543bb0d9d",
+  "name": "Improved Sleight of Hand",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Dexterity 15, Skill Focus (Deception), Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "Sleight of Hand: swift-action Deception check first; Perception must beat both; draw and palm a weapon two sizes smaller as one action",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "stealth-sleight-of-hand"
+      },
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "deception-improved-sleight-of-hand"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Before a Sleight of Hand Stealth check, make a Deception check as a swift action; observers must beat both checks with Perception. As a single action, draw and palm a weapon two sizes smaller than you with a free Stealth check; re-palm it as a swift action after use.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "deception-improved-sleight-of-hand"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 339000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

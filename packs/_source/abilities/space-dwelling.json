@@ -1,0 +1,25 @@
+{
+  "_id": "sagaAb0c4358af19",
+  "name": "Space-Dwelling",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Takes no harm from vacuum. Where its entry says so, a planet's atmosphere harms it as vacuum harms others.</p>",
+    "immune": [
+      "vacuum"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Comet Mynock",
+        "Mynock",
+        "Mynock Swarm"
+      ],
+      "plain": "Space-Dwelling",
+      "covers": [
+        "Space-Dwelling"
+      ]
+    }
+  }
+}

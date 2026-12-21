@@ -1,0 +1,82 @@
+{
+  "_id": "sagaLc839b3e2326",
+  "name": "Improved Fold Space",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Fold Space",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Fold Space: spend a Force Point to move the object anywhere in line of sight, or a Destiny Point to move it anywhere in the same star system",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Fold Space"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Anywhere in line of sight",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "needs": [],
+        "moveAnywhere": true
+      },
+      {
+        "label": "Anywhere in the star system",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "needs": [],
+        "moveAnywhere": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use Fold Space, you may spend a Force Point to move the object to anywhere within your line of sight, or a Destiny Point to move it to anywhere in the same star system.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 53000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

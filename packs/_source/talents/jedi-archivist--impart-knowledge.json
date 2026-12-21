@@ -1,0 +1,62 @@
+{
+  "_id": "sagaT16d79ffdc89",
+  "name": "Impart Knowledge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Archivist",
+    "prerequisites": [
+      "Skilled Advisor"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Aid the Knowledge check",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "allyCheck",
+        "triggerTags": [
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology"
+        ],
+        "triggerNear": 6,
+        "checkSkill": "@skill",
+        "checkDc": "10",
+        "addsToRoll": "2"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction, aid another on the Knowledge check of an ally within 6 squares, for Knowledge skills you are trained in.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5032000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "sagaK0768dbfd545",
+  "name": "Control Mount in Battle",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-control-mount-in-battle",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You keep control of the mount in combat.",
+    "failure": "You can do nothing else that round.",
+    "tiers": [],
+    "description": "<p>Keep control of a mount while in combat. No roll is needed for riding animals specifically trained for battle.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

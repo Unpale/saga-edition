@@ -1,0 +1,695 @@
+{
+  "_id": "sagaVbfa357cb70c",
+  "name": "Endurance-Class Fleet Carrier",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "capitalShip",
+    "size": "colossalCruiser",
+    "scale": "starship",
+    "cl": 26,
+    "abilities": {
+      "str": {
+        "value": 102
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 22
+      }
+    },
+    "hp": {
+      "value": 2100,
+      "max": 2100,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 16,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 3
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "2x2 squares"
+    },
+    "cover": "total",
+    "crew": 7039,
+    "quality": "expert",
+    "passengers": 1600,
+    "cargo": "15,000 Tons",
+    "consumables": "5 Months",
+    "carriedCraft": "60 Starfighters (X-Wings, Y-Wings, A-Wings, or E-Wings), 72 Heavy Starfighters (B-Wings or K-Wings), 12 Space Transports",
+    "hyperdrive": "Class 1 (Backup Class 10), Navicomputer",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "33c01c3e",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "19f0c46d",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "135ae891",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "bfa59109",
+        "role": "gunner",
+        "label": "Laser Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "12ae99c3",
+        "role": "gunner",
+        "label": "Laser Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "a25f64a2",
+        "role": "gunner",
+        "label": "Laser Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "11785c0c",
+        "role": "gunner",
+        "label": "Laser Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "c2e07e8f",
+        "role": "gunner",
+        "label": "Heavy Concussion Missile, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "95d7255e",
+        "role": "gunner",
+        "label": "Heavy Concussion Missile, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "dd1fcc03",
+        "role": "gunner",
+        "label": "Tractor Beam, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "11c2f1b7",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "8e1767d0",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "e41bea72",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2b105afd",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p>",
+    "escapePods": 1080
+  },
+  "prototypeToken": {
+    "name": "Endurance-Class Fleet Carrier",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "df72a81477e2fb0d",
+      "name": "Turbolaser, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "19f0c46d",
+        "quantity": 2,
+        "battery": 5,
+        "damage": "8d10",
+        "multiplier": 5,
+        "range": "turbolaser",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 11,
+        "costBase": 40000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "491c93577051ec60",
+      "name": "Laser Cannon, Point-Defense, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "bfa59109",
+        "quantity": 4,
+        "battery": 5,
+        "damage": "4d10",
+        "multiplier": 2,
+        "pointDefense": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 8000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "957725935ffb9246",
+      "name": "Heavy Concussion Missile, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 2,
+        "cost": "30000",
+        "costBase": 30000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 20,
+        "availability": "Military",
+        "station": "c2e07e8f",
+        "damage": "9d10",
+        "multiplier": 5,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 4,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Heavy Concussion Missiles",
+        "ammoCapacity": 240,
+        "ammoLeft": 240,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "condition": "with armor-piercing concussion missiles (Penetration 10: ignore the first 10 points of DR or Shield Rating)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires heavy concussion missiles, which use the missile range table and have a 4-square splash. Only for vehicles of Colossal size or larger. Holds 30 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0b6f0672ca33dcaf",
+      "name": "Tractor Beam, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "10000",
+        "costBase": 10000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 10,
+        "availability": "Licensed",
+        "station": "dd1fcc03",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "tractorBeam",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 4,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": true,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "condition": "Tractor beam: once the target is in your square (or you are in a larger target's square), docking clamps can attach the ships for boarding",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Deals no damage. On a hit against Reflex Defense, make an opposed grapple check; if you win, the target is grabbed. A target of your size or smaller cannot move and loses its Dexterity bonus to Reflex Defense; each round win another grapple check to hold it or pull it 10 squares (1 at starship scale) closer, or it slips free. A larger target moves freely, but you may move 10 squares closer to it. Leaving the beam's range breaks the hold. Nonstandard on transports and starfighters.</p><p><em>Damage: Special.</em></p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a453ee40f19e3718",
+      "name": "Starship Shields, SR 250",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "shield",
+        "shieldRating": 250,
+        "shieldCurrent": 250,
+        "active": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "07d156fdc13207e9",
+      "name": "Hyperdrive, Class 1",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "3000 (Base)",
+        "costBase": 3000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 1,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 1 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9e7c278824d57b22",
+      "name": "Backup Hyperdrive, Class 10",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "200 (Base)",
+        "costBase": 200,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 10,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 10 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2b9c62218b6c7107",
+      "name": "Navicomputer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 2000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to astrogate",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Navicomputer: astrogation can be attempted untrained",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b6bc231180fca194",
+      "name": "Tactical Fire: Breach Fire",
+      "type": "vehicleSystem",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "<p>In place of every attack this round, the ship lays its fire over 2 squares around the ship. A critical hit on a ship of Colossal (Frigate) size or larger inside it multiplies the damage once more: triple for double.</p>",
+        "stock": true,
+        "category": "tactic",
+        "modifiers": [],
+        "aura": {
+          "radius": 2,
+          "who": "all",
+          "self": false,
+          "wholly": false,
+          "creatures": false,
+          "onlyCreatures": false,
+          "starships": true,
+          "kinds": [],
+          "smallest": "colossalFrigate",
+          "largest": "",
+          "does": [
+            "critMore"
+          ],
+          "choose": "",
+          "lasts": "turnStart",
+          "steps": 0,
+          "amount": 0,
+          "dc": 0,
+          "damage": "",
+          "times": 1,
+          "atTurn": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 99000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 14000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 26,
+        "reflex": 19,
+        "flatFooted": 16,
+        "fortitude": 56,
+        "threshold": 256,
+        "hp": 2100,
+        "initiative": 1,
+        "perception": 8,
+        "pilot": 1,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 81,
+        "baseAttack": 5,
+        "weapons": {
+          "Turbolaser, Battery": {
+            "attack": 18,
+            "damage": "8d10x5"
+          },
+          "Laser Cannon, Point-Defense, Battery": {
+            "attack": 18,
+            "damage": "4d10x2"
+          },
+          "Heavy Concussion Missile, Battery": {
+            "attack": 16,
+            "damage": "9d10x5, 4-Square Splash"
+          },
+          "Tractor Beam, Battery": {
+            "attack": 16,
+            "damage": "- (Grapple +81)",
+            "grapple": 81
+          }
+        }
+      }
+    }
+  }
+}

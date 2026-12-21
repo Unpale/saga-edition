@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK7f99c52e029",
+  "name": "Refit Antiquated Vehicle or Weapon",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-refit-antiquated-vehicle-or-weapon",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 to 360 days of 8 hours, by size",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The Refitted Vehicle or Refitted Weapon template replaces the Antiquated template on the base item.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Replace the outdated components of an Antiquated vehicle or weapon. Materials cost 20% of its base value before the template. Work takes 8-hour days by size: Medium or smaller 1, Large 2, Huge 5, Gargantuan 10, Colossal 20, Frigate 60, Cruiser 180, Station 360. Up to 20 characters trained in Mechanics may share the work, dividing the time by their number (minimum 1 day). When done, the Refitted template replaces the Antiquated one. The text gives no DC.</p>",
+    "common": false
+  }
+}

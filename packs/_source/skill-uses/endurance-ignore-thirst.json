@@ -1,0 +1,66 @@
+{
+  "_id": "sagaK9e18beaadc0",
+  "name": "Ignore Thirst",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-ignore-thirst",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "each day without water",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each day after the first check",
+        "value": 2,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You move -1 persistent step on the condition track, removed only by drinking at least 1 liter of water (x10 per size category above Medium, divided by 10 per category below).",
+    "tiers": [],
+    "description": "<p>You can go without water for a number of hours equal to three times your Constitution score. After that you must check each day, the DC rising by 2 each day after the first.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT46254e578df",
+  "name": "Keep it Together",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fringer",
+    "prerequisites": [
+      "Jury-Rigger"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.stepsAfter",
+        "value": 3,
+        "condition": "",
+        "skillUse": "mechanics-jury-rig"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A device or vehicle you jury-rig moves only -2 persistent steps on the condition track at the end of the encounter instead of -5.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5792000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

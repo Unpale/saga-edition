@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHz2f4da52689",
+  "name": "Chasms and Pits",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature falls into the opening.",
+    "attack": 20,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "damageType": "",
+    "each": "CL of the station",
+    "eachMax": 20,
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "",
+    "missEffect": "It still lands prone.",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "The damage is falling damage: a station's chasm is usually twice its CL in squares deep. For any other depth use Falling Damage.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>An open shaft running down into the depths of a station.</p>"
+  }
+}

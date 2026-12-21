@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT2c333df45f0",
+  "name": "Stunning Shockboxer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shockboxer",
+    "prerequisites": [
+      "Stinging Jab"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.afterStun",
+        "value": 1,
+        "condition": "",
+        "when": [
+          "unarmed"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you deal stun damage with an unarmed attack, after halving roll one extra die and add it to the hit point damage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5984000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

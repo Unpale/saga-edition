@@ -1,0 +1,67 @@
+{
+  "_id": "sagaL7f645006d86",
+  "name": "Improved Technometry",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Technometry",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Technometry: activate Technometry as a full-round action to target all droids in a 6-square cone from your square",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Technometry"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Full-round: a 6-square cone",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "optional": true,
+        "setAction": "fullRound",
+        "setArea": "cone",
+        "setAreaRadius": 6,
+        "setAreaWho": ""
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>You may activate Technometry as a full-round action to target every droid in a 6-square cone starting from your square.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 34000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

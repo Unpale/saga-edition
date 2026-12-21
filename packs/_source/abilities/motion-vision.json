@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAb57710f493c",
+  "name": "Motion Vision",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>-5 on attack rolls against a target that has not moved in the last round.</p>",
+    "rules": [
+      "motionVision"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Motion Vision",
+      "covers": [
+        "Motion Vision"
+      ]
+    }
+  }
+}

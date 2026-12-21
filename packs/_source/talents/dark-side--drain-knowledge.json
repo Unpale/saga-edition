@@ -1,0 +1,98 @@
+{
+  "_id": "sagaT0ea2934bf1a",
+  "name": "Drain Knowledge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-drain-knowledge"
+      },
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "perception-drain-knowledge"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Persistent condition from {source}; removed only by 8 hours of rest.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, spend a Force Point and touch a foe, making a Use the Force check against its Will Defense; failure bars retrying on it for a day. On success you become trained in one of its trained skills (or gain Skill Focus) for a day, and it moves -1 persistent step. Or use Perception vs Will to pull one fact. Dark Side Score +1.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-drain-knowledge",
+      "perception-drain-knowledge"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5632000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

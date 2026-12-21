@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT03ec01ba2c7",
+  "name": "Dig In",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Camouflage",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Concealment while prone; ends if you stand or move.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While prone, spend a swift action to gain concealment until your next turn starts. Standing or moving ends it.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5942000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

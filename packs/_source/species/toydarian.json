@@ -1,0 +1,102 @@
+{
+  "_id": "sagaS8c683276f98",
+  "name": "Toydarian",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": -2,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "small",
+    "speed": 4,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Deception)",
+        "skill": "deception"
+      }
+    ],
+    "languages": "Huttese, Toydarian",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "moves.fly",
+        "value": 6,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "defense.will",
+        "value": 5,
+        "condition": "against Use the Force checks",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "versusKinds": [
+          "useTheForce"
+        ]
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Huttese, Toydarian.</p><p>Fly speed 6 squares; can hover; maximum altitude 2 squares; cannot fly with a heavy load. Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Force Resistance: +5 bonus to Will Defense against any use of the Use the Force skill.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Huttese",
+      "Toydarian"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 230000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

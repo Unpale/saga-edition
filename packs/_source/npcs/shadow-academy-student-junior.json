@@ -1,0 +1,858 @@
+{
+  "_id": "sagaNb9b64476d03",
+  "name": "Shadow Academy Student, Junior",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 2,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 11
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "clManual": 2,
+    "noConstitution": false,
+    "hp": {
+      "value": 38,
+      "max": 38,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 3
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "trained": true
+      },
+      "endurance": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Human Jedi 2</p><p>Dark Side Score 4</p><ul><li>Carries: Dark Jedi Robes</li></ul>"
+  },
+  "prototypeToken": {
+    "name": "Shadow Academy Student, Junior",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "95b0de706d15c7de",
+      "name": "Jedi",
+      "type": "class",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "levels": 2,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 1,
+        "will": 1,
+        "forcePoints": 5,
+        "trainedSkills": 2,
+        "classSkills": [
+          "acrobatics",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "useTheForce"
+        ],
+        "startingFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Jedi Consular",
+          "Jedi Guardian",
+          "Jedi Sentinel",
+          "Lightsaber Combat"
+        ],
+        "startingCredits": "3d4 * 100",
+        "description": "<p>Jedi pair martial training with command of the Force. They are strongest in a fight and in defence, and the lightsaber is their signature weapon. Wisdom and Charisma matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 2 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 100, if this is your first class.</li>\n</ul>\n<h3>Class features</h3>\n<ul>\n<li><strong>Lightsaber:</strong> you start play with a lightsaber given by your master.</li>\n<li><strong>Lightsaber construction (7th heroic level):</strong> with Force Sensitivity and Weapon Proficiency (Lightsabers) you can build your own: 1,500 credits of parts (3,000 for large designs, 1,000 for small), 24 uninterrupted hours, then a DC 20 Use the Force check with no taking 20. Spend a Force Point as a full-round action to attune it and you gain +1 on attack rolls with it.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Acrobatic Strike",
+          "Assured Attack",
+          "Attack Combo (Melee)",
+          "Battering Attack",
+          "Brilliant Defense",
+          "Brink of Death",
+          "Burst of Speed",
+          "Cleave",
+          "Close Combat Escape",
+          "Combat Reflexes",
+          "Critical Strike",
+          "Deft Charge",
+          "Dive for Cover",
+          "Dodge",
+          "Double Attack",
+          "Dreadful Rage",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Elder's Knowledge",
+          "Fast Surge",
+          "Feat of Strength",
+          "Fight Through Pain",
+          "Flurry",
+          "Force Readiness",
+          "Force Sensitivity",
+          "Force of Personality",
+          "Grapple Resistance",
+          "Great Cleave",
+          "Impetuous Move",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Impulsive Flight",
+          "Instinctive Attack",
+          "Instinctive Defense",
+          "Lightning Draw",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mobility",
+          "Moving Target",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Retreat",
+          "Power Attack",
+          "Powerful Charge",
+          "Quick Draw",
+          "Rapid Reaction",
+          "Rapid Strike",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Risk Taker",
+          "Running Attack",
+          "Savage Attack",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Staggering Attack",
+          "Stand Tall",
+          "Stay Up",
+          "Strong in the Force",
+          "Swarm",
+          "Tactical Advantage",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike",
+          "Withdrawal Strike"
+        ],
+        "noDroids": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2bca7ff5f13d85b2",
+      "name": "Human",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 1,
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "09ceb99e4d8915bd",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1a509f93260e9eac",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Force Sensitivity"
+        ],
+        "grantsFeats": [],
+        "requirements": "Trained in Use the Force",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "forcePowers",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.wis.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4aa495a8e64e2f34",
+      "name": "Quick Draw",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "quickDraw"
+        ],
+        "description": "<p>Draw or holster a weapon as a swift action instead of a move action.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b297a904d847acea",
+      "name": "Weapon Focus (Lightsabers)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Weapon Proficiency with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Lightsabers",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "f38578a370400e34",
+      "name": "Weapon Proficiency (Lightsabers)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Lightsabers",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2b7fd67366efc976",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8cf666e7629dc330",
+      "name": "Deflect",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Lightsaber Combat",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "reaction",
+        "actionTimes": 1,
+        "grantsUses": [
+          "use-the-force-deflect"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "06f0f05169749d40",
+      "name": "Battle Strike",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [],
+        "form": "",
+        "target": "Yourself",
+        "versus": "",
+        "tiers": [
+          {
+            "dc": 15,
+            "text": "+1 Force bonus on your next attack roll before the end of your next turn; that attack deals +1d6 damage if it hits.",
+            "damage": ""
+          },
+          {
+            "dc": 20,
+            "text": "+1 Force bonus on your next attack roll before the end of your next turn; that attack deals +2d6 damage if it hits.",
+            "damage": ""
+          },
+          {
+            "dc": 25,
+            "text": "+1 Force bonus on your next attack roll before the end of your next turn; that attack deals +3d6 damage if it hits.",
+            "damage": ""
+          }
+        ],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "Spend a Force Point to add a further 2d6 damage to that next attack.",
+        "action": "swift",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "DC 15: +1 attack, +1d6 damage",
+            "applies": "self",
+            "duration": "turnEnd",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Your next attack before the end of your next turn: +1 on the attack roll and +1d6 damage.",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "type": "force"
+              },
+              {
+                "target": "damage.all",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "extraDamage": "1d6"
+              }
+            ],
+            "atResult": 15,
+            "endsOn": "attack"
+          },
+          {
+            "label": "DC 20: +1 attack, +2d6 damage",
+            "applies": "self",
+            "duration": "turnEnd",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Your next attack before the end of your next turn: +1 on the attack roll and +2d6 damage.",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "type": "force"
+              },
+              {
+                "target": "damage.all",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "extraDamage": "2d6"
+              }
+            ],
+            "atResult": 20,
+            "endsOn": "attack"
+          },
+          {
+            "label": "DC 25: +1 attack, +3d6 damage",
+            "applies": "self",
+            "duration": "turnEnd",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Your next attack before the end of your next turn: +1 on the attack roll and +3d6 damage.",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "type": "force"
+              },
+              {
+                "target": "damage.all",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "extraDamage": "3d6"
+              }
+            ],
+            "atResult": 25,
+            "endsOn": "attack"
+          },
+          {
+            "label": "Force Point: +2d6 damage",
+            "applies": "self",
+            "duration": "turnEnd",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "The same attack deals a further 2d6 damage.",
+            "modifiers": [
+              {
+                "target": "damage.all",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "extraDamage": "2d6"
+              }
+            ],
+            "atResult": 0,
+            "endsOn": "attack",
+            "cost": "forcePoint"
+          }
+        ],
+        "description": "<p>Strengthens your next attack made before the end of your next turn: a small Force bonus on the attack roll and extra damage dice if it hits. The check result sets the number of extra dice.</p>",
+        "offerOnAttack": true,
+        "selfOnly": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8c3cd34eed67ce29",
+      "name": "Lightsaber",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Lightsabers",
+        "damage": "2d8",
+        "damage2": "",
+        "damageType": "energy",
+        "damageTypeAlt": "slashing",
+        "damageTypeMode": "and",
+        "ranged": false,
+        "oneHandPenalty": false,
+        "thrown": true,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "rare"
+        ],
+        "ignoresDR": true,
+        "light": false,
+        "size": "medium",
+        "cost": 3000,
+        "weight": 1,
+        "range": "thrown",
+        "ranges": "",
+        "accuracy": "",
+        "arc": false,
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A standard lightsaber with no special rules of its own. Needs a special long-lasting energy cell.</p>",
+        "lightsaber": true,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "stackable": false,
+        "quantity": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 40300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 2,
+        "hp": 38,
+        "threshold": 14,
+        "reflex": 14,
+        "fortitude": 14,
+        "will": 13,
+        "bab": 2,
+        "initiative": 2,
+        "skills": {
+          "acrobatics": 7,
+          "endurance": 7,
+          "useTheForce": 7
+        }
+      }
+    }
+  }
+}

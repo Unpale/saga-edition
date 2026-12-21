@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT08448067b6d",
+  "name": "Wan-Shen Mastery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Matukai Adept",
+    "prerequisites": [
+      "Wan-Shen Kata"
+    ],
+    "requirements": "Weapon Proficiency (Simple Weapons), base attack bonus +5",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "with a wan-shen, another target in reach",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attack",
+        "triggerGroup": "Simple Weapons",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity",
+          "charge",
+          "area"
+        ],
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action with a wan-shen in hand, make two attacks, each against a different target in reach.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5342000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

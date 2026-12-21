@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAbab8b5ba8a9",
+  "name": "Tentacle Grab (Gray Fear Moss)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>After a Tentacle hits a Huge or smaller target, each round it may make an opposed Grapple check to pull the grappled creature 1 square closer, until it is pinned against its surface. A pinned creature takes 2d6 damage each round and, if it has exposed skin, also suffers Fear Toxin. The target escapes with an opposed Strength check instead of a Grapple check.</p>",
+    "defense": "",
+    "damage": "2d6",
+    "recurs": "turnStart",
+    "statuses": [
+      "grappled"
+    ],
+    "keywords": [
+      "Grapple"
+    ],
+    "trigger": "Pulled in by its Tentacles and pinned against its surface.",
+    "special": "Pull: opposed Grapple check each round, 1 square. Escape: opposed Strength check. Exposed skin: Fear Toxin also applies."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gray Fear Moss"
+      ],
+      "plain": "Tentacle Grab",
+      "covers": [
+        "Tentacle Grab"
+      ]
+    }
+  }
+}

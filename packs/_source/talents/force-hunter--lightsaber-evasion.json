@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT97a43b9e8ff",
+  "name": "Lightsaber Evasion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Hunter",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "trigger": "missed",
+        "triggerWhen": [
+          "melee",
+          "lightsaber"
+        ],
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy misses you with a lightsaber melee attack, you may move up to 2 squares without provoking attacks of opportunity.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5517000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

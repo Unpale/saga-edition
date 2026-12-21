@@ -1,0 +1,1723 @@
+{
+  "_id": "sagaN1913a1ef57d",
+  "name": "Trandoshan Berserker",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 10,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 10
+      }
+    },
+    "clManual": 10,
+    "noConstitution": false,
+    "hp": {
+      "value": 112,
+      "max": 112,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 1,
+    "credits": 0,
+    "forcePoints": {
+      "value": 2
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": -5
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": -1
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Trandoshan Soldier 7/Elite Trooper 3</p><p>Dark Side Score 10</p>"
+  },
+  "prototypeToken": {
+    "name": "Trandoshan Berserker",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "505ce00c46a73ea6",
+      "name": "Soldier",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 7,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 2,
+        "will": 0,
+        "forcePoints": 5,
+        "trainedSkills": 3,
+        "classSkills": [
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeTactics",
+          "mechanics",
+          "perception",
+          "pilot",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Armor Specialist",
+          "Brawler",
+          "Commando",
+          "Weapon Specialist",
+          "Rocket Jumper",
+          "Mercenary",
+          "Squad Leader",
+          "Trooper",
+          "Brute Squad",
+          "Ambusher",
+          "Shockboxer",
+          "Veteran",
+          "Warrior"
+        ],
+        "startingCredits": "3d4 * 250",
+        "description": "<p>Soldiers are the best pure fighters in the galaxy, with the widest weapon and armour training of any class. Dexterity matters most, since most fights are at range, followed by Constitution and Strength.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 3 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 250, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Advantageous Cover",
+          "Angled Throw",
+          "Armor Proficiency (Heavy)",
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Artillery Shot",
+          "Assured Attack",
+          "Attack Combo (Fire and Strike)",
+          "Attack Combo (Melee)",
+          "Attack Combo (Ranged)",
+          "Autofire Assault",
+          "Autofire Sweep",
+          "Bantha Herder",
+          "Bantha Rush",
+          "Battering Attack",
+          "Blaster Barrage",
+          "Bone Crusher",
+          "Brink of Death",
+          "Burst of Speed",
+          "Careful Shot",
+          "Charging Fire",
+          "Cleave",
+          "Collateral Damage",
+          "Combat Reflexes",
+          "Conditioning",
+          "Coordinated Attack",
+          "Coordinated Barrage",
+          "Critical Strike",
+          "Crossfire",
+          "Crush",
+          "Deadeye",
+          "Deadly Sniper",
+          "Deft Charge",
+          "Destructive Force",
+          "Disabler",
+          "Dive for Cover",
+          "Double Attack",
+          "Droid Hunter",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Exotic Weapon Proficiency",
+          "Experienced Medic",
+          "Far Shot",
+          "Fast Surge",
+          "Fatal Hit",
+          "Feat of Strength",
+          "Flash and Clear",
+          "Flood of Fire",
+          "Flurry",
+          "Flèche",
+          "Forceful Blast",
+          "Fortifying Recovery",
+          "Frightening Cleave",
+          "Galactic Alliance Military Training",
+          "Grab Back",
+          "Grand Army of the Republic Training",
+          "Grapple Resistance",
+          "Grazing Shot",
+          "Great Cleave",
+          "Gunnery Specialist",
+          "Halt",
+          "Heavy Hitter",
+          "Hobbling Strike",
+          "Imperial Military Training",
+          "Impetuous Move",
+          "Improved Bantha Rush",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Improvised Weapon Mastery",
+          "Increased Agility",
+          "Knock Heads",
+          "Lightning Draw",
+          "Maniacal Charge",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Meat Shield",
+          "Melee Defense",
+          "Mighty Swing",
+          "Mighty Throw",
+          "Mission Specialist",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Shooter",
+          "Overwhelming Attack",
+          "Pin",
+          "Pistoleer",
+          "Point-Blank Shot",
+          "Power Attack",
+          "Power Blast",
+          "Precise Shot",
+          "Prime Shot",
+          "Quick Draw",
+          "Rancor Crush",
+          "Rapid Reaction",
+          "Rapid Shot",
+          "Rapid Strike",
+          "Rapport",
+          "Rebel Military Training",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Riflemaster",
+          "Risk Taker",
+          "Running Attack",
+          "Sadistic Strike",
+          "Savage Attack",
+          "Separatist Military Training",
+          "Shake It Off",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Sniper",
+          "Sniper Shot",
+          "Sport Hunter",
+          "Staggering Attack",
+          "Stay Up",
+          "Steadying Position",
+          "Strafe",
+          "Targeted Area",
+          "Throw",
+          "Toughness",
+          "Trench Warrior",
+          "Trip",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Vehicular Combat",
+          "Vehicular Surge",
+          "Wary Defender",
+          "Weapon Focus",
+          "Withdrawal Strike",
+          "Wookiee Grip",
+          "Zero Range"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a9b6445117992cd3",
+      "name": "Elite Trooper",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 3,
+        "hitDie": 12,
+        "bab": "full",
+        "reflex": 2,
+        "fortitude": 4,
+        "will": 0,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Camouflage",
+          "Commando",
+          "Weapon Master",
+          "Master of Teräs Käsi",
+          "Mandalorian Warrior",
+          "Critical Master",
+          "Melee Specialist",
+          "Republic Commando",
+          "Protection"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 0,
+        "minBab": 7,
+        "needSkills": [],
+        "needFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Martial Arts I",
+          "Point-Blank Shot | Flurry"
+        ],
+        "needTalents": 1,
+        "needTalentTrees": [
+          "Armor Specialist",
+          "Commando",
+          "Mercenary",
+          "Weapon Specialist"
+        ],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "",
+        "features": [
+          {
+            "level": 1,
+            "name": "Delay Damage",
+            "text": "Once per encounter, as a reaction, you can delay a single attack, ability or effect used against you. Its damage or effect does not take hold until the end of your next turn."
+          },
+          {
+            "level": 2,
+            "name": "Damage Reduction",
+            "text": "You gain damage reduction 1, reducing the damage you take from any attack by 1. It improves by 1 at every even-numbered level after 2nd (DR 2 at 4th level, up to DR 5 at 10th)."
+          }
+        ],
+        "techniqueLevels": [],
+        "secretLevels": [],
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "description": "<p>A hardy front-line fighter with the largest hit die, damage reduction that grows with level, and the ability to put off the effect of one attack.</p>",
+        "effects": [
+          {
+            "label": "Delay Damage",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "The next damage taken is put off until the end of the next turn.",
+            "modifiers": [],
+            "action": "reaction",
+            "uses": "1",
+            "delaysDamage": true
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 2000
+    },
+    {
+      "_id": "6ad91b791b0119eb",
+      "name": "Trandoshan",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 2,
+          "dex": -2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 0,
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic, Dosh",
+        "rules": [
+          "darkvision"
+        ],
+        "grantsFeats": [
+          "Toughness"
+        ],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "condition": "Darkvision: ignores concealment and total concealment from darkness; cannot see colors in total darkness",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "defense.reflex",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Dosh.</p><p>Bonus Feat: gains Toughness. Darkvision: ignores concealment, including total concealment, from darkness, but sees no colors in total darkness. Limb Regeneration: regrows a lost limb in 1d10 days, which removes the persistent conditions from losing it. Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic",
+          "Dosh"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "23cff2e598f440ef",
+      "name": "Armor Proficiency (Light)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e4db0ff40fcc9967",
+      "name": "Armor Proficiency (Medium)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Armor Proficiency (Light)"
+        ],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c8bb3131d97d43bf",
+      "name": "Dual Weapon Mastery I",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Dexterity 13, Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.all",
+            "value": 5,
+            "condition": "Dual Weapon Mastery I",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "twoWeapons"
+            ],
+            "action": "",
+            "type": "dual weapon",
+            "state": [],
+            "confirm": false,
+            "dice": 0
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "175ad3e5795bedfa",
+      "name": "Dual Weapon Mastery II",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Dual Weapon Mastery I"
+        ],
+        "grantsFeats": [],
+        "requirements": "Dexterity 15, Base attack bonus +6",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.all",
+            "value": 8,
+            "condition": "Dual Weapon Mastery II",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "twoWeapons"
+            ],
+            "action": "",
+            "type": "dual weapon",
+            "state": [],
+            "confirm": false,
+            "dice": 0
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -2 instead of -10. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "335178a99b9e1610",
+      "name": "Flurry",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Dexterity 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "self",
+            "duration": "round",
+            "text": "+2 on melee attacks with light weapons or lightsabers, -5 to Reflex Defense, until the start of your next turn.",
+            "modifiers": [
+              {
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "target": "attack.melee",
+                "value": 2,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "when": [],
+                "action": "",
+                "whenAny": [
+                  "light",
+                  "lightsaber"
+                ],
+                "state": [],
+                "confirm": false,
+                "dice": 0
+              },
+              {
+                "target": "defense.reflex",
+                "value": -5,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": ""
+              }
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>While wielding only light weapons or lightsabers, make a flurry of attacks: +2 on melee attack rolls and -5 to Reflex Defense until the start of your next turn.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "26a5ecc30699c6e6",
+      "name": "Martial Arts I",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "dodge",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "unarmed.step",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "martialArts"
+        ],
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "587d0960d8cb9d77",
+      "name": "Power Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Strength 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "self",
+            "duration": "round",
+            "amountMax": "@bab",
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "-@amount"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "in two hands",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [
+                  "twoHanded"
+                ],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              }
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Before attacking on your turn, subtract up to your base attack bonus from all melee attack rolls and add it to melee damage (twice the amount with a two-handed weapon or one held in two hands) until your next turn. No bonus against objects or vehicles.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c87961d1519a130f",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "hp",
+            "value": 0,
+            "formula": "@level",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "225ffac9ebac6090",
+      "name": "Weapon Focus (Advanced Melee Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Weapon Proficiency with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a082826005554c8e",
+      "name": "Weapon Proficiency (Advanced Melee Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7e9d580b8743da3c",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a4d791b0e44a15df",
+      "name": "Weapon Proficiency (Rifles)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Rifles",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "777bec8dcefeea8d",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a10991c407c623fb",
+      "name": "Devastating Attack (Advanced Melee Weapons)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Specialist",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "treat the target's damage threshold as 5 lower",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7b655a0b386f8514",
+      "name": "Greater Weapon Focus (Advanced Melee Weapons)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Master",
+        "prerequisites": [],
+        "requirements": "Weapon Focus with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 18000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "11062de3d273f4cf",
+      "name": "Greater Weapon Specialization (Advanced Melee Weapons)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Master",
+        "prerequisites": [
+          "Greater Weapon Focus",
+          "Weapon Specialization"
+        ],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 19000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9a0ed5a38b179fb7",
+      "name": "Melee Smash",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Brawler",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.melee",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>+1 damage with melee attacks.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 20000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7e7903e6d0420496",
+      "name": "Stunning Strike",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Brawler",
+        "prerequisites": [
+          "Melee Smash"
+        ],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When your melee damage equals or exceeds the target's damage threshold, it moves an extra step down the condition track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "effects": [
+          {
+            "label": "Extra step",
+            "applies": "target",
+            "duration": "manual",
+            "steps": -1,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "action": "",
+            "trigger": "threshold",
+            "triggerWhen": [
+              "melee"
+            ]
+          }
+        ],
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 21000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8b4390612e3f89ce",
+      "name": "Weapon Specialization (Advanced Melee Weapons)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Specialist",
+        "prerequisites": [],
+        "requirements": "Weapon Focus with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 22000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0666a1834ca0fbca",
+      "name": "Vibroblade",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Advanced Melee Weapons",
+        "damage": "2d6",
+        "damage2": "",
+        "damageType": "slashing",
+        "damageTypeAlt": "piercing",
+        "damageTypeMode": "or",
+        "ranged": false,
+        "oneHandPenalty": false,
+        "thrown": false,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "licensed"
+        ],
+        "ignoresDR": false,
+        "light": false,
+        "size": "small",
+        "cost": 250,
+        "weight": 1.8,
+        "range": "",
+        "ranges": "",
+        "accuracy": "",
+        "arc": false,
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A standard vibro weapon with no special rules. Needs an energy cell.</p>",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "stackable": false,
+        "quantity": 2
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 23000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "fe8df186005371ba",
+      "name": "Utility Belt",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Tools",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 4,
+        "cost": 500,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
+        "stackable": false,
+        "size": "tiny",
+        "hazard": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 24000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 47000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 10,
+        "hp": 112,
+        "threshold": 26,
+        "reflex": 22,
+        "fortitude": 26,
+        "will": 20,
+        "bab": 10,
+        "initiative": 13,
+        "skills": {
+          "initiative": 13,
+          "perception": 11
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHzd5ac3f7999",
+  "name": "Acidic Storm",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 9,
+    "keywords": [
+      "Atmosphere",
+      "Energy",
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A vehicle starts its turn inside the storm.",
+    "attack": 11,
+    "defense": "reflex",
+    "damage": "(2d10+3) * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves when triggered; flying down through the storm takes three rounds.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 23,
+        "requires": "",
+        "text": "Cuts the time needed to pass through the storm by 1 round.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A charged storm whose lightning strikes vehicles flying through it.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "sagaKe7a293a950f",
+  "name": "Engage the Enemy",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-engage-the-enemy",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Piloting a vehicle in combat",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Vehicle size: Large",
+        "value": -1,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Huge",
+        "value": -2,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Gargantuan",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Colossal or larger",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When piloting a vehicle in combat, roll Pilot instead of Initiative to set your place in the initiative order. The vehicle's size modifier applies as on every Pilot check: Large -1, Huge -2, Gargantuan -5, Colossal and larger -10.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

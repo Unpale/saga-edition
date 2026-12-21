@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT855ee62251d",
+  "name": "Watch Your Back",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Trooper",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "defense.reflex",
+        "value": 2,
+        "condition": "cancels the attacker's flanking bonus",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "flanking"
+        ],
+        "action": "",
+        "confirm": false,
+        "state": [],
+        "dice": 0,
+        "nearWho": "ally",
+        "nearSquares": 1
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While adjacent to at least one ally, enemies gain no flanking benefit against you or adjacent allies.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5087000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

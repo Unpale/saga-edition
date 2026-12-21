@@ -1,0 +1,71 @@
+{
+  "_id": "sagaKdeflect0001",
+  "name": "Deflect",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-deflect",
+    "trained": true,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Deflect talent, and a lightsaber in hand",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "The attack is negated.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Turn aside a ranged attack you are aware of. The DC is the attack roll. Each Block or Deflect since the start of your last turn puts a further -5 on the check. Not while flat-footed. Against autofire or a burst, success means half damage on a hit and none on a miss.</p>",
+    "common": false,
+    "tags": [],
+    "repeatPenalty": -5,
+    "repeatGroup": "block-deflect",
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "attack",
+    "effects": [
+      {
+        "label": "The attack is negated",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "nextDamage": "none"
+      }
+    ],
+    "guards": true,
+    "answers": [
+      "ranged"
+    ]
+  }
+}

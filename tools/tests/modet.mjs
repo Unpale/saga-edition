@@ -1,0 +1,18 @@
+const sys = process.argv[2];
+const { fireModes, currentMode, modeUpdate, modePicked } = await import(`file:///${sys}/module/firemode.mjs`);
+let pass = 0, fail = 0; const eq = (n, a, b) => { JSON.stringify(a) === JSON.stringify(b) ? pass++ : (fail++, console.log("FAIL", n, a, b)); };
+eq("pistol", fireModes({ single: true, stun: "setting" }), ["single", "stun"]);
+eq("rifle", fireModes({ single: true, autofire: true, stun: "setting" }), ["single", "autofire", "stun"]);
+eq("repeater", fireModes({ single: false, autofire: true }), []);
+eq("repeater stun", fireModes({ single: false, autofire: true, stun: "setting" }), ["autofire", "stun"]);
+eq("slug", fireModes({ single: true }), []);
+eq("stun only", fireModes({ single: true, stun: "only" }), []);
+eq("now usual", currentMode({ single: true, autofire: true, stun: "setting" }), "single");
+eq("now auto", currentMode({ single: true, autofire: true, stun: "setting", autofireOn: true }), "autofire");
+eq("stun wins", currentMode({ single: true, autofire: true, stun: "setting", autofireOn: true, stunOn: true }), "stun");
+eq("stale stun", currentMode({ single: true, autofire: true, stun: "", stunOn: true }), "single");
+eq("to stun", modeUpdate({ single: true, autofire: true, stun: "setting" }, "stun"), { "system.stunOn": true, "system.autofireOn": false });
+eq("to auto", modeUpdate({ single: true, autofire: true, stun: "setting" }, "autofire"), { "system.stunOn": false, "system.autofireOn": true });
+eq("not there", modeUpdate({ single: true, stun: "setting" }, "autofire"), null);
+eq("picked", modePicked("stun"), { fire: "single", stun: true });
+console.log(pass, "pass", fail, "fail");

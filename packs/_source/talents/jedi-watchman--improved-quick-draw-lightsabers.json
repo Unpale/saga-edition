@@ -1,0 +1,64 @@
+{
+  "_id": "sagaTb654b3cfa31",
+  "name": "Improved Quick Draw (Lightsabers)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Watchman",
+    "prerequisites": [],
+    "requirements": "Quick Draw, Weapon Focus (Lightsabers)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.draws",
+        "value": 0,
+        "condition": "drawn and ignited at no action",
+        "group": "Lightsabers",
+        "per": "turn"
+      },
+      {
+        "target": "skill.initiative",
+        "value": 0,
+        "condition": "surprised while carrying a lightsaber: you may still draw, ignite and make one attack in the surprise round",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>If carrying a lightsaber, draw, ignite and attack with it in the surprise round even if surprised. Once per turn, draw and ignite a lightsaber as a free action.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5437000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

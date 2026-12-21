@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTb1e99c9b692",
+  "name": "Channel Energy",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Control",
+    "prerequisites": [],
+    "requirements": "Negate Energy",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Activate a power",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Negate Energy"
+        ],
+        "cost": "forcePoint",
+        "action": "reaction",
+        "grants": "power",
+        "text": "Only when it negated damage from an energy weapon."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When Negate Energy negates damage from an energy weapon, spend a Force Point as a reaction to activate any power in your suite.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5311000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

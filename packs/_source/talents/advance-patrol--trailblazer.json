@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT52930605e02",
+  "name": "Trailblazer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Advance Patrol",
+    "prerequisites": [],
+    "requirements": "Trained in Survival",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "The first square of difficult terrain each time you move counts as normal terrain.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, allies within 6 squares in sight treat the first square of difficult terrain as normal each time they move.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5957000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

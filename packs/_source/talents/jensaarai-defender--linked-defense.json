@@ -1,0 +1,99 @@
+{
+  "_id": "sagaT87696b9aae0",
+  "name": "Linked Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jensaarai Defender",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a swift action, take a penalty of up to -5 on your attack rolls, no more than your base attack bonus, to give an ally in sight the same amount as a bonus to Reflex Defense until your next turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "amountMax": "min(5, @bab)",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "formula": "@amount",
+            "unless": []
+          }
+        ]
+      },
+      {
+        "label": "Penalty",
+        "applies": "self",
+        "duration": "round",
+        "amountMax": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "formula": "-@amount",
+            "unless": []
+          }
+        ],
+        "alongside": true
+      }
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4004000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

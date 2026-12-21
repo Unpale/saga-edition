@@ -1,0 +1,407 @@
+{
+  "_id": "sagaVa481bc40525",
+  "name": "Y-Wing Starfighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 10,
+    "abilities": {
+      "str": {
+        "value": 42
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 7,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,000 km/h",
+    "space": {
+      "character": 4,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "110 Kilograms",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "Class 1, 10-Jump Memory (Astromech Droid)",
+    "availability": "Military",
+    "cost": "135,000 (60,000 Used)",
+    "stations": [
+      {
+        "id": "878f8ded",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "a22f420b",
+        "role": "gunner",
+        "label": "Ion Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "37781737",
+        "role": "gunner",
+        "label": "Proton Torpedoes",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2286f37a",
+        "role": "copilot",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "769fcf79",
+        "role": "systemOperator",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "202fb936",
+        "role": "engineer",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      }
+    ],
+    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p><p>With its droid aboard: Mechanics +13, Use Computer +13.</p>"
+  },
+  "prototypeToken": {
+    "name": "Y-Wing Starfighter",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "20a9598a45de79be",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "878f8ded",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 3000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d2f80bc414e16756",
+      "name": "Ion Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "a22f420b",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "ion": true,
+        "autofire": true,
+        "range": "ionCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 4000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "77a3340b2400d970",
+      "name": "Proton Torpedoes",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2500",
+        "costBase": 2500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Military",
+        "station": "37781737",
+        "damage": "9d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Proton Torpedoes",
+        "ammoCapacity": 8,
+        "ammoLeft": 8,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1bd30a8e1769179f",
+      "name": "Starship Shields, SR 25",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "1500 (Base)",
+        "costBase": 1500,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 25,
+        "shieldCurrent": 25,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 25. Only for ships of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ead0f61706c856e5",
+      "name": "Hyperdrive, Class 1",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "3000 (Base)",
+        "costBase": 3000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 1,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 1 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 44700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 10,
+        "reflex": 16,
+        "flatFooted": 12,
+        "fortitude": 26,
+        "threshold": 46,
+        "hp": 120,
+        "initiative": 5,
+        "perception": 6,
+        "pilot": 5,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 33,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 7,
+            "damage": "4d10x2"
+          },
+          "Ion Cannons": {
+            "attack": 5,
+            "damage": "4d10x2 (Ion)"
+          },
+          "Proton Torpedoes": {
+            "attack": 7,
+            "damage": "9d10x2, 4-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

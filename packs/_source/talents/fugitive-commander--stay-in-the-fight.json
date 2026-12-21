@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT0974c40d890",
+  "name": "Stay in the Fight",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fugitive Commander",
+    "prerequisites": [
+      "Stalwart Subordinates"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "10 + @classLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "{source} removed a mind-affecting or fear effect and steadied you.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, remove one mind-affecting or fear effect from an ally within 12 squares and in sight; it also gains bonus hit points equal to 10 + your class level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5526000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

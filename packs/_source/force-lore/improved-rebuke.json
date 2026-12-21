@@ -1,0 +1,45 @@
+{
+  "_id": "sagaL215c427d2f0",
+  "name": "Improved Rebuke",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Rebuke",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Rebuke: may use Rebuke when an ally within 12 squares and line of sight is targeted by a Force power, as if you were the target",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Rebuke"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When an ally within 12 squares and in your line of sight is targeted by a Force power, you may use Rebuke as if that power had targeted you.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 25000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

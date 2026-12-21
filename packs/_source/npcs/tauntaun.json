@@ -1,0 +1,267 @@
+{
+  "_id": "sagaN1fc2b3ec8fe",
+  "name": "Tauntaun",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 2,
+    "size": "large",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 8
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "clManual": 1,
+    "noConstitution": false,
+    "hp": {
+      "value": 17,
+      "max": 17,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 8,
+    "speeds": [],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "scent",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 2
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "survival": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Large Arctic Beast 2</p>"
+  },
+  "prototypeToken": {
+    "name": "Tauntaun",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2
+  },
+  "items": [
+    {
+      "_id": "e06ab6530740e8c3",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 2,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "4331b653f1a8a6d6",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "hp",
+            "value": 0,
+            "formula": "@level",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d8",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +5 to hit, 1d8+5.</p>"
+      },
+      "_id": "db2e5db84850e25c",
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "slashing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>2 of them. Listed at +5 to hit, 1d6+5.</p>"
+      },
+      "_id": "b1443037b89b4120",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "432fe4680d61730f",
+      "name": "Arctic",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>May reroll a Survival check made to endure extreme cold and keep the better result.</p>",
+        "modifiers": [
+          {
+            "target": "skill.survival",
+            "value": 0,
+            "formula": "",
+            "condition": "enduring extreme cold: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "kind": "reroll",
+            "keep": "better",
+            "skillUse": "survival-endure-extreme-temperatures"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 5000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 46100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 1,
+        "hp": 17,
+        "threshold": 18,
+        "reflex": 12,
+        "fortitude": 13,
+        "will": 9,
+        "bab": 1,
+        "initiative": 2,
+        "skills": {
+          "survival": 5
+        }
+      }
+    }
+  }
+}

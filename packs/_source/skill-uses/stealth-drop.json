@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK094eafe1cd3",
+  "name": "Drop",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-drop",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception of each observer",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "Any observer whose Perception beats your Stealth result notices the drop.",
+    "tiers": [],
+    "description": "<p>Deposit a small concealed item without attracting notice, such as slipping something into a drink or planting a bug on clothing. Observers oppose with Perception.</p>",
+    "common": false,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-notice-targets"
+  }
+}

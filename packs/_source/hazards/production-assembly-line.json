@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHz8ec3da2733",
+  "name": "Production Assembly Line",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 12,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature starts its turn in the assembly line.",
+    "attack": 14,
+    "defense": "reflex",
+    "damage": "4d6+2",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the line.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 26,
+        "requires": "",
+        "text": "Twists through the machinery; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 31,
+        "requires": "",
+        "text": "Sabotages the machines while passing; the hazard takes -5 on its attacks.",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 31,
+        "requires": "",
+        "text": "Shuts the line down.",
+        "ends": true
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the target is pinned, and the hazard gets +5 on attacks against it until it breaks free.",
+    "description": "<p>Heavy industrial machinery running at full speed.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

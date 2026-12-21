@@ -1,0 +1,77 @@
+{
+  "_id": "sagaT89c0286dd65",
+  "name": "Keen Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Awareness",
+    "prerequisites": [
+      "Acute Senses"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 2,
+        "condition": "Keen Shot: no penalty for concealment",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetConcealed"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0,
+        "allyMin": 0,
+        "allyWithin": 0,
+        "whenAny": [],
+        "stateAny": [],
+        "weaponNames": [],
+        "perAlly": "",
+        "unless": [],
+        "rider": false,
+        "within": 0,
+        "extraDamage": "",
+        "ability": "",
+        "abilityBelow": 0,
+        "abilityAtLeast": 0,
+        "forItem": "",
+        "marked": false
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>No attack penalty against a target with concealment. Does not help against total concealment.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1004000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

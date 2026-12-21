@@ -1,0 +1,55 @@
+{
+  "_id": "sagaLc602d14b5e7",
+  "name": "Improved Force Storm",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Force Storm (Acid Rain)",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "for a Destiny Point the lightning deals 6d6",
+        "onlyFor": [
+          "Force Storm (Acid Rain)"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Filled with lightning",
+        "cost": "forcePoint",
+        "hurtsNear": "3d6",
+        "hurtsWithin": 1,
+        "hurtsWho": "enemies",
+        "hurtsOne": true,
+        "hurtsCheck": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you activate Force Storm (Acid Rain), you may spend a Force Point to fill it with lightning. On activation and each time you spend a standard action to maintain it, compare your Use the Force check to the Reflex Defense of one target in the storm's area; if you equal or exceed it, the target takes 3d6 Force damage. Spend a Destiny Point to make this 6d6.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 55000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

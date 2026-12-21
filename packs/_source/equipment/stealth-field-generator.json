@@ -1,0 +1,70 @@
+{
+  "_id": "sagaE400d53d0670",
+  "name": "Stealth Field Generator",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Detection and Surveillance",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.2,
+    "cost": 5000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Stealth Field",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Has concealment (not total). Ends on taking damage, attacking or using a Force power.",
+        "modifiers": [],
+        "statuses": [
+          "concealed"
+        ],
+        "action": "swift"
+      }
+    ],
+    "rules": [],
+    "description": "<p>Belt device. Swift action to switch on: you have concealment (not total concealment) for the rest of the encounter, ending early when you take damage, attack or use a Force power. Runs on a power pack that must be replaced after 5 uses.</p>",
+    "stackable": false,
+    "size": "fine",
+    "charges": 5,
+    "chargesLeft": 5,
+    "refillWith": "Power Pack"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 744000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

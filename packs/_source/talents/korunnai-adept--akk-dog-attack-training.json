@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT79049f0a1f9",
+  "name": "Akk Dog Attack Training",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Korunnai Adept",
+    "prerequisites": [
+      "Akk Dog Master"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your akk dog follower has the Powerful Charge feat.</p><p><em>Your akk dog is given the feat.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "follower": {
+      "gives": 0,
+      "most": 0,
+      "species": "",
+      "armorFeat": false,
+      "feats": [],
+      "skills": [],
+      "allFeats": [
+        "Powerful Charge"
+      ],
+      "allBab": 0,
+      "allSpecies": "Akk Dog"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5117000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

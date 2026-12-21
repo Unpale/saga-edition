@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb091cd9c8bd",
+  "name": "Poor Vision",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>-5 on Perception checks that depend on sight.</p>",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "a check that depends on sight",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Ronto"
+      ],
+      "plain": "Poor Vision",
+      "covers": [
+        "Poor Vision"
+      ]
+    }
+  }
+}

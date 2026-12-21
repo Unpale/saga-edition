@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT4f04a2a9b46",
+  "name": "Advantageous Opening",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Opportunist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "someone in sight rolled a natural 1 on an attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "attack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy or ally in sight rolls a natural 1 on an attack, you may make a melee or ranged attack against one target in range.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5059000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

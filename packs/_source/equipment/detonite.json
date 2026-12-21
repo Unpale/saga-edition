@@ -1,0 +1,62 @@
+{
+  "_id": "sagaEb0f1bb79e08",
+  "name": "Detonite",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Detonite: 5d6 energy, 1-square burst; needs a timer",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-handle-explosives"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Mouldable set explosive: 5d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Stable; it needs a timer to go off and is placed with a Mechanics check.</p><p><em>Damage 5d6*; Type Energy; Size Fine.</em></p>",
+    "stackable": true,
+    "size": "fine",
+    "hazard": "Detonite",
+    "plural": "Charges of Detonite"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 761000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

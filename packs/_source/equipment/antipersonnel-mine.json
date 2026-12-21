@@ -1,0 +1,62 @@
+{
+  "_id": "sagaE02c95224629",
+  "name": "Antipersonnel Mine",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Antipersonnel Mine: DC 10 to rig its tripwire; DC 10 for each further mine linked to it",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-handle-explosives"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Fixed in the ground or to metal, and set off by a timer, a manual trigger or a tripwire. Rigging a tripwire takes a DC 10 Mechanics check, and linking further mines so that all go off together one more DC 10 check for each. It deals 6d6 piercing damage in a 6-square cone, in the direction chosen when the mine was placed, half to those it misses. Setting it is a full-round action.</p>",
+    "stackable": true,
+    "size": "tiny",
+    "hazard": "Antipersonnel Mine",
+    "plural": "Antipersonnel Mines"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 905000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "sagaTc872bb55d8c",
+  "name": "Hunt the Hunter",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Surveillance",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "as a standard action: attack one enemy you notice",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "perception-search"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Attack an enemy your search revealed",
+        "grants": "attack",
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you use a standard action to search for hidden enemies, you may make one melee or ranged attack against an enemy your Perception check reveals.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5080000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

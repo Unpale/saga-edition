@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT5484b701712",
+  "name": "Improved Sentinel Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Shadow",
+    "prerequisites": [
+      "Sentinel Strike"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.all",
+        "value": 1,
+        "condition": "",
+        "kind": "dieUp",
+        "forItem": "Sentinel Strike"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your Sentinel Strike dice become d8s instead of d6s.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5432000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz4aab872479",
+  "name": "Plant Toxin",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Contact",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature is hit by a Spiner Plant's attack.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "2d8",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 23,
+        "requires": "Medical kit",
+        "text": "Removes the persistent condition.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>A toxin delivered by a plant's thorns that dulls the senses.</p>",
+    "kinds": [
+      "contact",
+      "poison"
+    ],
+    "grade": null
+  }
+}

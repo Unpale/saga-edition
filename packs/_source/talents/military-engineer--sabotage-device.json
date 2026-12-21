@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT369264f3cef",
+  "name": "Sabotage Device",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Engineer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Make a grenade of it, or undo that",
+        "action": "swift",
+        "turnsInto": "Frag Grenade"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, turn an object or weapon powered by an energy cell or power pack into a frag grenade; another swift action reverts it.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5056000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "sagaTe8916ad512e",
+  "name": "Medical Droid",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "1st-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.healMargin",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "treat-injury-first-aid"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you perform First Aid with a medpac, the creature regains 2 hit points per point your check beats the DC instead of 1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid1",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5244000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

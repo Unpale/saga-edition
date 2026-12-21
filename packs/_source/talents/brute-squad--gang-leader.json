@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT51ae52feb88",
+  "name": "Gang Leader",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brute Squad",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 1,
+        "condition": "for each ally within 6 squares of you that the target can see (max +5)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-intimidate",
+        "nearSquares": 6,
+        "nearWho": "ally",
+        "nearEach": true,
+        "nearMax": "5",
+        "confirm": true
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you intimidate with Persuasion, gain +1 for each ally within 6 squares of you and in the target's sight, maximum +5.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5502000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

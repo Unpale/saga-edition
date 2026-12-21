@@ -1,0 +1,542 @@
+{
+  "_id": "sagaV223508e8f66",
+  "name": "Krayt's Honor",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 11,
+    "abilities": {
+      "str": {
+        "value": 54
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 18
+      }
+    },
+    "hp": {
+      "value": 180,
+      "max": 180,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 18,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 1
+    },
+    "maxVelocity": "400 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 6,
+    "quality": "expert",
+    "passengers": 12,
+    "cargo": "65 Tons",
+    "consumables": "1 Month",
+    "carriedCraft": "",
+    "hyperdrive": "Class 3 (Backup Class 12), Navicomputer",
+    "availability": "Unique",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "3945cdfd",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "9c744c5b",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "9c7f1081",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "8e605a0e",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "fed2182f",
+        "role": "gunner",
+        "label": "Laser Cannon, Quad, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "7315195c",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p>",
+    "escapePods": 3
+  },
+  "prototypeToken": {
+    "name": "Krayt's Honor",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "11e243e300cbb6bb",
+      "name": "Turbolaser, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "9c744c5b",
+        "quantity": 1,
+        "battery": 3,
+        "damage": "5d10",
+        "multiplier": 5,
+        "range": "turbolaser",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 5,
+        "costBase": 10000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5e08f6535426f736",
+      "name": "Laser Cannon, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "9c7f1081",
+        "quantity": 2,
+        "battery": 4,
+        "damage": "4d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 4500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "56d80601e31b46a8",
+      "name": "Laser Cannon, Quad, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "fed2182f",
+        "quantity": 1,
+        "battery": 2,
+        "damage": "5d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 7500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "02d8b5fa7476cca3",
+      "name": "Proton Torpedoes",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2500",
+        "costBase": 5000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Military",
+        "station": "3945cdfd",
+        "damage": "10d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Proton Torpedoes",
+        "ammoCapacity": 24,
+        "ammoLeft": 24,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "78b436b4e676d905",
+      "name": "Starship Shields, SR 50",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "5000 (Base)",
+        "costBase": 5000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 50,
+        "shieldCurrent": 50,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 50. Only for ships of Colossal size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ae07030d99f9335a",
+      "name": "Hyperdrive, Class 3",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "1500 (Base)",
+        "costBase": 1500,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 3,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 3 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "88d5b45e83ed58d6",
+      "name": "Backup Hyperdrive, Class 12",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "hyperdrive",
+        "hyperdriveClass": 12
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ef296e05b7fc525e",
+      "name": "Navicomputer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 2000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to astrogate",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Navicomputer: astrogation can be attempted untrained",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 21900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 11,
+        "reflex": 20,
+        "flatFooted": 14,
+        "fortitude": 32,
+        "threshold": 82,
+        "hp": 180,
+        "initiative": 0,
+        "perception": 8,
+        "pilot": 0,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 47,
+        "baseAttack": 5,
+        "weapons": {
+          "Turbolaser, Battery": {
+            "attack": 13,
+            "damage": "5d10x5"
+          },
+          "Laser Cannon, Battery": {
+            "attack": 15,
+            "damage": "4d10x2"
+          },
+          "Laser Cannon, Quad, Battery": {
+            "attack": 11,
+            "damage": "5d10x2"
+          },
+          "Proton Torpedoes": {
+            "attack": 13,
+            "damage": "10d10x2, 4-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

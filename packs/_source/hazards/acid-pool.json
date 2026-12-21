@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHza0adeca969",
+  "name": "Acid Pool",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Acid",
+      "Contact",
+      "Natural"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature or object touches the pool.",
+    "attack": 2,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until the acid is washed off or the hazard misses.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 10,
+        "requires": "",
+        "text": "Spots the pool before touching it.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A pool of acid that looks like ordinary water and burns anything that enters it.</p>",
+    "kinds": [
+      "acid",
+      "contact"
+    ],
+    "grade": null,
+    "damageType": "acid"
+  }
+}

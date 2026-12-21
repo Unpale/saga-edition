@@ -1,0 +1,71 @@
+{
+  "_id": "sagaT8d68715dfda",
+  "name": "Demoralizing Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fencing",
+    "prerequisites": [
+      "Noble Fencing Style"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -5,
+            "condition": "against {source}",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          }
+        ],
+        "action": "reaction",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee"
+        ],
+        "cutTimes": 0.5,
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction after hitting an enemy in melee, it takes only half damage but takes -5 on attacks against you until the end of your next turn. Once per target per round. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5409000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "sagaT463865aa7d6",
+  "name": "Commanding Presence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Leadership",
+    "prerequisites": [
+      "Born Leader",
+      "Tactical Savvy"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Hold the Line",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Lead the Assault",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action attack: Hold the Line (on a hit, allies within 6 squares get +2 morale to defenses), Lead the Assault (on a hit, allies within 6 squares get +2 morale on attack and damage), both until your next turn ends; Turn the Tide (on damage, allies up to your Charisma modifier move half speed).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5949000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

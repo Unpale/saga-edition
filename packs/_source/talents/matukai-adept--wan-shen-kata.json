@@ -1,0 +1,75 @@
+{
+  "_id": "sagaTdf98db6c5da",
+  "name": "Wan-Shen Kata",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Matukai Adept",
+    "prerequisites": [],
+    "requirements": "Weapon Proficiency (Simple Weapons)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "usable for Pin and Trip with its attack bonus in place of grapple; counts as Medium",
+        "group": "Simple Weapons",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "weaponNames": [
+          "Wan-Shen"
+        ],
+        "confirm": false,
+        "state": [],
+        "dice": 0
+      },
+      {
+        "target": "attack.melee",
+        "value": 1,
+        "type": "multiattack",
+        "weaponNames": [
+          "Wan-Shen"
+        ],
+        "when": [
+          "twoWeapons",
+          "doubleWeapon"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>With a wan-shen in hand, treat it as Medium, use Pin and Trip with your wan-shen attack bonus in place of grapple, and reduce double-weapon attack penalties by 1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5341000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

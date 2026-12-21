@@ -1,0 +1,70 @@
+{
+  "_id": "sagaE58e6a4d3842",
+  "name": "Space Suit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Life Support",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 15,
+    "cost": 2000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "defense.fortitude",
+        "value": 0,
+        "condition": "Space Suit: 24 hours of life support",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Sealed suit giving 24 hours of life support in vacuum or any other hostile environment. While life support remains you are immune to atmosphere and inhaled poison hazards. +2 equipment bonus to Fortitude Defense.</p>",
+    "stackable": false,
+    "size": "small",
+    "immune": [
+      "atmosphere",
+      "inhaledPoison",
+      "vacuum"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 769000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

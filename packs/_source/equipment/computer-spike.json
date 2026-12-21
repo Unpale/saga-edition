@@ -1,0 +1,59 @@
+{
+  "_id": "sagaE4f87639d7e0",
+  "name": "Computer Spike",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Computers and Storage",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 1500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Computer Spike: swift action; the spike makes one check to improve access with its own bonus (+2 per 1,500 credits), then is used up",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-computer-improve-access"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Single-use, illegal slicing device plugged into a computer. Activated as a swift action, it makes one Use Computer check of its own to improve access, with a bonus of +2 or more set by its quality (each +2 costs 1,500 credits).</p>",
+    "stackable": true,
+    "size": "diminutive",
+    "plural": "Computer Spikes"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 720000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

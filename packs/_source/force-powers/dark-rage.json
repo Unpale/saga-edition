@@ -1,0 +1,155 @@
+{
+  "_id": "sagaPd94c885ecda",
+  "name": "Dark Rage",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "Yourself",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "+2 rage bonus on melee attack rolls and melee damage rolls until the end of your turn.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "+4 rage bonus on melee attack rolls and melee damage rolls until the end of your turn.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "+6 rage bonus on melee attack rolls and melee damage rolls until the end of your turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "While raging you cannot use skills or do anything that needs patience or concentration. Spend a Force Point to make the rage last until the end of the encounter.",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 15: +2 melee attack and damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+2 rage bonus on melee attack and melee damage rolls until the end of your turn. No skills or tasks needing patience or concentration.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ],
+        "atResult": 15
+      },
+      {
+        "label": "DC 20: +4 melee attack and damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+4 rage bonus on melee attack and melee damage rolls until the end of your turn. No skills or tasks needing patience or concentration.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ],
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: +6 melee attack and damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+6 rage bonus on melee attack and melee damage rolls until the end of your turn. No skills or tasks needing patience or concentration.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 6,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 6,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ],
+        "atResult": 25
+      }
+    ],
+    "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

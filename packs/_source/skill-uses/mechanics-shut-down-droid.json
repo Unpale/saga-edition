@@ -1,0 +1,64 @@
+{
+  "_id": "sagaKa1943df71ad",
+  "name": "Shut Down Droid",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-shut-down-droid",
+    "trained": true,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "An unwilling droid you have grabbed. One with locked access only while it is disabled or helpless.",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The droid is shut down.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Shut down a droid that does not want to be, while you have it grabbed. (A willing droid is shut down as a standard action with no check.)</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Shut down",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [
+          "shutDown"
+        ],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "onlyKind": "droid"
+      }
+    ],
+    "shortcut": "combat"
+  }
+}

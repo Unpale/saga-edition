@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE404fe43702c",
+  "name": "Panic Ring",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Communications",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 300,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Panic Ring: DC 25 to change its signal; failing by 5 or more activates it",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Concealed emergency transmitter. Its hidden catch takes a DC 25 Perception check to find; pressing it broadcasts a continuous encrypted preset alert to a chosen group out to 100 km. Changing the signal takes a DC 25 Mechanics check, and failing by 5 or more sets the ring off.</p><p><em>Data types N/A.</em></p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 710000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

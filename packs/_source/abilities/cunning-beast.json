@@ -1,0 +1,39 @@
+{
+  "_id": "sagaAbeea3b7e519",
+  "name": "Cunning Beast",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>When it takes damage from a melee attack it may move 2 squares as a reaction, without provoking attacks of opportunity.</p>",
+    "action": "reaction",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "melee"
+        ],
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Tuk'ata"
+      ],
+      "plain": "Cunning Beast",
+      "covers": [
+        "Cunning Beast"
+      ]
+    }
+  }
+}

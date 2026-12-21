@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT3f172e36bac",
+  "name": "Emergency Team",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Advanced Medicine",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "aid.toMe",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "treatInjury"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Allies automatically succeed when they aid another on your Treat Injury checks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5139000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "sagaTf8e4433331c",
+  "name": "Dedicated Guardian",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Commando",
+    "prerequisites": [
+      "Dedicated Protector",
+      "Harm's Way"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Blast Shield",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Counts as having Evasion against area attacks until the end of {source}'s next turn (with Evasion, -1 die instead).",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Team Effort",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Flanked while adjacent to both {source} and the protected ally, until the end of {source}'s next turn.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Take the ally's step down the track",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "allyThreshold",
+        "noSteps": true,
+        "steps": -1,
+        "triggerAboutHas": "Harm's Way"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: give your protected ally Evasion against area attacks until the end of your next turn (swift); take its condition track drops yourself (reaction); make enemies adjacent to you both flanked (swift).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5705000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

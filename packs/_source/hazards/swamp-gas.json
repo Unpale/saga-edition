@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHz1e2efac8a1",
+  "name": "Swamp Gas",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Area",
+      "Atmosphere",
+      "Fire",
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A spark or energy source touches the gas; attacks everything in a 2x2-square area.",
+    "attack": 6,
+    "defense": "reflex",
+    "damage": "2d10+1",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 21,
+        "requires": "",
+        "text": "Rolls away as it ignites; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 16,
+        "requires": "",
+        "text": "Recognizes that swamp gas is present.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A nearly invisible flammable gas that explodes when ignited.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

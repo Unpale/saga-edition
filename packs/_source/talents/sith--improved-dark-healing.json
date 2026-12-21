@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTd098dbbdd9d",
+  "name": "Improved Dark Healing",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [
+      "Dark Healing"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "strike.further",
+        "value": 6,
+        "condition": ""
+      },
+      {
+        "target": "strike.half",
+        "value": 1,
+        "condition": ""
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Dark Healing reaches 12 squares, and on a miss the target still takes half damage and you heal that much.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1178000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

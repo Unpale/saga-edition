@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT908362dfdb4",
+  "name": "Sith Alchemy",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith Alchemy",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Sith talisman",
+        "modifiers": [
+          {
+            "target": "power.damage",
+            "keep": "second",
+            "max": 1,
+            "extraDamage": "1d6"
+          }
+        ],
+        "text": "While it is carried."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Perform alchemical transformations, each raising your Dark Side Score by 1: create a Sith amulet, Sith armor, a Sith talisman (+1d6 Force power damage) or a Sith weapon. Each needs time, materials and a Force Point.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5299000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

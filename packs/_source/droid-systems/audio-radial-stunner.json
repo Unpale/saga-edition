@@ -1,0 +1,72 @@
+{
+  "_id": "sagaR3856f9c2034",
+  "name": "Audio-Radial Stunner",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 5000,
+    "costFactor": false,
+    "costText": "",
+    "weight": 3,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [
+      "restricted"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Audio-Radial Stunner",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "If you start your turn adjacent to {source}, make a DC 20 Endurance check or move -1 step on the condition track.",
+        "modifiers": []
+      }
+    ],
+    "rules": [],
+    "description": "<p>As a standard action the droid emits a stunning sound. Until the end of its next turn, each creature that starts its turn adjacent to the droid must make a DC 20 Endurance check or move -1 step on the condition track. Stops working if the droid is deactivated or destroyed.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 892000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

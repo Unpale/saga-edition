@@ -1,0 +1,66 @@
+{
+  "_id": "sagaTb952470fd64",
+  "name": "Soothe",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Healer",
+    "prerequisites": [],
+    "requirements": "Vital Transfer",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Target",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Self",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When using Vital Transfer, you may move the target +1 step on the condition track instead of healing damage; you then move -1 step yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5039000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

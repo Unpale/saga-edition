@@ -1,0 +1,933 @@
+{
+  "_id": "sagaN18ebcf38541",
+  "name": "MedCorps Worker",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 7,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 8
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 9
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 11
+      }
+    },
+    "clManual": 3,
+    "noConstitution": false,
+    "hp": {
+      "value": 13,
+      "max": 13,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 2
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "gatherInformation": {
+        "trained": true
+      },
+      "knowledgeLifeSciences": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "treatInjury": {
+        "trained": true
+      },
+      "useComputer": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Human Nonheroic 6/Jedi 1</p>"
+  },
+  "prototypeToken": {
+    "name": "MedCorps Worker",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "0d13c5a52c0d3304",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 6,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from its list (Skill Focus and Skill Training may be taken more than once, for different skills).</p>",
+        "bonusFeatList": [],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false,
+        "startingFeatPicks": 3
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2a38e74d3defffd0",
+      "name": "Jedi",
+      "type": "class",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "levels": 1,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 1,
+        "will": 1,
+        "forcePoints": 5,
+        "trainedSkills": 2,
+        "classSkills": [
+          "acrobatics",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "useTheForce"
+        ],
+        "startingFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Jedi Consular",
+          "Jedi Guardian",
+          "Jedi Sentinel",
+          "Lightsaber Combat"
+        ],
+        "startingCredits": "3d4 * 100",
+        "description": "<p>Jedi pair martial training with command of the Force. They are strongest in a fight and in defence, and the lightsaber is their signature weapon. Wisdom and Charisma matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 2 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 100, if this is your first class.</li>\n</ul>\n<h3>Class features</h3>\n<ul>\n<li><strong>Lightsaber:</strong> you start play with a lightsaber given by your master.</li>\n<li><strong>Lightsaber construction (7th heroic level):</strong> with Force Sensitivity and Weapon Proficiency (Lightsabers) you can build your own: 1,500 credits of parts (3,000 for large designs, 1,000 for small), 24 uninterrupted hours, then a DC 20 Use the Force check with no taking 20. Spend a Force Point as a full-round action to attune it and you gain +1 on attack rolls with it.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Acrobatic Strike",
+          "Assured Attack",
+          "Attack Combo (Melee)",
+          "Battering Attack",
+          "Brilliant Defense",
+          "Brink of Death",
+          "Burst of Speed",
+          "Cleave",
+          "Close Combat Escape",
+          "Combat Reflexes",
+          "Critical Strike",
+          "Deft Charge",
+          "Dive for Cover",
+          "Dodge",
+          "Double Attack",
+          "Dreadful Rage",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Elder's Knowledge",
+          "Fast Surge",
+          "Feat of Strength",
+          "Fight Through Pain",
+          "Flurry",
+          "Force Readiness",
+          "Force Sensitivity",
+          "Force of Personality",
+          "Grapple Resistance",
+          "Great Cleave",
+          "Impetuous Move",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Impulsive Flight",
+          "Instinctive Attack",
+          "Instinctive Defense",
+          "Lightning Draw",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mobility",
+          "Moving Target",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Retreat",
+          "Power Attack",
+          "Powerful Charge",
+          "Quick Draw",
+          "Rapid Reaction",
+          "Rapid Strike",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Risk Taker",
+          "Running Attack",
+          "Savage Attack",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Staggering Attack",
+          "Stand Tall",
+          "Stay Up",
+          "Strong in the Force",
+          "Swarm",
+          "Tactical Advantage",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike",
+          "Withdrawal Strike"
+        ],
+        "noDroids": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8d0f66a2f4537f7d",
+      "name": "Human",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 1,
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b5695c54057c1d71",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "227c046db0826b35",
+      "name": "Skill Focus (Gather Information)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "gatherInformation",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "f96370d71d657425",
+      "name": "Skill Focus (Treat Injury)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "treatInjury",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "89d2df224528d6a5",
+      "name": "Skill Training (Knowledge (Life Sciences))",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "knowledgeLifeSciences",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3bc0788e48ab0f4b",
+      "name": "Skill Training (Perception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "perception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ecbe76c92960244a",
+      "name": "Skill Training (Use the Force)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useTheForce",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "820f6a66ee5fcfd9",
+      "name": "Surgical Expertise",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Trained in Treat Injury",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "use.minutes",
+            "value": 10,
+            "condition": "",
+            "skillUse": "treat-injury-perform-surgery"
+          },
+          {
+            "target": "use.minutes",
+            "value": 10,
+            "condition": "",
+            "skillUse": "treat-injury-biotech-surgery"
+          },
+          {
+            "target": "use.minutes",
+            "value": 10,
+            "condition": "",
+            "skillUse": "treat-injury-cybernetic-surgery"
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>You can perform surgery in 10 minutes instead of 1 hour.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7e3452f9293b4c98",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "464dedd5bee04c97",
+      "name": "Skilled Advisor",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Jedi Consular",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Spend a full-round action advising an ally to give it +5 on its next skill check, or +10 if you spend a Force Point. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "effects": [
+          {
+            "label": "+5",
+            "applies": "allies",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Advised by {source}. Remove after your next skill check.",
+            "modifiers": [
+              {
+                "target": "skill.all",
+                "value": 5,
+                "type": "",
+                "condition": "next skill check only, then remove Skilled Advisor",
+                "group": "",
+                "useSkill": ""
+              }
+            ],
+            "action": ""
+          },
+          {
+            "label": "+10 (Force Point)",
+            "applies": "allies",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Advised by {source}. Remove after your next skill check.",
+            "modifiers": [
+              {
+                "target": "skill.all",
+                "value": 10,
+                "type": "",
+                "condition": "next skill check only, then remove Skilled Advisor",
+                "group": "",
+                "useSkill": ""
+              }
+            ],
+            "action": ""
+          }
+        ],
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "fullRound",
+        "actionTimes": 1,
+        "shortcut": "combat"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4724a93752d2a987",
+      "name": "Standard Datapad",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Computers and Storage",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.5,
+        "cost": 1000,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
+        "stackable": false,
+        "size": "diminutive"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "60fae289c18a99b2",
+      "name": "Medical Kit",
+      "type": "equipment",
+      "img": "icons/svg/heal.svg",
+      "system": {
+        "category": "Medical",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 20,
+        "cost": 600,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": true,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.treatInjury",
+            "value": 0,
+            "condition": "A Medical Kit is required to revive a dying character or to treat disease, poison or radiation",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Required to revive a dying character or to treat disease, poison or radiation with Treat Injury. Includes a hovering stretcher that carries up to 160 kg and six outer pouches for expendable supplies such as medpacs.</p>",
+        "stackable": false,
+        "size": "small"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a4003365e7eccad0",
+      "name": "Medpac",
+      "type": "equipment",
+      "img": "icons/svg/heal.svg",
+      "system": {
+        "category": "Medical",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 2,
+        "weight": 1,
+        "cost": 100,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Single-use supplies for first aid with Treat Injury. It is used up whether or not the check succeeds, and a creature can benefit from a medpac only once per 24 hours.</p>",
+        "stackable": true,
+        "size": "diminutive",
+        "plural": "Medpacs"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 30500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 3,
+        "hp": 13,
+        "threshold": 11,
+        "reflex": 12,
+        "fortitude": 11,
+        "will": 14,
+        "bab": 5,
+        "initiative": 3,
+        "skills": {
+          "gatherInformation": 13,
+          "knowledgeLifeSciences": 9,
+          "perception": 10,
+          "treatInjury": 15,
+          "useComputer": 9,
+          "useTheForce": 8
+        }
+      }
+    }
+  }
+}

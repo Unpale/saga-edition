@@ -1,0 +1,71 @@
+{
+  "_id": "sagaPd5f89d4c3d1",
+  "name": "Military Engineer",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 2,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Outlaw Tech",
+      "Military Engineer"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 0,
+    "minBab": 7,
+    "needSkills": [
+      "mechanics",
+      "useComputer"
+    ],
+    "needFeats": [],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Field-Created Weapon",
+        "text": "Once per encounter, as a standard action, make a DC 20 Mechanics check to build a personal-sized melee or ranged weapon you are proficient with, worth at most 600 credits x your class level. It gives you an equipment bonus on attack rolls equal to half your class level. A needed energy cell is created with it at no cost. The weapon is destroyed at the end of the encounter and the parts used are useless afterward."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A combat technician who scavenges parts in the field to build a temporary weapon that is more accurate in their own hands.</p>",
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Field-Created Weapon",
+        "action": "standard",
+        "uses": "1",
+        "buildsWeapon": "600 * @classLevel",
+        "buildsBonus": "floor(@classLevel / 2)",
+        "fromLevel": 2
+      }
+    ]
+  }
+}

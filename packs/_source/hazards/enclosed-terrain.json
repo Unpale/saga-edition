@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHzadd6280a3b",
+  "name": "Enclosed Terrain",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A vehicle next to a wall of the terrain fails a Pilot check by 5 or more.",
+    "attack": null,
+    "defense": "",
+    "damage": "20d6",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Each time a Pilot check fails by that much.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 15,
+        "requires": "",
+        "text": "As a reaction, halves the damage, at starship scale too.",
+        "ends": false
+      }
+    ],
+    "special": "It counts as a collision with a Colossal (Station) object. Protrusions in some squares raise the DC of every Pilot check made next to them by 5.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Flying along a trench or through a shaft, with the walls close by.</p>"
+  }
+}

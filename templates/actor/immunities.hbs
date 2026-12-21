@@ -1,0 +1,14 @@
+<div class="block-head"><h3>{{localize "SAGA.Immune.title"}}</h3>
+  <button type="button" class="roll" data-action="addImmunity"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Immune.add"}}</button></div>
+<div class="saga-senses saga-immunities">
+  {{#each immune.given}}<span class="sense" data-tooltip="{{tip}}">{{text}}</span>{{/each}}
+  {{#each immune.own}}
+  <span class="sense own">
+    <select data-immune="kind" data-index="{{index}}" aria-label="{{localize 'SAGA.Immune.kindLabel'}}">{{selectOptions ../immune.kinds selected=kind}}</select>
+    <input type="number" data-immune="upTo" data-index="{{index}}" value="{{upTo}}" placeholder="{{localize 'SAGA.Immune.any'}}" min="0" aria-label="{{localize 'SAGA.Immune.upTo'}}" data-tooltip="{{localize 'SAGA.Immune.upTo'}}">
+    <input type="text" class="note" data-immune="note" data-index="{{index}}" value="{{note}}" placeholder="{{localize 'SAGA.Immune.note'}}" aria-label="{{localize 'SAGA.Immune.note'}}">
+    <a data-action="removeImmunity" data-index="{{index}}" data-tooltip="{{localize 'SAGA.Immune.remove'}}" aria-label="{{localize 'SAGA.Immune.remove'}}"><i class="fa-solid fa-xmark" inert></i></a>
+  </span>
+  {{/each}}
+  {{#unless immune.any}}<span class="hint">{{localize "SAGA.Immune.none"}}</span>{{/unless}}
+</div>

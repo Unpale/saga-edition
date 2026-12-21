@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTb0e75b98675",
+  "name": "Shield Expert",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Armor Specialist",
+    "prerequisites": [],
+    "requirements": "Armor Proficiency (Light)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "10 points of Shield Rating",
+        "action": "swift",
+        "restoresShield": 10,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a swift action, restore 10 points of SR to an active energy shield, up to its maximum.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5374000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT6f79cbc7b71",
+  "name": "Shield Gauntlet Redirect",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Kilian Ranger",
+    "prerequisites": [
+      "Shield Gauntlet Defense",
+      "Shield Gauntlet Deflect"
+    ],
+    "requirements": "base attack bonus +5",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Send it on",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-shield-gauntlet-deflect"
+        ],
+        "grants": "rangedAttack",
+        "text": "Within 6 squares; not a bolt of autofire."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a successful Shield Gauntlet Deflect against a single blaster bolt, make an immediate ranged attack against another target in sight within 6 squares for normal weapon damage. Not usable on autofire.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5695000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

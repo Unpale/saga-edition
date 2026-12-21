@@ -1,0 +1,38 @@
+{
+  "_id": "sagaMv42a036c1f3",
+  "name": "Shield Hit",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "gunner",
+    "descriptors": [
+      "gunner"
+    ],
+    "targets": "One vehicle within range.",
+    "check": "attack",
+    "tiers": [
+      {
+        "dc": 0,
+        "text": "Normal weapon damage (reduced by DR and SR as usual), then the target's Shield Rating drops by 5. A system operator aboard it can restore this with Recharge Shields as normal.",
+        "shield": 5
+      },
+      {
+        "dc": 5,
+        "text": "Normal weapon damage (reduced by DR and SR as usual), then the target's Shield Rating drops by 10. A system operator aboard it can restore this with Recharge Shields as normal.",
+        "shield": 10
+      },
+      {
+        "dc": 10,
+        "text": "Normal weapon damage (reduced by DR and SR as usual), then the target's Shield Rating drops by 15. A system operator aboard it can restore this with Recharge Shields as normal.",
+        "shield": 15
+      }
+    ],
+    "special": "Apply the reduction after damage is resolved. If the damage exceeds the target's SR, its SR also drops by the usual 5, on top of this maneuver's reduction.",
+    "action": "standard",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You attack a vehicle's shield generators, lowering its Shield Rating on a hit.</p>",
+    "does": "strike"
+  }
+}

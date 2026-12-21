@@ -1,0 +1,33 @@
+{
+  "_id": "sagaK625bdf1d109",
+  "name": "Install Droid Processor",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "usecomputer-install-droid-processor",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 day",
+    "needs": [],
+    "only": "Together with a DC 20 Mechanics check. Never by the droid itself.",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "With the Mechanics check also made, the processor is fitted or replaced.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The Use Computer half of fitting or replacing a droid's processor; the other half is a Mechanics check.</p>",
+    "common": false,
+    "effects": []
+  }
+}

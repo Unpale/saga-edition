@@ -1,0 +1,73 @@
+{
+  "_id": "sagaUf711bff57b5",
+  "name": "Ion Charger",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 3000,
+    "costText": "",
+    "availability": "Licensed",
+    "only": "Melee weapons",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "extraDamage": "2d6"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The weapon deals 2d6 ion damage on top of its normal melee damage. Feats and talents that add to weapon damage, such as Rapid Strike, do not increase the ion damage.</p>",
+    "prefix": "Ion-Charged",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "melee",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "damage"
+    ],
+    "alters": [],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 23000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

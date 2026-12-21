@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTd90c9a3e8bd",
+  "name": "Improvised Device",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Improviser",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "mechanics-improvised-device"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per day, spend an hour and make a DC 25 Mechanics check to build a temporary item worth up to 200 credits x class level, not rare, illegal or unique. It falls apart after 24 hours.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "mechanics-improvised-device"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5656000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

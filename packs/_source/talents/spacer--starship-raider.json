@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT9595ba4dbaa",
+  "name": "Starship Raider",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Spacer",
+    "prerequisites": [
+      "Spacehound"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "aboardStarship"
+        ],
+        "action": "",
+        "unless": [
+          "vehicleWeapon"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [
+      "starshipRaider"
+    ],
+    "description": "<p>+1 on attack rolls made aboard a starship, with starship or personal weapons.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1080000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

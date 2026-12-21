@@ -1,0 +1,167 @@
+{
+  "_id": "sagaVd218b5df5d5",
+  "name": "TIE Mauler",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "tracked",
+    "size": "huge",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 40
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 70,
+      "max": 70,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "90 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "95 Kilograms",
+    "consumables": "5 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "7fc73e56",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "TIE Mauler",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "6727a4a1b416d0d3",
+      "name": "Medium Blaster Cannons, Triple",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2500",
+        "costBase": 15000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Restricted",
+        "station": "7fc73e56",
+        "damage": "6d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 40000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 14,
+        "flatFooted": 12,
+        "fortitude": 25,
+        "threshold": 35,
+        "hp": 70,
+        "initiative": 6,
+        "perception": 6,
+        "pilot": 6,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 27,
+        "baseAttack": 2,
+        "weapons": {
+          "Medium Blaster Cannons, Triple": {
+            "attack": 6,
+            "damage": "6d10x2"
+          }
+        }
+      }
+    }
+  }
+}

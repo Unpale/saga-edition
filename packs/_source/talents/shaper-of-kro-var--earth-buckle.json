@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTdb3d01d24c6",
+  "name": "Earth Buckle",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shaper of Kro Var",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "3 by 3 squares of difficult terrain",
+        "action": "swift",
+        "cost": "forcePoint",
+        "makesRough": 3,
+        "ownRough": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point as a swift action to make a 3x3 area of difficult terrain centered on you. You ignore its penalties.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5349000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "sagaF75468d6f9c7",
+  "name": "Gearhead",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": -10,
+        "condition": "",
+        "kind": "quicker",
+        "per": "item"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": -10,
+        "condition": "",
+        "kind": "quicker",
+        "per": "item"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, make Mechanics and Use Computer checks faster: full-round becomes standard, standard becomes move, move becomes swift, multiple swift actions drop by one. Checks taking longer than a full round take half the time at -10.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 314000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

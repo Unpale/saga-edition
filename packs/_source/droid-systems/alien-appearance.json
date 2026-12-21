@@ -1,0 +1,95 @@
+{
+  "_id": "sagaRce7503e988b",
+  "name": "Alien Appearance",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "quirk",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "Alien Appearance: dealing with most species",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.deception",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "Alien Appearance: dealing with most species",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.gatherInformation",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "Alien Appearance: dealing with most species",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "Alien Appearance: to intimidate",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "persuasion-intimidate"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Its looks draw attention. With most species: −2 to Charisma-based skill checks, but +2 to Persuasion checks made to intimidate.</p><p><em>A hardware quirk: it goes when the faulty part is replaced or repaired.</em></p>",
+    "builtInWeapons": [],
+    "costBasis": "",
+    "origin": "hardware"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3008000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

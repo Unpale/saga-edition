@@ -1,0 +1,70 @@
+{
+  "_id": "sagaU06fa849bd92",
+  "name": "Droidification",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "universal",
+    "slots": 2,
+    "cost": 2000,
+    "costText": "",
+    "availability": "Licensed",
+    "only": "Devices (not weapons, armor or vehicles)",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Droidification: DC 25 to notice that the item posing as normal equipment is a droid",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Turns the item into a droid that can act as a droid with the item built in, or pose as the plain item. While posing it takes no actions and a DC 25 Perception check reveals it. It uses ASP labor droid statistics with -3 Strength, +1 Dexterity and -2 squares of speed per size below Medium (minimum 1), and is proficient with itself. Adding droid equipment or systems makes it obviously a droid.</p>",
+    "prefix": "Droidified",
+    "costShare": 0,
+    "onlyTypes": [
+      "equipment"
+    ],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

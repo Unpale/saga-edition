@@ -1,0 +1,49 @@
+{
+  "_id": "sagaN477de55ab5e",
+  "name": "Unleashed Sneak Attack",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Sneak Attack"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "+5 on the attack roll and 5d6 more damage.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "extraDamage": "5d6"
+          }
+        ],
+        "endsOn": "attack"
+      }
+    ],
+    "description": "<p>Use it on an attack that deals Sneak Attack damage: you have +5 on the attack roll and a hit deals 5d6 more damage, besides Sneak Attack's own. With a ranged weapon the target must be within 6 squares.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 13000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,59 @@
+{
+  "_id": "sagaHz9fde5560f0",
+  "name": "Avka Eggs",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 7,
+    "keywords": [
+      "Area",
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A creature moves next to an egg.",
+    "attack": 9,
+    "defense": "reflex",
+    "damage": "2d6+6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Once per egg, when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 23,
+        "requires": "",
+        "text": "For the rest of this movement, can pass next to unhatched eggs without setting them off.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 18,
+        "requires": "",
+        "text": "Recognizes the eggs and knows they can burst.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 23,
+        "requires": "",
+        "text": "Notices creatures waiting inside the stone shapes.",
+        "ends": false
+      }
+    ],
+    "special": "Each egg that bursts leaves an Avka Young in its square.",
+    "description": "<p>Stone-like eggs that burst violently when someone comes close, spraying shell fragments.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

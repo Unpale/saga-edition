@@ -1,0 +1,94 @@
+{
+  "_id": "sagaV600ebdf5342",
+  "name": "Hyperspace Beacon",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceStation",
+    "size": "huge",
+    "scale": "character",
+    "cl": 0,
+    "abilities": {
+      "str": {
+        "value": 32
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 50,
+      "max": 50,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "untrained",
+    "passengers": 0,
+    "cargo": "5 kg",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "20,000 (11,000 Used)",
+    "stations": [
+      {
+        "id": "18579f8f",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p>"
+  },
+  "prototypeToken": {
+    "name": "Hyperspace Beacon",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 18600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 0,
+        "reflex": 11,
+        "flatFooted": 11,
+        "fortitude": 21,
+        "threshold": 31,
+        "hp": 50,
+        "initiative": -2,
+        "perception": 0,
+        "pilot": -2,
+        "mechanics": 0,
+        "useComputer": 0,
+        "grapple": 6,
+        "baseAttack": -5,
+        "weapons": {}
+      }
+    }
+  }
+}

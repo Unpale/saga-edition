@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAb0b76e93bf0",
+  "name": "Constrict (Shaped Gundark)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Having grappled a foe it can use Pin and Crush as normal; its Crush deals 3d6+13 damage.</p>",
+    "defense": "",
+    "damage": "3d6+13",
+    "trigger": "It crushes a creature it has grappled (Crush feat).",
+    "keywords": [
+      "Crush"
+    ],
+    "crushDamage": "3d6+13"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Shaped Gundark"
+      ],
+      "plain": "Constrict",
+      "covers": [
+        "Constrict"
+      ]
+    }
+  }
+}

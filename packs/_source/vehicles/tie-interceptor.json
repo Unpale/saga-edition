@@ -1,0 +1,131 @@
+{
+  "_id": "sagaVfd724b7e3d1",
+  "name": "TIE Interceptor",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 38
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 90,
+      "max": 90,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 5
+    },
+    "maxVelocity": "1,250 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "75 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "120,000 (50,000 Used)",
+    "stations": [
+      {
+        "id": "89178350",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Fire-Link (Laser Cannons).</p>"
+  },
+  "prototypeToken": {
+    "name": "TIE Interceptor",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "97b02e72ccd31d2c",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "89178350",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 3,
+        "costBase": 12000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 39900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 8,
+        "reflex": 18,
+        "flatFooted": 11,
+        "fortitude": 24,
+        "threshold": 34,
+        "hp": 90,
+        "initiative": 11,
+        "perception": 6,
+        "pilot": 11,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 26,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 7,
+            "damage": "6d10x2"
+          }
+        }
+      }
+    }
+  }
+}

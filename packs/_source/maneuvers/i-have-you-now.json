@@ -1,0 +1,40 @@
+{
+  "_id": "sagaMva4ebc27b54",
+  "name": "I Have You Now",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "One adjacent vehicle.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "If you damage the target this turn and your attack roll exceeds its Fortitude Defense, it moves -1 step on the condition track."
+      },
+      {
+        "dc": 20,
+        "text": "+1 on your next attack roll against the target. If you damage the target this turn and your attack roll exceeds its Fortitude Defense, it moves -1 step on the condition track.",
+        "attack": 1
+      },
+      {
+        "dc": 25,
+        "text": "+2 on your next attack roll against the target. If you damage the target this turn and your attack roll exceeds its Fortitude Defense, it moves -1 step on the condition track.",
+        "attack": 2
+      },
+      {
+        "dc": 30,
+        "text": "+5 on your next attack roll against the target. If you damage the target this turn and your attack roll exceeds its Fortitude Defense, it moves -1 step on the condition track.",
+        "attack": 5
+      }
+    ],
+    "special": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You close on an adjacent vehicle so that a damaging hit this turn can also push it down the condition track.</p>",
+    "does": "next"
+  }
+}

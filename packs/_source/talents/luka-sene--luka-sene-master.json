@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT541a2e73fcd",
+  "name": "Luka Sene Master",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Luka Sene",
+    "prerequisites": [
+      "Field Detection"
+    ],
+    "requirements": "Farseeing Force power",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "for Farseeing, Search Your Feelings, Sense Force, or a Sense or Luka Sene talent",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "regains": "forcePoint"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, gain a temporary Force Point that must be spent on a Sense or Luka Sene talent, Farseeing, or a Search Your Feelings or Sense Force check. Lost at the end of the encounter.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5483000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "sagaKacefa980780",
+  "name": "Intimidate",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-intimidate",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Target has Intelligence 1 or higher and can see you",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is helpless or completely at your mercy",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Target is clearly outnumbered or disadvantaged",
+        "value": 0,
+        "to": "check"
+      },
+      {
+        "label": "Target is evenly matched with you",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "You are clearly outnumbered or disadvantaged",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "You are helpless or completely at the target's mercy",
+        "value": -15,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "After a failed check you cannot make another Persuasion check against that creature for 24 hours.",
+    "success": "The target backs down, gives up a possession, reveals a secret or flees for a short time. It becomes one step more hostile toward you as soon as you are no longer an immediate threat.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Force a single creature of Intelligence 1 or higher to back down from a confrontation, surrender a possession, reveal a piece of secret information or flee from you for a short time. The creature must be able to see you. You cannot make it obey your every command or do something that endangers its life or its allies' lives. The check takes a modifier for the threat the target perceives from you.</p>",
+    "common": true,
+    "retryWait": "day",
+    "retryPer": "target"
+  }
+}

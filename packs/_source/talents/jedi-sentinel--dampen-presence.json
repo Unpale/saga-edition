@@ -1,0 +1,77 @@
+{
+  "_id": "sagaT83728f81e14",
+  "name": "Dampen Presence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-dampen-presence"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Will not remember interacting with {source}. Mind-affecting.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a swift action while interacting with a creature; afterwards make a Use the Force check against its Will Defense, and on success it forgets meeting you. Targets of higher level get +5. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-dampen-presence"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5130000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

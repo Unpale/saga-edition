@@ -1,0 +1,79 @@
+{
+  "_id": "sagaP6a18bf7196b",
+  "name": "Droid Commander",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 2,
+    "fortitude": 2,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Inspiration",
+      "Leadership",
+      "Droid Commander",
+      "Override"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "knowledgeTactics",
+      "useComputer"
+    ],
+    "needFeats": [],
+    "needTalents": 1,
+    "needTalentTrees": [
+      "Leadership",
+      "Commando"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": true,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Networked Mind",
+        "text": "As a free action you can designate droid allies as networked with you, up to half your class level (1 at 2nd level, 5 at 10th). A networked droid ally can receive your beneficial mind-affecting effects. A chosen droid cannot be swapped for another until the encounter ends. You are treated as having line of sight to a networked droid ally while you both have an active comlink, unless the comlinks are being jammed."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A droid battlefield leader that links allied droids to itself so they can receive its mind-affecting benefits and stay in its line of sight by comlink.</p>",
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "encounter",
+        "label": "Networked Mind",
+        "action": "free",
+        "onlyKind": "droid",
+        "uses": "floor(@classLevel / 2)",
+        "fromLevel": 2,
+        "rules": [
+          "openMind"
+        ],
+        "text": "Networked with {source}: helpful mind-affecting effects of its own side reach it, and it counts as in {source}'s line of sight while both have a working comlink."
+      }
+    ]
+  }
+}

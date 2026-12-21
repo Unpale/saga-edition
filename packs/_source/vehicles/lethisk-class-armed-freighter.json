@@ -1,0 +1,461 @@
+{
+  "_id": "sagaV7ea27dfae5c",
+  "name": "Lethisk-Class Armed Freighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 10,
+    "abilities": {
+      "str": {
+        "value": 46
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 150,
+      "max": 150,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 13,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 3
+    },
+    "maxVelocity": "900 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 8,
+    "cargo": "60 Tons",
+    "consumables": "2 Months",
+    "carriedCraft": "",
+    "hyperdrive": "Class 2 (Backup Class 12), Navicomputer",
+    "availability": "Restricted",
+    "cost": "470,000 (225,000 Used)",
+    "stations": [
+      {
+        "id": "7294b267",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "441ac21d",
+        "role": "gunner",
+        "label": "Laser Cannons, Double",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "f209a9e3",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "emplacement": 3,
+    "notes": "",
+    "escapePods": 2
+  },
+  "prototypeToken": {
+    "name": "Lethisk-Class Armed Freighter",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "b45cbec0753f50e9",
+      "name": "Laser Cannons, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "441ac21d",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 18000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5a884558f37ba6b7",
+      "name": "Light Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 4000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Military",
+        "station": "7294b267",
+        "damage": "8d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Light Concussion Missiles",
+        "ammoCapacity": 12,
+        "ammoLeft": 12,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "condition": "with armor-piercing concussion missiles (Penetration 10: ignore the first 10 points of DR or Shield Rating)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 6 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7daad1720aacefb0",
+      "name": "Starship Shields, SR 30",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 30,
+        "shieldCurrent": 30,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 30. Only for ships of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "98ccc9cc63d66373",
+      "name": "Hyperdrive, Class 2",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 2,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 2 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a833c0de67aeaa44",
+      "name": "Backup Hyperdrive, Class 12",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "hyperdrive",
+        "hyperdriveClass": 12
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "83bd35e1657e73be",
+      "name": "Navicomputer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 2000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to astrogate",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Navicomputer: astrogation can be attempted untrained",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 23000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 10,
+        "reflex": 14,
+        "flatFooted": 13,
+        "fortitude": 28,
+        "threshold": 78,
+        "hp": 150,
+        "initiative": -3,
+        "perception": 6,
+        "pilot": -3,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 40,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannons, Double": {
+            "attack": 5,
+            "damage": "6d10x2"
+          },
+          "Light Concussion Missiles": {
+            "attack": 5,
+            "damage": "8d10x2"
+          }
+        }
+      }
+    }
+  }
+}

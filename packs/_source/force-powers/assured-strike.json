@@ -1,0 +1,253 @@
+{
+  "_id": "sagaP4719955c2a3",
+  "name": "Assured Strike",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Juyo",
+    "target": "One enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Make one melee lightsaber attack, rolling twice and keeping the higher result; -5 on the damage roll.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "Make one melee lightsaber attack, rolling twice and keeping the higher result; -2 on the damage roll.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Make one melee lightsaber attack, rolling twice and keeping the higher result; -1 on the damage roll.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Make one melee lightsaber attack, rolling twice and keeping the higher result, with no damage penalty.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "With the Juyo talent: if both attack rolls miss, the power stays in your suite instead of being spent. Force Point: roll the attack three times and keep the highest.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 15: -5 damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Your lightsaber attack from the power: roll it twice and keep the higher; -5 on its damage.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "roll twice and keep the higher",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Assured Strike"
+            ],
+            "kind": "rollTwice",
+            "keep": "better"
+          },
+          {
+            "target": "damage.melee",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Assured Strike"
+            ]
+          }
+        ],
+        "atResult": 15,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 20: -2 damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Your lightsaber attack from the power: roll it twice and keep the higher; -2 on its damage.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "roll twice and keep the higher",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Assured Strike"
+            ],
+            "kind": "rollTwice",
+            "keep": "better"
+          },
+          {
+            "target": "damage.melee",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Assured Strike"
+            ]
+          }
+        ],
+        "atResult": 20,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 25: -1 damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Your lightsaber attack from the power: roll it twice and keep the higher; -1 on its damage.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "roll twice and keep the higher",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Assured Strike"
+            ],
+            "kind": "rollTwice",
+            "keep": "better"
+          },
+          {
+            "target": "damage.melee",
+            "value": -1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Assured Strike"
+            ]
+          }
+        ],
+        "atResult": 25,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 30: no damage penalty",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Your lightsaber attack from the power: roll it twice and keep the higher.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "roll twice and keep the higher",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Assured Strike"
+            ],
+            "kind": "rollTwice",
+            "keep": "better"
+          }
+        ],
+        "atResult": 30,
+        "endsOn": "attack"
+      },
+      {
+        "label": "Force Point: roll three times",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "roll three times and keep the highest",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Assured Strike"
+            ],
+            "dice": 3,
+            "extraDamage": "",
+            "kind": "rollTwice",
+            "keep": "better"
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "attack",
+        "cost": "forcePoint"
+      }
+    ],
+    "description": "<p>You make one melee attack with a lightsaber, rolling the attack twice and keeping the higher roll, at the cost of a penalty on the damage roll that shrinks as the check rises.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 65000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

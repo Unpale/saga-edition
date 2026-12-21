@@ -1,0 +1,67 @@
+{
+  "_id": "sagaEf7cf0876466",
+  "name": "Lock Breaking Kit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": 8000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 5,
+        "condition": "Door or airlock on a starship",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "mechanics-disable-device"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 5,
+        "condition": "to bypass a door or airlock on a starship",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Specialised tools that give a +5 equipment bonus on Mechanics and Use Computer checks to bypass the doors and airlocks of a starship.</p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 847000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

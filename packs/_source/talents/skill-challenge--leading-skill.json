@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT2fe7b502d03",
+  "name": "Leading Skill",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Skill Challenge",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "challengeLead"
+    ],
+    "description": "<p>After you earn a success in a skill challenge, get +2 on your next check there with a different skill.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5730000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

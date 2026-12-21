@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT5485162f53b",
+  "name": "Commander's Prerogative",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [],
+    "requirements": "Trained in Initiative",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.initiative",
+        "value": 0,
+        "condition": "that turn you must use Share Talent or a Commando, Leadership or Military Tactics talent"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Act before every ally this round",
+        "setsInitiative": "@first",
+        "oneRound": true,
+        "uses": "1"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>In the first round of combat after any surprise round, act before all allies, but you must use Share Talent or a Commando, Leadership or Military Tactics talent that turn. Next round you return to your normal initiative.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5901000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,780 @@
+/**
+ * Firing a vehicle's weapons, and what the crews have to say to a hit.
+ *
+ *   fireWeapon      one weapon system from one seat: the dialog, the roll, and its card
+ *   openBroadside   every battery of a capital ship at once, fired by the crew's quality, with no seat for each
+ *   focusedFire     a capital ship rakes a block of space: whoever ends a turn there is hit
+ *   onHurt          after damage: shields traded for damage, a step not taken, the hit passed on, a system knocked out
+ *
+ * What an attack is worth comes from four places: the gunner's own modifiers (rolled as their own attacks are), the
+ * craft's (fitted systems, maneuvers, effects on it), what sits on the target, and the plain rules of vehicle
+ * combat. shotNumbers puts them together for one target; everything that fires uses it.
+ */
+import { SAGA } from "./config.mjs";
+import { hasRule } from "./templates.mjs";
+import { rollModifiers, rollOptions } from "./modifiers.mjs";
+import { takeAction } from "./turn.mjs";
+import { rollCheck, rollContext } from "./rolls.mjs";
+import { areaOutcome } from "./area.mjs";
+import { spendItemUse, markUsed } from "./effects.mjs";
+import { undoDamage, applyDamageTo } from "./damage.mjs";
+import { relay, onRelay } from "./relay.mjs";
+import { paintLine, paintBlock } from "./paint.mjs";
+import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
+import { vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName } from "./vehicle.mjs";
+
+const ID = "saga-edition";
+const R = () => SAGA.vehicleRules;
+const V = (key, data) => data ? game.i18n.format(`SAGA.Vehicle.${key}`, data) : game.i18n.localize(`SAGA.Vehicle.${key}`);
+const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
+const signed = n => (n >= 0 ? `+${n}` : `${n}`);
+const Msg = () => foundry.documents.ChatMessage.implementation;
+const speakerOf = actor => Msg().getSpeaker({ actor });
+const say = (vehicle, text, more = "") => Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(text)}</p>${more}` });
+const lookup = uuid => { try { return uuid ? fromUuidSync(uuid) : null; } catch { return null; } };
+const reflexOf = actor => actor?.system?.defenses?.reflex?.total ?? null;
+const at = t => ({ scene: t.parent.id, token: t.id });
+const tokenAt = t => game.scenes.get(t?.scene)?.tokens.get(t?.token) ?? null;
+const BANDS = ["pointBlank", "short", "medium", "long"];
+
+/** The creatures and vehicles the user is targeting, as token documents. */
+export const targeted = () => [...(game.user?.targets ?? [])].filter(t => t.actor).map(t => t.document);
+
+/** The item of a talent or feat that gives an actor a rule, and whether it may be used now. */
+export const ruleItem = (actor, rule) => [...(actor?.items ?? [])].find(i => i.system.rules?.has?.(rule)) ?? null;
+export const ruleReady = (actor, rule) => { const item = ruleItem(actor, rule); return item && !item.system.used; };
+export const useRule = async (actor, rule) => { const item = ruleItem(actor, rule); if ( item ) await spendItemUse(item); };
+
+/** Someone else's craft draws the fire meant for this one. */
+function redirected(mine, target) {
+  const e = under(target.actor, "drawsFire"), by = e ? lookup(e.flags[ID].fromActor) : null, token = by ? craftToken(by) : null;
+  if ( !token || (token === target) || (token.parent !== target.parent) || !mine ) return null;
+  // (A Battlefield Effect draws only the fire of those inside it.)
+  const aura = by.items.get(e.flags[ID].tactic?.split("|")[1])?.system.aura;
+  return (aura?.creatures && !reaches(spaceIn(token), spaceIn(mine), aura.radius, aura.wholly)) ? null : token;
+}
+
+/* -------------------------------------------- */
+/*  What a shot is worth                        */
+/* -------------------------------------------- */
+
+/**
+ * Everything that counts for one attack of a vehicle weapon against one target, before the die.
+ * @param {Actor} vehicle
+ * @param {Item} weapon
+ * @param {object} wv        weaponView of it
+ * @param {TokenDocument|null} target
+ * @param {object} how       band, guns, capital, autofire, line (squares strafed), spread, again, sources (options ticked), strike (a maneuver's), attack, dice, other
+ */
+export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
+  const rule = R(), w = weapon.system, them = target?.actor ?? null, g = wv.gunner, role = wv.station?.role ?? "gunner";
+  const band = Math.max(0, how.band ?? 0);
+  // Great Shot: the target counts as one range category closer.
+  const near = (g.has("greatShot") && (band > 0)) ? band - 1 : band;
+  const area = !!(how.autofire && !how.burst) || !!how.line || !!how.spread;
+  const when = [...new Set([...craftWhen(vehicle, { role, target: them, weapon }), "ranged", near === 0 ? "pointBlank" : "beyondPointBlank", ...(near <= 1 ? ["shortOrCloser"] : []),
+    ...(how.autofire || how.line ? ["autofire"] : []), ...(area ? ["area"] : []), ...(how.full ? ["fullAttack"] : []), ...(w.ion ? ["ion"] : []), ...(w.damageType ? [w.damageType] : [])])];
+  const fixed = [];
+  const add = (label, value) => { if ( value ) fixed.push({ label, value }); };
+  // An archaic craft's scanners against a modern one; an antiquated craft's against anything.
+  if ( them && hasRule(vehicle, "archaic") && !hasRule(them, "archaic") ) add(V("tpl.archaic"), -2);
+  if ( hasRule(vehicle, "antiquated") ) add(V("tpl.antiquated"), -2);
+  add(V(`band.${BANDS[near]}`), SAGA.vehicleRangePenalties[near]);
+  add(V("part.autofire"), (how.autofire && !how.line && !how.burst) ? rule.autofire : 0);
+  add(V("part.strafe"), -(how.line ?? 0));
+  add(V("part.spread"), how.spread ? rule.spread : 0);
+  add(V("part.capital"), how.capital ? rule.capitalPenalty : 0);
+  add(V("part.again"), (how.again && !under(vehicle, "missileSteady") && !under(them, "missileSteady")) ? rule.lockedAgain : 0);
+  add(V("part.battery"), ((how.guns ?? 1) - 1) * rule.battery.perGun);
+  add(V("part.aided"), how.aid?.attack ?? 0);
+  add(how.strike?.name ?? V("part.other"), how.attack ?? 0);
+  // What of the craft's own, and on the target, counts for this very shot.
+  const against = them ? [them.uuid] : [], group = w.group ?? "", kind = vehicle.system.kind;
+  const ours = craftRoll(vehicle, ["attack.ranged"], { when, against, group });
+  add(V("part.craft"), ours.bonus);
+  const exposed = them ? againstMe(them, vehicle, when) : { attack: 0, dice: 0, damage: 0, critRange: 20, notes: [] };
+  for ( const n of exposed.notes ) add(n.label, n.value);
+  // Then damage: the gunner's own, the craft's, and the target's.
+  const drained = overcharged(weapon) && !how.overcharge;
+  const actor = g.actor, names = ["vehicle weapon", weapon.name.trim().toLowerCase()], sources = new Set(how.sources ?? []);
+  const own = actor ? rollModifiers(actor.system.modifiers.reminders, ["damage.ranged"], group, { ...rollContext(actor), against, when, sources, riders: sources, weaponNames: names, distance: how.distance ?? null, craft: kind, skipPlain: true }) : { bonus: 0, dice: 0, notes: [] };
+  const craft = craftRoll(vehicle, ["damage.ranged"], { when, against, group });
+  const dice = own.dice + craft.dice + exposed.dice + (how.dice ?? 0) + (how.aid?.dice ?? 0) - (drained ? 1 : 0);
+  return { when, fixed, names, sources: [...sources], craft: kind, group, dice, damage: own.bonus + (actor?.system.modifiers.totals["damage.ranged"] ?? 0) + craft.bonus + exposed.damage,
+    notes: [...own.notes, ...craft.notes, ...(drained ? [V("fire.drained")] : [])], critRange: Math.min(exposed.critRange, craftCrit(vehicle, group)) };
+}
+
+/** Whether an overcharged weapon is still spent: it has not yet gone a full round without firing. */
+function overcharged(weapon) {
+  const was = weapon.flags?.[ID]?.overcharged, combat = game.combat?.started ? game.combat : null;
+  return !!(was && combat && (was.combat === combat.id) && ((combat.round - was.round) <= 1));
+}
+
+/** Who hits whom: the attack's total against a target, with what makes a hit critical. */
+function verdict(total, natural, target, { critRange = 20, capital = false } = {}) {
+  const defense = reflexOf(target?.actor);
+  if ( defense === null ) return { defense, hit: null, crit: natural === 20 };
+  // Small Target: a capital ship's guns need more than luck for a critical hit on it.
+  const small = capital && isVehicle(target.actor) && crewNumbers(target.actor, occupantOf(target.actor, "pilot")).has("smallTarget");
+  const reached = total >= defense;
+  const hit = (natural !== 1) && ((natural === 20) || reached);
+  return { defense, hit, crit: hit && ((natural === 20) ? (!small || reached) : (natural >= critRange)) };
+}
+
+/** What an area attack leaves each of those in it. */
+const shareFor = (token, total, natural) => ({ ...at(token), name: token.name, cover: "none",
+  share: areaOutcome({ total, natural, reflex: reflexOf(token.actor) ?? 10, evasion: !!token.actor.system.rules?.has("evasion") }).share });
+
+/** How many points over the defense bring another gun of a battery to bear. */
+const everyFor = target => (target && craftRules(target.actor).includes("combinedFire")) ? R().combinedFire : R().battery.hitEvery;
+
+/** The multiplier of a critical hit on a target. */
+function critTimes(g, weapon, target) {
+  const item = g.actor ? ruleItem(g.actor, "tripleCrit") : null, group = (item?.system.weaponGroup ?? "").trim().toLowerCase();
+  const triple = item && [weapon.name.trim().toLowerCase(), (weapon.system.group ?? "").trim().toLowerCase()].includes(group);
+  return 2 + (triple ? 1 : 0) + (under(target?.actor, "critMore") ? 1 : 0);
+}
+
+/* -------------------------------------------- */
+/*  Firing one weapon                           */
+/* -------------------------------------------- */
+
+const chip = (name, label, { checked = false, small = "", tip = "", value = "" } = {}) =>
+  `<label class="saga-chip"${tip ? ` data-tooltip="${escape(tip)}"` : ""}><input type="checkbox" name="${name}"${value ? ` value="${escape(value)}"` : ""}${checked ? " checked" : ""}><span>${escape(label)}</span>${small ? `<small>${escape(small)}</small>` : ""}</label>`;
+
+/**
+ * Fire a weapon system: ask what is true of the shot, roll it, and say what it hits.
+ * @param {Actor} vehicle
+ * @param {Item} weapon
+ * @param {object} view      vehicleView
+ * @param {object} [o]
+ * @param {object} [o.again] A locked missile coming round again
+ * @param {object} [o.from]  The station it is fired from
+ * @param {object} [o.strike] A maneuver that makes this attack: { name, attack, dice, tiers, ignoresShield, spreads, free }
+ * @returns {Promise<ChatMessage|null>}  null: called off
+ */
+export async function fireWeapon(vehicle, weapon, view, { again = null, from = null, strike = null } = {}) {
+  if ( !weapon ) return null;
+  const s = vehicle.system, w = weapon.system, rule = R(), kind = SAGA.vehicleKinds[s.kind] ?? {};
+  const wv = weaponView(vehicle, weapon, view, from), g = wv.gunner;
+  const blocked = (strike || again) && ["dogfight"].includes(wv.blocked) ? "" : wv.blocked;
+  if ( blocked ) { ui.notifications.warn(V(`blocked.${blocked}`)); return null; }
+  let marked = again ? (again.targets ?? []).map(tokenAt).filter(Boolean) : targeted();
+  const mine = craftToken(vehicle);
+  let target = marked[0] ?? null;
+  const said = [];
+  const drawn = (target && !again) ? redirected(mine, target) : null;
+  if ( drawn ) { said.push(V("fire.drawn", { name: target.name, by: drawn.name })); target = drawn; marked = [drawn];
+    // (The roll is judged against whoever the user targets.)
+    drawn.object?.setTarget(true, { releaseOthers: true }); }
+  // In a dogfight, only those in it can be shot at.
+  if ( target && s.state.dogfight && s.state.dogfightWith && (target.actor.uuid !== s.state.dogfightWith) ) { ui.notifications.warn(V("refuse.outsideDogfight")); return null; }
+  const onMap = !!(target && mine && (mine.parent === target.parent));
+  const distance = onMap ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...target._source, width: target.width, height: target.height }, mine.parent.grid.size) : null;
+  // A tractor beam that already holds its target does not attack again: it is a grapple check to keep hold.
+  if ( w.tractor && isVehicle(target?.actor) && (target.actor.system.state.heldBy === vehicle.uuid) ) return tractorGrapple(vehicle, target.actor, true);
+  const band = rangeBand(distance, wv.ranges), starship = s.scale === "starship";
+  const small = !!target && !(SAGA.vehicleSizes[target.actor.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold);
+  const capital = !!view.size.capital && !w.pointDefense;
+  const mayStrafe = !strike && !!w.autofire && !!kind.dogfight && s.state.attackRun && !starship && !!canvas?.ready && !!mine;
+  const aid = again ? null : (vehicle.flags?.[ID]?.aid ?? null);
+  // What the one firing may choose to do with this shot, of their own feats and talents.
+  const role = wv.station?.role ?? "gunner", group = w.group ?? "", names = ["vehicle weapon", weapon.name.trim().toLowerCase()];
+  const known = craftWhen(vehicle, { role, target: target?.actor ?? null, weapon });
+  const offered = (g.actor && !again) ? rollOptions(g.actor.system.modifiers.reminders, ["attack.ranged", "damage.ranged"], group, { when: ["ranged", ...known, ...(w.damageType ? [w.damageType] : [])], undecided: ["autofire", "fullAttack", "pointBlank", "beyondPointBlank", "shortOrCloser"], weaponNames: names, craft: s.kind }) : null;
+  const options = new Map();
+  for ( const o of (offered ? [...offered.bonuses, ...offered.notes.filter(n => n.action || n.shots || n.per)] : []) ) if ( !options.has(o.source) ) options.set(o.source, o);
+  const overcharge = !again && g.has("overcharge") && (w.damageType === "energy") && !overcharged(weapon);
+  if ( overcharge ) options.delete(ruleItem(g.actor, "overcharge")?.name);
+  // Overwhelming Assault: so much off every attack for twice as much damage on the craft it is set on.
+  const assault = (vehicle.flags?.[ID]?.maneuvers ?? []).find(m => m.does === "focus"), assaultSet = vehicle.flags?.[ID]?.assault ?? null;
+  const loose = [w.autofire ? chip("autofire", V("fire.autofire"), { checked: w.autofireOnly, small: `${rule.autofire}`, tip: V("fire.autofireHint") }) : "",
+    mayStrafe ? chip("strafe", V("fire.strafe"), { small: `−${rule.strafe.min}…−${rule.strafe.max}`, tip: V("fire.strafeHint", rule.strafe) }) : "",
+    (starship && (w.battery > 1 || wv.guns > 1) && !w.tractor) ? chip("spread", V("fire.spread"), { small: `${rule.spread}`, tip: V("fire.spreadHint") }) : "",
+    capital ? chip("capital", V("fire.capital"), { checked: small, small: `${rule.capitalPenalty}` }) : "",
+    w.guided ? chip("locked", V("fire.locked"), { small: V("fire.lockedCost"), tip: V("fire.lockedHint", { penalty: rule.lockedAgain }) }) : "",
+    overcharge ? chip("overcharge", V("fire.overcharge"), { small: V("fire.overchargeCost"), tip: V("fire.overchargeHint") }) : "",
+    ...[...options.values()].map((o, i) => chip(`option.${i}`, o.source, { small: [o.value ? signed(o.value) : "", o.dice ? `${signed(o.dice)} ${V("fire.diceShort")}` : ""].filter(Boolean).join(" "), tip: o.label }))].filter(Boolean).join("");
+  const asks = [(wv.guns > 1) ? `<div class="form-group"><label>${escape(V("fire.battery", { bonus: signed(rule.battery.perGun) }))}</label><div class="form-fields"><input type="number" name="guns" value="${wv.guns}" min="1" max="${wv.guns}"></div></div>` : "",
+    assault ? `<div class="form-group"><label>${escape(V("fire.assault"))}</label><div class="form-fields"><input type="number" name="assault" value="${assaultSet ?? 0}" min="0" ${assaultSet !== null ? "disabled" : ""}></div></div>` : "",
+    `<div class="form-group"><label>${escape(V("fire.other"))}</label><div class="form-fields"><input type="number" name="other" value="0"></div></div>`].join("");
+  const known2 = [...(aid?.attack ? [`${signed(aid.attack)} ${V("part.aided")}`] : []), ...(strike ? [strike.name] : []), ...said];
+  const picked = again ? { band: again.band, guns: 1, other: 0 } : await foundry.applications.api.DialogV2.prompt({
+    window: { title: `${weapon.name} – ${vehicle.name}`, icon: "fa-solid fa-crosshairs" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
+    content: `<div class="saga-roll-dialog">
+      <p class="headline"><span>${escape(g.name)}${wv.station ? ` – ${escape(stationName(wv.station))}` : ""}</span><strong>${signed(wv.attack.total)}</strong></p>
+      <p class="hint">${escape(wv.attack.parts.map(([key, value]) => `${V(`part.${key}`)} ${signed(value)}`).join(", "))}</p>
+      ${known2.length ? `<p class="saga-known">${known2.map(text => `<span>${escape(text)}</span>`).join("")}</p>` : ""}
+      <fieldset><legend>${escape(V("fire.range"))}</legend>
+        <div class="form-group"><label>${escape(target ? V("fire.rangeTo", { name: target.name, distance: distance ?? "?" }) : V("fire.rangeNone"))}</label><div class="form-fields">
+          <select name="band">${BANDS.map((key, i) => `<option value="${i}"${(band === i) ? " selected" : ""}>${escape(V(`band.${key}`))} (${signed(SAGA.vehicleRangePenalties[i])})${wv.ranges ? ` ≤ ${wv.ranges[i]}` : ""}</option>`).join("")}</select></div></div>
+        ${(band === -1) ? `<p class="hint">${escape(V("fire.outOfRange"))}</p>` : ""}
+      </fieldset>
+      <fieldset><legend>${escape(V("fire.shot"))}</legend>${loose ? `<div class="chips">${loose}</div>` : ""}${asks}</fieldset></div>`,
+    ok: { label: V("fire.button"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
+  if ( !picked ) return null;
+  const ticked = [...options.values()].filter((o, i) => picked[`option.${i}`]);
+  const burst = ticked.some(o => o.shots > 1), extra = ticked.reduce((sum, o) => sum + (o.attacks ?? 0), 0);
+  // A strafing run: the line it flies over is painted on the map before anything is spent.
+  let squares = null;
+  if ( mayStrafe && picked.strafe ) {
+    squares = await paintLine({ min: rule.strafe.min, max: rule.strafe.max, say: list => V("fire.strafeSays", { squares: list.length }), hint: V("fire.strafePaint") });
+    if ( !squares ) return null;
+  }
+  // What it takes: nothing after an attack run's approach or for a maneuver's own attack, a swift action after winning a
+  // dogfight's exchange, else a standard action; several attacks with one weapon are a full-round action.
+  const due = wv.pilotWeapon ? s.state.shotDue : "";
+  const quick = (extra > 0) && g.has("fastAttack") && wv.pilotWeapon && !view.size.capital && (s.size !== "colossal") && ruleReady(g.actor, "fastAttack");
+  const cost = (again || strike?.free || (due === "free")) ? "" : (due === "swift") ? "swift" : ((extra > 0) && !quick) ? "fullRound" : "standard";
+  if ( g.actor ) {
+    if ( picked.locked && !(await takeAction(g.actor, "swift", { times: 2, what: V("fire.locked") })) ) return null;
+    if ( picked.overcharge && !(await takeAction(g.actor, "swift", { what: V("fire.overcharge") })) ) return null;
+    for ( const o of ticked ) if ( ["swift", "move"].includes(o.action) && !(await takeAction(g.actor, o.action, { what: o.source })) ) return null;
+    if ( cost && !(await takeAction(g.actor, cost, { what: `${weapon.name} (${vehicle.name})` })) ) return null;
+    if ( quick ) await useRule(g.actor, "fastAttack");
+    await markUsed(g.actor, ticked);
+  }
+  if ( due ) await vehicle.update({ "system.state.shotDue": "" });
+  if ( holdsFire(vehicle) && !again ) await vehicle.setFlag(ID, "holdFire", "spent");
+  if ( aid ) await vehicle.unsetFlag(ID, "aid");
+  if ( assault && (assaultSet === null) ) await vehicle.setFlag(ID, "assault", Math.max(0, Number(picked.assault) || 0));
+  // One more of its weapons has fired this round.
+  if ( !again ) await noteFired(weapon, 1);
+  // (Fired while drained, it stays so: it must go a full round without firing.)
+  if ( !again && (picked.overcharge || overcharged(weapon)) && game.combat?.started ) await weapon.setFlag(ID, "overcharged", { combat: game.combat.id, round: game.combat.round });
+  const trade = assault ? (vehicle.flags?.[ID]?.assault ?? 0) : 0;
+  const how = { band: Number(picked.band) || 0, guns: Math.max(1, Math.min(wv.guns, Number(picked.guns) || 1)), capital: !!picked.capital, autofire: (!!picked.autofire || burst || !!strike?.spreads) && !squares, burst, overcharge: !!picked.overcharge,
+    line: squares?.length ?? 0, spread: !!picked.spread, again, sources: ticked.map(o => o.source), strike, attack: strike?.attack ?? 0, aid, distance, full: extra > 0,
+    dice: (strike?.dice ?? 0) + (picked.overcharge ? 1 : 0), other: (Number(picked.other) || 0) - trade };
+  const struck = squares ? mine.parent.tokens.filter(t => (t !== mine) && t.actor && !t.hidden && (reflexOf(t.actor) !== null) && onSquares(spaceIn(t), squares))
+    : how.spread ? (onMap ? mine.parent.tokens.filter(t => (t !== mine) && t.actor && !t.hidden && (reflexOf(t.actor) !== null) && ((t === target) || (apart(spaceIn(t), spaceIn(target)) === 0))) : [])
+    : strike?.spreads ? marked : (!starship && ((how.autofire && !burst) || w.area)) ? marked.filter(t => reflexOf(t.actor) !== null) : [];
+  let last = null;
+  for ( let n = 0; n <= (again ? 0 : extra); n++ ) last = await roll(vehicle, weapon, wv, target, struck, how, { said, offered, again, trade, focus: assault?.target ?? "", locked: !!picked.locked, strike, name: (extra > 0) ? ` (${n + 1}/${extra + 1})` : "" });
+  return last;
+}
+
+/** A weapon of a system has fired once more this round. */
+export async function noteFired(weapon, n) {
+  const combat = game.combat?.started ? game.combat : null;
+  if ( !combat ) return;
+  const was = weapon.flags?.[ID]?.fired, so = ((was?.combat === combat.id) && (was.round === combat.round)) ? was.n : 0;
+  return weapon.setFlag(ID, "fired", { combat: combat.id, round: combat.round, n: so + n });
+}
+
+/** One attack roll and its card. */
+async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, again, trade, focus, locked, strike, name }) {
+  const w = weapon.system, g = wv.gunner, rule = R(), area = struck.length > 1 || !!how.line || !!how.spread || (struck.length && how.autofire && !how.burst);
+  const single = area ? null : target;
+  const shot = shotNumbers(vehicle, weapon, wv, target, how), flavor = V("fire.card", { weapon: weapon.name, vehicle: vehicle.name }) + name;
+  const breakdown = wv.attack.parts.map(([key, value]) => `${V(`part.${key}`)} ${signed(value)}`).join(", ");
+  let message, total, natural;
+  if ( g.actor?.system?.modifiers && !again ) {
+    // The gunner's own roll: their feats with this weapon's group and at this range count by themselves.
+    message = await rollCheck(g.actor, { mod: wv.attack.total, flavor, targets: ["attack.ranged"], group: w.group ?? "", attack: true, critRange: shot.critRange,
+      choices: { when: shot.when, fixed: shot.fixed, manual: how.other, notes: [breakdown, ...said], distance: how.distance, cover: [], ownArea: !single, confirmed: shot.sources, sources: shot.sources, weaponNames: shot.names,
+        craft: shot.craft, rerolls: offered?.rerolls ?? [] } });
+    total = message?.rolls?.[0]?.total ?? 0;
+    natural = message?.flags?.[ID]?.roll?.natural ?? 0;
+  }
+  else {
+    const parts = [...shot.fixed, { label: V("part.other"), value: how.other }].filter(p => p.value);
+    const die = await new foundry.dice.Roll("1d20 + @bonus", { bonus: (again ? again.bonus : wv.attack.total) + parts.reduce((sum, p) => sum + p.value, 0) }).evaluate();
+    total = die.total; natural = die.dice[0]?.total ?? 0;
+    const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital });
+    // The same card a character's attack posts (module/card.mjs), made of the crew's own numbers.
+    message = await die.toMessage({ speaker: speakerOf(vehicle), flavor: escape(flavor),
+      flags: { [ID]: { roll: { actor: vehicle.uuid, item: null, name: flavor, total, natural, damageKinds: [], history: [],
+        verdict: (single && (v.defense !== null)) ? { kind: "attack", name: single.name, defense: v.defense, target: single.actor.uuid, label: game.i18n.localize("SAGA.Defense.reflex") } : null,
+        card: { title: flavor, sub: vehicle.name, banner: "", crit: v.crit, lines: [again ? V("fire.sameBonus", { bonus: signed(again.bonus) }) : breakdown, ...parts.map(p => `${p.label} ${signed(p.value)}`), ...said], notes: [], remember: [], mod: total - natural, dice: "1d20", attack: true, areaKind: "" } } } } });
+  }
+  if ( !message ) return null;
+  const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital });
+  // An archaic craft scores no critical hit on a modern one.
+  if ( single && hasRule(vehicle, "archaic") && !hasRule(single.actor, "archaic") ) v.crit = false;
+  // A battery brackets its target: another of its weapons hits for every few points over the defense.
+  const extra = (v.hit && single) ? batteryHits(total, v.defense, how.guns, everyFor(single)) : 0;
+  if ( wv.counted && !again ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - (how.burst ? Math.min(5, w.ammoLeft) : 1)) });
+  const lines = [];
+  if ( extra ) lines.push(V("fire.batteryHits", { extra }));
+  if ( how.line ) lines.push(V("fire.strafed", { squares: how.line }));
+  if ( area || struck.length ) lines.push(V("fire.area"));
+  const shares = (area || (struck.length && !single)) ? struck.map(t => shareFor(t, total, natural)) : [];
+  // One locked on that missed comes round on the firer's next turn, unless it was shaken off.
+  if ( locked && !again && (v.hit === false) ) {
+    const shaken = isVehicle(single?.actor) && ((v.defense - total) >= rule.missileMiss) && crewNumbers(single.actor, occupantOf(single.actor, "pilot")).has("missilesMiss");
+    lines.push(V(shaken ? "fire.shaken" : "fire.comesRound", { penalty: under(vehicle, "missileSteady") ? 0 : rule.lockedAgain, name: single?.name ?? "" }));
+    if ( !shaken ) await vehicle.setFlag(ID, "missiles", [...(vehicle.flags?.[ID]?.missiles ?? []), { id: foundry.utils.randomID(8), weapon: weapon.id, bonus: total - natural, band: how.band, gunner: g.actor?.uuid ?? "", round: game.combat?.round ?? 0, targets: single ? [at(single)] : [] }]);
+  }
+  if ( wv.counted ) lines.push(V("fire.left", { left: weapon.system.ammoLeft, what: w.ammoType || weapon.name }));
+  // "I Have You Now": a hit that also beats Fortitude Defense pushes the target down the condition track once it hurts it.
+  const eyed = [...vehicle.effects].find(e => e.active && e.flags?.[ID]?.pushes && (e.flags[ID].pushes === single?.actor.uuid));
+  const push = !!eyed && v.hit && (total > (single.actor.system.defenses?.fortitude?.total ?? Infinity));
+  // An enemy craft's fire support: a hit brings bonus hit points, once a turn.
+  const cheer = v.hit ? under(vehicle, "bonusHpOnHit") : null, turn = `${game.combat?.round ?? 0}.${game.combat?.turn ?? 0}`;
+  if ( cheer && (vehicle.flags?.[ID]?.cheered !== turn) ) {
+    await vehicle.update({ "system.hp.temp": Math.max(vehicle.system.hp.temp ?? 0, cheer.flags[ID].amount), [`flags.${ID}.cheered`]: turn });
+    lines.push(V("fire.cheered", { amount: cheer.flags[ID].amount, what: cheer.name }));
+  }
+  if ( (natural === 20) && g.has("tacticalGenius") && g.actor ) { await g.actor.setFlag(ID, "maneuversBack", true); lines.push(V("maneuver.natural20")); }
+  // What one attack uses up of the craft's own effects.
+  const used = [...vehicle.effects].filter(e => (e.flags?.[ID]?.endsOn === "attack") && (!e.flags[ID].aimedAt || (e.flags[ID].aimedAt === single?.actor.uuid))).map(e => e.id);
+  if ( used.length ) await vehicle.deleteEmbeddedDocuments("ActiveEffect", used);
+  // What the card needs for the damage: which rolls it offers, and who is in the area with what share.
+  const kinds = w.tractor ? [] : ["hit", ...((shares.length || !(v.crit || (single === null && natural === 20))) ? [] : ["crit"])];
+  const was = message.flags?.[ID]?.roll?.card ?? {};
+  await message.update({
+    [`flags.${ID}.roll.card.outcome`]: [...(was.outcome ?? []), ...lines], [`flags.${ID}.roll.card.crit`]: single ? v.crit : !!was.crit,
+    [`flags.${ID}.roll.area`]: shares.length ? shares : null,
+    [`flags.${ID}.vehicleShot`]: { vehicle: vehicle.uuid, weapon: weapon.id, gunner: g.actor?.uuid ?? "", extra, guns: how.guns, every: everyFor(single), crit: v.crit, critTimes: critTimes(g, weapon, single), shares, kinds, tractor: !!w.tractor,
+      dice: shot.dice, bonus: shot.damage + (((trade > 0) && (focus === single?.actor.uuid)) ? trade * 2 : 0), notes: shot.notes, bigger: !!under(vehicle, "biggerDice"), heavy: g.has("heavyHitter"),
+      extraStep: g.has("systemHit") ? 1 : 0, ignoresShield: !!strike?.ignoresShield, ignoreDR: isVehicle(single?.actor) && !!under(vehicle, "ignoresReduction"), strike: strike?.tiers?.length ? { name: strike.name, tiers: strike.tiers } : null, push,
+      targets: (single ? [single] : struck).map(at) }
+  });
+  return message;
+}
+
+/* -------------------------------------------- */
+/*  Damage                                      */
+/* -------------------------------------------- */
+
+/** The damage of a shot: its roll, and the words of what made it. */
+async function damageOf(vehicle, weapon, shot, { crit = false, margin = null } = {}) {
+  const w = weapon.system, wv = weaponView(vehicle, weapon);
+  // By how far it beat the defense: what a gunner's maneuver adds, and Heavy Hitter's.
+  const tier = (shot.strike && (margin !== null)) ? tierAt(shot.strike.tiers, margin) : null;
+  const heavy = (shot.heavy && (margin > 0)) ? Math.floor(margin / R().heavyHitter) : 0;
+  const base = shot.bigger ? biggerDice(w.damage) : w.damage, dice = moreDice(base, (shot.extra ?? 0) + (shot.dice ?? 0) + (tier?.dice ?? 0));
+  if ( !foundry.dice.Roll.validate(dice) ) return null;
+  // Everything is added before the multiplier. A critical hit multiplies the result once more.
+  const bonus = wv.bonus + (shot.bonus ?? 0) + heavy, times = w.multiplier * (crit ? (shot.critTimes ?? 2) : 1);
+  const die = await new foundry.dice.Roll(`(${dice} + @bonus) * @times`, { bonus, times }).evaluate();
+  return { die, dice, bonus, times, drains: tier?.shield ?? 0, total: Math.max(1, die.total), types: [w.damageType, ...(w.ion ? ["ion"] : [])].filter(Boolean), kind: w.ion ? "ion" : "",
+    notes: [V("fire.damageHow", { dice, bonus: signed(bonus), times }), ...(shot.notes ?? []), ...(heavy ? [V("fire.heavy", { bonus: signed(heavy) })] : []), ...(tier?.text ? [`${shot.strike.name}: ${tier.text}`] : [])] };
+}
+
+/** Roll the damage of a shot from its chat card. */
+export async function rollShotDamage(shot, how, message) {
+  const vehicle = lookup(shot.vehicle), weapon = vehicle?.items.get(shot.weapon);
+  if ( !weapon ) return ui.notifications.warn(V("weaponGone"));
+  if ( !vehicle.isOwner ) return ui.notifications.warn(V("notYours", { name: vehicle.name }));
+  const r = message?.flags?.[ID]?.roll;
+  if ( r?.damageRoll ) return;
+  // (From what the card says now: a reroll or a Force Point may have raised it.)
+  const margin = (r?.verdict?.kind === "attack") ? r.total - r.verdict.defense : null;
+  const extra = (margin !== null) ? batteryHits(r.total, r.verdict.defense, shot.guns ?? 1, shot.every) : (shot.extra ?? 0);
+  const d = await damageOf(vehicle, weapon, { ...shot, extra }, { crit: how === "crit", margin });
+  if ( !d ) return ui.notifications.warn(game.i18n.format("SAGA.Roll.NoDamage", { weapon: weapon.name }));
+  // In an area each takes its own share: all of it, half of it, or none.
+  const area = (r?.area ?? shot.shares ?? []).map(t => ({ ...t, amount: (t.share === "full") ? d.total : (t.share === "half") ? Math.floor(d.total / 2) : 0 }));
+  const damageRoll = { total: d.total, formula: d.die.formula, crit: how === "crit", types: d.types, kind: d.kind, notes: d.notes };
+  const damage = { total: d.total, ignoreDR: !!shot.ignoreDR, kind: d.kind, types: d.types, area, actor: vehicle.uuid, when: [], targets: area.length ? [] : (shot.targets ?? []) };
+  const changes = { [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage, ...(d.drains ? { [`flags.${ID}.vehicleShot.drains`]: d.drains } : {}) };
+  // Into the shot's own card.
+  if ( message?.canUserModify(game.user, "update") ) {
+    foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
+    return message.update({ rolls: [...message.rolls.map(x => x.toJSON()), d.die.toJSON()], ...changes });
+  }
+  const title = V(how === "crit" ? "fire.critCard" : "fire.damageCard", { weapon: weapon.name, vehicle: vehicle.name });
+  return d.die.toMessage({ speaker: speakerOf(vehicle), flavor: escape(title),
+    flags: { [ID]: { roll: { actor: vehicle.uuid, item: null, name: title, total: null, natural: 0, verdict: null, damageKinds: [], history: [],
+      card: { title, sub: vehicle.name, damageOnly: true, lines: [], notes: [], remember: [] }, damageRoll }, damage, vehicleShot: { ...shot, drains: d.drains } } } });
+}
+
+/** A tractor beam that has hit, or that holds its target: opposed grapple checks. */
+export async function tractorGrapple(vehicle, target, holding = false) {
+  if ( !isVehicle(target) ) return ui.notifications.warn(V("tractor.noTarget"));
+  const mine = vehicleView(vehicle).grapple, theirs = vehicleView(target).grapple;
+  const a = await new foundry.dice.Roll("1d20 + @bonus", { bonus: mine }).evaluate();
+  const b = await new foundry.dice.Roll("1d20 + @bonus", { bonus: theirs }).evaluate();
+  const won = a.total > b.total, sizes = Object.keys(SAGA.vehicleSizes);
+  const smaller = sizes.indexOf(target.system.size) <= sizes.indexOf(vehicle.system.size);
+  const pull = (vehicle.system.scale === "starship") ? R().tractor.pullStarship : R().tractor.pull;
+  const lines = [V("tractor.theirs", { name: target.name, total: b.total }), V(won ? (smaller ? "tractor.held" : "tractor.heldBigger") : (holding ? "tractor.slips" : "tractor.fails"), { name: target.name, pull })];
+  await a.toMessage({ speaker: speakerOf(vehicle), flavor: `${escape(V("tractor.check", { name: vehicle.name, target: target.name }))}<ul class="saga-roll-notes">${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>`
+    + ((won && smaller) ? `<div class="saga-card-buttons"><button type="button" data-saga-vehicle-pull="1">${escape(V("tractor.pull", { name: target.name, pull }))}</button></div>` : ""),
+    flags: { [ID]: (won && smaller) ? { vehiclePull: { holder: vehicle.uuid, target: target.uuid, pull } } : {} } });
+  return change(target, { "system.state.heldBy": won ? vehicle.uuid : "" });
+}
+
+/** A craft held by a tractor beam is drawn so many squares toward the one holding it, no nearer than alongside. */
+export async function tractorPull({ holder, target, pull }) {
+  const from = craftToken(fromUuidSync(holder)), them = craftToken(fromUuidSync(target));
+  if ( !from || !them || (from.parent !== them.parent) ) return ui.notifications.warn(V("tractor.noTarget"));
+  if ( fromUuidSync(target)?.system.state?.heldBy !== holder ) return ui.notifications.warn(V("tractor.notHeld", { name: them.name }));
+  const g = from.parent.grid.size, dx = Math.sign(from.x - them.x), dy = Math.sign(from.y - them.y);
+  const room = { x: Math.max(0, Math.round((Math.abs(from.x - them.x) - (dx > 0 ? them.width : from.width) * g) / g)), y: Math.max(0, Math.round((Math.abs(from.y - them.y) - (dy > 0 ? them.height : from.height) * g) / g)) };
+  const steps = Math.min(pull, Math.max(room.x, room.y));
+  const to = { x: them.x + (dx * Math.min(steps, room.x) * g), y: them.y + (dy * Math.min(steps, room.y) * g) };
+  await relay("pushToken", { uuid: them.uuid, x: to.x, y: to.y });
+  const alongside = (Math.min(steps, room.x) === room.x) && (Math.min(steps, room.y) === room.y);
+  return say(fromUuidSync(holder), V(alongside ? "tractor.alongside" : "tractor.pulled", { name: them.name, n: steps }));
+}
+
+/** A locked missile that missed comes round again: the same attack bonus at a penalty, with no action. */
+export async function secondPass(vehicle, pending) {
+  const weapon = vehicle.items.get(pending.weapon);
+  if ( !weapon ) return ui.notifications.warn(V("weaponGone"));
+  await vehicle.setFlag(ID, "missiles", (vehicle.flags?.[ID]?.missiles ?? []).filter(m => m.id !== pending.id));
+  return fireWeapon(vehicle, weapon, vehicleView(vehicle), { again: pending });
+}
+
+/* -------------------------------------------- */
+/*  Every battery at once                       */
+/* -------------------------------------------- */
+
+/** The weapons a capital ship's own crew fires: those no seated character has. */
+export function crewWeapons(vehicle, view = vehicleView(vehicle)) {
+  const station = { id: "", role: "gunner", label: "", actor: "" };
+  return systemsOf(vehicle).filter(i => (i.system.category === "weapon") && !i.system.tractor && i.system.damage).map(weapon => {
+    const seats = vehicle.system.stations.filter(st => st.actor && (st.role === "gunner") && ((st.id === weapon.system.station) || (st.label && (st.label === vehicle.system.stations.find(x => x.id === weapon.system.station)?.label))));
+    const wv = weaponView(vehicle, weapon, view, null, station), all = Math.max(1, weapon.system.quantity ?? 1);
+    const left = shotsLeft(weapon, true) ?? all;
+    return { weapon, wv, left: Math.max(0, Math.min(left, all - seats.length)), all };
+  }).filter(x => x.all);
+}
+
+/** The window a whole ship fires from: its batteries against whoever is targeted. */
+export async function openBroadside(vehicle) {
+  if ( !vehicle.isOwner ) return ui.notifications.warn(V("notYours", { name: vehicle.name }));
+  const { BroadsideWindow } = await import("./broadside.mjs");
+  return new BroadsideWindow(vehicle).render({ force: true });
+}
+
+/**
+ * Fire a whole plan: so many of each weapon at each target.
+ * @param {Actor} vehicle
+ * @param {{weapon: string, target: {scene, token}, n: number, spread: boolean}[]} plan
+ */
+export async function fireAll(vehicle, plan) {
+  const view = vehicleView(vehicle), mine = craftToken(vehicle), list = crewWeapons(vehicle, view), rows = [], rolls = [];
+  const aid = vehicle.flags?.[ID]?.aid ?? null;
+  for ( const p of plan ) {
+    const entry = list.find(x => x.weapon.id === p.weapon), target = tokenAt(p.target);
+    if ( !entry || !target || entry.wv.blocked ) continue;
+    const { weapon, wv } = entry, w = weapon.system, g = wv.gunner;
+    const distance = (mine?.parent === target.parent) ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...target._source, width: target.width, height: target.height }, mine.parent.grid.size) : null;
+    const reached = rangeBand(distance, wv.ranges);
+    const capital = !!view.size.capital && !w.pointDefense && !(SAGA.vehicleSizes[target.actor.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold);
+    const how = { band: (reached === null) ? 0 : (reached < 0) ? 3 : reached, guns: wv.guns, capital, spread: p.spread, distance, aid };
+    for ( let k = 0; k < Math.min(p.n, entry.left); k++ ) {
+      const shot = shotNumbers(vehicle, weapon, wv, target, how), bonus = wv.attack.total + shot.fixed.reduce((sum, f) => sum + f.value, 0);
+      const die = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate(), natural = die.dice[0]?.total ?? 0;
+      rolls.push(die);
+      const v = verdict(die.total, natural, target, { critRange: shot.critRange, capital }), every = everyFor(target);
+      const extra = (v.hit && !p.spread) ? batteryHits(die.total, v.defense, wv.guns, every) : 0;
+      const share = p.spread ? shareFor(target, die.total, natural).share : v.hit ? "full" : "none";
+      let amount = 0, formula = "";
+      if ( share !== "none" ) {
+        const d = await damageOf(vehicle, weapon, { dice: shot.dice, bonus: shot.damage, notes: [], extra, critTimes: critTimes(g, weapon, target), bigger: !!under(vehicle, "biggerDice") }, { crit: v.crit && !p.spread });
+        if ( d ) { rolls.push(d.die); amount = (share === "half") ? Math.floor(d.total / 2) : d.total; formula = `(${d.dice}${d.bonus ? ` ${signed(d.bonus)}` : ""}) ×${d.times}`; }
+      }
+      rows.push({ ...at(target), name: target.name, weapon: weapon.name, weaponId: weapon.id, total: die.total, natural, bonus, defense: v.defense, hit: v.hit, crit: v.crit && !p.spread, extra, share, amount, formula,
+        kind: w.ion ? "ion" : "", types: [w.damageType, ...(w.ion ? ["ion"] : [])].filter(Boolean), ignoreDR: isVehicle(target.actor) && !!under(vehicle, "ignoresReduction"), applied: false, negated: false });
+    }
+    await noteFired(weapon, Math.min(p.n, entry.left));
+    if ( wv.counted ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - Math.min(p.n, entry.left)) });
+  }
+  if ( !rows.length ) return null;
+  if ( aid ) await vehicle.unsetFlag(ID, "aid");
+  return Msg().create({ speaker: speakerOf(vehicle), rolls: rolls.map(r => r.toJSON()), sound: CONFIG.sounds.dice, content: `<p>${escape(V("broadside.title"))}</p>`, flags: { [ID]: { broadside: { vehicle: vehicle.uuid, rows } } } });
+}
+
+/** A broadside's card: its rows by target, each with its own Apply. */
+function drawBroadside(message, html) {
+  const b = message.flags?.[ID]?.broadside, body = html.querySelector(".message-content");
+  if ( !b || !body ) return;
+  const gm = game.user.isGM, C = key => game.i18n.localize(`SAGA.Card.${key}`), vehicle = lookup(b.vehicle);
+  const groups = new Map();
+  b.rows.forEach((r, i) => { const key = `${r.scene}.${r.token}`; if ( !groups.has(key) ) groups.set(key, []); groups.get(key).push({ ...r, i }); });
+  const line = r => {
+    const mine = tokenAt(r)?.actor?.isOwner, struck = (r.share !== "none") && !r.negated;
+    const word = r.negated ? V("fire.negatedShort") : r.crit ? C("crit") : (r.share === "half") ? game.i18n.localize("SAGA.Area.share.half") : struck ? C("hit") : C("miss");
+    return `<div class="sc-row${r.applied ? " is-done" : ""}"><b data-tooltip="${escape(r.formula)}">${escape(r.weapon)}</b><span class="${struck ? "good" : "bad"}">${r.total} · ${escape(word)}${r.extra && struck ? ` <small>+${r.extra}</small>` : ""}${gm && (r.defense !== null) ? ` <small>${r.defense}</small>` : ""}${struck ? ` · ${r.amount}` : ""}</span>
+      ${struck && mine && !r.applied ? `<button type="button" class="sc-key" data-saga-salvo="${r.i}">${C("apply")}</button>` : ""}</div>`;
+  };
+  const left = b.rows.some(r => (r.share !== "none") && !r.negated && !r.applied && tokenAt(r)?.actor?.isOwner);
+  html.classList.remove("saga-note-message"); html.classList.add("saga-card-message");
+  body.innerHTML = `<div class="saga-card"><header class="sc-head"><b>${escape(V("broadside.title"))}</b><small>${escape(vehicle?.name ?? "")}</small></header>
+    ${[...groups.values()].map(list => `<p class="sc-l">${escape(list[0].name)}</p><div class="sc-rows">${list.map(line).join("")}</div>`).join("")}
+    ${left ? `<div class="sc-apply"><button type="button" class="sc-main" data-saga-salvo="all">${C("applyAll")}</button></div>` : ""}</div>`;
+  for ( const button of body.querySelectorAll("[data-saga-salvo]") ) button.addEventListener("click", async () => {
+    button.disabled = true;
+    const which = (button.dataset.sagaSalvo === "all") ? b.rows.map((r, i) => i) : [Number(button.dataset.sagaSalvo)];
+    const done = [];
+    for ( const i of which ) {
+      const r = b.rows[i], actor = tokenAt(r)?.actor;
+      if ( !actor?.isOwner || r.applied || r.negated || (r.share === "none") || !r.amount ) continue;
+      // Each hit meets the shields by itself.
+      await applyDamageTo(actor, r.amount, { kind: r.kind, types: r.types, ignoreDR: r.ignoreDR, attackers: [b.vehicle], source: { actor: b.vehicle, item: null, weapon: r.weaponId, message: message.id } });
+      done.push(i);
+    }
+    if ( done.length ) await relay("shotChanged", { message: message.id, rows: done.map(i => ({ i, change: { applied: true } })) });
+  });
+}
+
+/* -------------------------------------------- */
+/*  Focused Fire                                */
+/* -------------------------------------------- */
+
+/** A capital ship gives up its attacks to fill a block of space with one weapon's fire. */
+export async function focusedFire(vehicle) {
+  const view = vehicleView(vehicle), n = R().focus[vehicle.system.size], mine = craftToken(vehicle);
+  if ( !n ) return ui.notifications.warn(V("refuse.focusCapital"));
+  if ( !mine || !canvas?.ready ) return ui.notifications.warn(V("refuse.noToken"));
+  const list = crewWeapons(vehicle, view).filter(x => ["laserCannon", "turbolaser", "ionCannon", "pointDefense"].includes(x.weapon.system.range) && !x.wv.blocked);
+  if ( !list.length ) return ui.notifications.warn(V("refuse.focusWeapon"));
+  const id = (list.length === 1) ? list[0].weapon.id : await foundry.applications.api.DialogV2.prompt({ window: { title: V("act.focusedFire"), icon: "fa-solid fa-burst" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
+    content: `<div class="saga-roll-dialog"><div class="chips set">${list.map((x, i) => `<label class="saga-chip"><input type="radio" name="weapon" value="${x.weapon.id}"${i ? "" : " checked"}><span>${escape(x.weapon.name)}</span><small>${signed(x.wv.attack.total)}</small></label>`).join("")}</div></div>`,
+    ok: { label: V("fire.choose"), callback: (event, button) => button.form.elements.weapon.value } });
+  const entry = list.find(x => x.weapon.id === id);
+  if ( !entry ) return;
+  const squares = await paintBlock({ n, hint: V("fire.focusPaint", { n }) });
+  if ( !squares ) return;
+  const space = { i: Math.min(...squares.map(q => q.i)), j: Math.min(...squares.map(q => q.j)), w: n, h: n }, distance = Math.max(1, apart(spaceIn(mine), space));
+  const reached = rangeBand(distance, entry.wv.ranges), band = (reached === null) ? 0 : reached;
+  if ( band < 0 ) return ui.notifications.warn(V("fire.outOfRange"));
+  const captain = occupantOf(vehicle, "commander");
+  if ( captain && !(await takeAction(captain, "standard", { what: `${V("act.focusedFire")} (${vehicle.name})` })) ) return;
+  const shot = shotNumbers(vehicle, entry.weapon, entry.wv, null, { band, guns: entry.wv.guns });
+  const die = await new foundry.dice.Roll("1d20 + @bonus", { bonus: entry.wv.attack.total + shot.fixed.reduce((sum, f) => sum + f.value, 0) }).evaluate();
+  const good = (die.dice[0].total !== 1) && ((die.dice[0].total === 20) || (die.total >= R().focus.defense));
+  await die.toMessage({ speaker: speakerOf(vehicle), flavor: `${escape(V("act.focusedFire"))}: ${escape(entry.weapon.name)}<p class="saga-banner">${escape(V(good ? "fire.focusOn" : "fire.focusOff", { n }))}</p>` });
+  if ( good ) return markSquares(vehicle, { scene: mine.parent.id, squares, total: die.total, natural: die.dice[0].total, weapon: entry.weapon.id, dice: shot.dice, bonus: shot.damage });
+  return vehicle.setFlag(ID, "holdFire", true);
+}
+
+/** A craft's turn has ended inside Focused Fire: it takes the weapon's damage, half of it if the roll does not beat its defense. */
+export async function endInFocus(token) {
+  if ( !token?.actor || !isVehicle(token.actor) ) return;
+  for ( const vehicle of underFocus(token) ) {
+    if ( vehicle === token.actor ) continue;
+    const f = vehicle.flags[ID].focus, weapon = vehicle.items.get(f.weapon);
+    if ( !weapon ) continue;
+    const defense = reflexOf(token.actor), hit = f.total > defense, title = `${V("act.focusedFire")}: ${weapon.name}`;
+    await Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(title)}</p>`, flags: { [ID]: {
+      roll: { actor: vehicle.uuid, item: null, name: title, total: f.total, natural: f.natural, damageKinds: [], history: [], verdict: null, area: [{ ...at(token), name: token.name, share: hit ? "full" : "half", cover: "none" }],
+        card: { title, sub: vehicle.name, banner: "", crit: false, lines: [], notes: [], remember: [], mod: f.total - f.natural, dice: "1d20", attack: true, areaKind: "", outcome: [V("fire.focusEnds", { name: token.name })] } },
+      vehicleShot: { vehicle: vehicle.uuid, weapon: weapon.id, gunner: "", extra: 0, guns: 1, crit: false, kinds: ["hit"], dice: f.dice, bonus: f.bonus, notes: [], shares: [], targets: [at(token)] } } } });
+  }
+}
+
+/* -------------------------------------------- */
+/*  Answering a hit                             */
+/* -------------------------------------------- */
+
+/** The hits lately made on these craft that can still be answered: { message, row, vehicle, label, total, crit }. */
+export function incoming(vehicles, { crit = false } = {}) {
+  const out = [], mine = t => vehicles.includes(tokenAt(t)?.actor);
+  for ( const message of game.messages.contents.slice(-20).reverse() ) {
+    const f = message.flags?.[ID], shot = f?.vehicleShot, r = f?.roll;
+    if ( shot && !shot.negated && !shot.tractor ) {
+      const label = r?.card?.title ?? "";
+      if ( shot.targets?.length && !(r?.area ?? []).length && mine(shot.targets[0]) && (r?.verdict?.kind === "attack") && ((r.natural === 20) || ((r.natural !== 1) && (r.total >= r.verdict.defense))) && (!crit || shot.crit) )
+        out.push({ message: message.id, row: null, actor: tokenAt(shot.targets[0]).actor, label, total: r.total, crit: !!shot.crit });
+      if ( !crit ) (r?.area ?? []).forEach((t, i) => { if ( mine(t) && (t.share === "full") ) out.push({ message: message.id, area: i, row: null, actor: tokenAt(t).actor, label, total: r.total, crit: false }); });
+    }
+    (f?.broadside?.rows ?? []).forEach((row, i) => { if ( mine(row) && (row.share === "full") && !row.negated && !row.applied && (!crit || row.crit) ) out.push({ message: message.id, row: i, actor: tokenAt(row).actor, label: row.weapon, total: row.total, crit: row.crit }); });
+  }
+  return out;
+}
+
+/** Ask which of several hits is meant. */
+async function chooseHit(list, title) {
+  if ( list.length < 2 ) return list[0] ?? null;
+  const n = await foundry.applications.api.DialogV2.prompt({ window: { title, icon: "fa-solid fa-person-running" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
+    content: `<div class="saga-roll-dialog"><div class="chips set">${list.map((h, i) => `<label class="saga-chip"><input type="radio" name="hit" value="${i}"${i ? "" : " checked"}><span>${escape(h.label)}</span><small>${h.total}${(h.actor !== list[0].actor) ? ` · ${escape(h.actor.name)}` : ""}</small></label>`).join("")}</div></div>`,
+    ok: { label: V("fire.choose"), callback: (event, button) => Number(button.form.elements.hit.value) } });
+  return Number.isInteger(n) ? list[n] : null;
+}
+
+/** Dodge a hit (Vehicular Combat), or take the edge off a critical one (Close Scrape): a Pilot check against the attack roll. */
+export async function answerHit(vehicle, crew, act, role) {
+  const crit = act === "closeScrape", title = V(`act.${act}`);
+  const round = game.combat?.started ? `${game.combat.id}.${game.combat.round}` : "";
+  const used = vehicle.flags?.[ID]?.evaded, count = (round && (used?.round === round)) ? used.n : 0;
+  const most = R().evades + ((crew.has("juke") && vehicle.system.state.defensive) ? 1 : 0);
+  if ( !crit && round && (count >= most) ) return ui.notifications.warn(V("refuse.evadedAlready"));
+  if ( crit && SAGA.vehicleSizes[vehicle.system.size]?.capital ) return ui.notifications.warn(V("refuse.tooLarge"));
+  const list = incoming([vehicle, ...((!crit && crew.has("runInterference")) ? wingmates(vehicle).map(x => x.actor) : [])], { crit });
+  if ( !list.length ) return ui.notifications.warn(V(crit ? "refuse.noCrit" : "refuse.noHit"));
+  const hit = await chooseHit(list, title);
+  if ( !hit ) return;
+  if ( !crit && round ) await vehicle.setFlag(ID, "evaded", { round, n: count + 1 });
+  const r = await crewCheck(vehicle, crew, { skill: "pilot", extra: crew.handling, dc: hit.total, title, role, use: crit ? "pilot-close-scrape" : "pilot-vehicular-combat" });
+  if ( !r ) return;
+  if ( r.pass ) await relay("shotChanged", (hit.row !== null) ? { message: hit.message, rows: [{ i: hit.row, change: crit ? { crit: false } : { negated: true } }], uncrit: crit } : { message: hit.message, area: hit.area ?? null, negated: !crit, uncrit: crit });
+  return say(vehicle, V(r.pass ? (crit ? "did.scraped" : "did.evaded") : "did.notEvaded", { name: hit.actor.name }));
+}
+
+/* -------------------------------------------- */
+/*  After a vehicle is hurt                     */
+/* -------------------------------------------- */
+
+/** What can be out of order on a craft: its systems, and its engines. */
+const breakable = vehicle => systemsOf(vehicle).filter(i => ["weapon", "shield", "hyperdrive", "sensor"].includes(i.system.category) && !i.flags?.[ID]?.out);
+
+/** Knock a system out until the craft is back at the top of the condition track ("normal"), until it is repaired ("repair"), or for a while ("turn"). */
+export const knockOut = (item, until) => relay("systemOut", { vehicle: item.parent.uuid, item: item.id, until });
+
+/** Damage has been done to a craft: whatever the crews may do about it is offered on one note. Run by whoever applied it. */
+async function onHurt(vehicle, r) {
+  const pilot = occupantOf(vehicle, "pilot"), gunner = lookup(r.source?.gunner), shot = game.messages.get(r.source?.message)?.flags?.[ID]?.vehicleShot;
+  const view = vehicleView(vehicle), has = rule => crewNumbers(vehicle, pilot).has(rule), dead = r.outcome === "dead";
+  const hits = rule => !!gunner?.system.rules?.has(rule);
+  // "I Have You Now" and its like: the hit that hurt it pushes it a step down.
+  if ( shot?.push && !r.outcome ) { await change(vehicle, { "system.condition": Math.min(SAGA.conditionTrack.length - 1, vehicle.system.condition + 1) }); await say(vehicle, V("hurt.pushed", { name: vehicle.name })); }
+  if ( hits("heavyHitter") && r.overThreshold && !r.outcome ) {
+    const slower = (vehicle.system.scale === "starship") ? 1 : 2;
+    await putOn(vehicle, await craftEffect({ name: ruleItem(gunner, "heavyHitter").name, text: V("hurt.reeling"), lasts: "round", from: vehicle, modifiers: [{ target: slower === 1 ? "speedStarship" : "speed", value: -slower }], more: { noFire: true } }));
+  }
+  const buttons = [], button = (key, label) => buttons.push(`<button type="button" data-saga-hurt="${key}">${escape(label)}</button>`);
+  const surger = [...new Set(vehicle.system.stations.map(st => lookup(st.actor)).filter(a => a?.system?.rules?.has("shieldSurge")))][0];
+  if ( surger && (view.shield?.own > 0) ) button("shieldSurge", V("hurt.shieldSurge"));
+  if ( has("keepItTogether") && (r.steps > 0) && r.overThreshold && !r.outcome && ruleReady(pilot, "keepItTogether") ) button("keepItTogether", ruleItem(pilot, "keepItTogether").name);
+  if ( has("shuntDamage") && ruleReady(pilot, "shuntDamage") && around(vehicle, 1).some(x => x.ally && isVehicle(x.actor)) ) button("shuntDamage", ruleItem(pilot, "shuntDamage").name);
+  // Its damage put off to the end of the round; and what a wingman's crew may do about it.
+  const holder = [...new Set(vehicle.system.stations.map(st => lookup(st.actor)).filter(a => a?.system?.rules?.has("holdTogether") && ((a.system.forcePoints?.value ?? 0) > 0)))][0];
+  if ( holder && !SAGA.vehicleSizes[vehicle.system.size]?.capital && !vehicle.flags?.[ID]?.heldDamage && !r.source?.held && r.note ) button("holdTogether", ruleItem(holder, "holdTogether").name);
+  if ( !SAGA.vehicleSizes[vehicle.system.size]?.capital && r.source?.actor && !r.source.held ) for ( const x of around(vehicle).filter(y => y.ally && isVehicle(y.actor)) ) for ( const a of new Set(x.actor.system.stations.map(st => lookup(st.actor)).filter(b => b?.system?.rules?.has("wingmanRetribution"))) )
+    await Msg().create({ speaker: speakerOf(x.actor), content: `<p>${escape(V("hurt.retribution", { name: a.name, at: lookup(r.source.actor)?.name ?? "?", what: ruleItem(a, "wingmanRetribution").name }))}</p>` });
+  const theirs = [];
+  if ( hits("cripplingHit") && (r.steps > 0) && breakable(vehicle).length ) theirs.push(["cripplingHit", ruleItem(gunner, "cripplingHit").name]);
+  if ( hits("preservingShot") && dead ) theirs.push(["preservingShot", ruleItem(gunner, "preservingShot").name]);
+  for ( const [key, label] of theirs ) button(key, label);
+  if ( !buttons.length ) return;
+  return Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(V("hurt.may", { name: vehicle.name, taken: r.taken }))}</p><div class="saga-card-buttons">${buttons.join("")}</div>`,
+    flags: { [ID]: { vehicleHurt: { vehicle: vehicle.uuid, note: r.note?.id ?? "", taken: r.taken, steps: r.steps, kind: r.kind ?? "", types: r.types ?? [], surger: surger?.uuid ?? "", holder: holder?.uuid ?? "", gunner: gunner?.uuid ?? "" } } } });
+}
+
+/** One of those buttons. */
+async function answerHurt(message, key) {
+  const h = message.flags[ID].vehicleHurt, vehicle = lookup(h.vehicle), pilot = occupantOf(vehicle, "pilot"), gunner = lookup(h.gunner), surger = lookup(h.surger);
+  const holder = lookup(h.holder), who = { holdTogether: holder, shieldSurge: surger, keepItTogether: pilot, shuntDamage: pilot, cripplingHit: gunner, preservingShot: gunner }[key];
+  if ( !who?.isOwner ) return ui.notifications.warn(V("notYours", { name: who?.name ?? vehicle.name }));
+  const bottom = SAGA.conditionTrack.length - 1, note = game.messages.get(h.note), was = note?.flags?.[ID]?.undo;
+  if ( (h.done ?? []).includes(key) ) return;
+  const done = () => relay("shotChanged", { message: message.id, hurt: [...(h.done ?? []), key] });
+  switch ( key ) {
+    case "holdTogether": {
+      const { spendForcePoint } = await import("./forcepoints.mjs");
+      if ( !note || !(await spendForcePoint(holder)) ) return;
+      await relay("holdDamage", { note: h.note, vehicle: vehicle.uuid });
+      await done();
+      return say(vehicle, V("hurt.putOff", { name: vehicle.name }));
+    }
+    case "keepItTogether": await useRule(pilot, "keepItTogether"); await change(vehicle, { "system.condition": Math.max(0, vehicle.system.condition - h.steps) }); await done(); return say(vehicle, V("hurt.held", { name: vehicle.name }));
+    case "shieldSurge": {
+      const view = vehicleView(vehicle), gen = vehicle.items.get(view.shield?.item), most = Math.min(h.taken, gen?.system.shieldCurrent ?? 0);
+      if ( !most ) return;
+      const { chooseAmount } = await import("./effects.mjs"), n = await chooseAmount(V("hurt.shieldSurge"), most, most);
+      if ( !n ) return;
+      await relay("systemChange", { vehicle: vehicle.uuid, item: gen.id, changes: { "system.shieldCurrent": gen.system.shieldCurrent - n } });
+      // The hit is judged again with that much less: the points come back, and the step it cost if it no longer meets the threshold.
+      const left = h.taken - n, spared = (h.steps > 0) && (left < (vehicle.system.threshold.total + 0)) && !!was;
+      await change(vehicle, { "system.hp.value": Math.min(vehicle.system.hp.max, vehicle.system.hp.value + n), ...(spared ? { "system.condition": Math.min(vehicle.system.condition, was.condition) } : {}),
+        [`flags.${ID}.noRecharge`]: game.combat?.started ? { combat: game.combat.id, round: game.combat.round } : null });
+      await done();
+      return say(vehicle, V("hurt.surged", { name: vehicle.name, n, rating: gen.system.shieldCurrent }));
+    }
+    case "shuntDamage": {
+      const near = around(vehicle, 1).filter(x => x.ally && isVehicle(x.actor));
+      const hit = await chooseHit(near.map(x => ({ label: x.actor.name, total: reflexOf(x.actor), actor: x.actor })), V("hurt.shuntTo"));
+      if ( !hit ) return;
+      await useRule(pilot, "shuntDamage");
+      const crew = crewNumbers(vehicle, pilot), c = await crewCheck(vehicle, crew, { skill: "pilot", extra: crew.handling, dc: hit.total, title: ruleItem(pilot, "shuntDamage").name, role: "pilot", use: "pilot-shunt-damage" });
+      await done();
+      if ( !c?.pass ) return say(vehicle, V("hurt.notShunted", { name: vehicle.name }));
+      await relay("shunt", { note: h.note, to: hit.actor.uuid, amount: h.taken, kind: h.kind, types: h.types });
+      return say(vehicle, V("hurt.shunted", { name: vehicle.name, other: hit.actor.name }));
+    }
+    case "cripplingHit": {
+      const list = breakable(vehicle), hit = await chooseHit(list.map(i => ({ label: i.name, total: V(`SystemOut.${i.system.category}`), actor: vehicle, item: i })), ruleItem(gunner, "cripplingHit").name);
+      if ( !hit ) return;
+      await knockOut(hit.item, "normal"); await done();
+      return say(vehicle, V("hurt.crippled", { name: vehicle.name, what: hit.item.name }));
+    }
+    case "preservingShot": {
+      if ( !was ) return;
+      const half = Math.floor(h.taken / 2);
+      await change(vehicle, { "system.hp.value": Math.max(1, was.hp - half), "system.condition": Math.min(bottom, was.condition + 1), "system.state.fullStop": true });
+      await putOn(vehicle, await craftEffect({ name: ruleItem(gunner, "preservingShot").name, text: V("hurt.enginesOut"), lasts: "manual", from: vehicle, more: { engines: "out", repair: 20 } }));
+      for ( const i of systemsOf(vehicle).filter(x => x.system.category === "hyperdrive") ) await knockOut(i, "repair");
+      await done();
+      return say(vehicle, V("hurt.preserved", { name: vehicle.name }));
+    }
+  }
+}
+
+/* -------------------------------------------- */
+
+/** Called once, at init. */
+export function registerGunnery() {
+  onRelay("shotChanged", async ({ message: id, rows = [], area = null, negated = false, uncrit = false, hurt = null }) => {
+    const message = game.messages.get(id), f = message?.flags?.[ID];
+    if ( !f ) return;
+    if ( hurt ) return message.setFlag(ID, "vehicleHurt", { done: hurt });
+    if ( rows.length ) {
+      const list = foundry.utils.deepClone(f.broadside.rows);
+      for ( const { i, change: c } of rows ) { if ( uncrit && list[i].crit ) list[i].amount = Math.floor(list[i].amount / 2); Object.assign(list[i], c); }
+      return message.setFlag(ID, "broadside", { rows: list });
+    }
+    if ( area !== null ) {
+      const list = foundry.utils.deepClone(f.roll.area ?? []);
+      if ( list[area] ) list[area].share = "none";
+      return message.update({ [`flags.${ID}.roll.area`]: list, ...(f.damage?.area ? { [`flags.${ID}.damage.area`]: f.damage.area.map((t, i) => (i === area) ? { ...t, share: "none", amount: 0 } : t) } : {}) });
+    }
+    const outcome = [...(f.roll.card.outcome ?? []), V(negated ? "fire.negated" : "fire.uncrit")];
+    if ( negated ) return message.update({ [`flags.${ID}.vehicleShot.negated`]: true, [`flags.${ID}.roll.card.outcome`]: outcome });
+    // No longer a critical hit. Damage already rolled as one is brought back to what a plain hit deals.
+    const d = f.damage, times = f.vehicleShot.critTimes ?? 2, plain = d && f.roll.damageRoll?.crit ? Math.floor(d.total / times) : null;
+    return message.update({ [`flags.${ID}.vehicleShot.crit`]: false, [`flags.${ID}.vehicleShot.kinds`]: ["hit"], [`flags.${ID}.roll.card.crit`]: false, [`flags.${ID}.roll.card.outcome`]: outcome,
+      ...(plain !== null ? { [`flags.${ID}.damage.total`]: plain, [`flags.${ID}.roll.damageRoll.total`]: plain, [`flags.${ID}.roll.damageRoll.crit`]: false } : {}) });
+  });
+  onRelay("systemOut", async ({ vehicle, item, until }) => { const i = (await fromUuid(vehicle))?.items.get(item); return until ? i?.setFlag(ID, "out", { until }) : i?.unsetFlag(ID, "out"); });
+  onRelay("systemChange", async ({ vehicle, item, changes }) => (await fromUuid(vehicle))?.items.get(item)?.update(changes));
+  // The hit a pilot turned aside: taken back from the one, dealt to the other.
+  onRelay("shunt", async ({ note, to, amount, kind, types }) => {
+    const message = game.messages.get(note), other = await fromUuid(to);
+    if ( message ) await undoDamage(message);
+    if ( other ) await applyDamageTo(other, amount, { kind, types, ignoreDR: true, ignoreShield: true });
+  });
+  Hooks.on("saga.vehicleHurt", (vehicle, r) => onHurt(vehicle, r));
+  // Damage put off: taken back now, and dealt as the round ends.
+  onRelay("holdDamage", async ({ note, vehicle }) => {
+    const message = game.messages.get(note), v = await fromUuid(vehicle), dealt = message?.flags?.[ID]?.dealt;
+    if ( !dealt || !v ) return;
+    await undoDamage(message, { quiet: true });
+    await v.setFlag(ID, "heldDamage", { amount: dealt.amount, opts: dealt.opts });
+  });
+  const land = async vehicles => { for ( const v of vehicles ) { const held = v?.flags?.[ID]?.heldDamage; if ( held ) { await v.unsetFlag(ID, "heldDamage"); await applyDamageTo(v, held.amount, { ...held.opts, source: { ...(held.opts.source ?? {}), held: true }, again: { why: V("hurt.landsNow") } }); } } };
+  Hooks.on("updateCombat", (combat, changed) => { if ( game.users.activeGM?.isSelf && ("round" in changed) ) land(game.actors.filter(isVehicle)); });
+  Hooks.on("deleteCombat", () => { if ( game.users.activeGM?.isSelf ) land(game.actors.filter(isVehicle)); });
+  // A craft leaves the side of a gunner who is quick on the trigger.
+  Hooks.on("moveToken", async (token, movement, options) => {
+    if ( !game.users.activeGM?.isSelf || options?.sagaPushed || !isVehicle(token.actor) || !game.combats.some(c => c.started) ) return;
+    const { placesLeft, wentSomewhere } = await import("./ground.mjs"), { squaresApart } = await import("./threat.mjs"), { spaceOf } = await import("./cover.mjs");
+    if ( !wentSomewhere(movement) ) return;
+    const left = placesLeft(token, movement), g = token.parent.grid.size;
+    for ( const t of token.parent.tokens ) {
+      if ( (t === token) || !isVehicle(t.actor) || (t.disposition === token.disposition) || t.hidden || !left.some(p => squaresApart(p, spaceOf(t), g) <= 1) ) continue;
+      const a = t.actor.system.stations.map(st => lookup(st.actor)).find(b => b?.system?.rules?.has("quickTrigger"));
+      if ( a ) Msg().create({ speaker: speakerOf(t.actor), content: `<p>${escape(V("hurt.quickTrigger", { name: a.name, at: token.name }))}</p>` });
+    }
+  });
+  // Back at the top of the condition track: what a crippling hit put out works again.
+  Hooks.on("updateActor", (actor, changed) => {
+    if ( !isVehicle(actor) || !game.users.activeGM?.isSelf || (changed.system?.condition !== 0) ) return;
+    const list = systemsOf(actor).filter(i => i.flags?.[ID]?.out?.until === "normal").map(i => i.id);
+    for ( const id of list ) actor.items.get(id).unsetFlag(ID, "out");
+  });
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const f = message.flags?.[ID];
+    if ( !f ) return;
+    if ( f.broadside ) drawBroadside(message, html);
+    if ( f.vehicleHurt ) for ( const button of html.querySelectorAll("[data-saga-hurt]") ) {
+      if ( (f.vehicleHurt.done ?? []).includes(button.dataset.sagaHurt) ) { button.disabled = true; continue; }
+      button.addEventListener("click", () => answerHurt(message, button.dataset.sagaHurt));
+    }
+  });
+}

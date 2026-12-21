@@ -1,0 +1,143 @@
+{
+  "_id": "sagaScd0cb8d8388",
+  "name": "Devaronian",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [
+      {
+        "label": "Male",
+        "abilities": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": -2,
+          "cha": -2
+        }
+      },
+      {
+        "label": "Female",
+        "abilities": {
+          "str": 0,
+          "dex": -2,
+          "con": 0,
+          "int": 2,
+          "wis": 2,
+          "cha": 0
+        }
+      }
+    ],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Deception)",
+        "skill": "deception"
+      }
+    ],
+    "languages": "Basic, Devaronese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "perception-devaronian"
+      },
+      {
+        "target": "attack.all",
+        "value": 1,
+        "condition": "against the target of Natural Curiosity",
+        "group": "",
+        "useSkill": "",
+        "type": "insight",
+        "marked": true,
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Natural Curiosity",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source} has spotted a weakness in you: +1 insight bonus on its attack rolls against you.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> choose Male (+2 Dex, -2 Wis, -2 Cha) or Female (+2 Int, +2 Wis, -2 Dex). <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Devaronese.</p><p>Ability modifiers differ by sex: males +2 Dex, -2 Wis, -2 Cha; females +2 Int, +2 Wis, -2 Dex (the male set is recorded; adjust for a female). Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Natural Curiosity: once per encounter as a standard action, Perception check against one target in line of sight (DC 15, or its Stealth if hiding); on a success, +1 insight bonus on attack rolls against that target.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its choice of ability modifiers is asked when it is dropped, and can be changed on this sheet. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "perception-devaronian"
+    ],
+    "knows": [
+      "Basic",
+      "Devaronese"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 160000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

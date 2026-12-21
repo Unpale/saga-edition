@@ -1,0 +1,1767 @@
+{
+  "_id": "sagaNec66e272411",
+  "name": "Jedi Archivist",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 10,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 16
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "clManual": 10,
+    "noConstitution": false,
+    "hp": {
+      "value": 89,
+      "max": 89,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [
+      "Bocce",
+      "Bothese",
+      "Durese",
+      "High Galactic",
+      "Huttese"
+    ],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 5
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true,
+        "misc": 3
+      },
+      "knowledgeBureaucracy": {
+        "trained": true
+      },
+      "knowledgeGalacticLore": {
+        "trained": true
+      },
+      "knowledgeSocialSciences": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Human Jedi 7/Jedi Knight 3</p><ul><li>Carries: Jedi Robes</li></ul>"
+  },
+  "prototypeToken": {
+    "name": "Jedi Archivist",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "f882d776fc9b5acc",
+      "name": "Jedi",
+      "type": "class",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "levels": 7,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 1,
+        "will": 1,
+        "forcePoints": 5,
+        "trainedSkills": 2,
+        "classSkills": [
+          "acrobatics",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "useTheForce"
+        ],
+        "startingFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Jedi Consular",
+          "Jedi Guardian",
+          "Jedi Sentinel",
+          "Lightsaber Combat"
+        ],
+        "startingCredits": "3d4 * 100",
+        "description": "<p>Jedi pair martial training with command of the Force. They are strongest in a fight and in defence, and the lightsaber is their signature weapon. Wisdom and Charisma matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 2 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 100, if this is your first class.</li>\n</ul>\n<h3>Class features</h3>\n<ul>\n<li><strong>Lightsaber:</strong> you start play with a lightsaber given by your master.</li>\n<li><strong>Lightsaber construction (7th heroic level):</strong> with Force Sensitivity and Weapon Proficiency (Lightsabers) you can build your own: 1,500 credits of parts (3,000 for large designs, 1,000 for small), 24 uninterrupted hours, then a DC 20 Use the Force check with no taking 20. Spend a Force Point as a full-round action to attune it and you gain +1 on attack rolls with it.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Acrobatic Strike",
+          "Assured Attack",
+          "Attack Combo (Melee)",
+          "Battering Attack",
+          "Brilliant Defense",
+          "Brink of Death",
+          "Burst of Speed",
+          "Cleave",
+          "Close Combat Escape",
+          "Combat Reflexes",
+          "Critical Strike",
+          "Deft Charge",
+          "Dive for Cover",
+          "Dodge",
+          "Double Attack",
+          "Dreadful Rage",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Elder's Knowledge",
+          "Fast Surge",
+          "Feat of Strength",
+          "Fight Through Pain",
+          "Flurry",
+          "Force Readiness",
+          "Force Sensitivity",
+          "Force of Personality",
+          "Grapple Resistance",
+          "Great Cleave",
+          "Impetuous Move",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Impulsive Flight",
+          "Instinctive Attack",
+          "Instinctive Defense",
+          "Lightning Draw",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mobility",
+          "Moving Target",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Retreat",
+          "Power Attack",
+          "Powerful Charge",
+          "Quick Draw",
+          "Rapid Reaction",
+          "Rapid Strike",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Risk Taker",
+          "Running Attack",
+          "Savage Attack",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Staggering Attack",
+          "Stand Tall",
+          "Stay Up",
+          "Strong in the Force",
+          "Swarm",
+          "Tactical Advantage",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike",
+          "Withdrawal Strike"
+        ],
+        "noDroids": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "895fc2e2075c3e20",
+      "name": "Jedi Knight",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 3,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 2,
+        "fortitude": 2,
+        "will": 2,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Armor Specialist",
+          "Duelist",
+          "Lightsaber Combat",
+          "Lightsaber Forms",
+          "Jedi Battlemaster",
+          "Jedi Guardian",
+          "Jedi Shadow",
+          "Jedi Sentinel",
+          "Jedi Watchman",
+          "Jedi Consular",
+          "Jedi Archivist",
+          "Jedi Healer",
+          "Jedi Refugee",
+          "Jedi Artisan",
+          "Jedi Instructor",
+          "Jedi Investigator",
+          "Jedi Weapon Master"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 0,
+        "minBab": 7,
+        "needSkills": [
+          "useTheForce"
+        ],
+        "needFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)"
+        ],
+        "needTalents": 0,
+        "needTalentTrees": [],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "The Jedi",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "Must have built their own lightsaber.",
+        "features": [],
+        "techniqueLevels": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "secretLevels": [],
+        "modifiers": [],
+        "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>"
+      },
+      "folder": null,
+      "sort": 2000
+    },
+    {
+      "_id": "d28f4dbe084c5a12",
+      "name": "Human",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 1,
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b75c4d6e22b59fa4",
+      "name": "Coordinated Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +2",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "aid.sure",
+            "value": 1,
+            "keep": "second",
+            "max": 1,
+            "whenAny": [
+              "adjacent",
+              "pointBlank"
+            ],
+            "onlyFor": [
+              "attack"
+            ]
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Aid Another to aid an ally's attack or suppress an enemy succeeds automatically when the target is adjacent or within Point-Blank Range.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "eb150d17abedcb68",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "19d81a99b753ff73",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Force Sensitivity"
+        ],
+        "grantsFeats": [],
+        "requirements": "Trained in Use the Force",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "forcePowers",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.wis.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d186b65bd162aaab",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e3123656f23aaa2c",
+      "name": "Improved Disarm",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Melee Defense"
+        ],
+        "grantsFeats": [],
+        "requirements": "Intelligence 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.melee",
+            "value": 5,
+            "condition": "Improved Disarm",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "disarm"
+            ],
+            "action": "",
+            "whenAny": [],
+            "stateAny": [],
+            "weaponNames": [],
+            "perAlly": "",
+            "unless": [],
+            "state": [],
+            "confirm": false,
+            "rider": false,
+            "dice": 0,
+            "within": 0,
+            "extraDamage": "",
+            "ability": "",
+            "abilityBelow": 0,
+            "abilityAtLeast": 0,
+            "forItem": "",
+            "allyMin": 0,
+            "allyWithin": 0,
+            "marked": false
+          },
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "if it fails, the opponent gets no free attack against you",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [
+              "disarm"
+            ],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +5 on melee attack rolls to Disarm. If your Disarm fails, the opponent gets no free attack against you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c2a49e71c8b5cc10",
+      "name": "Linguist",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Intelligence 13",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "languages",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.int.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Learn extra languages equal to 1 + your Intelligence modifier (minimum 1), rising if the modifier rises. Can be taken more than once.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b4c9d06427ca5858",
+      "name": "Melee Defense",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Intelligence 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "self",
+            "duration": "round",
+            "amountMax": "min(5, @bab)",
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "-@amount",
+                "unless": []
+              },
+              {
+                "target": "defense.reflex",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "@amount",
+                "unless": [],
+                "type": "dodge"
+              }
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When you make a melee attack as a standard action, take a penalty of up to -5 (no more than your base attack bonus) on the attack and gain the same amount as a dodge bonus to Reflex Defense until the start of your next turn.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5d09f345d25acb6a",
+      "name": "Skill Focus (Knowledge (Galactic Lore))",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "knowledgeGalacticLore",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e65942b7828004aa",
+      "name": "Skill Training (Knowledge (Bureaucracy))",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "knowledgeBureaucracy",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "facb735910ade517",
+      "name": "Weapon Proficiency (Lightsabers)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Lightsabers",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "75d418d552a98188",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2b291b73f0dc61a3",
+      "name": "Adept Negotiator",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Jedi Consular",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.persuasion",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "skillUse": "persuasion-adept-negotiator"
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent that can understand you. If you succeed it moves 1 step down the condition track. It gets +5 if higher level than you. At the bottom of the track it stops attacking your side instead of falling unconscious.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "effects": [
+          {
+            "label": "",
+            "applies": "target",
+            "duration": "manual",
+            "steps": -1,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "action": ""
+          }
+        ],
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsUses": [
+          "persuasion-adept-negotiator"
+        ],
+        "shortcut": "combat"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "edb3f6c63c071989",
+      "name": "Deflect",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Lightsaber Combat",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "reaction",
+        "actionTimes": 1,
+        "grantsUses": [
+          "use-the-force-deflect"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "97e35f752c7e0de2",
+      "name": "Force Persuasion",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Jedi Consular",
+        "prerequisites": [
+          "Adept Negotiator"
+        ],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.persuasion",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "useTheForce",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [
+          "persuasion"
+        ],
+        "rules": [],
+        "description": "<p>Use your Use the Force modifier in place of Persuasion, and count as trained in Persuasion.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5b589b16a06831df",
+      "name": "Lightsaber Defense",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Lightsaber Combat",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": true,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "defense.reflex",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "deflection",
+            "when": [],
+            "action": "",
+            "state": [
+              "holdingLightsaber"
+            ],
+            "confirm": false,
+            "dice": 0
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a swift action with an ignited lightsaber, gain +1 Reflex Defense until your next turn. Not while flat-footed. Can be taken up to three times. Switch this on when you use it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "swift",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 18000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e97c0927f711cff2",
+      "name": "Scholarly Knowledge",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Jedi Archivist",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.knowledgeBureaucracy",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          },
+          {
+            "target": "skill.knowledgeGalacticLore",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          },
+          {
+            "target": "skill.knowledgeLifeSciences",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          },
+          {
+            "target": "skill.knowledgePhysicalSciences",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          },
+          {
+            "target": "skill.knowledgeSocialSciences",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          },
+          {
+            "target": "skill.knowledgeTactics",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          },
+          {
+            "target": "skill.knowledgeTechnology",
+            "value": 0,
+            "condition": "if trained, swift action: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift"
+          }
+        ],
+        "effects": [],
+        "grantedSkills": [],
+        "grantsFeats": [],
+        "rules": [],
+        "description": "<p>As a swift action, reroll a check with a Knowledge skill you are trained in and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "swift",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 19000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2ba7d22c153f0ede",
+      "name": "Skilled Advisor",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Jedi Consular",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Spend a full-round action advising an ally to give it +5 on its next skill check, or +10 if you spend a Force Point. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "effects": [
+          {
+            "label": "+5",
+            "applies": "allies",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Advised by {source}. Remove after your next skill check.",
+            "modifiers": [
+              {
+                "target": "skill.all",
+                "value": 5,
+                "type": "",
+                "condition": "next skill check only, then remove Skilled Advisor",
+                "group": "",
+                "useSkill": ""
+              }
+            ],
+            "action": ""
+          },
+          {
+            "label": "+10 (Force Point)",
+            "applies": "allies",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Advised by {source}. Remove after your next skill check.",
+            "modifiers": [
+              {
+                "target": "skill.all",
+                "value": 10,
+                "type": "",
+                "condition": "next skill check only, then remove Skilled Advisor",
+                "group": "",
+                "useSkill": ""
+              }
+            ],
+            "action": ""
+          }
+        ],
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "fullRound",
+        "actionTimes": 1,
+        "shortcut": "combat"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 20000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "99992ebe3a663449",
+      "name": "Farseeing",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [],
+        "form": "",
+        "target": "One creature you know or have met",
+        "versus": "will",
+        "tiers": [],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "A dead target counts as having Will Defense 30. After a success, spend a Force Point to get a clear mental image of the target's surroundings and of the creatures and objects within 6 squares of it.",
+        "action": "fullRound",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p>Reach out to a distant creature. On a success against its Will Defense you learn whether it is alive or dead and get a vague sense of its immediate surroundings, what it is doing and any strong emotions it feels. On a failure you learn nothing, not even whether it lives, and cannot use this power on that creature for 24 hours.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 21000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "37d7084a4a95ffac",
+      "name": "Force Thrust",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [
+          "telekinetic"
+        ],
+        "form": "",
+        "target": "One object or character within 12 squares and in line of sight",
+        "versus": "",
+        "tiers": [],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "The target adds its base attack bonus and a size modifier to its Strength check (Fine -20, Diminutive -15, Tiny -10, Small -5, Medium +0, Large +5, Huge +10, Gargantuan +15, Colossal +20), and +5 for stability if it has more than two legs or is exceptionally stable. Spend a Force Point to give the target -5 on that check and to deal +2d6 damage if you push it into a larger object.",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
+        "sizeBonus": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 22000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2253afcd89f0ff76",
+      "name": "Rebuke",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [],
+        "form": "",
+        "target": "One Force power directed at you",
+        "versus": "",
+        "tiers": [],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "A user who has the power reflected back may Rebuke it in turn, spending a use of Rebuke, with your check result as the DC. If they reflect it again, both of you are affected. Spend a Force Point as a reaction to suffer no effect from a power rebuked twice, once by you and once by its user.",
+        "action": "reaction",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
+        "answers": [
+          "power"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 23000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "fd8bdd50e94a685a",
+      "name": "Lightsaber",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Lightsabers",
+        "damage": "2d8",
+        "damage2": "",
+        "damageType": "energy",
+        "damageTypeAlt": "slashing",
+        "damageTypeMode": "and",
+        "ranged": false,
+        "oneHandPenalty": false,
+        "thrown": true,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "rare"
+        ],
+        "ignoresDR": true,
+        "light": false,
+        "size": "medium",
+        "cost": 3000,
+        "weight": 1,
+        "range": "thrown",
+        "ranges": "",
+        "accuracy": "",
+        "arc": false,
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A standard lightsaber with no special rules of its own. Needs a special long-lasting energy cell.</p>",
+        "lightsaber": true,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "stackable": false,
+        "quantity": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 24000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "aee2d36ed807d7fb",
+      "name": "Standard Datapad",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Computers and Storage",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.5,
+        "cost": 1000,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
+        "stackable": false,
+        "size": "diminutive"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 25000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "f7728abc15803550",
+      "name": "Improved Sense Force",
+      "type": "forceTechnique",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "power": "",
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "condition": "Improved Sense Force: Sense Force is a move action",
+            "group": "",
+            "useSkill": "",
+            "skillUse": "use-the-force-sense-force",
+            "action": "move"
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>The Sense Force use of Use the Force takes a move action instead of a full-round action.</p>",
+        "rules": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 26000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 25600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 10,
+        "hp": 89,
+        "threshold": 24,
+        "reflex": 23,
+        "fortitude": 24,
+        "will": 25,
+        "bab": 10,
+        "initiative": 10,
+        "skills": {
+          "initiative": 13,
+          "knowledgeBureaucracy": 13,
+          "knowledgeGalacticLore": 18,
+          "knowledgeSocialSciences": 13,
+          "perception": 12,
+          "useTheForce": 12
+        }
+      }
+    }
+  }
+}

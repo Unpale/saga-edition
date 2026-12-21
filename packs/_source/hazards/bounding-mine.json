@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHzbb783e7f3c",
+  "name": "Bounding Mine",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "Activity near the mine; attacks every creature, droid, vehicle and object in a 3x3-square area.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "6d6",
+    "damageType": "slashing",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Goes off once.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 25,
+        "requires": "",
+        "text": "Notices the mine where it is well concealed.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 15,
+        "requires": "Security kit",
+        "text": "Disarms the mine (or the higher DC its setter chose for a detonator); failing by 5 or more sets it off.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A hidden explosive that attacks whoever is near when it goes off.</p>",
+    "kinds": [],
+    "grade": null,
+    "area": "square",
+    "areaRadius": 3,
+    "explosive": "mine"
+  }
+}

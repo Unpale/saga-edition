@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHzd0a23b35a0",
+  "name": "Detonite",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "The timer runs out; attacks every creature, droid and object in a 1-square burst.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "5d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "mechanics",
+        "dc": 14,
+        "requires": "",
+        "text": "Disarms the charge.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A small explosive charge set on a timer.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "energy",
+    "area": "burst",
+    "areaRadius": 1,
+    "explosive": "charge"
+  }
+}

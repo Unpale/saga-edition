@@ -1,0 +1,66 @@
+{
+  "_id": "sagaT0c03a131509",
+  "name": "Force Warning",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Watchman",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Reroll Initiative",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May reroll its Initiative check at the start of combat; the reroll stands.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Not surprised",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "No longer surprised; acts normally in the surprise round.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Allies within 12 squares may reroll Initiative at the start of combat, keeping the reroll. If you are not surprised, up to your Wisdom modifier (minimum 1) surprised allies within 12 squares are no longer surprised.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5436000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

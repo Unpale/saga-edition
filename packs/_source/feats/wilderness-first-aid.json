@@ -1,0 +1,73 @@
+{
+  "_id": "sagaF7d9f8a5048d",
+  "name": "Wilderness First Aid",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Survival",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "day",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-wilderness-first-aid"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "day",
+        "addTo": "Wilderness First Aid",
+        "modifiers": [
+          {
+            "target": "use.noNeeds",
+            "value": 1,
+            "skillUse": "treat-injury-first-aid"
+          }
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per day, make a DC 20 Survival check (the GM may adjust it). On a success, when you use Basic Survival you count as having a Medpac for Treat Injury checks until the end of the day.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "survival-wilderness-first-aid"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 349000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

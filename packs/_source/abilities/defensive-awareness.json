@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAbb3eb8a1c36",
+  "name": "Defensive Awareness",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It cannot be flanked.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Watch-Beast"
+      ],
+      "plain": "Defensive Awareness",
+      "covers": [
+        "Defensive Awareness"
+      ]
+    }
+  }
+}

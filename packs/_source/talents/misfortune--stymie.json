@@ -1,0 +1,59 @@
+{
+  "_id": "sagaTd7f7f63332a",
+  "name": "Stymie",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Misfortune",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Stymied by {source}. Mind-affecting.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": -5,
+            "condition": "on checks with the skill {source} named"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per round, as a swift action, pick a target within 12 squares and in sight and a skill. Until the start of your turn, it takes -5 on checks with that skill. Mind-affecting.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5017000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

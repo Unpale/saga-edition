@@ -1,0 +1,634 @@
+{
+  "_id": "sagaN60e5d4b9c40",
+  "name": "Imperial Informant",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 2,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 11
+      },
+      "wis": {
+        "value": 13
+      },
+      "cha": {
+        "value": 11
+      }
+    },
+    "clManual": 0,
+    "noConstitution": false,
+    "hp": {
+      "value": 7,
+      "max": 7,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "persuasion": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Human Nonheroic 2</p><ul><li>Carries: Various Personal Belongings</li></ul>"
+  },
+  "prototypeToken": {
+    "name": "Imperial Informant",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "723a761dd9455cfb",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 2,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from its list (Skill Focus and Skill Training may be taken more than once, for different skills).</p>",
+        "bonusFeatList": [],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false,
+        "startingFeatPicks": 3
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "12fb65a24f009be2",
+      "name": "Human",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 1,
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "08c58dd75d6962dd",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "706491a62c8273f3",
+      "name": "Point-Blank Shot",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.ranged",
+            "value": 1,
+            "condition": "against targets within Point-Blank Range",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "pointBlank"
+            ],
+            "action": ""
+          },
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "damage.ranged",
+            "value": 1,
+            "condition": "against targets within Point-Blank Range",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "pointBlank"
+            ],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "33a2d89b00af2694",
+      "name": "Skill Training (Persuasion)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "persuasion",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5c7c82360696de3a",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d2654095cbc919e0",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2d063156b29f1501",
+      "name": "Hold-Out Blaster Pistol",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Pistols",
+        "damage": "3d4",
+        "damageType": "energy",
+        "ranged": true,
+        "ignoresDR": false,
+        "light": false,
+        "size": "tiny",
+        "cost": 300,
+        "weight": 0.5,
+        "availability": [
+          "illegal"
+        ],
+        "range": "pistol",
+        "ranges": "",
+        "accuracy": "inaccurate",
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.stealth",
+            "value": 5,
+            "condition": "to conceal the Hold-Out Blaster Pistol",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "skillUse": "stealth-conceal-item"
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Easy to hide: +5 equipment bonus on Stealth checks to conceal it. Runs on an energy cell that lasts 6 shots.</p>",
+        "arc": false,
+        "damageTypeAlt": "",
+        "damageTypeMode": "",
+        "oneHandPenalty": false,
+        "damage2": "",
+        "thrown": false,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "opportunity": true,
+        "ammoType": "Energy Cell",
+        "ammoCapacity": 6,
+        "ammoLeft": 6,
+        "reloadAction": "move",
+        "generator": "",
+        "onGenerator": false,
+        "stackable": false,
+        "quantity": 1,
+        "tags": [
+          "blaster"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "498145a584d3c286",
+      "name": "Comlink, Short-Range",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Communications",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
+        "stackable": false,
+        "size": "fine"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 22700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 0,
+        "hp": 7,
+        "threshold": 11,
+        "reflex": 11,
+        "fortitude": 11,
+        "will": 12,
+        "bab": 1,
+        "initiative": 1,
+        "skills": {
+          "perception": 7,
+          "persuasion": 6,
+          "stealth": 6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "sagaCrbClassBeas",
+  "name": "Beast",
+  "type": "class",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "levels": 1,
+    "nonheroic": true,
+    "beast": true,
+    "noDroids": true,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 0,
+    "fortitude": 0,
+    "will": 0,
+    "forcePoints": 0,
+    "talents": false,
+    "bonusFeats": false,
+    "trainedSkills": 1,
+    "classSkills": [
+      "acrobatics",
+      "climb",
+      "endurance",
+      "initiative",
+      "jump",
+      "perception",
+      "stealth",
+      "survival",
+      "swim"
+    ],
+    "startingFeats": [],
+    "talentTrees": [],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+  }
+}

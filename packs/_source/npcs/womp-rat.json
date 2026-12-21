@@ -1,0 +1,311 @@
+{
+  "_id": "sagaNd9bd3db4562",
+  "name": "Womp Rat",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 3,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 2,
+    "noConstitution": false,
+    "hp": {
+      "value": 25,
+      "max": 25,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 2
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Desert Beast 3</p>"
+  },
+  "prototypeToken": {
+    "name": "Womp Rat",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "b4cac3942c422632",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 3,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "74e762a5180d0653",
+      "name": "Skill Training (Endurance)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "endurance",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a1da3cb5f3c8887b",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "hp",
+            "value": 0,
+            "formula": "@level",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +3 to hit, 1d6+2.</p>"
+      },
+      "_id": "20cbebac9f99427f",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "842db86f72a2781e",
+      "name": "Desert",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>May reroll a Survival check made to endure extreme heat and keep the better result.</p>",
+        "modifiers": [
+          {
+            "target": "skill.survival",
+            "value": 0,
+            "formula": "",
+            "condition": "enduring extreme heat: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "kind": "reroll",
+            "keep": "better",
+            "skillUse": "survival-endure-extreme-temperatures"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "d4fc9dac9d18fed3",
+      "name": "Overwhelm",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>+2 on melee attack rolls for each allied creature of its kind next to it.</p>",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "formula": "",
+            "condition": "Overwhelm: for each allied Womp Rat next to it",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "perAlly": "allyAdjacent"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 52000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 2,
+        "hp": 25,
+        "threshold": 12,
+        "reflex": 12,
+        "fortitude": 12,
+        "will": 11,
+        "bab": 2,
+        "initiative": 1,
+        "skills": {
+          "endurance": 8,
+          "perception": 7
+        }
+      }
+    }
+  }
+}

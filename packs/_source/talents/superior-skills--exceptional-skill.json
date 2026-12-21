@@ -1,0 +1,57 @@
+{
+  "_id": "sagaTd00df07067f",
+  "name": "Exceptional Skill",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Superior Skills",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.@chosen",
+        "value": 0,
+        "condition": "die results of 2-7 count as 8",
+        "group": "",
+        "useSkill": "",
+        "kind": "minDie",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 2,
+        "dieTo": 7,
+        "dieAs": 8,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a trained skill. On its checks, die results of 2 to 7 count as 8. Can be taken again for a different skill.</p><p><em>Shown as a reminder on the rolls it can affect. Choose the skill on this talent.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5735000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,1076 @@
+{
+  "_id": "sagaN4ab7ee6a47b",
+  "name": "Krath Adept",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 4,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 11
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "clManual": 4,
+    "noConstitution": false,
+    "hp": {
+      "value": 29,
+      "max": 29,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 3
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "deception": {
+        "trained": true
+      },
+      "gatherInformation": {
+        "trained": true
+      },
+      "knowledgeGalacticLore": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "persuasion": {
+        "trained": true
+      },
+      "treatInjury": {
+        "trained": true
+      },
+      "useComputer": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Human Noble 4</p><p>Dark Side Score 12</p>"
+  },
+  "prototypeToken": {
+    "name": "Krath Adept",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "e79f7f9e1de7e3aa",
+      "name": "Noble",
+      "type": "class",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "levels": 4,
+        "hitDie": 6,
+        "bab": "threeQuarters",
+        "reflex": 1,
+        "fortitude": 0,
+        "will": 2,
+        "forcePoints": 5,
+        "trainedSkills": 6,
+        "classSkills": [
+          "deception",
+          "gatherInformation",
+          "initiative",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Linguist (requires Intelligence 13)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Influence",
+          "Inspiration",
+          "Leadership",
+          "Lineage",
+          "Fencing",
+          "Ideologue",
+          "Disgrace",
+          "Collaborator",
+          "Loyal Protector",
+          "Provocateur",
+          "Gambling Leader",
+          "Anticipation",
+          "Master of Intrigue",
+          "Skill Challenge",
+          "Superior Skills",
+          "Exile"
+        ],
+        "startingCredits": "3d4 * 400",
+        "description": "<p>Nobles get their way with wit and presence: negotiators, leaders, officers, traders and crime lords alike. They have the most trained skills of any class and make their allies better. Charisma matters most, then Wisdom and Intelligence.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 18 + Constitution modifier at 1st level; 1d6 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 6 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 400, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Armor Proficiency (Light)",
+          "Biotech Specialist",
+          "Biotech Surgery",
+          "Brilliant Defense",
+          "Combat Trickery",
+          "Cornered",
+          "Cut the Red Tape",
+          "Cybernetic Surgery",
+          "Demoralizing Strike",
+          "Disabler",
+          "Disturbing Presence",
+          "Elder's Knowledge",
+          "Exotic Weapon Proficiency",
+          "Experienced Medic",
+          "Expert Briber",
+          "Fast Surge",
+          "Fight Through Pain",
+          "Flurry",
+          "Flèche",
+          "Force of Personality",
+          "Friends in Low Places",
+          "Hasty Modification",
+          "Impulsive Flight",
+          "Indomitable Personality",
+          "Informer",
+          "Intimidator",
+          "Leader of Droids",
+          "Linguist",
+          "Master of Disguise",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mounted Combat",
+          "Opportunistic Retreat",
+          "Predictive Defense",
+          "Quick Skill",
+          "Rapid Reaction",
+          "Rapport",
+          "Recall",
+          "Recovering Surge",
+          "Return Fire",
+          "Returning Bug",
+          "Sadistic Strike",
+          "Signature Device",
+          "Silver Tongue",
+          "Skill Focus",
+          "Skill Training",
+          "Sport Hunter",
+          "Stand Tall",
+          "Superior Tech",
+          "Surgical Expertise",
+          "Tactical Advantage",
+          "Tech Specialist",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "670ca812df4ec175",
+      "name": "Human",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "medium",
+        "speed": 6,
+        "bonusFeats": 1,
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "617d52013c1c9138",
+      "name": "Armor Proficiency (Light)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "bb049b5a73326bfc",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "812ac7adb13a26a2",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Force Sensitivity"
+        ],
+        "grantsFeats": [],
+        "requirements": "Trained in Use the Force",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "forcePowers",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.wis.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "dab52004897ef05a",
+      "name": "Skill Focus (Deception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "deception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "85094db21df80c5f",
+      "name": "Skill Training (Use the Force)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useTheForce",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2c08f6b88a06ac71",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c09dc5bf9681f3cf",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ede5af31145a1570",
+      "name": "Dark Side Manipulation",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Krath",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "encounter",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "keep": "second",
+            "max": 1,
+            "kind": "forceInstead",
+            "onlyFor": [
+              "darkSide"
+            ],
+            "per": "item"
+          }
+        ],
+        "effects": [],
+        "grantedSkills": [],
+        "grantsFeats": [],
+        "rules": [],
+        "description": "<p>Once per encounter, when spending a Force Point on an act that would raise your Dark Side Score, treat the die as its maximum.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b33fd3769e2b4d35",
+      "name": "Krath Surge",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Krath",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "One die more; a dark side power",
+            "powerFor": [
+              "*"
+            ],
+            "optional": true,
+            "action": "swift",
+            "addsDamage": "1d6",
+            "addsDescriptor": "darkSide",
+            "uses": "1",
+            "usesPer": "encounter"
+          }
+        ],
+        "grantedSkills": [],
+        "grantsFeats": [],
+        "rules": [],
+        "description": "<p>Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "",
+        "action": "swift",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e862d9b40f642089",
+      "name": "Force Thrust",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [
+          "telekinetic"
+        ],
+        "form": "",
+        "target": "One object or character within 12 squares and in line of sight",
+        "versus": "",
+        "tiers": [],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "The target adds its base attack bonus and a size modifier to its Strength check (Fine -20, Diminutive -15, Tiny -10, Small -5, Medium +0, Large +5, Huge +10, Gargantuan +15, Colossal +20), and +5 for stability if it has more than two legs or is exceptionally stable. Spend a Force Point to give the target -5 on that check and to deal +2d6 damage if you push it into a larger object.",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
+        "sizeBonus": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2ff46ed81dd33588",
+      "name": "Move Object",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [
+          "telekinetic"
+        ],
+        "form": "",
+        "target": "One character or object within 12 squares and in line of sight",
+        "versus": "will",
+        "tiers": [
+          {
+            "dc": 15,
+            "text": "Move a target of up to Medium size. Hurled at or dropped on another target, both take 2d6 damage.",
+            "damage": "2d6"
+          },
+          {
+            "dc": 20,
+            "text": "Move a target of up to Large size. Hurled at or dropped on another target, both take 4d6 damage.",
+            "damage": "4d6"
+          },
+          {
+            "dc": 25,
+            "text": "Move a target of up to Huge size. Hurled at or dropped on another target, both take 6d6 damage.",
+            "damage": "6d6"
+          },
+          {
+            "dc": 30,
+            "text": "Move a target of up to Gargantuan size. Hurled at or dropped on another target, both take 8d6 damage.",
+            "damage": "8d6"
+          },
+          {
+            "dc": 35,
+            "text": "Move a target of up to Colossal size. Hurled at or dropped on another target, both take 10d6 damage.",
+            "damage": "10d6"
+          }
+        ],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "Maintain as a standard action each round with a new check; dealing damage with it ends it. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. A hovering or flying target may oppose your check with a Grapple check as a reaction; if it wins, it is not moved. Force Point: +1 size category and +2d6 damage (up to Colossal (Frigate), 12d6). Or Destiny Point: +3 size categories and +6d6 damage (up to Colossal (Station), 16d6).",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "Force Point: +2d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "atResult": 0,
+            "endsOn": "",
+            "cost": "forcePoint",
+            "addsDamage": "2d6"
+          }
+        ],
+        "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
+        "maintain": "standard",
+        "maintainHurt": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6ad7988b12f77213",
+      "name": "Blaster Pistol",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Pistols",
+        "damage": "3d6",
+        "damageType": "energy",
+        "ranged": true,
+        "ignoresDR": false,
+        "light": false,
+        "size": "small",
+        "cost": 500,
+        "weight": 1,
+        "availability": [
+          "restricted"
+        ],
+        "range": "pistol",
+        "ranges": "",
+        "accuracy": "",
+        "single": true,
+        "autofire": false,
+        "stun": "setting",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A standard sidearm with no special rules. Runs on a power pack that lasts 100 shots.</p>",
+        "arc": false,
+        "damageTypeAlt": "",
+        "damageTypeMode": "",
+        "oneHandPenalty": false,
+        "damage2": "",
+        "thrown": false,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "opportunity": true,
+        "ammoType": "Power Pack",
+        "ammoCapacity": 100,
+        "ammoLeft": 100,
+        "reloadAction": "move",
+        "generator": "",
+        "onGenerator": false,
+        "stackable": false,
+        "quantity": 1,
+        "tags": [
+          "blaster"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4ffd5bcd352d0579",
+      "name": "Short Sword",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Simple Weapons",
+        "damage": "1d6",
+        "damage2": "",
+        "damageType": "slashing",
+        "damageTypeAlt": "piercing",
+        "damageTypeMode": "or",
+        "ranged": false,
+        "oneHandPenalty": false,
+        "thrown": false,
+        "reach": 0,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "ignoresDR": false,
+        "light": false,
+        "size": "small",
+        "cost": 40,
+        "weight": 1.5,
+        "range": "",
+        "ranges": "",
+        "accuracy": "",
+        "arc": false,
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A light archaic sword often used as an off-hand weapon; no special rules.</p>",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "stackable": false,
+        "quantity": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b5b9576f5b8f05e7",
+      "name": "Standard Datapad",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Computers and Storage",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.5,
+        "cost": 1000,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
+        "stackable": false,
+        "size": "diminutive"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d61978be40123102",
+      "name": "Comlink, Short-Range",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Communications",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
+        "stackable": false,
+        "size": "fine"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 28400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 4,
+        "hp": 29,
+        "threshold": 14,
+        "reflex": 16,
+        "fortitude": 14,
+        "will": 17,
+        "bab": 3,
+        "initiative": 3,
+        "skills": {
+          "deception": 13,
+          "gatherInformation": 8,
+          "knowledgeGalacticLore": 7,
+          "perception": 8,
+          "persuasion": 8,
+          "treatInjury": 8,
+          "useComputer": 7,
+          "useTheForce": 8
+        }
+      }
+    }
+  }
+}

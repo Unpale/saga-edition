@@ -1,0 +1,52 @@
+{
+  "_id": "sagaE378b840fc52",
+  "name": "Razor Wire",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": 10,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cost and weight are for each meter. Its squares are difficult terrain, and the wire attacks (+10 against Reflex Defense) whoever moves through them: 2d6 damage and immobilized on a hit, half damage on a miss. Each square has DR 1, 4 hit points, damage threshold 20 and break DC 30.</p>",
+    "stackable": false,
+    "size": "tiny",
+    "hazard": "Razor Wire"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 914000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

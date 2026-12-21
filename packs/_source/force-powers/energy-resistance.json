@@ -1,0 +1,167 @@
+{
+  "_id": "sagaP2a1fb51a67d",
+  "name": "Energy Resistance",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "Yourself",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Damage Reduction 5 against energy damage until the beginning of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Damage Reduction 10 against energy damage until the beginning of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Damage Reduction 15 against energy damage until the beginning of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Damage Reduction 20 against energy damage until the beginning of your next turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Spend a Force Point to use the power as a swift action instead of a standard action. Maintain it from round to round as a swift action. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 20: DR 5 against energy",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage reduction 5 against energy damage.",
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "energy"
+            ]
+          }
+        ],
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: DR 10 against energy",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage reduction 10 against energy damage.",
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 10,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "energy"
+            ]
+          }
+        ],
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: DR 15 against energy",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage reduction 15 against energy damage.",
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 15,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "energy"
+            ]
+          }
+        ],
+        "atResult": 30
+      },
+      {
+        "label": "DC 35: DR 20 against energy",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage reduction 20 against energy damage.",
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 20,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "energy"
+            ]
+          }
+        ],
+        "atResult": 35
+      }
+    ],
+    "description": "<p>You gain damage reduction against energy damage until the beginning of your next turn. The check result sets the amount.</p>",
+    "maintain": "swift",
+    "maintainHurt": true,
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

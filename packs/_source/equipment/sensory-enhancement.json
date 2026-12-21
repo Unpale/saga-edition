@@ -1,0 +1,59 @@
+{
+  "_id": "sagaEc0825be9230",
+  "name": "Sensory Enhancement",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 14,
+    "surgeryCost": 3000,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 800,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Sensory enhancement: reduce by 2 any penalty to notice a target with concealment or total concealment",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "perception-notice-targets"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cybernetic augmentation of the sense organs. Penalties on the host's Perception checks to notice a target with concealment or total concealment are reduced by 2.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 883000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

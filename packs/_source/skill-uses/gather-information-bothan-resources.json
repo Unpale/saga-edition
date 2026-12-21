@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKee54443d063",
+  "name": "Bothan Resources",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "gatherInformation"
+    ],
+    "key": "gather-information-bothan-resources",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Buy standard gear and transport at 50% of the price, or rare and restricted ones at 75%.",
+    "failure": "No discount.",
+    "tiers": [],
+    "description": "<p>Buy standard gear and transport at 50% of the price, or rare and restricted ones at 75%. No discount.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

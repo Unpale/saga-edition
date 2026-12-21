@@ -1,0 +1,73 @@
+{
+  "_id": "sagaE3917d22e9a3",
+  "name": "Personal Field Shelter",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1.5,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 10,
+        "condition": "against extreme temperatures while sealed inside the shelter",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "skill.stealth",
+        "value": 2,
+        "condition": "while inside the shelter",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "defense.fortitude",
+        "value": 0,
+        "condition": "Sealed shelter: breathable air for 1 hour, protecting against inhaled poisons and poisonous atmospheres",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Expands into a one-person tent for a Medium character. While sealed inside, the occupant has a +10 equipment bonus to Fortitude Defense against extreme temperatures and a +2 equipment bonus on Stealth checks. For 1 hour it can also supply breathable air, protecting against inhaled poisons and poisonous atmospheres.</p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 823000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

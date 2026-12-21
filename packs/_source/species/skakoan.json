@@ -1,0 +1,121 @@
+{
+  "_id": "sagaSd0eacb86bb4",
+  "name": "Skakoan",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": -2,
+      "con": 0,
+      "int": 2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Mechanics)",
+        "skill": "mechanics"
+      }
+    ],
+    "languages": "Skakoverbal (spoken), Skakoform (written), Basic",
+    "rules": [],
+    "grantsFeats": [
+      "Armor Proficiency (Light)"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Mechanical Savant: once per encounter, a standard-action check as a swift action",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Mechanical Savant: once per encounter, a standard-action check as a swift action",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift"
+      },
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "condition": "Special Equipment: without a pressure suit takes 1d6 damage each round and suffocates",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Skakoverbal (spoken), Skakoform (written), Basic.</p><p>Bonus Feat: gains Armor Proficiency (Light). Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics. Mechanical Savant: once per encounter, may make a standard-action Mechanics or Use Computer check as a swift action. Special Equipment: without a pressure suit outside its native atmosphere it takes 1d6 damage each round and suffocates; starts with a light pressure suit at no cost.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Skakoverbal (spoken)",
+      "Skakoform (written)",
+      "Basic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 165000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

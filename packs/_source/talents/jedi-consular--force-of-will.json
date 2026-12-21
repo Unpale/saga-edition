@@ -1,0 +1,83 @@
+{
+  "_id": "sagaT3861209bf34",
+  "name": "Force of Will",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "insight",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Lost if more than 6 squares from {source} or if {source} falls unconscious. Mind-affecting.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "insight"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>+2 insight bonus to Will Defense. As a swift action, spend a Force Point to give allies within 6 squares +2 insight to Will Defense for the encounter while they stay within 6 squares and you stay conscious.</p><p><em>Applied automatically. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5127000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

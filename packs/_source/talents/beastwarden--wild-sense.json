@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT29fce5a467b",
+  "name": "Wild Sense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Beastwarden",
+    "prerequisites": [
+      "Charm Beast"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Wild Sense, swift action: perceive through a nearby beast until the end of your turn",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn as a swift action, make a Use the Force check to touch the mind of an indifferent or better beast within 12 squares in sight. It makes a Perception check and you perceive what it does, and share its line of sight until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5271000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

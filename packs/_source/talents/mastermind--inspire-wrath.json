@@ -1,0 +1,93 @@
+{
+  "_id": "sagaT2684b6e0c91",
+  "name": "Inspire Wrath",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mastermind",
+    "prerequisites": [
+      "Impel Ally I",
+      "Impel Ally II"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Lasts while you can see {source} and {source} is conscious.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "against the target of {source}'s wrath",
+            "group": "",
+            "useSkill": "",
+            "type": "morale",
+            "marked": true,
+            "markedBy": "Inspire Wrath",
+            "markOf": "source"
+          },
+          {
+            "target": "skill.all",
+            "value": 2,
+            "condition": "against the target of {source}'s wrath",
+            "group": "",
+            "useSkill": "",
+            "type": "morale",
+            "marked": true,
+            "markedBy": "Inspire Wrath",
+            "markOf": "source"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "The target of {source}'s wrath.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, designate one target. While allies can see you and you are conscious, they gain +2 morale bonus on attack rolls and skill checks against it. One target at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5807000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

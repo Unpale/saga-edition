@@ -1,0 +1,169 @@
+{
+  "_id": "sagaVa8c6552f2db",
+  "name": "OG-9 Homing Spider Droid",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "huge",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 70,
+      "max": 70,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 5,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "50 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "70,000",
+    "stations": [
+      {
+        "id": "8d233717",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "6218ebde",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Heavy Repeating Blaster: range not given.</p><p>Heavy Repeating Blaster: 2-square autofire.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "OG-9 Homing Spider Droid",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "4c1bcc96468ac7c3",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "8d233717",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 1,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 6000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "27303e4f4249eb93",
+      "name": "Heavy Repeating Blaster",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "6218ebde",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 27900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 14,
+        "flatFooted": 13,
+        "fortitude": 17,
+        "threshold": 27,
+        "hp": 70,
+        "initiative": 5,
+        "perception": 6,
+        "pilot": 5,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 19,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 6,
+            "damage": "5d10"
+          },
+          "Heavy Repeating Blaster": {
+            "attack": 1,
+            "damage": "3d10, 2-Square Autofire"
+          }
+        }
+      }
+    }
+  }
+}

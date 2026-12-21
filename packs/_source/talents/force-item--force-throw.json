@@ -1,0 +1,80 @@
+{
+  "_id": "sagaT39ab1999519",
+  "name": "Force Throw",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Item",
+    "prerequisites": [
+      "Empower Weapon"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Throw a simple or advanced melee weapon",
+        "action": "standard",
+        "grants": "thrownAttack",
+        "strikeWithin": 6
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "The weapon is stuck in it",
+        "trigger": "damage",
+        "triggerWhen": [
+          "thrown",
+          "piercing"
+        ],
+        "triggerTags": [
+          "Force Throw"
+        ],
+        "turnDamage": "1d@die",
+        "turnWhen": "end",
+        "text": "Taken out as a swift action, it deals its die once more."
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "The weapon is stuck in it",
+        "trigger": "damage",
+        "triggerWhen": [
+          "thrown",
+          "slashing"
+        ],
+        "triggerTags": [
+          "Force Throw"
+        ],
+        "turnDamage": "1d@die",
+        "turnWhen": "end",
+        "text": "Taken out as a swift action, it deals its die once more."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, throw a simple melee or advanced melee weapon of your size or smaller at a target within 6 squares for normal damage. Piercing or slashing weapons embed, dealing an extra die at the end of each of the target's turns and when removed.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5379000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

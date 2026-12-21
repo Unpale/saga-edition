@@ -1,0 +1,284 @@
+{
+  "_id": "sagaN5a679f4d394",
+  "name": "Aiwha",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 5,
+    "size": "gargantuan",
+    "abilities": {
+      "str": {
+        "value": 25
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 11
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 4,
+    "noConstitution": false,
+    "hp": {
+      "value": 47,
+      "max": 47,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 12,
+    "speeds": [
+      {
+        "mode": "swim",
+        "squares": 12
+      }
+    ],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": -1
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "survival": {
+        "trained": true
+      },
+      "swim": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Gargantuan Aquatic Beast 5</p><p>Speed: 12 Squares (Fying)</p>"
+  },
+  "prototypeToken": {
+    "name": "Aiwha",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 4,
+    "height": 4
+  },
+  "items": [
+    {
+      "_id": "a50141a25e2b2adc",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 5,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "35ce1c975e259425",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d7d29b5cbb139036",
+      "name": "Skill Training (Swim)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "swim",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "2d6",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +10 to hit, 2d6+9.</p>"
+      },
+      "_id": "6ab559bdccb8efe9",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "a4c5d36f7b742477",
+      "name": "Aquatic",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
+        "modifiers": [
+          {
+            "target": "skill.swim",
+            "value": 0,
+            "formula": "",
+            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 5000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 4,
+        "hp": 47,
+        "threshold": 35,
+        "reflex": 6,
+        "fortitude": 16,
+        "will": 11,
+        "bab": 3,
+        "initiative": 2,
+        "skills": {
+          "survival": 7,
+          "swim": 14
+        }
+      }
+    }
+  }
+}

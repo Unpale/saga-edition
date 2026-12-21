@@ -1,0 +1,54 @@
+{
+  "_id": "sagaK17431ffea69",
+  "name": "Telepathy",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-telepathy",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat; target Intelligence 2 or higher, not Yuuzhan Vong",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Same planet",
+        "dc": 15
+      },
+      {
+        "label": "Same system",
+        "dc": 20
+      },
+      {
+        "label": "Same region or quadrant of the galaxy",
+        "dc": 25
+      },
+      {
+        "label": "Different region or quadrant of the galaxy",
+        "dc": 30
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You and the target exchange emotions or a single thought.",
+    "failure": "Against an unwilling target, you cannot link with or telepathically contact that target for 24 hours unless it becomes willing.",
+    "tiers": [],
+    "description": "<p>Establish a telepathic link with a distant creature of Intelligence 2 or higher and exchange emotions or a single thought. The DC depends on the distance. Against an unwilling target the check must meet the target's Will Defense or the distance DC, whichever is higher. Cannot be used on Yuuzhan Vong, even willing ones.</p>",
+    "common": true,
+    "effectKinds": [
+      "telepathy"
+    ],
+    "granted": false,
+    "shortcut": "force"
+  }
+}

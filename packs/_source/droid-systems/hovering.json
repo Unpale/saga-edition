@@ -1,0 +1,64 @@
+{
+  "_id": "sagaR8c502ccdc95",
+  "name": "Hovering",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "locomotion",
+    "quantity": 1,
+    "cost": 100,
+    "costFactor": true,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 6,
+      "medium": 6,
+      "large": 6
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "speed",
+        "value": 0,
+        "condition": "Hovering: floats within 3 meters of the ground and ignores difficult terrain penalties",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Repulsorlift that floats the droid up to 3 meters above the ground. It ignores the penalties of difficult terrain.</p>",
+    "costBasis": "speed",
+    "builtInWeapons": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 803000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

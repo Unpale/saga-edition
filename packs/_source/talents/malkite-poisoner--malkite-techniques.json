@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT24e945c2672",
+  "name": "Malkite Techniques",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Malkite Poisoner",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "the weapon was poisoned",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Poisoned by {source}: each round 1d20 + heroic level vs Fortitude; on a hit 1d6 + half heroic level damage and -1 step.",
+        "modifiers": [],
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "energy",
+          "area"
+        ],
+        "triggerDefense": "fortitude",
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a standard action, poison a non-energy slashing or piercing weapon. A hit that also beats Fortitude poisons the target: each round the poison attacks at 1d20 + your heroic level vs Fortitude for 1d6 + half your heroic level and -1 step, until it misses or is cured (Treat Injury DC 10 + your heroic level).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5618000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

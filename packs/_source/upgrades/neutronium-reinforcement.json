@@ -1,0 +1,105 @@
+{
+  "_id": "sagaU21178e2bbfa",
+  "name": "Neutronium Reinforcement",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 3000,
+    "costText": "",
+    "availability": "Military",
+    "only": "Melee weapons other than lightsabers",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Neutronium reinforcement: a natural 19 is not an automatic hit; the weapon itself has +5 DR (maximum 15) and +10 hit points",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The weapon gains +5 DR (maximum DR 15) and 10 hit points, and its weight doubles. A slashing or piercing melee weapon scores a critical hit on a natural 19 or 20; only a natural 20 hits automatically.</p>",
+    "prefix": "Neutronium",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "melee",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": true,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "weight",
+        "how": "times",
+        "value": "2",
+        "on": ""
+      },
+      {
+        "field": "critRange",
+        "how": "set",
+        "value": "19",
+        "on": "slashing"
+      },
+      {
+        "field": "critRange",
+        "how": "set",
+        "value": "19",
+        "on": "piercing"
+      },
+      {
+        "field": "objectDr",
+        "how": "add",
+        "value": "5",
+        "on": "",
+        "cap": 15,
+        "form": ""
+      },
+      {
+        "field": "objectHp",
+        "how": "add",
+        "value": "10",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 25000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

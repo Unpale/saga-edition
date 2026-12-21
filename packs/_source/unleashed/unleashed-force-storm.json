@@ -1,0 +1,34 @@
+{
+  "_id": "sagaN7f35749df7c",
+  "name": "Unleashed Force Storm",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Force Storm"
+    ],
+    "sensitive": true,
+    "power": "Force Storm",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "setDamage": "8d6"
+      }
+    ],
+    "description": "<p>The power deals 8d6 damage to adjacent targets for as long as it lasts.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 23000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

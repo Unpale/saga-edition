@@ -1,0 +1,105 @@
+{
+  "_id": "sagaK99586e06dd5",
+  "name": "Climb Surface",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "climb"
+    ],
+    "key": "climb-climb-surface",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "full-round action (half speed) or move action (quarter speed)",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Slope too steep to walk; knotted rope with wall to brace on",
+        "dc": 0
+      },
+      {
+        "label": "Rope with wall to brace on, or knotted rope",
+        "dc": 5
+      },
+      {
+        "label": "Ledges to hold and stand on (very rough wall)",
+        "dc": 10
+      },
+      {
+        "label": "Adequate handholds and footholds; tree; unknotted rope",
+        "dc": 15
+      },
+      {
+        "label": "Uneven surface with narrow holds",
+        "dc": 20
+      },
+      {
+        "label": "Rough surface (natural rock or brick wall)",
+        "dc": 25
+      },
+      {
+        "label": "Overhang or ceiling with handholds only",
+        "dc": 25
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Can brace against two opposite walls",
+        "value": -10,
+        "to": "dc"
+      },
+      {
+        "label": "Corner with perpendicular walls to brace on",
+        "value": -5,
+        "to": "dc"
+      },
+      {
+        "label": "Slippery surface",
+        "value": 5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "You make no progress. Failing by 5 or more means you fall from the height you have reached.",
+    "tiers": [],
+    "description": "<p>Move up, down or across a slope (under 60 degrees), wall or ceiling with handholds: half your speed as a full-round action, or a quarter of your speed as a move action. A perfectly smooth, flat vertical surface cannot be climbed. While climbing, opponents get +2 on attacks against you and you lose your Dexterity bonus to Reflex Defense. Whenever you take damage while climbing, check again against the surface's DC or fall and take falling damage. The DC modifiers are cumulative.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "You fall",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "You fall from the height you have reached.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 5,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

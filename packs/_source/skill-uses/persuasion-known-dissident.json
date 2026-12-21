@@ -1,0 +1,77 @@
+{
+  "_id": "sagaK1cd2f0f5ffa",
+  "name": "Known Dissident",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-known-dissident",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is higher level than you",
+        "value": 5,
+        "to": "dc",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "An opponent who can hear and understand you cannot attack you or your vehicle until your next turn; this ends if it is attacked. Mind-affecting.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>An opponent who can hear and understand you cannot attack you or your vehicle until your next turn; this ends if it is attacked. Mind-affecting.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Cannot attack you",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot attack the user or the user's vehicle; ends if it is attacked.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

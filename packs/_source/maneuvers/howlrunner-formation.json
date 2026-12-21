@@ -1,0 +1,54 @@
+{
+  "_id": "sagaMv341893d2c0",
+  "name": "Howlrunner Formation",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "attackPattern"
+    ],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "+1 on vehicle weapon attack rolls while adjacent to another allied starfighter or airspeeder; +2 instead if an adjacent ally is also using Howlrunner Formation."
+      }
+    ],
+    "special": "If an adjacent ally also uses this pattern, the bonus rises to +2.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 1,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "besideFighter"
+        ],
+        "atResult": 20
+      },
+      {
+        "target": "attack.ranged",
+        "value": 2,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "besideSamePattern"
+        ],
+        "atResult": 20
+      }
+    ],
+    "description": "<p>Flying in a split formation, your vehicle weapons hit more easily while you are next to allied fighters.</p>",
+    "does": ""
+  }
+}

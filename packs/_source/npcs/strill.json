@@ -1,0 +1,298 @@
+{
+  "_id": "sagaNd8825d1b8d1",
+  "name": "Strill",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 5,
+    "size": "small",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "clManual": 4,
+    "noConstitution": false,
+    "hp": {
+      "value": 39,
+      "max": 39,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 4,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Small Beast 5</p>"
+  },
+  "prototypeToken": {
+    "name": "Strill",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "14bd37e856fb7e4c",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 5,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "694e9f517c12e203",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e2c2e2a59c3052c2",
+      "name": "Skill Focus (Perception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "perception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d4",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +9 to hit, 1d4+8.</p>"
+      },
+      "_id": "06c8c2e8fe300d22",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "f4909f29b6629fc6",
+      "name": "Carrying Capacity",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Counts as Medium when working out how much it can carry.</p>"
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "fab30826448b49af",
+      "name": "Glide",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a move action it can glide: a Jump check made as if it had a running start. It has a +10 species bonus on Jump checks to find the distance it clears.</p>",
+        "modifiers": [
+          {
+            "target": "skill.jump",
+            "value": 10,
+            "formula": "",
+            "condition": "Glide: for the distance cleared",
+            "group": "",
+            "useSkill": "",
+            "type": "species"
+          },
+          {
+            "target": "skill.jump",
+            "value": 0,
+            "formula": "",
+            "condition": "Glide: as a move action, jumps as if with a running start",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "action": "move"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 45400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 4,
+        "hp": 39,
+        "threshold": 13,
+        "reflex": 14,
+        "fortitude": 13,
+        "will": 12,
+        "bab": 3,
+        "initiative": 4,
+        "skills": {
+          "perception": 13
+        }
+      }
+    }
+  }
+}

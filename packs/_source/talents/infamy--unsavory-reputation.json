@@ -1,0 +1,72 @@
+{
+  "_id": "sagaT169046d1598",
+  "name": "Unsavory Reputation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infamy",
+    "prerequisites": [
+      "Inspire Fear I",
+      "Inspire Fear II",
+      "Inspire Fear III",
+      "Notorious"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Shaken by {source}'s reputation.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Any opponent reduced to half hit points or fewer within 6 squares of you takes -2 on attack rolls and skill checks for the encounter. Mind-affecting fear.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

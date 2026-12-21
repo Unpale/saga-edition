@@ -1,0 +1,94 @@
+{
+  "_id": "sagaVf9dd7baac72",
+  "name": "Escape Pod",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 1,
+    "abilities": {
+      "str": {
+        "value": 31
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 10
+      }
+    },
+    "hp": {
+      "value": 40,
+      "max": 40,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 2,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 1
+    },
+    "maxVelocity": "250 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "untrained",
+    "passengers": 8,
+    "cargo": "",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Common",
+    "cost": "1,200",
+    "stations": [
+      {
+        "id": "d59b108c",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "Escape Pod",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 14100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 1,
+        "reflex": 10,
+        "flatFooted": 10,
+        "fortitude": 25,
+        "threshold": 35,
+        "hp": 40,
+        "initiative": -2,
+        "perception": 0,
+        "pilot": -2,
+        "mechanics": 0,
+        "useComputer": 0,
+        "grapple": 20,
+        "baseAttack": -5,
+        "weapons": {}
+      }
+    }
+  }
+}

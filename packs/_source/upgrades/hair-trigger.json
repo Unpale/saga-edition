@@ -1,0 +1,72 @@
+{
+  "_id": "sagaU8eab2ff3bbc",
+  "name": "Hair Trigger",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 1200,
+    "costText": "",
+    "availability": "Common",
+    "only": "Pistols, rifles, heavy weapons and exotic ranged weapons fired by a trigger",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "Hair Trigger: once per encounter, when using Rapid Shot, reroll the damage and keep the better result",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Once per encounter, when the wielder uses Rapid Shot with this weapon, the damage of that attack may be rerolled, keeping the better result.</p>",
+    "prefix": "Hair-Triggered",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [
+      "Pistols",
+      "Rifles",
+      "Heavy Weapons"
+    ],
+    "onlyExotic": true,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 38000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

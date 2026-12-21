@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT10292cafcbe",
+  "name": "Bayonet Master",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brawler",
+    "prerequisites": [
+      "Gun Club"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.clubEnd",
+        "value": 1,
+        "condition": "",
+        "weaponNames": [
+          "Bayonet",
+          "Vibrobayonet",
+          "Stun Bayonet"
+        ]
+      },
+      {
+        "target": "attack.melee",
+        "value": 10,
+        "condition": "",
+        "type": "dual weapon",
+        "when": [
+          "twoWeapons"
+        ],
+        "weaponNames": [
+          "Bayonet",
+          "Vibrobayonet",
+          "Stun Bayonet"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>During a full attack, a ranged weapon fitted with a bayonet or vibrobayonet counts as a double weapon: attack with the bayonet and club with the weapon, with no double-weapon penalties.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5001000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

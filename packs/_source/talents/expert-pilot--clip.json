@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT66d3afdd857",
+  "name": "Clip",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "clip"
+    ],
+    "description": "<p>When you ram, your vehicle counts as two sizes smaller for the collision damage it takes; the rammed vehicle takes damage for your real size.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5707000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTe8034980274",
+  "name": "Blind Spot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "pilot-blind-spot"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Adjacent to a target two or more sizes larger, make an opposed Pilot check as a swift action to move into its space and follow it, repeating the check each round. While there you get +2 on attacks against it and it takes -2 on attacks against you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "pilot-blind-spot"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5593000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

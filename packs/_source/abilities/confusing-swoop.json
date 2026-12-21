@@ -1,0 +1,41 @@
+{
+  "_id": "sagaAb7300c9a688",
+  "name": "Confusing Swoop",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>A creature it damages with a charge cannot make attacks of opportunity against it until the end of that creature's next turn.</p>",
+    "offerOnAttack": true,
+    "shortcut": "combat",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "when": [
+          "charge"
+        ],
+        "condition": "Confusing Swoop: if this deals damage, the target cannot make attacks of opportunity against you until the end of its next turn"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Confusing Swoop",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "text": "Cannot make attacks of opportunity against {source}."
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mykal"
+      ],
+      "plain": "Confusing Swoop",
+      "covers": [
+        "Confusing Swoop"
+      ]
+    }
+  }
+}

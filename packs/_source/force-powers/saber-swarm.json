@@ -1,0 +1,192 @@
+{
+  "_id": "sagaPa8d93f3078e",
+  "name": "Saber Swarm",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Ataru",
+    "target": "One enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Make two lightsaber melee attacks against the target, each at a -5 penalty.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Make two lightsaber melee attacks against the target, each at a -2 penalty.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Make two lightsaber melee attacks against the target, each at a -1 penalty.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Make two lightsaber melee attacks against the target with no additional penalty.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Ataru talent: the target takes -5 on all Use the Force checks made to stop these attacks with the Block talent or the Makashi Riposte form power. Force Point: move up to 2 squares before or after using this power without provoking attacks of opportunity.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 20: -5 on both attacks",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "-5 on each of the two Saber Swarm attacks.",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "attack.melee",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Saber Swarm"
+            ]
+          }
+        ],
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: -2 on both attacks",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "-2 on each of the two Saber Swarm attacks.",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "attack.melee",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Saber Swarm"
+            ]
+          }
+        ],
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: -1 on both attacks",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "-1 on each of the two Saber Swarm attacks.",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "attack.melee",
+            "value": -1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Saber Swarm"
+            ]
+          }
+        ],
+        "atResult": 30
+      },
+      {
+        "label": "Ataru talent: -5 to Block",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "-5 on Use the Force checks to stop the Saber Swarm attacks of {source} with Block or Makashi Riposte.",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "skill.useTheForce",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "onlyFor": [
+              "Block",
+              "Makashi Riposte"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "DC 35: no penalty",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 35
+      }
+    ],
+    "description": "<p>Lightsaber form power. You make two lightsaber melee attacks against the same enemy, both at a penalty that shrinks as the check rises.</p>",
+    "attacks": 2,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 80000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

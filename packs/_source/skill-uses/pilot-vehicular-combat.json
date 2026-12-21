@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK54f80d3321a",
+  "name": "Vehicular Combat",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-vehicular-combat",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per round.",
+    "success": "The weapon hit on the vehicle or starship you pilot is negated.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The weapon hit on the vehicle or starship you pilot is negated.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "attack",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "round",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [],
+    "answers": [
+      "vehicle"
+    ]
+  }
+}

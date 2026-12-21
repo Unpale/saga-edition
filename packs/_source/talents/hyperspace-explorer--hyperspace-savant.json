@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT82ba7802587",
+  "name": "Hyperspace Savant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Hyperspace Explorer",
+    "prerequisites": [],
+    "requirements": "Trained in Pilot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "hyperspacePilot"
+    ],
+    "description": "<p>While piloting a vehicle, use Pilot in place of Use Computer to astrogate or use sensors.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5424000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

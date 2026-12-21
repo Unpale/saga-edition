@@ -1,0 +1,44 @@
+{
+  "_id": "sagaL644269107f9",
+  "name": "Improved Sense Force",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Sense Force: Sense Force is a move action",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-the-force-sense-force",
+        "action": "move"
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The Sense Force use of Use the Force takes a move action instead of a full-round action.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

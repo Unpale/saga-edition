@@ -1,0 +1,27 @@
+{
+  "_id": "sagaMv29a4a44732",
+  "name": "Overwhelming Assault",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "attackPattern"
+    ],
+    "targets": "Self; you pick one other vehicle as the focus.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Choose one other vehicle. On your turn, before attacking, you can take a penalty of your choice on all vehicle weapon attack rolls until the start of your next turn and add twice that number to vehicle weapon damage rolls against the chosen vehicle (before multipliers). You can change the chosen vehicle as a swift action."
+      }
+    ],
+    "special": "You can end the pattern as a swift action; the maneuver stays spent.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You focus fire on one vehicle, trading accuracy on all your attacks for extra damage against it.</p>",
+    "does": "focus"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_id": "sagaEb50411e1a4c",
+  "name": "Holster (Concealed)",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Weapon and Armor Accessories",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.2,
+    "cost": 50,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": -5,
+        "condition": "to conceal the weapon carried in this holster",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "stealth-conceal-item"
+      },
+      {
+        "target": "attack.all",
+        "value": 0,
+        "condition": "Concealed holster: draw the concealed weapon as a move action instead of a standard action",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Keeps a weapon out of sight (shoulder, waistband, ankle, boot or wrist, depending on weapon size). You can draw the concealed weapon as a move action instead of a standard action, but take a -5 penalty on the Stealth check to conceal it.</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 867000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

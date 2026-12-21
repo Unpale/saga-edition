@@ -1,0 +1,18 @@
+import { pathToFileURL } from "node:url";
+import fs from "node:fs"; import path from "node:path";
+const sys = process.argv[2];
+const { collectModifiers } = await import(pathToFileURL(path.join(sys, "module/modifiers.mjs")));
+const { evalFormula } = await import(pathToFileURL(path.join(sys, "module/formula.mjs")));
+const load = n => JSON.parse(fs.readFileSync(path.join(sys, "packs/_source/feats", n + ".json"), "utf8"));
+const asItem = d => ({ name: d.name, type: d.type, system: { ...d.system, rules: new Set(d.system.rules) } });
+const data = { level: 7, halfLevel: 3, abilities: { wis: { mod: 2 }, str: { mod: 1 }, dex: { mod: 3 }, con: { mod: 0 }, int: { mod: 0 }, cha: { mod: 0 } } };
+const resolve = (item, f) => evalFormula(f, data);
+const sf = asItem(load("skill-focus")); sf.system.chosenSkill = "stealth";
+const sf0 = asItem(load("skill-focus"));
+const items = [load("toughness"), load("improved-defenses"), load("improved-damage-threshold"), load("extra-second-wind"), load("force-training")].map(asItem);
+const mods = collectModifiers([...items, sf, sf0], resolve);
+const t = mods.totals;
+const ok = (c, m) => { if (!c) { console.log("FAIL", m, JSON.stringify(t)); process.exitCode = 1; } };
+ok(t.hp === 7, "toughness 7"); ok(t["defense.reflex"] === 1 || t["defense.all"] === 1, "improved defenses");
+ok(t.threshold === 5, "threshold"); ok(t.secondWind === 1, "second wind"); ok(t.forcePowers === 3, "force training 3");
+console.log(process.exitCode ? "feat test failed" : "feat test passed", "| totals", JSON.stringify(t));

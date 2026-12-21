@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKb2ef0917de3",
+  "name": "Befuddle",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-befuddle",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Until your next turn you may move through the target's threatened area without provoking, but each threatened square costs 2 squares.",
+    "failure": "No effect.",
+    "tiers": [],
+    "description": "<p>Until your next turn you may move through the target's threatened area without provoking, but each threatened square costs 2 squares. No effect.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

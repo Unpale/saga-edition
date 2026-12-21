@@ -1,0 +1,88 @@
+{
+  "_id": "sagaLddc67433251",
+  "name": "Improved Force Slam",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Force Slam",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Force Slam: as a full-round action, Force Slam hits all targets within 2 squares of you; spend a Force Point for a 4-square radius burst",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Force Slam"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Full-round: everyone within 2 squares",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "optional": true,
+        "setAction": "fullRound",
+        "setArea": "around",
+        "setAreaRadius": 2,
+        "setAreaWho": ""
+      },
+      {
+        "label": "Full-round: everyone within 4 squares",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "optional": false,
+        "setAction": "fullRound",
+        "setArea": "around",
+        "setAreaRadius": 4,
+        "setAreaWho": ""
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>You may activate Force Slam as a full-round action to hit every target within a 2-square radius of your own square. Spending a Force Point widens this to a 4-square radius burst centred on your square.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 10000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "sagaTc862db0d685",
+  "name": "Fortified Body",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Adept",
+    "prerequisites": [
+      "Equilibrium"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You are immune to disease, poison and radiation.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "immune": [
+      "disease",
+      "poison",
+      "radiation"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1128000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

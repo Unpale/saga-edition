@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTa008444dd25",
+  "name": "Commanding Presence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mercenary",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Within 6 squares of {source}. Mind-affecting fear.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter as a swift action, opponents within 6 squares take -2 to Will Defense for the encounter. Mind-affecting fear. Persuasion becomes a class skill for you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5184000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

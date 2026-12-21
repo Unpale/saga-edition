@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK6f81f613bc9",
+  "name": "Entreat Beast",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-entreat-beast",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The small beast delivers an object, retrieves an object, or works a simple control within 30 squares.",
+    "failure": "The beast does not comply.",
+    "tiers": [],
+    "description": "<p>The small beast delivers an object, retrieves an object, or works a simple control within 30 squares. The beast does not comply.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

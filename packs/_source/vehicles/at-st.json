@@ -1,0 +1,164 @@
+{
+  "_id": "sagaVff75cbb497a",
+  "name": "AT-ST",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "huge",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 30
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "90 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "expert",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "2 days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not for sale",
+    "stations": [
+      {
+        "id": "88057ec1",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "97e8d6a7",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "AT-ST",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "9a68f58dd0ffbac7",
+      "name": "Blaster Cannons, Twin",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "88057ec1",
+        "damageType": "energy",
+        "damage": "4d10",
+        "multiplier": 2,
+        "range": "blasterCannon",
+        "emplacementPoints": 1,
+        "costBase": 3600,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5097fcc821d1365b",
+      "name": "Light Blaster Cannons, Twin",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "97e8d6a7",
+        "damageType": "energy",
+        "damage": "3d10",
+        "multiplier": 2,
+        "range": "blasterCannon",
+        "autofire": true,
+        "emplacementPoints": 1,
+        "costBase": 3600,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "32d34d7241353df8",
+      "name": "Grenade Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "97e8d6a7",
+        "damageType": "",
+        "damage": "4d6",
+        "range": "",
+        "rangesCharacter": "6/12/30/60",
+        "area": "burst",
+        "areaRadius": 2,
+        "ammoType": "Frag grenades",
+        "ammoCapacity": 12,
+        "ammoLeft": 12
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

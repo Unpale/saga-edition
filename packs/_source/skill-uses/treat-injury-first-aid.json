@@ -1,0 +1,105 @@
+{
+  "_id": "sagaK55c21bfba2f",
+  "name": "First Aid",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-first-aid",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [
+      "Medpac"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Using a Medical Kit (equipment bonus)",
+        "value": 2,
+        "to": "check",
+        "auto": "hasItem:Medical Kit"
+      },
+      {
+        "label": "Treating yourself",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The creature regains hit points equal to its character level, +1 per point by which the check exceeds the DC, and cannot receive First Aid again for 24 hours.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Tend an unconscious or wounded creature. On a success it regains hit points equal to its character level, plus 1 for every point by which the check exceeds the DC, and it cannot benefit from further First Aid for 24 hours. You can treat yourself at -5.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Hit points regained",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "@target.level + @margin",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      },
+      {
+        "label": "First Aid received",
+        "applies": "target",
+        "duration": "day",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": true
+      }
+    ],
+    "consumes": [
+      "Medpac"
+    ]
+  }
+}

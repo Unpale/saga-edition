@@ -1,0 +1,66 @@
+{
+  "_id": "sagaF9a97c34b689",
+  "name": "Impetuous Move",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Constitution 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "secondWind",
+        "value": 0,
+        "condition": "if you take the movement, regain only half the hit points",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "regain only half the hit points",
+        "trigger": "secondWind",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you catch a second wind, you may regain only half the normal hit points to immediately move up to half your speed without provoking attacks of opportunity.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 294000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

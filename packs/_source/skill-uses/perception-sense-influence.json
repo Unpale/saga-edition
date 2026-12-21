@@ -1,0 +1,32 @@
+{
+  "_id": "sagaKe2caeafa520",
+  "name": "Sense Influence",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-sense-influence",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "As a swift action you may try again to see or hear something you failed, or believe you failed, to notice.",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Determine whether someone is under the influence of a mind-affecting Force power or another method of coercion, when the effect is not obvious.</p>",
+    "common": true
+  }
+}

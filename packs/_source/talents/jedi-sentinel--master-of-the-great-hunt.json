@@ -1,0 +1,87 @@
+{
+  "_id": "sagaT34621e66c48",
+  "name": "Master of the Great Hunt",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 1,
+        "condition": "target is a beast",
+        "group": "",
+        "useSkill": "",
+        "type": "force",
+        "when": [
+          "targetDarkSide"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "target is a beast",
+        "group": "Lightsabers",
+        "useSkill": "",
+        "when": [
+          "targetDarkSide"
+        ],
+        "action": "",
+        "confirm": true,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Against a beast with a Dark Side Score of 1 or more, gain +1 Force bonus on attack rolls and +1 die of damage on lightsaber attacks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5265000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,527 @@
+<div class="saga-item">
+
+  <header class="saga-header">
+    <img class="portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <div class="identity">
+      <h1 class="name-shown">{{item.name}}</h1>
+      <input class="name" type="text" name="name" value="{{item.name}}">
+      <span class="item-type">{{localize typeLabel}}</span>
+      {{#if gear}}
+      <div class="gear-names">
+        <input class="nickname" type="text" name="system.nickname" value="{{gear.nickname}}" placeholder="{{localize 'SAGA.Workshop.nicknameHint'}}" data-tooltip="{{localize 'SAGA.Workshop.nickname'}}">
+        {{#if (ne gear.built gear.base)}}<span class="built" data-tooltip="{{localize 'SAGA.Workshop.builtName'}}">{{gear.built}}</span>{{/if}}
+      </div>
+      {{/if}}
+    </div>
+    {{#if gear}}<button type="button" class="wrench" data-action="openWorkshop" data-tooltip="{{localize (ifThen gear.owned 'SAGA.Workshop.open' 'SAGA.Workshop.needsOwner')}}"><i class="fa-solid fa-wrench" inert></i></button>{{/if}}
+    {{#if isHazard}}<button type="button" class="wrench" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}"><i class="fa-solid fa-triangle-exclamation" inert></i></button>{{/if}}
+    {{#if canEdit}}<button type="button" class="cog" data-action="toggleEdit" data-tooltip="{{localize 'SAGA.Sheet.editTip'}}"><i class="fa-solid fa-gear" inert></i></button>{{/if}}
+    {{#if item.system.action}}<span class="header-action">{{{sagaAction item.system.action item.system.actionTimes}}}</span>{{/if}}
+  </header>
+
+  <div class="pane view" data-pane-body="view">
+    {{#if display.tiles.length}}
+    <div class="tiles">{{#each display.tiles}}<div class="tile"><span class="l">{{label}}</span><span class="v">{{value}}</span>{{#if sub}}<small>{{sub}}</small>{{/if}}</div>{{/each}}</div>
+    {{/if}}
+    {{#if modes}}<div class="mode-bay"><span class="l">{{localize "SAGA.Mode.title"}}</span>{{{sagaModes modes}}}<small>{{localize "SAGA.Area.switchMode"}}</small></div>{{/if}}
+    {{#if ammo}}
+    <div class="ammo-bay">
+      <div class="saga-ammo{{#if ammo.empty}} empty{{else}}{{#if ammo.low}} low{{/if}}{{/if}}">
+        <i class="fa-solid fa-car-battery" inert></i><span class="kind">{{ammo.type}}</span>
+        {{#if ammo.counted}}<span class="bar"><i style="width:{{ammo.pct}}%"></i></span><span class="num">{{ammo.left}} / {{ammo.capacity}}</span>{{else}}<span class="note">{{ammo.note}}</span>{{/if}}
+        <span class="spare">{{ammo.spareLabel}}</span>
+      </div>
+      {{#if owned}}<button type="button" data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Ammo.reloadTip'}}"><i class="fa-solid fa-rotate" inert></i> {{localize "SAGA.Ammo.reload"}}{{#if ammo.action}} {{{sagaAction ammo.action}}}{{/if}}</button>{{/if}}
+    </div>
+    {{/if}}
+    {{#if display.chips.length}}<p class="chips">{{#each display.chips}}<span>{{this}}</span>{{/each}}</p>{{/if}}
+    {{#if display.fitted.length}}<p class="chips fitted"><i class="fa-solid fa-wrench" inert></i>{{#each display.fitted}}<span>{{this}}</span>{{/each}}</p>{{/if}}
+    {{#if description.value}}<div class="prose">{{{description.enriched}}}</div>{{/if}}
+    {{#if display.facts.length}}
+    <dl class="facts">{{#each display.facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
+    {{/if}}
+    {{#if history}}
+    <section class="history"><h3><i class="fa-solid fa-clock-rotate-left" inert></i> {{localize "SAGA.History.title"}}</h3>
+      {{#if history.length}}<ol>{{#each history}}<li><time>{{on}}</time><span class="what">{{text}}{{#if who}} <small>{{who}}</small>{{/if}}</span>{{#if @root.canEdit}}<a data-action="deleteHistory" data-index="{{index}}" data-tooltip="{{localize 'SAGA.History.strike'}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}</li>{{/each}}</ol>
+      {{else}}<p class="hint">{{localize "SAGA.History.none"}}</p>{{/if}}
+      {{#if canEdit}}<div class="add"><input type="text" data-history-note placeholder="{{localize 'SAGA.History.noteHint'}}"><button type="button" data-action="addHistory"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.History.add"}}</button></div>{{/if}}
+    </section>
+    {{/if}}
+    {{#if automation.length}}
+    <section class="does"><h3>{{localize "SAGA.Sheet.does"}}</h3><ul>{{#each automation}}<li>{{this}}</li>{{/each}}</ul></section>
+    {{/if}}
+  </div>
+
+  <nav class="saga-panes" hidden>
+    <a data-action="showPane" data-pane="fields"><i class="fa-solid fa-sliders" inert></i> {{localize "SAGA.Sheet.pane.fields"}}</a>
+    <a data-action="showPane" data-pane="notes"><i class="fa-solid fa-align-left" inert></i> {{localize "SAGA.Sheet.pane.notes"}}</a>
+    {{#if isGM}}<a data-action="showPane" data-pane="rules" data-tooltip="{{localize 'SAGA.Sheet.rulesTip'}}"><i class="fa-solid fa-gears" inert></i> {{localize "SAGA.Sheet.pane.rules"}}</a>{{/if}}
+  </nav>
+
+  <div class="pane" data-pane-body="fields" hidden>
+  {{#if variants.length}}
+  <div class="form-group">
+    <label>{{localize "SAGA.Species.variant"}}</label>
+    <div class="form-fields"><select name="system.variant">
+      <option value="">{{localize "SAGA.Species.variantNone"}}</option>
+      {{#each variants}}<option value="{{label}}" {{#if selected}}selected{{/if}}>{{text}}</option>{{/each}}
+    </select></div>
+  </div>
+  {{/if}}
+
+  {{#each sections}}
+  <section class="field-card" data-section="{{key}}">
+    <h3>{{localize label}}</h3>
+    <div class="field-grid">
+      {{#each fields}}{{formGroup field name=name value=value localize=true}}{{/each}}
+    </div>
+  </section>
+  {{/each}}
+  {{#if isHazard}}
+  <section class="field-card alters" data-section="hazardSkills">
+    <div class="editor-head"><h3>{{localize "SAGA.Hazard.skillsTitle"}}</h3>
+      {{#if canHazard}}<a class="editor-add" data-action="addRow" data-list="skills"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Hazard.skillAdd"}}</a>{{/if}}</div>
+    {{#each hazardRows}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Hazard.skillWhich"}}</span><select data-path="{{path}}.skill">{{selectOptions @root.hazardSkills selected=s.skill}}</select></label>
+      <label><span>DC</span><input type="number" min="0" data-path="{{path}}.dc" data-dtype="Number" value="{{s.dc}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.ends" data-dtype="Boolean" {{checked s.ends}}><span>{{localize "SAGA.Hazard.skillEnds"}}</span></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="skills" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Hazard.skillText"}}</span><input type="text" data-path="{{path}}.text" value="{{s.text}}"></label>
+      <label class="grow"><span>{{localize "SAGA.Hazard.skillRequires"}}</span><input type="text" data-path="{{path}}.requires" value="{{s.requires}}"></label>
+    </div></div>
+    {{/each}}
+  </section>
+  {{/if}}
+  {{#if alterFields}}
+  <section class="field-card alters" data-section="alters">
+    <div class="editor-head"><h3>{{localize "SAGA.Upgrade.alter.title"}}</h3>
+      {{#if canAlter}}<a class="editor-add" data-action="addRow" data-list="alters"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Upgrade.alter.add"}}</a>{{/if}}</div>
+    {{#each alterRows}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Upgrade.alter.what"}}</span><select data-path="{{path}}.field">{{selectOptions @root.alterFields selected=a.field}}</select></label>
+      <label class="grow"><span>{{localize "SAGA.Upgrade.alter.howLabel"}}</span><select data-path="{{path}}.how">{{selectOptions @root.alterHows selected=a.how}}</select></label>
+      <label><span>{{localize "SAGA.Upgrade.alter.by"}}</span><input type="text" data-path="{{path}}.value" value="{{a.value}}" placeholder="2"></label>
+      <label><span>{{localize "SAGA.Upgrade.alter.onLabel"}}</span><select data-path="{{path}}.on">{{selectOptions @root.alterOns selected=a.on}}</select></label>
+      <label><span>{{localize "SAGA.Upgrade.alter.cap"}}</span><input type="number" min="0" data-path="{{path}}.cap" data-dtype="Number" value="{{a.cap}}"></label>
+      <label><span>{{localize "SAGA.Upgrade.alter.form"}}</span><input type="text" data-path="{{path}}.form" value="{{a.form}}" placeholder="Mounted"></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="alters" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div></div>
+    {{/each}}
+  </section>
+  {{/if}}
+  {{#if (ne goodsText null)}}
+  <div class="form-group stacked"><label>{{localize "SAGA.Class.goods"}}</label>
+    <textarea rows="2" data-path="system.goods" data-dtype="Goods" placeholder="{{localize 'SAGA.Class.goodsHint'}}">{{goodsText}}</textarea></div>
+  {{/if}}
+  {{#if (ne featuresText null)}}
+  <div class="form-group stacked"><label>{{localize "SAGA.Class.features"}}</label>
+    <textarea rows="6" data-path="system.features" data-dtype="Features" placeholder="{{localize 'SAGA.Class.featuresHint'}}">{{featuresText}}</textarea></div>
+  {{/if}}
+  {{#if useRows}}
+  <div class="form-group stacked"><label>{{localize "SAGA.SkillUse.dcs"}}</label>
+    <textarea rows="4" data-path="system.dcs" data-dtype="Rows" data-rows="dcs" placeholder="{{localize 'SAGA.SkillUse.dcsHint'}}">{{useRows.dcs}}</textarea></div>
+  <div class="form-group stacked"><label>{{localize "SAGA.SkillUse.adjust"}}</label>
+    <textarea rows="4" data-path="system.adjust" data-dtype="Rows" data-rows="adjust" placeholder="{{localize 'SAGA.SkillUse.adjustHint'}}">{{useRows.adjust}}</textarea></div>
+  {{/if}}
+  {{#if (ne tiersText null)}}
+  <div class="form-group stacked"><label>{{localize tiersLabel}}</label>
+    <textarea rows="5" data-path="system.tiers" data-dtype="Tiers" placeholder="{{localize tiersHint}}">{{tiersText}}</textarea></div>
+  {{/if}}
+
+  </div>
+
+  <div class="pane" data-pane-body="rules" hidden>
+  {{#if weaponForms}}
+  <section class="saga-editor">
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Edit.forms"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="forms"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addForm"}}</a>
+    </div>
+    {{#each formRows}}
+    <div class="mod-row">
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.formLabel"}}</span><input type="text" data-path="{{path}}.label" value="{{form.label}}" placeholder="Whip, Extended blade ..."></label>
+        <label><span>{{localize "SAGA.Edit.formAttack"}}</span><input type="number" step="1" data-path="{{path}}.attack" data-dtype="Number" value="{{form.attack}}"></label>
+        <a class="mod-delete" data-action="deleteRow" data-list="forms" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+      </div>
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Item.Damage"}}</span><input type="text" data-path="{{path}}.damage" value="{{form.damage}}" placeholder="2d8"></label>
+        <label><span>{{localize "SAGA.Edit.formDamage2"}}</span><input type="text" data-path="{{path}}.damage2" value="{{form.damage2}}"></label>
+        <label class="grow"><span>{{localize "SAGA.Item.DamageType"}}</span><select data-path="{{path}}.damageType">{{selectOptions @root.formChoices.types selected=form.damageType}}</select></label>
+        <label class="grow"><span>{{localize "SAGA.Item.DamageTypeAlt"}}</span><select data-path="{{path}}.damageTypeAlt">{{selectOptions @root.formChoices.types selected=form.damageTypeAlt}}</select></label>
+        <label class="grow"><span>{{localize "SAGA.Item.DamageTypeMode"}}</span><select data-path="{{path}}.damageTypeMode">{{selectOptions @root.formChoices.modes selected=form.damageTypeMode}}</select></label>
+      </div>
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Item.Ranged"}}</span><select data-path="{{path}}.ranged">{{selectOptions @root.formChoices.yesNo selected=form.ranged}}</select></label>
+        <label><span>{{localize "SAGA.Item.Thrown"}}</span><select data-path="{{path}}.thrown">{{selectOptions @root.formChoices.yesNo selected=form.thrown}}</select></label>
+        <label><span>{{localize "SAGA.Item.Reach"}}</span><input type="number" min="0" step="1" data-path="{{path}}.reach" data-dtype="NumberOrNone" value="{{form.reach}}"></label>
+        <label class="grow"><span>{{localize "SAGA.Item.Range"}}</span><select data-path="{{path}}.range">{{selectOptions @root.formChoices.ranges selected=form.range}}</select></label>
+        <label><span>{{localize "SAGA.Edit.formRanges"}}</span><input type="text" data-path="{{path}}.ranges" value="{{form.ranges}}" placeholder="6/8/10/12"></label>
+      </div>
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Item.Area"}}</span><select data-path="{{path}}.area">{{selectOptions @root.formChoices.areas selected=form.area}}</select></label>
+        <label><span>{{localize "SAGA.Edit.formRadius"}}</span><input type="number" min="1" step="1" data-path="{{path}}.areaRadius" data-dtype="NumberOrNone" value="{{form.areaRadius}}"></label>
+        <label><span>{{localize "SAGA.Area.single"}}</span><select data-path="{{path}}.single">{{selectOptions @root.formChoices.yesNo selected=form.single}}</select></label>
+        <label><span>{{localize "SAGA.Area.autofire"}}</span><select data-path="{{path}}.autofire">{{selectOptions @root.formChoices.yesNo selected=form.autofire}}</select></label>
+        <label class="grow"><span>{{localize "SAGA.Item.Stun"}}</span><select data-path="{{path}}.stun">{{selectOptions @root.formChoices.stuns selected=form.stun}}</select></label>
+        <label><span>{{localize "SAGA.Edit.formStunDamage"}}</span><input type="text" data-path="{{path}}.stunDamage" value="{{form.stunDamage}}"></label>
+      </div>
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.formNote"}}</span><input type="text" data-path="{{path}}.note" value="{{form.note}}"></label>
+        <label><span>{{localize "SAGA.Item.WeaponGroup"}}</span><input type="text" data-path="{{path}}.group" value="{{form.group}}"></label>
+      </div>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if speciesLists}}
+  <section class="saga-editor">
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Edit.variants"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="variants"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addVariant"}}</a>
+    </div>
+    {{#each variantRows}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Edit.variantLabel"}}</span>
+        <input type="text" data-path="{{path}}.label" value="{{v.label}}" placeholder="Male, +2 Strength ..."></label>
+      {{#each abilities}}
+      <label><span>{{localize abbr}}</span>
+        <input type="number" step="1" data-path="{{../path}}.abilities.{{key}}" data-dtype="Number" value="{{value}}"></label>
+      {{/each}}
+      <label><span>{{localize "SAGA.Species.size"}}</span>
+        <select data-path="{{path}}.size">{{selectOptions @root.variantSizes selected=v.size}}</select></label>
+      <label><span>{{localize "SAGA.Species.speed"}}</span>
+        <input type="number" step="1" min="0" data-path="{{path}}.speed" data-dtype="Number" value="{{v.speed}}"></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="variants" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div></div>
+    {{/each}}
+
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Edit.conditionalFeats"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="conditionalFeats"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addConditionalFeat"}}</a>
+    </div>
+    {{#each conditionalRows}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Edit.featName"}}</span>
+        <input type="text" data-path="{{path}}.feat" value="{{c.feat}}" placeholder="Skill Focus (Stealth)"></label>
+      <label class="grow"><span>{{localize "SAGA.Edit.whileTrained"}}</span>
+        <select data-path="{{path}}.skill">{{selectOptions @root.skillChoices selected=c.skill}}</select></label>
+      <label class="grow"><span>{{localize "SAGA.Edit.whileFeat"}}</span>
+        <input type="text" data-path="{{path}}.needsFeat" value="{{c.needsFeat}}" placeholder="Point-Blank Shot"></label>
+      <label><span>{{localize "SAGA.Edit.whileAbility"}}</span>
+        <select data-path="{{path}}.ability">{{selectOptions @root.abilityChoices selected=c.ability}}</select></label>
+      <label><span>{{localize "SAGA.Edit.atLeast"}}</span>
+        <input type="number" step="1" min="0" data-path="{{path}}.atLeast" data-dtype="Number" value="{{c.atLeast}}"></label>
+      <label><span>{{localize "SAGA.Edit.whileBab"}}</span>
+        <input type="number" step="1" min="0" data-path="{{path}}.bab" data-dtype="Number" value="{{c.bab}}"></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="conditionalFeats" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div></div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if orderLists}}
+  <section class="saga-editor">
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Follower.orders"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="orders"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Follower.addOrder"}}</a>
+    </div>
+    {{#each orderRows}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Edit.variantLabel"}}</span><input type="text" data-path="{{path}}.label" value="{{o.label}}"></label>
+      <label><span>{{localize "SAGA.Item.Action"}}</span><select data-path="{{path}}.action">{{selectOptions @root.orderChoices.actions selected=o.action}}</select></label>
+      <label><span>{{localize "SAGA.Follower.field.who"}}</span><select data-path="{{path}}.who">{{selectOptions @root.orderChoices.who selected=o.who}}</select></label>
+      <label><span>{{localize "SAGA.Follower.field.does"}}</span><select data-path="{{path}}.does">{{selectOptions @root.orderChoices.does selected=o.does}}</select></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="orders" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div><div class="mod-line">
+      <label><span>{{localize "SAGA.Follower.field.attack"}}</span><input type="number" data-path="{{path}}.attack" data-dtype="Number" value="{{o.attack}}"></label>
+      <label><span>{{localize "SAGA.Follower.field.squares"}}</span><input type="number" data-path="{{path}}.squares" data-dtype="Number" value="{{o.squares}}"></label>
+      <label><span>{{localize "SAGA.Follower.field.skill"}}</span><select data-path="{{path}}.skill">{{selectOptions @root.orderChoices.skills selected=o.skill}}</select></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.ranged" data-dtype="Boolean" {{checked o.ranged}}><span>{{localize "SAGA.Follower.field.ranged"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.moves" data-dtype="Boolean" {{checked o.moves}}><span>{{localize "SAGA.Follower.field.moves"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.leaderToo" data-dtype="Boolean" {{checked o.leaderToo}}><span>{{localize "SAGA.Follower.field.leaderToo"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.chain" data-dtype="Boolean" {{checked o.chain}}><span>{{localize "SAGA.Follower.field.chain"}}</span></label>
+    </div></div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if editable}}
+  <section class="saga-editor">
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Edit.modifiers"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="modifiers"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addModifier"}}</a>
+    </div>
+    {{#each modifierRows}}{{> saga.modifierRow this}}{{/each}}
+
+    {{#if hasEffects}}
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Edit.effects"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="effects"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addEffect"}}</a>
+    </div>
+    {{/if}}
+    {{#each effectRows}}
+    <div class="effect-row">
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.effectLabel"}}</span>
+          <input type="text" data-path="{{path}}.label" value="{{e.label}}" placeholder="{{localize 'SAGA.Effect.use'}}"></label>
+        <label><span>{{localize "SAGA.Edit.action"}}</span>
+          <select data-path="{{path}}.action">{{selectOptions @root.choices.actions selected=e.action}}</select></label>
+        <label><span>{{localize "SAGA.Edit.applies"}}</span>
+          <select data-path="{{path}}.applies">{{selectOptions @root.choices.applies selected=e.applies}}</select></label>
+        <label><span>{{localize "SAGA.Edit.duration"}}</span>
+          <select data-path="{{path}}.duration">{{selectOptions @root.choices.durations selected=e.duration}}</select></label>
+        {{#if @root.isDestiny}}<label><span>{{localize "SAGA.Destiny.role"}}</span>
+          <select data-path="{{path}}.role">{{selectOptions @root.choices.roles selected=e.role}}</select></label>{{/if}}
+        <a class="mod-delete" data-action="deleteRow" data-list="effects" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+      </div>
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.effectText"}}</span>
+          <input type="text" data-path="{{path}}.text" value="{{e.text}}"></label>
+      </div>
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Edit.statuses"}}</span>
+          <input type="text" data-path="{{path}}.statuses" data-dtype="List" value="{{statusesText}}" placeholder="flatFooted, blind"></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.prone" data-dtype="Boolean" {{checked e.prone}}><span>{{localize "SAGA.Edit.prone"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.persistent" data-dtype="Boolean" {{checked e.persistent}}><span>{{localize "SAGA.Edit.persistentSteps"}}</span></label>
+        <label><span>{{localize "SAGA.Edit.userDamage"}}</span>
+          <input type="text" data-path="{{path}}.userDamage" value="{{e.userDamage}}" placeholder="floor(@healed / 2)"></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.isCost" data-dtype="Boolean" {{checked e.isCost}}><span>{{localize "SAGA.Edit.isCost"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.waivesCost" data-dtype="Boolean" {{checked e.waivesCost}}><span>{{localize "SAGA.Edit.waivesCost"}}</span></label>
+        <label><span>{{localize "SAGA.Edit.shieldRating"}}</span>
+          <input type="number" min="0" step="5" data-path="{{path}}.shieldRating" data-dtype="Number" value="{{e.shieldRating}}"></label>
+        <label><span>{{localize "SAGA.Edit.nextDamage"}}</span>
+          <select data-path="{{path}}.nextDamage">{{selectOptions @root.choices.nextDamage selected=e.nextDamage}}</select></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.afterHits" data-dtype="Boolean" {{checked e.afterHits}}><span>{{localize "SAGA.Edit.afterHits"}}</span></label>
+      </div>
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Edit.removes"}}</span>
+          <input type="text" data-path="{{path}}.removes" data-dtype="List" value="{{removesText}}" placeholder="prone, shutDown"></label>
+        <label><span>{{localize "SAGA.Edit.endsHazards"}}</span>
+          <input type="text" data-path="{{path}}.endsHazards" data-dtype="List" value="{{endsHazardsText}}" placeholder="poison, disease"></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.clearsPersistent" data-dtype="Boolean" {{checked e.clearsPersistent}}><span>{{localize "SAGA.Edit.clearsPersistent"}}</span></label>
+        <label><span>{{localize "SAGA.Edit.onlyKind"}}</span>
+          <select data-path="{{path}}.onlyKind">{{selectOptions @root.choices.onlyKind selected=e.onlyKind}}</select></label>
+      </div>
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Edit.uses"}}</span>
+          <input type="text" data-path="{{path}}.uses" value="{{e.uses}}" placeholder="floor(@classLevel / 2)"></label>
+        <label><span>{{localize "SAGA.Edit.usesPer"}}</span>
+          <select data-path="{{path}}.usesPer">{{selectOptions @root.choices.usesPer selected=e.usesPer}}</select></label>
+        <label><span>{{localize "SAGA.Edit.usesKey"}}</span>
+          <input type="text" data-path="{{path}}.usesKey" value="{{e.usesKey}}"></label>
+      </div>
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.trigger"}}</span>
+          <select data-path="{{path}}.trigger">{{selectOptions @root.choices.effectTriggers selected=e.trigger}}</select></label>
+        <label><span>{{localize "SAGA.Edit.grants"}}</span>
+          <select data-path="{{path}}.grants">{{selectOptions @root.choices.grants selected=e.grants}}</select></label>
+        <label><span>{{localize "SAGA.Edit.regains"}}</span>
+          <select data-path="{{path}}.regains">{{selectOptions @root.choices.regains selected=e.regains}}</select></label>
+        {{#if e.regains}}<label><span>{{localize "SAGA.Edit.regainsOnly"}}</span>
+          <input type="text" data-path="{{path}}.regainsOnly" value="{{e.regainsOnly}}" placeholder="lightsaber form"></label>{{/if}}
+        <label><span>{{localize "SAGA.Edit.pushes"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.pushes" data-dtype="Number" value="{{e.pushes}}"></label>
+      </div>
+      {{#if e.grants}}<div class="mod-line">
+        <label><span>{{localize "SAGA.Edit.grantTo"}}</span><select data-path="{{path}}.grantTo">{{selectOptions @root.choices.grantTo selected=e.grantTo}}</select></label></div>{{/if}}
+      <details class="mod-tied"{{#if extraSet}} open{{/if}}>
+        <summary>{{localize "SAGA.Edit.rarer"}}</summary>
+        <div class="mod-line">{{#each extraFields}}{{#if check}}<label class="check"><input type="checkbox" data-path="{{path}}" data-dtype="Boolean" {{checked value}}><span>{{label}}</span></label>{{else}}<label><span>{{label}}</span><input type="{{#if number}}number{{else}}text{{/if}}" data-path="{{path}}"{{#if number}} step="1" data-dtype="Number"{{/if}}{{#if list}} data-dtype="List"{{/if}} value="{{value}}" placeholder="{{place}}"></label>{{/if}}{{/each}}</div>
+      </details>
+      <details class="mod-tied"{{#if moreSet}} open{{/if}}>
+        <summary>{{localize "SAGA.Edit.more"}}</summary>
+        <div class="mod-line">
+          <label><span>{{localize "SAGA.Edit.within"}} </span><input type="number" min="0" step="1" data-path="{{path}}.within" data-dtype="Number" value="{{e.within}}"></label>
+          <label><span>{{localize "SAGA.Edit.stackTo"}}</span><input type="number" min="0" step="1" data-path="{{path}}.stackTo" data-dtype="Number" value="{{e.stackTo}}"></label>
+          <label><span>{{localize "SAGA.Edit.turnDamage"}}</span><input type="text" data-path="{{path}}.turnDamage" value="{{e.turnDamage}}" placeholder="2d6"></label>
+          <label><span>{{localize "SAGA.Edit.turnHeal"}}</span><input type="text" data-path="{{path}}.turnHeal" value="{{e.turnHeal}}" placeholder="5"></label>
+          <label><span>{{localize "SAGA.Edit.turnWhen"}}</span><select data-path="{{path}}.turnWhen">{{selectOptions @root.choices.turnWhen selected=e.turnWhen}}</select></label>
+          <label><span>{{localize "SAGA.Edit.losesAction"}}</span><select data-path="{{path}}.losesAction">{{selectOptions @root.choices.someAction selected=e.losesAction}}</select></label>
+          <div class="blocks-actions"><span>{{localize "SAGA.Edit.blocksActions"}}</span>{{#each blockable}}<label class="check"><input type="checkbox" data-path="{{../path}}.blocksActions" data-dtype="Member" data-member="{{key}}" {{checked on}}><span>{{label}}</span></label>{{/each}}</div>
+          <label><span>{{localize "SAGA.Edit.givesAction"}}</span><select data-path="{{path}}.givesAction">{{selectOptions @root.choices.someAction selected=e.givesAction}}</select></label>
+          <label><span>{{localize "SAGA.Edit.restoresShield"}}</span><input type="number" min="0" step="1" data-path="{{path}}.restoresShield" data-dtype="Number" value="{{e.restoresShield}}"></label>
+          <label><span>{{localize "SAGA.Edit.makesRough"}}</span><input type="number" min="0" step="1" data-path="{{path}}.makesRough" data-dtype="Number" value="{{e.makesRough}}"></label>
+          <label class="check"><input type="checkbox" data-path="{{path}}.swaps" data-dtype="Boolean" {{checked e.swaps}}><span>{{localize "SAGA.Edit.swaps"}}</span></label>
+          <label><span>{{localize "SAGA.Edit.grantUse"}}</span><select data-path="{{path}}.grantUse">{{selectOptions @root.choices.skillUses selected=e.grantUse}}</select></label>
+          <label><span>{{localize "SAGA.Edit.checkSkill"}}</span><select data-path="{{path}}.checkSkill">{{selectOptions @root.choices.skills selected=e.checkSkill}}</select></label>
+          {{#if e.checkSkill}}<label><span>{{localize "SAGA.Edit.checkDc"}}</span><input type="text" data-path="{{path}}.checkDc" value="{{e.checkDc}}"></label>{{/if}}
+          <label><span>{{localize "SAGA.Edit.addsToRoll"}}</span><input type="text" data-path="{{path}}.addsToRoll" value="{{e.addsToRoll}}"></label>
+          <label class="check"><input type="checkbox" data-path="{{path}}.negates" data-dtype="Boolean" {{checked e.negates}}><span>{{localize "SAGA.Edit.negates"}}</span></label>
+          <label class="check"><input type="checkbox" data-path="{{path}}.freePoint" data-dtype="Boolean" {{checked e.freePoint}}><span>{{localize "SAGA.Edit.freePoint"}}</span></label>
+          <label><span>{{localize "SAGA.Edit.areaFrom"}}</span><input type="number" min="0" step="1" data-path="{{path}}.areaFrom" data-dtype="Number" value="{{e.areaFrom}}"></label>
+          <label><span>{{localize "SAGA.Edit.lendsPower"}}</span><select data-path="{{path}}.lendsPower">{{selectOptions @root.choices.lendsPower selected=e.lendsPower}}</select></label>
+          <label class="grow"><span>{{localize "SAGA.Edit.powerFor"}}</span><input type="text" data-path="{{path}}.powerFor" data-dtype="List" value="{{powerForText}}" placeholder="Vital Transfer, telekinetic, *"></label>
+        </div>
+        <p class="editor-hint">{{localize "SAGA.Edit.answers"}}</p>
+        <div class="mod-line">
+          <label><span>{{localize "SAGA.Edit.cutBy"}}</span><input type="text" data-path="{{path}}.cutBy" value="{{e.cutBy}}" placeholder="@defenses.fortitude"></label>
+          <label><span>{{localize "SAGA.Edit.cutTimes"}}</span><input type="number" min="0" step="0.5" data-path="{{path}}.cutTimes" data-dtype="Number" data-nullable value="{{e.cutTimes}}"></label>
+          <label><span>{{localize "SAGA.Edit.addsTaken"}}</span><input type="text" data-path="{{path}}.addsTaken" value="{{e.addsTaken}}" placeholder="10"></label>
+          <label><span>{{localize "SAGA.Edit.raiseThreshold"}}</span><input type="text" data-path="{{path}}.raiseThreshold" value="{{e.raiseThreshold}}" placeholder="@classLevel"></label>
+          <label><span>{{localize "SAGA.Edit.leavesAt"}}</span><input type="number" min="0" step="1" data-path="{{path}}.leavesAt" data-dtype="Number" value="{{e.leavesAt}}"></label>
+          <label><span>{{localize "SAGA.Edit.takesFor"}}</span><select data-path="{{path}}.takesFor">{{selectOptions @root.choices.takesFor selected=e.takesFor}}</select></label>
+          <label class="check"><input type="checkbox" data-path="{{path}}.noSteps" data-dtype="Boolean" {{checked e.noSteps}}><span>{{localize "SAGA.Edit.noSteps"}}</span></label>
+          <label class="check"><input type="checkbox" data-path="{{path}}.asStun" data-dtype="Boolean" {{checked e.asStun}}><span>{{localize "SAGA.Edit.asStun"}}</span></label>
+        </div>
+      </details>
+      {{#if (eq e.grants "move")}}
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.grantSquares"}}</span>
+          <input type="text" data-path="{{path}}.grantSquares" value="{{e.grantSquares}}" placeholder="@speed, floor(@speed / 2), 2"></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.grantSafe" data-dtype="Boolean" {{checked e.grantSafe}}><span>{{localize "SAGA.Edit.grantSafe"}}</span></label>
+      </div>
+      {{/if}}
+      {{#if e.trigger}}
+      <details class="mod-tied" open>
+        <summary>{{localize "SAGA.Edit.triggerWhen"}}</summary>
+        <div class="mod-line">
+          <label class="check"><input type="checkbox" data-path="{{path}}.asks" data-dtype="Boolean" {{checked e.asks}}><span>{{localize "SAGA.Edit.asks"}}</span></label>
+          <label><span>{{localize "SAGA.Edit.group"}}</span><input type="text" data-path="{{path}}.triggerGroup" value="{{e.triggerGroup}}" placeholder="@chosen"></label>
+          <label><span>{{localize "SAGA.Edit.triggerSize"}}</span><input type="number" step="1" data-path="{{path}}.triggerSize" data-dtype="Number" data-nullable value="{{e.triggerSize}}"></label>
+          <label><span>{{localize "SAGA.Edit.triggerNear"}}</span><input type="number" min="0" step="1" data-path="{{path}}.triggerNear" data-dtype="Number" value="{{e.triggerNear}}"></label>
+          <label class="grow"><span>{{localize "SAGA.Edit.triggerTags"}}</span><input type="text" data-path="{{path}}.triggerTags" data-dtype="List" value="{{triggerTagsText}}" placeholder="persuasion-change-attitude, darkSide"></label>
+          <label><span>{{localize "SAGA.Edit.triggerVersus"}}</span><select data-path="{{path}}.triggerVersus">{{selectOptions @root.choices.versusDefense selected=e.triggerVersus}}</select></label>
+          <label><span>{{localize "SAGA.Edit.triggerDefense"}}</span><select data-path="{{path}}.triggerDefense">{{selectOptions @root.choices.triggerDefense selected=e.triggerDefense}}</select></label>
+        </div>
+        <div class="mod-line bypass">{{#each whenList}}<label class="check"><input type="checkbox" data-path="{{../path}}.triggerWhen" data-dtype="Member" data-member="{{key}}" {{checked on}}><span>{{label}}</span></label>{{/each}}</div>
+        <p class="editor-hint">{{localize "SAGA.Edit.unlessHint"}}</p>
+        <div class="mod-line bypass">{{#each unlessList}}<label class="check"><input type="checkbox" data-path="{{../path}}.triggerUnless" data-dtype="Member" data-member="{{key}}" {{checked on}}><span>{{label}}</span></label>{{/each}}</div>
+      </details>
+      {{/if}}
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Edit.fromLevel"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.fromLevel" data-dtype="Number" value="{{e.fromLevel}}"></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.freesGrapple" data-dtype="Boolean" {{checked e.freesGrapple}}><span>{{localize "SAGA.Edit.freesGrapple"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.delaysDamage" data-dtype="Boolean" {{checked e.delaysDamage}}><span>{{localize "SAGA.Edit.delaysDamage"}}</span></label>
+      </div>
+      <div class="mod-line" data-tooltip="{{localize 'SAGA.Edit.optionTip'}}">
+        <label class="check"><input type="checkbox" data-path="{{path}}.optional" data-dtype="Boolean" {{checked e.optional}}><span>{{localize "SAGA.Edit.optional"}}</span></label>
+        <label><span>{{localize "SAGA.Edit.needs"}}</span>
+          <input type="text" data-path="{{path}}.needs" data-dtype="List" value="{{needsText}}" placeholder="damaging, area"></label>
+        <label><span>{{localize "SAGA.Edit.setAction"}}</span>
+          <select data-path="{{path}}.setAction">{{selectOptions @root.choices.actionsOrNone selected=e.setAction}}</select></label>
+        <label><span>{{localize "SAGA.Edit.setMaintain"}}</span>
+          <select data-path="{{path}}.setMaintain">{{selectOptions @root.choices.actionsOrNone selected=e.setMaintain}}</select></label>
+        <label><span>{{localize "SAGA.Edit.setArea"}}</span>
+          <select data-path="{{path}}.setArea">{{selectOptions @root.choices.setAreas selected=e.setArea}}</select></label>
+        <label><span>{{localize "SAGA.Edit.setAreaRadius"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.setAreaRadius" data-dtype="Number" value="{{e.setAreaRadius}}"></label>
+        <label><span>{{localize "SAGA.Edit.setAreaWho"}}</span>
+          <select data-path="{{path}}.setAreaWho">{{selectOptions @root.choices.areaWhos selected=e.setAreaWho}}</select></label>
+        <label><span>{{localize "SAGA.Edit.areaTimes"}}</span>
+          <input type="number" min="0" step="0.5" data-path="{{path}}.areaTimes" data-dtype="Number" value="{{e.areaTimes}}"></label>
+        <label><span>{{localize "SAGA.Edit.damageTimes"}}</span>
+          <input type="number" min="0" step="0.5" data-path="{{path}}.damageTimes" data-dtype="Number" value="{{e.damageTimes}}"></label>
+        <label><span>{{localize "SAGA.Edit.totalTimes"}}</span>
+          <input type="number" min="0" step="0.5" data-path="{{path}}.totalTimes" data-dtype="Number" value="{{e.totalTimes}}"></label>
+        <label><span>{{localize "SAGA.Edit.setDamage"}}</span>
+          <input type="text" data-path="{{path}}.setDamage" value="{{e.setDamage}}" placeholder="8d6"></label>
+        <label><span>{{localize "SAGA.Edit.checkBonus"}}</span>
+          <input type="number" step="1" data-path="{{path}}.checkBonus" data-dtype="Number" value="{{e.checkBonus}}"></label>
+        <label><span>{{localize "SAGA.Edit.defensePenalty"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.defensePenalty" data-dtype="Number" value="{{e.defensePenalty}}"></label>
+        <label><span>{{localize "SAGA.Edit.penaltyWho"}}</span>
+          <select data-path="{{path}}.penaltyWho">{{selectOptions @root.choices.penaltyWhos selected=e.penaltyWho}}</select></label>
+        <label><span>{{localize "SAGA.Edit.addsDescriptor"}}</span>
+          <select data-path="{{path}}.addsDescriptor">{{selectOptions @root.choices.descriptors selected=e.addsDescriptor}}</select></label>
+        <label><span>{{localize "SAGA.Edit.setEndsOn"}}</span>
+          <select data-path="{{path}}.setEndsOn">{{selectOptions @root.choices.setEndsOn selected=e.setEndsOn}}</select></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.onTarget" data-dtype="Boolean" {{checked e.onTarget}}><span>{{localize "SAGA.Edit.onTarget"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.alsoSelf" data-dtype="Boolean" {{checked e.alsoSelf}}><span>{{localize "SAGA.Edit.alsoSelf"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.ignoresCondition" data-dtype="Boolean" {{checked e.ignoresCondition}}><span>{{localize "SAGA.Edit.ignoresCondition"}}</span></label>
+        <label><span>{{localize "SAGA.Edit.saysTarget"}}</span>
+          <input type="text" data-path="{{path}}.saysTarget" value="{{e.saysTarget}}"></label>
+        <label><span>{{localize "SAGA.Edit.alsoVersus"}}</span>
+          <select data-path="{{path}}.alsoVersus">{{selectOptions @root.choices.defensesOrNone selected=e.alsoVersus}}</select></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.atThreshold" data-dtype="Boolean" {{checked e.atThreshold}}><span>{{localize "SAGA.Edit.atThreshold"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.ignoreDR" data-dtype="Boolean" {{checked e.ignoreDR}}><span>{{localize "SAGA.Edit.ignoreDR"}}</span></label>
+        <label><span>{{localize "SAGA.Edit.heal"}}</span>
+          <input type="text" data-path="{{path}}.heal" value="{{e.heal}}" placeholder="2 * @level"></label>
+        <label><span>{{localize "SAGA.Edit.addsDamage"}}</span>
+          <input type="text" data-path="{{path}}.addsDamage" value="{{e.addsDamage}}" placeholder="2d6"></label>
+        <label><span>{{localize "SAGA.Edit.rounds"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.rounds" data-dtype="Number" value="{{e.rounds}}"></label>
+        <label><span>{{localize "SAGA.Edit.anchor"}}</span>
+          <select data-path="{{path}}.anchor">{{selectOptions @root.choices.anchors selected=e.anchor}}</select></label>
+        <label><span>{{localize "SAGA.Edit.whenKept"}}</span>
+          <select data-path="{{path}}.whenKept">{{selectOptions @root.choices.whenKept selected=e.whenKept}}</select></label>
+      </div>
+      <div class="mod-line">
+        <label><span>{{localize "SAGA.Edit.steps"}}</span>
+          <input type="number" step="1" data-path="{{path}}.steps" data-dtype="Number" value="{{e.steps}}"></label>
+        <label class="grow"><span>{{localize "SAGA.Edit.tempHp"}}</span>
+          <input type="text" data-path="{{path}}.tempHp" value="{{e.tempHp}}" placeholder="10, @level, 5 + @halfLevel"></label>
+        <label><span>{{localize "SAGA.Edit.atResult"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.atResult" data-dtype="Number" value="{{e.atResult}}" data-tooltip="{{localize 'SAGA.Edit.atResultTip'}}"></label>
+        <label><span>{{localize "SAGA.Edit.atMargin"}}</span>
+          <input type="number" min="0" step="1" data-path="{{path}}.atMargin" data-dtype="Number" value="{{e.atMargin}}" placeholder="-" data-tooltip="{{localize 'SAGA.Edit.atMarginTip'}}"></label>
+        <label><span>{{localize "SAGA.Edit.amountMax"}}</span>
+          <input type="text" data-path="{{path}}.amountMax" value="{{e.amountMax}}" placeholder="@bab" data-tooltip="{{localize 'SAGA.Edit.amountMaxTip'}}"></label>
+        <label><span>{{localize "SAGA.Edit.effectOn"}}</span>
+          <select data-path="{{path}}.on">{{selectOptions @root.choices.triggers selected=e.on}}</select></label>
+        {{#if e.on}}
+        <label><span>{{localize "SAGA.Edit.rollTarget"}}</span>
+          <select data-path="{{path}}.rollTarget">{{selectOptions @root.choices.targets selected=e.rollTarget}}</select></label>
+        <label><span>{{localize "SAGA.Edit.group"}}</span>
+          <input type="text" data-path="{{path}}.group" value="{{e.group}}" placeholder="Rifles"></label>
+        {{/if}}
+      </div>
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Edit.addTo"}}</span>
+          <input type="text" data-path="{{path}}.addTo" value="{{e.addTo}}" placeholder="{{localize 'SAGA.Edit.addToHint'}}"></label>
+        <label class="grow"><span>{{localize "SAGA.Edit.marksAs"}}</span>
+          <input type="text" data-path="{{path}}.marksAs" value="{{e.marksAs}}" placeholder="{{localize 'SAGA.Edit.marksAsHint'}}"></label>
+        <label><span>{{localize "SAGA.Edit.cost"}}</span>
+          <select data-path="{{path}}.cost">{{selectOptions @root.choices.costs selected=e.cost}}</select></label>
+        <label><span>{{localize "SAGA.Edit.endsOn"}}</span>
+          <select data-path="{{path}}.endsOn">{{selectOptions @root.choices.endsOn selected=e.endsOn}}</select></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.alongside" data-dtype="Boolean" {{checked e.alongside}}><span>{{localize "SAGA.Edit.alongside"}}</span></label>
+        <label class="grow"><span>{{localize "SAGA.Edit.lendsFrom"}}</span><input type="text" data-path="{{path}}.lendsFrom" data-dtype="List" value="{{lendsText}}" placeholder="Expert Pilot, Gunner"></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.followersToo" data-dtype="Boolean" {{checked e.followersToo}}><span>{{localize "SAGA.Follower.field.followersToo"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.flatFooted" data-dtype="Boolean" {{checked e.flatFooted}}><span>{{localize "SAGA.Edit.flatFooted"}}</span></label>
+        <label class="grow"><span>{{localize "SAGA.Edit.endsMark"}}</span>
+          <input type="text" data-path="{{path}}.endsMark" value="{{e.endsMark}}" placeholder="{{localize 'SAGA.Edit.markedByHint'}}"></label>
+      </div>
+      <details class="effect-rules"><summary>{{localize "SAGA.Edit.effectRules"}}</summary>
+        <div class="mod-line bypass">
+          {{#each ruleList}}
+          <label class="check"><input type="checkbox" data-path="{{../path}}.rules" data-dtype="Member" data-member="{{key}}" {{checked on}}><span>{{label}}</span></label>
+          {{/each}}
+        </div>
+      </details>
+      <details class="effect-rules"><summary>{{localize "SAGA.Edit.effectImmune"}}</summary>
+        <div class="mod-line bypass">
+          {{#each immuneList}}
+          <label class="check"><input type="checkbox" data-path="{{../path}}.immune" data-dtype="Member" data-member="{{key}}" {{checked on}}><span>{{label}}</span></label>
+          {{/each}}
+        </div>
+      </details>
+      {{#each rows}}{{> saga.modifierRow this}}{{/each}}
+      <a class="editor-add sub" data-action="addRow" data-list="{{list}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addEffectModifier"}}</a>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if automation.length}}
+  <section class="saga-automation">
+    <h3>{{localize "SAGA.Item.AutomationTitle"}}</h3>
+    <ul>{{#each automation}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
+
+  </div>
+
+  <div class="pane" data-pane-body="notes" hidden>
+  <section class="saga-biography">
+    <h3>{{localize "SAGA.Item.Description"}}</h3>
+    {{formInput description.field name="system.description" value=description.value enriched=description.enriched toggled=true}}
+  </section>
+
+  </div>
+
+</div>

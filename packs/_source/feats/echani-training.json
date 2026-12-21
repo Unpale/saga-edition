@@ -1,0 +1,100 @@
+{
+  "_id": "sagaFd62e4460b35",
+  "name": "Echani Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "Dexterity 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "formula": "max(1, @abilities.str.mod)",
+        "condition": "your only unarmed attack this turn: Strength bonus doubled",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "unarmed"
+        ],
+        "action": "",
+        "unless": [
+          "fullAttack"
+        ],
+        "confirm": true
+      }
+    ],
+    "effects": [
+      {
+        "label": "the free attack hit",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "prone": true,
+        "trigger": "landed",
+        "triggerTags": [
+          "Echani Training"
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "against Fortitude Defense, to knock prone",
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "triggerSize": 1,
+        "grants": "meleeAttack",
+        "uses": "1",
+        "grantVersus": "fortitude",
+        "grantSizeBonus": true,
+        "grantUnarmed": true
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>If you make only one unarmed attack this turn, double your Strength bonus to its damage (minimum +1). Once per encounter, after dealing unarmed damage, make a free unarmed attack against its Fortitude Defense to knock it prone if it is at most one size larger. Size bonuses: Large +5, Huge +10, Gargantuan +20, Colossal +50; stable creatures +5.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 311000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

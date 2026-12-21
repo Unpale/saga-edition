@@ -1,0 +1,33 @@
+{
+  "_id": "sagaK6a01beb0a77",
+  "name": "Catch Item",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-catch-item",
+    "trained": true,
+    "action": "free",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "After a successful Disarm, with one hand free",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Right after you successfully disarm an opponent, snatch the disarmed object out of the air. You need at least one free hand.</p>",
+    "common": false,
+    "shortcut": "combat"
+  }
+}

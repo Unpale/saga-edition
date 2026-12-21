@@ -1,0 +1,523 @@
+{
+  "_id": "sagaV75aaa027154",
+  "name": "Surfeik Cruiser",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "capitalShip",
+    "size": "colossalCruiser",
+    "scale": "starship",
+    "cl": 16,
+    "abilities": {
+      "str": {
+        "value": 91
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 1300,
+      "max": 1300,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 12,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 2
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "2x2 squares"
+    },
+    "cover": "total",
+    "crew": 500,
+    "quality": "skilled",
+    "passengers": 1500,
+    "cargo": "10,000 Tons",
+    "consumables": "1 Year",
+    "carriedCraft": "18 Starfighters, 2 Shuttles",
+    "hyperdrive": "Class 2 (Backup Class 15), Navicomputer",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "74c7d8b8",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "d6fd99f6",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "a0471a2c",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "5b05774b",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "863c17ba",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "cc41ab47",
+        "role": "gunner",
+        "label": "Projectile Launcher",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "a11a447c",
+        "role": "gunner",
+        "label": "Projectile Launcher",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "c5db93d9",
+        "role": "gunner",
+        "label": "Projectile Launcher",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "064a2ab6",
+        "role": "gunner",
+        "label": "Projectile Launcher",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "e7b35abc",
+        "role": "gunner",
+        "label": "Pseudograv Projector",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "d8f3c58f",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "640d49c1",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "de8bd300",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "ec02799e",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Projectile Launcher: range not given.</p><p>Pseudograv Projector: range not given.</p><p>Pseudograv Projector: 2x2 or 3x3 squares (starship scale).</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Defenses: Living Shield Blisters (See Below).</p><p>Also has: Living Shield Blisters.</p>",
+    "escapePods": 250
+  },
+  "prototypeToken": {
+    "name": "Surfeik Cruiser",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "05d28f091b6a3d99",
+      "name": "Laser Cannon, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "d6fd99f6",
+        "quantity": 11,
+        "battery": 3,
+        "damage": "5d10",
+        "multiplier": 2,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 6000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "bd7feeed87a90048",
+      "name": "Projectile Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "cc41ab47",
+        "quantity": 7,
+        "battery": 1,
+        "damage": "8d10",
+        "multiplier": 5,
+        "area": "splash",
+        "areaRadius": 1,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8baaf0878bc01325",
+      "name": "Pseudograv Projector",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "e7b35abc",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "",
+        "multiplier": 1,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7cab04715623379b",
+      "name": "Starship Shields, SR 110",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "shield",
+        "shieldRating": 110,
+        "shieldCurrent": 110,
+        "active": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "bc94f972f137ead5",
+      "name": "Hyperdrive, Class 2",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 2,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 2 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4248c94cbe3eeafc",
+      "name": "Backup Hyperdrive, Class 15",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "100 (Base)",
+        "costBase": 100,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 15,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A hyperdrive for travel through hyperspace. Hyperdrives are rated by class, and a lower class is better; Class 15 is the slowest rating available.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "175d6cd2fe618a8e",
+      "name": "Navicomputer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 2000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to astrogate",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Navicomputer: astrogation can be attempted untrained",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 35800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 16,
+        "reflex": 14,
+        "flatFooted": 12,
+        "fortitude": 50,
+        "threshold": 250,
+        "hp": 1300,
+        "initiative": -2,
+        "perception": 6,
+        "pilot": -2,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 62,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannon, Battery": {
+            "attack": 9,
+            "damage": "5d10x2"
+          },
+          "Projectile Launcher": {
+            "attack": 5,
+            "damage": "8d10x5, 1-Square Splash"
+          },
+          "Pseudograv Projector": {
+            "attack": 5,
+            "damage": ""
+          }
+        }
+      }
+    }
+  }
+}

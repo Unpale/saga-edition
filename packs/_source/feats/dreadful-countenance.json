@@ -1,0 +1,78 @@
+{
+  "_id": "sagaFd5570ff6aee",
+  "name": "Dreadful Countenance",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Charisma 13, member of the Sith",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "fear"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You may reroll a Persuasion check or a Use the Force check to activate a fear effect, but must keep the reroll.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 279000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

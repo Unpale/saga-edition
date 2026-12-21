@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHza7756c6b4d",
+  "name": "Tempest (Second Dose)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature takes more than one dose within 24 hours.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": -4,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "A creature moved to the bottom of the condition track by this dies. The persistent condition is removed only by 8 hours of rest.",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Too much tempest in one day.</p>"
+  }
+}

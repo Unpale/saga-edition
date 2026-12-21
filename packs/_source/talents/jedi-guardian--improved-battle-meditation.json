@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTcab10b4037d",
+  "name": "Improved Battle Meditation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [
+      "Battle Meditation"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Within range of {source}'s Battle Meditation.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -1,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Activate Battle Meditation as a swift action. Its range becomes 12 squares, and opponents within it take -1 on all attack rolls.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5390000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

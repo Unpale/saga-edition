@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHza442d0b37c",
+  "name": "Crashing Waves",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 1,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Aquatic",
+    "trigger": "A creature is standing in the waves on the hazard's initiative count.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "Moves the target 1 square in the direction the waves run.",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 5,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 13,
+        "requires": "",
+        "text": "As a reaction, stays on its feet.",
+        "ends": false
+      }
+    ],
+    "special": "The GM picks the direction the waves come from; that is the direction targets are moved.",
+    "description": "<p>Surf along a shoreline that knocks people down and drags them.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_id": "sagaN71ffd8abb91",
+  "name": "Unleashed Firepower",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [],
+    "sensitive": false,
+    "power": "",
+    "action": "standard",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Fire a ranged weapon at up to five targets within its range, each attacked once. Make one attack roll against the Reflex Defense of each and one damage roll for all that are hit. The weapon needs a shot for each target, and aiming does not help.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

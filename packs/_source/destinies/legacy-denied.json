@@ -1,0 +1,69 @@
+{
+  "_id": "sagaDa853e361cab",
+  "name": "Legacy, Denied",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>Your destiny is tied to your family's legacy, and you have chosen to work against its cause, beliefs or organization. The bonus comes from an act unworthy of the legacy or from walking away from one that would advance it; the penalty from an act worthy of it.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "No permanent benefit. Instead, each Destiny Point you spend also brings a benefit set by your family's legacy.",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "self",
+        "duration": "day",
+        "text": "One attack roll or skill check of your choice within 24 hours.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "formula": "",
+            "type": "destiny",
+            "condition": "one attack roll of your choice",
+            "group": "",
+            "useSkill": "",
+            "confirm": true
+          },
+          {
+            "target": "skill.all",
+            "value": 2,
+            "formula": "",
+            "type": "destiny",
+            "condition": "one skill check of your choice",
+            "group": "",
+            "useSkill": "",
+            "confirm": true
+          }
+        ],
+        "endsWhenChosen": true
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "day",
+        "text": "On your first attack roll in each encounter for 24 hours.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "your first attack roll of the encounter",
+            "group": "",
+            "useSkill": "",
+            "confirm": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "sagaN933d1a2619c",
+  "name": "Unleashed Devastating Attack",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Devastating Attack"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "Each hit counts as having exceeded the target's damage threshold.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "Unleashed Devastating Attack: a hit counts as exceeding the target's damage threshold",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "description": "<p>Use it when you attack. Until the start of your next turn every attack you make counts as having exceeded its target's damage threshold.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

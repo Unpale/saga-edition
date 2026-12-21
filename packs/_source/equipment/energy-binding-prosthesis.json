@@ -1,0 +1,56 @@
+{
+  "_id": "sagaEef0c1508f57",
+  "name": "Energy-Binding Prosthesis",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Shield Breaker: on an unarmed hit against an adjacent target, disable an energy shield of SR 15 or less for the encounter, or reduce a higher SR by 5 (not against targets more than one size larger)",
+        "group": "Unarmed",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cybernetic arm with Strength 8 (Small), 10 (Medium) or 12 (Large); its energy cell lasts 48 hours. Shield Breaker: on a hit with an unarmed attack against an adjacent target, an energy shield of SR 15 or less is disabled for the encounter; a higher SR drops by 5, failing once it reaches 15 or less. No effect on targets more than one size category larger.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 730000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

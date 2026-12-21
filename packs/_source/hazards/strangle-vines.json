@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz052298b667",
+  "name": "Strangle Vines",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature starts its turn in the vines.",
+    "attack": 8,
+    "defense": "reflex",
+    "damage": "2d6+1",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the vines.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "endurance",
+        "dc": 27,
+        "requires": "",
+        "text": "While being choked, takes only half damage and no condition track movement for 1 round.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 22,
+        "requires": "",
+        "text": "Identifies the vines; the character and allies get +1 circumstance bonus to Reflex Defense against them.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the vines wrap the target's neck and start choking it.",
+    "description": "<p>Hanging vines that wrap around and choke those who pass through.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

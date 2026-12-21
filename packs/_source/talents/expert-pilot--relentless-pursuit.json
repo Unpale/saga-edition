@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT86f2ac4ab4f",
+  "name": "Relentless Pursuit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "rollTwice",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "formula": "",
+        "type": "",
+        "vehicleKinds": [],
+        "onlyFor": [
+          "Start a dogfight"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1124000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

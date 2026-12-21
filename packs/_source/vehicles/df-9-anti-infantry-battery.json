@@ -1,0 +1,141 @@
+{
+  "_id": "sagaV60acc2c511e",
+  "name": "DF.9 Anti-Infantry Battery",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "emplacement",
+    "size": "huge",
+    "scale": "character",
+    "cl": 5,
+    "abilities": {
+      "str": {
+        "value": 30
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "14,000 (7,000 Used)",
+    "stations": [
+      {
+        "id": "8b293c0c",
+        "role": "gunner",
+        "label": "Anti-Infantry Cannon",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "7fce16c4",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "6b2c571a",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p><p>Anti-Infantry Cannon: range not given.</p>"
+  },
+  "prototypeToken": {
+    "name": "DF.9 Anti-Infantry Battery",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "3a47c59bd9d0c901",
+      "name": "Anti-Infantry Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "8b293c0c",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 12700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 5,
+        "reflex": 12,
+        "flatFooted": 12,
+        "fortitude": 20,
+        "threshold": 30,
+        "hp": 120,
+        "initiative": 4,
+        "perception": 6,
+        "pilot": null,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 22,
+        "baseAttack": 2,
+        "weapons": {
+          "Anti-Infantry Cannon": {
+            "attack": 3,
+            "damage": "4d10x2"
+          }
+        }
+      }
+    }
+  }
+}

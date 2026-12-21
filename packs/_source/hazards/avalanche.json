@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHze0f9771ae9",
+  "name": "Avalanche",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 10,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A loud noise in the area; attacks every creature and object there.",
+    "attack": 12,
+    "defense": "reflex",
+    "damage": "2d8+1",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it gets clear.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 18,
+        "requires": "",
+        "text": "Spots the unstable shelf that could set it off.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the target is also immobilized beneath the snow.",
+    "description": "<p>A slide of snow and ice set off by noise that buries those in its path.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

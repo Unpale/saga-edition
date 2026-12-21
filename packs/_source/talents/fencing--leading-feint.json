@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT9aae24d67f5",
+  "name": "Leading Feint",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fencing",
+    "prerequisites": [
+      "Noble Fencing Style"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Feint",
+        "trigger": "damage",
+        "triggerWhen": [
+          "melee"
+        ],
+        "action": "swift",
+        "grants": "use",
+        "grantUse": "deception-feint",
+        "text": "The target is then flat-footed to the first attack of an ally within 12 squares."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you damage an opponent in melee, feint it with Deception as a swift action. On a success, it is flat-footed against the first attack by an ally within 12 squares you choose before your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5410000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

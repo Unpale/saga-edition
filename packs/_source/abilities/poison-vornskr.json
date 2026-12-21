@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAb60018a062e",
+  "name": "Poison (Vornskr)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Tail damages a living creature, the poison attacks at +8 against Fortitude Defense: -1 step on a hit. A creature it moves to the bottom of the condition track is immobilized, not unconscious.</p>",
+    "attack": 8,
+    "defense": "fortitude",
+    "steps": -1,
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Tail"
+    ],
+    "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Vornskr"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTaf8b4a47bb6",
+  "name": "Distracting Shout",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Trickery",
+    "prerequisites": [
+      "Cunning Distraction"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "deception-distracting-shout"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction when an ally is attacked, make a Deception check; the ally uses its result in place of any lower defenses for that attack. Not used up if the attack still hits.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "deception-distracting-shout"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5877000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

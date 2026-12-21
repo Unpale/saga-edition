@@ -1,0 +1,77 @@
+{
+  "_id": "sagaTcb665572a7c",
+  "name": "Manipulating Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "GenoHaradan",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-manipulating-strike"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source} decides what you do with your swift action on your next turn.",
+        "modifiers": [],
+        "action": "swift"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when you damage a target with a non-area attack, make a Persuasion check to intimidate against its Will Defense. On a success you decide its swift action next turn. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-manipulating-strike"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5852000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

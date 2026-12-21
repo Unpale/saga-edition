@@ -1,0 +1,78 @@
+{
+  "_id": "sagaF9d92bc4ccfe",
+  "name": "Stava Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Martial Arts I",
+      "Running Attack"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "may Grab targets as if one size larger; an unarmed hit while charging allows a free Grab",
+        "group": "Unarmed",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "state": [
+          "armorLightOrNone"
+        ],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "target": "grapple",
+        "value": 5,
+        "state": [
+          "armorLightOrNone"
+        ]
+      },
+      {
+        "target": "grapple",
+        "formula": "min(@abilities.str.mod, @abilities.dex.mod)",
+        "state": [
+          "armorLightOrNone"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>In light or no armor: count as one size larger for what you can Grab and for your Grapple size modifier. When your unarmed attack hits during a charge, make a Grab against that target as a free action. Stava Expertise: add both Strength and Dexterity modifiers to Grapple checks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 216000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

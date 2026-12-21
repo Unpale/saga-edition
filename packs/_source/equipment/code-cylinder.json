@@ -1,0 +1,59 @@
+{
+  "_id": "sagaE9f4d5f4e72c",
+  "name": "Code Cylinder",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Computers and Storage",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Code Cylinder: Will Defense 15, starts hostile; failing by 5 or more destroys it",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-computer-copy-or-reprogram-code-cylinder-or-access-card"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Security key holding the bearer's clearance, used to access computer data or enter restricted areas. It is a storage device with Intelligence 10, Will Defense 15 and a starting attitude of hostile; failing a Use Computer check against it by 5 or more triggers its self-destruct.</p>",
+    "stackable": true,
+    "size": "fine",
+    "plural": "Code Cylinders"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 713000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

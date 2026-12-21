@@ -1,0 +1,43 @@
+{
+  "_id": "sagaTdbca62ca3a0",
+  "name": "Hardiness",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Believer Disciple",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "recover.less",
+        "value": 1,
+        "condition": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point to need one fewer swift action to move +1 step on the condition track.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5112000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

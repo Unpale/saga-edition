@@ -1,0 +1,64 @@
+{
+  "_id": "sagaR15b18276410",
+  "name": "Claw",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "appendage",
+    "quantity": 1,
+    "cost": 20,
+    "costFactor": true,
+    "costText": "",
+    "weight": 5,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "claw",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ability.dex",
+        "value": 0,
+        "condition": "Claw: DC 15 for a task that needs a true hand; on a failure the object is dropped",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A gripping appendage that can hold and carry objects but lacks fine control. Using it for a task that needs a true hand takes a DC 15 Dexterity check; on a failure the droid drops what it was handling.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 828000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

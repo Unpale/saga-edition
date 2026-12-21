@@ -1,0 +1,71 @@
+{
+  "_id": "sagaAb9032c6d47a",
+  "name": "Screech",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>As a swift action it attacks the Fortitude Defense of every character within 6 squares at +10. Until the end of its next turn, each one hit has trouble hearing and takes a -5 circumstance penalty on Perception checks and on skill checks that need concentration.</p>",
+    "action": "swift",
+    "attack": 10,
+    "defense": "fortitude",
+    "reach": 6,
+    "lasts": 2,
+    "keywords": [
+      "Area"
+    ],
+    "effect": "Trouble hearing, and -5 on Perception checks and skill checks that need concentration, until the end of its next turn.",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": -5,
+        "formula": "",
+        "type": "circumstance",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.all",
+        "value": -5,
+        "formula": "",
+        "type": "circumstance",
+        "condition": "a check that needs concentration (not counted again on Perception)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Screech",
+      "covers": [
+        "Screech"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT825bb8d1a97",
+  "name": "Bring Them Back",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Advanced Medicine",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.deadWithin",
+        "value": 0,
+        "condition": "",
+        "formula": "max(0, @halfLevel - 1)",
+        "skillUse": "treat-injury-revivify"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use the Revivify application of Treat Injury on a target dead up to half your heroic level in rounds.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5138000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

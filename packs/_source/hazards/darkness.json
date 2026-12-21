@@ -1,0 +1,60 @@
+{
+  "_id": "sagaHz63ad3072dc",
+  "name": "Darkness",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Subterranean",
+    "trigger": "A creature is without a light source in the dark.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Moves at half speed. Everything has total concealment from it, and whatever depends on sight fails.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Darkvision ignores this. Low-light vision does not help without any light. On a scene whose light is judged, concealment is already worked out from the light.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "blind",
+      "flatFooted"
+    ],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.perception",
+        "value": -5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>No light to see by: the creature is blinded until it has some. It stays on the creature until taken off.</p>"
+  }
+}

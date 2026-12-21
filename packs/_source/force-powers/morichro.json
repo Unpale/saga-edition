@@ -1,0 +1,60 @@
+{
+  "_id": "sagaPaec6107d9e1",
+  "name": "Morichro",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "One living creature you have grabbed or grappled",
+    "versus": "fortitude",
+    "tiers": [],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "A target brought to the bottom of the condition track by this power can be killed or put into a Force trance even if unwilling; an already unconscious target counts as willing for a Force trance. Maintain as a standard action each round, with a new Use the Force check each time. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep it going. If the grab ends for any reason, it cannot be maintained on your next turn.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "-1 step",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0
+      }
+    ],
+    "description": "<p>Slows the vital functions of a creature you hold. Each time the check succeeds against its Fortitude Defense, on activation and on every round maintained, it moves 1 step down the condition track.</p>",
+    "maintain": "standard",
+    "maintainHurt": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 35000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

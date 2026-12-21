@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz60536f2743",
+  "name": "Devaronian Blood-Poison",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Contact",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature touches the poison.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "Speed is reduced to half.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 20,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "If the target reaches a condition track step that would normally halve its speed, it is immobilized instead.",
+    "description": "<p>A crystal that is poisonous to touch and slows the victim down.</p>",
+    "kinds": [
+      "contact",
+      "poison"
+    ],
+    "grade": null
+  }
+}

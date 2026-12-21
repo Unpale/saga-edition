@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT96b44ed6c38",
+  "name": "Intentional Crash",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Enforcement",
+    "prerequisites": [],
+    "requirements": "Trained in Pilot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "intentionalCrash"
+    ],
+    "description": "<p>When you damage a vehicle by ramming, your vehicle takes half the ram damage, and a target vehicle of your size or smaller cannot move next round.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5164000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

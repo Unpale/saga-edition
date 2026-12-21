@@ -1,0 +1,135 @@
+{
+  "_id": "sagaT9c45408c5bc",
+  "name": "Deep Space Raider",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Spacer",
+    "prerequisites": [
+      "Spacehound",
+      "Starship Raider"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Clear a Path",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Must move its speed to a square not adjacent to {source} on its next turn, or try to disengage from a dogfight.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Covering Fire",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "against {source}'s vehicle",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Weapon disabled",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "One vehicle weapon does not function.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Shields down",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Shield Rating reduced to 0.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Hyperdrive disabled",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Hyperdrive disabled.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Speed 2",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Speed reduced to 2 squares (character scale).",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: Clear a Path (aboard a starship, a hit forces the target to move away or disengage), Covering Fire (pilot moves the vehicle twice its speed and fires once, -2 to the target's attacks on hit), Disabling Fire (a vehicle hit loses a weapon, shields, hyperdrive or speed until your next turn ends).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5905000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

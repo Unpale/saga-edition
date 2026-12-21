@@ -1,0 +1,113 @@
+{
+  "_id": "sagaT9e06fa7b004",
+  "name": "Champion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Warrior",
+    "prerequisites": [
+      "Warrior's Awareness",
+      "Warrior's Determination"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "secondWind",
+        "value": 0,
+        "condition": "Champion's Pride: also remove one fear or mind-affecting effect",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "Masterful Strike: +2 per 5 points the attack beats Reflex Defense",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "unless": [
+          "lightsaber"
+        ],
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "Champion's Pride",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "trigger": "secondWind",
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Disarming Hit: choose Disarm",
+        "trigger": "threshold",
+        "grants": "attack",
+        "action": "free",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: Champion's Pride (second wind also gives +1 condition step and removes a fear or mind-affecting effect), Disarming Hit (free disarm after damage meets threshold), Masterful Strike (unarmed or non-lightsaber melee hit deals +2 damage per 5 points the attack beats Reflex Defense).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5929000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

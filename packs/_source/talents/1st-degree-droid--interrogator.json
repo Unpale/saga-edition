@@ -1,0 +1,58 @@
+{
+  "_id": "sagaT9a7c8be1f71",
+  "name": "Interrogator",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "1st-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "treatInjury",
+        "skillUse": "persuasion-change-attitude",
+        "when": [
+          "adjacent"
+        ]
+      },
+      {
+        "target": "skill.persuasion",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "treatInjury",
+        "skillUse": "persuasion-intimidate",
+        "when": [
+          "adjacent"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When adjacent, use your Treat Injury modifier for Persuasion checks to change attitude or intimidate.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid1",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5243000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT860d88f0ec5",
+  "name": "Detonate",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Felucian Shaman",
+    "prerequisites": [],
+    "requirements": "Force Blast",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "All within 2 squares too",
+        "powerFor": [
+          "Force Blast"
+        ],
+        "cost": "forcePoint",
+        "aroundTarget": 2,
+        "asAreaAttack": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you use Force Blast, spend a Force Point to compare your check to the Reflex Defense of everyone within 2 squares of the target: full damage if you exceed it, half if not. Area attack against those secondary targets.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5238000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

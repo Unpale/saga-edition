@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTcd9762d209c",
+  "name": "Dark Healing",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, spend a Force Point and make a ranged attack against the Fortitude Defense of a creature within 6 squares. On a hit it takes 1d6 damage per class level and you heal the same amount.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Draw life from a creature",
+        "action": "standard",
+        "cost": "forcePoint",
+        "strikes": "(@classLevel)d6",
+        "strikeVersus": "fortitude",
+        "strikeWithin": 6,
+        "strikeHeals": true
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1173000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

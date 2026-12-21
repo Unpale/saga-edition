@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHzf22c4f93e4",
+  "name": "Micrometeor Shower",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Artificial",
+      "Natural",
+      "Atmosphere"
+    ],
+    "environment": "Space",
+    "trigger": "A vehicle starts its turn in the shower.",
+    "attack": 7,
+    "defense": "fortitude",
+    "damage": "2d10+1",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of the vehicle's turn while it stays in the shower.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "useComputer",
+        "dc": 16,
+        "requires": "",
+        "text": "Sets the shields to double front; +5 equipment bonus to the vehicle's Fortitude Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A dense cloud of tiny debris that wears through a ship's shields.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

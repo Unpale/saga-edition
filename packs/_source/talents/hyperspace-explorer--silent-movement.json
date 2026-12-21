@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTacc3e83c745",
+  "name": "Silent Movement",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Hyperspace Explorer",
+    "prerequisites": [],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "no penalty for environmental noise",
+        "skillUse": "stealth-sneak"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "allies",
+        "duration": "encounter",
+        "label": "Aid an ally's Stealth check",
+        "endsOn": "check",
+        "uses": "1",
+        "usesPer": "round",
+        "modifiers": [
+          {
+            "target": "skill.stealth",
+            "value": 2,
+            "condition": "",
+            "formula": "@aidMore"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>No unfavorable circumstances from environmental noise when you Sneak. Once per round, when you make a Stealth check, automatically Aid Another on one ally's Stealth check.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5909000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

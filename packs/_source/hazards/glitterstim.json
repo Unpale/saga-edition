@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHzd4602aa19b",
+  "name": "Glitterstim",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature takes a dose.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": -2,
+    "persistent": true,
+    "prone": false,
+    "effect": "For 10 minutes it can use the Telepathy use of Use the Force untrained, even without Force Sensitivity.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "The persistent condition is removed only by 2 hours of rest.",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 100,
+    "modifiers": [],
+    "description": "<p>A spice that opens the mind to telepathy for a short while.</p>"
+  }
+}

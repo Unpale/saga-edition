@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT65c8f5f6b83",
+  "name": "Riposte",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Combat",
+    "prerequisites": [
+      "Block"
+    ],
+    "requirements": "Base attack bonus +5",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "after a Block, with a lightsaber",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "melee"
+        ],
+        "action": "reaction",
+        "grants": "meleeAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, make a lightsaber attack against a creature whose non-area melee attack you just negated with Block.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5395000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

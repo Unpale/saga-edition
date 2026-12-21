@@ -1,0 +1,50 @@
+{
+  "_id": "sagaFbd93d72cd81",
+  "name": "Autofire Sweep",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Weapon Focus with the chosen weapon",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "value": 6,
+        "keep": "second",
+        "max": 1,
+        "shape": "cone",
+        "group": "@chosen",
+        "when": [
+          "autofire"
+        ],
+        "confirm": true,
+        "condition": "a 6-square cone"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>An autofire attack with your Weapon Focus weapon can cover a 6-square cone whose origin is any square in line of sight within point-blank range. Not with Autofire Assault or Burst Fire.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 354000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

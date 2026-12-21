@@ -1,0 +1,53 @@
+{
+  "_id": "sagaTce6951e18f1",
+  "name": "Swerve",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Unpredictable",
+    "prerequisites": [
+      "Fade Away"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Negate this attack",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "opportunity"
+        ],
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true,
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, negate an attack of opportunity against you and move up to half speed without provoking. With Combat Reflexes, uses equal your Dexterity bonus (min 1), once per round.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5686000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

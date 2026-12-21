@@ -1,0 +1,55 @@
+{
+  "_id": "sagaK69d36e10bc4",
+  "name": "Conceal Item",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-conceal-item",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Item one size smaller than you",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Item two sizes smaller",
+        "value": 0,
+        "to": "check"
+      },
+      {
+        "label": "Item three sizes smaller",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Item four or more sizes smaller",
+        "value": 10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Hide an item at least one size smaller than you on your person. Others notice it with a Perception check against your Stealth result, but only if you lack total concealment. Someone physically searching you (a full-round action on a willing, pinned or helpless target) gets +10 on that Perception check. Drawing a concealed item is a standard action.</p>",
+    "common": true,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-search"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaF21076bd24f1",
+  "name": "Bowcaster Marksman",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Wookiee",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "force.toDamage",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Bowcaster"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point on a bowcaster attack and hit, gain a competence bonus on the damage roll equal to the amount the Force Point added.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 207000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

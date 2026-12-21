@@ -1,0 +1,91 @@
+{
+  "_id": "sagaU035167b6f4f",
+  "name": "Beam Splitter",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 2,
+    "cost": 1200,
+    "costText": "",
+    "availability": "Common",
+    "only": "Pistols, rifles, heavy weapons and exotic ranged weapons that deal energy damage",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Power Blast adds twice its amount to damage",
+        "group": "",
+        "useSkill": "",
+        "per": "item",
+        "confirm": true
+      },
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "doubling Power Blast",
+        "group": "",
+        "useSkill": "",
+        "per": "",
+        "confirm": true,
+        "formula": "@amount",
+        "amountOf": "Power Blast",
+        "unless": [
+          "area",
+          "targetVehicle"
+        ]
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Once per encounter, when the wielder uses the Power Blast feat on an attack with this weapon, the attack deals 2 points of extra damage for every 1 point taken off the attack bonus.</p>",
+    "prefix": "Split-Beam",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [
+      "Pistols",
+      "Rifles",
+      "Heavy Weapons"
+    ],
+    "onlyExotic": true,
+    "onlyNotGroups": [],
+    "onlyDamage": [
+      "energy"
+    ],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 35000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

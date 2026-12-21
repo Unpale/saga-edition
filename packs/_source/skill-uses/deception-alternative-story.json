@@ -1,0 +1,38 @@
+{
+  "_id": "sagaK3e11b984333",
+  "name": "Alternative Story",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-alternative-story",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "the same Perception check or Will Defense as the failed deception",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Second attempt",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When you fail a Deception check to convey deceptive information or a deceptive appearance, you may at once make a second Deception check at -10, against the same opposition, to avert suspicion.</p>",
+    "common": false
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "sagaReb6aa9b534c",
+  "name": "Hidden Core",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "processor",
+    "quantity": 1,
+    "cost": 200,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "1 kg or -",
+    "availability": [
+      "restricted"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Hidden Core: DC 20 to restore after a memory wipe, at 1d20 + 10 or own modifier if higher; retry every 1d6 days",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "defense.will",
+        "value": 0,
+        "condition": "Hidden Core: a searcher's Use Computer check against Will Defense finds it (Will Defense 30 for the double-cost version)",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A concealed backup of the droid's personality and key data. 1d6 days after a memory wipe it restores itself on a DC 20 Use Computer check (1d20 + 10, or the droid's Use Computer modifier if higher), retrying every 1d6 days on a failure. Finding it takes a Use Computer check against the droid's Will Defense by someone who says they are looking for it or for anything suspicious. At double cost the check is against Will Defense 30.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 823000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

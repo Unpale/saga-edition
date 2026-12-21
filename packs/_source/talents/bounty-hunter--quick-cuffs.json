@@ -1,0 +1,102 @@
+{
+  "_id": "sagaT2c9e04016e7",
+  "name": "Quick Cuffs",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [],
+    "requirements": "Quick Draw",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cuffed to {source}.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "defense.reflex",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "swift",
+        "trigger": "landed",
+        "triggerWhen": [
+          "grapple"
+        ]
+      },
+      {
+        "label": "Self",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cuffed to your target.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "defense.reflex",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "",
+        "alongside": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a successful Grab, as a swift action, cuff one of the target's arms to yours or to an adjacent object with binders in hand. No improvised restraints. Both of you take -2 on attacks and Reflex Defense while bound.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5883000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

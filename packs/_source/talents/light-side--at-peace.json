@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTc190a8482c4",
+  "name": "At Peace",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Light Side",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "cost": "forcePoint",
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 2,
+            "type": "force"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point to gain a +2 Force bonus to all defenses until the encounter ends or you attack.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5102000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

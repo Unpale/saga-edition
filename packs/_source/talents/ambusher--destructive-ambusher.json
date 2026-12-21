@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT2d25298c3cd",
+  "name": "Destructive Ambusher",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Ambusher",
+    "prerequisites": [
+      "Ambush Specialist"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "condition": "Destructive Ambusher",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "Ambush Specialist",
+        "when": [],
+        "action": "",
+        "dice": 1,
+        "state": [],
+        "confirm": false
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once you have designated a Prime Target, your attacks against it deal +1 die of damage for the rest of the encounter.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5642000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

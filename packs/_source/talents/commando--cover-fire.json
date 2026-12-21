@@ -1,0 +1,62 @@
+{
+  "_id": "sagaTc00c93fe69d",
+  "name": "Cover Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Commando",
+    "prerequisites": [
+      "Battle Analysis"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you make a ranged attack with a pistol or rifle, allies within 6 squares gain +1 Reflex Defense until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Covered by {source}'s fire.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 1,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1016000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "sagaT82eb417cc26",
+  "name": "Aura of Freedom",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Aing-Tii Monk",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Within 6 squares of {source}'s Aura of Freedom.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 5,
+            "condition": "to escape grapples or immobilizing hazards",
+            "group": "",
+            "useSkill": "",
+            "type": "force"
+          },
+          {
+            "target": "attack.melee",
+            "value": 5,
+            "condition": "grapple checks to escape a grapple",
+            "group": "",
+            "useSkill": "",
+            "type": "force"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Negate the push",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "allyPushed",
+        "triggerNear": 6,
+        "cost": "forcePoint",
+        "undoesPush": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Allies within 6 squares gain +5 Force bonus on checks to escape grapples or immobilizing hazards. Spend a Force Point as a reaction to negate forced movement on an ally within 6 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5322000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

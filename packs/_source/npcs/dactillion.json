@@ -1,0 +1,291 @@
+{
+  "_id": "sagaN6d424213dc4",
+  "name": "Dactillion",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 3,
+    "size": "huge",
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 26
+      },
+      "int": {
+        "value": 4
+      },
+      "wis": {
+        "value": 15
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 2,
+    "noConstitution": false,
+    "hp": {
+      "value": 37,
+      "max": 37,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 4,
+    "speeds": [
+      {
+        "mode": "fly",
+        "squares": 6
+      }
+    ],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 1
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "climb": {
+        "trained": true,
+        "misc": -1
+      },
+      "initiative": {
+        "trained": true,
+        "misc": -1
+      },
+      "survival": {
+        "trained": true,
+        "misc": -1
+      }
+    },
+    "notes": "<p>Huge Airborne Beast 3</p>"
+  },
+  "prototypeToken": {
+    "name": "Dactillion",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 3,
+    "height": 3
+  },
+  "items": [
+    {
+      "_id": "de73c8c0765dfcd4",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 3,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "c3603e37b73ae641",
+      "name": "Skill Training (Climb)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "climb",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "994d14923b54c70f",
+      "name": "Skill Training (Survival)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "survival",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "2d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +9 to hit, 2d6+7.</p>"
+      },
+      "_id": "dd309816a7550955",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d8",
+        "damageType": "slashing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>2 of them. Listed at +9 to hit, 1d8+7.</p>"
+      },
+      "_id": "3116eae74c37f8eb",
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "1c8eba3f3d7b7f80",
+      "name": "Airborne",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>May reroll an Initiative check; the second result stands.</p>",
+        "modifiers": [
+          {
+            "target": "skill.initiative",
+            "value": 0,
+            "formula": "",
+            "condition": "may reroll; the second result stands",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "kind": "reroll",
+            "keep": "second"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 11700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 2,
+        "hp": 37,
+        "threshold": 28,
+        "reflex": 12,
+        "fortitude": 18,
+        "will": 12,
+        "bab": 2,
+        "initiative": 8,
+        "skills": {
+          "climb": 12,
+          "initiative": 8,
+          "survival": 7
+        }
+      }
+    }
+  }
+}

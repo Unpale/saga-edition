@@ -1,0 +1,1461 @@
+{
+  "_id": "sagaN82754685151",
+  "name": "Noghri Strike Leader",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 8,
+    "size": "small",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 17
+      }
+    },
+    "clManual": 8,
+    "noConstitution": false,
+    "hp": {
+      "value": 86,
+      "max": 86,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 4,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 2
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true,
+        "misc": -5
+      },
+      "treatInjury": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Small Noghri Soldier 7/Elite Trooper 1</p><p>Dark Side Score 4</p><ul><li>Carries: Dark Clothing</li></ul>"
+  },
+  "prototypeToken": {
+    "name": "Noghri Strike Leader",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "45e6fd9f93538b92",
+      "name": "Soldier",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 7,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 2,
+        "will": 0,
+        "forcePoints": 5,
+        "trainedSkills": 3,
+        "classSkills": [
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeTactics",
+          "mechanics",
+          "perception",
+          "pilot",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Armor Specialist",
+          "Brawler",
+          "Commando",
+          "Weapon Specialist",
+          "Rocket Jumper",
+          "Mercenary",
+          "Squad Leader",
+          "Trooper",
+          "Brute Squad",
+          "Ambusher",
+          "Shockboxer",
+          "Veteran",
+          "Warrior"
+        ],
+        "startingCredits": "3d4 * 250",
+        "description": "<p>Soldiers are the best pure fighters in the galaxy, with the widest weapon and armour training of any class. Dexterity matters most, since most fights are at range, followed by Constitution and Strength.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 3 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 250, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Advantageous Cover",
+          "Angled Throw",
+          "Armor Proficiency (Heavy)",
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Artillery Shot",
+          "Assured Attack",
+          "Attack Combo (Fire and Strike)",
+          "Attack Combo (Melee)",
+          "Attack Combo (Ranged)",
+          "Autofire Assault",
+          "Autofire Sweep",
+          "Bantha Herder",
+          "Bantha Rush",
+          "Battering Attack",
+          "Blaster Barrage",
+          "Bone Crusher",
+          "Brink of Death",
+          "Burst of Speed",
+          "Careful Shot",
+          "Charging Fire",
+          "Cleave",
+          "Collateral Damage",
+          "Combat Reflexes",
+          "Conditioning",
+          "Coordinated Attack",
+          "Coordinated Barrage",
+          "Critical Strike",
+          "Crossfire",
+          "Crush",
+          "Deadeye",
+          "Deadly Sniper",
+          "Deft Charge",
+          "Destructive Force",
+          "Disabler",
+          "Dive for Cover",
+          "Double Attack",
+          "Droid Hunter",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Exotic Weapon Proficiency",
+          "Experienced Medic",
+          "Far Shot",
+          "Fast Surge",
+          "Fatal Hit",
+          "Feat of Strength",
+          "Flash and Clear",
+          "Flood of Fire",
+          "Flurry",
+          "Flèche",
+          "Forceful Blast",
+          "Fortifying Recovery",
+          "Frightening Cleave",
+          "Galactic Alliance Military Training",
+          "Grab Back",
+          "Grand Army of the Republic Training",
+          "Grapple Resistance",
+          "Grazing Shot",
+          "Great Cleave",
+          "Gunnery Specialist",
+          "Halt",
+          "Heavy Hitter",
+          "Hobbling Strike",
+          "Imperial Military Training",
+          "Impetuous Move",
+          "Improved Bantha Rush",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Improvised Weapon Mastery",
+          "Increased Agility",
+          "Knock Heads",
+          "Lightning Draw",
+          "Maniacal Charge",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Meat Shield",
+          "Melee Defense",
+          "Mighty Swing",
+          "Mighty Throw",
+          "Mission Specialist",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Shooter",
+          "Overwhelming Attack",
+          "Pin",
+          "Pistoleer",
+          "Point-Blank Shot",
+          "Power Attack",
+          "Power Blast",
+          "Precise Shot",
+          "Prime Shot",
+          "Quick Draw",
+          "Rancor Crush",
+          "Rapid Reaction",
+          "Rapid Shot",
+          "Rapid Strike",
+          "Rapport",
+          "Rebel Military Training",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Riflemaster",
+          "Risk Taker",
+          "Running Attack",
+          "Sadistic Strike",
+          "Savage Attack",
+          "Separatist Military Training",
+          "Shake It Off",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Sniper",
+          "Sniper Shot",
+          "Sport Hunter",
+          "Staggering Attack",
+          "Stay Up",
+          "Steadying Position",
+          "Strafe",
+          "Targeted Area",
+          "Throw",
+          "Toughness",
+          "Trench Warrior",
+          "Trip",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Vehicular Combat",
+          "Vehicular Surge",
+          "Wary Defender",
+          "Weapon Focus",
+          "Withdrawal Strike",
+          "Wookiee Grip",
+          "Zero Range"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "35e6557cbc5049d3",
+      "name": "Elite Trooper",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 1,
+        "hitDie": 12,
+        "bab": "full",
+        "reflex": 2,
+        "fortitude": 4,
+        "will": 0,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Camouflage",
+          "Commando",
+          "Weapon Master",
+          "Master of Teräs Käsi",
+          "Mandalorian Warrior",
+          "Critical Master",
+          "Melee Specialist",
+          "Republic Commando",
+          "Protection"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 0,
+        "minBab": 7,
+        "needSkills": [],
+        "needFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Martial Arts I",
+          "Point-Blank Shot | Flurry"
+        ],
+        "needTalents": 1,
+        "needTalentTrees": [
+          "Armor Specialist",
+          "Commando",
+          "Mercenary",
+          "Weapon Specialist"
+        ],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "",
+        "features": [
+          {
+            "level": 1,
+            "name": "Delay Damage",
+            "text": "Once per encounter, as a reaction, you can delay a single attack, ability or effect used against you. Its damage or effect does not take hold until the end of your next turn."
+          },
+          {
+            "level": 2,
+            "name": "Damage Reduction",
+            "text": "You gain damage reduction 1, reducing the damage you take from any attack by 1. It improves by 1 at every even-numbered level after 2nd (DR 2 at 4th level, up to DR 5 at 10th)."
+          }
+        ],
+        "techniqueLevels": [],
+        "secretLevels": [],
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "description": "<p>A hardy front-line fighter with the largest hit die, damage reduction that grows with level, and the ability to put off the effect of one attack.</p>",
+        "effects": [
+          {
+            "label": "Delay Damage",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "The next damage taken is put off until the end of the next turn.",
+            "modifiers": [],
+            "action": "reaction",
+            "uses": "1",
+            "delaysDamage": true
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 2000
+    },
+    {
+      "_id": "eec1fadb3654021e",
+      "name": "Noghri",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "cha": -4
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "small",
+        "speed": 4,
+        "bonusFeats": 0,
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "conditionalFeats": [
+          {
+            "feat": "Running Attack",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "dex",
+            "atLeast": 13
+          }
+        ],
+        "languages": "Honoghran",
+        "rules": [
+          "scent"
+        ],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.survival",
+            "value": 0,
+            "condition": "Scent: no penalty from poor visibility",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "skillUse": "survival-track"
+          }
+        ],
+        "effects": [],
+        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Wis, -4 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Honoghran.</p><p>Conditional Bonus Feat: Running Attack at 1st level if it meets the prerequisite (Dexterity 13). Primitive: no starting proficiency with pistols, rifles or heavy weapons. Scent: within 10 squares ignores cover and concealment for Perception, and suffers no poor-visibility penalty when tracking.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Honoghran"
+        ],
+        "withholdsFeats": [
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Heavy Weapons)"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "687903d4fd96706a",
+      "name": "Armor Proficiency (Light)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "effd749bc7b924d2",
+      "name": "Armor Proficiency (Medium)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Armor Proficiency (Light)"
+        ],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "71bfda099fcccc5e",
+      "name": "Careful Shot",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Point-Blank Shot"
+        ],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +2",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.ranged",
+            "value": 1,
+            "condition": "after Aiming",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "aim"
+            ],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>If you Aim before a ranged attack, you gain +1 on that attack roll.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7d47c97ad55d474b",
+      "name": "Martial Arts I",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "dodge",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "unarmed.step",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "martialArts"
+        ],
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "895dd227181799ad",
+      "name": "Point-Blank Shot",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.ranged",
+            "value": 1,
+            "condition": "against targets within Point-Blank Range",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "pointBlank"
+            ],
+            "action": ""
+          },
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "damage.ranged",
+            "value": 1,
+            "condition": "against targets within Point-Blank Range",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "pointBlank"
+            ],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b0e9d8cd5e079140",
+      "name": "Precise Shot",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Point-Blank Shot"
+        ],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.ranged",
+            "value": 5,
+            "condition": "Precise Shot",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "intoMelee"
+            ],
+            "action": "",
+            "state": [],
+            "confirm": false,
+            "dice": 0,
+            "type": "into melee"
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "be606a5c99a25947",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Dexterity 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "splitMove"
+        ],
+        "description": "<p>When attacking with a melee or ranged weapon you may move both before and after the attack, as long as the total distance does not exceed your speed.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8d6c455968b1991f",
+      "name": "Weapon Focus (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Weapon Proficiency with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4284cccb35c9913f",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "af3252981cb0633d",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e8d9acc9b273f241",
+      "name": "Battle Analysis",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Commando",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.knowledgeTactics",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift",
+            "skillUse": "knowledge-tactics-battle-analysis"
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check to learn which allies and enemies in sight are at half hit points or less. With a DC 15 Use Computer check as well, it works on vehicles.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "swift",
+        "actionTimes": 1,
+        "grantsUses": [
+          "knowledge-tactics-battle-analysis"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "baec7d3598449307",
+      "name": "Cover Fire",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Commando",
+        "prerequisites": [
+          "Battle Analysis"
+        ],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When you make a ranged attack with a pistol or rifle, allies within 6 squares gain +1 Reflex Defense until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "effects": [
+          {
+            "label": "",
+            "applies": "allies",
+            "duration": "round",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Covered by {source}'s fire.",
+            "modifiers": [
+              {
+                "target": "defense.reflex",
+                "value": 1,
+                "type": "",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              }
+            ],
+            "action": ""
+          }
+        ],
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "062c951db708cac9",
+      "name": "Devastating Attack (Pistols)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Specialist",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "treat the target's damage threshold as 5 lower",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3997e6989561577e",
+      "name": "Greater Weapon Focus (Pistols)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Master",
+        "prerequisites": [],
+        "requirements": "Weapon Focus with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c82426d9a4cf6eee",
+      "name": "Weapon Specialization (Pistols)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Weapon Specialist",
+        "prerequisites": [],
+        "requirements": "Weapon Focus with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 18000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "43da321eb657fd67",
+      "name": "Heavy Blaster Pistol",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Pistols",
+        "damage": "3d8",
+        "damageType": "energy",
+        "ranged": true,
+        "ignoresDR": false,
+        "light": false,
+        "size": "medium",
+        "cost": 750,
+        "weight": 1.3,
+        "availability": [
+          "military"
+        ],
+        "range": "pistol",
+        "ranges": "",
+        "accuracy": "inaccurate",
+        "single": true,
+        "autofire": false,
+        "stun": "setting",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A hard-hitting sidearm with no further special rules. Its power pack lasts only 50 shots.</p>",
+        "arc": false,
+        "damageTypeAlt": "",
+        "damageTypeMode": "",
+        "oneHandPenalty": false,
+        "damage2": "",
+        "thrown": false,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "opportunity": true,
+        "ammoType": "Power Pack",
+        "ammoCapacity": 50,
+        "ammoLeft": 50,
+        "reloadAction": "move",
+        "generator": "",
+        "onGenerator": false,
+        "stackable": false,
+        "quantity": 1,
+        "tags": [
+          "blaster"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 19000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b77d5c0047c4ea83",
+      "name": "Comlink, Short-Range",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Communications",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
+        "stackable": false,
+        "size": "fine"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 20000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 34000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 8,
+        "hp": 86,
+        "threshold": 24,
+        "reflex": 24,
+        "fortitude": 24,
+        "will": 20,
+        "bab": 8,
+        "initiative": 11,
+        "skills": {
+          "initiative": 11,
+          "perception": 11,
+          "stealth": 11,
+          "treatInjury": 11
+        }
+      }
+    }
+  }
+}

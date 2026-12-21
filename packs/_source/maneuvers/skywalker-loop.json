@@ -1,0 +1,31 @@
+{
+  "_id": "sagaMv9d9e98f2ce",
+  "name": "Skywalker Loop",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "dogfight"
+    ],
+    "targets": "One opponent in a dogfight with you.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Make an attack of opportunity against that opponent."
+      }
+    ],
+    "special": "Use only when a dogfight opponent fails its opposed Pilot check to attack you.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>When a dogfight opponent fails to get a shot on you, you loop around and get an attack of opportunity against it.</p>",
+    "does": "attack",
+    "answers": [
+      "dogfightFoeFailed"
+    ],
+    "answersWithin": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "sagaTplaa79dfde7",
+  "_key": "!items!sagaTplaa79dfde7",
+  "name": "Shaped Beast: Armored Defenses",
+  "type": "trait",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>A beast altered by Yuuzhan Vong shapers; each alteration is its own template, and each raises its challenge level by 1. Force-users can still sense it.</p><p>All its defenses +3.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "beast"
+      ],
+      "kind": "creature",
+      "summary": "CL +1, defenses +3",
+      "clPlus": 1
+    },
+    "modifiers": [
+      {
+        "target": "defense.all",
+        "value": 3,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

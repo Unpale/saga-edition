@@ -1,0 +1,40 @@
+{
+  "_id": "sagaHz1d9f6b205d",
+  "name": "Exploding Fungus",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Contact",
+      "Energy",
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature or object touches the fungus.",
+    "attack": 3,
+    "defense": "reflex",
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Once per fungus, when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "description": "<p>A fungus full of chemicals that explode when disturbed.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "sagaKbf093c9abb5",
+  "name": "Hot Shot",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-hot-shot",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Per weapon size category above Tiny",
+        "value": 5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed.",
+    "success": "The weapon deals +3 damage; a natural attack roll of 5 or lower Disables it and a natural 1 makes it explode.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Overload an energy weapon so that it hits harder at the risk of mishap. The DC is 20 plus 5 for each size category of the weapon above Tiny. The modified weapon deals +3 damage, but a natural attack roll of 5 or lower Disables it, and a natural 1 makes it explode, dealing its modified damage to the wielder and half to adjacent creatures.</p>",
+    "common": false
+  }
+}

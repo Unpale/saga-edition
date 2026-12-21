@@ -1,0 +1,102 @@
+{
+  "_id": "sagaL83fc93abdfe",
+  "name": "Telekinetic Practice",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "A deep bowl and a polished stone orb",
+    "tiers": [
+      {
+        "dc": 18,
+        "text": "Gain 1 temporary Force Point, usable only on a Use the Force check made to activate a [Telekinetic] Force power."
+      },
+      {
+        "dc": 23,
+        "text": "Gain 2 temporary Force Points, usable only on Use the Force checks made to activate [Telekinetic] Force powers."
+      },
+      {
+        "dc": 28,
+        "text": "Gain 2 temporary Force Points, usable only to add to Use the Force checks made to activate [Telekinetic] Force powers or to reroll such a check; the second result stands even if worse."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "formula": "",
+        "type": "force",
+        "condition": "reroll a [Telekinetic] power's check; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "atResult": 28,
+        "kind": "reroll",
+        "keep": "second",
+        "costsForce": true,
+        "onlyFor": [
+          "telekinetic"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Telekinetic Force Points",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "1 temporary Force Point, only on Use the Force checks for [Telekinetic] powers.",
+        "atResult": 18,
+        "reserveForce": 1,
+        "reserveFor": [
+          "telekinetic"
+        ]
+      },
+      {
+        "label": "Telekinetic Force Points",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "2 temporary Force Points, only on Use the Force checks for [Telekinetic] powers.",
+        "atResult": 23,
+        "reserveForce": 2,
+        "reserveFor": [
+          "telekinetic"
+        ]
+      },
+      {
+        "label": "Telekinetic Force Points",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "2 temporary Force Points, only on Use the Force checks for [Telekinetic] powers.",
+        "atResult": 28,
+        "reserveForce": 2,
+        "reserveFor": [
+          "telekinetic"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>An exercise in telekinetic precision that grants temporary Force Points for [Telekinetic] powers. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 77000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

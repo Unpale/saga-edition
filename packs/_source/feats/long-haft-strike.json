@@ -1,0 +1,46 @@
+{
+  "_id": "sagaF26b77b7f142",
+  "name": "Long Haft Strike",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.double",
+        "value": 1,
+        "condition": "",
+        "weaponNames": [
+          "Lightsaber Pike",
+          "Long-Handle Lightsaber"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Wielding a Lightsaber Pike or Long-Handle Lightsaber, you can attack with both ends, treating it as a double weapon.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 272000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

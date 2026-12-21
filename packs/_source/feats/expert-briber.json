@@ -1,0 +1,69 @@
+{
+  "_id": "sagaF6fc5b1357ce",
+  "name": "Expert Briber",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Charisma 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.dc",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "Haggle",
+          "Bribery"
+        ],
+        "unless": []
+      },
+      {
+        "target": "haggle.dc",
+        "value": -10,
+        "condition": "",
+        "onlyFor": [
+          "Haggle"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When using the Haggle or Bribery applications of Persuasion, the DC to reduce the price is 10 lower.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 435000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

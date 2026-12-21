@@ -1,0 +1,94 @@
+{
+  "_id": "sagaF23b8ba48105",
+  "name": "K'thri Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Dual Weapon Mastery I",
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "round",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "one attack as a swift action, base unarmed damage only",
+        "group": "Unarmed",
+        "useSkill": "",
+        "when": [],
+        "action": "swift",
+        "state": [
+          "armorLightOrNone"
+        ],
+        "confirm": false,
+        "dice": 0,
+        "replaces": true
+      },
+      {
+        "target": "damage.melee",
+        "formula": "0 - max(0, @abilities.str.mod) - @halfLevel",
+        "rider": true,
+        "group": "Unarmed",
+        "state": [
+          "armorLightOrNone"
+        ],
+        "condition": "base unarmed damage only"
+      },
+      {
+        "target": "attack.melee",
+        "condition": "once per encounter a miss deals half damage",
+        "group": "Unarmed",
+        "state": [
+          "armorLightOrNone"
+        ]
+      },
+      {
+        "target": "attack.melee",
+        "kind": "reroll",
+        "keep": "second",
+        "per": "encounter",
+        "group": "Unarmed",
+        "state": [
+          "armorLightOrNone"
+        ],
+        "condition": "K'thri Expertise: one unarmed attack of a full attack"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>In light or no armor: once per round, as a swift action, make one unarmed attack within reach dealing base unarmed damage only (no Strength or level bonus). Once per encounter, a missed unarmed attack deals half damage. K'thri Expertise: once per encounter in a full attack, reroll one unarmed attack and keep the second result.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 215000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

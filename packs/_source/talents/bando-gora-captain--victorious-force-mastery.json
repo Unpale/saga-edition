@@ -1,0 +1,56 @@
+{
+  "_id": "sagaTc9e150aad19",
+  "name": "Victorious Force Mastery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bando Gora Captain",
+    "prerequisites": [],
+    "requirements": "Force Training",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Return a Force power",
+        "trigger": "drop",
+        "regains": "power"
+      },
+      {
+        "label": "Return a Force power",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "foeDrop",
+        "triggerWhen": [
+          "damagedByMe"
+        ],
+        "regains": "power",
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy you damaged this encounter drops to 0 hit points, return one spent Force power to your suite as a free action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5109000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

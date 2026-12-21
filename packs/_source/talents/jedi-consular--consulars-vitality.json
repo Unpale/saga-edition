@@ -1,0 +1,75 @@
+{
+  "_id": "sagaTd78fe5046e2",
+  "name": "Consular's Vitality",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Ally",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "5 + @abilities.cha.mod",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Vitality from {source}.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Self penalty",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per round, as a swift action, give one ally within 12 squares and in sight bonus hit points equal to 5 + your Charisma modifier until your next turn. You then take -5 on Use the Force checks until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5008000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

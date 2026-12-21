@@ -1,0 +1,30 @@
+{
+  "_id": "sagaAbba22a70311",
+  "name": "Rumble",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>As a full-round action it shakes the ground, attacking at +10 the Reflex Defense of every character on or under the ground within 6 squares. A hit knocks the target prone, or holds one that is underground where it is; on a miss, movement on or through the ground costs double until the end of its next turn. It goes on for rounds equal to its Constitution bonus (at least 2), attacking each round; a DC 20 Endurance check prolongs it. For Subterranean creatures.</p>",
+    "action": "fullRound",
+    "attack": 10,
+    "defense": "reflex",
+    "prone": true,
+    "reach": 6,
+    "keywords": [
+      "Area"
+    ],
+    "effect": "Standing up takes a full-round action. A target underground cannot move.",
+    "missEffect": "Movement on or through the ground costs double until the end of its next turn.",
+    "recurs": "other",
+    "recurrence": "Attacks again each round, for rounds equal to its Constitution bonus (at least 2); a DC 20 Endurance check prolongs it."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Rumble",
+      "covers": [
+        "Rumble"
+      ]
+    }
+  }
+}

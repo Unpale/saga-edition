@@ -1,0 +1,200 @@
+{
+  "_id": "sagaVa8f0ceab273",
+  "name": "Protector VI Patrol Speeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 36
+      },
+      "dex": {
+        "value": 20
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 75,
+      "max": 75,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 3
+    },
+    "maxVelocity": "800 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 6,
+    "cargo": "0.5 Tons",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "50,000 (40,000 Used)",
+    "stations": [
+      {
+        "id": "e0e82f8d",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Protector VI Patrol Speeder",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "973fb0015327c1b7",
+      "name": "Light Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "1500",
+        "costBase": 1500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "e0e82f8d",
+        "damage": "3d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c065c4c6d298106f",
+      "name": "Rocket Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "e0e82f8d",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 2,
+        "area": "burst",
+        "areaRadius": 2,
+        "range": "missile",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 29300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 16,
+        "flatFooted": 11,
+        "fortitude": 23,
+        "threshold": 33,
+        "hp": 75,
+        "initiative": 9,
+        "perception": 6,
+        "pilot": 9,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 25,
+        "baseAttack": 2,
+        "weapons": {
+          "Light Laser Cannon": {
+            "attack": 6,
+            "damage": "3d10x2"
+          },
+          "Rocket Launcher": {
+            "attack": 6,
+            "damage": "5d10x2, 2-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

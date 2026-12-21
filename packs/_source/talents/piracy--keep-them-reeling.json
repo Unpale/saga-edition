@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTaf4ed9c5569",
+  "name": "Keep Them Reeling",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Piracy",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "it hit: no damage",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "You must move or withdraw away from {source} on your next turn.",
+        "modifiers": [],
+        "action": "",
+        "trigger": "attack",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "area",
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a melee attack. On a hit it deals no damage, but the target must move or withdraw away from you on its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5865000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

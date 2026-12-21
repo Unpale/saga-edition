@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT14126444efb",
+  "name": "Dark Side Bane",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [
+      "Dark Side Sense"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "power.damage",
+        "formula": "max(1, @abilities.cha.mod)",
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "targetDarkSide"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Damage-dealing Force powers that hit a creature with a Dark Side Score of 1 or more deal extra damage equal to your Charisma bonus, minimum +1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5496000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

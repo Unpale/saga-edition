@@ -1,0 +1,149 @@
+{
+  "_id": "sagaT23761325390",
+  "name": "Slowing Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [
+      "Debilitating Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Slowed (pistol)",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Flat-footed, no Dexterity bonus to Reflex; ends early when back to normal on the condition track.",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Pistols",
+        "asks": true,
+        "flatFooted": true
+      },
+      {
+        "label": "2 squares more (pistol)",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Speed reduced by 4 in all, or by half if that is more; ends early when back to normal on the condition track.",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2
+          }
+        ],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Pistols",
+        "cost": "forcePoint",
+        "flatFooted": true
+      },
+      {
+        "label": "Slowed (rifle)",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Rifles",
+        "asks": true,
+        "applies": "target",
+        "duration": "encounter",
+        "flatFooted": true,
+        "text": "Flat-footed, no Dexterity bonus to Reflex; ends early when back to normal on the condition track.",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2
+          }
+        ]
+      },
+      {
+        "label": "2 squares more (rifle)",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Rifles",
+        "cost": "forcePoint",
+        "applies": "target",
+        "duration": "encounter",
+        "flatFooted": true,
+        "text": "Speed reduced by 4 in all, or by half if that is more; ends early when back to normal on the condition track.",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A target hit by your Debilitating Shot loses 2 squares of speed and is flat-footed without its Dexterity bonus to Reflex, until it returns to normal on the condition track or the encounter ends. A Force Point raises the speed loss to 4 squares or half its speed, whichever is more.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5894000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

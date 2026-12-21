@@ -1,0 +1,82 @@
+{
+  "_id": "sagaMv65ba6a62b8",
+  "name": "Segnor's Loop",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "One target within range.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Make an immediate Attack Run against the target; it gives -10 to your Reflex Defense instead of the usual -2."
+      },
+      {
+        "dc": 25,
+        "text": "Make an immediate Attack Run against the target; it gives -5 to your Reflex Defense instead of the usual -2."
+      },
+      {
+        "dc": 30,
+        "text": "Make an immediate Attack Run against the target with the usual -2 to your Reflex Defense."
+      },
+      {
+        "dc": 35,
+        "text": "Make an immediate Attack Run against the target; it gives only -1 to your Reflex Defense instead of the usual -2."
+      }
+    ],
+    "special": "Use only when you end your turn farther from the target than you started it.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": -8,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 20
+      },
+      {
+        "target": "defense.reflex",
+        "value": -3,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 25
+      },
+      {
+        "target": "defense.reflex",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 35
+      },
+      {
+        "target": "defense.reflex",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 30
+      }
+    ],
+    "description": "<p>After pulling away from a target, you swing back for an immediate Attack Run whose defense penalty depends on your check.</p>",
+    "does": "attackRun",
+    "answers": [
+      "turnEnd"
+    ],
+    "answersWithin": 0
+  }
+}

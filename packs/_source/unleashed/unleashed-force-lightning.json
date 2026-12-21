@@ -1,0 +1,36 @@
+{
+  "_id": "sagaN16cf9e20a7c",
+  "name": "Unleashed Force Lightning",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Force Lightning"
+    ],
+    "sensitive": true,
+    "power": "Force Lightning",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "setArea": "cone",
+        "setAreaRadius": 6,
+        "saysTarget": "all creatures in a 6-square cone"
+      }
+    ],
+    "description": "<p>The power strikes every creature in a 6-square cone that starts at you.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 22000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "sagaPe81b0b21c7a",
+  "name": "Imperial Knight",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 2,
+    "fortitude": 2,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Armor Specialist",
+      "Duelist",
+      "Lightsaber Combat",
+      "Knight's Armor",
+      "Knight's Resolve"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 0,
+    "minBab": 7,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needFeats": [
+      "Armor Proficiency (Light)",
+      "Armor Proficiency (Medium)",
+      "Force Sensitivity",
+      "Weapon Proficiency (Lightsabers)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "Must be a sworn defender of the Fel Emperor.",
+    "features": [],
+    "techniqueLevels": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>An armored Force-using lightsaber fighter with full attack progression and steady defenses, who gains a new Force technique every other level.</p>"
+  }
+}

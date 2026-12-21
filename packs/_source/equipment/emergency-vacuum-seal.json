@@ -1,0 +1,59 @@
+{
+  "_id": "sagaE8964b3af091",
+  "name": "Emergency Vacuum Seal",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Life Support",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.9,
+    "cost": 750,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Emergency Vacuum Seal: jury-rigging a starship with a hull breach moves it +1 additional step on the condition track",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-jury-rig"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Patches a starship hull breach. When used with a Mechanics check to jury-rig a starship that has a hull breach, the ship moves 1 extra step up the condition track.</p>",
+    "stackable": true,
+    "size": "diminutive",
+    "plural": "Emergency Vacuum Seals"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 773000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

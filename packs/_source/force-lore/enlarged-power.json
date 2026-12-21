@@ -1,0 +1,86 @@
+{
+  "_id": "sagaLc96b318eda8",
+  "name": "Enlarged Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Enlarged Power: on an area power, spend a Force Point to double the distance the area extends or a Destiny Point to multiply it by 5",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "The area reaches twice as far",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "areaTimes": 2,
+        "needs": [
+          "area"
+        ]
+      },
+      {
+        "label": "The area reaches five times as far",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "areaTimes": 5,
+        "needs": [
+          "area"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use a Force power that affects an area such as a cone or radius, spend a Force Point to double how far the effect extends from your square, or a Destiny Point to multiply that distance by 5.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 65000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

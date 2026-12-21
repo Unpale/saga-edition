@@ -1,0 +1,44 @@
+{
+  "_id": "sagaH5a76a2c0d20",
+  "name": "Defensive",
+  "type": "followerTemplate",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "abilityChoices": [
+      "dex",
+      "wis"
+    ],
+    "abilityBonus": 2,
+    "ability": "",
+    "baseAttack": "threeQuarters",
+    "feats": [
+      "Armor Proficiency (Light)"
+    ],
+    "grantedSkills": [
+      "endurance"
+    ],
+    "skillPicks": 0,
+    "only": "",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A follower who holds a position: +2 to Dexterity or Wisdom, +2 to Reflex Defense, proficient with light armor and trained in Endurance. Base attack bonus goes up three levels in every four.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

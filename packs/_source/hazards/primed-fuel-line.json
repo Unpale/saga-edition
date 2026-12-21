@@ -1,0 +1,55 @@
+{
+  "_id": "sagaHz986d387edd",
+  "name": "Primed Fuel Line",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 13,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Contact"
+    ],
+    "environment": "Civilized",
+    "trigger": "A character enters a square under the fuel line; 4-square burst.",
+    "attack": 13,
+    "defense": "reflex",
+    "damage": "8d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "mechanics",
+        "dc": 20,
+        "requires": "",
+        "text": "As a full-round action, drains the line so it cannot explode; failing by 1-4 allows a retry, failing by 5 or more sets it off.",
+        "ends": true
+      },
+      {
+        "skill": "perception",
+        "dc": 20,
+        "requires": "",
+        "text": "Spots the primed line and understands the danger.",
+        "ends": false
+      }
+    ],
+    "special": "Can be set off by an attack (Reflex Defense 20, DR 5, 10 hit points). Characters next to the doors or on the lower level have cover against the blast (+5 to Reflex Defense, no damage on a miss).",
+    "description": "<p>A fuel line rigged to explode when someone walks beneath it.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "_id": "sagaN7a48fdde773",
+  "name": "Carrier Butterfly",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 1,
+    "size": "diminutive",
+    "abilities": {
+      "str": {
+        "value": 2
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 6
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 13
+      },
+      "cha": {
+        "value": 16
+      }
+    },
+    "clManual": 0,
+    "noConstitution": false,
+    "hp": {
+      "value": 2,
+      "max": 2,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 8,
+    "speeds": [
+      {
+        "mode": "fly",
+        "squares": 8
+      }
+    ],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "deception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Diminutive Beast 1</p>"
+  },
+  "prototypeToken": {
+    "name": "Carrier Butterfly",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "763a5afc612d41f9",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 1,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "bd2efb06089c950e",
+      "name": "Skill Training (Deception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "deception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a3486643d8f75b14",
+      "name": "Mimicry",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Reproduces long sequences of sounds it has heard exactly, with no Deception check, but cannot alter them.</p>",
+        "modifiers": [
+          {
+            "target": "skill.deception",
+            "value": 0,
+            "formula": "",
+            "condition": "Mimicry: copies a heard sound exactly with no check; cannot alter it",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 3000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 5400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 0,
+        "hp": 2,
+        "threshold": 8,
+        "reflex": 19,
+        "fortitude": 8,
+        "will": 11,
+        "bab": 0,
+        "initiative": 4,
+        "skills": {
+          "deception": 8,
+          "stealth": 24
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "sagaL9a463f5c8b0",
+  "name": "Eyes of the Force",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "A two-dimensional image display and an assistant",
+    "tiers": [
+      {
+        "dc": 13,
+        "text": "+1 Force bonus on Use the Force checks made for the Telepathy application."
+      },
+      {
+        "dc": 18,
+        "text": "+2 Force bonus on Use the Force checks made for the Telepathy application."
+      },
+      {
+        "dc": 23,
+        "text": "+2 Force bonus on Use the Force checks made for the Telepathy application. When you succeed at Telepathy against an unwilling target you also sense its surface emotions and stray thoughts, as the GM decides."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 13,
+        "onlyFor": [
+          "Telepathy"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 18,
+        "onlyFor": [
+          "Telepathy"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 23,
+        "onlyFor": [
+          "Telepathy"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Practice at reading an assistant's surface thoughts to identify hidden images, improving your Telepathy. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 74000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

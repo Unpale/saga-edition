@@ -1,0 +1,111 @@
+{
+  "_id": "sagaK739d36c0a85",
+  "name": "Improve Access",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-improve-access",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Computer is Hostile",
+        "value": -10,
+        "to": "check",
+        "auto": "attitude:hostile"
+      },
+      {
+        "label": "Computer is Unfriendly",
+        "value": -5,
+        "to": "check",
+        "auto": "attitude:unfriendly"
+      },
+      {
+        "label": "Computer is Indifferent",
+        "value": -2,
+        "to": "check",
+        "auto": "attitude:indifferent"
+      },
+      {
+        "label": "Computer is Friendly",
+        "value": 0,
+        "to": "check",
+        "auto": "attitude:friendly"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The computer's attitude shifts one step in your favor.",
+    "failure": "No change. Fail by 5 or more: attitude worsens one step and the administrator is notified. If the computer becomes Hostile, or you fail against a Hostile computer, it traces your location and alerts the nearest security; fail by 5 or more against a Hostile computer and it isolates your connection and rejects your access attempts for 24 hours.",
+    "tiers": [],
+    "description": "<p>Adjust a computer's attitude toward you to gain access to its programs and information. You must be able to communicate with it through a direct interface or an appropriate network. The check takes a modifier for the computer's current attitude and is set against the computer's Will Defense. A computer that is or becomes Hostile is dangerous: any failed attempt against it gets your exact location traced and the nearest security personnel notified.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "Attitude +1",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 1,
+        "flatFooted": false,
+        "blocksUse": false
+      },
+      {
+        "label": "Attitude -1",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 5,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": -1,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "sagaT36e380bcd81",
+  "name": "Long Stride",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fringer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "longStride"
+    ],
+    "description": "<p>Your speed increases by 2 squares in light armor or no armor. Natural fly, climb and swim speeds increase too.</p><p><em>Applied automatically.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1029000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

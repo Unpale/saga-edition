@@ -1,0 +1,40 @@
+{
+  "_id": "sagaN3eb86c08f7c",
+  "name": "Unleashed Penetrating Attack",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Penetrating Attack"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "Attacks ignore all damage reduction.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "Unleashed Penetrating Attack: ignore all damage reduction",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "description": "<p>Use it when you attack. Until the start of your next turn your attacks ignore all of their targets' damage reduction.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 10000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

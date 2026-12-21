@@ -1,0 +1,77 @@
+{
+  "_id": "sagaHz4aaaa8ffbe",
+  "name": "Death Sticks",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature takes a dose.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Euphoric for 1 hour. It cannot spend Force Points.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Every use after the first shortens the euphoria by 5 minutes. When it ends, use Death Sticks (Addiction).",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 600,
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 1,
+        "type": "morale",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "defense.all",
+        "value": 1,
+        "type": "morale",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": -10,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "forcePoints",
+        "value": 0,
+        "type": "",
+        "condition": "cannot be spent during the euphoria",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>An addictive narcotic that lifts its user for a while and dulls any bond with the Force.</p>"
+  }
+}

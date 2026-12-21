@@ -1,0 +1,384 @@
+{
+  "_id": "sagaV85c255f5a9f",
+  "name": "GR-75 Medium Transport",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "capitalShip",
+    "size": "colossalFrigate",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 58
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 400,
+      "max": 400,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 14,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 2
+    },
+    "maxVelocity": "650 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 6,
+    "quality": "normal",
+    "passengers": 40,
+    "cargo": "19,000 Tons",
+    "consumables": "6 Months",
+    "carriedCraft": "",
+    "hyperdrive": "Class 4, Navicomputer",
+    "availability": "Licensed",
+    "cost": "350,000 (125,000 Used)",
+    "stations": [
+      {
+        "id": "f9697b05",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "3d5c5d5d",
+        "role": "gunner",
+        "label": "Laser Cannon, Double, Point-Defense",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "61a71707",
+        "role": "gunner",
+        "label": "Laser Cannon, Double, Point-Defense",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "bd09ef09",
+        "role": "gunner",
+        "label": "Laser Cannon, Double, Point-Defense",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4a58d6de",
+        "role": "gunner",
+        "label": "Laser Cannon, Double, Point-Defense",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b46aadb9",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Focused Fire (1 Square).</p>",
+    "escapePods": 6
+  },
+  "prototypeToken": {
+    "name": "GR-75 Medium Transport",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "4e7cd354663f1443",
+      "name": "Laser Cannon, Double, Point-Defense",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "3d5c5d5d",
+        "quantity": 4,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "autofire": true,
+        "pointDefense": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 8500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5a1bb957f9c855b5",
+      "name": "Starship Shields, SR 45",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "4000 (Base)",
+        "costBase": 4000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 45,
+        "shieldCurrent": 45,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 45. Only for ships of Colossal size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "14863156608aad8f",
+      "name": "Hyperdrive, Class 4",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "1000 (Base)",
+        "costBase": 1000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 4,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 4 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9dd514f28ffbc604",
+      "name": "Navicomputer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 2000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to astrogate",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Navicomputer: astrogation can be attempted untrained",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 16900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 8,
+        "reflex": 14,
+        "flatFooted": 14,
+        "fortitude": 34,
+        "threshold": 134,
+        "hp": 400,
+        "initiative": -5,
+        "perception": 5,
+        "pilot": -5,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 44,
+        "baseAttack": 0,
+        "weapons": {
+          "Laser Cannon, Double, Point-Defense": {
+            "attack": 1,
+            "damage": "4d10x2"
+          }
+        }
+      }
+    }
+  }
+}

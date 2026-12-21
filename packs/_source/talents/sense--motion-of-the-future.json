@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT1bf0e06f9d5",
+  "name": "Motion of the Future",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sense",
+    "prerequisites": [
+      "Force Perception"
+    ],
+    "requirements": "Farseeing",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May force one attacker to reroll its attack or Use the Force check, keeping the second result.",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 0,
+            "condition": "force one attacker to reroll, keeping the second result",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, spend a Farseeing from your suite. Until the end of your next turn, when you are targeted by an attack or power you can make the attacker reroll and keep the second result.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5316000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

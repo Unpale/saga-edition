@@ -1,0 +1,74 @@
+{
+  "_id": "sagaF029d97770fb",
+  "name": "Jedi Familiarity",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "forcePoints",
+        "value": 0,
+        "condition": "targeted by an ally's Force power or talent that does not harm you: press Use for 1 temporary Force Point",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Temporary Force Point",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "regains": "forcePoint",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when targeted or affected by an ally's Force power or Force talent, gain one temporary Force Point that is lost if unspent by the end of the encounter. Not if it damages you or moves you down the condition track.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 418000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

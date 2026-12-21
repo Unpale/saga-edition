@@ -1,0 +1,85 @@
+{
+  "_id": "sagaTcb568f934df",
+  "name": "Draw Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Commando",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "persuasion-draw-fire"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot attack anyone within 6 squares of {source} except {source}.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "type": "",
+            "condition": "you may not attack anyone within 6 squares of {source} except {source}",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-draw-fire"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1018000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

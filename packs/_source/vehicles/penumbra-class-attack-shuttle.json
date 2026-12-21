@@ -1,0 +1,328 @@
+{
+  "_id": "sagaVb329147eb43",
+  "name": "Penumbra-Class Attack Shuttle",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 9,
+    "abilities": {
+      "str": {
+        "value": 40
+      },
+      "dex": {
+        "value": 20
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 110,
+      "max": 110,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 12,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,175 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 10,
+    "cargo": "20 Tons",
+    "consumables": "1 Month",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "250,000 (135,000 Used)",
+    "stations": [
+      {
+        "id": "fb7d9cf9",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "74f2370b",
+        "role": "gunner",
+        "label": "Medium Concussion Missiles",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "1da8a848",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Fire-Link (Medium Laser Cannons, Medium Concussion Missiles).</p>",
+    "escapePods": 2
+  },
+  "prototypeToken": {
+    "name": "Penumbra-Class Attack Shuttle",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "2ae3c6b85ca8b7c2",
+      "name": "Medium Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "4000",
+        "costBase": 8000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Restricted",
+        "station": "fb7d9cf9",
+        "damage": "5d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "01a667a2671902d0",
+      "name": "Medium Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "3500",
+        "costBase": 7000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 6,
+        "availability": "Military",
+        "station": "74f2370b",
+        "damage": "10d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Medium Concussion Missiles",
+        "ammoCapacity": 12,
+        "ammoLeft": 12,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "condition": "with armor-piercing concussion missiles (Penetration 10: ignore the first 10 points of DR or Shield Rating)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 16 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "21a8ef8a997bec95",
+      "name": "Starship Shields, SR 20",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "1250 (Base)",
+        "costBase": 1250,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 20,
+        "shieldCurrent": 20,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 20. Only for ships of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 28600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 9,
+        "reflex": 17,
+        "flatFooted": 12,
+        "fortitude": 25,
+        "threshold": 75,
+        "hp": 110,
+        "initiative": 1,
+        "perception": 6,
+        "pilot": 0,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 37,
+        "baseAttack": 2,
+        "weapons": {
+          "Medium Laser Cannons": {
+            "attack": 6,
+            "damage": "5d10x2"
+          },
+          "Medium Concussion Missiles": {
+            "attack": 4,
+            "damage": "10d10x2"
+          }
+        }
+      }
+    }
+  }
+}

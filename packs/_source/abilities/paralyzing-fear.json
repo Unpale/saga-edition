@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAb015b1949e5",
+  "name": "Paralyzing Fear",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature that starts its turn within 6 squares and in its line of sight is attacked at +10 against its Will Defense; on a hit it is immobilized until the start of its next turn. This is a fear effect.</p>",
+    "attack": 10,
+    "defense": "will",
+    "aura": 6,
+    "statuses": [
+      "immobilized"
+    ],
+    "lasts": 1,
+    "kinds": [
+      "fear"
+    ],
+    "keywords": [
+      "Fear"
+    ],
+    "special": "Only creatures with line of sight to it."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Marsh Haunt"
+      ],
+      "plain": "Paralyzing Fear",
+      "covers": [
+        "Paralyzing Fear"
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_id": "sagaK2ffedf89684",
+  "name": "Sense Surroundings",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-sense-surroundings",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Until the start of your next turn, cover and concealment do not count against your Perception checks to detect or observe targets.",
+        "rules": [
+          "perceiveConcealed"
+        ],
+        "trained": false
+      },
+      {
+        "dc": 20,
+        "text": "Until the start of your next turn, cover and concealment do not count against your Perception checks to detect or observe targets, those with total cover included.",
+        "rules": [
+          "perceiveConcealed",
+          "perceiveThrough"
+        ],
+        "trained": false
+      },
+      {
+        "dc": 30,
+        "text": "Until the start of your next turn, cover and concealment do not count against your Perception checks to detect or observe targets, those with total cover and Yuuzhan Vong included.",
+        "rules": [
+          "perceiveConcealed",
+          "perceiveThrough",
+          "perceiveForceInvisible"
+        ],
+        "trained": true
+      },
+      {
+        "dc": 35,
+        "text": "Until the start of your next turn, cover and concealment do not count against your Perception checks to detect or observe targets, those with total cover and Yuuzhan Vong included, even Yuuzhan Vong with total cover.",
+        "rules": [
+          "perceiveConcealed",
+          "perceiveThrough",
+          "perceiveForceInvisible",
+          "perceiveForceInvisibleThrough"
+        ],
+        "trained": true
+      }
+    ],
+    "description": "<p>Ignore the effects of cover and concealment on your Perception checks to detect or observe targets until the start of your next turn. The DC is 5 higher against targets with total cover. Detecting Yuuzhan Vong targets this way requires being trained in the skill and a DC 30 check, with the same effect.</p>",
+    "common": true,
+    "successRules": [],
+    "effectKinds": [
+      "senseSurroundings"
+    ],
+    "granted": false,
+    "shortcut": "combat"
+  }
+}

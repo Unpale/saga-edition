@@ -1,0 +1,100 @@
+{
+  "_id": "sagaT4b09bd2c5d4",
+  "name": "Piercing Hit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Master Scout",
+    "prerequisites": [
+      "Acute Senses",
+      "Keen Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Binding Hit",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "No armor bonus to Reflex Defense and flat-footed until you spend a standard action to adjust your armor.",
+        "modifiers": [],
+        "action": "standard"
+      },
+      {
+        "label": "Blinding Fire",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Other creatures, droids and vehicles have concealment from you.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Slowing Shot",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action attack that damages: Binding Hit (target loses its armor bonus to Reflex and is flat-footed until it spends a standard action), Blinding Fire (-2 on its attacks and others have concealment from it until your next turn ends), Slowing Shot (-2 squares speed until your next turn ends).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5916000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

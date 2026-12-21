@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE83b7051a983",
+  "name": "Sensory Implant",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Implants",
+    "implant": "implant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 2500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Sensory Implant: darkvision instead, if you already had low-light vision",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [
+      "lowLightVision"
+    ],
+    "description": "<p>A brain implant that sharpens sight: it grants low-light vision, or darkvision if you already have low-light vision.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 902000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

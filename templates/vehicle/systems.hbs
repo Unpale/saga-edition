@@ -1,0 +1,41 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="systems">
+  <div class="suite-bar">
+    
+    <label class="inline" data-tooltip="{{localize 'SAGA.Vehicle.emplacementTip'}}">{{localize "SAGA.Vehicle.emplacement"}} <input type="number" name="system.emplacement" value="{{system.emplacement}}" min="0"></label>
+    <span class="hint{{#if emplacement.short}} overdue{{/if}}" {{#if emplacement.shortText}}data-tooltip="{{emplacement.shortText}}"{{/if}}>{{localize "SAGA.Vehicle.emplacementUsed"}}: {{emplacement.used}} / {{emplacement.spare}}</span>
+    <span class="hint" data-tooltip="{{localize 'SAGA.Vehicle.addedCostTip'}} ×{{emplacement.costModifier}}">{{localize "SAGA.Vehicle.addedCost"}}: {{emplacement.cost}}</span>
+    <span class="head-actions"><button type="button" class="add browse" data-action="browseItems"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button></span>
+  </div>
+  {{#each systems}}
+  <div class="block-head">
+    <h3>{{localize label}}</h3>
+    <button type="button" class="add" data-action="createItem" data-category="{{category}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Vehicle.addSystem"}}</button>
+  </div>
+  {{#if rows.length}}
+  <ol class="item-list vehicle-systems">
+    {{#each rows}}
+    <li class="item-row" data-item-id="{{id}}">
+      <div class="item-line">
+        {{#if isShield}}<button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleShield" aria-pressed="{{active}}">{{localize (ifThen active "SAGA.Vehicle.shieldsUp" "SAGA.Vehicle.shieldsDown")}}</button>{{/if}}
+        <img src="{{img}}" alt="">
+        <a class="item-name" data-action="editItem">{{name}}{{#if quantity}} ×{{quantity}}{{/if}}{{#if stock}} <small class="hint">{{localize "SAGA.Vehicle.stockShort"}}</small>{{/if}}</a>
+        {{#if out}}<button type="button" class="tag fault" data-action="mendSystem" data-tooltip="{{localize 'SAGA.Vehicle.systemWorks'}}">{{localize "SAGA.Vehicle.systemOut"}}</button>{{/if}}
+        <span class="tags">{{facts}}</span>
+        {{#if ammo}}
+        <label class="inline ammo" data-tooltip="{{ammo.type}}"><input type="number" data-item-field="ammoLeft" value="{{ammo.left}}" min="0" max="{{ammo.capacity}}"> / {{ammo.capacity}}</label>
+        <button type="button" class="icon" data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Vehicle.restock'}}"><i class="fa-solid fa-rotate" inert></i></button>
+        {{/if}}
+        {{#if isWeapon}}<select data-item-field="station" data-tooltip="{{localize 'SAGA.VehicleSystem.station'}}">{{selectOptions stationChoices selected=station}}</select>{{/if}}
+        <span class="controls">
+          <button type="button" class="icon" data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen" inert></i></button>
+          <button type="button" class="icon" data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>
+        </span>
+      </div>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="empty">{{localize "SAGA.Vehicle.noSystems"}}</p>
+  {{/if}}
+  {{/each}}
+</section>

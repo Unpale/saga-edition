@@ -1,0 +1,60 @@
+{
+  "_id": "sagaTab3c9f6e59e",
+  "name": "Expert Gunner",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunner",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "vehicleWeapon"
+        ],
+        "action": "",
+        "formula": "",
+        "type": "",
+        "vehicleKinds": []
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>+1 on attack rolls with vehicle weapons.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1134000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE141cc62cd50",
+  "name": "Lectroticker",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Computers and Storage",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 1500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Lectroticker: swift action; the device makes one check to disable an electronic lock with its own bonus (+2 per 1,500 credits)",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-disable-device"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Illegal lock-bypass device. Activated as a swift action, it makes one Mechanics check of its own to disable an electronic lock, with a bonus of +2 or more set by its quality (each +2 costs 1,500 credits).</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 722000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

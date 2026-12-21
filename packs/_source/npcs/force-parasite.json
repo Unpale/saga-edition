@@ -1,0 +1,1783 @@
+{
+  "_id": "sagaN2e11bb478ab",
+  "name": "Force Parasite",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 15,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 15
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 13
+      },
+      "int": {
+        "value": 16
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "clManual": 9,
+    "noConstitution": false,
+    "hp": {
+      "value": 69,
+      "max": 69,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [
+      {
+        "kind": "disease",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "fear",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "poison",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "radiation",
+        "upTo": null,
+        "note": ""
+      }
+    ],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 4
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": -1
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "deception": {
+        "trained": true
+      },
+      "endurance": {
+        "trained": true
+      },
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Nonheroic 9/Jedi 5/Force Adept 1</p><p>Dark Side Score 14</p>"
+  },
+  "prototypeToken": {
+    "name": "Force Parasite",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "82922b65d36b8356",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 9,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from its list (Skill Focus and Skill Training may be taken more than once, for different skills).</p>",
+        "bonusFeatList": [],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false,
+        "startingFeatPicks": 3
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0c3b41aa3ebb34c3",
+      "name": "Jedi",
+      "type": "class",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "levels": 5,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 1,
+        "will": 1,
+        "forcePoints": 5,
+        "trainedSkills": 2,
+        "classSkills": [
+          "acrobatics",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "useTheForce"
+        ],
+        "startingFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Jedi Consular",
+          "Jedi Guardian",
+          "Jedi Sentinel",
+          "Lightsaber Combat"
+        ],
+        "startingCredits": "3d4 * 100",
+        "description": "<p>Jedi pair martial training with command of the Force. They are strongest in a fight and in defence, and the lightsaber is their signature weapon. Wisdom and Charisma matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 2 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 100, if this is your first class.</li>\n</ul>\n<h3>Class features</h3>\n<ul>\n<li><strong>Lightsaber:</strong> you start play with a lightsaber given by your master.</li>\n<li><strong>Lightsaber construction (7th heroic level):</strong> with Force Sensitivity and Weapon Proficiency (Lightsabers) you can build your own: 1,500 credits of parts (3,000 for large designs, 1,000 for small), 24 uninterrupted hours, then a DC 20 Use the Force check with no taking 20. Spend a Force Point as a full-round action to attune it and you gain +1 on attack rolls with it.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Acrobatic Strike",
+          "Assured Attack",
+          "Attack Combo (Melee)",
+          "Battering Attack",
+          "Brilliant Defense",
+          "Brink of Death",
+          "Burst of Speed",
+          "Cleave",
+          "Close Combat Escape",
+          "Combat Reflexes",
+          "Critical Strike",
+          "Deft Charge",
+          "Dive for Cover",
+          "Dodge",
+          "Double Attack",
+          "Dreadful Rage",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Elder's Knowledge",
+          "Fast Surge",
+          "Feat of Strength",
+          "Fight Through Pain",
+          "Flurry",
+          "Force Readiness",
+          "Force Sensitivity",
+          "Force of Personality",
+          "Grapple Resistance",
+          "Great Cleave",
+          "Impetuous Move",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Impulsive Flight",
+          "Instinctive Attack",
+          "Instinctive Defense",
+          "Lightning Draw",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mobility",
+          "Moving Target",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Retreat",
+          "Power Attack",
+          "Powerful Charge",
+          "Quick Draw",
+          "Rapid Reaction",
+          "Rapid Strike",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Risk Taker",
+          "Running Attack",
+          "Savage Attack",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Staggering Attack",
+          "Stand Tall",
+          "Stay Up",
+          "Strong in the Force",
+          "Swarm",
+          "Tactical Advantage",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike",
+          "Withdrawal Strike"
+        ],
+        "noDroids": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "fbc39b3e70da638e",
+      "name": "Force Adept",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 1,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 2,
+        "fortitude": 2,
+        "will": 4,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Dark Side Devotee",
+          "Force Adept",
+          "Force Item",
+          "Imperial Inquisitor",
+          "Beastwarden",
+          "Mystic",
+          "Telepath"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 7,
+        "minBab": 0,
+        "needSkills": [
+          "useTheForce"
+        ],
+        "needFeats": [
+          "Force Sensitivity"
+        ],
+        "needTalents": 3,
+        "needTalentTrees": [],
+        "needForceTalents": true,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "",
+        "features": [],
+        "techniqueLevels": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "secretLevels": [],
+        "modifiers": [],
+        "description": "<p>A Force user outside the lightsaber traditions who gains Force techniques at even levels and talents for Force-imbued items, beasts and the mind.</p>"
+      },
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "_id": "a8555925ae03253a",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "041646f8ef2011fb",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Force Sensitivity"
+        ],
+        "grantsFeats": [],
+        "requirements": "Trained in Use the Force",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "forcePowers",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.wis.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9ad975032eb5a683",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": 5,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Your damage threshold increases by 5. Can be taken more than once; the increases stack.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "25a0bef8d70097bb",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6666d20bcffe8f47",
+      "name": "Power Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Strength 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "self",
+            "duration": "round",
+            "amountMax": "@bab",
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "-@amount"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "in two hands",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [
+                  "twoHanded"
+                ],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              }
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Before attacking on your turn, subtract up to your base attack bonus from all melee attack rolls and add it to melee damage (twice the amount with a two-handed weapon or one held in two hands) until your next turn. No bonus against objects or vehicles.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6c1341c5e6f0fe86",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Medium or larger size, Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "Powerful Charge",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "charge"
+            ],
+            "action": "",
+            "state": [],
+            "confirm": false,
+            "dice": 0
+          },
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "damage.melee",
+            "value": 0,
+            "formula": "@halfLevel",
+            "condition": "Powerful Charge",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "charge"
+            ],
+            "action": "",
+            "state": [],
+            "confirm": false,
+            "dice": 0
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When you Charge you gain an extra +2 on the melee attack roll, and on a hit deal extra damage equal to half your level.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3ed09d3690f1d922",
+      "name": "Rapid Strike",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.melee",
+            "value": -2,
+            "condition": "Rapid Strike: not with Mighty Swing",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "action": "",
+            "confirm": true,
+            "state": [],
+            "dice": 0
+          },
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "Rapid Strike: not with Mighty Swing",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "action": "",
+            "confirm": true,
+            "dice": 1,
+            "state": []
+          },
+          {
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "target": "attack.melee",
+            "value": -3,
+            "condition": "Rapid Strike with Dexterity under 13 and a weapon that is not light: -5 in all",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "action": "",
+            "confirm": false,
+            "state": [],
+            "dice": 0,
+            "unless": [
+              "light"
+            ],
+            "rider": true,
+            "within": 0,
+            "extraDamage": "",
+            "ability": "dex",
+            "abilityBelow": 13,
+            "abilityAtLeast": 0,
+            "forItem": "",
+            "whenAny": [],
+            "stateAny": [],
+            "weaponNames": [],
+            "perAlly": "",
+            "allyMin": 0,
+            "allyWithin": 0,
+            "marked": false
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6d212483bc3d9ca4",
+      "name": "Skill Training (Use the Force)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useTheForce",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "17a7652cc2925cde",
+      "name": "Strong in the Force",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6",
+            "group": "",
+            "useSkill": "",
+            "kind": "forceStep",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "skill.all",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          },
+          {
+            "target": "ability.str",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          },
+          {
+            "target": "ability.dex",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          },
+          {
+            "target": "ability.con",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          },
+          {
+            "target": "ability.int",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          },
+          {
+            "target": "ability.wis",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          },
+          {
+            "target": "ability.cha",
+            "kind": "forceStep",
+            "value": 1,
+            "condition": "a Force Point rolls d8 in place of d6"
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When you spend a Force Point to add to an attack roll, skill check or ability check, roll d8s instead of d6s.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "348f825f746ac4de",
+      "name": "Weapon Focus (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Weapon Proficiency with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "12506cf19aa160d8",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0e157ea243ea3bfa",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "99859691b0caad51",
+      "name": "Dark Presence",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Dark Side",
+        "prerequisites": [
+          "Power of the Dark Side"
+        ],
+        "requirements": "Dark Side Score 1 or higher, Charisma 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a standard action, you and allies within 6 squares gain +1 to all defenses until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "effects": [
+          {
+            "label": "Allies",
+            "applies": "allies",
+            "duration": "encounter",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Lasts while within 6 squares of {source}.",
+            "modifiers": [
+              {
+                "target": "defense.all",
+                "value": 1,
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              }
+            ],
+            "action": "",
+            "within": 6
+          },
+          {
+            "label": "You",
+            "applies": "self",
+            "duration": "encounter",
+            "alongside": true,
+            "modifiers": [
+              {
+                "target": "defense.all",
+                "value": 1,
+                "type": "force"
+              }
+            ]
+          }
+        ],
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "forceSensitive",
+        "action": "standard",
+        "actionTimes": 1,
+        "shortcut": "combat"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "12af7f5194484881",
+      "name": "Force Power Adept (Force Grip)",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Force Adept",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Force Grip",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "condition": "chosen power: spend a Force Point to roll twice and keep the better",
+            "group": "",
+            "useSkill": "",
+            "kind": "rollTwice",
+            "keep": "better",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "onlyFor": [
+              "force power"
+            ]
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose one Force power you know. When using it, you may spend a Force Point to make two Use the Force checks and keep the better. Can be taken more than once for different powers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d0fc8ede8f645067",
+      "name": "Power of the Dark Side",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Dark Side",
+        "prerequisites": [],
+        "requirements": "Dark Side Score 1 or higher",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "type": "",
+            "condition": "with a Force Point on this attack: one more die, the best kept",
+            "group": "",
+            "useSkill": "",
+            "kind": "forceDie",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "darkSide": 1
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>When you spend a Force Point on an attack roll, you may roll one extra die and take the best. Doing so raises your Dark Side Score by 1.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "forceSensitive",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 18000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5afc7d0d6d9a35d8",
+      "name": "Swift Power",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Dark Side",
+        "prerequisites": [
+          "Power of the Dark Side"
+        ],
+        "requirements": "Dark Side Score 1 or higher",
+        "repeatable": false,
+        "limit": "day",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "forceSensitive",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 19000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "08f125aa7f2679d2",
+      "name": "Force Grip",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [
+          "telekinetic"
+        ],
+        "form": "",
+        "target": "One target within 12 squares and in line of sight",
+        "versus": "fortitude",
+        "tiers": [
+          {
+            "dc": 15,
+            "text": "If the check beats Fortitude Defense: 2d6 damage and the target may take only one swift action on its next turn. If not: half damage, the target acts normally and you cannot maintain the power.",
+            "damage": "2d6"
+          },
+          {
+            "dc": 20,
+            "text": "If the check beats Fortitude Defense: 4d6 damage and the target may take only one swift action on its next turn. If not: half damage, the target acts normally and you cannot maintain the power.",
+            "damage": "4d6"
+          },
+          {
+            "dc": 25,
+            "text": "If the check beats Fortitude Defense: 6d6 damage and the target may take only one swift action on its next turn. If not: half damage, the target acts normally and you cannot maintain the power.",
+            "damage": "6d6"
+          }
+        ],
+        "damage": "",
+        "halfOnMiss": false,
+        "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "Gripped",
+            "applies": "target",
+            "duration": "round",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Can take only a single swift action on its next turn.",
+            "modifiers": [],
+            "atResult": 15,
+            "blocksActions": [
+              "standard",
+              "move"
+            ]
+          },
+          {
+            "label": "Force Point: +2d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "atResult": 0,
+            "endsOn": "",
+            "cost": "forcePoint",
+            "addsDamage": "2d6"
+          }
+        ],
+        "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
+        "sizeBonus": true,
+        "maintain": "standard",
+        "maintainHurt": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 20000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a495f4064a2d38c6",
+      "name": "Force Lightning",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [
+          "darkSide"
+        ],
+        "form": "",
+        "target": "One target within 6 squares and in line of sight",
+        "versus": "reflex",
+        "tiers": [],
+        "damage": "8d6",
+        "halfOnMiss": true,
+        "special": "The damage is Force damage. On a hit, spend a Force Point to move the target a further -1 step on the condition track.",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "Hit: -1 step",
+            "applies": "target",
+            "duration": "manual",
+            "steps": -1,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "atResult": 0,
+            "atMargin": 0
+          },
+          {
+            "label": "Hit with Force Point: -2 steps",
+            "applies": "target",
+            "duration": "manual",
+            "steps": -1,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "cost": "forcePoint"
+          }
+        ],
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 21000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5981359215ef95ed",
+      "name": "Force Slam",
+      "type": "forcePower",
+      "img": "icons/svg/lightning.svg",
+      "system": {
+        "spent": false,
+        "descriptors": [
+          "telekinetic"
+        ],
+        "form": "",
+        "target": "Everything in a 6-square cone and in line of sight",
+        "versus": "fortitude",
+        "tiers": [],
+        "damage": "4d6",
+        "halfOnMiss": true,
+        "special": "The damage is Force damage. Spend a Force Point to deal +2d6 damage to the targets in the area. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "Knocked prone",
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "prone": true,
+            "atMargin": 0
+          },
+          {
+            "label": "Force Point: +2d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "atResult": 0,
+            "endsOn": "",
+            "cost": "forcePoint",
+            "addsDamage": "2d6"
+          }
+        ],
+        "description": "<p>An area attack. Roll once and compare with the Fortitude Defense of each target in the cone: a target the check equals or beats takes the full Force damage and is knocked prone; any other target takes half damage and stays standing.</p>",
+        "areaAttack": true,
+        "sizeBonus": true,
+        "area": "cone",
+        "areaRadius": 6
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 22000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1055bb1b3d0d32b6",
+      "name": "Blaster Pistol",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Pistols",
+        "damage": "3d6",
+        "damageType": "energy",
+        "ranged": true,
+        "ignoresDR": false,
+        "light": false,
+        "size": "small",
+        "cost": 500,
+        "weight": 1,
+        "availability": [
+          "restricted"
+        ],
+        "range": "pistol",
+        "ranges": "",
+        "accuracy": "",
+        "single": true,
+        "autofire": false,
+        "stun": "setting",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A standard sidearm with no special rules. Runs on a power pack that lasts 100 shots.</p>",
+        "arc": false,
+        "damageTypeAlt": "",
+        "damageTypeMode": "",
+        "oneHandPenalty": false,
+        "damage2": "",
+        "thrown": false,
+        "reach": 0,
+        "carry": "held",
+        "hands": 1,
+        "container": "",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": "",
+        "opportunity": true,
+        "ammoType": "Power Pack",
+        "ammoCapacity": 100,
+        "ammoLeft": 100,
+        "reloadAction": "move",
+        "generator": "",
+        "onGenerator": false,
+        "stackable": false,
+        "quantity": 1,
+        "tags": [
+          "blaster"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 23000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5575458425c21798",
+      "name": "Body Swap",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When its host body is destroyed, it moves at once into another animated corpse within 10 squares, which becomes the parasite and keeps that body's damage and conditions. With no body in range it is destroyed.</p>"
+      },
+      "folder": null,
+      "sort": 24000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 18200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 9,
+        "hp": 69,
+        "threshold": 24,
+        "reflex": 21,
+        "fortitude": 19,
+        "will": 23,
+        "bab": 11,
+        "initiative": 14,
+        "skills": {
+          "deception": 13,
+          "endurance": 13,
+          "initiative": 14,
+          "perception": 14,
+          "useTheForce": 13
+        }
+      }
+    }
+  }
+}

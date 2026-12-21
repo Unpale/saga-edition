@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT5dbf43d338c",
+  "name": "Penetrating Attack",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Weapon Specialist",
+    "prerequisites": [],
+    "requirements": "Weapon Focus with the chosen weapon",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.dr",
+        "value": 5,
+        "condition": "",
+        "group": "@chosen",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "type": "penetrating attack",
+        "whenAny": [
+          "melee",
+          "ranged"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage reduction as 5 lower. Can be taken more than once for different groups.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1087000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

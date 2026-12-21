@@ -1,0 +1,391 @@
+{
+  "_id": "sagaV5d24e3bc00f",
+  "name": "Miy'til Assault Bomber",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 11,
+    "abilities": {
+      "str": {
+        "value": 44
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 8,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,000 km/h",
+    "space": {
+      "character": 4,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "400 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "Class 2 (Backup Class 12), 5-Jump Memory (Astromech Droid)",
+    "availability": "Military",
+    "cost": "Not available for sale (Black Market 150,000 Used)",
+    "stations": [
+      {
+        "id": "a2b99f9c",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "53f6097a",
+        "role": "gunner",
+        "label": "Medium Concussion Missiles",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b9059a43",
+        "role": "copilot",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "56dbdb3a",
+        "role": "systemOperator",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "cd48dcb5",
+        "role": "engineer",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      }
+    ],
+    "notes": "<p>With its droid aboard: Mechanics +13, Use Computer +13.</p>"
+  },
+  "prototypeToken": {
+    "name": "Miy'til Assault Bomber",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "bb99938f8c896959",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "a2b99f9c",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 8000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0bf6c9c2d095935a",
+      "name": "Medium Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "3500",
+        "costBase": 3500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 5,
+        "availability": "Military",
+        "station": "53f6097a",
+        "damage": "9d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Medium Concussion Missiles",
+        "ammoCapacity": 32,
+        "ammoLeft": 32,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "condition": "with armor-piercing concussion missiles (Penetration 10: ignore the first 10 points of DR or Shield Rating)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 16 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5bd43ba97d22cf79",
+      "name": "Starship Shields, SR 30",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 30,
+        "shieldCurrent": 30,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 30. Only for ships of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "17ae2f2af7d58558",
+      "name": "Hyperdrive, Class 2",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 2,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 2 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "68d30931d23516f9",
+      "name": "Backup Hyperdrive, Class 12",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "hyperdrive",
+        "hyperdriveClass": 12
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 25100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 11,
+        "reflex": 17,
+        "flatFooted": 11,
+        "fortitude": 27,
+        "threshold": 47,
+        "hp": 120,
+        "initiative": 5,
+        "perception": 6,
+        "pilot": 5,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 34,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 7,
+            "damage": "5d10x2"
+          },
+          "Medium Concussion Missiles": {
+            "attack": 7,
+            "damage": "9d10x2, 4-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

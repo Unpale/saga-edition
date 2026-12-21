@@ -1,0 +1,87 @@
+{
+  "_id": "sagaF99e43bb54f8",
+  "name": "Mandalorian Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Charging Fire"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 2,
+        "condition": "Mandalorian Training (Charging Fire)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "charge"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Charging Fire: +2 morale to Will Defense.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>A ranged attack at the end of a charge with Charging Fire gains +2. You still take -2 to Reflex Defense but gain a +2 morale bonus to Will Defense until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 320000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "sagaT19635281bf3",
+  "name": "Lose Pursuit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Wingman",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "besideAlly"
+        ],
+        "action": "",
+        "formula": "",
+        "type": "circumstance",
+        "vehicleKinds": [],
+        "onlyFor": [
+          "Resist a dogfight"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.pilot",
+            "value": 5,
+            "formula": "",
+            "type": "circumstance",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "besideAlly"
+            ],
+            "onlyFor": [
+              "Resist a dogfight"
+            ]
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While the vehicle you pilot is adjacent to an ally-piloted vehicle of Colossal size or smaller, you and that ally get +5 on Pilot checks to avoid being drawn into a dogfight as an attack of opportunity.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5689000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

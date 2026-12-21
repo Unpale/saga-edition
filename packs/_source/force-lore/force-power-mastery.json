@@ -1,0 +1,46 @@
+{
+  "_id": "sagaL6a27b965c34",
+  "name": "Force Power Mastery",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "the chosen power: may take 10 even when distracted or threatened",
+        "group": "",
+        "useSkill": "",
+        "kind": "take10",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Choose one Force power. You may take 10 on Use the Force checks to activate that power even when distracted or threatened. Can be taken several times, each time for a different power.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

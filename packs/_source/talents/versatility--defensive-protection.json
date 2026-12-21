@@ -1,0 +1,91 @@
+{
+  "_id": "sagaTe67d5d0f81c",
+  "name": "Defensive Protection",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Versatility",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "round",
+        "label": "Reflex Defense",
+        "action": "reaction",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "formula": "@force",
+            "keep": "second",
+            "max": 1
+          }
+        ],
+        "text": "On yourself or an adjacent ally."
+      },
+      {
+        "applies": "target",
+        "duration": "round",
+        "label": "Fortitude Defense",
+        "action": "reaction",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "formula": "@force",
+            "keep": "second",
+            "max": 1
+          }
+        ],
+        "text": "On yourself or an adjacent ally."
+      },
+      {
+        "applies": "target",
+        "duration": "round",
+        "label": "Will Defense",
+        "action": "reaction",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "formula": "@force",
+            "keep": "second",
+            "max": 1
+          }
+        ],
+        "text": "On yourself or an adjacent ally."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction, spend a Force Point and add the roll to one of your defenses or one defense of an adjacent ally until the start of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "attacked",
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5571000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

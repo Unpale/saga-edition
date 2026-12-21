@@ -1,0 +1,289 @@
+{
+  "_id": "sagaV9ece3b8c2b3",
+  "name": "C-9979 Landing Craft",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossalFrigate",
+    "scale": "character",
+    "cl": 10,
+    "abilities": {
+      "str": {
+        "value": 58
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 600,
+      "max": 600,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 11,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 1
+    },
+    "maxVelocity": "590 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 88,
+    "quality": "normal",
+    "passengers": 90,
+    "cargo": "1,800 Tons",
+    "consumables": "1 Day",
+    "carriedCraft": "28 PACs, 114 AATs, 11 MTTs",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "200,000 (75,000 Used)",
+    "stations": [
+      {
+        "id": "554270b2",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4dab8da7",
+        "role": "gunner",
+        "label": "Blaster Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "348f5481",
+        "role": "gunner",
+        "label": "Blaster Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "82060ccc",
+        "role": "gunner",
+        "label": "Laser Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "f8bc79ad",
+        "role": "gunner",
+        "label": "Laser Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2f770dfc",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "0d005d8f",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "ae4fb6cb",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4ffa430f",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Fire-Link (Blaster Cannons; Laser Cannons).</p>",
+    "escapePods": 23
+  },
+  "prototypeToken": {
+    "name": "C-9979 Landing Craft",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "eea1b8a4ccebe900",
+      "name": "Blaster Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "4dab8da7",
+        "quantity": 2,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 5000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "892054512fbf50d6",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "82060ccc",
+        "quantity": 2,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 2,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 8000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2b8aa5ba9a223d1c",
+      "name": "Starship Shields, SR 60",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "8000 (Base)",
+        "costBase": 8000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 60,
+        "shieldCurrent": 60,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 60. Only for ships of Colossal (frigate) size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 6600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 10,
+        "reflex": 11,
+        "flatFooted": 11,
+        "fortitude": 34,
+        "threshold": 134,
+        "hp": 600,
+        "initiative": -5,
+        "perception": 5,
+        "pilot": -5,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 49,
+        "baseAttack": 0,
+        "weapons": {
+          "Blaster Cannons": {
+            "attack": 3,
+            "damage": "5d10x2"
+          },
+          "Laser Cannons": {
+            "attack": 3,
+            "damage": "5d10x2"
+          }
+        }
+      }
+    }
+  }
+}

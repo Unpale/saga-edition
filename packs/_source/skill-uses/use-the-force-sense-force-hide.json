@@ -1,0 +1,37 @@
+{
+  "_id": "sagaK73a5e962528",
+  "name": "Sense Force: Hide Your Presence",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-sense-force-hide",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "opposed",
+    "dc": null,
+    "defense": "",
+    "opposed": "the Use the Force check of whoever is sensing",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "If your result equals or exceeds theirs, they do not sense you at all.",
+    "failure": "You are sensed.",
+    "tiers": [],
+    "description": "<p>When someone actively senses Force-users within range of you, you may make a Use the Force check opposed to theirs to stay hidden.</p>",
+    "common": false,
+    "effectKinds": [],
+    "granted": false,
+    "shortcut": "force",
+    "opposedSkill": "useTheForce",
+    "opposedUse": "use-the-force-sense-force-sense-force-users"
+  }
+}

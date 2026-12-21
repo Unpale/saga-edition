@@ -1,0 +1,61 @@
+{
+  "_id": "sagaFd625eaaaa40",
+  "name": "Cunning Attack",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 2,
+        "condition": "Cunning Attack",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetFlatFooted"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>+2 on attack rolls against a flat-footed enemy or one denied its Dexterity bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 240000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

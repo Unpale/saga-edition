@@ -1,0 +1,88 @@
+{
+  "_id": "sagaTa19f1f4fd7a",
+  "name": "Visionary Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [
+      "WatchCircle Initiate"
+    ],
+    "requirements": "Farseeing Force power",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-visionary-defense"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "against the triggering attack",
+            "group": "",
+            "useSkill": "",
+            "type": "force"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction when you or an ally within 12 squares is attacked, before the result, spend a Farseeing use and make a Use the Force check; if it meets the attacker's Will Defense the target gets +5 Reflex Defense against that attack. You take -5 cumulative on Use the Force until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-visionary-defense"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5388000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

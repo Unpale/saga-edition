@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK7680a254862",
+  "name": "Improvised Device",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-improvised-device",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per day.",
+    "success": "Build a temporary item worth up to 200 credits x class level, not rare, illegal or unique. It falls apart after 24 hours.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Build a temporary item worth up to 200 credits x class level, not rare, illegal or unique. It falls apart after 24 hours.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "day",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

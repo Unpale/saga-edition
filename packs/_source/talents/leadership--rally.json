@@ -1,0 +1,80 @@
+{
+  "_id": "sagaTdc481b94ff3",
+  "name": "Rally",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Leadership",
+    "prerequisites": [
+      "Born Leader",
+      "Distant Command"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a swift action, allies in sight below half hit points gain +2 Reflex Defense, +2 Will Defense and +2 on damage rolls for the rest of the encounter.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Rallied by {source}. Only for allies below half hit points.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "defense.will",
+            "value": 2,
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1058000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

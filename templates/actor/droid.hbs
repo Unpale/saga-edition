@@ -1,0 +1,34 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="droid">
+  {{#if system.hasDroidSystems}}
+  <div class="suite-bar">
+    <label class="inline">{{localize "SAGA.Droid.degree"}}
+      <select name="system.droid.degree">{{selectOptions degrees selected=system.droid.degree localize=true}}</select></label>
+    <span class="hint">{{localize "SAGA.Droid.costFactor"}} ×{{droid.costFactor}}</span>
+    <span class="hint" {{#if droid.cost.uncounted}}data-tooltip="{{localize 'SAGA.Droid.costUncounted'}}: {{droid.cost.uncounted}}"{{/if}}>{{localize "SAGA.Droid.systemsCost"}}: {{droid.cost.total}}{{#if droid.cost.uncounted}} +{{/if}}</span>
+    {{#if droid.custom}}{{#if droid.abilities}}<span class="hint">{{localize "SAGA.Droid.fromDegree"}}: {{droid.abilities}}</span>{{/if}}{{else}}<span class="hint">{{localize "SAGA.Droid.fromChassis"}}</span>{{/if}}
+    <span class="head-actions">
+      <button type="button" class="add" data-action="repairDroid" data-tooltip="{{localize 'SAGA.Droid.repairTip'}}" {{#unless droid.damaged}}disabled{{/unless}}><i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "SAGA.Droid.repairTitle"}}</button>
+      <button type="button" class="add" data-action="rechargeDroid" data-tooltip="{{localize 'SAGA.Droid.rechargeTip'}}"><i class="fa-solid fa-battery-full" inert></i> {{localize "SAGA.Droid.recharge"}}</button>
+      <button type="button" class="add" data-action="toggleShutDown" data-tooltip="{{localize 'SAGA.Droid.shutDownTip'}}"><i class="fa-solid fa-power-off" inert></i> {{localize (ifThen droid.shutDown "SAGA.Droid.startUp" "SAGA.Droid.shutDown")}}</button>
+    </span>
+  </div>
+  {{#if droid.running}}<p class="hint droid-traits{{#if droid.running.overdue}} overdue{{/if}}">{{droid.running.text}}{{#if droid.running.overdue}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}} {{droid.running.dc}}</button>{{/if}}</p>{{/if}}
+  <p class="hint droid-traits">{{localize (ifThen droid.heuristic "SAGA.Droid.heuristic" "SAGA.Droid.notHeuristic")}} {{localize (ifThen droid.inhibited "SAGA.Droid.inhibited" "SAGA.Droid.notInhibited")}} {{localize "SAGA.Droid.nonliving"}}</p>
+  {{#each droidSystems}}
+  <div class="block-head">
+    <h3>{{localize label}}</h3>
+    <span class="hint">{{lookup ../droidInstall category}}</span>
+    {{#each (lookup ../droidFit category)}}<button type="button" class="add" data-action="fitDroid" data-category="{{../category}}" data-skill="{{skill}}"><i class="fa-solid fa-dice-d20" inert></i> {{label}} {{dc}}</button>{{/each}}
+    <button type="button" class="add" data-action="createItem" data-type="droidSystem" data-category="{{category}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Droid.add"}}</button>
+    <button type="button" class="add browse" data-action="browseItems" data-type="droidSystem"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+  </div>
+  {{#if rows.length}}
+  <ol class="item-list">
+    {{#each rows}}{{> saga.itemRow this}}{{/each}}
+  </ol>
+  {{else}}
+  <p class="empty">{{localize "SAGA.Empty.droidSystems"}}</p>
+  {{/if}}
+  {{/each}}
+  {{/if}}
+</section>

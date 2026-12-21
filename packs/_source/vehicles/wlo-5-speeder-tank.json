@@ -1,0 +1,181 @@
+{
+  "_id": "sagaV9623158d89f",
+  "name": "WLO-5 Speeder Tank",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 46
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 150,
+      "max": 150,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 8,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 3
+    },
+    "maxVelocity": "110 km/h",
+    "space": {
+      "character": 4,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 4,
+    "cargo": "150 Kilograms",
+    "consumables": "2 Weeks",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "115,000 (65,000 Used)",
+    "stations": [
+      {
+        "id": "03ca483b",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2604549b",
+        "role": "gunner",
+        "label": "Heavy Laser Cannons",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "44074174",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "WLO-5 Speeder Tank",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "7d2c40bf85f5625c",
+      "name": "Heavy Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "6000",
+        "costBase": 12000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Military",
+        "station": "2604549b",
+        "damage": "6d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 2,
+        "battery": 2,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 43700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 15,
+        "flatFooted": 13,
+        "fortitude": 28,
+        "threshold": 48,
+        "hp": 150,
+        "initiative": 3,
+        "perception": 6,
+        "pilot": 3,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 35,
+        "baseAttack": 2,
+        "weapons": {
+          "Heavy Laser Cannons": {
+            "attack": 6,
+            "damage": "6d10x2, 2-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

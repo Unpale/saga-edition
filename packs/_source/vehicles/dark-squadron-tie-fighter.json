@@ -1,0 +1,130 @@
+{
+  "_id": "sagaVa7434293a89",
+  "name": "Dark Squadron TIE Fighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 16,
+    "abilities": {
+      "str": {
+        "value": 34
+      },
+      "dex": {
+        "value": 20
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 60,
+      "max": 60,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 5
+    },
+    "maxVelocity": "1,200 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 0,
+    "cargo": "65 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Unique",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "22923594",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons: devastating attack penetrating attack triple crit.</p><p>Laser Cannons with Burst Fire: listed at +24, (6d10+12)x2, Devastating Attack, Penetrating Attack, Triple Crit.</p><p>Attack options: Assured Attack, Burst Fire, Devastating Attack, Dirty Fighting, Penetrating Attack, Point-Blank Shot, Prime Shot, Triple Crit, Vehicle Focus (Starfighters).</p><p>Crew: 1 (Unique).</p>"
+  },
+  "prototypeToken": {
+    "name": "Dark Squadron TIE Fighter",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "6a14d9a019bb97ea",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "22923594",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 3000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 11900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 16,
+        "reflex": 30,
+        "flatFooted": 24,
+        "fortitude": 22,
+        "threshold": 32,
+        "hp": 60,
+        "initiative": 17,
+        "perception": 20,
+        "pilot": 22,
+        "mechanics": 15,
+        "useComputer": 15,
+        "grapple": 36,
+        "baseAttack": 14,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 26,
+            "damage": "(4d10+12)x2, Devastating Attack, Penetrating Attack, Triple Crit"
+          }
+        }
+      }
+    }
+  }
+}

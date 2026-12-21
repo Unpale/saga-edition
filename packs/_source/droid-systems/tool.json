@@ -1,0 +1,64 @@
+{
+  "_id": "sagaRfc0ffc88ff0",
+  "name": "Tool",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "appendage",
+    "quantity": 1,
+    "cost": 10,
+    "costFactor": true,
+    "costText": "",
+    "weight": 2,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "tool",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ability.dex",
+        "value": 0,
+        "condition": "Tool: DC 15 to lift, carry or drag an object it was not designed for; on a failure the object is dropped",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A sturdy appendage built around a tool; a weapon mounted on a droid counts as one unless noted otherwise. Lifting, carrying or dragging something the tool was not made for takes a DC 15 Dexterity check (higher for delicate objects, at the GM's call); on a failure the droid drops it.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 832000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

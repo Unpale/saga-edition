@@ -1,0 +1,375 @@
+{
+  "_id": "sagaU2a42a363b46",
+  "name": "Verpine General Template (Armor)",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "armor",
+    "shelf": "template",
+    "slots": 0,
+    "cost": 0,
+    "costText": "",
+    "costShare": 10,
+    "costMin": 1000,
+    "availability": "Rare",
+    "only": "",
+    "scratchBuilt": false,
+    "prefix": "Verpine",
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "addMaxDex": 0,
+    "addReflex": 0,
+    "addFortitude": 0,
+    "addSlots": 0,
+    "ammoTimes": 0,
+    "selectiveFire": false,
+    "once": false,
+    "needsRule": "",
+    "fitDc": 0,
+    "fitDaysPer": 0,
+    "failLoses": false,
+    "worthTimes": 1,
+    "alone": "template",
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 10,
+        "condition": "against ion damage",
+        "group": "",
+        "useSkill": "",
+        "against": [
+          "ion"
+        ]
+      },
+      {
+        "target": "attack.all",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.climb",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.endurance",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.initiative",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.jump",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.stealth",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.swim",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "attack.all",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.climb",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.endurance",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.initiative",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.jump",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.stealth",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.swim",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "attack.all",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.climb",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.endurance",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.initiative",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.jump",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.stealth",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.swim",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "dex",
+        "abilityBelow": 13
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "improves": [],
+    "alters": [],
+    "description": "<p>The armor gives damage reduction 10 against ion damage. A wearer with Dexterity under 13 takes the armor check penalty.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 330000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

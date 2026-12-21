@@ -1,0 +1,77 @@
+{
+  "_id": "sagaTbaa65f78c2d",
+  "name": "Rising Panic",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blazing Chain",
+    "prerequisites": [],
+    "requirements": "Force Sensitivity, Dark Side Score 1 or more",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "skillUse": "use-the-force-rising-panic"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "At the bottom of the track, flees {source} for 1 minute instead of falling unconscious.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per round, as a reaction when an enemy damages an ally or moves it down the condition track, make a Use the Force check against that enemy's Will Defense; on success it moves -1 step, and at the bottom it flees instead of falling unconscious. Mind-affecting fear effect.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-rising-panic"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5937000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

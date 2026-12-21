@@ -1,0 +1,876 @@
+{
+  "_id": "sagaNca4bfb7addf",
+  "name": "B'omarr Monk",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 9,
+    "size": "large",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 18
+      },
+      "wis": {
+        "value": 18
+      },
+      "cha": {
+        "value": 18
+      }
+    },
+    "clManual": 5,
+    "noConstitution": true,
+    "hp": {
+      "value": 39,
+      "max": 39,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [
+      "Basic",
+      "Binary"
+    ],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [
+      {
+        "kind": "poison",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "disease",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "radiation",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "atmosphereNoncorrosive",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "vacuum",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "mindAffecting",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "fear",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "stun",
+        "upTo": null,
+        "note": ""
+      }
+    ],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 2
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "climb": {
+        "trained": true,
+        "misc": 1
+      },
+      "endurance": {
+        "trained": true,
+        "misc": 6
+      },
+      "knowledgeSocialSciences": {
+        "trained": true,
+        "misc": 1
+      },
+      "perception": {
+        "trained": true,
+        "misc": 1
+      },
+      "persuasion": {
+        "trained": true,
+        "misc": 1
+      },
+      "useTheForce": {
+        "trained": true,
+        "misc": 1
+      }
+    },
+    "notes": "<p>Large Nonheroic 6/Scout 3</p><ul><li>Carries: Videorecorder</li></ul>"
+  },
+  "prototypeToken": {
+    "name": "B'omarr Monk",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 2,
+    "height": 2
+  },
+  "items": [
+    {
+      "_id": "6f1b8f2ac6b5a731",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 6,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from its list (Skill Focus and Skill Training may be taken more than once, for different skills).</p>",
+        "bonusFeatList": [],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false,
+        "startingFeatPicks": 3
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "af0b51f3ecf773e3",
+      "name": "Scout",
+      "type": "class",
+      "img": "icons/svg/eye.svg",
+      "system": {
+        "levels": 3,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 2,
+        "fortitude": 1,
+        "will": 0,
+        "forcePoints": 5,
+        "trainedSkills": 5,
+        "classSkills": [
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [
+          "Shake It Off (requires Constitution 13 and trained in Endurance)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Awareness",
+          "Camouflage",
+          "Fringer",
+          "Survivor",
+          "Hyperspace Explorer",
+          "Spy",
+          "Reconnaissance",
+          "Surveillance",
+          "Versatility",
+          "Unpredictable",
+          "Advance Patrol",
+          "Espionage",
+          "Master Scout",
+          "Mobile Scout"
+        ],
+        "startingCredits": "3d4 * 250",
+        "description": "<p>Scouts are explorers and survivors at home far from civilisation: trackers, guides, hunters and pathfinders. They notice danger first and endure what others cannot. Dexterity, Intelligence and Wisdom matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 24 + Constitution modifier at 1st level; 1d8 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 5 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 250, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Advantageous Attack",
+          "Advantageous Cover",
+          "Armor Proficiency (Heavy)",
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Attack Combo (Ranged)",
+          "Bad Feeling",
+          "Burst of Speed",
+          "Careful Shot",
+          "Conditioning",
+          "Cornered",
+          "Cunning Attack",
+          "Deadeye",
+          "Deadly Sniper",
+          "Deft Charge",
+          "Destructive Force",
+          "Disabler",
+          "Dive for Cover",
+          "Dodge",
+          "Droid Hunter",
+          "Droidcraft",
+          "Duck and Cover",
+          "Expert Droid Repair",
+          "Far Shot",
+          "Fast Surge",
+          "Fatal Hit",
+          "Feat of Strength",
+          "Flash and Clear",
+          "Fleet-Footed",
+          "Forceful Blast",
+          "Fortifying Recovery",
+          "Gearhead",
+          "Grapple Resistance",
+          "Grazing Shot",
+          "Hobbling Strike",
+          "Hold Together",
+          "Hyperblazer",
+          "Improvised Weapon Mastery",
+          "Increased Agility",
+          "Linguist",
+          "Maniacal Charge",
+          "Meat Shield",
+          "Mission Specialist",
+          "Mobility",
+          "Mounted Combat",
+          "Moving Target",
+          "Never Surrender",
+          "Opportunistic Shooter",
+          "Pistoleer",
+          "Point-Blank Shot",
+          "Poison Resistance",
+          "Precise Shot",
+          "Prime Shot",
+          "Rapid Reaction",
+          "Rapid Shot",
+          "Rebel Military Training",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resurgence",
+          "Return Fire",
+          "Riflemaster",
+          "Risk Taker",
+          "Running Attack",
+          "Shake It Off",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Sniper",
+          "Sport Hunter",
+          "Stand Tall",
+          "Stay Up",
+          "Steadying Position",
+          "Targeted Area",
+          "Trample",
+          "Vehicle Systems Expertise",
+          "Vehicular Combat",
+          "Vehicular Surge",
+          "Wilderness First Aid"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "44579ada992efe8e",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5b42254c50a6955a",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "bb97e9391c91be01",
+      "name": "Skill Focus (Climb)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "climb",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0a00ef28bb5487cf",
+      "name": "Skill Focus (Perception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "perception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0481ec23a6adeee0",
+      "name": "Skill Training (Climb)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "climb",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c67f73f9b9925371",
+      "name": "Weapon Focus (Heavy Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Weapon Proficiency with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Heavy Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "93a1c6de1689b0d7",
+      "name": "Weapon Proficiency (Heavy Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Heavy Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c9d0b55fc7713858",
+      "name": "Weapon Proficiency (Rifles)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Rifles",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "91ddadbb28aae78f",
+      "name": "Acute Senses",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Awareness",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "condition": "may reroll; the second result stands",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Reroll any Perception check, but you must accept the second result. Also covers Use Computer checks to perceive ships with sensors.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "87005a044cb271d3",
+      "name": "Fade Away",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Unpredictable",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "melee"
+            ],
+            "grants": "move",
+            "grantSquares": "floor(@speed / 2)",
+            "grantSafe": true,
+            "action": "reaction",
+            "uses": "1",
+            "usesPer": "turn",
+            "usesKey": "fadeAway"
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "ranged"
+            ],
+            "grants": "move",
+            "grantSquares": "floor(@speed / 2)",
+            "grantSafe": true,
+            "action": "reaction",
+            "uses": "1",
+            "usesPer": "turn",
+            "usesKey": "fadeAway"
+          }
+        ],
+        "grantedSkills": [],
+        "grantsFeats": [],
+        "rules": [],
+        "description": "<p>Once per turn, when an enemy attack damages you, move up to half your speed as a reaction without provoking.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "reaction",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Leg Spike",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +11 to hit, 1d6+6.</p>"
+      },
+      "_id": "51617b0a3a0367a7",
+      "folder": null,
+      "sort": 13000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 2200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 5,
+        "hp": 39,
+        "threshold": 25,
+        "reflex": 17,
+        "fortitude": 20,
+        "will": 18,
+        "bab": 6,
+        "initiative": 6,
+        "skills": {
+          "climb": 20,
+          "endurance": 15,
+          "knowledgeSocialSciences": 14,
+          "perception": 19,
+          "persuasion": 14,
+          "useTheForce": 14
+        }
+      }
+    }
+  }
+}

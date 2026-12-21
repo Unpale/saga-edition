@@ -1,0 +1,46 @@
+{
+  "_id": "sagaTa4ac820df19",
+  "name": "Surprisingly Quick",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Master Scout",
+    "prerequisites": [],
+    "requirements": "Skill Focus (Initiative)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.initiative",
+        "keep": "second",
+        "max": 1,
+        "condition": "surprised: you still have one swift action in the surprise round"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "surprisingQuick"
+    ],
+    "description": "<p>In a surprise round you get a swift action in addition to your one action if not surprised, or a single swift action if surprised.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5919000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

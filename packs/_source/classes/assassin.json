@@ -1,0 +1,120 @@
+{
+  "_id": "sagaPb79f12a8656",
+  "name": "Assassin",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 4,
+    "fortitude": 2,
+    "will": 0,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Misfortune",
+      "Malkite Poisoner",
+      "Assassin",
+      "GenoHaradan"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "stealth"
+    ],
+    "needFeats": [
+      "Sniper"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [
+      "Dastardly Strike"
+    ],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Mark",
+        "text": "At the start of an encounter, choose one target in line of sight as your mark. For the encounter you gain a bonus on damage rolls against it equal to half your class level, rounded down; it is doubled on a critical hit. If you reduce the mark to 0 hit points you may mark another target in line of sight as a free action. As a swift action you can give up the bonus for the rest of the encounter to make the target flat-footed against your next attack before the end of your turn."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Mark: against your marked target",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": ""
+      },
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Mark: against your marked target",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": ""
+      }
+    ],
+    "description": "<p>A killer who singles out one target per encounter for extra damage, and can give that bonus up to catch the target flat-footed.</p>",
+    "effects": [
+      {
+        "label": "Mark",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source}'s mark, chosen at the start of the encounter.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Give up the mark",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Flat-footed against {source}'s next attack this turn. The mark is given up: its damage bonus is lost for the rest of the encounter.",
+        "modifiers": [],
+        "action": "swift",
+        "flatFooted": true,
+        "endsOn": "attack",
+        "endsMark": "Assassin"
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "sagaUf349f79a4ee",
+  "name": "Internal Generator",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "armor",
+    "slots": 1,
+    "cost": 1000,
+    "costText": "",
+    "availability": "Common",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "Internal Generator: while powering more than negligible devices, sensor packs and vehicle sensors gain +5 circumstance on Perception or Use Computer checks to detect you",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "swift",
+    "actionTimes": 1,
+    "description": "<p>Powers the armor's upgrades and integrated gear; switched on or off as a swift action. While on it runs up to ten devices with negligible power needs, and stores four units of energy (each equal to an energy cell or power pack) for other devices, regaining one unit per hour. Adds 10 kg. While it powers anything beyond negligible devices, sensor packs and vehicle sensors get +5 circumstance on Perception or Use Computer checks to detect the wearer. Can be fitted more than once.</p>",
+    "prefix": "Self-Powered",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "weight",
+        "how": "add",
+        "value": "10",
+        "on": ""
+      }
+    ],
+    "altersSet": true,
+    "stores": 4,
+    "storesLeft": 4
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 55000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

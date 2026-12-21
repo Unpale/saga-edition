@@ -1,0 +1,89 @@
+{
+  "_id": "sagaKa89a92c85ce",
+  "name": "Believer Intuition",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-believer-intuition",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "If you match or beat the attack roll, add your Charisma modifier to your Reflex Defense.",
+    "failure": "The attack stands.",
+    "tiers": [],
+    "description": "<p>If you match or beat the attack roll, add your Charisma modifier to your Reflex Defense. The attack stands.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "attack",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Charisma to Reflex Defense",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "defense.reflex",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [],
+            "formula": "@abilities.cha.mod",
+            "dice": 0,
+            "extraDamage": "",
+            "kind": "",
+            "skillUse": ""
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ],
+    "answers": [
+      "hit"
+    ]
+  }
+}

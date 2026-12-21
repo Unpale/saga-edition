@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT112d23a2359",
+  "name": "Primitive Block",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Item",
+    "prerequisites": [
+      "Empower Weapon"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "-5 for each use since your last turn",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-primitive-block"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction with an empowered weapon drawn, negate a melee attack with a Use the Force check against the attack roll; -5 cumulative per use since your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character. Against melee area attacks, success halves damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-primitive-block"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5380000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

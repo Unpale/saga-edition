@@ -1,0 +1,120 @@
+{
+  "_id": "sagaTpl0060acfc8",
+  "_key": "!items!sagaTpl0060acfc8",
+  "name": "Maimed",
+  "type": "trait",
+  "img": "icons/svg/blood.svg",
+  "system": {
+    "description": "<p>Crippled instead of killed: a hand, an arm or a leg is lost (as with Severing Strike), with a persistent step down the condition track that lasts until surgery or a cybernetic prosthesis. Strength and Dexterity −5, and −5 on Acrobatics, Climb, Initiative, Jump, Pilot, Ride, Stealth and Swim.</p>",
+    "template": {
+      "kind": "maim",
+      "fits": [
+        "character",
+        "beast",
+        "droid"
+      ],
+      "summary": "A lost limb",
+      "persistentSteps": 1,
+      "abilities": {},
+      "bySize": [],
+      "brings": []
+    },
+    "modifiers": [
+      {
+        "target": "ability.str",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "ability.dex",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.climb",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.initiative",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.jump",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.pilot",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.ride",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.stealth",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.swim",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

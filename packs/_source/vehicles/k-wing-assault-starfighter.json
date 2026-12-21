@@ -1,0 +1,497 @@
+{
+  "_id": "sagaV5e65cf82080",
+  "name": "K-Wing Assault Starfighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 12,
+    "abilities": {
+      "str": {
+        "value": 46
+      },
+      "dex": {
+        "value": 20
+      },
+      "int": {
+        "value": 20
+      }
+    },
+    "hp": {
+      "value": 160,
+      "max": 160,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 8,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,000 km/h",
+    "space": {
+      "character": 4,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 4,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "440 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "250,000 (120,000 Used)",
+    "stations": [
+      {
+        "id": "6a3b5d8d",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4488cfd8",
+        "role": "gunner",
+        "label": "Laser Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4a98f6cc",
+        "role": "gunner",
+        "label": "Laser Cannons, Quad",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "c787318f",
+        "role": "gunner",
+        "label": "Medium Concussion Missiles",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "efc42bfb",
+        "role": "gunner",
+        "label": "Proton Torpedoes",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "6767ad2f",
+        "role": "gunner",
+        "label": "Shieldbuster Torpedoes",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "K-Wing Assault Starfighter",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "be723a4618672e6f",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "4488cfd8",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 3000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9031b65f646a7daf",
+      "name": "Laser Cannons, Quad",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "4a98f6cc",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 20000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "775b3348026f5c34",
+      "name": "Medium Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "3500",
+        "costBase": 3500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 5,
+        "availability": "Military",
+        "station": "c787318f",
+        "damage": "8d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Medium Concussion Missiles",
+        "ammoCapacity": 4,
+        "ammoLeft": 4,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "condition": "with armor-piercing concussion missiles (Penetration 10: ignore the first 10 points of DR or Shield Rating)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 16 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "539a80f817a0b72e",
+      "name": "Proton Torpedoes",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2500",
+        "costBase": 2500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Military",
+        "station": "efc42bfb",
+        "damage": "9d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Proton Torpedoes",
+        "ammoCapacity": 18,
+        "ammoLeft": 18,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "480de55abb0b4168",
+      "name": "Shieldbuster Torpedoes",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "10000",
+        "costBase": 10000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Military",
+        "station": "6767ad2f",
+        "damage": "8d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "missile",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": true,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Shieldbuster Torpedoes",
+        "ammoCapacity": 6,
+        "ammoLeft": 6,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damage.ranged",
+            "value": 0,
+            "condition": "Shieldbuster torpedoes: half damage against anything but a Shield Rating; an attack that exceeds the target's Shield Rating lowers it by 10 instead of 5",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fires shieldbuster torpedoes at torpedo ranges. Holds 4 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 8. The torpedoes deal half damage to anything but a Shield Rating, and an attack that exceeds the target's Shield Rating lowers it by 10 instead of 5. Shields lowered this way recharge normally.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c07016c0c8b474ab",
+      "name": "Starship Shields, SR 30",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 30,
+        "shieldCurrent": 30,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 30. Only for ships of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 21000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 12,
+        "reflex": 18,
+        "flatFooted": 13,
+        "fortitude": 28,
+        "threshold": 48,
+        "hp": 160,
+        "initiative": 6,
+        "perception": 6,
+        "pilot": 6,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 35,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 7,
+            "damage": "4d10x2"
+          },
+          "Laser Cannons, Quad": {
+            "attack": 7,
+            "damage": "6d10x2"
+          },
+          "Medium Concussion Missiles": {
+            "attack": 7,
+            "damage": "8d10x2, 4-Square Splash"
+          },
+          "Proton Torpedoes": {
+            "attack": 7,
+            "damage": "9d10x2, 4-Square Splash"
+          },
+          "Shieldbuster Torpedoes": {
+            "attack": 7,
+            "damage": "8d10x2, 4-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

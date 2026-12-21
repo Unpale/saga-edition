@@ -1,0 +1,67 @@
+{
+  "_id": "sagaFaa12e7f0cf3",
+  "name": "Wicked Strike",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Rapid Strike"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": -2,
+        "onlyFor": [
+          "Wicked Strike"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "after a Rapid Strike, against another target in reach",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "area"
+        ],
+        "asks": true,
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "turn",
+        "grantDamage": "floor(@damage / 2)",
+        "triggerTags": [
+          "Rapid Strike"
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per turn on your turn, when a single non-area Rapid Strike attack deals damage, make a second attack at -2 against another target within your reach. On a hit it takes half the original attack's damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 307000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

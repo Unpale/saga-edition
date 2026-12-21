@@ -1,0 +1,63 @@
+{
+  "_id": "sagaFeba54205b60",
+  "name": "Fatal Hit",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Strength 13, Dexterity 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "action.coupDeGrace",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "action": "standard"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "kill it",
+        "trigger": "drop",
+        "asks": true,
+        "statuses": [
+          "dead"
+        ],
+        "removes": [
+          "unconscious"
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When your attack drops a target to 0 hit points, you may kill it even if the damage did not exceed its damage threshold. Coup de grace is a standard action for you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 358000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

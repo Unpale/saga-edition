@@ -1,0 +1,106 @@
+{
+  "_id": "sagaT8a3321b9c7a",
+  "name": "Squad Actions",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Squad Leader",
+    "prerequisites": [
+      "Commanding Officer"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Open Fire",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.ranged",
+            "value": 0,
+            "formula": "2 * @followersArmed",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "free",
+        "endsOn": "damage"
+      },
+      {
+        "label": "Painted Target",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "formula": "@followersArmed",
+            "type": "competence",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "free",
+        "endsOn": "attack"
+      },
+      {
+        "label": "Autofire Barrage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "One more square next to the autofire's area for each follower whose weapon is on autofire and who sees the area.",
+        "modifiers": [],
+        "action": "free",
+        "endsOn": "attack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you attack as a standard action, choose one: Open Fire (+2 damage for each follower with a ranged weapon who sees the target), Painted Target (+1 competence on the attack for each) or Autofire Barrage (your autofire takes in one more adjacent square for each follower on autofire who sees the area).</p><p><em>A button for each, pressed with the target targeted and before the attack. Followers are counted on the map.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5077000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,210 @@
+{
+  "_id": "sagaVe17279dd668",
+  "name": "AT-PT",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "large",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "60 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "improved",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 1,
+    "cargo": "150 Kilograms*",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "105ff567",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4bc52516",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "AT-PT",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "8b26eabb30d3953f",
+      "name": "Heavy Blaster Cannon, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "5500",
+        "costBase": 7500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Military",
+        "station": "105ff567",
+        "damage": "5d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "31a7cb0d58510485",
+      "name": "Grenade Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "105ff567",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "8d6",
+        "multiplier": 1,
+        "area": "burst",
+        "areaRadius": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "ammoType": "Concussion Grenades",
+        "ammoCapacity": 8,
+        "ammoLeft": 8
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 4400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 15,
+        "flatFooted": 13,
+        "fortitude": 17,
+        "threshold": 22,
+        "hp": 120,
+        "initiative": 7,
+        "perception": 6,
+        "pilot": 7,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 14,
+        "baseAttack": 2,
+        "weapons": {
+          "Heavy Blaster Cannon, Double": {
+            "attack": 5,
+            "damage": "5d10x2"
+          },
+          "Grenade Launcher": {
+            "attack": 5,
+            "damage": "8d6, 2-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

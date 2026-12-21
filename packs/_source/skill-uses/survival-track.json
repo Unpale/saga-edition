@@ -1,0 +1,101 @@
+{
+  "_id": "sagaK8fd4ed35202",
+  "name": "Track",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-track",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Soft ground (holds clear footprints)",
+        "dc": 10
+      },
+      {
+        "label": "Firm ground (can capture footprints)",
+        "dc": 20
+      },
+      {
+        "label": "Hard ground (holds no footprints)",
+        "dc": 30
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Moving at normal speed",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Per 3 creatures tracked",
+        "value": -1,
+        "to": "dc"
+      },
+      {
+        "label": "Per day since the trail was made",
+        "value": 1,
+        "to": "dc"
+      },
+      {
+        "label": "Per hour of rain since the trail was made",
+        "value": 1,
+        "to": "dc"
+      },
+      {
+        "label": "Fresh snow since the trail was made",
+        "value": 5,
+        "to": "dc"
+      },
+      {
+        "label": "Poor visibility",
+        "value": 5,
+        "to": "dc"
+      },
+      {
+        "label": "Target hides its trail (moving at half speed)",
+        "value": 5,
+        "to": "dc"
+      },
+      {
+        "label": "Largest creature Huge or bigger",
+        "value": -10,
+        "to": "dc"
+      },
+      {
+        "label": "Largest creature Large",
+        "value": -5,
+        "to": "dc"
+      },
+      {
+        "label": "Largest creature Small",
+        "value": 5,
+        "to": "dc"
+      },
+      {
+        "label": "Largest creature Tiny or smaller",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Find tracks or follow them. The DC depends on the surface, adjusted for circumstances and the size of the largest creature tracked. Check again whenever the trail becomes hard to follow, such as when other tracks cross it or terrain or conditions change. You move at half speed while tracking, or at normal speed with a -5 penalty.</p>",
+    "common": true
+  }
+}

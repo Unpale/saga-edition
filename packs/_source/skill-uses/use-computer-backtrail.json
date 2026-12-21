@@ -1,0 +1,63 @@
+{
+  "_id": "sagaK710dfc16b1d",
+  "name": "Backtrail",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-backtrail",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Computer is Hostile",
+        "value": -10,
+        "to": "check",
+        "auto": "attitude:hostile"
+      },
+      {
+        "label": "Computer is Unfriendly",
+        "value": -5,
+        "to": "check",
+        "auto": "attitude:unfriendly"
+      },
+      {
+        "label": "Computer is Indifferent",
+        "value": -2,
+        "to": "check",
+        "auto": "attitude:indifferent"
+      },
+      {
+        "label": "Computer is Friendly",
+        "value": 0,
+        "to": "check",
+        "auto": "attitude:friendly"
+      },
+      {
+        "label": "Previous user covered their tracks",
+        "value": -5,
+        "to": "check",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "You learn the identity of the last person to use the computer and the information they sought.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Examine a computer to learn who used it last and what that user was looking for. The computer's attitude toward you modifies the attempt as normal, and a previous user who covered their tracks imposes a penalty.</p>",
+    "common": false
+  }
+}

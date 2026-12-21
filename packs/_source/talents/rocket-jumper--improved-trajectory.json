@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT7e782e63cc3",
+  "name": "Improved Trajectory",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Rocket Jumper",
+    "prerequisites": [
+      "Jet Pack Training"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "moves.flyMore",
+        "value": 2,
+        "condition": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your fly speed with a jet pack increases by 2 squares.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5456000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

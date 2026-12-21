@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT504e411c8a1",
+  "name": "Greater Weapon Focus (Lightsabers)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [],
+    "requirements": "Weapon Focus (Lightsabers)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 1,
+        "condition": "",
+        "group": "Lightsabers",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>+1 on melee attack rolls with lightsabers. Stacks with Weapon Focus.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1116000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

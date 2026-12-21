@@ -1,0 +1,78 @@
+{
+  "_id": "sagaT207201dd610",
+  "name": "Demand Surrender",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Influence",
+    "prerequisites": [
+      "Presence"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-demand-surrender"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less. If you succeed it surrenders. It gets +5 if higher level than you, and the effect ends if your side attacks it.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-demand-surrender"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1032000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

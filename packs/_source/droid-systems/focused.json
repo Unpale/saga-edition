@@ -1,0 +1,67 @@
+{
+  "_id": "sagaR279830b6b5e",
+  "name": "Focused",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "quirk",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "Focused: while fixed on a task",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Stays on a task until it is done, whatever else comes up: −2 to Perception checks while fixed on it.</p><p><em>A software quirk: a memory wipe removes it.</em></p>",
+    "builtInWeapons": [],
+    "costBasis": "",
+    "origin": "software"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3032000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

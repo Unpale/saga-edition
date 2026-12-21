@@ -1,0 +1,141 @@
+{
+  "_id": "sagaT5379b5acd55",
+  "name": "Sly Combatant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brigand",
+    "prerequisites": [
+      "Cheap Trick",
+      "Easy Prey"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 2,
+        "condition": "Strength in Numbers: +2 for each ally next to the target",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "perAlly": "allyNearTarget",
+        "confirm": true,
+        "whenAny": [],
+        "stateAny": [],
+        "weaponNames": [],
+        "unless": [],
+        "state": [],
+        "rider": false,
+        "dice": 0,
+        "within": 0,
+        "extraDamage": "",
+        "ability": "",
+        "abilityBelow": 0,
+        "abilityAtLeast": 0,
+        "forItem": "",
+        "allyMin": 0,
+        "allyWithin": 0,
+        "marked": false
+      }
+    ],
+    "effects": [
+      {
+        "label": "Distracting Injury",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.all",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "free",
+        "trigger": "hit",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "injury"
+      },
+      {
+        "label": "Make Them Bleed",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Persistent condition; removed only by a DC 25 Treat Injury check to perform surgery.",
+        "modifiers": [],
+        "action": "free",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "bleed"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action attack: Distracting Injury (on a hit, -2 on its attacks and damage for the encounter), Make Them Bleed (on damage, a persistent condition needing DC 25 Treat Injury surgery), Strength in Numbers (+2 damage per ally adjacent to the target).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5967000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

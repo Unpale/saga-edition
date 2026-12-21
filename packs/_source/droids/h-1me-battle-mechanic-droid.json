@@ -1,0 +1,1015 @@
+{
+  "_id": "sagaN098851febff",
+  "name": "H-1ME Battle Mechanic Droid",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 1,
+    "noConstitution": true,
+    "hasDroidSystems": true,
+    "droid": {
+      "degree": 2,
+      "runSince": null
+    },
+    "size": "small",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 15
+      },
+      "wis": {
+        "value": 11
+      },
+      "cha": {
+        "value": 13
+      }
+    },
+    "hp": {
+      "value": 24,
+      "max": 24,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 4,
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "jump": {
+        "trained": true
+      },
+      "knowledgePhysicalSciences": {
+        "trained": true
+      },
+      "knowledgeTechnology": {
+        "trained": true
+      },
+      "mechanics": {
+        "trained": true
+      },
+      "pilot": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      },
+      "useComputer": {
+        "trained": true
+      }
+    },
+    "notes": "<p>CL 1 · Restricted · 10,565 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 3 Unassigned</p>"
+  },
+  "prototypeToken": {
+    "name": "H-1ME Battle Mechanic Droid",
+    "actorLink": false,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "520409f66380c779",
+      "name": "Scout",
+      "type": "class",
+      "img": "icons/svg/eye.svg",
+      "system": {
+        "levels": 1,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 2,
+        "fortitude": 1,
+        "will": 0,
+        "forcePoints": 5,
+        "trainedSkills": 5,
+        "classSkills": [
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [
+          "Shake It Off (requires Constitution 13 and trained in Endurance)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Awareness",
+          "Camouflage",
+          "Fringer",
+          "Survivor",
+          "Hyperspace Explorer",
+          "Spy",
+          "Reconnaissance",
+          "Surveillance",
+          "Versatility",
+          "Unpredictable",
+          "Advance Patrol",
+          "Espionage",
+          "Master Scout",
+          "Mobile Scout"
+        ],
+        "startingCredits": "3d4 * 250",
+        "description": "<p>Scouts are explorers and survivors at home far from civilisation: trackers, guides, hunters and pathfinders. They notice danger first and endure what others cannot. Dexterity, Intelligence and Wisdom matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 24 + Constitution modifier at 1st level; 1d8 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 5 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 250, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Advantageous Attack",
+          "Advantageous Cover",
+          "Armor Proficiency (Heavy)",
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Attack Combo (Ranged)",
+          "Bad Feeling",
+          "Burst of Speed",
+          "Careful Shot",
+          "Conditioning",
+          "Cornered",
+          "Cunning Attack",
+          "Deadeye",
+          "Deadly Sniper",
+          "Deft Charge",
+          "Destructive Force",
+          "Disabler",
+          "Dive for Cover",
+          "Dodge",
+          "Droid Hunter",
+          "Droidcraft",
+          "Duck and Cover",
+          "Expert Droid Repair",
+          "Far Shot",
+          "Fast Surge",
+          "Fatal Hit",
+          "Feat of Strength",
+          "Flash and Clear",
+          "Fleet-Footed",
+          "Forceful Blast",
+          "Fortifying Recovery",
+          "Gearhead",
+          "Grapple Resistance",
+          "Grazing Shot",
+          "Hobbling Strike",
+          "Hold Together",
+          "Hyperblazer",
+          "Improvised Weapon Mastery",
+          "Increased Agility",
+          "Linguist",
+          "Maniacal Charge",
+          "Meat Shield",
+          "Mission Specialist",
+          "Mobility",
+          "Mounted Combat",
+          "Moving Target",
+          "Never Surrender",
+          "Opportunistic Shooter",
+          "Pistoleer",
+          "Point-Blank Shot",
+          "Poison Resistance",
+          "Precise Shot",
+          "Prime Shot",
+          "Rapid Reaction",
+          "Rapid Shot",
+          "Rebel Military Training",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resurgence",
+          "Return Fire",
+          "Riflemaster",
+          "Risk Taker",
+          "Running Attack",
+          "Shake It Off",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Sniper",
+          "Sport Hunter",
+          "Stand Tall",
+          "Stay Up",
+          "Steadying Position",
+          "Targeted Area",
+          "Trample",
+          "Vehicle Systems Expertise",
+          "Vehicular Combat",
+          "Vehicular Surge",
+          "Wilderness First Aid"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "375d3778b3643bb8",
+      "name": "Skill Focus (Mechanics)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "mechanics",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7c299b68920eb57b",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "00b4587fbbbf2b23",
+      "name": "Weapon Proficiency (Rifles)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Rifles",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "073a6f6d14dfb429",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b691e8f5e6c3ccfa",
+      "name": "Jury-Rigger",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Fringer",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "condition": "jury-rigging: may reroll; the second result stands",
+            "group": "",
+            "useSkill": "",
+            "kind": "reroll",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "skillUse": "mechanics-jury-rig"
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Reroll Mechanics checks made to jury-rig, accepting the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": false,
+        "openTo": "",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b8277f1e6bbb9cc1",
+      "name": "Walking",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "locomotion",
+        "quantity": 1,
+        "cost": 10,
+        "costFactor": true,
+        "costText": "",
+        "weight": 0,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 4,
+          "medium": 6,
+          "large": 8
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Legs and feet. Speed depends on the droid's size, and difficult terrain hampers it in the normal way.</p>",
+        "costBasis": "speed",
+        "builtInWeapons": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "bcdfb6699f3a2781",
+      "name": "Extra Legs",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "locomotion",
+        "quantity": 1,
+        "cost": 2,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 5,
+            "condition": "stability bonus on checks to resist being knocked prone",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.str",
+            "value": 0,
+            "condition": "Extra Legs: carrying capacity is 50% higher",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Requires Walking locomotion. Three or more legs raise the droid's carrying capacity by 50% over a two-legged droid of the same Strength, and give a +5 stability bonus on checks to resist being knocked prone.</p>",
+        "costBasis": "locomotion",
+        "builtInWeapons": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5f1d3691b7829e31",
+      "name": "Magnetic Feet",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "locomotion",
+        "quantity": 1,
+        "cost": 2,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": 0,
+            "condition": "Magnetic Feet: can cling to a ship's hull, even at high speed",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Requires Walking, Wheeled or Tracked locomotion. Magnetic grippers let the droid hold on to a ship's hull, even while the ship moves at high speed.</p>",
+        "costBasis": "locomotion",
+        "builtInWeapons": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ce32691a58b4b576",
+      "name": "Heuristic Processor",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "processor",
+        "quantity": 1,
+        "cost": 2000,
+        "costFactor": false,
+        "costText": "",
+        "weight": 5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "Heuristic Processor: may use weapons without proficiency (usual -5); may work around behavioral inhibitors if it can justify the action",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "heuristicProcessor"
+        ],
+        "description": "<p>The droid can use skills untrained like any character and can wield weapons it is not proficient with, at the usual -5 on attacks. It may interpret instructions creatively and act around its behavioral inhibitors when it can justify the action.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ad1253ef6189c1bd",
+      "name": "Tool",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "appendage",
+        "quantity": 8,
+        "cost": 10,
+        "costFactor": true,
+        "costText": "",
+        "weight": 2,
+        "weightFactor": true,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "tool",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "ability.dex",
+            "value": 0,
+            "condition": "Tool: DC 15 to lift, carry or drag an object it was not designed for; on a failure the object is dropped",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A sturdy appendage built around a tool; a weapon mounted on a droid counts as one unless noted otherwise. Lifting, carrying or dragging something the tool was not made for takes a DC 15 Dexterity check (higher for delicate objects, at the GM's call); on a failure the droid drops it.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c52601c33574370e",
+      "name": "Collapsible Construction",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 2000,
+        "costFactor": true,
+        "costText": "",
+        "weight": 10,
+        "weightFactor": true,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>When the droid shuts down it folds up and counts as one size category smaller, with its brain in stand-by. It can reactivate at any time as a standard action.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e174a3b42c990ea5",
+      "name": "Communications Countermeasures",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 1000,
+        "costFactor": false,
+        "costText": "",
+        "weight": 3,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [
+          "restricted"
+        ],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to overcome communications jamming",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Multi-frequency broadcasting that resists jamming. The droid gains a +5 equipment bonus on Use Computer checks to overcome communications jamming.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b9ceee4a576f349f",
+      "name": "Vocabulator",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 50,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0.5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1786c46c095f8177",
+      "name": "Tool Kit",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Tools",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 1,
+        "cost": 250,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "condition": "Tool Kit: required to reprogram a droid or to repair a damaged droid or vehicle",
+            "group": "",
+            "useSkill": "",
+            "skillUse": "mechanics-repair"
+          },
+          {
+            "target": "attack.melee",
+            "value": -5,
+            "condition": "when using one of the kit's tools as a weapon (not for a droid with it on a tool mount)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Required to reprogram a droid or to repair a damaged droid or vehicle, and useful for repairing devices. Its tools can serve as simple weapons at a -5 penalty on attack rolls (no penalty for a droid with the tool on a tool mount): electroshock probe 1d8 ion, fusion cutter 2d6 energy, laser welder 1d6 energy, power prybar 1d8 bludgeoning, sonic welder 1d8 energy.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 4300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": "1",
+        "hp": 24,
+        "threshold": 11,
+        "reflex": 17,
+        "fortitude": 11,
+        "will": 11,
+        "degree": 2,
+        "player": true
+      }
+    }
+  }
+}

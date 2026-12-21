@@ -1,0 +1,53 @@
+{
+  "_id": "sagaEd7f1c52a4e4",
+  "name": "Bounding Mine",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 250,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Concealed on or below the ground; it leaps up before it goes off. It deals 6d6 slashing damage in a 3x3-square area, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "stackable": true,
+    "size": "tiny",
+    "hazard": "Bounding Mine",
+    "plural": "Bounding Mines"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 908000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

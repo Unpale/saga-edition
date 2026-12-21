@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT39b0a78e406",
+  "name": "Accurate Blow",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Melee Specialist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "keep": "second",
+        "max": 1,
+        "group": "@chosen",
+        "when": [
+          "beatBy5"
+        ],
+        "dice": 1
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose an exotic melee weapon, Advanced Melee Weapons, Lightsabers or Simple Weapons (melee) that you are proficient with. When a melee attack with it beats the target's Reflex Defense by 5 or more, deal +1 die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5044000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

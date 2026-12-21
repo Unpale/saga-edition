@@ -1,0 +1,46 @@
+{
+  "_id": "sagaTfe0e2bc4592",
+  "name": "Shift",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Assassin",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "action": "move",
+        "grants": "move",
+        "grantSquares": "1",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a move action, move 1 square without provoking attacks of opportunity.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5831000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

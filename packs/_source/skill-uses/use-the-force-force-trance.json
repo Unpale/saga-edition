@@ -1,0 +1,34 @@
+{
+  "_id": "sagaKd50493834f8",
+  "name": "Force Trance",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-force-trance",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You enter the trance: regain hit points equal to character level each hour, fully rested after 4 consecutive hours, survive ten times longer without air, food or water.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Enter a trance in which you stay fully aware of your surroundings. Each hour in the trance restores hit points equal to your character level. After 4 consecutive hours you emerge fully rested, as though you had rested 8 hours. While in the trance you can go ten times as long as normal without air, food or water. Leaving the trance is a swift action.</p>",
+    "common": true,
+    "granted": false,
+    "shortcut": "force"
+  }
+}

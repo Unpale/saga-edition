@@ -1,0 +1,154 @@
+{
+  "_id": "sagaSa953129ceb6",
+  "name": "Celegian",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": -2,
+      "con": 0,
+      "int": 2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Understands Basic",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "moves.swim",
+        "value": 10,
+        "condition": ""
+      },
+      {
+        "target": "moves.fly",
+        "value": 6,
+        "condition": "",
+        "state": [
+          "notHeavyLoad"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Broadcast Telepath: may use Telepathy untrained without Force Sensitivity; automatic success with willing targets within 60 squares in line of sight",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-telepathy"
+      },
+      {
+        "target": "skill.swim",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.swim",
+        "value": 0,
+        "condition": "Expert Swimmer: may take 10 even when distracted or threatened",
+        "group": "",
+        "useSkill": "",
+        "kind": "take10",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "swim-swim"
+      },
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "condition": "Special Equipment: suffocates unless inside a Celegian life-support chamber",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "speed",
+        "value": 0,
+        "condition": "it can hover"
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Understands Basic.</p><p>Flight: fly speed 6 squares and can hover, but cannot fly with a heavy load; swim speed 10 squares. Broadcast Telepath: may use the Telepathy application of Use the Force untrained without Force Sensitivity, and automatically succeeds with willing targets within 60 squares and in line of sight. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Special Equipment: suffocates unless inside a Celegian life-support chamber.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-telepathy"
+    ],
+    "knows": [
+      "Understands Basic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 155000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

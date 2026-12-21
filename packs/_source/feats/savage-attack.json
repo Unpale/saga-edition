@@ -1,0 +1,61 @@
+{
+  "_id": "sagaFa4f9b9e0684",
+  "name": "Savage Attack",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Double Attack (chosen weapon)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "condition": "an earlier attack in this full attack hit this target",
+        "group": "@chosen",
+        "useSkill": "",
+        "when": [
+          "fullAttack"
+        ],
+        "action": "",
+        "confirm": true,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. In a full attack, once your first attack hits a target, each later hit against it deals +1 die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 249000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

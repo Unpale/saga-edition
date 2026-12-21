@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK6b778c45d89",
+  "name": "Improved Lightsaber Throw",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-improved-lightsaber-throw",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Your thrown lightsaber returns to your hand.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Your thrown lightsaber returns to your hand.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

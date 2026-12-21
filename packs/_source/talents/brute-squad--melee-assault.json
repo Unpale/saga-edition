@@ -1,0 +1,84 @@
+{
+  "_id": "sagaTfef64f8a73e",
+  "name": "Melee Assault",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brute Squad",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "if the roll also beats Fortitude: +1 die of damage",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "allyNearTarget"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee",
+          "allyNearTarget"
+        ],
+        "triggerDefense": "fortitude",
+        "prone": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you attack in melee a target adjacent to one of your allies, compare the roll to its Fortitude as well as Reflex Defense. If both are hit, the attack deals +1 die of damage and knocks the target prone.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5503000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

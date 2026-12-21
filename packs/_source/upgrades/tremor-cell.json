@@ -1,0 +1,73 @@
+{
+  "_id": "sagaU8cb5d6a1810",
+  "name": "Tremor Cell",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 1000,
+    "costText": "",
+    "availability": "Common",
+    "only": "Powered advanced or exotic melee weapons (power pack), Medium or smaller",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Gives the weapon a stun setting, selected as a swift action. On stun it deals stun damage equal to its normal damage.</p>",
+    "prefix": "Tremor",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "melee",
+    "onlyGroups": [
+      "Advanced Melee Weapons"
+    ],
+    "onlyExotic": true,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "medium",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "stun"
+    ],
+    "alters": [
+      {
+        "field": "stun",
+        "how": "set",
+        "value": "setting",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 40000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

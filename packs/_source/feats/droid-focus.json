@@ -1,0 +1,74 @@
+{
+  "_id": "sagaF0cbeb7b7c4e",
+  "name": "Droid Focus",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Mechanics and Use Computer",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 1,
+        "condition": "",
+        "targetDegree": true
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 1,
+        "condition": "",
+        "targetDegree": true
+      },
+      {
+        "target": "skill.perception",
+        "value": 1,
+        "condition": "",
+        "targetDegree": true
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 1,
+        "condition": "",
+        "targetDegree": true
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 1,
+        "condition": "",
+        "targetDegree": true
+      },
+      {
+        "target": "defense.all",
+        "value": 1,
+        "condition": "",
+        "targetDegree": true
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Choose a droid degree. Gain +1 on Deception, Mechanics, Perception, Persuasion and Use Computer checks on or against droids of that degree, and +1 to all Defenses against their attacks and skill checks. Can be taken more than once for a different degree; does not stack.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "chosenDegree": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 372000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

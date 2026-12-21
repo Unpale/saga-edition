@@ -1,0 +1,79 @@
+{
+  "_id": "sagaTfad024209e8",
+  "name": "Misplaced Loyalty",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Disgrace",
+    "prerequisites": [
+      "Dirty Tactics"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "persuasion-misplaced-loyalty"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot attack {source} while one of {source}'s allies is within 6 squares of {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a swift action, make a Persuasion check against the Will Defense of opponents in sight. Those beaten cannot attack you while an ally is within 6 squares of you. Not with Draw Fire in the same round.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-misplaced-loyalty"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5843000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

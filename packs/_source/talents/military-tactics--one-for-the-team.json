@@ -1,0 +1,75 @@
+{
+  "_id": "sagaTeeb9abf1fe8",
+  "name": "One for the Team",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [
+      "Deployment Tactics"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a reaction, take half or all of the damage an attack deals to an adjacent ally. An adjacent ally can do the same for you.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Take all of it",
+        "trigger": "allyHurt",
+        "triggerNear": 1,
+        "action": "reaction",
+        "takesFor": "all"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Take half of it",
+        "trigger": "allyHurt",
+        "triggerNear": 1,
+        "action": "reaction",
+        "takesFor": "half"
+      },
+      {
+        "label": "Take all of it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "forAllies": 1,
+        "action": "reaction",
+        "takesFor": "all"
+      },
+      {
+        "label": "Take half of it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "forAllies": 1,
+        "action": "reaction",
+        "takesFor": "half"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1167000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

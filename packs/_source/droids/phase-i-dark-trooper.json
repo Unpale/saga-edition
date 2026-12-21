@@ -1,0 +1,964 @@
+{
+  "_id": "sagaNbd68b5e8d4f",
+  "name": "Phase I Dark Trooper",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 6,
+    "noConstitution": true,
+    "hasDroidSystems": true,
+    "droid": {
+      "degree": 4,
+      "runSince": null
+    },
+    "size": "large",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "hp": {
+      "value": 18,
+      "max": 18,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "notes": "<p>CL 2 · Military · 10,000 credits</p><p>Languages: Basic, Binary</p><ul><li>Carries: Blast Shield (Wrist-Mounted)</li></ul>"
+  },
+  "prototypeToken": {
+    "name": "Phase I Dark Trooper",
+    "actorLink": false,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "d9b10aa0d0dec6ce",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 6,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from: Armor Proficiency (Light), Armor Proficiency (Medium), Skill Focus, Skill Training, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Heavy Weapons), Weapon Proficiency (Pistols), Weapon Proficiency (Rifles), Weapon Proficiency (Simple Weapons) (Skill Focus and Skill Training may be taken more than once, for different skills). Add the three as feats.</p>",
+        "bonusFeatList": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6728892bc939adcf",
+      "name": "Armor Proficiency (Light)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1e33495ce57ac77f",
+      "name": "Armor Proficiency (Medium)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Armor Proficiency (Light)"
+        ],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "armorProficiency"
+        ],
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e910a6a75e8e5828",
+      "name": "Cleave",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Power Attack"
+        ],
+        "grantsFeats": [],
+        "requirements": "Strength 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "another foe in reach",
+            "trigger": "drop",
+            "triggerWhen": [
+              "melee"
+            ],
+            "grants": "meleeAttack",
+            "uses": "1",
+            "usesPer": "round"
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Once per round, when you reduce a foe to 0 hit points, make an immediate extra melee attack against another foe in reach with the same weapon and attack bonus.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "90041b8e4a157116",
+      "name": "Power Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Strength 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "self",
+            "duration": "round",
+            "amountMax": "@bab",
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "-@amount"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "in two hands",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [
+                  "twoHanded"
+                ],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              }
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Before attacking on your turn, subtract up to your base attack bonus from all melee attack rolls and add it to melee damage (twice the amount with a two-handed weapon or one held in two hands) until your next turn. No bonus against objects or vehicles.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "89bdfbf91f056f5d",
+      "name": "Weapon Focus (Advanced Melee Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Weapon Proficiency with the chosen weapon",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "@chosen",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "511042e0b425f396",
+      "name": "Weapon Proficiency (Advanced Melee Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Advanced Melee Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "959e850ee200bc01",
+      "name": "Walking",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "locomotion",
+        "quantity": 1,
+        "cost": 10,
+        "costFactor": true,
+        "costText": "",
+        "weight": 0,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 4,
+          "medium": 6,
+          "large": 8
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Legs and feet. Speed depends on the droid's size, and difficult terrain hampers it in the normal way.</p>",
+        "costBasis": "speed",
+        "builtInWeapons": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1e329129b0aa1bb9",
+      "name": "Basic Processor",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "processor",
+        "quantity": 1,
+        "cost": 0,
+        "costFactor": false,
+        "costText": "",
+        "weight": 5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "Basic Processor: cannot use a weapon without proficiency; behavioral inhibitors may forbid harming sentient beings",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>The standard droid brain. The droid follows instructions literally and can do only what it is programmed for: it cannot use skills untrained except Acrobatics, Climb, Jump and Perception, cannot use a weapon it is not proficient with, and its behavioral inhibitors may stop it from harming sentient beings.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "485d32490a9cf231",
+      "name": "Hand",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "appendage",
+        "quantity": 2,
+        "cost": 50,
+        "costFactor": true,
+        "costText": "",
+        "weight": 5,
+        "weightFactor": true,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "hand",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A true hand, with at least three digits including an opposable one. It handles objects, tools and weapons with no special check.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ab656814e78928c1",
+      "name": "Improved Sensor Package",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 200,
+        "costFactor": false,
+        "costText": "",
+        "weight": 2.5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e22be4b047fc11eb",
+      "name": "Internal Comlink",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 250,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0.1,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2e98f192f06ece79",
+      "name": "Vocabulator",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 50,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0.5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4871ccbde8788d16",
+      "name": "Vibroblade",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "group": "Advanced Melee Weapons",
+        "damage": "2d6",
+        "damage2": "",
+        "damageType": "slashing",
+        "damageTypeAlt": "piercing",
+        "damageTypeMode": "or",
+        "ranged": false,
+        "oneHandPenalty": false,
+        "thrown": false,
+        "reach": 0,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "licensed"
+        ],
+        "ignoresDR": false,
+        "light": false,
+        "size": "small",
+        "cost": 250,
+        "weight": 1.8,
+        "range": "",
+        "ranges": "",
+        "accuracy": "",
+        "arc": false,
+        "single": true,
+        "autofire": false,
+        "stun": "",
+        "stunDamage": "",
+        "stunRange": 6,
+        "ion": false,
+        "area": "",
+        "areaRadius": 1,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A standard vibro weapon with no special rules. Needs an energy cell.</p>",
+        "lightsaber": false,
+        "exotic": false,
+        "forms": [],
+        "form": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3423f9e694d93b57",
+      "name": "Phrik Alloy Frame",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 0,
+        "costFactor": false,
+        "costText": "Its own make",
+        "weight": 8,
+        "weightFactor": true,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "medium",
+        "armorBonus": 8,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Built-in light droid armor. It does not reduce speed and does not stack with the armor bonus of worn armor.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 15000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 13600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": "2",
+        "hp": 18,
+        "threshold": 12,
+        "reflex": 18,
+        "fortitude": 12,
+        "will": 10,
+        "degree": 4,
+        "player": false
+      }
+    }
+  }
+}

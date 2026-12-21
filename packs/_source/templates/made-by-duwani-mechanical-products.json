@@ -1,0 +1,56 @@
+{
+  "_id": "sagaTpl8b857c6e4",
+  "_key": "!items!sagaTpl8b857c6e4",
+  "name": "Made by Duwani Mechanical Products",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Once per encounter, at half its hit points or fewer, as a reaction: 5 bonus hit points, or damage threshold +5 for a round.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Once per encounter, at half its hit points or fewer, as a reaction: 5 bonus hit "
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": [
+      {
+        "label": "5 bonus hit points",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "tempHp": "5",
+        "max": 1,
+        "usesPer": "encounter"
+      },
+      {
+        "label": "Damage threshold +5",
+        "applies": "self",
+        "duration": "round",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": 5,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "text": "",
+        "max": 1,
+        "usesPer": "encounter"
+      }
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

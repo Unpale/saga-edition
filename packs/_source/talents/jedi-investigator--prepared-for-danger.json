@@ -1,0 +1,44 @@
+{
+  "_id": "sagaTf9f64729b78",
+  "name": "Prepared for Danger",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Investigator",
+    "prerequisites": [],
+    "requirements": "Farseeing",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Regain another power for an unspent Farseeing",
+        "applies": "self",
+        "duration": "manual",
+        "regains": "power"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, spend an unspent Farseeing in your suite to regain any one other spent Force Power.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5284000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

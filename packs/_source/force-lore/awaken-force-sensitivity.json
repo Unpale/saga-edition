@@ -1,0 +1,142 @@
+{
+  "_id": "sagaL967d461a4cf",
+  "name": "Awaken Force Sensitivity",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "One willing ally without Force Sensitivity",
+    "tiers": [
+      {
+        "dc": 13,
+        "text": "You gain the benefit of the Gauge Force Potential talent if you do not have it."
+      },
+      {
+        "dc": 18,
+        "text": "You gain the benefit of the Gauge Force Potential talent if you do not have it. For 24 hours the target can make untrained Use the Force checks as if it had the Force Sensitivity feat."
+      },
+      {
+        "dc": 23,
+        "text": "You gain the benefit of the Gauge Force Potential talent if you do not have it. For 24 hours the target can make untrained Use the Force checks as if it had the Force Sensitivity feat, with a +1 Force bonus."
+      },
+      {
+        "dc": 28,
+        "text": "You gain the benefit of the Gauge Force Potential talent if you do not have it. For 24 hours the target can make untrained Use the Force checks as if it had the Force Sensitivity feat, with a +2 Force bonus."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Gauge Force Potential",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 13,
+        "lendsTalent": "Gauge Force Potential"
+      },
+      {
+        "label": "Gauge Force Potential",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 18,
+        "lendsTalent": "Gauge Force Potential"
+      },
+      {
+        "label": "Gauge Force Potential",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 23,
+        "lendsTalent": "Gauge Force Potential"
+      },
+      {
+        "label": "Gauge Force Potential",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 28,
+        "lendsTalent": "Gauge Force Potential"
+      },
+      {
+        "label": "Awakened",
+        "applies": "target",
+        "duration": "day",
+        "modifiers": [],
+        "text": "May make untrained Use the Force checks as if it had the Force Sensitivity feat.",
+        "atResult": 18,
+        "rules": [
+          "forceSensitivity"
+        ]
+      },
+      {
+        "label": "Awakened",
+        "applies": "target",
+        "duration": "day",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 1,
+            "formula": "",
+            "type": "force",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "text": "May make untrained Use the Force checks as if it had the Force Sensitivity feat, with a +1 Force bonus.",
+        "atResult": 23,
+        "rules": [
+          "forceSensitivity"
+        ]
+      },
+      {
+        "label": "Awakened",
+        "applies": "target",
+        "duration": "day",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 2,
+            "formula": "",
+            "type": "force",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "text": "May make untrained Use the Force checks as if it had the Force Sensitivity feat, with a +2 Force bonus.",
+        "atResult": 28,
+        "rules": [
+          "forceSensitivity"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A shared meditation that stirs the Force in one willing ally who lacks the Force Sensitivity feat. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 73000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

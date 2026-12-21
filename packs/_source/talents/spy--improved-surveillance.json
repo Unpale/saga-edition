@@ -1,0 +1,89 @@
+{
+  "_id": "sagaT82d8606e6bc",
+  "name": "Improved Surveillance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Spy",
+    "prerequisites": [
+      "Surveillance"
+    ],
+    "requirements": "Trained in Perception",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.all",
+        "value": 1,
+        "condition": "against your Surveillance target",
+        "group": "",
+        "useSkill": "",
+        "type": "insight",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "marked": true,
+        "markedBy": "Surveillance"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "Surveillance",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "condition": "against {source}'s Surveillance target",
+            "group": "",
+            "useSkill": "",
+            "type": "insight",
+            "marked": true,
+            "markedBy": "Surveillance",
+            "markOf": "source"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A successful Surveillance also gives you and allies +1 insight bonus to all defenses against the target.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5217000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

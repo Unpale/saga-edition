@@ -1,0 +1,64 @@
+{
+  "_id": "sagaF564a85df369",
+  "name": "Improved Charge",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Dodge",
+      "Mobility"
+    ],
+    "grantsFeats": [],
+    "requirements": "Dexterity 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Improved Charge: your Charge need not follow a straight line",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "charge"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You can Charge without moving in a straight line and change direction to go around obstacles. Other Charge rules still apply.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 129000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

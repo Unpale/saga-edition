@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT729f4f246a7",
+  "name": "Oath of Duty",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Resolve",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "3 * @classLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "Bonus hit points from Oath of Duty.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an ally within 12 squares and in sight hits with a lightsaber, you gain bonus hit points equal to 3 x your class level until the end of your next turn. They do not stack with other bonus hit points.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5543000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

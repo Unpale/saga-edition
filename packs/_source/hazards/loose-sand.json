@@ -1,0 +1,62 @@
+{
+  "_id": "sagaHzcb2a04aefc",
+  "name": "Loose Sand",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 1,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A creature starts its turn on the sand.",
+    "attack": 3,
+    "defense": "reflex",
+    "damage": "2d8+1",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The target may take only one move action per round and cannot leave its square.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays on the sand.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 18,
+        "requires": "",
+        "text": "Tumbles toward firmer ground; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "jump",
+        "dc": 23,
+        "requires": "",
+        "text": "Leaps out; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 13,
+        "requires": "",
+        "text": "Notices the sand is loose.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack misses, the target can leave its square.",
+    "description": "<p>Shifting sand that traps those standing in it.</p>",
+    "kinds": [],
+    "grade": null,
+    "blocksActions": [
+      "standard",
+      "swift"
+    ]
+  }
+}

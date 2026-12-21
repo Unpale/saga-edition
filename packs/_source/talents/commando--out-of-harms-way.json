@@ -1,0 +1,64 @@
+{
+  "_id": "sagaTd36afd1acf5",
+  "name": "Out of Harm's Way",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Commando",
+    "prerequisites": [
+      "Harm's Way"
+    ],
+    "requirements": "Trained in Initiative",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Moved by {source} to a legal square adjacent to them; this movement does not provoke attacks of opportunity.",
+        "modifiers": [],
+        "action": "reaction"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Move into the ally's square",
+        "action": "reaction",
+        "grants": "move",
+        "grantSquares": "1",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you use Harm's Way, as a reaction you can move into the protected ally's square and move it to any legal square adjacent to you. This movement does not provoke attacks of opportunity.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5885000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

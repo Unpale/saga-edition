@@ -1,0 +1,738 @@
+{
+  "_id": "sagaN8f4b35e4119",
+  "name": "TC-Series Protocol Droid",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 1,
+    "noConstitution": true,
+    "hasDroidSystems": true,
+    "droid": {
+      "degree": 3,
+      "runSince": null
+    },
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 13
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 18,
+      "max": 18,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "skills": {
+      "deception": {
+        "trained": true
+      },
+      "gatherInformation": {
+        "trained": true
+      },
+      "knowledgeBureaucracy": {
+        "trained": true
+      },
+      "knowledgeGalacticLore": {
+        "trained": true
+      },
+      "knowledgeSocialSciences": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "persuasion": {
+        "trained": true
+      }
+    },
+    "notes": "<p>CL 1 · Licensed · 5,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 3 Unassigned; Translator Unit (DC 5)</p>"
+  },
+  "prototypeToken": {
+    "name": "TC-Series Protocol Droid",
+    "actorLink": false,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "760070426b089a06",
+      "name": "Noble",
+      "type": "class",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "levels": 1,
+        "hitDie": 6,
+        "bab": "threeQuarters",
+        "reflex": 1,
+        "fortitude": 0,
+        "will": 2,
+        "forcePoints": 5,
+        "trainedSkills": 6,
+        "classSkills": [
+          "deception",
+          "gatherInformation",
+          "initiative",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Linguist (requires Intelligence 13)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Influence",
+          "Inspiration",
+          "Leadership",
+          "Lineage",
+          "Fencing",
+          "Ideologue",
+          "Disgrace",
+          "Collaborator",
+          "Loyal Protector",
+          "Provocateur",
+          "Gambling Leader",
+          "Anticipation",
+          "Master of Intrigue",
+          "Skill Challenge",
+          "Superior Skills",
+          "Exile"
+        ],
+        "startingCredits": "3d4 * 400",
+        "description": "<p>Nobles get their way with wit and presence: negotiators, leaders, officers, traders and crime lords alike. They have the most trained skills of any class and make their allies better. Charisma matters most, then Wisdom and Intelligence.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 18 + Constitution modifier at 1st level; 1d6 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 6 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 400, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Armor Proficiency (Light)",
+          "Biotech Specialist",
+          "Biotech Surgery",
+          "Brilliant Defense",
+          "Combat Trickery",
+          "Cornered",
+          "Cut the Red Tape",
+          "Cybernetic Surgery",
+          "Demoralizing Strike",
+          "Disabler",
+          "Disturbing Presence",
+          "Elder's Knowledge",
+          "Exotic Weapon Proficiency",
+          "Experienced Medic",
+          "Expert Briber",
+          "Fast Surge",
+          "Fight Through Pain",
+          "Flurry",
+          "Flèche",
+          "Force of Personality",
+          "Friends in Low Places",
+          "Hasty Modification",
+          "Impulsive Flight",
+          "Indomitable Personality",
+          "Informer",
+          "Intimidator",
+          "Leader of Droids",
+          "Linguist",
+          "Master of Disguise",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mounted Combat",
+          "Opportunistic Retreat",
+          "Predictive Defense",
+          "Quick Skill",
+          "Rapid Reaction",
+          "Rapport",
+          "Recall",
+          "Recovering Surge",
+          "Return Fire",
+          "Returning Bug",
+          "Sadistic Strike",
+          "Signature Device",
+          "Silver Tongue",
+          "Skill Focus",
+          "Skill Training",
+          "Sport Hunter",
+          "Stand Tall",
+          "Superior Tech",
+          "Surgical Expertise",
+          "Tactical Advantage",
+          "Tech Specialist",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "992e1bbaf13acc38",
+      "name": "Linguist",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Intelligence 13",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "languages",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.int.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Learn extra languages equal to 1 + your Intelligence modifier (minimum 1), rising if the modifier rises. Can be taken more than once.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c3a5c4a64016331e",
+      "name": "Skill Focus (Persuasion)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "persuasion",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c1a953616003c15b",
+      "name": "Weapon Proficiency (Pistols)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Pistols",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ce11b1855cf92f74",
+      "name": "Weapon Proficiency (Simple Weapons)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "Simple Weapons",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "weaponProficiency"
+        ],
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a37d6785e4d2ad10",
+      "name": "Walking",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "locomotion",
+        "quantity": 1,
+        "cost": 10,
+        "costFactor": true,
+        "costText": "",
+        "weight": 0,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 4,
+          "medium": 6,
+          "large": 8
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Legs and feet. Speed depends on the droid's size, and difficult terrain hampers it in the normal way.</p>",
+        "costBasis": "speed",
+        "builtInWeapons": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a500b8fd24665150",
+      "name": "Heuristic Processor",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "processor",
+        "quantity": 1,
+        "cost": 2000,
+        "costFactor": false,
+        "costText": "",
+        "weight": 5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "Heuristic Processor: may use weapons without proficiency (usual -5); may work around behavioral inhibitors if it can justify the action",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "heuristicProcessor"
+        ],
+        "description": "<p>The droid can use skills untrained like any character and can wield weapons it is not proficient with, at the usual -5 on attacks. It may interpret instructions creatively and act around its behavioral inhibitors when it can justify the action.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8d5cbf4c2e7b3be7",
+      "name": "Hand",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "appendage",
+        "quantity": 2,
+        "cost": 50,
+        "costFactor": true,
+        "costText": "",
+        "weight": 5,
+        "weightFactor": true,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "hand",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A true hand, with at least three digits including an opposable one. It handles objects, tools and weapons with no special check.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3d6e846640677a8c",
+      "name": "Translator Unit, DC 5",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 2000,
+        "costFactor": false,
+        "costText": "",
+        "weight": 8,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "ability.int",
+            "value": 0,
+            "condition": "Translator Unit: DC 5 to identify and understand a form of communication met for the first time",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 5 Intelligence check to identify and understand it.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1de7c50e6eb4f2fc",
+      "name": "Vocabulator",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 50,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0.5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7345757862b2df54",
+      "name": "Recording Unit, Audiorecorder",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Detection and Surveillance",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": -5,
+            "condition": "to alter a recording directly on the recording unit instead of on a computer",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Records and plays back up to 100 hours of sound. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 5400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": "1",
+        "hp": 18,
+        "threshold": 10,
+        "reflex": 11,
+        "fortitude": 10,
+        "will": 15,
+        "degree": 3,
+        "player": true
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "_id": "sagaAbb26c6bfc80",
+  "name": "Enemy Slinger",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Once per round, when it hits and moves a target with the Bantha Rush feat, it may move the target 3 squares in any direction instead of 1.</p>",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "per": "round",
+        "max": 1,
+        "condition": "Enemy Slinger: Bantha Rush moves the target 3 squares in any direction instead of 1"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Roggwart",
+        "Weakened Roggwart"
+      ],
+      "plain": "Enemy Slinger",
+      "covers": [
+        "Enemy Slinger"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "_id": "sagaAbdb03ad6b08",
+  "name": "Savannah Hunter",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It may take 20 on Stealth checks to stay hidden from a target that is unaware of it while it has concealment from that target, without taking any longer.</p>",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "kind": "take20",
+        "condition": "concealed from an unaware target; takes no extra time"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mastif Phalone"
+      ],
+      "plain": "Savannah Hunter",
+      "covers": [
+        "Savannah Hunter"
+      ]
+    }
+  }
+}

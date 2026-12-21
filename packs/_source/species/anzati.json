@@ -1,0 +1,176 @@
+{
+  "_id": "sagaS83f8103a678",
+  "name": "Anzati",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [
+      "stealth",
+      "survival"
+    ],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Anzat, Basic",
+    "rules": [
+      "lowLightVision"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "round",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Energy Drain: swift action, once per round against a grabbed target",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetGrappled"
+        ],
+        "action": "swift",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "Presence Sense: species bonus equal to the quarry's Force Points when Tracking a living creature",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-track"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Energy Drain",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source} drains your energy: -1 step on the condition track, persistent until you rest 8 hours.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Energy Drain (feed)",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "5 + @halfLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Bonus hit points from draining a grabbed target.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Mesmerize",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Mesmerized by {source}: you lose your standard action on your next turn (mind-affecting).",
+        "modifiers": [],
+        "action": "standard",
+        "losesAction": "standard",
+        "strikeOnHit": true,
+        "strikeAttack": "@level + @abilities.cha.mod",
+        "strikeMissImmune": true,
+        "strikeVersus": "will",
+        "strikeWithin": 6,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Anzat, Basic.</p><p>Bonus Class Skills: Stealth and Survival are always class skills. Energy Drain: swift action once per round against a target it has grabbed: the target moves -1 step on the condition track (persistent until it rests 8 hours) and the Anzati gains 5 + half its level bonus hit points; repeatable each round until the target escapes or falls unconscious. Low-Light Vision. Mesmerize: standard action, attack (level + Charisma modifier) against the Will Defense of one target within 6 squares; on a hit the target loses its next standard action, on a miss it is immune for 24 hours (mind-affecting). Presence Sense: species bonus on Survival to Track a living creature equal to its Force Points.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Anzat",
+      "Basic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 181000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

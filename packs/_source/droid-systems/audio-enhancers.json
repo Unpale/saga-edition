@@ -1,0 +1,65 @@
+{
+  "_id": "sagaRb527f31a0c1",
+  "name": "Audio Enhancers",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 2000,
+    "costFactor": false,
+    "costText": "",
+    "weight": 1,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Audio Enhancers: when eavesdropping or listening for distant or ambient sounds, may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "perception-eavesdrop"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>When eavesdropping or listening for distant or ambient sounds, the droid may reroll its Perception check and keep the better result. All other modifiers still apply.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 891000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

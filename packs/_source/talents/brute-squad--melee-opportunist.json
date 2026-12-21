@@ -1,0 +1,81 @@
+{
+  "_id": "sagaT9e41a17efcd",
+  "name": "Melee Opportunist",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brute Squad",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "confirm": false,
+        "state": [],
+        "dice": 0,
+        "onlyFor": [
+          "Melee Opportunist"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "grants": "meleeAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when an ally hits in melee a target adjacent to you, you may make a melee attack against it as a reaction with +2 on the roll.</p><p><em>Offered when that happens; the +2 is in the roll. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "answers": [
+      "allyHits"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5505000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

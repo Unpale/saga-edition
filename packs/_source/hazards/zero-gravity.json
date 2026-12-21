@@ -1,0 +1,73 @@
+{
+  "_id": "sagaHz9a93f1b80b",
+  "name": "Zero Gravity",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A creature is in gravity below 0.1 of normal.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Gains a fly speed equal to its base speed, or keeps its own if better, but moves only in straight lines and changes course only by pushing off something larger. Carrying capacity is ten times normal. Climb and Jump checks do not apply.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 20,
+        "requires": "",
+        "text": "Trained only, a swift action: the penalty on attack rolls and skill checks is -2 instead of -5.",
+        "ends": false
+      }
+    ],
+    "special": "A creature native to zero gravity, or with the Spacehound talent, takes no penalties. Others may also suffer Space Sickness.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": -5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.all",
+        "value": -5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "ability.str",
+        "value": 10,
+        "type": "circumstance",
+        "condition": "to lift or move a heavy unsecured object, not to stop one already moving",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>Weightlessness: creatures drift, and find it hard to aim or work. It stays on the creature until taken off.</p>"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT5764688cf80",
+  "name": "Repel Discord",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Tyia Adept",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Less its user's Dark Side Score",
+        "trigger": "powered",
+        "triggerTags": [
+          "darkSide"
+        ],
+        "cost": "forcePoint",
+        "action": "reaction",
+        "addsToRoll": "0 - @target.darkSide"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When targeted by a [Dark Side] power, spend a Force Point as a reaction to give the user a penalty on its activation check equal to its Dark Side Score.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5355000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,94 @@
+{
+  "_id": "sagaVb023ade1210",
+  "name": "GPE-3300 Airspeeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 21
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 55,
+      "max": 55,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 0
+    },
+    "maxVelocity": "1,000 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 0,
+    "cargo": "90 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "60,000 (35,000 Used)",
+    "stations": [
+      {
+        "id": "116c1201",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "GPE-3300 Airspeeder",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 16700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 17,
+        "flatFooted": 11,
+        "fortitude": 15,
+        "threshold": 25,
+        "hp": 55,
+        "initiative": 9,
+        "perception": 5,
+        "pilot": 9,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 15,
+        "baseAttack": 0,
+        "weapons": {}
+      }
+    }
+  }
+}

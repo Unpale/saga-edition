@@ -1,0 +1,174 @@
+{
+  "_id": "sagaVb2f2d931e39",
+  "name": "HTT-26 Heavy Troop Transport",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 36
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 80,
+      "max": 80,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 6,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "95 km/h",
+    "space": {
+      "character": 4,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 16,
+    "cargo": "1 Ton",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "20,000 (11,000 Used)",
+    "stations": [
+      {
+        "id": "12b9e276",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2243b63a",
+        "role": "gunner",
+        "label": "Medium Blaster Cannon",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "HTT-26 Heavy Troop Transport",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "f3d02eb05a94ccab",
+      "name": "Medium Blaster Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2500",
+        "costBase": 2500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Restricted",
+        "station": "2243b63a",
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 18400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 8,
+        "reflex": 13,
+        "flatFooted": 11,
+        "fortitude": 23,
+        "threshold": 43,
+        "hp": 80,
+        "initiative": 3,
+        "perception": 6,
+        "pilot": 3,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 30,
+        "baseAttack": 2,
+        "weapons": {
+          "Medium Blaster Cannon": {
+            "attack": 4,
+            "damage": "4d10x2"
+          }
+        }
+      }
+    }
+  }
+}

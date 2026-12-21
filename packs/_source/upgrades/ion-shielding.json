@@ -1,0 +1,72 @@
+{
+  "_id": "sagaU987306b7b99",
+  "name": "Ion-Shielding",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "universal",
+    "slots": 1,
+    "cost": 1000,
+    "costText": "",
+    "availability": "Common",
+    "only": "Cybernetic prostheses",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Ion-shielding: not treated as cybernetically enhanced against ion damage, but only if every cybernetic enhancement has this upgrade",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>If every cybernetic enhancement a creature has carries this upgrade, the creature is not treated as cybernetically enhanced when it takes ion damage. If even one enhancement lacks it, there is no benefit.</p>",
+    "prefix": "Ion-Shielded",
+    "costShare": 0,
+    "onlyTypes": [
+      "equipment"
+    ],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [
+      "Cybernetics"
+    ],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "sagaHzb4db13e665",
+  "name": "Overloaded Conduit",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 12,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Contact",
+      "Fire"
+    ],
+    "environment": "Civilized",
+    "trigger": "A character enters the conduit's square; 2-square burst.",
+    "attack": 15,
+    "defense": "reflex",
+    "damage": "5d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The damage is fire damage.",
+    "missEffect": "The half damage is not fire damage.",
+    "recurs": "once",
+    "recurrence": "Resolves when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgeTechnology",
+        "dc": 15,
+        "requires": "",
+        "text": "As a full-round action, finds the nearest hidden conduit in line of sight.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 15,
+        "requires": "",
+        "text": "As a full-round action, finds the nearest hidden conduit in line of sight.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 20,
+        "requires": "",
+        "text": "As a full-round action, disarms a conduit; can retry, but failing by 5 or more sets it off.",
+        "ends": true
+      },
+      {
+        "skill": "perception",
+        "dc": 15,
+        "requires": "",
+        "text": "As a full-round action, finds the nearest hidden conduit in line of sight.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 20,
+        "requires": "",
+        "text": "As a reaction, spots a conduit just before stepping into its square.",
+        "ends": false
+      }
+    ],
+    "special": "A conduit can be set off by damaging it: Reflex Defense 15, 10 hit points, DR 10. Overloaded conduits can set each other off in a chain.",
+    "description": "<p>Overloaded power lines that burst in a spray of plasma when disturbed.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null,
+    "damageType": "fire"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_id": "sagaEe6762a62425",
+  "name": "Fragmentation Wire",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": 100,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cost and weight are for each meter. Its squares are difficult terrain. The wire attacks (+10 against Reflex Defense) whoever enters, and a hit sets it off: 2d6 damage in a 1-square splash, which destroys the wire in that square. Each square has DR 1, 4 hit points, damage threshold 10 and break DC 15; breaking it sets it off. A DC 20 Perception check tells it from razor wire.</p>",
+    "stackable": true,
+    "size": "tiny",
+    "hazard": "Fragmentation Wire",
+    "plural": "Lengths of Fragmentation Wire"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 915000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

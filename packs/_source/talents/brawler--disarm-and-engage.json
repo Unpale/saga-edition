@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT3795ae8f638",
+  "name": "Disarm and Engage",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brawler",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": -5,
+        "condition": "",
+        "onlyFor": [
+          "Disarm and Engage"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Attack with the taken weapon",
+        "trigger": "landed",
+        "triggerWhen": [
+          "disarm"
+        ],
+        "takesWeapon": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a successful disarm, make an immediate attack with the disarmed weapon at -5, plus any nonproficiency penalty.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5701000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT6d404baadad",
+  "name": "Mystical Link",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Adept",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "use-the-force-mystical-link"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a DC 30 Use the Force check. On success the GM grants one: a Force power returns to your suite, a temporary Force Point for the encounter, an extra use of a once-per-encounter Force talent or feat, or an extra die on a Use the Force check, keeping the highest.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-mystical-link"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5889000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

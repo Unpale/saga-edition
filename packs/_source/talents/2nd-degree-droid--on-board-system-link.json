@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTb84aa5cb9c0",
+  "name": "On-Board System Link",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "2nd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "quickSystems"
+    ],
+    "description": "<p>While plugged into a ship's systems, reroute power or recharge shields with two swift actions instead of three.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid2",
+    "action": "swift",
+    "actionTimes": 2
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5756000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

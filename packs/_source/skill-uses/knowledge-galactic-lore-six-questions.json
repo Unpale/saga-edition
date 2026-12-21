@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKfe8af6051f7",
+  "name": "Six Questions",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeGalacticLore"
+    ],
+    "key": "knowledge-galactic-lore-six-questions",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Learn the target's character level, classes, ability scores, and Force and Destiny Points.",
+    "failure": "You learn nothing.",
+    "tiers": [],
+    "description": "<p>Learn the target's character level, classes, ability scores, and Force and Destiny Points. You learn nothing.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "formula",
+    "dcFormula": "15 + @target.level",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

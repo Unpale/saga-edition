@@ -1,0 +1,66 @@
+{
+  "_id": "sagaF50ea1017c64",
+  "name": "A Few Maneuvers",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Dodge",
+      "Vehicular Combat"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "vehicleReflex",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "smallCraft"
+        ],
+        "action": "",
+        "formula": "",
+        "type": "dodge",
+        "vehicleKinds": []
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "missilesMiss"
+    ],
+    "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 275000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

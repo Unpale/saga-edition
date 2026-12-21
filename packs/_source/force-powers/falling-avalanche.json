@@ -1,0 +1,80 @@
+{
+  "_id": "sagaPab2606576c5",
+  "name": "Falling Avalanche",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Djem So",
+    "target": "Yourself and one enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Make one lightsaber melee attack. If it deals damage, you may push the target 1 square away and then move into the space it left.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "Make one lightsaber melee attack. If it deals damage, you may push the target 2 squares away and then move through the spaces it passed through to end adjacent to it.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Make one lightsaber melee attack. If it deals damage, you may push the target 3 squares away and then move through the spaces it passed through to end adjacent to it.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Make one lightsaber melee attack. If it deals damage, you may push the target 4 squares away and then move through the spaces it passed through to end adjacent to it.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Djem So talent: after you successfully activate this power you gain one temporary Force Point that can be spent only to activate the Djem So talent; it is lost if unused at the end of the encounter. Force Point: the target is knocked prone after its forced movement.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: knocked prone",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "cost": "forcePoint",
+        "prone": true
+      }
+    ],
+    "description": "<p>Lightsaber form power. You make one lightsaber melee attack against an enemy no more than one size category larger than you. If it deals damage you may push the enemy back and follow it. Neither movement provokes attacks of opportunity. A grabbed or grappled target cannot be moved.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 72000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz62ca141e6d",
+  "name": "Chuba Poison",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Ingested",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature swallows the poison.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 20,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "If the attack beats Fortitude by 10 or more, the step is a persistent condition that lasts until three separate DC 20 Treat Injury checks succeed.",
+    "description": "<p>An ingested poison that can bring on a stroke.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

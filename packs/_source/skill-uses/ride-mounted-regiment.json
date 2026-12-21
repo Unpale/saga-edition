@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK7c947a5b710",
+  "name": "Shield Mount",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-mounted-regiment",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per round.",
+    "success": "If the result beats your mount's Reflex Defense, the mount uses it as its Reflex Defense against that attack.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>If the result beats your mount's Reflex Defense, the mount uses it as its Reflex Defense against that attack.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "round",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [],
+    "answers": [
+      "mount"
+    ]
+  }
+}

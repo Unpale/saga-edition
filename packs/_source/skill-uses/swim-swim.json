@@ -1,0 +1,46 @@
+{
+  "_id": "sagaKe59390f082c",
+  "name": "Swim",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "swim"
+    ],
+    "key": "swim-swim",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "move action (quarter speed) or full-round action (half speed)",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Calm water",
+        "dc": 10
+      },
+      {
+        "label": "Rough water",
+        "dc": 15
+      },
+      {
+        "label": "Stormy water",
+        "dc": 20
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "A new check is allowed the round after a failed check.",
+    "success": "",
+    "failure": "You make no progress. Failing by 5 or more puts you underwater, holding your breath with Endurance checks until a successful Swim check brings you to the surface.",
+    "tiers": [],
+    "description": "<p>Swim a quarter of your speed as a move action or half your speed as a full-round action, rolling once per round. The DC depends on the water.</p>",
+    "common": true,
+    "retryWait": "round"
+  }
+}

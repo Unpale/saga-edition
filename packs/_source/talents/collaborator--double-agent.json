@@ -1,0 +1,76 @@
+{
+  "_id": "sagaTc08197ece6b",
+  "name": "Double Agent",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Collaborator",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "deception-double-agent"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot attack {source} and does not treat {source} as an enemy until {source} harms it or its allies. Mind-affecting.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you roll initiative, also make a Deception check against the Will Defense of each enemy in sight. Those you beat cannot attack you and do not treat you as an enemy until you harm or hinder them or their allies. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "deception-double-agent"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5018000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

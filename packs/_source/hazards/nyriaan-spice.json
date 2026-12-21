@@ -1,0 +1,64 @@
+{
+  "_id": "sagaHz97dd7f8e10",
+  "name": "Nyriaan Spice",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature takes a dose.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Gains a second wind at once and moves +1 step on the condition track.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "The bonus to Use the Force with Farseeing is for those with Force Sensitivity. After the hour, use Nyriaan Spice (Comedown).",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 600,
+    "modifiers": [
+      {
+        "target": "threshold",
+        "value": 5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "farseeing"
+        ]
+      }
+    ],
+    "description": "<p>A stimulant that sharpens awareness and shakes off fatigue.</p>"
+  }
+}

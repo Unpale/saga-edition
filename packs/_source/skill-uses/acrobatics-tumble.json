@@ -1,0 +1,33 @@
+{
+  "_id": "sagaK98252b29125",
+  "name": "Tumble",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-tumble",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "part of a move action",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Move through the threatened area or fighting space of an enemy during your move without provoking an attack of opportunity. Each threatened or occupied square tumbled through costs 2 squares of movement.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

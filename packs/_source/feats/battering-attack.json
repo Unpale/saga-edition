@@ -1,0 +1,64 @@
+{
+  "_id": "sagaFfd9486a8cae",
+  "name": "Battering Attack",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Bantha Rush",
+      "Trip"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "moved by Bantha Rush",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "prone": true,
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "triggerSize": 1,
+        "asks": true
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Whenever you move a creature with Bantha Rush, it is also knocked prone.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 387000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

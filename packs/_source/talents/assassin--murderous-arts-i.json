@@ -1,0 +1,44 @@
+{
+  "_id": "sagaT8b28e2e3aec",
+  "name": "Murderous Arts I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Assassin",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "threshold",
+        "damage": "1d6"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When your attack moves an opponent -1 step on the condition track, it takes an extra 1d6 damage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5828000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,32 @@
+{
+  "_id": "sagaAb692a532c23",
+  "name": "Uncanny Stealth",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>May take 10 on Stealth checks even when distracted or threatened.</p>",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "may take 10 even when distracted or threatened",
+        "group": "",
+        "useSkill": "",
+        "kind": "take10"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Cracian Thumper"
+      ],
+      "plain": "Uncanny Stealth",
+      "covers": [
+        "Uncanny Stealth"
+      ]
+    }
+  }
+}

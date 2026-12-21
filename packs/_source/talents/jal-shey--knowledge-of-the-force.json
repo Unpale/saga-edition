@@ -1,0 +1,62 @@
+{
+  "_id": "sagaTfab16a32320",
+  "name": "Knowledge of the Force",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jal Shey",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Aid the ally's check",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "reaction",
+        "trigger": "allyCheck",
+        "triggerTags": [
+          "useTheForce"
+        ],
+        "triggerNear": 6,
+        "cost": "forcePoint",
+        "checkSkill": "useTheForce",
+        "checkDc": "10",
+        "addsToRoll": "2"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point as a reaction to aid another on a Use the Force check of an ally within 6 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5472000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,208 @@
+{
+  "_id": "sagaVe248e8f9dc5",
+  "name": "TIE Aggressor",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 10,
+    "abilities": {
+      "str": {
+        "value": 38
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 90,
+      "max": 90,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 5
+    },
+    "maxVelocity": "1,100 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "75 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "4a02ade6",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "17585be6",
+        "role": "gunner",
+        "label": "Laser Cannon",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "TIE Aggressor",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "01050492a747dbbf",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "17585be6",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 18000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9da74c69496f64c1",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "4a02ade6",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 18000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8be318d916d7efdd",
+      "name": "Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "4a02ade6",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "7d10",
+        "multiplier": 2,
+        "area": "splash",
+        "areaRadius": 2,
+        "range": "missile",
+        "tractor": false,
+        "guided": true,
+        "damageType": "energy",
+        "ammoType": "Concussion Missiles",
+        "ammoCapacity": 6,
+        "ammoLeft": 6,
+        "emplacementPoints": 2,
+        "costBase": 2000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 39400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 10,
+        "reflex": 17,
+        "flatFooted": 11,
+        "fortitude": 24,
+        "threshold": 34,
+        "hp": 90,
+        "initiative": 10,
+        "perception": 6,
+        "pilot": 10,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 26,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 7,
+            "damage": "6d10x2"
+          },
+          "Concussion Missiles": {
+            "attack": 7,
+            "damage": "7d10x2, 2-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

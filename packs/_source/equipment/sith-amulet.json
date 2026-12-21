@@ -1,0 +1,84 @@
+{
+  "_id": "sagaEf7bab48f8f9",
+  "name": "Sith Amulet",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Sith Artifacts",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Sith Amulet: the object hurled deals 2d6 damage instead of 1d6",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-the-force-move-light-object-projectile"
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "raise your Dark Side Score by 1 to reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "telekinetic"
+        ],
+        "darkSide": 1
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Worn on the forearm. An object hurled with Move Light Object deals 2d6 damage instead of 1d6. When activating a telekinetic Force power, the wearer may raise their Dark Side Score by 1 to reroll the Use the Force check and keep the better result. As a standard action the wearer may raise their Dark Side Score by 1 to loose a bolt at a target within 12 squares.</p>",
+    "stackable": false,
+    "size": "",
+    "grantsUses": [
+      "use-the-force-sith-amulet-bolt"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 918000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

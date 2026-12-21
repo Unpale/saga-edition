@@ -1,0 +1,66 @@
+{
+  "_id": "sagaSab16b9eaba9",
+  "name": "Protocol Droid",
+  "type": "species",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": -2,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": 2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 1,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [
+      "persuasion"
+    ],
+    "conditionalFeats": [],
+    "languages": "Basic, Binary",
+    "rules": [],
+    "naturalWeapons": [],
+    "droidDegree": 3,
+    "droidSystems": [
+      "Walking",
+      "Basic Processor",
+      "Hand x2",
+      "Translator Unit, DC 10",
+      "Vocabulator"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Droid chassis, taken in place of a species. A Medium 3rd-degree droid. Trained in Persuasion as a bonus trained skill. As a bonus feat it may take Skill Training in one of Knowledge (Bureaucracy), Knowledge (Galactic Lore) or Knowledge (Social Sciences).</p><p><em>Comes with: Walking, Basic Processor, Hand x2, Translator Unit, DC 10, Vocabulator.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Binary"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 906000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

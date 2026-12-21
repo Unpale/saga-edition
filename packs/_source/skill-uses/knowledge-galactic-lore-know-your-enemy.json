@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK18d6a0293d4",
+  "name": "Know Your Enemy",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeGalacticLore"
+    ],
+    "key": "knowledge-galactic-lore-know-your-enemy",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Learn two of: the enemy's attack bonus, one defense, one skill modifier, or whether it has a named talent or feat.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Learn two of: the enemy's attack bonus, one defense, one skill modifier, or whether it has a named talent or feat.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "formula",
+    "dcFormula": "15 + @target.level",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

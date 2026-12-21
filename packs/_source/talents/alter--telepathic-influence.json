@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT80eac4a5ba4",
+  "name": "Telepathic Influence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [
+      "Telepathic Link"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "An ally gains a Force Point",
+        "trigger": "natural20",
+        "asks": true,
+        "grantTo": "ally",
+        "within": 12,
+        "regains": "forcePoint",
+        "text": "Instead of regaining your spent powers."
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "An ally gains a Force Point",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "natural20"
+        ],
+        "asks": true,
+        "grantTo": "ally",
+        "within": 12,
+        "regains": "forcePoint",
+        "text": "Instead of regaining your spent powers."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>On a natural 20 on an attack roll or Use the Force check, you can give an ally within 12 squares a temporary Force Point instead of regaining your spent powers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5465000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

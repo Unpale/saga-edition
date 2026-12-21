@@ -1,0 +1,85 @@
+{
+  "_id": "sagaT2f999435bba",
+  "name": "Safe Passage",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Pathfinder",
+    "prerequisites": [
+      "Escort Fighter"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 0,
+        "condition": "against an enemy that made an attack of opportunity on the ally you moved",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "opportunity"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "move",
+        "uses": "1",
+        "usesPer": "turn",
+        "grantTo": "ally",
+        "grants": "move",
+        "grantSquares": "@speed"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a move action, let an ally in sight move up to its speed as a reaction. If anything makes an attack of opportunity against it on the way, you may make one against that enemy.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5664000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

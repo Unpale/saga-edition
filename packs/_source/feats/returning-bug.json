@@ -1,0 +1,46 @@
+{
+  "_id": "sagaF4101125c5aa",
+  "name": "Returning Bug",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Weapon Proficiency (Simple Weapons)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "throw.returns",
+        "value": 1,
+        "condition": "",
+        "weaponNames": [
+          "Razor Bug",
+          "Thud Bug"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you miss with a thrown Razor Bug or Thud Bug, it returns to your hand immediately.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 366000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

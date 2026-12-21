@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT4d171aaaa14",
+  "name": "Heavy Fire Zone",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Anticipation",
+    "prerequisites": [
+      "Forewarn Allies"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May make an attack of opportunity against a target entering {source}'s marked 3x3 area; counts toward your limit.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a swift action, mark a 3x3 area in sight. Until your next turn ends, a target entering it can draw an attack of opportunity from one ally in sight, counting toward that ally's limit.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5962000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

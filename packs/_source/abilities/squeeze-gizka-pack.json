@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb30bd0c543e",
+  "name": "Squeeze (Gizka Pack)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It moves through spaces as if it were Tiny.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gizka Pack"
+      ],
+      "plain": "Squeeze",
+      "covers": [
+        "Squeeze"
+      ]
+    }
+  }
+}

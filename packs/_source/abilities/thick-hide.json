@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAbd98f0b7a33",
+  "name": "Thick Hide",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+3 natural armor bonus to Reflex Defense.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Ukian Torbull"
+      ],
+      "plain": "Thick Hide",
+      "covers": [
+        "Thick Hide"
+      ]
+    }
+  }
+}

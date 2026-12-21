@@ -1,0 +1,64 @@
+{
+  "_id": "sagaF0bac6b4d6ee",
+  "name": "Superior Tech",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Tech Specialist"
+    ],
+    "grantsFeats": [],
+    "requirements": "Intelligence 17, 9th character level",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "mechanics-superior-tech"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "superiorTech"
+    ],
+    "description": "<p>Choose armor, weapons, droids, vehicles or devices: you can install advanced traits on that type. It costs one-fifth of the item's cost or 2,000 credits, whichever is more, and 1 day per 1,000 credits, then a DC 30 Mechanics check with no taking 10 or 20; failure loses the credits. Take it again for another type.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "mechanics-superior-tech"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

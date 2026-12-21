@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT961eb0fa48f",
+  "name": "Deep-Space Gambit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Hyperspace Explorer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "They roll again",
+        "trigger": "attacked",
+        "makesReroll": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you or a vehicle you occupy is attacked, force the attacker to reroll and keep the worse result.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5421000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

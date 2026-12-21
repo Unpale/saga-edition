@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT3ee30fc8325",
+  "name": "Luck Favors the Bold",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gambling Leader",
+    "prerequisites": [
+      "Face the Foe"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "5 + @halfLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Bonus hit points from Luck Favors the Bold.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>If an aware enemy in sight has no cover against you, at the start of your turn you gain bonus hit points equal to 5 + half your heroic level. They do not stack and vanish at the end of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5651000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

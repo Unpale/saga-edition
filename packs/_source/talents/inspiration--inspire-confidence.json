@@ -1,0 +1,69 @@
+{
+  "_id": "sagaTaf5bab11092",
+  "name": "Inspire Confidence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Inspiration",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Inspired by {source}.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.all",
+            "value": 1,
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1037000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

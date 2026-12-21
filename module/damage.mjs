@@ -1,0 +1,354 @@
+/**
+ * Taking damage, bonus hit points, damage reduction, the damage threshold, and second wind.
+ * resolveDamage is pure, so the rules can be tested without Foundry.
+ */
+
+import { rollModifiers, actionFor } from "./modifiers.mjs";
+import { immuneTo } from "./immunity.mjs";
+import { takeAction } from "./turn.mjs";
+import { SAGA } from "./config.mjs";
+import { leaderOf } from "./leading.mjs";
+import { angledShield, under } from "./fleet.mjs";
+
+/**
+ * Work out what one hit does to a creature.
+ *   - Damage reduction comes off first, unless the attack ignores it (lightsabers do).
+ *   - Bonus hit points are used up before real ones.
+ *   - Damage that equals or exceeds the damage threshold moves the creature 1 step down the condition track.
+ *   - At 0 hit points the creature goes to the bottom of the track: unconscious or disabled, or killed or
+ *     destroyed if that same hit met the threshold.
+ * @param {object} o
+ * @param {number} o.amount     Damage rolled
+ * @param {number} o.dr         The creature's damage reduction
+ * @param {boolean} o.ignoreDR  The attack ignores damage reduction
+ * @param {number} o.temp       Bonus hit points
+ * @param {number} o.hp         Current hit points
+ * @param {number} o.threshold  Damage threshold
+ * @param {number} o.condition  Step on the condition track (0 is normal)
+ * @param {number} o.bottom     The last step of the track
+ * @param {string} [o.kind]     "stun" or "ion": half the damage comes off hit points. If it empties them the
+ *                              creature is knocked out (not killed); if the full damage meets the threshold
+ *                              it moves 2 steps down the track.
+ * @param {boolean} [o.droid]   The creature is a droid: immune to stun, and the one ion's further effects are for.
+ * @param {boolean} [o.immune]  It is immune to stun damage (a droid is, unless said otherwise)
+ *                              Other creatures take the halved ion damage and nothing more.
+ */
+export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, threshold, condition, bottom = 5, kind = "", droid = false, cyber = false, immune = droid, afterHalf = 0, notHalved = false, killTimes = 1 }) {
+  if ( (kind === "stun") || (kind === "ion") ) {
+    if ( (kind === "stun") && immune ) {
+      return { reduced: 0, taken: 0, fromTemp: 0, hp, temp, condition, steps: 0, overThreshold: false, outcome: "immune" };
+    }
+    const cut = ignoreDR ? 0 : Math.min(Math.max(0, dr), Math.max(0, amount));
+    const full = Math.max(0, amount - cut);
+    const half = (notHalved ? full : Math.floor(full / 2)) + (full > 0 ? afterHalf : 0);
+    const offTemp = Math.min(Math.max(0, temp), half);
+    const left = Math.max(0, hp - (half - offTemp));
+    // Ion's further effects are for droids and the like; stun's are for everything it can affect.
+    // Ion does more than singe droids and anything with cybernetic parts.
+    const special = (kind === "stun") || droid || cyber;
+    const over = special && (full > 0) && (full >= threshold);
+    let next = condition, result = "";
+    if ( (left === 0) && (hp > 0) ) { next = bottom; result = special ? (kind === "stun" ? "stunned" : "disabled") : "down"; }
+    else if ( over ) next = Math.min(bottom, condition + 2);
+    return { reduced: cut, taken: half, fromTemp: offTemp, hp: left, temp: temp - offTemp, condition: next, steps: next - condition,
+      overThreshold: over, outcome: result };
+  }
+  const reduced = ignoreDR ? 0 : Math.min(Math.max(0, dr), Math.max(0, amount));
+  const taken = Math.max(0, amount - reduced);
+  const fromTemp = Math.min(Math.max(0, temp), taken);
+  const newHp = Math.max(0, hp - (taken - fromTemp));
+  const overThreshold = (taken > 0) && (taken >= threshold);
+  let newCondition = condition;
+  let outcome = "";
+  if ( (newHp === 0) && (hp > 0 || taken > fromTemp) ) {
+    newCondition = bottom;
+    // (Whether it kills may be weighed against a threshold that counts more than once.)
+    outcome = (overThreshold && (taken >= threshold * Math.max(1, killTimes))) ? "dead" : "down";
+  }
+  else if ( overThreshold ) newCondition = Math.min(bottom, condition + 1);
+  return {
+    reduced, taken, fromTemp,
+    hp: newHp,
+    temp: temp - fromTemp,
+    condition: newCondition,
+    steps: newCondition - condition,
+    overThreshold,
+    outcome
+  };
+}
+
+/**
+ * The damage reduction that counts against an attack: the best of those its damage types do not get past.
+ * "DR 5/energy" does nothing against energy damage; a plain "DR 1" always counts.
+ * @param {{value: number, bypass: string[]}[]} reductions
+ * @param {string[]} types   The damage types of the attack. Empty: unknown, so nothing is bypassed.
+ * @param {string[]} when    What is true of the attack that dealt it ("cover": the defender has cover from it).
+ *
+ * A reduction may also work only against certain damage types ("only"), or only when something is true of
+ * the attack ("when"). With the types or the attack unknown, such a reduction does not count.
+ */
+export function applicableDR(reductions, types = [], when = []) {
+  const counts = reductions.filter(r => !(r.bypass ?? []).some(type => types.includes(type))
+    && (!(r.only ?? []).length || r.only.some(type => types.includes(type)))
+    && (r.when ?? []).every(key => when.includes(key))).map(r => r.value);
+  // The best one counts; whatever lowers damage reduction is taken off it, never below nothing.
+  return Math.max(0, Math.max(0, ...counts.filter(value => value > 0)) + counts.filter(value => value < 0).reduce((sum, value) => sum + value, 0));
+}
+
+/**
+ * What an energy shield does to a hit. Damage up to the Shield Rating is stopped outright. Damage above
+ * it loses that much and wears the shield down by 5.
+ * @param {number} amount   Damage of the hit
+ * @param {number} rating   The shield's rating now
+ * @returns {{amount: number, rating: number, absorbed: number}}
+ */
+export function applyShield(amount, rating) {
+  if ( (rating <= 0) || (amount <= 0) ) return { amount, rating: Math.max(0, rating), absorbed: 0 };
+  if ( amount <= rating ) return { amount: 0, rating, absorbed: amount };
+  return { amount: amount - rating, rating: Math.max(0, rating - 5), absorbed: rating };
+}
+
+/** Apply damage to an actor and say in chat what happened. */
+export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false } = {}) {
+  const s = actor.system;
+  if ( !s?.hp ) return;
+  // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold } };
+  if ( again ) {
+    amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
+    if ( again.stun ) { kind = "stun"; types = ["stun"]; }
+    if ( again.noSteps ) noThreshold = true;
+  }
+  // Damage of a kind that is halved for this creature.
+  const eased = (amount > 0) ? (s.modifiers?.softened ?? []).find(x => (!x.only.length || x.only.some(t => types.includes(t))) && x.when.every(k => when.includes(k))) : null;
+  if ( eased ) amount = Math.floor(amount / 2);
+  // Something on the creature puts its next damage off: kept on that effect until the end of its next turn.
+  const delay = (amount > 0) ? actor.effects.find(e => e.flags?.["saga-edition"]?.delaysDamage && !e.flags["saga-edition"].held) : null;
+  if ( delay ) {
+    await delay.update({ "flags.saga-edition.held": { amount, kind: "damage", opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source }, ownTurn: game.combat?.combatant?.actor?.uuid === actor.uuid } });
+    return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+      content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Damage.delayed", { name: actor.name, amount, effect: delay.name }))}</p>` });
+  }
+  // How the creature stood before this: what undoing the damage puts back.
+  const before = { actor: actor.uuid, hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
+    statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
+  // The threshold the hit is measured against: what it was before the hit changed anything.
+  // Something on the creature halves the next damage it takes, or brings it to nothing: used up by this damage.
+  // (One that answers a particular attacker's attack is for damage from that attacker alone.)
+  const wards = (amount > 0) ? actor.effects.filter(e => e.flags?.["saga-edition"]?.nextDamage && (!e.flags["saga-edition"].nextDamageFrom || (e.flags["saga-edition"].nextDamageFrom === from))) : [];
+  const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") ? "none" : "half";
+  if ( warded ) {
+    amount = (warded === "none") ? 0 : Math.floor(amount / 2);
+    await actor.deleteEmbeddedDocuments("ActiveEffect", wards.map(e => e.id));
+    // (Stopped outright: whoever dealt it may have something that answers that.)
+    if ( (warded === "none") && from ) Hooks.callAll("saga.negated", actor, { from, message });
+  }
+  // (Less whatever of it the attack ignores.)
+  // (An archaic craft has half its threshold against a modern one's weapons.)
+  const { hasRule } = await import("./templates.mjs"), shooter = from ? fromUuidSync(from) : null;
+  const oldAgainstNew = (actor.type === "vehicle") && hasRule(actor, "archaic") && (shooter?.type === "vehicle") && !hasRule(shooter, "archaic");
+  // (And what it has against this kind of damage alone: stun, ion, fire.)
+  const againstKind = rollModifiers(s.modifiers?.reminders ?? [], ["threshold"], "", { kinds: [kind, ...types].filter(Boolean) }).bonus;
+  const thresholdWas = Math.max(0, Math.floor((s.threshold.total + againstKind - lessThreshold + (again?.threshold ?? 0)) / ((oldAgainstNew ? 2 : 1) * (halfThreshold ? 2 : 1))));
+  // An energy shield that is up stops energy damage before anything else; other damage goes straight through it.
+  let shielded = null, failedShield = false;
+  // A shield stops all damage, or only the types it is set for.
+  if ( !ignoreShield && s.shield && (!(s.shield.against ?? []).length || s.shield.against.some(type => types.includes(type))) ) {
+    // (A vehicle's may be angled toward one attacker; a creature's is halved by an enemy craft's shield breaker. Either way what
+    // a hit wears off comes off the shield's own rating.)
+    const facing = (!s.shield.angled && (actor.type !== "vehicle") && under(actor, "halfShield")) ? Math.floor(s.shield.rating / 2) : angledShield(s.shield.rating, s.shield.angled, attackers);
+    shielded = applyShield(amount, facing);
+    // A living craft's shield is not worn down by one hit, only by autofire. An archaic one, overcome by a modern craft, may fail outright.
+    if ( hasRule(actor, "livingShield") && !(when ?? []).includes("autofire") ) shielded.rating = facing;
+    if ( oldAgainstNew && (shielded.rating < facing) && ((await new foundry.dice.Roll("1d2").evaluate()).total === 1) ) { shielded.rating = 0; failedShield = true; }
+    amount = shielded.amount;
+    if ( facing !== s.shield.rating ) shielded.rating = Math.max(0, s.shield.rating - (facing - shielded.rating));
+    if ( s.shield.item ) await actor.items.get(s.shield.item)?.update({ "system.shieldCurrent": Math.max(0, Math.min(s.shield.own ?? Infinity, (s.shield.own ?? s.shield.rating) - (s.shield.rating - shielded.rating))) });
+    else if ( s.shield.effects ) {
+      // One given by effects: what it lost comes off them in turn. Worn down to nothing, whatever made it ends.
+      let lost = s.shield.rating - shielded.rating;
+      const held = s.shield.effects.map(id => actor.effects.get(id)).filter(Boolean);
+      for ( const e of held ) {
+        const now = e.flags["saga-edition"].shieldNow, take = Math.min(now, lost);
+        lost -= take;
+        if ( take ) await e.update({ "flags.saga-edition.shieldNow": now - take });
+      }
+      if ( shielded.rating <= 0 ) {
+        const origins = new Set(held.map(e => e.origin));
+        const keeping = actor.effects.filter(e => e.flags?.["saga-edition"]?.maintains && origins.has(e.origin));
+        // (Ending what keeps the power going takes everything it gave with it; with nothing keeping it, the shield alone goes.)
+        for ( const marker of keeping ) await marker.delete({ sagaEnd: true });
+        const left = keeping.length ? [] : held.map(e => e.id).filter(id => actor.effects.has(id));
+        if ( left.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", left);
+      }
+    }
+  }
+  // An attack that ignores damage reduction still meets whatever of it holds against such attacks.
+  const firm = ignoreDR ? applicableDR((s.reductions ?? []).filter(x => x.firm || (x.value < 0)), types, when) : 0;
+  if ( firm ) ignoreDR = false;
+  const r = resolveDamage({
+    kind, droid: !!(s.noConstitution || s.hasDroidSystems), immune: !!(s.noConstitution || s.hasDroidSystems) || !!immuneTo(s.immune, ["stun"]), cyber: !!(s.ionVulnerable ?? s.cybernetic),
+    amount, ignoreDR, dr: Math.max(0, (firm ? firm : s.reductions ? applicableDR(s.reductions, types, when) : (s.dr ?? 0)) - lessDR), temp: s.hp.temp ?? 0, hp: s.hp.value, threshold: noThreshold ? Infinity : thresholdWas,
+    condition: s.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1, afterHalf, notHalved, killTimes: s.modifiers?.totals?.["threshold.killTimes"] || 1
+  });
+  // A coup de grace: a creature it brings to 0 hit points, or one that was unconscious or disabled, dies.
+  if ( (when ?? []).includes("coupDeGrace") && (r.taken > 0) && ((r.hp === 0) || s.helpless || actor.statuses?.has("unconscious")) && (actor.type !== "vehicle") ) Object.assign(r, { outcome: "dead", condition: CONFIG.SAGA.conditionTrack.length - 1, steps: CONFIG.SAGA.conditionTrack.length - 1 - s.condition });
+  // Answered so: one step of it at most; or the bottom of the track is not reached by it.
+  if ( again?.oneStep && (r.steps > 1) && !r.outcome ) { r.condition = s.condition + 1; r.steps = 1; }
+  if ( again?.notBottom && (r.condition === CONFIG.SAGA.conditionTrack.length - 1) && (r.hp > 0) ) { r.condition = Math.max(s.condition, r.condition - 1); r.steps = r.condition - s.condition; r.outcome = ""; }
+  // Something keeps it on its feet: it is left with so many hit points and no worse off.
+  if ( again?.leavesAt && ["down", "stunned", "disabled", "dead"].includes(r.outcome) ) Object.assign(r, { outcome: "", hp: Math.min(s.hp.value, again.leavesAt), condition: s.condition, steps: 0 });
+  // An implant in an untrained brain: whatever moves the creature down the track moves it one step more.
+  if ( s.implantStep && (r.steps > 0) && (r.condition < CONFIG.SAGA.conditionTrack.length - 1) ) { r.condition += 1; r.steps += 1; r.implant = true; }
+  // A hit that met the threshold and moves its target further (a gunner's talent, an enemy craft's tactic).
+  const further = ((r.overThreshold && (r.steps > 0)) ? (extraStep + (under(actor, "extraStep") ? 1 : 0)) : 0);
+  if ( further ) { const to = Math.min(CONFIG.SAGA.conditionTrack.length - 1, r.condition + further); r.steps += to - r.condition; r.furtherBy = to - r.condition; r.condition = to; }
+  // Inside an area where nothing is merely disabled.
+  if ( (r.outcome === "down") && (actor.type === "vehicle") && under(actor, "destroysAtZero") ) r.outcome = "dead";
+  // Optional rule: an attack meant to maim does not kill. What would have, leaves the target crippled and alive.
+  const maimed = maim && (r.outcome === "dead");
+  if ( maimed ) r.outcome = "down";
+  await actor.update({ "system.hp.value": r.hp, "system.hp.temp": r.temp, "system.condition": r.condition }, { sagaDamage: true });
+  const t = (key, data) => game.i18n.format(`SAGA.Damage.${key}`, data);
+  const lines = [t(r.outcome === "immune" ? "immune" : (kind ? `taken${kind === "stun" ? "Stun" : "Ion"}` : "taken"), { name: actor.name, taken: r.taken })];
+  if ( shielded?.absorbed ) lines.unshift(t("shield", { absorbed: shielded.absorbed, rating: shielded.rating }));
+  if ( eased ) lines.push(t("halvedFor", { source: eased.source }));
+  if ( again?.why ) lines.push(t("again", { why: again.why }));
+  if ( warded ) lines.push(t((warded === "none") ? "wardedNone" : "wardedHalf", { effect: (wards.find(e => e.flags["saga-edition"].nextDamage === warded) ?? wards[0]).name }));
+  if ( ignoreDR && (s.dr > 0) ) lines.push(t("ignoredDR", { dr: s.dr }));
+  else if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
+  if ( r.fromTemp ) lines.push(t("fromTemp", { fromTemp: r.fromTemp }));
+  if ( r.outcome === "immune" ) { /* nothing more to say */ }
+  else if ( r.outcome ) lines.push(t(r.outcome, { threshold: thresholdWas }));
+  else if ( kind && r.steps ) lines.push(t("thresholdTwo", { threshold: thresholdWas }));
+  else if ( r.steps ) lines.push(t("threshold", { threshold: thresholdWas }));
+  // Down: unconscious (or disabled) and prone, from now. Dead: marked so, and out of the fight.
+  const down = ["down", "stunned", "disabled"].includes(r.outcome);
+  // A vehicle is not knocked out or killed: it is disabled or destroyed, and those aboard may be hurt with it.
+  if ( (actor.type === "vehicle") && (down || (r.outcome === "dead")) ) Hooks.callAll("saga.vehicleDown", actor, { ...r, threshold: thresholdWas });
+  else if ( down || (r.outcome === "dead") ) {
+    await actor.update({ "system.downAt": game.time.worldTime, "system.wakeTries": 0, "system.downBy": kind === "stun" ? "stun" : "" });
+    if ( !actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: true });
+    const status = down ? "unconscious" : "dead";
+    if ( !actor.statuses.has(status) ) await actor.toggleStatusEffect(status, { active: true, overlay: !down });
+  }
+  // Hurt while keeping a power going: a check to hold on to it, where the power says so.
+  const holds = (r.taken > 0) ? actor.effects.filter(e => e.flags?.["saga-edition"]?.maintains && e.flags["saga-edition"].hurtCheck)
+    .map(e => ({ actor: actor.uuid, effect: e.id, power: e.flags["saga-edition"].power, dc: 15 + r.taken })) : [];
+  for ( const h of holds ) lines.push(game.i18n.format("SAGA.ForcePower.hurtCheck", h));
+  if ( r.furtherBy ) lines.push(game.i18n.format("SAGA.Damage.further", { steps: r.furtherBy }));
+  // A hit on the shield generators, after its damage.
+  if ( drainsShield && s.shield?.item ) {
+    const gen = actor.items.get(s.shield.item), now = Math.max(0, (gen?.system.shieldCurrent ?? 0) - drainsShield);
+    if ( gen ) { await gen.update({ "system.shieldCurrent": now }); lines.push(game.i18n.format("SAGA.Damage.drained", { amount: drainsShield, rating: now })); }
+  }
+  if ( r.implant ) lines.push(game.i18n.localize("SAGA.Implant.extraStep"));
+  if ( maimed ) { lines.push(game.i18n.format("SAGA.Damage.maimed", { name: actor.name })); await (await import("./templates.mjs")).maim(actor); }
+  // Optional rule: a droid brought to 0 hit points may come back from repair with a quirk.
+  if ( SAGA.options?.droidQuirks && s.hasDroidSystems && down ) {
+    const quirk = await new foundry.dice.Roll("1d20 + @bonus", { bonus: SAGA.droidQuirkAttack }).evaluate();
+    const fort = s.defenses.fortitude.total;
+    lines.push(game.i18n.format(quirk.total > fort ? "SAGA.Droid.quirkGained" : "SAGA.Droid.quirkAvoided", { name: actor.name, total: quirk.total, fortitude: fort }));
+    if ( quirk.total > fort ) await actor.setFlag("saga-edition", "quirkDue", true);
+  }
+  // Optional rule: a droid brought to 0 hit points may lose a limb instead and keep going on 1 hit point.
+  const sacrifice = SAGA.options?.sacrificialAppendage && s.hasDroidSystems && (down || (r.outcome === "dead"))
+    && (actor.itemTypes.droidSystem ?? []).some(item => item.system.appendage);
+  // Killed, with a Force Point to spend: death can be avoided at once, even if one was spent earlier in the round.
+  // (A follower is saved by a Force Point of its leader's.)
+  const saver = leaderOf(actor) ?? actor;
+  const avoid = (r.outcome === "dead") && ((saver.system.forcePoints?.value ?? 0) > 0);
+  // Killed, Force-sensitive and with a destiny: dying in fulfilling it may make a Force spirit of them (the GM's call).
+  const spirit = (r.outcome === "dead") && (actor.type !== "vehicle") && !!s.rules?.has?.("forceSensitivity") && (actor.itemTypes?.destiny ?? []).length > 0;
+  // Anything of the creature's that matters when it is hit: evasion, reactions, immunities.
+  const notes = rollModifiers(s.modifiers?.reminders ?? [], ["damageTaken"]).notes;
+  const escape = foundry.utils.escapeHTML;
+  const note = await foundry.documents.ChatMessage.implementation.create({
+    speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+    flags: { "saga-edition": { undo: before, dealt, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
+    content: `<div class="saga-damage-result">${lines.map(line => `<p>${escape(line)}</p>`).join("")}
+      ${sacrifice ? `<div class="saga-card-buttons"><button type="button" data-saga-sacrifice="1"><i class="fa-solid fa-hand" inert></i> ${game.i18n.localize("SAGA.Droid.sacrifice")}</button></div>` : ""}
+      ${holds.length ? `<div class="saga-card-buttons">${holds.map((h, i) => `<button type="button" data-saga-hold-on="${i}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.ForcePower.holdOn", h))}</button>`).join("")}</div>` : ""}
+      ${avoid ? `<div class="saga-card-buttons"><button type="button" data-saga-avoid-death="1"><i class="fa-solid fa-star" inert></i> ${escape((saver === actor) ? game.i18n.localize("SAGA.Recovery.avoidDeath") : game.i18n.format("SAGA.Follower.saveWithForce", { leader: saver.name }))}</button></div>` : ""}
+      ${notes.length ? `<ul class="saga-roll-notes">${notes.map(n => `<li>${escape(n)}</li>`).join("")}</ul>` : ""}</div>`
+  });
+  // A vehicle that was hurt: its crew, and whoever hurt it, may have something to say to that.
+  if ( (actor.type === "vehicle") && (r.taken > 0) ) Hooks.callAll("saga.vehicleHurt", actor, { ...r, threshold: thresholdWas, note, source, kind, types, ignoreDR, shieldLeft: shielded?.rating ?? 0 });
+  // What this sets off, for whoever dealt it and whoever took it.
+  if ( r.outcome !== "immune" ) Hooks.callAll("saga.damaged", actor, r, { from, message, note: note?.id ?? "", again: !!again, types, kind });
+  return note;
+}
+
+/**
+ * Undo damage that was applied, from the note that says it was: the creature is put back as it stood before.
+ * Offered in the note's right-click menu to whoever may edit the creature.
+ */
+export async function undoDamage(message, { quiet = false } = {}) {
+  const was = message?.flags?.["saga-edition"]?.undo;
+  const actor = was ? fromUuidSync(was.actor) : null;
+  if ( !was || message.flags["saga-edition"].undone ) return;
+  if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
+  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy });
+  for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) });
+  if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": was.shield.rating });
+  for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });
+  if ( message.canUserModify(game.user, "update") ) await message.update({ "flags.saga-edition.undone": true });
+  if ( !quiet ) ui.notifications.info(game.i18n.format("SAGA.Damage.undone", { name: actor.name }));
+}
+
+/**
+ * How much a second wind heals: a quarter of maximum hit points, or the Constitution score if that is more.
+ */
+export function secondWindHealing({ hpMax, conScore }) {
+  return Math.max(Math.floor(hpMax / 4), conScore ?? 0);
+}
+
+/** Catch a second wind: only at half hit points or less, and only while uses remain. */
+export async function catchSecondWind(actor, notes = []) {
+  const s = actor.system;
+  if ( s.secondWind.spent && !s.rules?.has("secondWindRepeat") ) return ui.notifications.warn("SAGA.SecondWind.thisEncounter", { localize: true });
+  if ( (s.hp.value > Math.floor(s.hp.max / 2)) && !s.rules?.has("secondWindAnytime") ) return ui.notifications.warn("SAGA.SecondWind.tooHealthy", { localize: true });
+  // None left today. Optional rule: another may be had by moving one persistent step down the condition track.
+  let exhausted = false;
+  if ( s.secondWind.used >= s.secondWind.max ) {
+    const bottom = SAGA.conditionTrack.length - 1;
+    if ( !SAGA.options?.edgeOfExhaustion || (s.condition >= bottom - 1) ) return ui.notifications.warn("SAGA.SecondWind.none", { localize: true });
+    exhausted = !!(await foundry.applications.api.DialogV2.confirm({ window: { title: "SAGA.SecondWind.label" },
+      content: `<p>${game.i18n.localize("SAGA.SecondWind.exhaustAsk")}</p>`, rejectClose: false }));
+    if ( !exhausted ) return;
+  }
+  // Catching a second wind is a swift action.
+  const cost = actionFor(s.modifiers?.reminders, "secondWind", "swift");
+  if ( !(await takeAction(actor, cost.kind, { times: cost.times, what: game.i18n.localize("SAGA.SecondWind.label") })) ) return;
+  setTimeout(() => import("./triggers.mjs").then(T => T.fire(actor, "secondWind")), 400);
+  const heal = secondWindHealing({ hpMax: s.hp.max, conScore: s.noConstitution ? 0 : s.abilities.con.value });
+  const hp = Math.min(s.hp.max, s.hp.value + heal);
+  await actor.update(exhausted
+    ? { "system.hp.value": hp, "system.secondWind.spent": true, "system.condition": Math.min(SAGA.conditionTrack.length - 1, s.condition + 1 + (s.implantStep ? 1 : 0)), "system.conditionPersistent": true, "system.persistentFrom": [...new Set([...(s.persistentFrom ?? []), game.i18n.localize("SAGA.SecondWind.label")])] }
+    : { "system.hp.value": hp, "system.secondWind.used": s.secondWind.used + 1, "system.secondWind.spent": true });
+  const escape = foundry.utils.escapeHTML;
+  return foundry.documents.ChatMessage.implementation.create({
+    speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+    content: `<div class="saga-damage-result"><p>${escape(game.i18n.format("SAGA.SecondWind.caught", { name: actor.name, heal: hp - s.hp.value }))}</p>
+      ${notes.length ? `<ul class="saga-roll-notes">${notes.map(n => `<li>${escape(n)}</li>`).join("")}</ul>` : ""}</div>`
+  });
+}
+
+/**
+ * Damage that was dealt is taken back and dealt again, changed by whatever answered it.
+ * @param {string} id        The note that says it was dealt
+ * @param {object} change    { times, less, more, stun, noSteps, oneStep, notBottom, threshold, leavesAt, why, taker, share }
+ *                           taker: the uuid of one who takes some of it in the other's place, share: how much
+ */
+export async function reworkDamage(id, change) {
+  const note = game.messages.get(id), f = note?.flags?.["saga-edition"], actor = f?.undo ? fromUuidSync(f.undo.actor) : null;
+  if ( !actor || !f.dealt || f.undone ) return null;
+  const { amount, opts } = f.dealt, taker = change.taker ? fromUuidSync(change.taker) : null, share = taker ? Math.min(amount, Math.max(0, change.share ?? amount)) : 0;
+  await undoDamage(note, { quiet: true });
+  const made = await applyDamageTo(actor, amount, { ...opts, again: { ...change, less: (change.less ?? 0) + share } });
+  if ( taker && share ) {
+    const more = (taker.system.modifiers?.totals?.["taken.forAlly"] ?? 0);
+    await applyDamageTo(taker, share, { ...opts, again: { why: change.why, threshold: more } });
+  }
+  return made;
+}

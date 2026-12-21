@@ -1,0 +1,64 @@
+{
+  "_id": "sagaR0d06b7908fa",
+  "name": "Translator Unit, DC 20",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 200,
+    "costFactor": false,
+    "costText": "",
+    "weight": 1,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ability.int",
+        "value": 0,
+        "condition": "Translator Unit: DC 20 to identify and understand a form of communication met for the first time",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 20 Intelligence check to identify and understand it.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 879000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

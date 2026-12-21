@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTb03395052b9",
+  "name": "Mandalorian Glory",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mandalorian Warrior",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "drop",
+        "endsOn": "attack",
+        "text": "+5 on your next attack roll.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you reduce an opponent to 0 hit points, gain +5 on your next attack roll in that encounter.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5444000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

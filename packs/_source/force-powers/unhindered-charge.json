@@ -1,0 +1,90 @@
+{
+  "_id": "sagaP00c3920c35a",
+  "name": "Unhindered Charge",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Sokan",
+    "target": "Yourself and one enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Move up to your speed toward an enemy, ignoring difficult terrain and low obstacles. If you end within reach of it, you may make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "Move up to your speed +2 squares toward an enemy, ignoring difficult terrain and low obstacles. If you end within reach of it, you may make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Move up to your speed +4 squares toward an enemy, ignoring difficult terrain and low obstacles. If you end within reach of it, you may make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Move up to your speed +6 squares toward an enemy, ignoring difficult terrain and low obstacles. If you end within reach of it, you may make one lightsaber melee attack against it.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Sokan talent: you gain a +5 Force bonus to Reflex Defense against attacks of opportunity made against you during this movement. Force Point: move 2 more squares.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Sokan talent: +5 Reflex against attacks of opportunity",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+5 Force bonus to Reflex Defense against attacks of opportunity during the Unhindered Charge movement.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "force",
+            "when": [
+              "opportunity"
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "<p>Lightsaber form power. You move toward an enemy, ignoring difficult terrain and low obstacles, for a distance set by the check. If you end within reach of that enemy you may make one lightsaber melee attack against it.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 87000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

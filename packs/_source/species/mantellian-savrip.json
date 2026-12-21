@@ -1,0 +1,185 @@
+{
+  "_id": "sagaSfc6191076d0",
+  "name": "Mantellian Savrip",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 4,
+      "dex": -2,
+      "con": 4,
+      "int": -4,
+      "wis": -4,
+      "cha": -4
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "large",
+    "speed": 8,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Savrip",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "natural weapon: you count as armed",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "natural"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0,
+        "weaponNames": []
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "Poison: if claws damage a living target, roll 1d20 + character level vs its Fortitude; hit moves it -1 condition step",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "natural"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "Rage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "No Mechanics, Stealth, Use the Force or other patient skills. The condition it leaves lasts until 10 minutes of rest.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ],
+        "action": "swift",
+        "statuses": [
+          "raging"
+        ],
+        "roundsFormula": "5 + @abilities.con.mod",
+        "uses": "1 + @owned.extraRage",
+        "usesPer": "day",
+        "stepsAfter": -1,
+        "persistent": true
+      },
+      {
+        "label": "Poison",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Poisoned by {source}'s claws: -1 step on the condition track; at the end of the track you are immobilized, not unconscious.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +4 Str, +4 Con, -2 Dex, -4 Int, -4 Wis, -4 Cha. <strong>Size:</strong> Large. <strong>Speed:</strong> 8 squares. <strong>Languages:</strong> Savrip.</p><p>Natural Armor: +2 natural armor bonus to Reflex Defense, stacking with armor. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Poison: a living target damaged by the claws is attacked with 1d20 + character level against Fortitude Defense; on a hit it moves -1 step on the condition track, and at the end of the track it is immobilized rather than unconscious. Primitive: no starting proficiency with pistols, rifles or heavy weapons. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage for 5 + Con modifier rounds; no patient skills; afterwards -1 persistent step until 10 minutes of rest.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "naturalWeapons": [
+      "Claws"
+    ],
+    "knows": [
+      "Savrip"
+    ],
+    "withholdsFeats": [
+      "Weapon Proficiency (Pistols)",
+      "Weapon Proficiency (Rifles)",
+      "Weapon Proficiency (Heavy Weapons)"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 152000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

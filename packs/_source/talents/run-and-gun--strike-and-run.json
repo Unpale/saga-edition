@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT6f572831434",
+  "name": "Strike and Run",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Run and Gun",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction after damaging an opponent with a melee or ranged attack, move your speed.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5462000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

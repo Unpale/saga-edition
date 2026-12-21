@@ -1,0 +1,74 @@
+{
+  "_id": "sagaP9fdccad5366",
+  "name": "Force Lightning",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "One target within 6 squares and in line of sight",
+    "versus": "reflex",
+    "tiers": [],
+    "damage": "8d6",
+    "halfOnMiss": true,
+    "special": "The damage is Force damage. On a hit, spend a Force Point to move the target a further -1 step on the condition track.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Hit: -1 step",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0
+      },
+      {
+        "label": "Hit with Force Point: -2 steps",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "cost": "forcePoint"
+      }
+    ],
+    "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

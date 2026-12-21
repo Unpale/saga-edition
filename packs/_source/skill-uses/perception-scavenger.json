@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK89c03a288cf",
+  "name": "Scavenge",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-scavenger",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Only once per object scavenged.",
+    "success": "Raw materials worth the result x 30 credits toward building one object.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Raw materials worth the result x 30 credits toward building one object.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

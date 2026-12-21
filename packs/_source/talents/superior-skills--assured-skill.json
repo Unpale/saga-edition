@@ -1,0 +1,57 @@
+{
+  "_id": "sagaTe05cb8f5ab9",
+  "name": "Assured Skill",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Superior Skills",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.@chosen",
+        "value": 0,
+        "condition": "drop competence bonuses to roll twice and keep either",
+        "group": "",
+        "useSkill": "",
+        "kind": "rollTwice",
+        "keep": "either",
+        "rerollBonus": 0,
+        "dropCompetence": true,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a skill. On its checks you may give up competence bonuses to roll twice and keep either result. Can be taken again for a different skill.</p><p><em>Shown as a reminder on the rolls it can affect. Choose the skill on this talent.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5733000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

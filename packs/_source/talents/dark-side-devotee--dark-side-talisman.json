@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTa96bad9aaf1",
+  "name": "Dark Side Talisman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side Devotee",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.@chosen",
+        "value": 2,
+        "condition": "chosen defense, against [light side] force powers",
+        "group": "",
+        "useSkill": "",
+        "type": "force",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "versusKinds": [
+          "lightSidePower"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it, gain +2 Force bonus to one chosen defense against [Light Side] powers. One active at a time; if destroyed, wait 24 hours to make another.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5257000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

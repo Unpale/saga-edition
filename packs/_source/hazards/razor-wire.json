@@ -1,0 +1,40 @@
+{
+  "_id": "sagaHze6a5a688ed",
+  "name": "Razor Wire",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature tries to move through a square with the wire; attacks that creature.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "2d6",
+    "damageType": "slashing",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Immobilized.",
+    "missEffect": "Moves on as normal.",
+    "recurs": "other",
+    "recurrence": "Each time a creature tries to move through a square with the wire.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Its squares are difficult terrain. Each square of wire has DR 1, 4 hit points, damage threshold 20 and break DC 30. A target with Evasion takes half damage on a hit and none on a miss.",
+    "description": "<p>Coils of wire that cut and hold whoever tries to pass.</p>",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "immobilized"
+    ]
+  }
+}

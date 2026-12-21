@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE358e62ab70c",
+  "name": "Medical Bundle",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "category": "Medical",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 200,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "condition": "Counts as a medical kit only for a target currently in a Force trance",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Counts as a medical kit for Treat Injury, but only when the patient is currently in a Force trance.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 784000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

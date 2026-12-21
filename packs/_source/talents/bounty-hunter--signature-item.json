@@ -1,0 +1,58 @@
+{
+  "_id": "sagaT7a21886aacf",
+  "name": "Signature Item",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 2,
+        "condition": "opposed checks while using your signature item (+1 per extra item)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "type": "morale"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a weapon, armor, vehicle or other item. While using it you gain +2 morale bonus on opposed skill checks. Can be taken more than once for new items; each extra item raises the bonus by 1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5122000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

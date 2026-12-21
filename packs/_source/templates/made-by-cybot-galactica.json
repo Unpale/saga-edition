@@ -1,0 +1,26 @@
+{
+  "_id": "sagaTpl6f3e12089",
+  "_key": "!items!sagaTpl6f3e12089",
+  "name": "Made by Cybot Galactica",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Its parts are everywhere: a non-droid with Skill Focus (Mechanics) modifies or repairs it in half the time (not with other time savings, and not a droid on itself).</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Its parts are everywhere: a non-droid with Skill Focus (Mechanics) modifies or r"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

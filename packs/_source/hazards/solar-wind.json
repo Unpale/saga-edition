@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHzc1bc500ac0",
+  "name": "Solar Wind",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 7,
+    "keywords": [
+      "Atmosphere",
+      "Energy",
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A starship starts its turn in the solar wind.",
+    "attack": 9,
+    "defense": "fortitude",
+    "damage": "(3d8) * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of the starship's turn while it stays exposed.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 17,
+        "requires": "",
+        "text": "Detects the flare and predicts the solar wind.",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 22,
+        "requires": "",
+        "text": "Adjusts the shields; +5 equipment bonus to the ship's Fortitude Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "On a hit, everyone aboard takes half damage from radiation; on a miss they take none.",
+    "description": "<p>A burst of charged particles from a star that disrupts a ship's systems.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null,
+    "damageType": "ion"
+  }
+}

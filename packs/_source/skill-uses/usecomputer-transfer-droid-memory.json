@@ -1,0 +1,49 @@
+{
+  "_id": "sagaKbfaebf44f39",
+  "name": "Transfer Droid Memory",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "usecomputer-transfer-droid-memory",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Each attempt, the droid makes a DC 15 Intelligence check or permanently loses 1d6 Intelligence.",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Same model",
+        "dc": 20,
+        "auto": ""
+      },
+      {
+        "label": "Different model, same degree",
+        "dc": 25,
+        "auto": ""
+      },
+      {
+        "label": "Different model, different degree",
+        "dc": 35,
+        "auto": ""
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The droid runs in the new chassis. In a different model it has that model's Strength and Dexterity and loses one class level.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Load a droid's saved programming into a new chassis and droid brain.</p>",
+    "common": false,
+    "effects": []
+  }
+}

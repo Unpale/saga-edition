@@ -1,0 +1,83 @@
+{
+  "_id": "sagaS16caa2458e0",
+  "name": "Blood Carver",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 2,
+      "con": 0,
+      "int": 0,
+      "wis": -2,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Acrobatics)",
+        "skill": "acrobatics"
+      }
+    ],
+    "languages": "Basic, Batorese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "Deathstrike: target denied its Dexterity bonus to Reflex",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "confirm": true,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Batorese.</p><p>Conditional Bonus Feat: Skill Focus (Acrobatics) if trained in Acrobatics. Deathstrike: a successful melee attack against an opponent denied its Dexterity bonus to Reflex Defense deals +1 die of damage.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Batorese"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 223000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

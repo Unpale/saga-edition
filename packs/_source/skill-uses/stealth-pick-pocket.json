@@ -1,0 +1,35 @@
+{
+  "_id": "sagaK5b5a7d7bfdb",
+  "name": "Pick Pocket",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-pick-pocket",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "the target's Perception with a +5 bonus",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You take the item unnoticed.",
+    "failure": "Failing by 4 or less: you do not get the item but the target does not notice. Failing by 5 or more: you do not get the item and the target catches you in the act.",
+    "tiers": [],
+    "description": "<p>Take a small, hand-sized object from a target within reach. The target opposes with Perception and gets a +5 bonus.</p>",
+    "common": true,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-notice-targets",
+    "opposedBonus": 5
+  }
+}

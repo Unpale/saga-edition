@@ -1,0 +1,71 @@
+{
+  "_id": "sagaFefbcdf8ed0a",
+  "name": "Disturbing Presence",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Deception",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "deception-disturbing-presence"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "move after the check succeeds",
+        "action": "free",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true,
+        "grantCostThreatened": 2
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With a DC 15 Deception check, move through enemies' threatened areas or fighting spaces as part of a move action without provoking attacks of opportunity. Each such square costs 2 squares of movement.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "move",
+    "actionTimes": 1,
+    "grantsUses": [
+      "deception-disturbing-presence"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 434000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

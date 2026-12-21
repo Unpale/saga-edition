@@ -1,0 +1,68 @@
+{
+  "_id": "sagaR1d9a88af09f",
+  "name": "Laminanium Heavy Plating",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 20000,
+    "costFactor": true,
+    "costText": "",
+    "weight": 15,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [
+      "military",
+      "rare"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "heavy",
+    "armorBonus": 12,
+    "maxDex": 2,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Built-in heavy droid armor that also gives a +2 equipment bonus to Fortitude Defense. A droid running in heavy armor moves at most 3 times its speed.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 856000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

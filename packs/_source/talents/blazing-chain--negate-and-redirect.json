@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT03f672c7053",
+  "name": "Negate and Redirect",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blazing Chain",
+    "prerequisites": [],
+    "requirements": "Negate Energy Force power",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-negate-and-redirect"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a successful Negate Energy against a ranged energy weapon, as a free action make a Use the Force check against the Fortitude Defense of an enemy within 6 squares in sight; on success it takes energy damage equal to half the damage negated.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-negate-and-redirect"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5935000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

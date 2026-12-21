@@ -1,0 +1,74 @@
+{
+  "_id": "sagaK20308b7b295",
+  "name": "Escape Artist",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-escape-artist",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "move action (grapple), standard action (net, tight space) or 5 rounds (ropes, cuffs, manacles)",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Net",
+        "dc": 25
+      },
+      {
+        "label": "Tight space, per square",
+        "dc": 30
+      },
+      {
+        "label": "Binder cuffs",
+        "dc": 35
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Escaping faster",
+        "value": 10,
+        "to": "dc",
+        "auto": "always"
+      }
+    ],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Raise the Escape Bonds DC by 10 to escape faster: a grapple takes a move action, a net or 1 square of tight space takes a standard action, and ropes, binder cuffs or manacles take 5 rounds.</p>",
+    "common": false,
+    "dcFrom": "grapple",
+    "effects": [
+      {
+        "label": "Out of the grapple",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "freesGrapple": true
+      }
+    ],
+    "shortcut": "combat"
+  }
+}

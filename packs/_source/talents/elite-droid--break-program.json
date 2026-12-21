@@ -1,0 +1,76 @@
+{
+  "_id": "sagaT8fe97e3394d",
+  "name": "Break Program",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Elite Droid",
+    "prerequisites": [],
+    "requirements": "Trained in Use Computer",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-computer-break-program"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Behavioral inhibitors overridden by {source} for rounds equal to its Intelligence bonus.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Make a Use Computer check against the Will Defense of a droid you have a data link with. On a success its behavioral inhibitors are overridden for rounds equal to your Intelligence bonus.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-computer-break-program"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5743000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

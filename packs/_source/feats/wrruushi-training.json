@@ -1,0 +1,114 @@
+{
+  "_id": "sagaF007a63264a9",
+  "name": "Wrruushi Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "Constitution 13, Wookiee",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "once per encounter: attack Fortitude Defense; a hit removes its equipment bonus to Fortitude",
+        "group": "Unarmed",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "state": [
+          "armorLightOrNone"
+        ],
+        "confirm": true,
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "Bonus hit points, in light or no armor",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "@abilities.con.mod",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesPer": "round"
+      },
+      {
+        "label": "Loses equipment bonus",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Loses any equipment bonus to Fortitude Defense this encounter.",
+        "modifiers": [],
+        "action": "",
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "label": "Expertise: 2 more steps, in light or no armor",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "crit",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "asks": true,
+        "steps": -2,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>In light or no armor: once per round, an unarmed hit gives bonus hit points equal to your Constitution modifier until the encounter ends (no stacking). Once per encounter, make an unarmed attack against Fortitude Defense; on a hit the target loses its equipment bonus to Fortitude for the encounter. Wrruushi Expertise: once per encounter, an unarmed crit moves the target -2 extra steps.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 219000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

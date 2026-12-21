@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz2df1bc1dbb",
+  "name": "Bundar Root",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 1,
+    "keywords": [
+      "Ingested",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature eats the root.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "-5 penalty on all skill checks for that round.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>An ingested poison that clouds memory and reasoning.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

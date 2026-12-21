@@ -1,0 +1,42 @@
+{
+  "_id": "sagaTf50f96f54ba",
+  "name": "Crippling Hit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunner",
+    "prerequisites": [
+      "Expert Gunner",
+      "System Hit"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "cripplingHit"
+    ],
+    "description": "<p>When your attack moves a vehicle down the condition track, it also loses its hyperdrive, one weapon system or battery, or communications until it regains all steps.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5598000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

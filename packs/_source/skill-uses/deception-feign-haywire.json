@@ -1,0 +1,63 @@
+{
+  "_id": "sagaK0c4ec2bf70d",
+  "name": "Feign Haywire",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-feign-haywire",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Droids only",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "A failed check generally leaves the target too suspicious for another Deception in the same circumstances.",
+    "success": "Each target whose Will Defense you equal or beat is flat-footed against you until the deception ends.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>A droid pretends to malfunction, opening access panels, moving erratically and making noise. One check is compared to the Will Defense of every target within line of sight. If you take any action, the deception ends at the end of your turn and targets are no longer flat-footed against you.</p>",
+    "common": false,
+    "shortcut": "combat",
+    "retryWait": "never",
+    "retryPer": "target",
+    "effects": [
+      {
+        "label": "Flat-footed against you",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": true,
+        "blocksUse": false
+      }
+    ]
+  }
+}

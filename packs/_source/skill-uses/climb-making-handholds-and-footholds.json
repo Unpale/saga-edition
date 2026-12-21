@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK1470b232af1",
+  "name": "Making Handholds and Footholds",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "climb"
+    ],
+    "key": "climb-making-handholds-and-footholds",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute per piton (one per meter)",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Pound pitons into a wall to make your own holds: 1 minute per piton, one piton per meter. A wall with pitons is climbed at DC 15, like any surface with handholds and footholds. A climber with an ice axe or similar tool can cut holds in an ice wall the same way.</p>",
+    "common": true
+  }
+}

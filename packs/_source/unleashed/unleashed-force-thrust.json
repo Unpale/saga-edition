@@ -1,0 +1,33 @@
+{
+  "_id": "sagaN5c8a385665a",
+  "name": "Unleashed Force Thrust",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Force Thrust"
+    ],
+    "sensitive": true,
+    "power": "Force Thrust",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "Size bonuses do not count on the Strength check against it; targets move twice as far; 1d6 damage a square for one pushed into something larger.",
+        "modifiers": [],
+        "cost": "destinyPoint"
+      }
+    ],
+    "description": "<p>Those the power affects do not add a size bonus to the Strength check that resists it (a size penalty still counts). They are moved twice as far, and one pushed into something larger takes 1d6 damage for each square moved.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 24000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

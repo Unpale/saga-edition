@@ -1,0 +1,60 @@
+{
+  "_id": "sagaFb4d6a0bb4e2",
+  "name": "Controlled Rage",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Rage species trait",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "action.effect",
+        "value": 0,
+        "condition": "",
+        "action": "free",
+        "onlyFor": [
+          "Rage"
+        ]
+      },
+      {
+        "target": "effect.lingers",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "Rage"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Enter a rage as a free action instead of a swift action. Your rage ends 1 round after you declare it over. Does not extend the rounds of rage available.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 238000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

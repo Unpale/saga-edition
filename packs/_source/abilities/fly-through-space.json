@@ -1,0 +1,22 @@
+{
+  "_id": "sagaAb23303b54da",
+  "name": "Fly Through Space",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It can fly in vacuum and manoeuvres there without hindrance or penalty.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Comet Mynock",
+        "Mynock",
+        "Mynock Swarm"
+      ],
+      "plain": "Fly Through Space",
+      "covers": [
+        "Fly Through Space"
+      ]
+    }
+  }
+}

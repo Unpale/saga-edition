@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKf38fa542407",
+  "name": "Avoid Feint",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "initiative"
+    ],
+    "key": "initiative-avoid-feint",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "the feinting opponent's Deception check",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "If you meet or beat the Deception result, the feint fails.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When an opponent feints against you in combat, you oppose its Deception check with an Initiative check.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "opposedSkill": "deception",
+    "opposedUse": "deception-feint"
+  }
+}

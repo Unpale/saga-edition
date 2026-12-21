@@ -1,0 +1,78 @@
+{
+  "_id": "sagaU9d7113d7746",
+  "name": "Silverplate",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "universal",
+    "slots": 1,
+    "cost": 2500,
+    "costText": "",
+    "availability": "Common",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 0,
+        "condition": "Silverplate: the item itself has +2 DR (maximum 20) against attacks aimed at it; the wearer or carrier gains none",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The item itself gains +2 DR, to a maximum of DR 20. On armor this DR is not passed to the wearer; it counts only against attacks aimed at the armor itself.</p>",
+    "prefix": "Silver-Plated",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "objectDr",
+        "how": "add",
+        "value": "2",
+        "on": "",
+        "cap": 20,
+        "form": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 14000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

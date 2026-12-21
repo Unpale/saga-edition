@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTd2f35b0154b",
+  "name": "Critical Skill Success",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Superior Skills",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "natural20",
+        "rollTarget": "skill.all",
+        "group": "",
+        "addTo": "",
+        "text": "Lasts until used or the end of your next turn.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 5,
+            "condition": "once, on the other skill you chose",
+            "group": "",
+            "useSkill": "",
+            "type": "competence"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you roll a natural 20 on a skill check, choose another skill; once before the end of your next turn you can take +5 on a check with it as a free action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5734000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

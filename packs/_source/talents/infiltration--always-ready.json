@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT87f3f45d17a",
+  "name": "Always Ready",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infiltration",
+    "prerequisites": [],
+    "requirements": "Trained in Initiative",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "keepsCount"
+    ],
+    "description": "<p>Triggering your readied action does not change your Initiative count.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5179000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

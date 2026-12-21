@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTb5bcd410b78",
+  "name": "Noble Fencing Style",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fencing",
+    "prerequisites": [],
+    "requirements": "Trained in Deception and Persuasion",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "",
+        "formula": "max(0, @abilities.cha.mod - @abilities.str.mod)",
+        "whenAny": [
+          "light",
+          "lightsaber"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>With a proficient light melee weapon or lightsaber, use your Charisma modifier instead of Strength on attack rolls.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5408000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

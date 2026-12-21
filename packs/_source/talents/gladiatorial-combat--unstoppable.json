@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT21edc809023",
+  "name": "Unstoppable",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gladiatorial Combat",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "One step fewer",
+        "trigger": "hurtThreshold",
+        "asks": true,
+        "applies": "self",
+        "duration": "manual",
+        "steps": 1
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when an attack would move you down the condition track, move 1 step fewer.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5420000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

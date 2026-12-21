@@ -1,0 +1,90 @@
+{
+  "_id": "sagaTd0c795c8b9c",
+  "name": "Revenge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side",
+    "prerequisites": [
+      "Dark Presence",
+      "Power of the Dark Side"
+    ],
+    "requirements": "Dark Side Score 1 or higher",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When an ally of your level or higher falls within your sight, gain +2 on attack and damage rolls until the encounter ends.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Revenge",
+        "applies": "self",
+        "duration": "encounter",
+        "text": "An ally of your level or higher fell: +2 on attack and damage rolls for the encounter.",
+        "trigger": "allyDrop",
+        "triggerNotLower": true,
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "force",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "force",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1098000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

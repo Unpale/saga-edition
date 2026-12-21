@@ -1,0 +1,105 @@
+{
+  "_id": "sagaFff6279796ce",
+  "name": "K'tara Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "turn",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "first such unarmed attack this turn",
+        "group": "Unarmed",
+        "useSkill": "",
+        "when": [
+          "targetFlatFooted"
+        ],
+        "action": "",
+        "confirm": true,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [
+      {
+        "label": "Silenced",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot speak until the end of {source}'s next turn (stunning effect).",
+        "modifiers": [],
+        "trigger": "landed",
+        "triggerTags": [
+          "K'tara Training"
+        ]
+      },
+      {
+        "label": "unarmed, against Fortitude Defense",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed",
+          "targetFlatFooted"
+        ],
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "encounter",
+        "grantVersus": "fortitude",
+        "grantUnarmed": true
+      },
+      {
+        "label": "Expertise: flat-footed against your first attack",
+        "applies": "target",
+        "duration": "round",
+        "flatFooted": true,
+        "endsOn": "attack",
+        "text": "Flat-footed against {source}'s first attack."
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>One unarmed attack per turn against a flat-footed enemy deals +1 die of damage. Once per encounter, when your unarmed attack damages a target denied its Dexterity bonus, make a free unarmed attack against its Fortitude Defense; on a hit it cannot speak until the end of your next turn (stunning). K'tara Expertise: two swift actions make an adjacent enemy flat-footed against your first attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 2,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 214000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

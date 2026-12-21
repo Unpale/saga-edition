@@ -1,0 +1,64 @@
+{
+  "_id": "sagaF3c7e169d7d6",
+  "name": "Silver Tongue",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "Intimidate as a standard action",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "onlyFor": [],
+        "skillUse": "persuasion-intimidate"
+      },
+      {
+        "target": "skill.persuasion",
+        "condition": "Change Attitude as a standard action",
+        "action": "standard",
+        "skillUse": "persuasion-change-attitude"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You can Intimidate or Change Attitude as a standard action instead of a full-round action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 448000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

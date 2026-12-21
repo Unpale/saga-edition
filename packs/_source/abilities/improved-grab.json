@@ -1,0 +1,26 @@
+{
+  "_id": "sagaAb84711f8651",
+  "name": "Improved Grab",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature its Bite hits is grabbed.</p>",
+    "defense": "",
+    "onDamage": [
+      "Bite"
+    ],
+    "grabs": "grab",
+    "trigger": "Its bite hits."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Hssiss"
+      ],
+      "plain": "Improved Grab",
+      "covers": [
+        "Improved Grab"
+      ]
+    }
+  }
+}

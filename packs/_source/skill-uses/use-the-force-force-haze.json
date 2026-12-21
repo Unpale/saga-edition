@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKca900089288",
+  "name": "Force Haze",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-force-haze",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "1 minute",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The hidden creatures (up to your class level) have total concealment from this observer for 1 minute. Ends if a hidden creature attacks.",
+    "failure": "This observer sees the hidden creatures.",
+    "tiers": [],
+    "description": "<p>The hidden creatures (up to your class level) have total concealment from this observer for 1 minute. Ends if a hidden creature attacks. This observer sees the hidden creatures.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

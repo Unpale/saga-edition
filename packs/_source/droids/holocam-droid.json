@@ -1,0 +1,735 @@
+{
+  "_id": "sagaN6c1a1f89dd9",
+  "name": "Holocam Droid",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 1,
+    "noConstitution": true,
+    "hasDroidSystems": true,
+    "droid": {
+      "degree": 2,
+      "runSince": null
+    },
+    "size": "tiny",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 11
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "hp": {
+      "value": 2,
+      "max": 2,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 8,
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      },
+      "useComputer": {
+        "trained": true
+      }
+    },
+    "notes": "<p>CL 0 · Licensed · 2,000 credits</p><p>Languages: Binary, 1 Unassigned (understand only)</p>"
+  },
+  "prototypeToken": {
+    "name": "Holocam Droid",
+    "actorLink": false,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "ef9bb7fd43f24213",
+      "name": "Nonheroic",
+      "type": "class",
+      "img": "icons/svg/combat.svg",
+      "system": {
+        "levels": 1,
+        "hitDie": 4,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "deception",
+          "endurance",
+          "gatherInformation",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "stealth",
+          "survival",
+          "swim",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "startingCredits": "",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from: Armor Proficiency (Light), Armor Proficiency (Medium), Skill Focus, Skill Training, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Heavy Weapons), Weapon Proficiency (Pistols), Weapon Proficiency (Rifles), Weapon Proficiency (Simple Weapons) (Skill Focus and Skill Training may be taken more than once, for different skills). Add the three as feats.</p>",
+        "bonusFeatList": [
+          "Armor Proficiency (Light)",
+          "Armor Proficiency (Medium)",
+          "Skill Focus",
+          "Skill Training",
+          "Weapon Proficiency (Advanced Melee Weapons)",
+          "Weapon Proficiency (Heavy Weapons)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Rifles)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "nonheroic": true,
+        "noDroids": false,
+        "talents": false,
+        "bonusFeats": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "62a54a806dcda815",
+      "name": "Skill Focus (Perception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "perception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b3ad4faefc0e2dad",
+      "name": "Skill Focus (Stealth)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "stealth",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3e130cff8e548a9b",
+      "name": "Skill Training (Stealth)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "stealth",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "f5d958e633aa2299",
+      "name": "Skill Training (Use Computer)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useComputer",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3189174d7a3c4e5a",
+      "name": "Hovering",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "locomotion",
+        "quantity": 1,
+        "cost": 100,
+        "costFactor": true,
+        "costText": "",
+        "weight": 0,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 6,
+          "medium": 6,
+          "large": 6
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": 0,
+            "condition": "Hovering: floats within 3 meters of the ground and ignores difficult terrain penalties",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Repulsorlift that floats the droid up to 3 meters above the ground. It ignores the penalties of difficult terrain.</p>",
+        "costBasis": "speed",
+        "builtInWeapons": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "f7e11d4d87cacf97",
+      "name": "Basic Processor",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "processor",
+        "quantity": 1,
+        "cost": 0,
+        "costFactor": false,
+        "costText": "",
+        "weight": 5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "Basic Processor: cannot use a weapon without proficiency; behavioral inhibitors may forbid harming sentient beings",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>The standard droid brain. The droid follows instructions literally and can do only what it is programmed for: it cannot use skills untrained except Acrobatics, Climb, Jump and Perception, cannot use a weapon it is not proficient with, and its behavioral inhibitors may stop it from harming sentient beings.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "467b408cf41603aa",
+      "name": "Improved Sensor Package",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 200,
+        "costFactor": false,
+        "costText": "",
+        "weight": 2.5,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 8000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "12a89b1cbf2417ee",
+      "name": "Internal Comlink",
+      "type": "droidSystem",
+      "img": "icons/svg/clockwork.svg",
+      "system": {
+        "category": "accessory",
+        "quantity": 1,
+        "cost": 250,
+        "costFactor": false,
+        "costText": "",
+        "weight": 0.1,
+        "weightFactor": false,
+        "weightText": "",
+        "availability": [],
+        "speeds": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        },
+        "appendage": "",
+        "armorType": "",
+        "armorBonus": 0,
+        "maxDex": null,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "hardened": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
+        "builtInWeapons": [],
+        "costBasis": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 9000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "da6147623fe80bef",
+      "name": "Recording Unit, Audiorecorder",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Detection and Surveillance",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": -5,
+            "condition": "to alter a recording directly on the recording unit instead of on a computer",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Records and plays back up to 100 hours of sound. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 10000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8c24248e1742e885",
+      "name": "Recording Unit, Holorecorder",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Detection and Surveillance",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 100,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": -5,
+            "condition": "to alter a recording directly on the recording unit instead of on a computer",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Records and plays back up to 1 hour of holos. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 11000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "aec476a63b307f83",
+      "name": "Recording Unit, Videorecorder",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Detection and Surveillance",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 50,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": -5,
+            "condition": "to alter a recording directly on the recording unit instead of on a computer",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Records and plays back up to 10 hours of video. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 12000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 3600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": "0",
+        "hp": 2,
+        "threshold": 8,
+        "reflex": 14,
+        "fortitude": 8,
+        "will": 12,
+        "degree": 2,
+        "player": false
+      }
+    }
+  }
+}

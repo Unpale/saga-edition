@@ -1,0 +1,203 @@
+{
+  "_id": "sagaV03f9fd4ddd4",
+  "name": "64-Y Swift 3 Repulsor Sled",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 32,
+      "max": 32,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "800 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 0,
+    "cargo": "4 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "8,000 (1,800 Used)",
+    "stations": [
+      {
+        "id": "1815be4b",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Drop Net: range not given.</p><p>Drop Net: 2x2 squares grapple +13.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "64-Y Swift 3 Repulsor Sled",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "321e7bf0fc3328eb",
+      "name": "Medium Blaster Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "2500",
+        "costBase": 2500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Restricted",
+        "station": "1815be4b",
+        "damage": "3d10",
+        "multiplier": 1,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0aae5d75a2608011",
+      "name": "Drop Net",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "1815be4b",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "",
+        "multiplier": 1,
+        "ion": true,
+        "range": "",
+        "tractor": true,
+        "guided": false,
+        "damageType": "energy",
+        "ammoType": "Drop Net",
+        "ammoCapacity": 1,
+        "ammoLeft": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 4,
+        "reflex": 14,
+        "flatFooted": 11,
+        "fortitude": 13,
+        "threshold": 18,
+        "hp": 32,
+        "initiative": 10,
+        "perception": 8,
+        "pilot": 10,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 13,
+        "baseAttack": 5,
+        "weapons": {
+          "Medium Blaster Cannon": {
+            "attack": 7,
+            "damage": "3d10"
+          },
+          "Drop Net": {
+            "attack": 7,
+            "damage": "6d10 (Ion), 2x2 Squares, Grapple +13",
+            "grapple": 13
+          }
+        }
+      }
+    }
+  }
+}

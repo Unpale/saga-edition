@@ -1,0 +1,278 @@
+{
+  "_id": "sagaVc512b4acf71",
+  "name": "U-LAV",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 5,
+    "abilities": {
+      "str": {
+        "value": 34
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 60,
+      "max": 60,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "400 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "25 Kilograms",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "50,000 (22,000 Used)",
+    "stations": [
+      {
+        "id": "74451612",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "c8edc5b6",
+        "role": "gunner",
+        "label": "Heavy Blaster Cannon",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Concussion Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "U-LAV",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "600d01119d74f6b3",
+      "name": "Heavy Blaster Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "5500",
+        "costBase": 5500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Military",
+        "station": "c8edc5b6",
+        "damage": "5d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "13a2380f89daf200",
+      "name": "Light Laser Cannon, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "1500",
+        "costBase": 4500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "74451612",
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "fac074adcb942f65",
+      "name": "Concussion Grenade Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "74451612",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "8d6",
+        "multiplier": 1,
+        "area": "burst",
+        "areaRadius": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 41600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 5,
+        "reflex": 17,
+        "flatFooted": 11,
+        "fortitude": 22,
+        "threshold": 32,
+        "hp": 60,
+        "initiative": 10,
+        "perception": 6,
+        "pilot": 10,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 24,
+        "baseAttack": 2,
+        "weapons": {
+          "Heavy Blaster Cannon": {
+            "attack": 4,
+            "damage": "5d10x2"
+          },
+          "Light Laser Cannon, Double": {
+            "attack": 6,
+            "damage": "4d10x2"
+          },
+          "Concussion Grenade Launcher": {
+            "attack": 6,
+            "damage": "8d6, 2-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "sagaAb4de7f6d415",
+  "name": "Rakghoul Disease",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A living creature damaged by the bite may catch the disease.</p>",
+    "cl": 6,
+    "keywords": [
+      "Contact",
+      "Disease"
+    ],
+    "kinds": [
+      "disease",
+      "contact"
+    ],
+    "trigger": "A living creature is damaged by the bite.",
+    "attack": 8,
+    "defense": "fortitude",
+    "damage": "",
+    "steps": 0,
+    "recurs": "minute",
+    "recurrence": "On a hit, every five minutes until it is treated.",
+    "livingOnly": true,
+    "onDamage": [
+      "Bite"
+    ],
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 21,
+        "requires": "",
+        "text": "Identifies the disease.",
+        "ends": false
+      },
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "Rakghoul Serum",
+        "text": "Treats the disease.",
+        "ends": true
+      }
+    ],
+    "special": "After three successful attacks the target becomes a rakghoul of its own size."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Rakghoul"
+      ],
+      "plain": "Rakghoul Disease",
+      "covers": [
+        "Rakghoul Disease"
+      ]
+    }
+  }
+}

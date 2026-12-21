@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT378c3b7a3ee",
+  "name": "Concentrate All Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Wingman",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "concentrateFire"
+    ],
+    "description": "<p>When you aid another on an ally's vehicle weapon attack and it hits, it deals +1 die of damage. Once per attack.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5687000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

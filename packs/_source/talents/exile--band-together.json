@@ -1,0 +1,139 @@
+{
+  "_id": "sagaTb0aaeddbaef",
+  "name": "Band Together",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Exile",
+    "prerequisites": [
+      "Galactic Guidance",
+      "Self-Reliant"
+    ],
+    "requirements": "Trained in Persuasion, Trained in Knowledge (Galactic Lore)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "Temporary Allies: turn an unfriendly or indifferent GM character into an ally for the encounter",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Directed Attack",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Allies of {source} within 12 squares deal +1d6 damage on each hit against you.",
+        "modifiers": [],
+        "action": "",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "directed",
+        "marksAs": "Directed Attack"
+      },
+      {
+        "label": "Strength in Numbers",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "strength"
+      },
+      {
+        "label": "Temporary Ally",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Temporarily allied with {source} and following their direction.",
+        "modifiers": [],
+        "action": "",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "allies"
+      },
+      {
+        "label": "Directed Attack (allies)",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "action": "free",
+        "text": "Deals 1d6 more on each hit against the target {source} chose.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "condition": "against the target {source} chose",
+            "extraDamage": "1d6",
+            "marked": true,
+            "markedBy": "Directed Attack",
+            "markOf": "source"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: Directed Attack (swift, allies within 12 squares deal +1d6 on hits against one target until your next turn ends), Strength in Numbers (swift, allies within 12 squares gain +5 Will, needs two allies), Temporary Allies (a Persuasion check turns an unfriendly or indifferent GM character into an ally you direct as a swift action).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5912000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

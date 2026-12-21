@@ -1,0 +1,87 @@
+{
+  "_id": "sagaFf710ae5a9eb",
+  "name": "Deadly Sniper",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Sniper"
+    ],
+    "grantsFeats": [],
+    "requirements": "Trained in Stealth, Base attack bonus +9",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 2,
+        "condition": "Deadly Sniper",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetUnaware"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "turn",
+        "max": 1,
+        "used": 0,
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "first attack this turn against a target unaware of you",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetUnaware"
+        ],
+        "action": "",
+        "confirm": true,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Ranged attacks against a target unaware of you gain +2 on the attack roll, and the first such attack each turn deals +1 die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 285000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

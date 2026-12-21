@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE83e5907bdde",
+  "name": "Vox-Box",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Communications",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 200,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Vox-Box: DC 10 to change its preset phrases",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Audio playback unit with 12 preset spoken phrases, one per button, for those who understand a language but cannot speak it. Changing the phrases takes a DC 10 Use Computer check.</p><p><em>Data types Audio.</em></p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 703000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

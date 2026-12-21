@@ -1,0 +1,46 @@
+{
+  "_id": "sagaTf666b4e6803",
+  "name": "Brutal Attack",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gladiatorial Combat",
+    "prerequisites": [],
+    "requirements": "Weapon Focus with the chosen weapon",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "One die more",
+        "trigger": "threshold",
+        "triggerGroup": "@chosen",
+        "addsTaken": "1d@die"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a weapon you have Weapon Focus with. When its damage exceeds the target's damage threshold, add one die of damage. Can be taken more than once for different weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5413000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

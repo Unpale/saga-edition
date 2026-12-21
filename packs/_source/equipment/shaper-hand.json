@@ -1,0 +1,57 @@
+{
+  "_id": "sagaEshaperhand0",
+  "name": "Shaper Hand",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Bio-Implants",
+    "implant": "bioImplant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.noNeeds",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "treat-injury-biotech-repair"
+        ]
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A living hand with shaping tools grown into it, taken in place of one of the shaper's own. It serves in place of a biotech tool kit.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 889000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

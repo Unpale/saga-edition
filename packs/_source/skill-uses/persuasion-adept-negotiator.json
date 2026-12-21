@@ -1,0 +1,77 @@
+{
+  "_id": "sagaK1cd6ebe2eea",
+  "name": "Adept Negotiator",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-adept-negotiator",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is higher level than you",
+        "value": 5,
+        "to": "dc",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The target moves 1 step down the condition track. At the bottom of the track it stops attacking your side instead of falling unconscious.",
+    "failure": "No effect.",
+    "tiers": [],
+    "description": "<p>The target moves 1 step down the condition track. At the bottom of the track it stops attacking your side instead of falling unconscious. No effect.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "-1 step",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

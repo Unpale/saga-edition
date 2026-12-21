@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT5052e189274",
+  "name": "Tempest Tossed",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Seyugi Dervish",
+    "prerequisites": [
+      "Seyugi Cyclone"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Whirlwind Attack",
+        "trigger": "damage",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "pushes": 1,
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you damage a target with a Whirlwind Attack, move it 1 square as a free action, not into a solid object or occupied space. Not grabbed or grappled targets. Does not provoke.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5347000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

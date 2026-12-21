@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT4a4c095e05d",
+  "name": "Wicked Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [],
+    "requirements": "Weapon Focus (Lightsabers), Weapon Specialization (Lightsabers)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you score a critical hit with a lightsaber, spend a Force Point to move the target 2 steps down the condition track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -2,
+        "tempHp": "",
+        "on": "crit",
+        "rollTarget": "attack.melee",
+        "group": "Lightsabers",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1179000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

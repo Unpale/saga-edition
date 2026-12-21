@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT97a80edc35c",
+  "name": "Terrain Guidance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mobile Scout",
+    "prerequisites": [],
+    "requirements": "Trained in Ride",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "ride-terrain-guidance"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While controlling your mount, a DC 20 Ride check as a swift action negates difficult terrain's effect on its speed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsUses": [
+      "ride-terrain-guidance"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5924000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

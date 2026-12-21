@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHzfdcf3cdc04",
+  "name": "Storm",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Climatic",
+    "trigger": "A pilot flies through heavy rain, snowfall or a dust storm.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "-2 penalty on Pilot checks.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Use it on the pilot. The storm also gives Poor Visibility.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>Ordinary bad weather for flying. It stays on the pilot until taken off.</p>"
+  }
+}

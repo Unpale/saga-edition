@@ -1,0 +1,56 @@
+{
+  "_id": "sagaMv50b55001f1",
+  "name": "Target Sense",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "force"
+    ],
+    "targets": "Self.",
+    "check": "useTheForce",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Until the start of your next turn, your attack rolls with the vehicle's weapon systems use your Charisma bonus instead of the vehicle's Intelligence bonus."
+      },
+      {
+        "dc": 25,
+        "text": "Until the start of your next turn, your attack rolls with the vehicle's weapon systems use your Charisma bonus instead of the vehicle's Intelligence bonus, and gain +2."
+      },
+      {
+        "dc": 30,
+        "text": "Until the start of your next turn, your attack rolls with the vehicle's weapon systems use your Charisma bonus instead of the vehicle's Intelligence bonus, and gain +5."
+      }
+    ],
+    "special": "This bonus stacks with the bonus from the Battle Strike Force power.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 2,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 25
+      },
+      {
+        "target": "attack.ranged",
+        "value": 5,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 30
+      }
+    ],
+    "description": "<p>Using the Force instead of the targeting computer, you add your Charisma bonus, rather than the vehicle's Intelligence bonus, to your weapon attacks until your next turn.</p>",
+    "does": "charisma"
+  }
+}

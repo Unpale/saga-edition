@@ -1,0 +1,466 @@
+/**
+ * The actions of a turn.
+ *
+ * On their turn a character has a standard action, a move action and a swift action, in any order.
+ * A move or swift action may be taken in place of the standard action, and a swift action in place of
+ * the move action, never the other way round. A full-round action takes all three. In a surprise round
+ * a character has a single action: standard, move or swift.
+ *
+ * What is left of a turn is kept on the combatant. Things that take an action spend it by themselves;
+ * the bar on the screen (hud.mjs) and the sheet show what is left and let it be corrected by hand. It is kept to
+ * inform: nothing is ever refused, or asked about, because the actions for it are used up.
+ *
+ * The pure parts touch nothing of Foundry and can be tested on their own.
+ */
+import { squaresOf } from "./ground.mjs";
+import { SAGA } from "./config.mjs";
+import { leaderOf, followersOf, ledOf, setLed, orderNeed, noteOrder, unwalk, movesFor, mayOrder } from "./leading.mjs";
+
+const ID = "saga-edition";
+export const SLOTS = ["standard", "move", "swift"];
+
+/* -------------------------------------------- */
+/*  Pure parts                                  */
+/* -------------------------------------------- */
+
+/** The actions a turn starts with. In a surprise round: one action, which may be taken as a move or a swift action. */
+export function freshActions({ surprise = false, quick = false } = {}) {
+  return surprise ? { standard: 1, move: 0, swift: quick ? 1 : 0, free: 0, moving: false, single: true, moved: 0 }
+    : { standard: 1, move: 1, swift: 1, free: 0, moving: false, single: false, moved: 0 };
+}
+
+/** The slots an action of this kind may be taken from, best first. */
+const FROM = { standard: ["standard"], move: ["move", "standard"], swift: ["swift", "move", "standard"] };
+
+/**
+ * Take an action from what is left of the turn.
+ * @param {object} pool   What is left: { standard, move, swift, ... }
+ * @param {string} kind   "standard", "move", "swift" or "fullRound". Anything else costs nothing.
+ * @param {number} [times] How many of them ("two swift actions")
+ * @returns {{ok: boolean, pool: object, took: string[]}}  ok false: not enough left, and the pool is unchanged
+ */
+export function spendAction(pool, kind, times = 1) {
+  const next = { ...pool };
+  const took = [];
+  if ( kind === "fullRound" ) {
+    // All of the turn: nothing of it may have been used, and a surprise round has no room for one.
+    if ( pool.single || !SLOTS.every(slot => pool[slot] >= 1) ) return { ok: false, pool, took };
+    for ( const slot of SLOTS ) { next[slot] = 0; took.push(slot); }
+    next.moving = false;
+    return { ok: true, pool: next, took };
+  }
+  if ( !FROM[kind] ) return { ok: true, pool, took };
+  for ( let i = 0; i < Math.max(1, times); i++ ) {
+    const slot = FROM[kind].find(s => next[s] >= 1);
+    if ( !slot ) return { ok: false, pool, took: [] };
+    next[slot] -= 1;
+    took.push(slot);
+  }
+  next.moving = false;
+  return { ok: true, pool: next, took };
+}
+
+/**
+ * The token moved. Movement that goes on is one move action; movement taken up again after something
+ * else was done is another.
+ * @returns {{ok: boolean, pool: object, took: string[]}}
+ */
+export function spendMovement(pool) {
+  if ( pool.moving ) return { ok: true, pool, took: [] };
+  const spent = spendAction(pool, "move");
+  if ( !spent.ok ) return spent;
+  return { ok: true, pool: { ...spent.pool, moving: true, movedFrom: spent.took[0] }, took: spent.took };
+}
+
+/** A charge is one standard action that includes its movement: the move actions that movement took are given back (at most so many). */
+export function refundMovement(pool, most = Infinity) {
+  const slots = [pool.movedFrom ?? []].flat().slice(0, most);
+  if ( !slots.length ) return pool;
+  const next = { ...pool, moving: false };
+  for ( const slot of slots ) next[slot] = (next[slot] ?? 0) + 1;
+  delete next.movedFrom;
+  return next;
+}
+
+/**
+ * The token has moved this many squares this turn, counting what the ground costs. Movement that goes on
+ * is one stretch; a stretch takes one move action for each time it covers the creature's speed.
+ * Movement taken up again after something else was done is a new stretch.
+ * @param {object} pool    What is left of the turn
+ * @param {number} moved   Squares moved this turn in all, by cost
+ * @param {number} speed   Squares one move action covers
+ * @param {number} [credit] Moves already paid for: a follower walked first, on an action the leader now walks on too
+ * @returns {{ok: boolean, pool: object, took: number, credited: number}}  ok false: more was moved than the actions left allow
+ */
+export function chargeMovement(pool, moved, speed, credit = 0) {
+  let took = 0, credited = 0;
+  let next = { ...pool };
+  if ( !next.moving ) Object.assign(next, { segStart: next.moved ?? 0, segMoves: 0, movedFrom: [], moving: true });
+  next.moved = moved;
+  const needed = Math.max(1, Math.ceil((moved - next.segStart) / Math.max(1, speed)));
+  let ok = true;
+  while ( next.segMoves < needed ) {
+    took++;
+    if ( credited < credit ) { credited++; next = { ...next, segMoves: next.segMoves + 1 }; continue; }
+    const spent = spendAction(next, "move");
+    if ( !spent.ok ) { ok = false; took--; break; }
+    next = { ...spent.pool, moving: true, segMoves: next.segMoves + 1, movedFrom: [...(next.movedFrom ?? []), spent.took[0]] };
+  }
+  return { ok, pool: next, took, credited };
+}
+
+/**
+ * What it takes to move a thing from where it is to somewhere else on the body or off it.
+ * @param {string} from     held, worn, carried, stowed, dropped
+ * @param {string} to
+ * @param {object} [o]
+ * @param {boolean} [o.weapon]     The thing is a weapon: it is drawn and holstered
+ * @param {boolean} [o.quickDraw]  The character draws and holsters weapons as a swift action
+ * @param {object} [o.costs]       SAGA.carryActions
+ * @returns {{action: string, provokes: boolean, what: string}}  action "": nothing; "none": not something done in a fight
+ */
+export function carryAction(from, to, { weapon = false, quickDraw = false, costs = SAGA.carryActions } = {}) {
+  if ( from === to ) return { action: "", provokes: false, what: "" };
+  if ( (from === "worn") || (to === "worn") ) return { action: "none", provokes: false, what: "wear" };
+  if ( to === "dropped" ) return { action: costs.drop, provokes: false, what: "drop" };
+  if ( from === "dropped" ) return { action: costs.pickUp, provokes: true, what: "pickUp" };
+  // Out of a closed container: one move action to open it, one to get the thing.
+  if ( from === "stowed" ) return { action: costs.retrieve, times: 2, provokes: true, what: "retrieve" };
+  if ( to === "stowed" ) return { action: costs.stow, provokes: false, what: "stow" };
+  if ( weapon ) return { action: quickDraw ? costs.quickDraw : (to === "held" ? costs.draw : costs.holster), provokes: false, what: to === "held" ? "draw" : "holster" };
+  return { action: costs.handle, provokes: false, what: "handle" };
+}
+
+/**
+ * What was used, and what for: kept beside the pool, to be shown and to be undone. Compares two states of it: each action
+ * gone is written down, each one given back strikes out the last of its kind.
+ */
+export function noted(was, now, what = "") {
+  let log = [...(was.log ?? [])];
+  for ( const slot of SLOTS ) {
+    const n = (was[slot] ?? 0) - (now[slot] ?? 0);
+    for ( let i = 0; i < n; i++ ) log.push({ s: slot, w: what });
+    for ( let i = 0; i > n; i-- ) { const at = log.findLastIndex(l => l.s === slot); if ( at >= 0 ) log.splice(at, 1); }
+  }
+  return { ...now, log: log.slice(-12) };
+}
+
+/**
+ * The actions of a turn as cells to show: the ones every turn has, and any given on top of them.
+ * @param {object} pool       What is left: the counts, `log`, `extra` (given this turn), `lost` ({slot: why}), `freed` ({slot: what it is had in spite of})
+ * @param {object} [blocked]  Actions its user cannot take now: { slot: why }
+ * @returns {{slot: string, state: string, extra: boolean, used: string, why: string}[]}  state "on", "off" or "bad"
+ */
+export function cellsOf(pool, blocked = {}) {
+  const out = [];
+  for ( const slot of SLOTS ) {
+    const left = pool[slot] ?? 0, used = (pool.log ?? []).filter(l => l.s === slot), extra = pool.extra?.[slot] ?? 0, lost = pool.lost?.[slot] || "";
+    const usual = (pool.single && (slot !== "standard")) ? 0 : 1, n = Math.max(usual + extra, left + used.length), own = n - extra;
+    const why = (blocked[slot] && (pool.freed?.[slot] !== blocked[slot])) ? blocked[slot] : "";
+    // What was given on top is the last to go.
+    const litExtra = Math.min(left, extra), litOwn = left - litExtra, spent = [...used];
+    for ( let i = 0; i < n; i++ ) {
+      const on = (i < own) ? (i >= (own - litOwn)) : ((i - own) >= (extra - litExtra)), was = on ? null : spent.shift();
+      const state = on ? (why ? "bad" : "on") : (!was && lost) ? "bad" : "off";
+      out.push({ slot, state, extra: i >= own, used: was?.w ?? "", why: (state === "bad") ? (on ? why : lost) : "" });
+    }
+  }
+  return out;
+}
+
+/** Optional rule: free actions in a round, 1 plus the better of the Charisma and Intelligence modifiers, at least 1. */
+export function freeActionLimit(cha, int) {
+  return Math.max(1, 1 + Math.max(cha ?? 0, int ?? 0));
+}
+
+/* -------------------------------------------- */
+
+/** The combatant whose turn it is, when it is this actor's turn in a fight under way. */
+export function turnOf(actor, { crew = true } = {}) {
+  // A follower acts on its leader's turn, with its leader's actions. It never waits by itself.
+  const leader = leaderOf(actor);
+  if ( leader ) { const base = crew ? turnOf(leader) : null; return base ? followerEntry(base, leader, actor) : null; }
+  for ( const combat of [game.combat, ...(game.combats ?? [])].filter(Boolean) ) {
+    if ( combat.started && (combat.combatant?.actor === actor) ) return combat.combatant;
+  }
+  // Aboard a vehicle that has the turn: its turn is its crew's too, each with their own actions.
+  if ( !crew ) return null;
+  let vehicle = null;
+  try { const uuid = actor?.flags?.[ID]?.vehicle; vehicle = uuid ? fromUuidSync(uuid) : null; } catch { vehicle = null; }
+  if ( vehicle ) for ( const combat of [game.combat, ...(game.combats ?? [])].filter(Boolean) ) {
+    if ( combat.started && (combat.combatant?.actor === vehicle) ) return crewEntry(combat.combatant, actor);
+  }
+  return null;
+}
+
+/** What an update of a combatant's flags comes to, written one flag at a time: for entries that stand in for one. */
+const writeFlags = entry => async changes => { for ( const [key, value] of Object.entries(changes) ) await entry.setFlag(ID, key.replace(`flags.${ID}.`, ""), value); };
+
+/** A follower's place in its leader's turn: the leader's combatant, with what followers recover counted apart. */
+function followerEntry(base, leader, actor) {
+  const own = key => ["recover", "recharge"].includes(key) ? `followers-${key}` : key;
+  const entry = { follower: true, base, leader, isOwner: base.isOwner, parent: base.parent, actor, name: actor.name, token: null,
+    getFlag: (scope, key) => base.getFlag(scope, own(key)), setFlag: (scope, key, value) => base.setFlag(scope, own(key), value) };
+  entry.update = writeFlags(entry);
+  return entry;
+}
+
+/** A crew member's share of their vehicle's turn: read and written like a combatant, kept on the vehicle's. */
+function crewEntry(entry, actor) {
+  const mine = { crew: true, isOwner: entry.isOwner, parent: entry.parent, actor, name: actor.name, token: null,
+    getFlag: (scope, key) => (key === "actions") ? entry.getFlag(scope, "crew")?.[actor.id] : entry.getFlag(scope, key),
+    setFlag: (scope, key, value) => (key === "actions") ? entry.setFlag(scope, "crew", { ...(entry.getFlag(scope, "crew") ?? {}), [actor.id]: value }) : entry.setFlag(scope, key, value) };
+  mine.update = writeFlags(mine);
+  return mine;
+}
+
+const poolOf = entry => entry.getFlag(ID, "actions") ?? freshActions({ surprise: !!entry.parent?.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") });
+
+/** Whether the actions of a turn are counted at all: the GM's setting. */
+export const tracking = () => SAGA.options?.actionTracking !== false;
+
+/** The actions a creature cannot take now, and what keeps it from them: { slot: why }. */
+export function blockedFor(actor) {
+  const out = {};
+  for ( const e of actor?.effects ?? [] ) if ( e.active ) for ( const slot of (e.flags?.[ID]?.blocksActions ?? []) ) out[slot] ??= e.flags[ID].of || e.name;
+  const state = SAGA.noActions.find(id => actor?.statuses?.has(id)) ?? (actor?.system?.helpless ? "helpless" : "");
+  if ( state ) { const known = CONFIG.statusEffects.find(s => s.id === state), why = game.i18n.localize(known?.name ?? state); for ( const slot of SLOTS ) out[slot] ??= why; }
+  return out;
+}
+
+/** The cells of whoever's turn it is, with the words on them. */
+export function cellsFor(actor) {
+  const entry = turnOf(actor);
+  if ( !entry ) return [];
+  return cellsOf(poolOf(entry), blockedFor(actor)).map(c => ({ ...c,
+    label: c.why || (c.state === "off" ? (c.used || game.i18n.localize("SAGA.Turn.cell.used")) : c.extra ? game.i18n.format("SAGA.Turn.cell.extra", { action: game.i18n.localize(`SAGA.Turn.cell.${c.slot}`) }) : game.i18n.localize(`SAGA.Turn.cell.${c.slot}`)) }));
+}
+
+/** A cell turned over by hand: used, given back, or had after all where something stood in the way. */
+export async function toggleCell(actor, slot, state) {
+  const entry = turnOf(actor);
+  if ( !entry?.isOwner || !SLOTS.includes(slot) ) return;
+  const pool = poolOf(entry), why = blockedFor(actor)[slot], blocked = why && (pool.freed?.[slot] !== why);
+  if ( (state === "bad") && blocked && (pool[slot] >= 1) ) return entry.setFlag(ID, "actions", { ...pool, freed: { ...pool.freed, [slot]: why } });
+  if ( state === "bad" ) return entry.setFlag(ID, "actions", { ...pool, [slot]: pool[slot] + 1, lost: { ...pool.lost, [slot]: "" } });
+  const next = { ...pool, moving: false, [slot]: Math.max(0, pool[slot] + ((state === "on") ? -1 : 1)) };
+  return entry.setFlag(ID, "actions", noted(pool, next));
+}
+
+/** The last thing that took an action gives it back. (What it did stays done.) */
+export async function undoLast(actor) {
+  const entry = turnOf(actor), pool = entry ? poolOf(entry) : null, last = pool?.log?.at(-1);
+  if ( !entry?.isOwner || !last ) return;
+  return entry.setFlag(ID, "actions", { ...pool, [last.s]: pool[last.s] + 1, log: pool.log.slice(0, -1) });
+}
+
+/** One action more: on their turn added to what is left of it; on another's, theirs to take there and then. */
+export async function giveExtra(entry, slot) {
+  const combat = entry.parent;
+  if ( combat?.combatant === entry ) { const pool = poolOf(entry); return entry.setFlag(ID, "actions", { ...pool, [slot]: pool[slot] + 1, extra: { ...pool.extra, [slot]: (pool.extra?.[slot] ?? 0) + 1 } }); }
+  const had = entry.getFlag(ID, "lent"), live = had && (had.round === combat.round) && (had.turn === combat.turn);
+  return entry.setFlag(ID, "lent", { standard: 0, move: 0, swift: 0, ...(live ? had : {}), [slot]: (live ? (had[slot] ?? 0) : 0) + 1, round: combat.round, turn: combat.turn });
+}
+
+/** A turn begins: its actions are all there again. */
+export async function beginTurnActions(combat) {
+  const entry = combat.combatant;
+  if ( entry ) await entry.update({ [`flags.${ID}.actions`]: new foundry.data.operators.ForcedReplacement(freshActions({ surprise: !!combat.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") })) });
+  // A vehicle's crew start its turn afresh as well.
+  if ( entry?.getFlag(ID, "crew") ) await entry.unsetFlag(ID, "crew");
+  if ( entry?.getFlag(ID, "led") ) await entry.unsetFlag(ID, "led");
+}
+
+/** The leader whose turn this is and the ledger kept for it, when there are followers to share it with. */
+function squadOf(entry, actor) {
+  if ( entry.follower ) return { base: entry.base, leader: entry.leader };
+  return followersOf(actor).length ? { base: entry, leader: actor } : null;
+}
+
+/** A deed that costs nothing more, because the action for it has been taken by someone of the same group: done on it. */
+export async function joinDeed(actor, deed) {
+  const entry = turnOf(actor), squad = (entry?.isOwner) ? squadOf(entry, actor) : null;
+  if ( !squad ) return false;
+  const led = ledOf(squad.base, squad.leader);
+  if ( orderNeed(led, actor.id, deed) > 0 ) return false;
+  await setLed(squad.base, squad.leader, noteOrder(led, actor.id, deed));
+  return true;
+}
+
+/** A deed paid for elsewhere (the three swift actions of Recover): the others of the group may now take part in it. */
+export async function shareDeed(actor, deed) {
+  const entry = turnOf(actor), squad = (entry?.isOwner) ? squadOf(entry, actor) : null;
+  if ( squad ) await setLed(squad.base, squad.leader, noteOrder(ledOf(squad.base, squad.leader), actor.id, deed, 1, 1));
+}
+
+/**
+ * Something that takes an action is being done. On the actor's own turn in a fight, the action is taken
+ * from what is left of the turn; with not enough left that is said, and it is done all the same.
+ * Out of a fight, or out of turn, nothing is counted.
+ * @param {Actor} actor
+ * @param {string} kind       One of SAGA.actions
+ * @param {object} [o]
+ * @param {number} [o.times]  How many of them
+ * @param {string} [o.what]   What is being done, for the question
+ * @param {boolean} [o.charge] A charge: the movement before it is part of this action
+ * @param {string} [o.deed]   What sort of thing it is, where a leader and followers do it together on one action (see leading.mjs)
+ * @returns {Promise<boolean>} Always true: callers go on. (Kept as an answer so that one could ever call it off.)
+ */
+export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "" } = {}) {
+  const entry = turnOf(actor);
+  if ( !tracking() || !entry || !entry.isOwner || !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
+  const squad = squadOf(entry, actor);
+  let led = squad ? ledOf(squad.base, squad.leader) : null;
+  // A follower does only what followers can be told to do.
+  if ( entry.follower && !mayOrder(kind, deed) ) ui.notifications.info(game.i18n.format("SAGA.Follower.notAnOrder", { what: what || actor.name, leader: entry.leader.name }));
+  const had = poolOf(entry);
+  let pool = had;
+  if ( charge && !squad ) pool = refundMovement(pool);
+  else if ( charge ) {
+    const undone = unwalk(led, actor.id);
+    led = undone.led;
+    if ( entry.follower ) for ( const slot of (led.paid?.[actor.id] ?? []).slice(0, undone.back) ) pool = { ...pool, [slot]: pool[slot] + 1 };
+    else pool = refundMovement(pool, undone.back);
+  }
+  // The action somebody of the group has already taken for the same thing covers this one too.
+  const need = led ? orderNeed(led, actor.id, deed, times) : times;
+  const note = async () => { if ( !squad ) return;
+    led = noteOrder(led, actor.id, deed, times, need);
+    if ( entry.follower && (kind === "standard") ) led = { ...led, acted: { ...led.acted, [actor.id]: true } };
+    await setLed(squad.base, squad.leader, led); };
+  if ( !need ) { await note(); return true; }
+  const spent = spendAction(pool, kind, need);
+  if ( !spent.ok ) {
+    const name = game.i18n.localize(`SAGA.Action.${kind}`);
+    ui.notifications.info(game.i18n.format(pool.single ? "SAGA.Turn.noneSurprise" : "SAGA.Turn.none", { action: times > 1 ? `${times} × ${name}` : name, what: what || actor.name }));
+    // Done anyway: whatever it would have used is used up.
+    const emptied = { ...pool, moving: false };
+    for ( const slot of (kind === "fullRound" ? SLOTS : [kind]) ) emptied[slot] = 0;
+    await entry.setFlag(ID, "actions", noted(had, emptied, what));
+    await note();
+    return true;
+  }
+  await entry.setFlag(ID, "actions", noted(had, spent.pool, what));
+  await note();
+  return true;
+}
+
+/**
+ * How far a token has moved this turn, in squares. Foundry keeps the path of a combatant's turn with what
+ * each stretch cost, difficult ground included; where it has none, the straight distance of this move is added.
+ */
+export function squaresMoved(token, movement, before = 0) {
+  const scene = token.parent;
+  const history = token.movementHistory ?? [];
+  const cost = history.reduce((sum, waypoint) => sum + (Number.isFinite(waypoint.cost) ? waypoint.cost : 0), 0);
+  if ( cost > 0 ) return Math.round(cost / scene.grid.distance);
+  return movement ? before + squaresOf(token, movement) : before;
+}
+
+/** The token whose turn it is moved. Run by the GM's client. */
+export async function takeMovement(entry, movement = null) {
+  if ( !tracking() ) return;
+  const pool = { ...poolOf(entry) };
+  const plain = entry.actor?.system.movement?.total ?? entry.actor?.system.speed ?? 6;
+  // (So many squares more for a move that ends beside a creature it marked for that: a quarry.)
+  const marking = (entry.actor?.system.modifiers?.reminders ?? []).filter(r => (r.target === "speed") && r.marked && (r.value > 0));
+  const tok = entry.token, g = tok?.parent?.grid?.size ?? 1, near = (a, b) => (Math.max(0, Math.abs(a.x - b.x) - (g * ((a.x < b.x) ? (a.width ?? 1) : (b.width ?? 1)))) < 1) && (Math.max(0, Math.abs(a.y - b.y) - (g * ((a.y < b.y) ? (a.height ?? 1) : (b.height ?? 1)))) < 1);
+  const quarry = (marking.length && tok) ? Math.max(0, ...marking.filter(r => tok.parent.tokens.some(t => t.actor && (t !== tok) && near(tok, t)
+    && t.actor.effects.some(e => e.active && (e.flags?.[ID]?.mark === (r.markSource ?? r.source)) && (e.flags[ID].fromActor === entry.actor.uuid)))).map(r => r.value)) : 0;
+  const speed = plain + quarry;
+  const leader = entry.actor, squad = leader && followersOf(leader).length;
+  const led = squad ? ledOf(entry, leader) : null;
+  const credit = led ? Math.max(0, (led.did.walk ?? 0) - (led.used[leader.id]?.walk ?? 0)) : 0;
+  // Squares given at no action (see triggers.mjs) are used before any that a move action pays for.
+  const was = pool.moved ?? 0, raw = squaresMoved(entry.token, movement, pool.raw ?? was), given = entry.getFlag(ID, "freeMove");
+  const free = (given && (given.left > 0) && (given.round === entry.parent.round) && (given.turn === entry.parent.turn)) ? Math.min(given.left, Math.max(0, raw - (pool.raw ?? was))) : 0;
+  if ( free ) await entry.setFlag(ID, "freeMove", { ...given, left: given.left - free });
+  const net = raw - (pool.gifted ?? 0) - free;
+  pool.raw = raw; pool.gifted = (pool.gifted ?? 0) + free;
+  if ( free && (net <= was) ) return entry.setFlag(ID, "actions", pool);
+  // Movement taken up again after the attack is the same move, for one who can break it off and go on.
+  if ( !pool.moving && pool.segMoves && leader?.system.rules?.has("splitMove") && ((net - (pool.segStart ?? 0)) <= (pool.segMoves * speed)) ) pool.moving = true;
+  const charged = chargeMovement(pool, net, speed, credit);
+  await entry.setFlag(ID, "actions", noted(pool, charged.pool, game.i18n.localize("SAGA.Turn.moved")));
+  if ( led && charged.took ) await setLed(entry, leader, noteOrder(led, leader.id, "walk", charged.took, charged.took - charged.credited));
+  if ( !charged.ok ) ui.notifications.info(game.i18n.format("SAGA.Turn.noMove", { name: entry.name }));
+}
+
+/**
+ * A follower's token moved on its leader's turn. It moves on the leader's move action, or uses one up if the leader has
+ * not moved. Run by the GM's client.
+ */
+export async function takeFollowerMovement(token, movement) {
+  const actor = token.actor, entry = turnOf(actor);
+  if ( !tracking() || !entry?.follower || !movement ) return;
+  const { base, leader } = entry;
+  let led = ledOf(base, leader);
+  const moved = (led.moved[actor.id] ?? 0) + squaresOf(token, movement);
+  led = { ...led, moved: { ...led.moved, [actor.id]: moved } };
+  const more = movesFor(moved, actor.system.movement?.total ?? 6, led.free[actor.id] ?? 0) - (led.used[actor.id]?.walk ?? 0);
+  let short = false;
+  if ( more > 0 ) {
+    const need = orderNeed(led, actor.id, "walk", more), spent = need ? spendAction(poolOf(entry), "move", need) : null;
+    if ( spent?.ok ) { await base.setFlag(ID, "actions", noted(poolOf(entry), spent.pool, `${actor.name}: ${game.i18n.localize("SAGA.Turn.moved")}`)); led = { ...led, paid: { ...led.paid, [actor.id]: [...(led.paid?.[actor.id] ?? []), ...spent.took] } }; }
+    else if ( spent ) short = true;
+    led = noteOrder(led, actor.id, "walk", more, spent?.ok ? need : 0);
+  }
+  await setLed(base, leader, led);
+  if ( short ) ui.notifications.info(game.i18n.format("SAGA.Follower.noMove", { name: actor.name, leader: leader.name }));
+}
+
+/** One free action more, under the optional rule that counts them. */
+export async function takeFreeAction(actor) {
+  const entry = turnOf(actor);
+  if ( !entry?.isOwner ) return;
+  const pool = poolOf(entry);
+  return entry.setFlag(ID, "actions", { ...pool, free: (pool.free ?? 0) + 1 });
+}
+
+/** Mark an action of the turn used or unused by hand, from the sheet. */
+export async function toggleSlot(actor, slot) {
+  const entry = turnOf(actor);
+  if ( !entry?.isOwner || !SLOTS.includes(slot) ) return;
+  const cells = cellsFor(actor).filter(c => c.slot === slot), best = cells.find(c => c.state === "on") ?? cells.find(c => c.state === "bad") ?? cells[0];
+  return toggleCell(actor, slot, best?.state ?? "off");
+}
+
+/** What the sheet shows of the turn. Null out of a fight or out of turn. */
+export function turnContext(actor) {
+  const entry = turnOf(actor);
+  if ( !entry ) return null;
+  const pool = poolOf(entry), cells = tracking() ? cellsFor(actor) : [];
+  const s = actor.system;
+  const flatFooted = !!actor.statuses?.has("flatFooted");
+  const limit = SAGA.options?.limitedFreeActions ? freeActionLimit(s.abilities?.cha?.mod, s.abilities?.int?.mod) : null;
+  return {
+    surprise: !!pool.single, leader: entry.follower ? entry.leader.name : "",
+    slots: cells.length ? SLOTS.map(slot => { const of = cells.filter(c => c.slot === slot), n = of.filter(c => c.state === "on").length, why = n ? "" : of.find(c => c.state === "bad")?.why ?? "";
+      return { slot, left: n >= 1, why, count: n > 1 ? n : "", label: game.i18n.localize(`SAGA.Action.${slot}`) }; }) : [],
+    free: ((limit === null) || entry.follower) ? null : { used: pool.free ?? 0, limit, none: flatFooted || ((pool.free ?? 0) >= limit) },
+    flatFooted,
+    moved: entry.follower ? (ledOf(entry.base, entry.leader).moved[actor.id] ?? 0) : (pool.moved ?? 0), speed: s.movement?.total ?? s.speed ?? 0
+  };
+}
+
+/** The GM's option for free actions. Called once, at init. */
+export function registerTurn() {
+  SAGA.options ??= {};
+  game.settings.register(ID, "limitedFreeActions", {
+    name: "SAGA.Settings.limitedFreeActions.name", hint: "SAGA.Settings.limitedFreeActions.hint",
+    scope: "world", config: true, type: Boolean, default: false,
+    onChange: value => { SAGA.options.limitedFreeActions = !!value; for ( const actor of game.actors ) actor.sheet?.rendered && actor.sheet.render(); }
+  });
+  SAGA.options.limitedFreeActions = !!game.settings.get(ID, "limitedFreeActions");
+  game.settings.register(ID, "actionTracking", {
+    name: "SAGA.Settings.actionTracking.name", hint: "SAGA.Settings.actionTracking.hint",
+    scope: "world", config: true, type: Boolean, default: true,
+    onChange: value => { SAGA.options.actionTracking = !!value; for ( const actor of game.actors ) actor.sheet?.rendered && actor.sheet.render(); Hooks.callAll("saga.hud"); }
+  });
+  SAGA.options.actionTracking = !!game.settings.get(ID, "actionTracking");
+  // The sheet of whoever's turn it is follows what is left of it.
+  const draw = actor => { for ( const a of (actor ? [actor, ...followersOf(actor)] : []) ) if ( a.sheet?.rendered ) a.sheet.render(); };
+  Hooks.on("updateCombatant", combatant => draw(combatant.actor));
+  Hooks.on("updateCombat", combat => { for ( const c of combat.combatants ) draw(c.actor); });
+  Hooks.on("deleteCombat", combat => { for ( const c of combat.combatants ) draw(c.actor); });
+}

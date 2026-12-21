@@ -1,0 +1,104 @@
+{
+  "_id": "sagaFb38fa429dcd",
+  "name": "Ample Foraging",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Ewok",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "Basic Survival: those who eat the food you find gain +2 morale to Fortitude Defense until the next day",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-basic-survival"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "day",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Ate food found by {source}.",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Self",
+        "applies": "self",
+        "duration": "day",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Ate the food you found.",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you use Basic Survival, each creature that eats the food you find gains a +2 morale bonus to Fortitude Defense until the start of the next day.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 174000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

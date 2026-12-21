@@ -1,0 +1,87 @@
+{
+  "_id": "sagaU7133700fda3",
+  "name": "Pulse Charger",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 2000,
+    "costText": "",
+    "availability": "Military",
+    "only": "Blaster weapons",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": -1,
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Attacks with the weapon take a -1 penalty, and it deals +1 damage per die of damage. A power pack gives only half the normal number of shots.</p>",
+    "prefix": "Pulse-Charged",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [
+      "energy"
+    ],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "damage"
+    ],
+    "alters": [
+      {
+        "field": "damage",
+        "how": "perDie",
+        "value": "1",
+        "on": ""
+      },
+      {
+        "field": "ammoCapacity",
+        "how": "times",
+        "value": "0.5",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 27000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

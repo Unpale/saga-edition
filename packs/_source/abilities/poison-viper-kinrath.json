@@ -1,0 +1,45 @@
+{
+  "_id": "sagaAb844e16e5cc",
+  "name": "Poison (Viper Kinrath)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Sting damages a living creature, the poison attacks at +8 against Fortitude Defense: 2d6 damage and -1 step on a hit, half damage and no step on a miss. It attacks again each round until a DC 18 Treat Injury check cures it.</p>",
+    "attack": 8,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "recurs": "turnStart",
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Sting"
+    ],
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 18,
+        "requires": "",
+        "text": "Ends the poison.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Viper Kinrath"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

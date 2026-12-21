@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT6abe628caa9",
+  "name": "Thrive on Chaos",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Opportunist",
+    "prerequisites": [
+      "Advantageous Opening"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "5 + @halfLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Thriving on chaos.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy or ally within 20 squares drops to 0 hit points, gain bonus hit points equal to 5 + half your character level until the encounter ends. Does not stack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5062000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

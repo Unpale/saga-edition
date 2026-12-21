@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT8a642784078",
+  "name": "Wingman Retribution",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Wingman",
+    "prerequisites": [
+      "Escort Pilot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "round",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": -5,
+        "condition": "Wingman Retribution: reaction vehicle weapon attack against whoever damaged an ally's vehicle",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "reaction",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "wingmanRetribution"
+    ],
+    "description": "<p>Once per round, when an attack damages an ally-piloted vehicle of Colossal size or smaller, make a vehicle weapon attack at -5 against the attacker as a reaction.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5691000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

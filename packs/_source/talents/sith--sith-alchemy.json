@@ -1,0 +1,55 @@
+{
+  "_id": "sagaTc42a8b47e1a",
+  "name": "Sith Alchemy",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [
+      "Dark Side Adept",
+      "Dark Side Master"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Sith talisman",
+        "modifiers": [
+          {
+            "target": "power.damage",
+            "keep": "second",
+            "max": 1,
+            "extraDamage": "1d6"
+          }
+        ],
+        "text": "While it is carried."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to make a Sith Talisman: while carried, +1d6 on Force power damage; your Dark Side Score rises by 1 when first carried; one at a time. You can also spend a Force Point and an hour to apply the Sith Alchemical Weapon template.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5399000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

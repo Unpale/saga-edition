@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT488f4d97539",
+  "name": "Force Harmony",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Control",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "label": "The next Force Point is kept",
+        "action": "free",
+        "freePoint": true,
+        "text": "For a Force talent.",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, activate a Force Talent that needs a Force Point without spending one.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5312000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

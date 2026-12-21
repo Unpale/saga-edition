@@ -1,0 +1,33 @@
+{
+  "_id": "sagaBge1df1686b4",
+  "name": "Scarred",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "deception",
+      "persuasion",
+      "treatInjury"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Scarred: favorable circumstances",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "persuasion-intimidate"
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>A Persuasion check to intimidate always has favorable circumstances.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "_id": "sagaV49255ee1a69",
+  "name": "NR-N99 Persuader-Class Droid Enforcer",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "tracked",
+    "size": "huge",
+    "scale": "character",
+    "cl": 14,
+    "abilities": {
+      "str": {
+        "value": 30
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 5,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "50 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "49,000",
+    "stations": [
+      {
+        "id": "1db01ae0",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Heavy Repeating Blaster: range not given.</p><p>Heavy Repeating Blaster: 2-square autofire.</p><p>Missile Launcher: thermal detonator ; 7d10x2 concussion missile ; 6d10x2 homing missile ; 9d10x2 dumbfire torpedo.</p><p>Payload: 48 Thermal Detonators.</p><p>Payload: 4 Homing Missiles.</p><p>Payload: 2 Dumbfire Torpedoes.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "NR-N99 Persuader-Class Droid Enforcer",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "78f0c72afdd418a7",
+      "name": "Ion Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "1db01ae0",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "ion": true,
+        "range": "ionCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 4000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5deaeab8a050a60c",
+      "name": "Heavy Repeating Blaster",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "1db01ae0",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "150a76e350cee56f",
+      "name": "Missile Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "1db01ae0",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "8d6",
+        "multiplier": 1,
+        "area": "burst",
+        "areaRadius": 4,
+        "range": "missile",
+        "tractor": false,
+        "guided": true,
+        "damageType": "energy",
+        "ammoType": "Concussion Missiles",
+        "ammoCapacity": 12,
+        "ammoLeft": 12
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 27400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 14,
+        "reflex": 14,
+        "flatFooted": 13,
+        "fortitude": 20,
+        "threshold": 30,
+        "hp": 120,
+        "initiative": 5,
+        "perception": 6,
+        "pilot": 5,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 22,
+        "baseAttack": 2,
+        "weapons": {
+          "Ion Cannons": {
+            "attack": 5,
+            "damage": "4d10x2 (Ion)"
+          },
+          "Heavy Repeating Blaster": {
+            "attack": 0,
+            "damage": "3d10, 2-Square Autofire"
+          },
+          "Missile Launcher": {
+            "attack": 5,
+            "damage": "8d6 (Thermal Detonator); 7d10x2 (Concussion Missile); 6d10x2 (Homing Missile); 9d10x2 (Dumbfire Torpedo), 4-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

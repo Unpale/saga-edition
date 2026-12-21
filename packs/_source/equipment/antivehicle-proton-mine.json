@@ -1,0 +1,61 @@
+{
+  "_id": "sagaE23598b624e7",
+  "name": "Antivehicle Proton Mine",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1.5,
+    "cost": 2000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 15,
+        "condition": "to hide an Antivehicle Proton Mine while emplacing it",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Carefully emplaced (a full-round action), it can be hidden with a Stealth check at +15, and arms itself at the end of its setter's next turn. It can be set to react only to targets of a minimum size, to repulsorlift engines, or both. It deals 8d6 energy damage in a 4-square burst, half to those it misses.</p>",
+    "stackable": true,
+    "size": "small",
+    "hazard": "Antivehicle Proton Mine",
+    "plural": "Antivehicle Proton Mines"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 913000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

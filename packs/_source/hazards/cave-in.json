@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz73aed92697",
+  "name": "Cave-In",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Subterranean",
+    "trigger": "A loud noise in the area; attacks every creature and object there.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "4d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it gets clear.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 28,
+        "requires": "",
+        "text": "Rolls clear of falling rock; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 23,
+        "requires": "",
+        "text": "Realizes the ceiling could come down at a loud noise.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A collapsing cave ceiling that rains rock on everyone below.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

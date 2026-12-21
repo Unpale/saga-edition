@@ -1,0 +1,132 @@
+{
+  "_id": "sagaVa036d7744fd",
+  "name": "TIE Shuttle",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 42
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 5,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 3
+    },
+    "maxVelocity": "650 km/h",
+    "space": {
+      "character": 4,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 2,
+    "cargo": "1 Ton",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "120,000 (45,000 Used)",
+    "stations": [
+      {
+        "id": "9e082766",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "",
+    "escapePods": 1
+  },
+  "prototypeToken": {
+    "name": "TIE Shuttle",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "f0dedb225a932a67",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "9e082766",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 1500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 40500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 4,
+        "reflex": 12,
+        "flatFooted": 10,
+        "fortitude": 26,
+        "threshold": 46,
+        "hp": 120,
+        "initiative": 3,
+        "perception": 6,
+        "pilot": 3,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 39,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 6,
+            "damage": "3d10x2"
+          }
+        }
+      }
+    }
+  }
+}

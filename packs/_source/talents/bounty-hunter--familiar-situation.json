@@ -1,0 +1,55 @@
+{
+  "_id": "sagaTc336abedf32",
+  "name": "Familiar Situation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [],
+    "requirements": "Familiar Foe class feature",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "addTo": "Bounty Hunter",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "formula": "floor(@classLevel / 2)",
+            "versus": "target"
+          },
+          {
+            "target": "defense.will",
+            "formula": "floor(@classLevel / 2)",
+            "versus": "target"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your Familiar Foe bonus also applies to Fortitude and Will Defense against attacks and actions by your Familiar Foe target.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5882000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

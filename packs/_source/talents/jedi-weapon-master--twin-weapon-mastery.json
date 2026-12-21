@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT1c5a980ec1a",
+  "name": "Twin Weapon Mastery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Weapon Master",
+    "prerequisites": [
+      "Twin Weapon Style"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "between Twin Weapon Style attacks",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true,
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When using Twin Weapon Style, you can move 2 squares between attacks without provoking attacks of opportunity.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5290000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

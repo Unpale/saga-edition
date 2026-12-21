@@ -1,0 +1,44 @@
+{
+  "_id": "sagaMvbb14019570",
+  "name": "Intercept",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "Self; an enemy starfighter or airspeeder that moves within 2 squares of you.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Try to start a dogfight with the target as an attack of opportunity. If it succeeds, move 1 square toward the target at once."
+      },
+      {
+        "dc": 25,
+        "text": "Try to start a dogfight with the target as an attack of opportunity, with +1 on the attempt. If it succeeds, move 1 square toward the target at once.",
+        "check": 1
+      },
+      {
+        "dc": 30,
+        "text": "Try to start a dogfight with the target as an attack of opportunity, with +2 on the attempt. If it succeeds, move 1 square toward the target at once.",
+        "check": 2
+      },
+      {
+        "dc": 35,
+        "text": "Try to start a dogfight with the target as an attack of opportunity, with +5 on the attempt. If it succeeds, move 1 square toward the target at once.",
+        "check": 5
+      }
+    ],
+    "special": "Use as a reaction to an enemy starfighter or airspeeder moving into a square up to 2 squares from you.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>When an enemy fighter passes close by, you try to pull it into a dogfight as an attack of opportunity.</p>",
+    "does": "dogfight",
+    "answers": [
+      "foeNear"
+    ],
+    "answersWithin": 2
+  }
+}

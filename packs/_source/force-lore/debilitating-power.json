@@ -1,0 +1,82 @@
+{
+  "_id": "sagaL191b265a10c",
+  "name": "Debilitating Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Debilitating Power: if the power damages the target and this check meets its damage threshold, spend a Force Point for -1 step or a Destiny Point for -3 steps on the condition track",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "-1 step where the check meets the damage threshold",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source}'s Force power moves you -1 step along the condition track.",
+        "modifiers": [],
+        "cost": "forcePoint",
+        "atThreshold": true,
+        "needs": [
+          "damaging"
+        ]
+      },
+      {
+        "label": "-3 steps where the check meets the damage threshold",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -3,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source}'s Force power moves you -3 steps along the condition track.",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "atThreshold": true,
+        "needs": [
+          "damaging"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When a Force power you use deals damage to a target and your Use the Force check equals or exceeds its damage threshold, spend a Force Point to move it -1 step on the condition track, or a Destiny Point to move it -3 steps. This is on top of any condition track movement the power itself causes.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 64000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "sagaHzf8ab2badb4",
+  "name": "Antivehicle Mine",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A ground vehicle enters the mine's square (nothing else sets it off); attacks every creature, droid, vehicle and object in a 2-square burst.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "10d6",
+    "damageType": "energy",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Goes off once.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 25,
+        "requires": "",
+        "text": "Notices the mine where it is well concealed; checks to notice it take -5.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 15,
+        "requires": "Security kit",
+        "text": "Disarms the mine (or the higher DC its setter chose for a detonator); failing by 5 or more sets it off.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A hidden explosive that attacks whoever is near when it goes off.</p>",
+    "kinds": [],
+    "grade": null,
+    "area": "burst",
+    "areaRadius": 2,
+    "explosive": "mine"
+  }
+}

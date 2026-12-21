@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT5b9012e0f9d",
+  "name": "Sentinel Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "lightsaber",
+          "targetFlatFooted"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0,
+        "extraDamage": "1d6"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Deal +1d6 damage with a lightsaber attack or a damaging Force power against a flat-footed or Dexterity-denied target. Not with [Dark Side] powers. Can be taken more than once, to a maximum of +5d6.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5392000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

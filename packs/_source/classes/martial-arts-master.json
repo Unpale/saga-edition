@@ -1,0 +1,88 @@
+{
+  "_id": "sagaPfbca2900969",
+  "name": "Martial Arts Master",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 2,
+    "fortitude": 4,
+    "will": 0,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Awareness",
+      "Master of Teräs Käsi",
+      "Martial Arts Forms",
+      "Unarmed Mastery"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 0,
+    "minBab": 7,
+    "needSkills": [],
+    "needFeats": [
+      "Martial Arts I",
+      "Martial Arts II",
+      "Melee Defense",
+      "Echani Training | Hijkata Training | K'tara Training | K'thri Training | Stava Training | Tae-Jitsu Training | Teräs Käsi Training | Wrruushi Training"
+    ],
+    "needTalents": 1,
+    "needTalentTrees": [
+      "Brawler",
+      "Survivor"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Tough as Durasteel",
+        "text": "Whenever you damage a target with an unarmed attack while wearing light armor or no armor, you gain bonus hit points equal to your class level. The amount steps up at every other class level: +2 at 2nd, +4 at 4th, +6 at 6th, +8 at 8th and +10 at 10th."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>An unarmed combat expert with full attack progression who gains bonus hit points each time an unarmed attack deals damage.</p>",
+    "effects": [
+      {
+        "label": "Tough as Durasteel",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "2 * floor(@classLevel / 2)",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "fromLevel": 2,
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "needsState": "armorLightOrNone"
+      }
+    ]
+  }
+}

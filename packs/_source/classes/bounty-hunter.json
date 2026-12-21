@@ -1,0 +1,133 @@
+{
+  "_id": "sagaP371734229d4",
+  "name": "Bounty Hunter",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 4,
+    "fortitude": 2,
+    "will": 0,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Awareness",
+      "Bounty Hunter",
+      "Misfortune",
+      "Gand Findsman",
+      "Force Hunter"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "survival"
+    ],
+    "needFeats": [],
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Awareness"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Familiar Foe",
+        "text": "Spend a full-round action observing an opponent in combat, after that opponent has acted in the fight. Until the end of the encounter you gain a bonus on attack rolls against that opponent, and a bonus to Reflex Defense against its attacks, equal to one-half your class level, rounded down (+1 at 2nd level, up to +5 at 10th)."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Familiar Foe: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      },
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Familiar Foe: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      }
+    ],
+    "description": "<p>A tracker and combatant who studies a chosen opponent in a fight to hit it more reliably and avoid its attacks.</p>",
+    "effects": [
+      {
+        "label": "Familiar Foe",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Observed by {source}: {source} has a bonus on attacks against it and to Reflex Defense against its attacks.",
+        "modifiers": [],
+        "action": "fullRound",
+        "fromLevel": 2,
+        "markLimit": 1
+      },
+      {
+        "label": "Familiar Foe: Reflex Defense",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          }
+        ],
+        "action": "",
+        "alongside": true,
+        "fromLevel": 2
+      }
+    ]
+  }
+}

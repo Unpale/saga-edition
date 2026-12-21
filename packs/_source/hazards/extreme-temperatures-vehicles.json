@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHza98f40d8d8",
+  "name": "Extreme Temperatures (Vehicles)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A vehicle runs in heat or cold severe enough to trouble machines.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "minute",
+    "recurrence": "Every minute the vehicle operates in such conditions.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Only repairs remove the persistent condition. Creatures and droids use Extreme Heat or Extreme Cold instead.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Weather so severe that it stops a vehicle's systems from working.</p>"
+  }
+}

@@ -1,0 +1,48 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="force">
+  <div class="suite-bar">
+    <button type="button" class="readout roll" data-action="rollSkill" data-skill="{{force.skill}}"><span class="value">{{force.skillTotal}}</span><span class="eyebrow">{{localize (concat "SAGA.Skill." force.skill)}}</span></button>
+    <div class="readout"><span class="value">{{force.ready}}<small> / {{force.total}}</small></span><span class="eyebrow">{{localize "SAGA.Suite.readyCount"}}</span></div>
+    {{#if force.allowed}}<div class="readout"><span class="value">{{force.total}}<small> / {{force.allowed}}</small></span><span class="eyebrow">{{localize "SAGA.Force.inSuite"}}</span></div>{{/if}}
+    <div class="readout resource"><input type="number" name="system.darkSide" value="{{system.darkSide}}"><span class="eyebrow">{{localize "SAGA.DarkSide"}}</span></div>
+    <button type="button" class="regain" data-action="regainAll" data-type="forcePower" {{#unless force.anySpent}}disabled{{/unless}}><i class="fa-solid fa-rotate-left" inert></i> {{localize "SAGA.Suite.regainAll"}}</button>
+  </div>
+  <div class="block-head">
+      <h3>{{localize "SAGA.Force.powers"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="forcePower"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Force.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="forcePower"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if force.rows.length}}
+    <ol class="item-list">
+      {{#each force.rows}}{{> saga.itemRow this spendable=true power=true}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.forcePowers"}}</p>
+    {{/if}}
+  {{#if forceUses.length}}
+  <div class="block-head"><h3>{{localize "SAGA.SkillUse.forceBlock"}}</h3></div>
+  <ol class="item-list uses">
+    {{#each forceUses}}
+    <li class="item-row"><div class="item-line">
+      <span class="item-name plain">{{name}} {{{sagaAction action}}}</span>
+      <button type="button" class="roll" data-action="rollUse" data-use="{{key}}" data-skill="{{skill}}">{{label}} {{bonus}}</button>
+    </div></li>
+    {{/each}}
+  </ol>
+  {{/if}}
+  {{#each forceLore}}
+  <div class="block-head">
+    <h3><i class="fa-solid {{icon}}" inert></i> {{localize label}}{{#if (or allowed owned)}}{{#unless (eq allowed null)}} <small class="hint{{#if (gt owned allowed)}} overdue{{/if}}"{{#if (gt owned allowed)}} data-tooltip="{{localize "SAGA.ForceLore.overTip"}}"{{/if}}>{{owned}} / {{allowed}}</small>{{/unless}}{{/if}}</h3>
+    {{#if rows.0.perform}}{{#if ../regimen}}<span class="hint">{{localize "SAGA.ForceLore.running"}} {{../regimen.name}} ({{../regimen.hours}} h)</span>{{/if}}{{/if}}
+    <button type="button" class="add" data-action="createItem" data-type="{{type}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.ForceLore.add"}}</button>
+    <button type="button" class="add browse" data-action="browseItems" data-type="{{type}}"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+  </div>
+  {{#each warnings}}<p class="hint overdue">{{this}}</p>{{/each}}
+  {{#if rows.length}}
+  <ol class="item-list">
+    {{#each rows}}{{> saga.itemRow this}}{{/each}}
+  </ol>
+  {{else}}
+  <p class="empty">{{localize empty}}</p>
+  {{/if}}
+  {{/each}}
+</section>

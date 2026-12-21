@@ -1,0 +1,77 @@
+{
+  "_id": "sagaK8f72e04640c",
+  "name": "Demand Surrender",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-demand-surrender",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is higher level than you",
+        "value": 5,
+        "to": "dc",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per encounter.",
+    "success": "An opponent at half hit points or less surrenders; this ends if your side attacks it.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>An opponent at half hit points or less surrenders; this ends if your side attacks it.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Surrendered",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Has surrendered; ends if the user's side attacks it.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

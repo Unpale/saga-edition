@@ -1,0 +1,42 @@
+{
+  "_id": "sagaN3e0d8b65c53",
+  "name": "Unleashed Battle Strike",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Battle Strike"
+    ],
+    "sensitive": true,
+    "power": "Battle Strike",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "text": "The next melee attack that hits moves its target 2 more steps down the condition track.",
+        "modifiers": [
+          {
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "Unleashed Battle Strike: the target moves 2 more steps down the condition track",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "cost": "destinyPoint",
+        "endsOn": "attack"
+      }
+    ],
+    "description": "<p>Your next melee attack, if it hits, also moves the target 2 more steps down the condition track, whatever its damage.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

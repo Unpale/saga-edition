@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT8e33701ec41",
+  "name": "Creeping Approach",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infiltration",
+    "prerequisites": [],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot make Perception checks to notice {source}. Ends if {source} or an ally attacks you.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, pick an opponent within 12 squares that is unaware of you. Until your next turn it cannot make Perception checks to notice you. Ends if you or allies attack it.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5181000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

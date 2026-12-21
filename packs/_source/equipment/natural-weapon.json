@@ -1,0 +1,57 @@
+{
+  "_id": "sagaEe23408c299b",
+  "name": "Natural Weapon",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Bio-Implants",
+    "implant": "bioImplant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 4000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Natural Weapon bio-implant: an unarmed attack may deal 1d6 slashing, piercing or bludgeoning damage instead; you always count as armed",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A bio-implant that grows a natural weapon. On an unarmed attack you may use it instead, dealing 1d6 slashing, piercing or bludgeoning damage in place of your unarmed damage. You always count as armed with it.</p>",
+    "stackable": false,
+    "naturalWeapon": "1d6"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 897000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

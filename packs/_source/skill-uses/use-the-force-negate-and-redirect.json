@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK23ffc219416",
+  "name": "Negate and Redirect",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-negate-and-redirect",
+    "trained": false,
+    "action": "free",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "fortitude",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The enemy takes energy damage equal to half the damage you negated.",
+    "failure": "No damage.",
+    "tiers": [],
+    "description": "<p>The enemy takes energy damage equal to half the damage you negated. No damage.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

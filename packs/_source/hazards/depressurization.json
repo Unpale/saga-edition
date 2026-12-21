@@ -1,0 +1,47 @@
+{
+  "_id": "sagaHz6c1dcf84c6",
+  "name": "Depressurization",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 7,
+    "keywords": [
+      "Atmosphere",
+      "Artificial"
+    ],
+    "environment": "Space",
+    "trigger": "A compartment with creatures in it is opened to space; attacks everyone in the area.",
+    "attack": 9,
+    "defense": "fortitude",
+    "damage": "2d6+1",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the area.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "endurance",
+        "dc": 22,
+        "requires": "",
+        "text": "Controls breathing; +2 circumstance bonus to Fortitude Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "After 1d6+4 rounds the air is gone and the area becomes a Vacuum hazard.",
+    "description": "<p>Air rushing out of a compartment that has been opened to space.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

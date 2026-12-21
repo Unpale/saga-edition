@@ -1,0 +1,45 @@
+{
+  "_id": "sagaHz7dc47c97c4",
+  "name": "Incinerator (Flare)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial",
+      "Fire"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature is inside when the incinerator flares.",
+    "attack": null,
+    "defense": "",
+    "damage": "3d6",
+    "damageType": "fire",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "No attack roll is made; the damage is dealt automatically.",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Every 5 rounds.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "kinds": [
+      "heat"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>The burst of heat that burns what the standing fire cannot.</p>"
+  }
+}

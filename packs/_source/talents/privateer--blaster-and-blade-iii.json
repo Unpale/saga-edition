@@ -1,0 +1,68 @@
+{
+  "_id": "sagaT6b4508c1e44",
+  "name": "Blaster and Blade III",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Privateer",
+    "prerequisites": [
+      "Blaster and Blade I",
+      "Blaster and Blade II"
+    ],
+    "requirements": "Dual Weapon Mastery I, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Pistols)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "full attack with this and the pistol in the other hand",
+        "group": "Advanced Melee Weapons",
+        "useSkill": "",
+        "when": [
+          "twoWeapons",
+          "fullAttack"
+        ],
+        "action": "standard",
+        "state": [
+          "holdingTwoWeapons"
+        ],
+        "confirm": true,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While wielding an advanced melee weapon and a pistol, make a full attack as a standard action if you attack with both.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5193000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,53 @@
+{
+  "_id": "sagaK8ab2500c0af",
+  "name": "Booby Trap",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-booby-trap",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "part of a sabotage (Disable Device) check",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Simple device (before trap damage)",
+        "dc": 15
+      },
+      {
+        "label": "Tricky device (before trap damage)",
+        "dc": 20
+      },
+      {
+        "label": "Complex device (before trap damage)",
+        "dc": 25
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Per 1d4 damage the trap deals",
+        "value": 5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The next character to use the item is attacked with your base attack bonus against Reflex Defense; a hit deals the chosen damage.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When you make a Mechanics check to sabotage a piece of equipment, you can also install a trap that harms its next user. Raise the sabotage DC by 5 for every 1d4 damage the trap is to deal. The trap attacks the next character to use the item with your base attack bonus against Reflex Defense.</p>",
+    "common": false
+  }
+}

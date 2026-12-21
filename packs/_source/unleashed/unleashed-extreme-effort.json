@@ -1,0 +1,61 @@
+{
+  "_id": "sagaN4db4540e2cf",
+  "name": "Unleashed Extreme Effort",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Extreme Effort"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "Extreme Effort gives +20 in place of its own bonus: do not add both.",
+        "modifiers": [
+          {
+            "target": "ability.str",
+            "value": 20,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.climb",
+            "value": 20,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.jump",
+            "value": 20,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.swim",
+            "value": 20,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "description": "<p>Use it with Extreme Effort: its bonus is +20 in place of the usual one.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,69 @@
+{
+  "_id": "sagaT0b62d6f707a",
+  "name": "Master's Orders",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mastermind",
+    "prerequisites": [
+      "Impel Ally I",
+      "Impel Ally II"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "May reroll any attack or check made during that action, keeping the better result.",
+        "modifiers": [],
+        "addTo": "Impel Ally I",
+        "action": ""
+      },
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "May reroll any attack or check made during that action, keeping the better result.",
+        "modifiers": [],
+        "addTo": "Impel Ally II",
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>An ally using an action you granted can reroll any attack or check made during it, keeping the better result.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

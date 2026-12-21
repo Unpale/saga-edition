@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAbe53b603d8c",
+  "name": "Amorphous",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It can reshape itself freely within its current size, forming pseudopods to strike or tendrils to grab and trip. It cannot copy other creatures' shapes or change its colour.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mnggal-Mnggal"
+      ],
+      "plain": "Amorphous",
+      "covers": [
+        "Amorphous"
+      ]
+    }
+  }
+}

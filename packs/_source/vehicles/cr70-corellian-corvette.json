@@ -1,0 +1,382 @@
+{
+  "_id": "sagaV69b6021f128",
+  "name": "CR70 Corellian Corvette",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "capitalShip",
+    "size": "colossalFrigate",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 66
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 18
+      }
+    },
+    "hp": {
+      "value": 800,
+      "max": 800,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 12,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 3
+    },
+    "maxVelocity": "950 km/h",
+    "space": {
+      "character": 6,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 18,
+    "quality": "normal",
+    "passengers": 600,
+    "cargo": "5,000 Tons*",
+    "consumables": "1 Year",
+    "carriedCraft": "",
+    "hyperdrive": "Class 2, Navicomputer",
+    "availability": "Licensed",
+    "cost": "2.9 million (1 million Used)",
+    "stations": [
+      {
+        "id": "bde3933a",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "80dd87fd",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "ae1197f0",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "9d100836",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "cde133ae",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire* (1 Square).</p><p>Crew: 18-150* (Normal Crew Quality).</p><p>Special actions: Tactical Fire.</p>",
+    "escapePods": 78
+  },
+  "prototypeToken": {
+    "name": "CR70 Corellian Corvette",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "df6902856fafe6c3",
+      "name": "Starship Shields, SR 90",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "15000 (Base)",
+        "costBase": 15000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 4,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 90,
+        "shieldCurrent": 90,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 90. Only for ships of Colossal (frigate) size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3e490b1d2f7924be",
+      "name": "Hyperdrive, Class 2",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000 (Base)",
+        "costBase": 2000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 2,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Lets the ship travel through hyperspace as a Class 2 drive; the lower the class, the faster the journey (see Astrogation).</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "fcf10c81c0a02f3b",
+      "name": "Navicomputer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "hyperdrive",
+        "quantity": 1,
+        "cost": "2000",
+        "costBase": 2000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": 5,
+            "condition": "to astrogate",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Navicomputer: astrogation can be attempted untrained",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4b706de2e7c9ba24",
+      "name": "Tactical Fire: Blockade Breaking",
+      "type": "vehicleSystem",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "<p>In place of every attack this round, the ship lays its fire over the squares next to the ship. Friendly starships inside it cannot be drawn into a dogfight as they move past enemy fighters.</p>",
+        "stock": true,
+        "category": "tactic",
+        "modifiers": [],
+        "aura": {
+          "radius": 1,
+          "who": "allies",
+          "self": false,
+          "wholly": false,
+          "creatures": false,
+          "onlyCreatures": false,
+          "starships": true,
+          "kinds": [],
+          "smallest": "",
+          "largest": "",
+          "does": [
+            "noDogfight"
+          ],
+          "choose": "",
+          "lasts": "turnStart",
+          "steps": 0,
+          "amount": 0,
+          "dc": 0,
+          "damage": "",
+          "times": 1,
+          "atTurn": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 99000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 11200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 8,
+        "reflex": 16,
+        "flatFooted": 12,
+        "fortitude": 38,
+        "threshold": 138,
+        "hp": 800,
+        "initiative": -1,
+        "perception": 5,
+        "pilot": -1,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 48,
+        "baseAttack": 0,
+        "weapons": {}
+      }
+    }
+  }
+}

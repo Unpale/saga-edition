@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAbd30f274a8f",
+  "name": "Voracious",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>-5 on Endurance checks to go without food.</p>",
+    "modifiers": [
+      {
+        "target": "skill.endurance",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "ignoring hunger",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Ukian Torbull"
+      ],
+      "plain": "Voracious",
+      "covers": [
+        "Voracious"
+      ]
+    }
+  }
+}

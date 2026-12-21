@@ -1,0 +1,44 @@
+{
+  "_id": "sagaL01ded237bf6",
+  "name": "Improved Convection",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Convection",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "hazard.attack",
+        "value": 0,
+        "condition": "",
+        "formula": "@bab",
+        "onlyFor": [
+          "Convection"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When a target takes fire damage from Convection, the fire's attack against its Fortitude Defense uses your base attack bonus in place of the usual +5.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 50000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

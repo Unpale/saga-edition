@@ -1,0 +1,85 @@
+{
+  "_id": "sagaFa2f6efe263f",
+  "name": "Tool Frenzy",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Droid, Small or larger, 2 or more Tool Appendages",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 2,
+        "condition": "Tool Frenzy attack (-2 Reflex until your next turn)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "unarmed"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "-2 Reflex Defense after Tool Frenzy.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, make an unarmed melee attack with your non-weapon appendages at +2, using the best appendage's damage die; you take -2 Reflex Defense until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 384000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

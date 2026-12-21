@@ -1,0 +1,58 @@
+{
+  "_id": "sagaTc0d521fb9b6",
+  "name": "Combined Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Naval Officer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Combined Fire from {source}: weapon batteries deal +1 die per 2 points their attack beats your Reflex Defense (not 3).",
+        "modifiers": [],
+        "action": "",
+        "rules": [
+          "combinedFire"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "combinedFire"
+    ],
+    "description": "<p>As a swift action, designate a target in sight; weapon batteries attacking it deal an extra die per 2 points the attack beats its Reflex Defense, instead of 3. With Tactical Fire on a capital ship, a weapon or battery can make a single attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5602000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

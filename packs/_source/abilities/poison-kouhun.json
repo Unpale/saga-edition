@@ -1,0 +1,45 @@
+{
+  "_id": "sagaAb9274709eb0",
+  "name": "Poison (Kouhun)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When it damages a living creature, the poison attacks at +10 against Fortitude Defense: 4d6 damage and -1 step on a hit, half damage and no step on a miss. It attacks again each round until a DC 25 Treat Injury check cures it.</p>",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "4d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "recurs": "turnStart",
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "*"
+    ],
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "",
+        "text": "Ends the poison.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Kouhun"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

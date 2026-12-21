@@ -1,0 +1,316 @@
+/**
+ * Level history: which class was taken at each character level, in order, and what each level grants.
+ *
+ * Order matters. The very first level gives triple hit points, every starting feat of its class and that
+ * class's trained skills. Taking the same class later as a multiclass gives one starting feat of choice,
+ * a rolled hit die and no trained skills.
+ *
+ * Nothing here touches Foundry, so it can be tested on its own.
+ */
+
+/** Character levels that grant a feat, whatever the class. */
+export const FEAT_LEVELS = [1, 3, 6, 9, 12, 15, 18];
+
+/** Every this-many character levels, two different abilities go up by 1. */
+export const ABILITY_INTERVAL = 4;
+
+/** The highest character level. */
+export const MAX_LEVEL = 20;
+
+/** Experience points needed to be a given character level: 0, 1,000, 3,000, 6,000, 10,000 ... */
+export function xpForLevel(level) {
+  return 500 * level * (level - 1);
+}
+
+/**
+ * What a player may not do to a level history that has locked levels. A locked level keeps its place,
+ * its class and every choice already made; a choice still empty may be filled in. Gaining a level
+ * needs enough experience. Returns a short reason, or null when the change is fine.
+ * @param {object[]} before   The stored history
+ * @param {object[]} after    The proposed history
+ * @param {number} xp         The character's experience points
+ */
+export function historyViolation(before, after, xp) {
+  for ( let i = 0; i < before.length; i++ ) {
+    const old = before[i];
+    if ( !old.locked ) continue;
+    const now = after[i];
+    if ( !now ) return "removed";
+    if ( !now.locked ) return "unlocked";
+    if ( now.classId !== old.classId ) return "class";
+    if ( old.hp && (now.hp !== old.hp) ) return "hp";
+    for ( const [key, value] of Object.entries(old.choices ?? {}) ) {
+      const next = now.choices?.[key];
+      if ( Array.isArray(value) ) {
+        if ( value.some((v, n) => v && (next?.[n] !== v)) ) return "choice";
+      }
+      else if ( value && (next !== value) ) return "choice";
+    }
+  }
+  if ( (after.length > before.length) && (xp < xpForLevel(after.length)) ) return "xp";
+  return null;
+}
+
+/**
+ * Walk the level history and work out, for each level, its class level and what it grants.
+ * @param {object[]} entries               Stored entries: { classId, hp, choices }
+ * @param {(id: string) => object} getClass  Returns the class item with that id, or undefined
+ * @param {object} [options]
+ * @param {string} [options.hpMode]        "rolled", "average" or "maximum" for levels after the first
+ */
+export function buildProgression(entries, getClass, { hpMode = "rolled", speciesFeats = 0 } = {}) {
+  const counts = {};
+  const order = [];
+  const rows = entries.map((entry, index) => {
+    const cls = getClass(entry.classId);
+    const characterLevel = index + 1;
+    const row = {
+      index, characterLevel, entry, cls,
+      missing: !cls,
+      first: index === 0,
+      classLevel: null,
+      newClass: false,
+      hitDie: null,
+      hpFixed: false,
+      hpRule: "rolled",
+      hp: entry.hp ?? 0,
+      slots: {
+        startingFeat: false,
+        speciesFeat: (index === 0) && (speciesFeats > 0),
+        talent: false,
+        bonusFeat: false,
+        feat: FEAT_LEVELS.includes(characterLevel),
+        abilities: (characterLevel % ABILITY_INTERVAL) === 0
+      }
+    };
+    if ( !cls ) return row;
+
+    // A nonheroic level raises one ability score at every fourth level, not two.
+    row.slots.abilityPicks = cls.system.nonheroic ? 1 : 2;
+    // A class whose starting feats are chosen, so many from its list, in place of having them all.
+    row.slots.startingFeatPicks = row.first ? (cls.system.startingFeatPicks ?? 0) : 0;
+    if ( !(cls.id in counts) ) order.push(cls.id);
+    const classLevel = counts[cls.id] = (counts[cls.id] ?? 0) + 1;
+    const s = cls.system;
+    row.classLevel = classLevel;
+    row.newClass = classLevel === 1;
+    row.hitDie = s.hitDie;
+    if ( row.first && !s.nonheroic ) {
+      row.hpFixed = true;
+      row.hpRule = "first";
+      row.hp = s.hitDie * 3;
+    }
+    else if ( hpMode === "average" ) {
+      // Half the die, rounded up: 4 on a d6, 5 on a d8, 6 on a d10, 7 on a d12.
+      row.hpFixed = true;
+      row.hpRule = "average";
+      row.hp = (s.hitDie / 2) + 1;
+    }
+    else if ( hpMode === "maximum" ) {
+      row.hpFixed = true;
+      row.hpRule = "maximum";
+      row.hp = s.hitDie;
+    }
+    row.slots.startingFeat = row.newClass && !row.first && ((s.startingFeats?.size ?? s.startingFeats?.length ?? 0) > 0);
+    row.slots.talent = (s.talents !== false) && (!!s.talentEvery || ((classLevel % 2) === 1));
+    row.slots.classPick = [...(s.pickLevels ?? [])].map(Number).includes(classLevel);
+    row.slots.bonusFeat = (s.bonusFeats !== false) && ((classLevel % 2) === 0);
+    return row;
+  });
+  return {
+    rows,
+    counts,
+    order,
+    level: rows.length,
+    hp: rows.reduce((sum, row) => sum + (row.missing ? 0 : row.hp), 0),
+    /** Maximum hit points with a per-level Constitution modifier. Every level taken gives at least 1. */
+    hpWith(conMod) {
+      return rows.reduce((sum, row) => sum + ((row.missing || !row.hp) ? 0 : Math.max(1, row.hp + conMod)), 0);
+    },
+    lastClass: rows.findLast(row => row.cls)?.cls ?? null
+  };
+}
+
+/** How many +1s each ability has received from level-ups. Only levels that grant increases count. */
+export function abilityIncreases(entries, nonheroic = () => false) {
+  const totals = {};
+  entries.forEach((entry, index) => {
+    if ( ((index + 1) % ABILITY_INTERVAL) !== 0 ) return;
+    // A nonheroic level raises one score only: the first picked.
+    const chosen = (entry.choices?.abilities ?? []).filter(Boolean);
+    const picks = new Set(nonheroic(entry.classId) ? chosen.slice(0, 1) : chosen);
+    for ( const key of picks ) totals[key] = (totals[key] ?? 0) + 1;
+  });
+  return totals;
+}
+
+/** Entries for a character that has class levels but no history yet: each class's levels, class by class. */
+export function seedProgression(classes) {
+  return classes.flatMap(cls => Array.from({ length: cls.system.levels ?? 0 }, () => ({
+    classId: cls.id, hp: 0, choices: {}
+  })));
+}
+
+/**
+ * Turn the walked history into what the sheet shows: one row per level, with its notes and choices.
+ * @param {object} prog       Result of buildProgression
+ * @param {object} options
+ * @param {object[]} options.classes    Class items
+ * @param {object[]} options.talents    Talent items the character owns
+ * @param {object[]} options.feats      Feat items the character owns
+ * @param {object} options.abilities    Ability key -> label
+ * @param {(key: string, data?: object) => string} options.loc  Localise a key, with optional data
+ * @param {boolean} [options.isGM]      The GM may edit locked levels and unlock them
+ */
+export function progressionView(prog, { classes, talents, feats, abilities, loc, isGM = false, catalog = [], known = [],
+  extraTrees = [], featCatalog = [] }) {
+  // featCatalog: compendium feats as { id, name, prerequisites, requirements, repeatable }
+  const ownedFeats = new Set(feats.map(item => item.name.toLowerCase()));
+  // Feats from the compendium not yet owned. `only`, when given, limits them to a class's bonus feat list.
+  const offerFeats = only => featCatalog
+    .filter(feat => (feat.repeatable || !ownedFeats.has(feat.name.toLowerCase())) && (!only || only.has(feat.name.toLowerCase())))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(feat => {
+      const missing = feat.prerequisites.filter(name => !knownNames.has(name.toLowerCase()));
+      const dash = "\u2013";
+      const needs = missing.length ? ` ${dash} ${loc("SAGA.Progress.needs", { names: missing.join(", ") })}` : "";
+      const also = feat.requirements ? ` ${dash} ${loc("SAGA.Progress.alsoRequires", { text: feat.requirements })}` : "";
+      return { value: `pack:${feat.id}`, label: `${feat.name}${needs}${also}`, selected: false, disabled: missing.length > 0 };
+    });
+  // extraTrees: trees open to every class, such as the Force trees for a Force-sensitive character
+  // catalog: compendium talents as { id, name, tree, prerequisites }; known: names of every talent and feat owned
+  const knownNames = new Set(known.map(name => name.toLowerCase()));
+  const ownedTalents = new Set(talents.map(item => item.name.toLowerCase()));
+  const list = set => [...(set ?? [])];
+
+  // Trees kept for what a class has chosen at its own levels: no ordinary talent comes from them.
+  const kept = new Set(classes.map(c => (c.system?.pickTree ?? "").trim().toLowerCase()).filter(Boolean)), isKept = t => kept.has(String(t.system?.tree ?? t.tree ?? "").trim().toLowerCase());
+  // An owned talent or feat can fill only one slot, so each list leaves out what other levels took.
+  const taken = { talent: new Map(), feat: new Map() }, picked = new Map();
+  for ( const row of prog.rows ) {
+    const c = row.entry.choices ?? {};
+    if ( c.talent ) taken.talent.set(c.talent, row.index);
+    if ( c.classPick ) picked.set(c.classPick, row.index);
+    if ( c.bonusFeat ) taken.feat.set(c.bonusFeat, `${row.index}.bonusFeat`);
+    if ( c.feat ) taken.feat.set(c.feat, `${row.index}.feat`);
+    if ( c.speciesFeat ) taken.feat.set(c.speciesFeat, `${row.index}.speciesFeat`);
+  }
+  const pick = (items, takenMap, me, value, label) => items
+    .filter(item => !takenMap.has(item.id) || (takenMap.get(item.id) === me))
+    .map(item => ({ value: item.id, label: label ? label(item) : item.name, selected: item.id === value }));
+
+  return prog.rows.map(row => {
+    const { cls, entry } = row;
+    const choices = entry.choices ?? {};
+    const s = cls?.system;
+    const notes = [];
+    const slots = [];
+
+    if ( cls && row.first ) {
+      const startingFeats = list(s.startingFeats);
+      if ( startingFeats.length && !row.slots.startingFeatPicks ) notes.push(loc("SAGA.Progress.allStartingFeats", { feats: startingFeats.join(", ") }));
+      if ( s.startingCredits ) notes.push(loc("SAGA.Progress.credits", { credits: s.startingCredits.replace("*", "×") }));
+    }
+    for ( let i = 0; i < (row.slots.startingFeatPicks ?? 0); i++ ) {
+      const mine = (choices.startingFeats ?? [])[i] ?? "";
+      slots.push({ key: `startingFeats.${i}`, label: loc("SAGA.Progress.slot.startingFeat"), value: mine,
+        options: list(s.startingFeats).map(name => ({ value: name, label: name, selected: name === mine })) });
+    }
+    // What the class gives at this class level besides talents and feats.
+    if ( cls ) {
+      for ( const feature of (s.features ?? []) ) if ( feature.level === row.classLevel ) notes.push(`${feature.name}: ${feature.text}`);
+      if ( [...(s.techniqueLevels ?? [])].map(Number).includes(row.classLevel) ) notes.push(loc("SAGA.Progress.gainTechnique"));
+      if ( [...(s.secretLevels ?? [])].map(Number).includes(row.classLevel) ) notes.push(loc("SAGA.Progress.gainSecret"));
+    }
+    if ( row.slots.startingFeat ) slots.push({
+      key: "startingFeat", label: loc("SAGA.Progress.slot.startingFeat"), value: choices.startingFeat,
+      options: list(s.startingFeats).map(name => ({ value: name, label: name, selected: name === choices.startingFeat }))
+    });
+    if ( row.slots.talent ) {
+      const trees = new Set([...list(s.talentTrees), ...extraTrees, ...(s.anyForceTree ? catalog.filter(t => t.force).map(t => t.tree) : [])].map(t => t.toLowerCase()));
+      const dash = "\u2013";
+      const owned = pick(talents.filter(t => !isKept(t)), taken.talent, row.index, choices.talent, item => {
+        const tree = item.system.tree?.trim();
+        const outside = tree && trees.size && !trees.has(tree.toLowerCase());
+        return `${item.name}${tree ? ` (${tree})` : ""}${outside ? ` ${dash} ${loc("SAGA.Progress.otherTree")}` : ""}`;
+      });
+      // Talents from the compendium that belong to one of this class's trees and are not owned yet.
+      // Choosing one adds it to the character. One whose prerequisites are missing cannot be chosen.
+      const offered = catalog
+        .filter(t => trees.has(t.tree.toLowerCase()) && (t.repeatable || !ownedTalents.has(t.name.toLowerCase())))
+        .sort((a, b) => a.tree.localeCompare(b.tree) || a.name.localeCompare(b.name))
+        .map(t => {
+          const missing = t.prerequisites.filter(name => !knownNames.has(name.toLowerCase()));
+          const needs = missing.length ? ` ${dash} ${loc("SAGA.Progress.needs", { names: missing.join(", ") })}` : "";
+          const also = t.requirements ? ` ${dash} ${loc("SAGA.Progress.alsoRequires", { text: t.requirements })}` : "";
+          return { value: `pack:${t.id}`, label: `${t.name} (${t.tree})${needs}${also}`, selected: false, disabled: missing.length > 0 };
+        });
+      slots.push({
+        key: "talent", label: loc("SAGA.Progress.slot.talent"), value: choices.talent,
+        options: [...owned, ...offered]
+      });
+    }
+    if ( row.slots.classPick ) {
+      const own = new Set(list(s.pickOwn).map(t => t.trim().toLowerCase())), tree = (s.pickTree ?? "").trim().toLowerCase(), from = t => String(t.system?.tree ?? t.tree ?? "").trim().toLowerCase();
+      slots.push({ key: "classPick", label: s.pickTree || (s.effects ?? []).find(x => x.sharesTalent)?.label || cls.name, value: choices.classPick, options: [
+        ...pick(talents.filter(t => tree ? (from(t) === tree) : own.has(from(t))), picked, row.index, choices.classPick),
+        ...(tree ? catalog.filter(t => (from(t) === tree) && !ownedTalents.has(t.name.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name)).map(t => ({ value: `pack:${t.id}`, label: t.name, selected: false })) : [])] });
+    }
+    if ( row.slots.bonusFeat ) slots.push({
+      key: "bonusFeat", label: loc("SAGA.Progress.slot.bonusFeat", { class: cls.name }), value: choices.bonusFeat,
+      options: [...pick(feats, taken.feat, `${row.index}.bonusFeat`, choices.bonusFeat), ...offerFeats((() => {
+        // A class with a bonus feat list offers only those; one without a list offers every feat.
+        const allowed = list(s.bonusFeatList).map(name => name.toLowerCase());
+        return allowed.length ? new Set(allowed) : null;
+      })())]
+    });
+    if ( row.slots.speciesFeat ) slots.push({
+      key: "speciesFeat", label: loc("SAGA.Progress.slot.speciesFeat"), value: choices.speciesFeat,
+      options: [...pick(feats, taken.feat, `${row.index}.speciesFeat`, choices.speciesFeat), ...offerFeats(null)]
+    });
+    if ( row.slots.feat ) slots.push({
+      key: "feat", label: loc("SAGA.Progress.slot.feat"), value: choices.feat,
+      options: [...pick(feats, taken.feat, `${row.index}.feat`, choices.feat), ...offerFeats(null)]
+    });
+    if ( row.slots.abilities ) {
+      const picks = choices.abilities ?? [];
+      for ( const i of ((row.slots.abilityPicks === 1) ? [0] : [0, 1]) ) slots.push({
+        key: `abilities.${i}`, label: loc("SAGA.Progress.slot.ability"), value: picks[i],
+        options: Object.entries(abilities).filter(([key]) => key !== picks[1 - i])
+          .map(([key, label]) => ({ value: key, label: `${label} +1`, selected: key === picks[i] }))
+      });
+    }
+    // A locked level is frozen for players: what is filled in stays, what is empty can still be filled.
+    const frozen = !!entry.locked && !isGM;
+    for ( const slot of slots ) {
+      slot.empty = !slot.options.some(o => o.selected);
+      slot.disabled = frozen && !slot.empty;
+    }
+    const above = prog.rows[row.index - 1]?.entry;
+    const below = prog.rows[row.index + 1]?.entry;
+
+    return {
+      index: row.index,
+      characterLevel: row.characterLevel,
+      first: row.first,
+      missing: row.missing,
+      newClass: row.newClass,
+      classOptions: classes.map(c => ({ value: c.id, label: c.name, selected: c.id === entry.classId })),
+      classLevel: row.classLevel,
+      hitDie: row.hitDie,
+      hpFixed: row.hpFixed,
+      hpLabel: row.hpFixed ? loc(`SAGA.Progress.hpRule.${row.hpRule}`, { die: row.hitDie }) : "",
+      hp: row.hp,
+      notes,
+      slots,
+      locked: !!entry.locked,
+      classDisabled: frozen,
+      hpDisabled: (frozen && !!entry.hp) || (!!entry.hpRolled && !isGM),
+      canUp: !frozen && (row.index > 0) && (isGM || !above?.locked),
+      canDown: !frozen && (row.index < (prog.rows.length - 1)) && (isGM || !below?.locked),
+      canRemove: !frozen,
+      canLock: !entry.locked && !row.missing,
+      canUnlock: !!entry.locked && isGM
+    };
+  });
+}

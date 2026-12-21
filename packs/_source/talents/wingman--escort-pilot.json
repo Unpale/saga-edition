@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTbe451a2ff86",
+  "name": "Escort Pilot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Wingman",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "escortPilot"
+    ],
+    "description": "<p>While the vehicle you pilot is adjacent to an ally-piloted vehicle of Colossal size or smaller, both vehicles get +10 damage threshold.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5688000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "sagaMv3329eb0749",
+  "name": "Attack Pattern Delta",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "attackPattern"
+    ],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "+1 to your vehicle's Reflex Defense while adjacent to an allied starfighter or airspeeder; +2 instead if an adjacent ally is also using Attack Pattern Delta."
+      }
+    ],
+    "special": "If an adjacent ally also uses this pattern, the bonus rises to +2.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 1,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "besideFighter"
+        ],
+        "atResult": 20
+      },
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "besideSamePattern"
+        ],
+        "atResult": 20
+      }
+    ],
+    "description": "<p>Flying close in formation, your vehicle gains Reflex Defense while next to allied starfighters or airspeeders.</p>",
+    "does": ""
+  }
+}

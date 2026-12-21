@@ -1,0 +1,64 @@
+{
+  "_id": "sagaFe89d66831e6",
+  "name": "Aiming Accuracy",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Point-Blank Shot",
+      "Precise Shot"
+    ],
+    "grantsFeats": [],
+    "requirements": "Droid",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 5,
+        "condition": "aimed as a full-round action, target still in sight",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "aim"
+        ],
+        "action": "fullRound",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>If you Aim as a full-round action instead of two swift actions, gain +5 on your next attack with a proficient weapon against that target in the following round, as long as it stays in line of sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 369000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "sagaTc840c9bc37e",
+  "name": "Precision Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sharpshooter",
+    "prerequisites": [],
+    "requirements": "Far Shot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "aim"
+        ],
+        "action": "",
+        "unless": [
+          "pointBlank"
+        ]
+      },
+      {
+        "target": "damage.ranged",
+        "value": 1,
+        "when": [
+          "aim"
+        ],
+        "unless": [
+          "pointBlank"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you Aim, you gain the Point-Blank Shot benefit against that target at any range.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5975000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

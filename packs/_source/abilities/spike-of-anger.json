@@ -1,0 +1,29 @@
+{
+  "_id": "sagaAb4e500221b1",
+  "name": "Spike of Anger",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When it damages a living target and its attack roll equals or beats that target's Will Defense, the target must immediately attack its nearest ally if it can. Mind-affecting.</p>",
+    "defense": "",
+    "onDamage": [
+      "Tendril"
+    ],
+    "livingOnly": true,
+    "kinds": [
+      "mindAffecting"
+    ],
+    "effect": "If the attack roll equalled or beat its Will Defense: it must at once attack its nearest ally, if possible."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "T'salak Spawn"
+      ],
+      "plain": "Spike of Anger",
+      "covers": [
+        "Spike of Anger"
+      ]
+    }
+  }
+}

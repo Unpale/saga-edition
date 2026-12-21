@@ -1,0 +1,68 @@
+{
+  "_id": "sagaT9eeda3aa17a",
+  "name": "Fade Away",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Unpredictable",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "melee"
+        ],
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true,
+        "action": "reaction",
+        "uses": "1",
+        "usesPer": "turn",
+        "usesKey": "fadeAway"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true,
+        "action": "reaction",
+        "uses": "1",
+        "usesPer": "turn",
+        "usesKey": "fadeAway"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when an enemy attack damages you, move up to half your speed as a reaction without provoking.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5684000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

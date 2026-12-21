@@ -1,0 +1,76 @@
+{
+  "_id": "sagaP234acf316a2",
+  "name": "Enlighten",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "lightSide",
+      "mindAffecting"
+    ],
+    "form": "",
+    "target": "One ally within 12 squares and in line of sight",
+    "versus": "",
+    "tiers": [],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Can be used as a swift action instead of a reaction. Force Point when activated: the effect lasts until the end of your next turn.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Share check result",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Use the check result of {source} for one attack roll, skill check or opposed check, or in place of one Defense.",
+        "modifiers": [],
+        "lendsResult": true,
+        "atResult": 1
+      },
+      {
+        "label": "Force Point: share check result",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Use the check result of {source} for one attack roll, skill check or opposed check, or in place of one Defense.",
+        "modifiers": [],
+        "cost": "forcePoint",
+        "lendsResult": true
+      }
+    ],
+    "description": "<p>Your Use the Force check result is lent to an ally. Before your next turn begins, the ally may use it in place of one attack roll, skill check or opposed check, or instead use it in place of one of its Defenses until your next turn begins.</p>",
+    "range": 12
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 44000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

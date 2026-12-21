@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHz1ab7e08148",
+  "name": "Space Objects (Sparse)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A vehicle passes through a square of asteroids, debris or traffic and fails the Pilot check.",
+    "attack": null,
+    "defense": "",
+    "damage": "4d6 + 20",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Each time a vehicle passes through.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 15,
+        "requires": "",
+        "text": "Gets through without a collision.",
+        "ends": false
+      }
+    ],
+    "special": "Entering such a square takes 2 squares of movement, and the square gives cover against attacks into or through it. Vehicle traffic is sparse when moving with it, moderate when moving across it and dense when moving against it; moving with it at its own speed gives a +10 circumstance bonus on the check.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Sparse asteroids, debris or other traffic in a ship's way.</p>"
+  }
+}

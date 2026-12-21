@@ -1,0 +1,92 @@
+{
+  "_id": "sagaL952c0b71ddd",
+  "name": "Pure Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Pure Power (Dark Side Score must be 0; not on [Dark Side] powers): spend a Force Point to make the power [Light Side] and give opponents with a Dark Side Score of 1+ -2 to all defenses against it, or a Destiny Point for -5",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Light side: -2 to the defenses of those with a Dark Side Score",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDescriptor": "lightSide",
+        "defensePenalty": 2,
+        "penaltyWho": "darkSide",
+        "needs": [
+          "noDarkSide",
+          "notDark"
+        ]
+      },
+      {
+        "label": "Light side: -5 to the defenses of those with a Dark Side Score",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "addsDescriptor": "lightSide",
+        "defensePenalty": 5,
+        "penaltyWho": "darkSide",
+        "needs": [
+          "noDarkSide",
+          "notDark"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use a Force power, spend a Force Point to give it the [Light Side] descriptor; opponents with a Dark Side Score of 1 or more take -2 to all defenses against that activation, or -5 if you spend a Destiny Point instead. Usable only while your Dark Side Score is 0. Cannot be applied to [Dark Side] powers.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 66000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

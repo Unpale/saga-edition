@@ -1,0 +1,46 @@
+{
+  "_id": "sagaTpl6b3d43184",
+  "_key": "!items!sagaTpl6b3d43184",
+  "name": "Swarm",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>A swarm of a small creature moving and fighting as one: one size larger, twice the hit points, damage threshold +10, challenge level +2.</p><p>Fights as one creature, in one space. Its melee attacks are area attacks on every square within its reach; its ranged attacks splash 1 square (a splash weapon splashes 1 square more). Area attacks deal 2 more dice of damage to it. An adjacent allied pack or swarm is left out of its melee area.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "beast"
+      ],
+      "kind": "unit",
+      "unit": "swarm",
+      "newActor": true,
+      "rename": "{name} Swarm",
+      "summary": "One size larger, double hit points, threshold +10, CL +2",
+      "sizeStep": 1,
+      "hpTimes": 2,
+      "clPlus": 2
+    },
+    "modifiers": [
+      {
+        "target": "threshold",
+        "value": 10,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [
+      "unitMelee",
+      "unitSplash",
+      "areaHurtsMore"
+    ],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

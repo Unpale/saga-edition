@@ -1,0 +1,45 @@
+{
+  "_id": "sagaF7533e7cf3c6",
+  "name": "Lightning Draw",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Quick Draw"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.draws",
+        "value": 0,
+        "condition": "drawn and used as one standard action",
+        "per": "encounter"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, draw a holstered weapon and attack with it as a single standard action.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 297000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

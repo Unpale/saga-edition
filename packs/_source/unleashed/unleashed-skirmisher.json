@@ -1,0 +1,50 @@
+{
+  "_id": "sagaN1582a72f82a",
+  "name": "Unleashed Skirmisher",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Skirmisher"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "The attack is a critical hit; the number is the squares moved, added to its damage.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "Unleashed Skirmisher: this attack is a critical hit",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "formula": "@amount"
+          }
+        ],
+        "endsOn": "attack",
+        "amountMax": "24"
+      }
+    ],
+    "description": "<p>Use it on an attack that has Skirmisher's benefit: the attack is a critical hit, and its damage goes up by the number of squares you moved.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT26aae35583a",
+  "name": "Weapon Specialization (Lightsabers)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Combat",
+    "prerequisites": [],
+    "requirements": "Weapon Focus (Lightsabers)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "Lightsabers",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 2,
+        "condition": "",
+        "group": "Lightsabers",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [
+      "weaponSpecialization"
+    ],
+    "description": "<p>+2 on melee damage rolls with lightsabers.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1063000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

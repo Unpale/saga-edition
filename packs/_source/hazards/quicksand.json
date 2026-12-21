@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHzd553871868",
+  "name": "Quicksand",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature starts its turn on the quicksand.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "2d8",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time it is triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 23,
+        "requires": "",
+        "text": "Spots the quicksand in advance; +5 circumstance bonus to Reflex Defense against it (stacks with Survival).",
+        "ends": false
+      },
+      {
+        "skill": "survival",
+        "dc": 23,
+        "requires": "",
+        "text": "Finds its edges; +5 circumstance bonus to Reflex Defense against it (stacks with Perception).",
+        "ends": false
+      },
+      {
+        "skill": "swim",
+        "dc": 28,
+        "requires": "",
+        "text": "Gets out of the quicksand at the end of the round.",
+        "ends": true
+      }
+    ],
+    "special": "A trapped creature sinks over 5 rounds. Once under, it can hold its breath for rounds equal to its Constitution score before it must make Endurance checks to keep holding it.",
+    "description": "<p>A hidden bog that swallows anyone who steps in.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT4edff26babd",
+  "name": "Unbalance Opponent",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brawler",
+    "prerequisites": [
+      "Expert Grappler"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>At the start of your turn, pick an opponent within one size category of you. It does not add its Strength bonus to attack rolls against you until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Does not add its Strength bonus on attack rolls against {source}.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "type": "",
+            "condition": "against {source}: do not add your Strength bonus to the attack roll",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": "noStrength"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

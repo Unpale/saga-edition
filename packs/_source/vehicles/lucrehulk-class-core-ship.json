@@ -1,0 +1,386 @@
+{
+  "_id": "sagaV842a4d4b2f3",
+  "name": "Lucrehulk-Class Core Ship",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "capitalShip",
+    "size": "colossalCruiser",
+    "scale": "starship",
+    "cl": 17,
+    "abilities": {
+      "str": {
+        "value": 94
+      },
+      "dex": {
+        "value": 11
+      },
+      "int": {
+        "value": 18
+      }
+    },
+    "hp": {
+      "value": 1500,
+      "max": 1500,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 13,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 2
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "2x2 squares"
+    },
+    "cover": "total",
+    "crew": 150,
+    "quality": "skilled",
+    "passengers": 30000,
+    "cargo": "75,000 Tons",
+    "consumables": "1 Year",
+    "carriedCraft": "10 Shuttles",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "80008855",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b590092b",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "8f64aa64",
+        "role": "gunner",
+        "label": "Heavy Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4cadd630",
+        "role": "gunner",
+        "label": "Heavy Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "fb68f8ea",
+        "role": "gunner",
+        "label": "Laser Cannon, Quad, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "ec347106",
+        "role": "gunner",
+        "label": "Laser Cannon, Quad, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "de1b035d",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "67e167ff",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "5608fa2f",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "471e3dff",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Attack options: Focused Fire (2x2 Squares).</p><p>Crew: 150-300 (Skilled Crew Quality).</p><p>Special actions: Tactical Fire.</p>",
+    "escapePods": 3769
+  },
+  "prototypeToken": {
+    "name": "Lucrehulk-Class Core Ship",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "fb7c12ba845a3e50",
+      "name": "Turbolaser, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "b590092b",
+        "quantity": 1,
+        "battery": 6,
+        "damage": "5d10",
+        "multiplier": 5,
+        "range": "turbolaser",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 5,
+        "costBase": 10000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "19cfd9eae9207cfd",
+      "name": "Heavy Turbolaser, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 2,
+        "cost": "20000",
+        "costBase": 60000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 10,
+        "availability": "Military",
+        "station": "8f64aa64",
+        "damage": "8d10",
+        "multiplier": 5,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "turbolaser",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 5,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "condition": "Heavy turbolaser: cannot autofire, even in a double, quad or fire-linked mount",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>The largest capital ship energy cannon, using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1c4282c54970ff75",
+      "name": "Laser Cannon, Quad, Point-Defense, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "fb68f8ea",
+        "quantity": 2,
+        "battery": 5,
+        "damage": "3d10",
+        "multiplier": 2,
+        "autofire": true,
+        "pointDefense": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7c2dff6c0ad8e304",
+      "name": "Starship Shields, SR 130",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "shield",
+        "shieldRating": 130,
+        "shieldCurrent": 130,
+        "active": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9d61774cd04dbb17",
+      "name": "Tactical Fire: Laser Curtain",
+      "type": "vehicleSystem",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "<p>In place of every attack this round, the ship lays its fire over 2 squares around the ship. Enemy starships of Colossal size or smaller inside it have -1 to Reflex Defense and on attacks.</p>",
+        "stock": true,
+        "category": "tactic",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": -1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "attack.ranged",
+            "value": -1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "aura": {
+          "radius": 2,
+          "who": "enemies",
+          "self": false,
+          "wholly": false,
+          "creatures": false,
+          "onlyCreatures": false,
+          "starships": true,
+          "kinds": [],
+          "smallest": "",
+          "largest": "colossal",
+          "does": [],
+          "choose": "",
+          "lasts": "turnStart",
+          "steps": 0,
+          "amount": 0,
+          "dc": 0,
+          "damage": "",
+          "times": 1,
+          "atTurn": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 99000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 23300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 17,
+        "reflex": 13,
+        "flatFooted": 13,
+        "fortitude": 52,
+        "threshold": 252,
+        "hp": 1500,
+        "initiative": -2,
+        "perception": 6,
+        "pilot": -2,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 64,
+        "baseAttack": 2,
+        "weapons": {
+          "Turbolaser, Battery": {
+            "attack": 16,
+            "damage": "5d10x5"
+          },
+          "Heavy Turbolaser, Battery": {
+            "attack": 14,
+            "damage": "8d10x5"
+          },
+          "Laser Cannon, Quad, Point-Defense, Battery": {
+            "attack": 14,
+            "damage": "3d10x2"
+          }
+        }
+      }
+    }
+  }
+}

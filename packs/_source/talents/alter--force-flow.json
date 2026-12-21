@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT4107f9b6df1",
+  "name": "Force Flow",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Temporary Force Point",
+        "on": "natural1",
+        "rollTarget": "skill.useTheForce",
+        "regains": "forcePoint"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Temporary Force Point",
+        "on": "natural1",
+        "rollTarget": "attack.all",
+        "regains": "forcePoint"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you roll a natural 1 on an attack roll or Use the Force check, gain a temporary Force Point that is lost at the end of the encounter.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5463000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

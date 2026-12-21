@@ -1,0 +1,42 @@
+{
+  "_id": "sagaAb1df3525891",
+  "name": "Pack Hunter",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>When it aids another, the bonus it gives is +4 instead of +2.</p>",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Aid Another: gives +4 instead of +2",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "aid-another"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Pack Hunter",
+      "covers": [
+        "Pack Hunter"
+      ]
+    }
+  }
+}

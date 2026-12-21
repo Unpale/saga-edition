@@ -1,0 +1,186 @@
+{
+  "_id": "sagaPf04a262bcbb",
+  "name": "Inspire",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "lightSide"
+    ],
+    "form": "",
+    "target": "All allies within 6 squares and in line of sight",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Allies gain a +2 Force bonus to Will Defense against mind-affecting and fear effects until the end of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Allies gain a +5 Force bonus to Will Defense against mind-affecting and fear effects until the end of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Allies gain a +10 Force bonus to Will Defense against mind-affecting and fear effects until the end of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Allies are immune to mind-affecting and fear effects until the end of your next turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: when first used, each target also gains 2d6 bonus hit points, which are lost first and vanish at the end of the encounter. Can be maintained each round as a swift action with a new Use the Force check, extending the duration. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep Inspire going.",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 20: Will +2",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+2 Force bonus to Will Defense against mind-affecting and fear effects.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "force",
+            "versusKinds": [
+              "mindAffecting",
+              "fear"
+            ]
+          }
+        ],
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: Will +5",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+5 Force bonus to Will Defense against mind-affecting and fear effects.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "force",
+            "versusKinds": [
+              "mindAffecting",
+              "fear"
+            ]
+          }
+        ],
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: Will +10",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+10 Force bonus to Will Defense against mind-affecting and fear effects.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 10,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "force",
+            "versusKinds": [
+              "mindAffecting",
+              "fear"
+            ]
+          }
+        ],
+        "atResult": 30
+      },
+      {
+        "label": "DC 35: immune",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Immune to mind-affecting and fear effects.",
+        "modifiers": [],
+        "atResult": 35,
+        "immune": [
+          "mindAffecting",
+          "fear"
+        ]
+      },
+      {
+        "label": "Force Point: 2d6 bonus hit points",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Roll 2d6 bonus hit points for each target; damage comes off them first and what is left goes at the end of the encounter.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint"
+      }
+    ],
+    "description": "<p>You steady your allies. Until the end of your next turn they gain a Force bonus to Will Defense against mind-affecting and fear effects, sized by the check; at the highest result they are immune to such effects.</p>",
+    "area": "around",
+    "areaRadius": 6,
+    "areaWho": "allies",
+    "maintain": "swift",
+    "maintainHurt": true,
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 59000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

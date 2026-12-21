@@ -1,0 +1,61 @@
+{
+  "_id": "sagaAb26025bd4a2",
+  "name": "Spiked Skin",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+2 to Reflex Defense against melee attacks. When a melee attack misses it, it may make one attack on the attacker as a reaction, with its spikes as a natural weapon (gore), once a turn for each attacker. For a creature with natural armor.</p>",
+    "requirements": "Natural armor",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "melee"
+        ],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Spike the attacker",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "missed",
+        "triggerWhen": [
+          "melee"
+        ],
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Spiked Skin",
+      "covers": [
+        "Spiked Skin"
+      ]
+    }
+  }
+}

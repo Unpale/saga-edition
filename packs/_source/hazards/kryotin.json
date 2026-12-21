@@ -1,0 +1,63 @@
+{
+  "_id": "sagaHz8a66f02448",
+  "name": "Kryotin",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Ingested",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature swallows the drug.",
+    "attack": 6,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "Moves the target -1 step on the condition track.",
+    "recurs": "minute",
+    "recurrence": "Once a minute for 10 minutes.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 31,
+        "requires": "",
+        "text": "Identifies the drug.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 26,
+        "requires": "",
+        "text": "Recognizes that someone is under its influence.",
+        "ends": false
+      },
+      {
+        "skill": "treatInjury",
+        "dc": 21,
+        "requires": "Medical kit",
+        "text": "Takes 8 hours and removes the persistent condition.",
+        "ends": true
+      }
+    ],
+    "special": "While the persistent condition lasts, condition track penalties to Will Defense are doubled. Each day the victim goes without a dose it moves -1 step at the start of the day; after 10 days without a dose the persistent condition ends.",
+    "description": "<p>An addictive drug that makes the user euphoric and open to suggestion.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

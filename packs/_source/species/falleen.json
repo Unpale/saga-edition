@@ -1,0 +1,126 @@
+{
+  "_id": "sagaS44e28594857",
+  "name": "Falleen",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": -2,
+      "cha": 2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Falleen",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "condition": "Hold Breath: 25 x Constitution score rounds before Endurance checks",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "endurance-hold-breath"
+      },
+      {
+        "target": "defense.fortitude",
+        "value": 5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "species",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "versusKinds": [
+          "pheromone"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Pheromones",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Pheromones from {source}: -1 step. At -5 steps your attitude becomes Friendly instead of falling unconscious.",
+        "modifiers": [],
+        "action": "standard",
+        "strikeOnHit": true,
+        "strikeAttack": "@level + @abilities.cha.mod",
+        "strikeMissImmune": true,
+        "strikeVersus": "fortitude",
+        "strikeWithin": 1,
+        "strikeKinds": [
+          "pheromone",
+          "poison",
+          "inhaled"
+        ],
+        "strikeNotAttitude": "hostile",
+        "bottomAttitude": "friendly"
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Falleen.</p><p>Hold Breath: can hold its breath for 25 x its Constitution score rounds before Endurance checks are needed. Pheromones: Standard Action special attack against an adjacent creature (bonus = character level + Charisma modifier) against Fortitude Defense; a hit moves the target -1 step on the condition track, and a target reduced to -5 steps becomes Friendly instead of unconscious. A miss makes the target immune for 24 hours. Works as an inhaled poison, once per round per creature, not on Hostile creatures. Pheromone Acclimation: +5 species bonus to Fortitude Defense against other Falleen pheromones.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Falleen"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 225000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

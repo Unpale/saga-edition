@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHz06eb0423f3",
+  "name": "Very Poor Visibility",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A creature or vehicle is in very thick clouds, a young nebula or heavy dust.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "It has total concealment from everyone who is not adjacent, and concealment from those who are.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "totalConcealment"
+    ],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Surroundings so thick that little can be seen in them. It stays on the target until taken off.</p>"
+  }
+}

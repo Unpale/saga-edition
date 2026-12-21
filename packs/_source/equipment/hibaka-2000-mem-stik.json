@@ -1,0 +1,59 @@
+{
+  "_id": "sagaEecceba65555",
+  "name": "HiBaka 2000 Mem-Stik",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Computers and Storage",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 50,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 10,
+        "condition": "Hidden in a blaster pistol's power pack slot",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "stealth-conceal-item"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Fine-sized storage stick for text, images, video and under 1 minute of holo data (no programs). Hidden in a blaster pistol's power pack slot it gets a +10 equipment bonus on Stealth checks to conceal it, but the blaster cannot fire until its power pack is put back.</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 721000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

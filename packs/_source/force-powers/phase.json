@@ -1,0 +1,66 @@
+{
+  "_id": "sagaP788d12a78a5",
+  "name": "Phase",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "Self",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 25,
+        "text": "Phasing speed 2 squares until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Phasing speed 4 squares until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Phasing speed 6 squares until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 40,
+        "text": "Phasing speed 8 squares until the start of your next turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "The phasing speed can never exceed your base speed. Force Point: phasing speed +2 squares. Maintain as a move action each round, moving up to the phasing speed each time. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep it going.",
+    "action": "move",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Lets you move through enemies' spaces, walls, vehicles, large objects and other obstructions until your next turn begins. You must end in a legal, unoccupied space and may move up to the phasing speed as part of activating it.</p>",
+    "maintain": "move",
+    "maintainHurt": true,
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 36000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

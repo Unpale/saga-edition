@@ -1,0 +1,36 @@
+{
+  "_id": "sagaAb04d4f4fb06",
+  "name": "Kybuck Kick",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "action": "standard",
+    "description": "<p>As a standard action it moves its speed, kicks one target at any point of the move, and leaves that target's threatened space without provoking its attack of opportunity.</p>",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Kybuck Kick: during a move of its speed; leaving the target's reach does not provoke",
+        "group": "",
+        "useSkill": "",
+        "weaponNames": [
+          "Kick"
+        ],
+        "action": "standard"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Kybuck"
+      ],
+      "plain": "Kybuck Kick",
+      "covers": [
+        "Kybuck Kick"
+      ]
+    }
+  }
+}

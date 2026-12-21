@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK3e9e6657f6f",
+  "name": "Search Your Feelings",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-search-your-feelings",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You learn whether the action will be favorable or unfavorable for you within the next 10 minutes.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Learn whether a contemplated action will have favorable or unfavorable results for you in the immediate future, 10 minutes or less. The answer ignores long-term consequences; the Gamemaster judges the immediate consequence from what is known of the circumstances.</p>",
+    "common": true,
+    "granted": false,
+    "shortcut": "force"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_id": "sagaF0b5546e3234",
+  "name": "Pistoleer",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Weapon Proficiency (Pistols)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.accurate",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Blaster Pistol"
+        ]
+      },
+      {
+        "target": "weapon.steady",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Heavy Blaster Pistol"
+        ]
+      },
+      {
+        "target": "attack.ranged",
+        "value": 2,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "targetNotAttacked"
+        ],
+        "weaponNames": [
+          "Hold-Out Blaster Pistol"
+        ],
+        "condition": "it has not attacked yet"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With proficient pistols: the Blaster Pistol counts as Accurate, the Heavy Blaster Pistol is not Inaccurate, and a Hold-Out Blaster Pistol gets +2 on attacks against a target that has not yet acted in combat, until that target attacks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 399000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

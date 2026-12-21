@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT63241cec592",
+  "name": "Simple Opportunity",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Warrior",
+    "prerequisites": [],
+    "requirements": "Weapon Proficiency (Simple Weapons)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.opportunity",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "group": "Simple Weapons",
+        "when": [
+          "ranged"
+        ],
+        "unless": [
+          "area",
+          "thrownWeapon"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>You can make attacks of opportunity with a ranged simple weapon against a single target. Not with grenades or other area attack weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5931000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

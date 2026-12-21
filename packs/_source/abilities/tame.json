@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb26f0f79c5c",
+  "name": "Tame",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Its rider has a +5 circumstance bonus on Ride checks.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Ukian Torbull"
+      ],
+      "plain": "Tame",
+      "covers": [
+        "Tame"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_id": "sagaE1f56cf7d629",
+  "name": "Tremor Sensor",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 7,
+    "surgeryCost": 3750,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 400,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Tremor sensor: no penalty to notice a target with concealment or total concealment if it moved on its last turn",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "perception-notice-targets"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cybernetic vibration sensors in the feet. The host takes no penalty on Perception checks to notice a target with concealment or total concealment if that target moved on its last turn.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 888000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

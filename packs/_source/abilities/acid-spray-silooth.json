@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb02f53976d6",
+  "name": "Acid Spray (Silooth)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature damaged by its Acid Spray is left coated in acid.</p>",
+    "defense": "",
+    "onDamage": [
+      "Acid Spray"
+    ],
+    "kinds": [
+      "acid"
+    ],
+    "keywords": [
+      "Acid"
+    ],
+    "effect": "Coated in acid."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Silooth"
+      ],
+      "plain": "Acid Spray",
+      "covers": [
+        "Acid Spray"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT660a866c3e6",
+  "name": "Jar'Kai",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Forms",
+    "prerequisites": [
+      "Lightsaber Defense",
+      "Niman"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 0,
+        "condition": "",
+        "formula": "@active.lightsaberDefense",
+        "state": [
+          "holdingTwoLightsabers"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While wielding two lightsabers, Lightsaber Defense gives twice its normal bonus.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1151000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

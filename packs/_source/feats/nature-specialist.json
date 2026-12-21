@@ -1,0 +1,56 @@
+{
+  "_id": "sagaFb065a533749",
+  "name": "Nature Specialist",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Ithorian",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 2,
+        "condition": "a Force Point rolls d10 in place of d6",
+        "group": "",
+        "useSkill": "",
+        "kind": "forceStep",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point on a Knowledge (Life Sciences) check, the die rises two steps (d6 to d10, d8 to d12).</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 184000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

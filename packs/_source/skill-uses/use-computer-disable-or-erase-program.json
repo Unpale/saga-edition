@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK9c5a7c6ba5e",
+  "name": "Disable or Erase Program",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-disable-or-erase-program",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "10 minutes",
+    "needs": [],
+    "only": "Computer must be Helpful toward you",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The chosen program is disabled or erased.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Disable or erase a program on a computer that is Helpful toward you.</p>",
+    "common": true
+  }
+}

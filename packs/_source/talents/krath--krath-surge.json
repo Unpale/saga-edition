@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTdbfedc80680",
+  "name": "Krath Surge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Krath",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "One die more; a dark side power",
+        "powerFor": [
+          "*"
+        ],
+        "optional": true,
+        "action": "swift",
+        "addsDamage": "1d6",
+        "addsDescriptor": "darkSide",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5480000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

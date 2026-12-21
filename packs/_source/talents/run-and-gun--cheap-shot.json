@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT1c268a36ea6",
+  "name": "Cheap Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Run and Gun",
+    "prerequisites": [
+      "Opportunistic Strike"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Attack of opportunity",
+        "trigger": "foeWithdraws",
+        "triggerNear": 6,
+        "grants": "attack",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, make an attack of opportunity against an opponent that withdraws from a space threatened by an ally within point-blank range.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5458000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

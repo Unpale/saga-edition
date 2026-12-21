@@ -1,0 +1,43 @@
+{
+  "_id": "sagaHzc661d580a7",
+  "name": "Crushing Damage",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial",
+      "Crushing"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature is forced against a solid surface or pinned under something that keeps pressing.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "3d8",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "Each round, until the creature pries itself free.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Getting free takes a Hard Strength check (DC 32), where the device allows one at all. What encloses its target completely needs no attack roll. Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Heavy machinery or walls squeezing whoever is caught between them.</p>"
+  }
+}

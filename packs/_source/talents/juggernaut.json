@@ -1,0 +1,31 @@
+{
+  "_id": "sagaTalJuggernau",
+  "name": "Juggernaut",
+  "type": "talent",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "tree": "Armor Specialist",
+    "prerequisites": [
+      "Armored Defense"
+    ],
+    "grantedSkills": [],
+    "rules": [
+      "juggernaut"
+    ],
+    "description": "<p>Armor you are proficient with does not reduce your speed, or the distance you can move when running.</p><p><em>Speed is applied automatically. Running distance is not tracked.</em></p>",
+    "modifiers": [],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

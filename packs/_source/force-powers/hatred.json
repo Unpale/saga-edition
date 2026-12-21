@@ -1,0 +1,111 @@
+{
+  "_id": "sagaP29b893bdeba",
+  "name": "Hatred",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "All creatures within 6 squares of you",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Each creature that starts its turn within 6 squares of you takes 1d6 Force damage and -1 to all defenses, until the end of your next turn.",
+        "damage": "1d6"
+      },
+      {
+        "dc": 20,
+        "text": "Each creature that starts its turn within 6 squares of you takes 2d6 Force damage and -1 to all defenses, until the end of your next turn.",
+        "damage": "2d6"
+      },
+      {
+        "dc": 25,
+        "text": "Each creature that starts its turn within 6 squares of you takes 3d6 Force damage and -1 to all defenses, until the end of your next turn.",
+        "damage": "3d6"
+      },
+      {
+        "dc": 30,
+        "text": "Each creature that starts its turn within 6 squares of you takes 4d6 Force damage and -1 to all defenses, until the end of your next turn.",
+        "damage": "4d6"
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Affects allies as well as enemies. Force Point: +1d6 Force damage. Can be maintained each round as a swift action with a new Use the Force check, extending the duration. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep Hatred going.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "-1 to all defenses",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Began its turn within 6 squares of {source} (allies too): -1 to all defenses.",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": -1,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "atResult": 15
+      },
+      {
+        "label": "Force Point: +1d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDamage": "1d6"
+      }
+    ],
+    "description": "<p>Your hate radiates outward. Until the end of your next turn, every creature that starts its turn within 6 squares of you takes Force damage set by the check and takes -1 to all its defenses.</p>",
+    "area": "around",
+    "areaRadius": 6,
+    "areaWho": "",
+    "maintain": "swift",
+    "maintainHurt": true,
+    "damageWhen": "turnStart",
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 57000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaF4eea4acc471",
+  "name": "Devastating Bellow",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Ithorian",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "blast.dice",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "Bellow",
+          "Bellow with more dice"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Your Bellow species attack deals 4d6 damage on a hit and half damage on a miss, instead of 3d6.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 183000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

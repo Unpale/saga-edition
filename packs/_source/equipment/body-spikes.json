@@ -1,0 +1,56 @@
+{
+  "_id": "sagaEfe7177aa6f2",
+  "name": "Body Spikes",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Bio-Implants",
+    "implant": "bioImplant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 1400,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Body spikes: an opponent in a grapple with you takes 1d4 piercing and slashing damage at the end of each of your turns while the grapple lasts",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Bio-implant that grows bony spikes from the recipient's body. Any opponent grappling the recipient or grappled by them takes 1d4 piercing and slashing damage automatically at the end of each of the recipient's turns while the grapple continues.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 889000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

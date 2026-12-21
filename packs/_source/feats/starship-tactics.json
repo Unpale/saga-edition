@@ -1,0 +1,58 @@
+{
+  "_id": "sagaF5411d3a08b8",
+  "name": "Starship Tactics",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Vehicular Combat and trained in Pilot (or Gunnery Specialist, limited to [Gunner] maneuvers)",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "Starship Maneuver Suite: 1 + Wisdom modifier (min 1) maneuvers per time taken",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "starshipTactics"
+    ],
+    "description": "<p>Add 1 + your Wisdom modifier (minimum 1) Starship Maneuvers to your suite; repeats allowed. Can be taken more than once. With Gunnery Specialist you can take it without the other prerequisites, but then pick only [Gunner] maneuvers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 267000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

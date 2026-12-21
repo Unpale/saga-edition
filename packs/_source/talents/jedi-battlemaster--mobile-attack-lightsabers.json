@@ -1,0 +1,55 @@
+{
+  "_id": "sagaTb14437f2840",
+  "name": "Mobile Attack (Lightsabers)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Battlemaster",
+    "prerequisites": [
+      "Multiattack Proficiency (Lightsabers)"
+    ],
+    "requirements": "Dual Weapon Mastery I, Weapon Focus (Lightsabers)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "After the full attack",
+        "trigger": "attack",
+        "triggerWhen": [
+          "fullAttack",
+          "twoWeapons",
+          "lightsaber"
+        ],
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Right after a full attack with two lightsabers or both ends of a double-bladed lightsaber, move up to your speed as a free action.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5430000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

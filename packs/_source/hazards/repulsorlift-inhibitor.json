@@ -1,0 +1,46 @@
+{
+  "_id": "sagaHz51ae065aa8",
+  "name": "Repulsorlift Inhibitor",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "An active repulsorlift vehicle passes within 2 squares of the inhibitor; attacks that vehicle.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "3d10 * 2",
+    "damageType": "ion",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Speed is reduced by half.",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Each time such a vehicle passes over, for as long as it has power.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 30,
+        "requires": "",
+        "text": "Notices the buried inhibitor.",
+        "ends": false
+      }
+    ],
+    "special": "Its power source lasts up to 2 months.",
+    "description": "<p>A buried device that disables repulsorlift engines above it.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

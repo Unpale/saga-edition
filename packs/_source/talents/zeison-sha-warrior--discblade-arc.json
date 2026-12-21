@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT35464ea1d47",
+  "name": "Discblade Arc",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Zeison Sha Warrior",
+    "prerequisites": [],
+    "requirements": "Proficient with discblade",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "value": 3,
+        "keep": "second",
+        "max": 1,
+        "shape": "targets",
+        "weaponNames": [
+          "Discblade"
+        ],
+        "action": "fullRound",
+        "confirm": true,
+        "condition": "three targets in point-blank range"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a full-round action, make an area attack with your discblade against three targets within point-blank range, one attack roll against each Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5369000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

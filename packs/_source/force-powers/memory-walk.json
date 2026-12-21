@@ -1,0 +1,86 @@
+{
+  "_id": "sagaPe7074375c8b",
+  "name": "Memory Walk",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide",
+      "mindAffecting"
+    ],
+    "form": "",
+    "target": "One creature with Intelligence 3 or higher within 6 squares and in line of sight",
+    "versus": "will",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "If the check equals or beats the target's Will Defense: 2d6 Force damage and the target loses its swift action on its next turn.",
+        "damage": "2d6"
+      },
+      {
+        "dc": 25,
+        "text": "If the check equals or beats the target's Will Defense: 2d6 Force damage and the target loses its move action on its next turn.",
+        "damage": "2d6"
+      },
+      {
+        "dc": 30,
+        "text": "If the check equals or beats the target's Will Defense: 2d6 Force damage and the target loses its standard action on its next turn.",
+        "damage": "2d6"
+      },
+      {
+        "dc": 35,
+        "text": "If the check equals or beats the target's Will Defense: 2d6 Force damage and the target loses both its standard action and its swift action on its next turn.",
+        "damage": "2d6"
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: +2d6 Force damage. Can be maintained each round as a standard action with a new Use the Force check, extending the duration. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep Memory Walk going.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: +2d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDamage": "2d6"
+      }
+    ],
+    "description": "<p>You force a creature to relive its worst memories. The check must reach DC 20 and also equal or beat the target's Will Defense. The target then takes Force damage and loses part of its next turn; which action it loses depends on the check.</p>",
+    "maintain": "standard",
+    "maintainHurt": true,
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 61000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

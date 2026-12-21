@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE89102511623",
+  "name": "Shipsuit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Life Support",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 200,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": true,
+    "capacity": 24,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 1,
+        "condition": "when resisting extreme temperatures",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Coverall with pockets for up to 24 objects, each Small and 1 kg or less; their total weight counts as half toward your carried weight. +1 equipment bonus to Fortitude Defense against extreme temperatures. Can serve as an emergency envirosuit if paired with separate life support such as a breath mask.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 774000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

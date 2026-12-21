@@ -1,0 +1,37 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="settings">
+  <div class="block-head"><h3>{{localize "SAGA.Settings.title"}}</h3></div>
+  <label class="setting">
+    <input type="checkbox" name="system.noConstitution" {{checked system.noConstitution}}>
+    <span class="setting-text">
+      <strong>{{localize "SAGA.Settings.noCon"}}</strong>
+      <span class="hint">{{localize "SAGA.Settings.noConHint"}}</span>
+    </span>
+  </label>
+  <label class="setting">
+    <input type="checkbox" name="system.cybernetic" {{checked system.cybernetic}}>
+    <span class="setting-text">
+      <strong>{{localize "SAGA.Settings.cybernetic"}}</strong>
+      <span class="hint">{{localize "SAGA.Settings.cyberneticHint"}}</span>
+    </span>
+  </label>
+  <label class="setting">
+    <input type="checkbox" name="system.hasDroidSystems" {{checked system.hasDroidSystems}}>
+    <span class="setting-text">
+      <strong>{{localize "SAGA.Settings.droidSystems"}}</strong>
+      <span class="hint">{{localize "SAGA.Settings.droidSystemsHint"}}</span>
+    </span>
+  </label>
+  {{#each standIns}}
+  <label class="setting">
+    <input type="checkbox" data-action="toggleStandIn" data-skill="{{skill}}" {{checked on}}>
+    <span class="setting-text"><strong>{{text}}</strong></span>
+  </label>
+  {{/each}}
+  <label class="setting text">
+    <span class="setting-text">
+      <strong>{{localize "SAGA.Settings.tradition"}}</strong>
+      <span class="hint">{{localize "SAGA.Settings.traditionHint"}}</span>
+    </span>
+    <input type="text" name="system.forceTradition" value="{{system.forceTradition}}" placeholder="{{localize 'SAGA.Settings.traditionPlaceholder'}}">
+  </label>
+</section>

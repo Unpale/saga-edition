@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAb7b10972e82",
+  "name": "Devour (Sith Wyrm)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its bite hits a Gargantuan or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature.</p>",
+    "defense": "",
+    "onDamage": [
+      "Bite"
+    ],
+    "grabs": "grapple",
+    "trigger": "Its bite hits a creature small enough to swallow.",
+    "special": "With the grapple won, it begins to devour the creature."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Sith Wyrm"
+      ],
+      "plain": "Devour",
+      "covers": [
+        "Devour"
+      ]
+    }
+  }
+}

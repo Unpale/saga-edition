@@ -1,0 +1,280 @@
+{
+  "_id": "sagaVfeffbfb29ad",
+  "name": "Corellian MT Dropship",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 15,
+    "abilities": {
+      "str": {
+        "value": 66
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 300,
+      "max": 300,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 16,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 4
+    },
+    "maxVelocity": "850 km/h",
+    "space": {
+      "character": 12,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 15,
+    "quality": "skilled",
+    "passengers": 50,
+    "cargo": "500 Tons",
+    "consumables": "1 Week",
+    "carriedCraft": "See above",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "600,000 (300,000 Used)",
+    "stations": [
+      {
+        "id": "4bc9410a",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "08275ddc",
+        "role": "gunner",
+        "label": "Laser Cannon, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b0d41143",
+        "role": "gunner",
+        "label": "Concussion Missiles",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "67eb2fd7",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "72c4a61c",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "c94c26d6",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "564e67c0",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "",
+    "escapePods": 9
+  },
+  "prototypeToken": {
+    "name": "Corellian MT Dropship",
+    "actorLink": false,
+    "width": 12,
+    "height": 12,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "2a7555873f1ba0cc",
+      "name": "Laser Cannon, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "08275ddc",
+        "quantity": 1,
+        "battery": 6,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 18000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "26b213991e2ca8fd",
+      "name": "Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "b0d41143",
+        "quantity": 1,
+        "battery": 4,
+        "damage": "9d10",
+        "multiplier": 2,
+        "area": "splash",
+        "areaRadius": 4,
+        "range": "missile",
+        "tractor": false,
+        "guided": true,
+        "damageType": "energy",
+        "ammoType": "Concussion Missiles",
+        "ammoCapacity": 24,
+        "ammoLeft": 24,
+        "emplacementPoints": 5,
+        "costBase": 3500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e250657a46703396",
+      "name": "Starship Shields, SR 50",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "5000 (Base)",
+        "costBase": 5000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 50,
+        "shieldCurrent": 50,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 50. Only for ships of Colossal size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 9400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 15,
+        "reflex": 18,
+        "flatFooted": 16,
+        "fortitude": 38,
+        "threshold": 88,
+        "hp": 300,
+        "initiative": -2,
+        "perception": 6,
+        "pilot": -2,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 50,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannon, Battery": {
+            "attack": 15,
+            "damage": "6d10x2"
+          },
+          "Concussion Missiles": {
+            "attack": 11,
+            "damage": "9d10x2, 4-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

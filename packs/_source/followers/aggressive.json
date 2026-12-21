@@ -1,0 +1,44 @@
+{
+  "_id": "sagaH3d54a4c9c28",
+  "name": "Aggressive",
+  "type": "followerTemplate",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "abilityChoices": [
+      "str",
+      "con"
+    ],
+    "abilityBonus": 2,
+    "ability": "",
+    "baseAttack": "full",
+    "feats": [
+      "Weapon Proficiency (Pistols)"
+    ],
+    "grantedSkills": [
+      "endurance"
+    ],
+    "skillPicks": 0,
+    "only": "",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A follower who goes on the attack: +2 to Strength or Constitution, +2 to Fortitude Defense, proficient with pistols and trained in Endurance. Base attack bonus goes up with every level.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "sagaT1f7618f8232",
+  "name": "Roll Out",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [
+      "Elusive Dogfighter"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "formula": "",
+        "type": "",
+        "vehicleKinds": [],
+        "onlyFor": [
+          "Disengage"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "rollOut"
+    ],
+    "description": "<p>Reroll your Pilot check to disengage from a dogfight and keep the better result. If you still fail, gunners on your vehicle take no attack penalty.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5886000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

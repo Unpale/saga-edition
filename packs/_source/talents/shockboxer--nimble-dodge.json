@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT743a4c29332",
+  "name": "Nimble Dodge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shockboxer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "End adjacent to the attacker",
+        "trigger": "missed",
+        "triggerWhen": [
+          "melee"
+        ],
+        "grants": "move",
+        "grantSquares": "2",
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy misses you with a melee attack, move up to 2 squares as a reaction, ending adjacent to the attacker.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5981000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

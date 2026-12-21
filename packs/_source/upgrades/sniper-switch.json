@@ -1,0 +1,77 @@
+{
+  "_id": "sagaUaee5826698b",
+  "name": "Sniper Switch",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 0,
+    "cost": 500,
+    "costText": "",
+    "availability": "Licensed",
+    "only": "Autofire-only weapons",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Sniper switch: no reduced autofire penalty when braced",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>An autofire-only weapon can also fire single shots. It then no longer counts as autofire-only, so it loses the reduced autofire penalty for being braced. Switching between the two modes is a swift action.</p>",
+    "prefix": "Sniper",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": true,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "single",
+        "how": "set",
+        "value": "yes",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 32000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

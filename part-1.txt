@@ -1,0 +1,430 @@
+## talents/4th-degree-droid--just-a-scratch
+Name: Just a Scratch [4th-Degree Droid] | limited per encounter
+Rule: Once per encounter, as a reaction, reduce damage from one attack against your Reflex Defense by your Fortitude Defense.
+  [0] damageTaken | value 0 | per: item | condition: attack against your Reflex Defense: as a reaction, reduce the damage by your Fortitude Defense
+
+## talents/4th-degree-droid--target-acquisition
+Name: Target Acquisition [4th-Degree Droid] | limited per encounter
+Rule: Once per encounter, as a swift action, mark an enemy in sight. For the encounter you get +1 on attack and damage rolls against it while it stays in sight.
+  [0] attack.all | value 1 (circumstance) | marked | condition: against your acquired target
+  [1] damage.all | value 1 (circumstance) | marked | condition: against your acquired target
+
+## talents/4th-degree-droid--weapons-power-surge
+Name: Weapons Power Surge [4th-Degree Droid] | limited per encounter
+Rule: Once per encounter, as a free action, add 1 or 2 damage dice to a weapon mounted as a tool on your internal power, moving -1 step per die added.
+  [0] damage.all | value 0 | condition: mounted tool weapon: +1 or +2 dice, -1 step per die
+
+## talents/5th-degree-droid--durable
+Name: Durable [5th-Degree Droid]
+Rule: The first time each encounter you would reach the bottom of the condition track, stop at -4 instead. When one attack would move you several steps, spend a Force Point as a reaction to move only -1.
+  [0] damageTaken | value 0 | condition: first time each encounter you would reach the bottom of the condition track, stop at -4; a multi-step drop can become -1 for a Force Point
+
+## talents/5th-degree-droid--environmentally-shielded
+Name: Environmentally Shielded [5th-Degree Droid]
+Rule: +5 equipment bonus to Fortitude Defense against environmental hazards, including atmospheric hazards and acid.
+  [0] defense.fortitude | value 5 (equipment) | condition: against environmental and atmospheric hazards and acid
+
+## talents/5th-degree-droid--heavy-duty-actuators
+Name: Heavy-Duty Actuators [5th-Degree Droid]
+Rule: Add double your Strength bonus to melee and unarmed damage.
+  [0] damage.melee | value 0 + 2 * @abilities.str.mod | condition: double Strength bonus, in place of the normal one
+
+## talents/ambusher--ambush-specialist
+Name: Ambush Specialist [Ambusher]
+Rule: If you are not surprised, the first combat round counts as a surprise round for your surprise-round talents and feats. During the surprise round, as a free action, name a Prime Target: +2 on attacks against it for the encounter.
+  [0] attack.all | value 2 (morale) | marked | condition: against your Prime Target
+
+## talents/assassin--get-some-distance
+Name: Get Some Distance [Assassin] | limited per encounter
+Rule: Once per encounter, as a standard action, make a melee attack and then move up to your speed away from the target without provoking.
+  [0] attack.melee | value 0 | per: item | condition: Get Some Distance: then move your speed away without provoking
+
+## talents/assassin--ruthless
+Name: Ruthless [Assassin] | limited per encounter
+Rule: Once per encounter, when you drop a foe to 0 hit points or to the bottom of the condition track, take an immediate bonus standard action.
+  [0] attack.all | value 0 | per: encounter | condition: once per encounter, dropping a foe to 0 hit points or the bottom of the condition track: take a bonus standard action
+
+## talents/assassin--shift
+Name: Shift [Assassin]
+Rule: As a move action, move 1 square without provoking attacks of opportunity.
+  [0] speed | value 0 | condition: move action: move 1 square without provoking attacks of opportunity
+
+## talents/autonomy--defensive-electronics
+Name: Defensive Electronics [Autonomy]
+Rule: Add your Independent Droid class level to your Will Defense against attempts to reprogram you.
+  [0] defense.will | value 0 + @classLevel | condition: against attempts to reprogram you
+
+## talents/autonomy--ion-resistance-10
+Name: Ion Resistance 10 [Autonomy]
+Rule: You gain damage reduction 10 against ion damage.
+  [0] damageTaken | value 0 | condition: ion damage: damage reduction 10
+
+## talents/autonomy--soft-reset
+Name: Soft Reset [Autonomy]
+Rule: If moved to the bottom of the condition track by anything other than damage beyond your threshold, you move +1 step after 2 rounds disabled.
+  [0] damageTaken | value 0 | condition: moved to the bottom of the condition track other than by damage over your threshold: move +1 step after 2 rounds disabled
+
+## talents/awareness--uncanny-dodge-i
+Name: Uncanny Dodge I [Awareness]
+Rule: You keep your Dexterity bonus to Reflex Defense when flat-footed or attacked by a hidden enemy, though not when immobilized. Applies to a vehicle you pilot.
+  [0] defense.reflex | value 0 | condition: keep your Dexterity bonus when flat-footed or struck by a hidden attacker
+
+## talents/bando-gora-captain--force-fighter
+Name: Force Fighter [Bando Gora Captain]
+Rule: When you spend a Force Point on an attack roll and the attack hits, heal hit points equal to the Force Point result.
+  [0] attack.all | value 0 | condition: spending a Force Point on this attack: if it hits, heal hit points equal to the Force Point result
+
+## talents/bando-gora-captain--resist-enervation
+Name: Resist Enervation [Bando Gora Captain]
+Rule: When an effect would move you down the condition track, spend a Force Point to negate it.
+  [0] damageTaken | value 0 | condition: an effect would move you down the condition track: spend a Force Point to negate it
+
+## talents/bando-gora-captain--victorious-force-mastery
+Name: Victorious Force Mastery [Bando Gora Captain]
+Rule: When an enemy you damaged this encounter drops to 0 hit points, return one spent Force power to your suite as a free action.
+  [0] damage.all | value 0 | condition: an enemy you damaged this encounter drops to 0 hit points: return one spent Force power to your suite as a free action
+
+## talents/baran-do-sage--knowledge-and-defense
+Name: Knowledge and Defense [Baran Do Sage]
+Rule: When you would be denied your Dexterity bonus to Reflex Defense, add your Wisdom bonus instead.
+  [0] defense.reflex | value 0 + max(0, @abilities.wis.mod) | condition: when denied your Dexterity bonus
+
+## talents/baran-do-sage--planetary-attunement
+Name: Planetary Attunement [Baran Do Sage] | SWITCH (its bonuses count only while switched on)
+Rule: On arriving at a new planet, spend 10 minutes and a Force Point. While there, gain +2 Force bonus to all defenses against natural hazards and +1 speed, and can sense the weather 24 hours ahead as a full-round action. Switch this on while it lasts.
+  [0] speed | value 1 (force) | condition: (none)
+  [1] defense.all | value 2 (force) | condition: against the planet's natural hazards
+
+## talents/believer-disciple--believer-intuition
+Name: Believer Intuition [Believer Disciple]
+Rule: As a reaction when an opponent hits you, make a Use the Force check against its attack roll; if you match or beat it, add your Charisma modifier to your Reflex Defense.
+  [1] defense.reflex | value 0 + @abilities.cha.mod | condition: if your Believer Intuition check matches or beats the attack roll
+
+## talents/believer-disciple--hardiness
+Name: Hardiness [Believer Disciple]
+Rule: Spend a Force Point to need one fewer swift action to move +1 step on the condition track.
+  [0] damageTaken | value 0 | condition: recovering on the condition track: spend a Force Point to need one fewer swift action per +1 step
+
+## talents/bothan-spynet--knowledge-is-power
+Name: Knowledge is Power [Bothan SpyNet]
+Rule: As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you threaten a critical on 19-20 against it for the encounter, or widen another extended range by 1. Only a natural 20 auto-hits.
+  [1] attack.all | value 0 | marked | condition: against your Knowledge is Power target: critical range +1 (19-20); only natural 20 auto-hits
+
+## talents/bothan-spynet--knowledge-is-strength
+Name: Knowledge is Strength [Bothan SpyNet]
+Rule: As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you gain +2 morale bonus on attack rolls against it for the encounter.
+  [1] attack.all | value 2 (morale) | marked | condition: against your Knowledge is Strength target
+
+## talents/bounty-hunter--familiar-enemies
+Name: Familiar Enemies [Bounty Hunter]
+Rule: Your Familiar Foe bonus can apply against a second enemy. One full-round action observes both if you see them in the same round; otherwise each needs its own full-round action.
+  [0] attack.all | value 0 | condition: Familiar Foe bonus can cover a second observed enemy
+
+## talents/bounty-hunter--familiar-situation
+Name: Familiar Situation [Bounty Hunter]
+Rule: Your Familiar Foe bonus also applies to Fortitude and Will Defense against attacks and actions by your Familiar Foe target.
+  [0] defense.fortitude | value 0 | condition: add your Familiar Foe bonus against your Familiar Foe target
+  [1] defense.will | value 0 | condition: add your Familiar Foe bonus against your Familiar Foe target
+
+## talents/bounty-hunter--hunters-target
+Name: Hunter's Target [Bounty Hunter] | limited per encounter
+Rule: Once per encounter, as a free action, designate an opponent. For the rest of the encounter your successful attacks against it deal extra damage equal to your class level.
+  [0] damage.all | value 0 + @classLevel | marked | condition: against your Hunter's Target
+
+## talents/bounty-hunter--quick-cuffs
+Name: Quick Cuffs [Bounty Hunter]
+Rule: After a successful Grab, as a swift action, cuff one of the target's arms to yours or to an adjacent object with binders in hand. No improvised restraints. Both of you take -2 on attacks and Reflex Defense while bound.
+  [0] attack.melee | value 0 | condition: after a successful Grab, cuff the target as a swift action
+
+## talents/brawler--crowd-control
+Name: Crowd Control [Brawler]
+Rule: You can grab two adjacent creatures at once.
+  [0] attack.melee | value 0 | condition: grab two adjacent creatures at once
+
+## talents/brawler--devastating-melee-smash
+Name: Devastating Melee Smash [Brawler] | limited per encounter
+Rule: Once per encounter, declare it before a melee attack roll: on a hit, add half your level to damage instead of the +1 from Melee Smash. Does not stack with Powerful Charge damage.
+  [0] damage.melee | value 0 + @halfLevel | per: item | condition: Devastating Melee Smash, instead of the Melee Smash +1
+
+## talents/brawler--disarm-and-engage
+Name: Disarm and Engage [Brawler]
+Rule: After a successful disarm, make an immediate attack with the disarmed weapon at -5, plus any nonproficiency penalty.
+  [0] attack.melee | value 0 | condition: after a disarm, free attack with the taken weapon at -5
+
+## talents/brawler--entangler
+Name: Entangler [Brawler]
+Rule: Grab attempts take -2 instead of -5. A grabbed target takes -5 on attacks instead of -2, even with natural and light weapons.
+  [0] attack.melee | value 0 | condition: grab at -2 instead of -5
+
+## talents/brawler--experienced-brawler
+Name: Experienced Brawler [Brawler] | limited per encounter
+Rule: Once per encounter each, as a standard action, make one melee attack and then, until your next turn, as a reaction: gain +5 Reflex Defense against one attack, gain +5 Fortitude or Will Defense against one attack, or move up to 2 squares without provoking.
+  [0] attack.melee | value 0 | condition: Experienced Brawler: one melee attack, then use the chosen option
+
+## talents/brawler--grabber
+Name: Grabber [Brawler]
+Rule: You take no -5 penalty when you use the Grab action.
+  [0] attack.melee | value 0 | condition: no -5 penalty when you grab
+
+## talents/brawler--man-down
+Name: Man Down [Brawler]
+Rule: When an ally within 6 squares drops to 0 hit points, you may move up to your speed toward it as a reaction without provoking attacks of opportunity.
+  [0] speed | value 0 | condition: ally within 6 squares drops to 0 hit points: move up to your speed toward it as a reaction without provoking
+
+## talents/brawler--pick-a-fight
+Name: Pick a Fight [Brawler]
+Rule: During the surprise round, you and allies within 6 squares gain +1 morale bonus on attack rolls. For the rest of the encounter you keep it against any target your side damaged in the surprise round.
+  [0] attack.all | value 1 (morale) | condition: during the surprise round, and against targets your side damaged in it
+
+## talents/brawler--reverse-strength
+Name: Reverse Strength [Brawler]
+Rule: A successful grapple deals damage equal to the opponent's Strength modifier (minimum 1).
+  [0] attack.melee | value 0 | condition: a successful grapple deals the opponent's Strength modifier in damage (min 1)
+
+## talents/brawler--stunning-strike
+Name: Stunning Strike [Brawler]
+Rule: When your melee damage equals or exceeds the target's damage threshold, it moves an extra step down the condition track.
+  [0] damage.melee | value 0 | condition: if damage meets the target's damage threshold, it moves an extra -1 step
+
+## talents/brawler--unrelenting-assault
+Name: Unrelenting Assault [Brawler]
+Rule: When a melee attack misses or is negated, the target still takes damage equal to your Strength bonus (minimum 1), or twice that with a two-handed weapon.
+  [0] damage.melee | value 0 + max(1, @abilities.str.mod) | condition: on a miss or negated attack, the target still takes this (double if two-handed)
+
+## talents/brigand--easy-prey
+Name: Easy Prey [Brigand]
+Rule: When a standard action attack hits, you can halve its damage; the target is then denied its Dexterity bonus to Reflex against your attacks until the end of your next turn.
+  [0] damage.all | value 0 | condition: standard action hit: halve damage to deny the target its Dexterity bonus against you until your next turn ends
+
+## talents/brigand--quick-strike
+Name: Quick Strike [Brigand]
+Rule: In the first round of combat, when you damage an enemy that has not yet acted, make an immediate free attack against another target within 6 squares of it.
+  [0] attack.all | value 0 | condition: first round: after damaging an enemy that has not acted, free attack on another target within 6 squares of it
+
+## talents/camouflage--extended-ambush
+Name: Extended Ambush [Camouflage]
+Rule: In a surprise round, when you make a ranged attack against a surprised target, you can Aim at it as a free action.
+  [0] attack.ranged | value 0 | condition: surprise round against a surprised target: Aim as a free action
+
+## talents/carbineer--blowback
+Name: Blowback [Carbineer]
+Rule: When a rifle attack deals damage above the target's damage threshold, you may push the target 1 square away from you.
+  [0] damage.ranged | value 0 | weapon group: Rifles | condition: damage above the target's damage threshold: may push it 1 square away
+
+## talents/carbineer--close-contact
+Name: Close Contact [Carbineer]
+Rule: Point-blank range of rifles and carbines you use extends 5 squares further; short range starts later but ends at the same distance. Can be taken twice, for up to 10 squares.
+  [0] attack.ranged | value 0 | weapon group: Rifles | condition: point-blank range extends 5 squares per time taken (max 10)
+
+## talents/carbineer--old-faithful
+Name: Old Faithful [Carbineer]
+Rule: Your Gunslinger Trusty Sidearm class feature also works with any rifle or carbine you use.
+  [0] attack.ranged | value 0 | weapon group: Rifles | condition: your Trusty Sidearm class feature also applies
+
+## talents/carbineer--rifle-master
+Name: Rifle Master [Carbineer]
+Rule: All rifles count as accurate weapons for you, so you take no penalty at short range.
+  [0] attack.ranged | value 0 | weapon group: Rifles | condition: no penalty at short range (accurate)
+
+## talents/commando--out-of-harms-way
+Name: Out of Harm's Way [Commando]
+Rule: When you use Harm's Way, as a reaction you can move into the protected ally's square and move it to any legal square adjacent to you. This movement does not provoke attacks of opportunity.
+  [0] speed | value 0 | condition: using Harm's Way: as a reaction move into the protected ally's square without provoking
+
+## talents/control--telekinetic-stability
+Name: Telekinetic Stability [Control]
+Rule: When an attack or effect would move you against your will, spend a Force Point to negate the movement.
+  [0] speed | value 0 | condition: moved against your will: spend a Force Point to negate the movement
+
+## talents/corporate-power--willful-resolve
+Name: Willful Resolve [Corporate Power] | limited per encounter
+Rule: Once per encounter, negate one attack roll or skill check made against your Will Defense.
+  [0] defense.will | value 0 | per: encounter | condition: once per encounter: negate one attack roll or skill check made against your Will Defense
+
+## talents/dark-side--consumed-by-darkness
+Name: Consumed by Darkness [Dark Side] | SWITCH (its bonuses count only while switched on)
+Rule: As a swift action, take -5 to Will Defense to gain a +2 Force bonus on attack rolls until the start of your next turn. Switch this on while it lasts.
+  [0] attack.all | value 2 (force) | condition: (none)
+  [1] defense.will | value -5 | condition: (none)
+
+## talents/dark-side--dark-presence
+Name: Dark Presence [Dark Side] | SWITCH (its bonuses count only while switched on)
+Rule: As a standard action, you and allies within 6 squares gain +1 to all defenses until the encounter ends. Switch this on while it lasts.
+  [0] defense.all | value 1 (force) | condition: (none)
+
+## talents/dark-side--dark-preservation
+Name: Dark Preservation [Dark Side]
+Rule: When an effect would move you down the condition track, spend a Force Point and raise your Dark Side Score by 1 to negate it.
+  [0] damageTaken | value 0 | condition: would move down the condition track: spend a Force Point and gain 1 Dark Side Score to negate it
+
+## talents/dark-side--power-of-the-dark-side
+Name: Power of the Dark Side [Dark Side]
+Rule: When you spend a Force Point on an attack roll, you may roll one extra die and take the best. Doing so raises your Dark Side Score by 1.
+  [0] attack.all | value 0 | condition: spending a Force Point on this attack: you may roll one extra die and keep the best, raising your Dark Side Score by 1
+
+## talents/dark-side--revenge
+Name: Revenge [Dark Side] | SWITCH (its bonuses count only while switched on)
+Rule: When an ally of your level or higher falls within your sight, gain +2 on attack and damage rolls until the encounter ends. Switch this on when it happens.
+  [0] attack.all | value 2 (force) | condition: (none)
+  [1] damage.all | value 2 (force) | condition: (none)
+
+## talents/dark-side-devotee--dark-side-talisman
+Name: Dark Side Talisman [Dark Side Devotee]
+Rule: Spend a Force Point and a full-round action to make a talisman. While you carry it, gain +2 Force bonus to one chosen defense against [Light Side] powers. One active at a time; if destroyed, wait 24 hours to make another.
+  [0] defense.@chosen | value 2 (force) | condition: chosen defense, against [light side] force powers
+
+## talents/dark-side-devotee--greater-dark-side-talisman
+Name: Greater Dark Side Talisman [Dark Side Devotee]
+Rule: Spend a Force Point and a full-round action to make a talisman. While you carry it, gain +2 Force bonus to all defenses against [Light Side] powers. Only one dark side talisman of either kind at a time; if destroyed, wait 24 hours.
+  [0] defense.all | value 2 (force) | condition: against [light side] force powers
+
+## talents/disciple-of-twilight--shadow-armor
+Name: Shadow Armor [Disciple of Twilight] | SWITCH (its bonuses count only while switched on)
+Rule: As a swift action, gain +1 Force bonus to Reflex Defense until the start of your next turn. Can be taken more than once; each time adds +1, to a maximum of +4. Switch this on while it lasts.
+  [0] defense.reflex | value 1 (force) | condition: (none)
+
+## talents/disgrace--two-faced
+Name: Two-Faced [Disgrace] | limited per encounter
+Rule: Once per encounter each, as a standard action, make one attack: then attack the target as a reaction if it attacks you before your next turn; or the target can make only attacks of opportunity against you until your next turn; or against a target that has not attacked you since your last turn, +2 attack and damage.
+  [0] attack.all | value 2 | condition: Tricky Target: target has not attacked you since your last turn
+  [1] damage.all | value 2 | condition: Tricky Target: target has not attacked you since your last turn
+
+## talents/disgrace--unreadable
+Name: Unreadable [Disgrace]
+Rule: +5 Will Defense against skill checks to read your emotions or change your attitude. A target you feint is flat-footed against your attacks until the end of your next turn.
+  [0] defense.will | value 5 | condition: against checks to read your emotions or change your attitude
+
+## talents/duelist--force-fortification
+Name: Force Fortification [Duelist]
+Rule: As a reaction, spend a Force Point to turn a critical hit against you into a normal hit, even if you already spent a Force Point this round.
+  [0] damageTaken | value 0 | condition: critical hit against you: spend a Force Point as a reaction to take normal damage instead
+
+## talents/elite-droid--scripted-routines
+Name: Scripted Routines [Elite Droid] | limited per encounter
+Rule: Once per encounter each: use an attack-modifying feat or talent one action faster; apply Independent Spirit a second time; or in combat add half your class level to one trained skill check taking a standard action or less.
+  [0] attack.all | value 0 | per: item | condition: Attack Script: an attack-modifying feat or talent takes one action less
+
+## talents/elite-droid--ultra-resilient
+Name: Ultra Resilient [Elite Droid] | limited per encounter
+Rule: Once per encounter, as a reaction, raise your damage threshold by your Independent Droid level.
+  [0] threshold | value 0 + @classLevel | per: encounter | condition: once per encounter, as a reaction
+
+## talents/ember-of-vahl--initiate-of-vahl
+Name: Initiate of Vahl [Ember of Vahl]
+Rule: You take half damage from fire attacks, and none if a fire area attack misses you.
+  [0] damageTaken | value 0 | condition: fire damage: half damage, none if a fire area attack misses you
+
+## talents/ember-of-vahl--vahls-brand
+Name: Vahl's Brand [Ember of Vahl]
+Rule: Extra damage you deal with an empowered weapon counts as fire damage.
+  [0] damage.all | value 0 | condition: extra damage from an empowered weapon is fire damage
+
+## talents/espionage--keep-together
+Name: Keep Together [Espionage]
+Rule: When a melee or ranged attack hits or misses you, move up to your speed as a reaction without provoking, ending adjacent to an ally.
+  [0] speed | value 0 | condition: hit or missed by an attack: move up to your speed as a reaction without provoking, ending adjacent to an ally
+
+## talents/espionage--prudent-escape
+Name: Prudent Escape [Espionage]
+Rule: When you drop a target to 0 hit points or knock it out, you and two allies in sight within 6 squares may move up to speed as a reaction without provoking.
+  [0] speed | value 0 | condition: after dropping or knocking out a target: move up to your speed as a reaction without provoking
+
+## talents/espionage--sizing-up
+Name: Sizing Up [Espionage] | limited per encounter
+Rule: Once per encounter, make a Perception check against the Will Defense of a target in sight within 6 squares. On a success gain +2 on skill checks and attacks against it for the encounter.
+  [1] attack.all | value 2 (insight) | marked | condition: against your Sizing Up target
+
+## talents/felucian-shaman--infuse-weapon
+Name: Infuse Weapon [Felucian Shaman]
+Rule: As a full-round action, spend a Force Point to infuse an unpowered melee weapon: its damage reduction doubles and lightsabers do not ignore it. When you spend a Force Point on its attack roll, add twice the Force Point roll to damage on a hit.
+  [0] damage.melee | value 0 | condition: infused weapon: when a Force Point boosts the attack, add 2x the Force Point roll to damage
+
+## talents/fencing--demoralizing-defense
+Name: Demoralizing Defense [Fencing]
+Rule: As a reaction after hitting an enemy in melee, it takes only half damage but takes -5 on attacks against you until the end of your next turn. Once per target per round. Mind-affecting.
+  [0] damage.melee | value 0 | condition: Demoralizing Defense: half damage; target takes -5 on attacks against you
+
+## talents/fencing--personal-affront
+Name: Personal Affront [Fencing] | limited per encounter
+Rule: Once per encounter, as a reaction, make a melee attack against an adjacent enemy that just damaged you.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter, damaged by an adjacent enemy: make a melee attack against it as a reaction
+
+## talents/fencing--transposing-strike
+Name: Transposing Strike [Fencing]
+Rule: When you hit with a melee attack, you can deal half damage to swap places with the target, if it is no more than one size larger. This movement does not provoke attacks of opportunity.
+  [0] damage.melee | value 0 | condition: Transposing Strike: half damage to swap places with the target
+
+## talents/force-adept--fortified-body
+Name: Fortified Body [Force Adept]
+Rule: You are immune to disease, poison and radiation.
+  [0] defense.fortitude | value 0 | condition: immune to disease, poison and radiation
+
+## talents/force-hunter--force-blank
+Name: Force Blank [Force Hunter]
+Rule: Others take -10 on attempts to detect you with the Sense Surroundings use of Use the Force.
+  [0] defense.will | value 0 | condition: Sense Surroundings checks to detect you take -10
+
+## talents/force-hunter--strong-willed
+Name: Strong-Willed [Force Hunter]
+Rule: Add your class level to your Will Defense against Use the Force checks.
+  [0] defense.will | value 0 + @classLevel | condition: against Use the Force checks
+
+## talents/force-hunter--telekinetic-resistance
+Name: Telekinetic Resistance [Force Hunter]
+Rule: When a Force power moves you, you move only half the distance.
+  [0] speed | value 0 | condition: moved by a Force power: you move only half the distance
+
+## talents/force-item--attune-weapon
+Name: Attune Weapon [Force Item] | SWITCH (its bonuses count only while switched on)
+Rule: Spend a Force Point and a full-round action to attune a melee weapon. You gain +1 on attack rolls while wielding it. Switch this on while you wield the attuned weapon.
+  [0] attack.melee | value 1 (force) | condition: (none)
+
+## talents/force-item--force-talisman
+Name: Force Talisman [Force Item] | SWITCH (its bonuses count only while switched on)
+Rule: Spend a Force Point and a full-round action to make a talisman. While you carry it you gain +1 to one defense of your choice. One at a time; if destroyed you must wait 24 hours. Switch this on while you carry it.
+  [0] defense.@chosen | value 1 (force) | condition: (none)
+
+## talents/force-item--greater-force-talisman
+Name: Greater Force Talisman [Force Item] | SWITCH (its bonuses count only while switched on)
+Rule: As Force Talisman, but the +1 applies to all three defenses. It does not stack with a Force Talisman. Switch this on while you carry it.
+  [0] defense.all | value 1 (force) | condition: (none)
+
+## talents/fortune--avert-disaster
+Name: Avert Disaster [Fortune] | limited per encounter
+Rule: Once per encounter, turn a critical hit against you into a normal hit.
+  [0] damageTaken | value 0 | per: encounter | condition: critical hit against you: once per encounter, make it a normal hit
+
+## talents/fortune--lucky-stop
+Name: Lucky Stop [Fortune] | limited per encounter
+Rule: Once per encounter, as a reaction, negate the damage of one attack that would reduce you to 0 hit points.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter, as a reaction: negate the damage of an attack that would reduce you to 0 hit points
+
+## talents/fortune--uncanny-luck
+Name: Uncanny Luck [Fortune] | limited per encounter
+Rule: Once per encounter, treat one d20 roll of 16 or higher as a natural 20.
+  [1] attack.all | value 0 | per: encounter | condition: once per encounter: treat a d20 roll of 16 or higher as a natural 20
+
+## talents/fortune--unlikely-shot
+Name: Unlikely Shot [Fortune] | limited per encounter
+Rule: Once per encounter, reroll the damage of one attack and keep the better result.
+  [0] damage.all | value 0 | kind: reroll | per: encounter | condition: once per encounter: may reroll and keep the better result
+
+## talents/fringer--flee
+Name: Flee [Fringer] | SWITCH (its bonuses count only while switched on)
+Rule: As a standard action, choose one opponent and move up to your speed away from it without provoking from that opponent. Your speed also increases by 2 until the end of your next turn. Switch this on while it lasts.
+  [0] speed | value 2 | condition: (none)
+
+## talents/fringer--surge
+Name: Surge [Fringer] | limited per encounter
+Rule: Once per encounter, move up to your speed as a swift action.
+  [0] speed | value 0 | per: encounter | condition: once per encounter: move up to your speed as a swift action
+
+## talents/gand-findsman--findsman-ceremonies
+Name: Findsman Ceremonies [Gand Findsman] | limited per day
+Rule: Once per day, a 10-minute ritual lets you spend Force Points. That day, reroll Perception, Stealth, Farseeing Use the Force checks or attack rolls once per point spent, keeping the second result. Unused rerolls return as Force Points.
+  [2] attack.all | value 0 | kind: reroll | per: item | condition: per point spent in the ritual: may reroll; the second result stands
+
+## talents/gand-findsman--temporal-awareness
+Name: Temporal Awareness [Gand Findsman] | limited per encounter
+Rule: Once per encounter, as a reaction to an enemy's attack, move up to your speed.
+  [0] speed | value 0 | per: encounter | condition: once per encounter, as a reaction to an enemy's attack: move up to your speed

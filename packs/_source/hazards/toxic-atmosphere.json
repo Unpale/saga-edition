@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz0375dee0a0",
+  "name": "Toxic Atmosphere",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [
+      "Atmosphere",
+      "Contact",
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A creature starts its turn in the atmosphere.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the atmosphere.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 17,
+        "requires": "",
+        "text": "Recognizes the toxic atmosphere.",
+        "ends": false
+      }
+    ],
+    "special": "Creatures with suitable protection, such as a sealed space suit, are unaffected.",
+    "description": "<p>Air full of chemicals that harm most living things.</p>",
+    "kinds": [
+      "atmosphere",
+      "contact",
+      "poison",
+      "inhaled"
+    ],
+    "grade": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_id": "sagaTa9ce7a7cb51",
+  "name": "Lightsaber Form Savant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Regain a spent lightsaber form power",
+        "applies": "self",
+        "duration": "manual",
+        "regains": "power"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter as a swift action, return one spent [Lightsaber Form] power to your suite without a Force Point. Can be taken more than once for extra uses per encounter.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5259000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

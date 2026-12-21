@@ -1,0 +1,47 @@
+{
+  "_id": "sagaTf8468b63f4a",
+  "name": "Heightened Awareness",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sense",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "formula": "@abilities.cha.mod",
+        "keep": "second",
+        "max": 1,
+        "confirm": true,
+        "costsForce": true,
+        "condition": "for a Force Point"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point to add your Charisma bonus to a Perception check. Can be taken more than once; add the bonus once more each time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5099000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

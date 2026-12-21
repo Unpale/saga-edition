@@ -1,0 +1,39 @@
+{
+  "_id": "sagaHz73253ddcb4",
+  "name": "Korfaise",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Artificial",
+      "Atmosphere"
+    ],
+    "environment": "Space",
+    "trigger": "A creature is exposed to the gas.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "2d10",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "Speed is reduced by 1 square.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays exposed.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Speed returns to normal after the creature spends at least 1 round out of the gas.",
+    "description": "<p>A coolant gas that fills an area quickly and harms those who breathe it.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

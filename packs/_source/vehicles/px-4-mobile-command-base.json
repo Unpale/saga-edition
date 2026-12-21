@@ -1,0 +1,181 @@
+{
+  "_id": "sagaVc3a71155bc5",
+  "name": "PX-4 Mobile Command Base",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "tracked",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 45
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 270,
+      "max": 270,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 10,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "200 km/h",
+    "space": {
+      "character": 8,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 7,
+    "cargo": "1 Ton",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale (Estimated 300,000)",
+    "stations": [
+      {
+        "id": "88609ed7",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "8a1ec7e9",
+        "role": "gunner",
+        "label": "Heavy Laser Cannon",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "a40bf64a",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "PX-4 Mobile Command Base",
+    "actorLink": false,
+    "width": 8,
+    "height": 8,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "bbed97b7419bba3d",
+      "name": "Heavy Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "6000",
+        "costBase": 4000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Military",
+        "station": "8a1ec7e9",
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 2,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 30000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 8,
+        "reflex": 15,
+        "flatFooted": 15,
+        "fortitude": 27,
+        "threshold": 47,
+        "hp": 270,
+        "initiative": 1,
+        "perception": 6,
+        "pilot": 1,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 39,
+        "baseAttack": 2,
+        "weapons": {
+          "Heavy Laser Cannon": {
+            "attack": 5,
+            "damage": "4d10x2, 2-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

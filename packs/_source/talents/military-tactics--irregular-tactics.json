@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT6d21a1038b0",
+  "name": "Irregular Tactics",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [
+      "Share Talent"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "knowledge-irregular-tactics"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After using Share Talent, make a Knowledge (Tactics) check as a free action. Its result replaces the DC of Military Tactics talents using Knowledge (Tactics) used against you or your allies.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "knowledge-irregular-tactics"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5902000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

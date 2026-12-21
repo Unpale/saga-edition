@@ -1,0 +1,66 @@
+{
+  "_id": "sagaKaa87fdb9e48",
+  "name": "Ignore Hunger",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-ignore-hunger",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "each day without food",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each day after the first check",
+        "value": 2,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You move -1 persistent step on the condition track, removed only by eating a nutritious meal.",
+    "tiers": [],
+    "description": "<p>You can go without food for a number of days equal to your Constitution modifier (minimum 1). After that you must check each day, the DC rising by 2 each day after the first.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+/**
+ * Ground and ways of moving over it, on what Foundry itself has for them:
+ *   - withdrawing is a kind of movement a token can be set to, at half speed, that provokes nothing;
+ *   - being pushed is Foundry's own "displace": no movement of the creature's, so it costs and provokes nothing;
+ *   - difficult ground is a region with Foundry's movement cost, placed for as long as it lasts; whoever is sure-footed pays
+ *     nothing more for it;
+ *   - a line is placed with Foundry's region tool (the mouse wheel turns it).
+ */
+import { relay, onRelay } from "./relay.mjs";
+
+const ID = "saga-edition";
+const G = (key, data) => data ? game.i18n.format(`SAGA.Ground.${key}`, data) : game.i18n.localize(`SAGA.Ground.${key}`);
+
+/** Called at init: the kinds of movement, and what ground costs whom. */
+export function configureGround() {
+  const actions = CONFIG.Token.movement.actions;
+  actions.sagaWithdraw = { label: "SAGA.Ground.withdraw", icon: "fa-solid fa-person-walking-arrow-right", img: "icons/svg/walk.svg", order: 0.5, speedMultiplier: 0.5, terrainAction: "walk", costMultiplier: 2 };
+  actions.sagaWithdraw.getCostFunction = token => ((token?.actor?.system?.modifiers?.totals?.["withdraw.full"] > 0) || (token?.actor?.system?.rules?.has?.("slipsAway") && token.parent?.tokens?.some(t => t.actor?.effects?.some(e => (e.flags?.[ID]?.mark === "Dodge") && (e.flags[ID].fromActor === token.actor.uuid))))) ? cost => cost : (() => { const speed = token?.actor?.system?.movement?.total || 6, more = token?.actor?.system?.modifiers?.totals?.["withdraw.more"] ?? 0, n = Math.min(speed, Math.floor(speed / 2) + more); return cost => cost * speed / Math.max(1, n); })();
+  // Climbing, swimming and the like, for one with a speed of that kind: a square costs as much of its speed as a square of that speed is.
+  for ( const mode of ["climb", "swim", "burrow", "fly"] ) {
+    const a = actions[mode], usual = a?.getCostFunction;
+    if ( a ) a.getCostFunction = (token, options) => {
+      const m = token?.actor?.system?.movement, own = m?.modes?.[mode];
+      if ( !own ) return usual ? usual(token, options) : (a.costMultiplier && (a.costMultiplier !== 1)) ? cost => cost * a.costMultiplier : cost => cost;
+      return cost => cost * ((m.total || 6) / own);
+    };
+  }
+  const Base = CONFIG.Token.movement.TerrainData;
+  CONFIG.Token.movement.TerrainData = class SagaTerrain extends Base {
+    /** @override */
+    static getMovementCostFunction(token, options) {
+      const base = super.getMovementCostFunction(token, options);
+      // (Ground that cannot be crossed at all is no easier for the sure-footed.)
+      let usual = token?.actor?.system?.rules?.has?.("surefooted") ? (from, to, distance, segment) => Number.isFinite(segment?.terrain?.difficulty ?? 1) ? distance * Math.min(1, segment?.terrain?.difficulty ?? 1) : Infinity : base;
+      const scene = token?.parent, grid = globalThis.canvas?.grid, at = to => { try { const p = grid.getCenterPoint(to); return { x: p.x, y: p.y, elevation: to.k ?? token.elevation ?? 0 }; } catch { return null; } };
+      // Difficult ground of its own making: as plain ground to it.
+      const own = token?.actor ? (scene?.regions ?? []).filter(r => r.flags?.[ID]?.maker === token.actor.uuid) : [];
+      if ( own.length && grid ) { const was = usual; usual = (from, to, distance, segment) => { const p = at(to); return (p && own.some(r => r.testPoint?.(p))) ? distance : was(from, to, distance, segment); }; }
+      // A move given at a price: each square an enemy threatens or stands in costs so many.
+      const combatant = token?.actor ? game.combat?.getCombatantsByActor?.(token.actor)?.[0] : null, given = combatant?.getFlag?.(ID, "freeMove");
+      if ( (given?.costThreatened > 1) && (given.left > 0) && grid ) {
+        const was = usual;
+        usual = (from, to, distance, segment) => {
+          const p = at(to), sz = scene.grid.size, space = p ? { x: p.x - (sz * (token.width ?? 1) / 2), y: p.y - (sz * (token.height ?? 1) / 2), w: sz * (token.width ?? 1), h: sz * (token.height ?? 1) } : null;
+          const hot = space && (globalThis.SAGA_threateners?.(token, space)?.length || scene.tokens.some(t => (t !== token) && t.actor && (t.disposition !== token.disposition) && (Math.abs(t.x - space.x) < sz * (t.width ?? 1)) && (Math.abs(t.y - space.y) < sz * (t.height ?? 1))));
+          return was(from, to, distance, segment) * (hot ? given.costThreatened : 1);
+        };
+      }
+      return usual;
+    }
+  };
+}
+
+
+/** Whether a movement took a token anywhere. (Foundry tells of a change of size or height as one, too.) */
+export const wentSomewhere = movement => !!movement?.passed?.waypoints?.length && (movement.origin.x !== movement.destination.x || movement.origin.y !== movement.destination.y || movement.passed.waypoints.length > 1);
+
+/** Squares a movement took, difficult ground and all. */
+export function squaresOf(token, movement) {
+  const grid = token.parent.grid, passed = movement?.passed ?? {}, far = Number.isFinite(passed.cost) && (passed.cost > 0) ? passed.cost : (passed.distance ?? 0);
+  return Math.round(far / grid.distance);
+}
+
+/** Every place a token stood in along a movement, where it began included and where it ended left out. */
+export function placesLeft(token, movement) {
+  const g = token.parent.grid.size;
+  return [movement.origin, ...movement.passed.waypoints.slice(0, -1)].map(p => ({ x: p.x, y: p.y, w: (p.width ?? token.width) * g, h: (p.height ?? token.height) * g }));
+}
+
+/** Put a token somewhere without its having moved: pushed, pulled, swapped. */
+export const displace = (uuid, at) => relay("pushToken", { uuid, ...at });
+
+/** Squares round a creature, or within a burst, become difficult (or are cleared) for as long as the fight lasts. */
+export const roughGround = data => relay("roughGround", data);
+
+/**
+ * Place a line on the map: where it starts, and which way it runs.
+ * @param {object} o   { length, width } in squares; token: it starts from its middle
+ * @returns {Promise<object|null>}  { kind: "line", origin, rotation, length, width } in pixels and degrees
+ */
+export async function placeLine({ length, width = 1, token = null, hint = "" }) {
+  const g = canvas.grid.size;
+  if ( hint ) ui.notifications.info(hint);
+  const at = token ? { x: token.x + (token.width * g / 2), y: token.y + (token.height * g / 2) } : { x: 0, y: 0 };
+  // Started from somebody, the line stays with them and turns towards the pointer.
+  const options = { create: false, ...(token ? { allowRotation: false, onMove: ({ shape, preview, position }) => {
+    shape.updateSource({ ...at, rotation: (Math.toDegrees(Math.atan2(position.y - at.y, position.x - at.x)) + 360) % 360 });
+    preview.renderFlags.set({ refreshShapes: true });
+    return false;
+  } } : {}) };
+  const region = await canvas.regions.placeRegion({ name: G("line"), shapes: [{ type: "line", ...at, length: length * g, width: width * g, rotation: 0, gridBased: false }], levels: canvas.level ? [canvas.level.id] : [] }, options);
+  const s = region?.shapes?.[0];
+  if ( !s ) return null;
+  const rotation = s.rotation ?? 0, origin = { x: s.x, y: s.y };
+  return { kind: "line", origin, rotation, length: length * g, width: width * g, radius: length };
+}
+
+export function registerGround() {
+  // The scene's gravity and whether it is a starship's deck, set where the scene is set up.
+  Hooks.on("renderSceneConfig", (app, html) => {
+    const root = (html instanceof HTMLElement) ? html : html?.[0], scene = app.document, L = key => game.i18n.localize(key);
+    if ( !root || root.querySelector(".saga-scene-gravity") ) return;
+    const now = scene.flags?.[ID]?.gravity || "normal", ship = !!scene.flags?.[ID]?.aboardStarship;
+    const box = document.createElement("fieldset");
+    box.className = "saga-scene-gravity";
+    box.innerHTML = `<legend>${L("SAGA.Gravity.title")}</legend>
+      <div class="form-group"><label>${L("SAGA.Gravity.label")}</label><div class="form-fields"><select name="flags.${ID}.gravity">${["normal", "low", "high", "zero"].map(k => `<option value="${k}"${(k === now) ? " selected" : ""}>${L(`SAGA.Gravity.${k}`)}</option>`).join("")}</select></div></div>
+      <div class="form-group"><label>${L("SAGA.Gravity.ship")}</label><div class="form-fields"><input type="checkbox" name="flags.${ID}.aboardStarship"${ship ? " checked" : ""}></div></div>`;
+    (root.querySelector('.tab[data-tab="basics"]') ?? root.querySelector("form") ?? root).append(box);
+  });
+  // Changed, the creatures there are worked out again.
+  Hooks.on("updateScene", (scene, changed) => { if ( foundry.utils.hasProperty(changed, `flags.${ID}`) ) { for ( const t of scene.tokens ) { t.actor?.reset(); if ( t.actor?.sheet?.rendered ) t.actor.sheet.render(); } } });
+  Hooks.on("canvasReady", canvas => { for ( const t of canvas.scene?.tokens ?? [] ) if ( canvas.scene.flags?.[ID]?.gravity ) t.actor?.reset(); });
+  onRelay("pushToken", async ({ uuid, x, y }) => (await fromUuid(uuid))?.update({ x, y, action: "displace" }, { sagaPushed: true, animate: true }));
+  onRelay("roughGround", async ({ scene: id, centre, radius, name, clear = false, maker = "" }) => {
+    const scene = game.scenes.get(id);
+    if ( !scene ) return;
+    if ( clear ) { const gone = scene.regions.filter(r => r.flags?.[ID]?.rough && r.testPoint?.({ ...centre, elevation: 0 })).map(r => r.id); if ( gone.length ) await scene.deleteEmbeddedDocuments("Region", gone); return; }
+    const g = scene.grid.size, half = radius * g, difficulties = Object.fromEntries(Object.entries(CONFIG.Token.movement.actions).filter(([, a]) => (typeof a.deriveTerrainDifficulty !== "function") && (a.terrainAction === undefined)).map(([key]) => [key, ["fly", "blink"].includes(key) ? 1 : 2]));
+    await scene.createEmbeddedDocuments("Region", [{ name, color: "#8a6d3b", visibility: CONST.REGION_VISIBILITY.ALWAYS, shapes: [{ type: "rectangle", x: centre.x - half, y: centre.y - half, width: 2 * half, height: 2 * half, rotation: 0 }],
+      behaviors: [{ name, type: "modifyMovementCost", system: { difficulties } }], flags: { [ID]: { rough: game.combat?.id ?? "loose", maker } } }]);
+  });
+  // What the fight made of the ground is gone with it.
+  Hooks.on("deleteCombat", combat => {
+    if ( !game.users.activeGM?.isSelf ) return;
+    for ( const scene of game.scenes ) { const gone = scene.regions.filter(r => r.flags?.[ID]?.rough === combat.id).map(r => r.id); if ( gone.length ) scene.deleteEmbeddedDocuments("Region", gone); }
+  });
+}

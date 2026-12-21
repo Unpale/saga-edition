@@ -1,0 +1,29 @@
+{
+  "_id": "sagaMv91d4c26c99",
+  "name": "Snap Roll",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 0,
+        "text": "Your Pilot check result becomes your vehicle's Reflex Defense until the start of your next turn; if it is lower than your normal Reflex Defense, you may keep the normal value."
+      }
+    ],
+    "special": "Use as a reaction to an incoming attack, declared before that attack is resolved and damage is rolled; the new Reflex Defense applies to that attack.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>Against an incoming attack, your Pilot check result replaces your vehicle's Reflex Defense until your next turn.</p>",
+    "does": "reflex",
+    "answers": [
+      "vehicle"
+    ],
+    "answersWithin": 0
+  }
+}

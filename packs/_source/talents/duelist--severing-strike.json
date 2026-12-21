@@ -1,0 +1,132 @@
+{
+  "_id": "sagaTbcbc50bc5db",
+  "name": "Severing Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When a lightsaber hit would kill the target, you may instead deal half damage, move it 1 step down the condition track and sever a hand, arm or leg, which is a persistent condition.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Lost part of a limb. Persistent until surgery or a cybernetic prosthesis.",
+        "modifiers": [
+          {
+            "target": "ability.str",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.dex",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.acrobatics",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.climb",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.initiative",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.jump",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.pilot",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.ride",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.stealth",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.swim",
+            "value": -5,
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1119000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,77 @@
+{
+  "_id": "sagaK653fb7767fd",
+  "name": "Recruit Enemy",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-recruit-enemy",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is higher level than you",
+        "value": 5,
+        "to": "dc",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The target takes half damage, moves -1 step on the condition track and fights for you for the encounter.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The target takes half damage, moves -1 step on the condition track and fights for you for the encounter.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Recruited",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Takes half the killing damage instead and fights on your side for the encounter.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

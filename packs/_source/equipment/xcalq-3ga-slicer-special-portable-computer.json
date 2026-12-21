@@ -1,0 +1,58 @@
+{
+  "_id": "sagaEd34670d0ae6",
+  "name": "Xcalq-3GA \"Slicer Special\" Portable Computer",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Computers and Storage",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": 7500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 3,
+        "condition": "when slicing Galactic Alliance systems with this computer (not against added Imperial security); the system counts as friendly or helpful",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Works as a portable computer with Intelligence 14. When slicing Galactic Alliance systems and networks, the target system counts as friendly or helpful and you gain a +3 equipment bonus on Use Computer checks made with it; this does not help against Imperial security layered on top.</p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 725000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

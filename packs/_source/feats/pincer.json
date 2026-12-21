@@ -1,0 +1,46 @@
+{
+  "_id": "sagaF116ec397dc0",
+  "name": "Pincer",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Crush",
+      "Pin"
+    ],
+    "grantsFeats": [],
+    "requirements": "Droid with a Claw or Hand Appendage, Base attack bonus +1",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "action.grapple",
+        "value": 0,
+        "condition": "",
+        "action": "swift"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>After a successful Pin, maintain it beyond 1 round and make further Grapple checks against the pinned enemy as a swift action, applying Crush on each success. Needs a claw or hand appendage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 379000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

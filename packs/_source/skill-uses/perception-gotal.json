@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK7d3d5f687d6",
+  "name": "Energy Reading",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-gotal",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Learn the emotional state of a sentient within 6 squares.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Learn the emotional state of a sentient within 6 squares.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

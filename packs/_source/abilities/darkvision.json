@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAbe759a11207",
+  "name": "Darkvision",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Ignores concealment and total concealment that come from darkness. Without light it sees only in black and white.</p>",
+    "rules": [
+      "darkvision"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Darkvision",
+      "covers": [
+        "Darkvision"
+      ]
+    }
+  }
+}

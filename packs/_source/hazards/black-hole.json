@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHzf53a5f8451",
+  "name": "Black Hole",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 20,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A starship starts its turn inside the gravity well.",
+    "attack": 22,
+    "defense": "fortitude",
+    "damage": "(4d8) * 2",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of the starship's turn while it stays in the gravity well.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "mechanics",
+        "dc": 36,
+        "requires": "",
+        "text": "Holds the ship together; +2 equipment bonus to its Fortitude Defense against the hazard.",
+        "ends": false
+      },
+      {
+        "skill": "pilot",
+        "dc": 36,
+        "requires": "",
+        "text": "Moves the ship 1 square away from the center.",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 31,
+        "requires": "",
+        "text": "Detects it on sensors; +2 circumstance bonus to the crew's Mechanics and Pilot checks against it.",
+        "ends": false
+      }
+    ],
+    "special": "The event horizon has a 10-square radius (starship scale) around the center square. Inside it, missiles and torpedoes do not work and laser weapons take a -20 penalty on attacks.",
+    "description": "<p>A collapsed star whose gravity crushes ships that stray too close.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

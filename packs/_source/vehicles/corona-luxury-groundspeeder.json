@@ -1,0 +1,94 @@
+{
+  "_id": "sagaVdc747e629ed",
+  "name": "Corona Luxury Groundspeeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 38
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 90,
+      "max": 90,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "300 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 6,
+    "cargo": "300 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "70,000 (20,000 Used)",
+    "stations": [
+      {
+        "id": "4aed3906",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Corona Luxury Groundspeeder",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 11000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 4,
+        "reflex": 14,
+        "flatFooted": 11,
+        "fortitude": 24,
+        "threshold": 34,
+        "hp": 90,
+        "initiative": 7,
+        "perception": 6,
+        "pilot": 7,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 26,
+        "baseAttack": 2,
+        "weapons": {}
+      }
+    }
+  }
+}

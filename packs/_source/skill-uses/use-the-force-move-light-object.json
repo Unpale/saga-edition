@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK9ae870b2997",
+  "name": "Move Light Object",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-move-light-object",
+    "trained": true,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat; object of 5 kg or less in line of sight",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Move the object 6 squares (move action)",
+        "dc": 10
+      },
+      {
+        "label": "Hurl it as a projectile (standard action)",
+        "dc": 15
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The object moves up to 6 squares in any direction.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Telekinetically lift an object of up to 5 kg in your line of sight and move it up to 6 squares in any direction. It can also be hurled as a projectile, or used with a readied action to catch a thrown weapon that lands within your reach. Cannot be used on Yuuzhan Vong biotech unless it has been modified with standard technology.</p>",
+    "common": true,
+    "granted": false,
+    "shortcut": "force"
+  }
+}

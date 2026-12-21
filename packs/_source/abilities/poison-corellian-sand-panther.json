@@ -1,0 +1,43 @@
+{
+  "_id": "sagaAbae5a1f354c",
+  "name": "Poison (Corellian Sand Panther)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Claws damage a living creature, the poison attacks at +9 against Fortitude Defense: -1 step on a hit. It attacks again each round until a DC 15 Treat Injury check cures it.</p>",
+    "attack": 9,
+    "defense": "fortitude",
+    "steps": -1,
+    "recurs": "turnStart",
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Claw"
+    ],
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "",
+        "text": "Ends the poison.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Corellian Sand Panther"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

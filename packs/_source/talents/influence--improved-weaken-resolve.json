@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT19e4d9f80ac",
+  "name": "Improved Weaken Resolve",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Influence",
+    "prerequisites": [
+      "Presence",
+      "Weaken Resolve"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>A target fleeing from your Weaken Resolve does not stop when it is wounded.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "minute",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Fleeing from {source} at top speed. Cannot take standard, swift or full-round actions. Does not end when wounded.",
+        "modifiers": [],
+        "action": "fullRound",
+        "blocksActions": [
+          "standard",
+          "swift"
+        ]
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1033000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

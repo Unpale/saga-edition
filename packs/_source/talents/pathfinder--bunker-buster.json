@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT58203e31e01",
+  "name": "Bunker Buster",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Pathfinder",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "beside an object that gives cover from the target",
+        "applies": "self",
+        "duration": "round",
+        "endsOn": "attack",
+        "action": "free",
+        "text": "Aiming takes a move action.",
+        "modifiers": [
+          {
+            "target": "action.aim",
+            "action": "move",
+            "actionTimes": 1
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When adjacent to an object that could give you cover from a target, you can aim at that target as a move action.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5657000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

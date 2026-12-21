@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT71320728eb4",
+  "name": "Improved Jury-Rig",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Improviser",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Jury-rigged",
+        "applies": "target",
+        "duration": "encounter",
+        "action": "standard",
+        "steps": 3,
+        "heal": "1d8",
+        "text": "At the end of the scene or encounter it moves -5 steps and is Disabled again."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Jury-rig as a standard action instead of a full-round action, with no check needed. The device or vehicle moves +3 steps on the condition track instead of +2.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5655000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

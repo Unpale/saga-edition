@@ -1,0 +1,130 @@
+{
+  "_id": "sagaE9db71a4c27c",
+  "name": "BioTech Borg Construct AJ-6",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 14,
+    "surgeryCost": 70000,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 80000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgeBureaucracy",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgePhysicalSciences",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgeSocialSciences",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance"
+      },
+      {
+        "target": "skill.persuasion",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Borg construct: issue routine commands as a swift action (free action with Gimmick); links to computers within 10 m",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-computer-issue-routine-command"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cybernetic computer link (cabled or wireless, 10 m range) with a droid interface and up to four data ports; cannot be self-installed. Grants a +2 circumstance bonus on Use Computer and Knowledge checks (other skills at the GM's discretion) and lets the wearer issue routine commands as a swift action (free action with the Gimmick talent). Drawback: -5 penalty on all Persuasion checks.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 881000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

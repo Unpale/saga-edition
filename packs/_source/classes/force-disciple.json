@@ -1,0 +1,94 @@
+{
+  "_id": "sagaPe53ffc80b89",
+  "name": "Force Disciple",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 3,
+    "fortitude": 3,
+    "will": 6,
+    "forcePoints": 7,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Force Adept"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 12,
+    "minBab": 0,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needFeats": [
+      "Force Sensitivity"
+    ],
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Dark Side Devotee",
+      "Force Adept",
+      "Force Item"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 1,
+    "needPowers": [
+      "Farseeing"
+    ],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 1,
+        "name": "Indomitable",
+        "text": "You are immune to mind-affecting effects."
+      },
+      {
+        "level": 1,
+        "name": "Prophet",
+        "text": "Each time you gain a level in this class you receive two Destiny Points instead of one. Right after gaining the level you may give up the extra point to receive an instantaneous prophetic vision, whose content the GM decides. After the vision you may choose a new Destiny related to it, subject to the GM's approval."
+      },
+      {
+        "level": 1,
+        "name": "Force Talent Access",
+        "text": "Talents gained from this class may be chosen from this class's talent trees or from any Force talent tree, including Force tradition talent trees."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "modifiers": [],
+    "description": "<p>A five-level class for a master of the Force: immune to mind-affecting effects, gaining Force secrets, extra Force Points and extra Destiny Points.</p>",
+    "immune": [
+      "mindAffecting"
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "Prophetic vision",
+        "cost": "destinyPoint",
+        "text": "A vision, for the extra Destiny Point of the level just gained. The GM says what is seen; a new Destiny may follow from it."
+      }
+    ],
+    "moreDestiny": 1,
+    "anyForceTree": true
+  }
+}

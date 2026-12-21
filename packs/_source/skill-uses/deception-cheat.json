@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK09df06daf16",
+  "name": "Cheat",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-cheat",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception of the other gamblers, or the house security DC",
+    "dcs": [
+      {
+        "label": "Common location",
+        "dc": 15
+      },
+      {
+        "label": "Good location",
+        "dc": 25
+      },
+      {
+        "label": "Best locations (or higher)",
+        "dc": 35
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "You are caught cheating.",
+    "tiers": [],
+    "description": "<p>When gambling against other characters you may use a Deception check in place of your Wisdom check; each opponent gets a Perception check and detects the cheating if it equals or exceeds your result. Against the house, your Deception check must beat the location's security DC or you are caught and the house responds as appropriate.</p>",
+    "common": false,
+    "opposedSkill": "perception"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "_id": "sagaT31cba05fe8a",
+  "name": "Forewarn Allies",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Anticipation",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Within 12 squares of {source}.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "attacks of opportunity",
+            "group": "",
+            "useSkill": "",
+            "type": "insight"
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "attacks of opportunity",
+            "group": "",
+            "useSkill": "",
+            "type": "insight"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Allies within 12 squares gain +2 insight on attack and damage rolls for attacks of opportunity.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5960000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

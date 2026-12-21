@@ -1,0 +1,61 @@
+{
+  "_id": "sagaEf8f1b9336fa",
+  "name": "Timer",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 250,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "licensed"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Timer: delay up to 1 hour; on a successful check the explosive ignores the object's DR; each doubling of linked explosives adds +2 dice",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-handle-explosives"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Sets off a placed explosive after a delay of up to one hour. Setting the explosive takes a Mechanics check; on a success it ignores the damage reduction of the object it is attached to. Each doubling of the number of explosives rigged to go off together adds 2 dice of damage.</p><p><em>Size Fine.</em></p>",
+    "stackable": true,
+    "size": "fine",
+    "plural": "Timers"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 762000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

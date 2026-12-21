@@ -1,0 +1,244 @@
+{
+  "_id": "sagaNc0f7d4fff92",
+  "name": "Kybuck",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 2,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 8
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 13
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "clManual": 1,
+    "noConstitution": false,
+    "hp": {
+      "value": 7,
+      "max": 7,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 12,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 1
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "jump": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Beast 2</p>"
+  },
+  "prototypeToken": {
+    "name": "Kybuck",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "e3a3d45fc9cc5429",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 2,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "56a9d6e7ab45a92a",
+      "name": "Skill Focus (Jump)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "jump",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +2 to hit, 1d6+2.</p>"
+      },
+      "_id": "f50bdfe780194d34",
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "name": "Kick",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d4",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +2 to hit, 1d4+2.</p>"
+      },
+      "_id": "c090658cd36d416f",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "165bbc17675888a4",
+      "name": "Kybuck Kick",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "action": "standard",
+        "description": "<p>As a standard action it moves its speed, kicks one target at any point of the move, and leaves that target's threatened space without provoking its attack of opportunity.</p>",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "formula": "",
+            "type": "",
+            "condition": "Kybuck Kick: during a move of its speed; leaving the target's reach does not provoke",
+            "group": "",
+            "useSkill": "",
+            "weaponNames": [
+              "Kick"
+            ],
+            "action": "standard"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 5000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 28900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 1,
+        "hp": 7,
+        "threshold": 9,
+        "reflex": 14,
+        "fortitude": 9,
+        "will": 11,
+        "bab": 1,
+        "initiative": 4,
+        "skills": {
+          "jump": 12
+        }
+      }
+    }
+  }
+}

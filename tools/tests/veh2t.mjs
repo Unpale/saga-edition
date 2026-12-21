@@ -1,0 +1,12 @@
+import { pathToFileURL } from "node:url"; import path from "node:path";
+const sys = process.argv[2];
+globalThis.foundry = { utils: {}, data: { fields: {} }, abstract: {} };
+const v = await import(pathToFileURL(path.join(sys, "module/vehicle.mjs")));
+let bad = 0, n = 0; const eq = (name, got, want) => { n++; if ( JSON.stringify(got) !== JSON.stringify(want) ) { bad++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
+eq("held loses Dex bonus", v.vehicleDefenses({ size: "gargantuan", str: 16, dex: 6, armor: 7, state: { held: true } }).reflex, 12);
+eq("not proficient", v.vehicleAttack({ bab: 8, int: 3, proficient: false }).total, 6);
+eq("astrogation, current data with navicomputer", v.astrogation({}), { dc: 10, mod: 5 });
+eq("no data, no navicomputer, no holonet, rushed", v.astrogation({ data: "none", navicomputer: false, holonet: false, rushed: true }), { dc: 30, mod: -25 });
+eq("mishap: 5% of hit points a point", [v.mishapDamage(120, 10, 7), v.mishapDamage(120, 10, 12), v.mishapDamage(1000, 30, 20)], [18, 0, 500]);
+eq("group: the worst of each", v.groupDefenses([{ reflex: 18, flatFooted: 12, fortitude: 26, threshold: 46 }, { reflex: 21, flatFooted: 11, fortitude: 24, threshold: 44 }]), { reflex: 18, flatFooted: 11, fortitude: 24, threshold: 44 });
+console.log(bad ? `${bad} of ${n} failed` : `vehicles, second pass: ${n} pass`);

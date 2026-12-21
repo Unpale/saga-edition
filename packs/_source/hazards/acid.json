@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHzed84f0285a",
+  "name": "Acid",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Acid",
+      "Contact",
+      "Natural"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature, droid or object touches the acid.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "2d10",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until the acid is washed off or treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 14,
+        "requires": "Medical kit",
+        "text": "Treats the acid burns.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>Corrosive liquid that keeps burning whatever it touches until it is removed.</p>",
+    "kinds": [
+      "acid",
+      "contact"
+    ],
+    "grade": null,
+    "damageType": "acid"
+  }
+}

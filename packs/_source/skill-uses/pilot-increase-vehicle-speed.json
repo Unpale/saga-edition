@@ -1,0 +1,137 @@
+{
+  "_id": "sagaK0138e9ed4e4",
+  "name": "Increase Vehicle Speed",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-increase-vehicle-speed",
+    "trained": true,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Vehicle size: Large",
+        "value": -1,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Huge",
+        "value": -2,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Gargantuan",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Colossal or larger",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "Speed does not increase and the vehicle moves -1 step on the Condition Track.",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Speed +1 square until the start of your next turn."
+      },
+      {
+        "dc": 25,
+        "text": "Speed +2 squares."
+      },
+      {
+        "dc": 30,
+        "text": "Speed +3 squares, and so on for each further 5 points."
+      }
+    ],
+    "description": "<p>Push your vehicle beyond its normal limits. On a success its speed rises by 1 square until the start of your next turn, plus 1 more square for every 5 points by which you beat the DC. You cannot take 10 on this check. The vehicle's size modifier applies.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Vehicle speed raised",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "speed",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [],
+            "formula": "1 + floor(@margin / 5)",
+            "dice": 0,
+            "extraDamage": "",
+            "kind": "",
+            "skillUse": ""
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      },
+      {
+        "label": "Vehicle -1 step",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "_id": "sagaTf37749ebcd0",
+  "name": "Terrify",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infamy",
+    "prerequisites": [
+      "Frighten",
+      "Inspire Fear I",
+      "Inspire Fear II"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "persuasion-terrify"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Terrified: spend a move action moving away from {source} on your next turn, or your Inspire Fear penalty doubles.",
+        "modifiers": [],
+        "action": "move"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a Persuasion check against the Will Defense of a target in sight affected by your Inspire Fear. On a success it must spend a move action moving away from you next turn, or its Inspire Fear penalty doubles until your next turn. Mind-affecting fear.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-terrify"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5799000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

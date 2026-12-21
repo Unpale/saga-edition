@@ -1,0 +1,381 @@
+{
+  "_id": "sagaUedb4c9ddb00",
+  "name": "Massassi General Template (Armor)",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "armor",
+    "shelf": "template",
+    "slots": 0,
+    "cost": 0,
+    "costText": "",
+    "costShare": 10,
+    "costMin": 1000,
+    "availability": "Rare",
+    "only": "",
+    "scratchBuilt": false,
+    "prefix": "Massassi",
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "addMaxDex": 0,
+    "addReflex": 0,
+    "addFortitude": 0,
+    "addSlots": 0,
+    "ammoTimes": 0,
+    "selectiveFire": false,
+    "once": false,
+    "needsRule": "",
+    "fitDc": 0,
+    "fitDaysPer": 0,
+    "failLoses": false,
+    "worthTimes": 1,
+    "alone": "template",
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.climb",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.endurance",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.initiative",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.jump",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.stealth",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "skill.swim",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorLight"
+        ],
+        "ability": "str",
+        "abilityBelow": 13
+      },
+      {
+        "target": "attack.all",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.climb",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.endurance",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.initiative",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.jump",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.stealth",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "skill.swim",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorMedium"
+        ],
+        "ability": "str",
+        "abilityBelow": 15
+      },
+      {
+        "target": "attack.all",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.climb",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.endurance",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.initiative",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.jump",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.stealth",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      },
+      {
+        "target": "skill.swim",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "armorHeavy"
+        ],
+        "ability": "str",
+        "abilityBelow": 17
+      }
+    ],
+    "effects": [
+      {
+        "label": "Critical hit becomes a normal hit",
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "The critical hit just taken counts as a normal hit: the doubled damage is halved back.",
+        "modifiers": [],
+        "nextDamage": "",
+        "uses": "1",
+        "usesPer": "encounter",
+        "trigger": "hurtCrit",
+        "cutTimes": 0.5
+      }
+    ],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "improves": [],
+    "alters": [],
+    "shortcut": "combat",
+    "description": "<p>Once per encounter, as a reaction, the wearer turns a critical hit against them into a normal hit. A wearer whose Strength is under 13 (light armor), 15 (medium) or 17 (heavy) takes the armor check penalty even when proficient.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 324000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

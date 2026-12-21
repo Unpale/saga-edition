@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT03461c62dde",
+  "name": "Improved Manipulating Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "GenoHaradan",
+    "prerequisites": [
+      "Manipulating Strike"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "addTo": "Manipulating Strike",
+        "applies": "target",
+        "duration": "turnEnd",
+        "text": "The user also decides its move action on its next turn, but cannot move it into a hazard."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A successful Manipulating Strike also lets you decide the target's move action next turn. You cannot move it into a hazard.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5853000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

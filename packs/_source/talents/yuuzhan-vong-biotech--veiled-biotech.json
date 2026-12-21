@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT986e5161823",
+  "name": "Veiled Biotech",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Yuuzhan Vong Biotech",
+    "prerequisites": [],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 10,
+        "keep": "second",
+        "max": 1,
+        "condition": "to conceal biotech or bio-implants",
+        "type": "competence"
+      },
+      {
+        "target": "skill.stealth",
+        "value": 10,
+        "keep": "second",
+        "max": 1,
+        "condition": "to conceal biotech or bio-implants",
+        "skillUse": "stealth-conceal-item",
+        "type": "competence"
+      },
+      {
+        "target": "ignore.dex",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "confirm": true,
+        "condition": "a concealed biotech weapon drawn this turn"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>+10 competence bonus on Deception and Stealth checks to conceal biotech or bio-implants. Draw a concealed biotech item as a swift action; if you attack with it this turn, the target loses its Dexterity bonus against that first attack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5579000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

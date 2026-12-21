@@ -1,0 +1,138 @@
+{
+  "_id": "sagaV506f446ffa3",
+  "name": "Storm IV Cloud Car",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 26
+      },
+      "dex": {
+        "value": 20
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 80,
+      "max": 80,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 5,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 6
+    },
+    "maxVelocity": "1,500 km/h",
+    "space": {
+      "character": 4,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "10 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "75,000 (28,000 Used)",
+    "stations": [
+      {
+        "id": "58904f97",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b8be6870",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Storm IV Cloud Car",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "483b889516482a69",
+      "name": "Blaster Cannon, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "b8be6870",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 7500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 35400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 15,
+        "flatFooted": 10,
+        "fortitude": 18,
+        "threshold": 38,
+        "hp": 80,
+        "initiative": 6,
+        "perception": 6,
+        "pilot": 6,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 30,
+        "baseAttack": 2,
+        "weapons": {
+          "Blaster Cannon, Double": {
+            "attack": 3,
+            "damage": "5d10"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,425 @@
+## talents/gladiatorial-combat--brutal-attack
+Name: Brutal Attack [Gladiatorial Combat]
+Rule: Choose a weapon you have Weapon Focus with. When its damage exceeds the target's damage threshold, add one die of damage. Can be taken more than once for different weapons.
+  [0] damage.all | value 0 | weapon group: @chosen | condition: damage exceeds the target's damage threshold: +1 die
+
+## talents/gladiatorial-combat--distracting-attack
+Name: Distracting Attack [Gladiatorial Combat]
+Rule: When you damage a target and your attack roll also meets its Will Defense, it takes -2 to Reflex Defense until the end of your next turn.
+  [0] attack.all | value 0 | condition: if a damaging attack also meets Will Defense, the target takes -2 Reflex Defense
+
+## talents/gladiatorial-combat--unstoppable
+Name: Unstoppable [Gladiatorial Combat] | limited per encounter
+Rule: Once per encounter, when an attack would move you down the condition track, move 1 step fewer.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter: an attack that would move you down the condition track moves you 1 step fewer
+
+## talents/guardian-spirit--manifest-guardian-spirit
+Name: Manifest Guardian Spirit [Guardian Spirit] | SWITCH (its bonuses count only while switched on)
+Rule: Spend a Force Point as a swift action to manifest your spirit for the encounter. While it is within 12 squares, gain +1 morale on attack rolls, +2 morale on Use the Force and +2 morale to Will Defense. Switch this on while it lasts.
+  [0] attack.all | value 1 (morale) | condition: (none)
+  [2] defense.will | value 2 (morale) | condition: (none)
+
+## talents/gunner--crippling-hit
+Name: Crippling Hit [Gunner]
+Rule: When your attack moves a vehicle down the condition track, it also loses its hyperdrive, one weapon system or battery, or communications until it regains all steps.
+  [0] damage.ranged | value 0 | condition: moving a vehicle down the condition track: it also loses its hyperdrive, one weapon system or battery, or communications
+
+## talents/gunner--dogfight-gunner
+Name: Dogfight Gunner [Gunner]
+Rule: No attack penalty with vehicle weapons while your vehicle is in a dogfight, even if you are not the pilot.
+  [0] attack.ranged | value 0 | condition: vehicle weapons in a dogfight: no penalty, even if you are not the pilot
+
+## talents/gunner--expert-gunner
+Name: Expert Gunner [Gunner]
+Rule: +1 on attack rolls with vehicle weapons.
+  [0] attack.ranged | value 1 | condition: with vehicle weapons
+
+## talents/gunner--fast-attack-specialist
+Name: Fast Attack Specialist [Gunner] | limited per encounter
+Rule: Once per encounter, while piloting a vehicle of Gargantuan size or smaller, make a full attack as a standard action. Spend a Force Point for one more use in the encounter.
+  [0] attack.ranged | value 0 | per: item | condition: piloting a Gargantuan or smaller vehicle: full attack as a standard action (Force Point: one more use)
+
+## talents/gunner--great-shot
+Name: Great Shot [Gunner]
+Rule: When firing a vehicle weapon, treat the target as one range category closer.
+  [0] attack.ranged | value 0 | condition: vehicle weapons: treat the target as one range category closer
+
+## talents/gunner--overcharged-shot
+Name: Overcharged Shot [Gunner]
+Rule: As a swift action, overcharge a vehicle energy weapon for +1 die of damage on its next attack this turn. Afterward it deals 1 fewer die and cannot be overcharged until a full round passes without it firing.
+  [0] damage.ranged | value 0 | condition: vehicle energy weapon, swift action: +1 die on the next attack this turn; then -1 die and no overcharge until a full round passes without firing
+
+## talents/gunner--quick-trigger
+Name: Quick Trigger [Gunner]
+Rule: When an enemy vehicle leaves your square or an adjacent one, make an attack of opportunity against it.
+  [0] attack.ranged | value 0 | condition: vehicle weapons: attack of opportunity when an enemy vehicle leaves your square or an adjacent one
+
+## talents/gunner--synchronized-fire
+Name: Synchronized Fire [Gunner] | limited per encounter
+Rule: Once per encounter, ready one weapon to fire with an ally's weapon at the same target. If both hit, add the damage together before shields or damage reduction and as one attack against the damage threshold.
+  [0] damage.ranged | value 0 | per: item | condition: Synchronized Fire: if both hit, add the damage together before shields or DR, one attack for the threshold
+
+## talents/gunner--system-hit
+Name: System Hit [Gunner]
+Rule: When your damage equals or exceeds a vehicle's damage threshold, it moves an extra step down the condition track.
+  [0] damage.ranged | value 0 | condition: vehicle weapons: damage at or over a vehicle's threshold moves it an extra -1 step
+
+## talents/gunslinger--damaging-disarm
+Name: Damaging Disarm [Gunslinger]
+Rule: A successful ranged disarm also deals half damage to the target.
+  [0] attack.ranged | value 0 | condition: a successful ranged disarm also deals half damage
+
+## talents/gunslinger--pistol-duelist
+Name: Pistol Duelist [Gunslinger] | limited per encounter
+Rule: Once per encounter each, as a standard action: a pistol attack against a target with halved damage threshold; an attack with the benefits of aiming; or an attack plus +4 Reflex Defense until the end of your next turn.
+  [0] attack.ranged | value 0 | weapon group: Pistols | condition: Pistol Duelist: halved threshold, free aim, or +4 Reflex Defense
+
+## talents/gunslinger--ranged-disarm
+Name: Ranged Disarm [Gunslinger]
+Rule: You can disarm with a ranged attack, and a failed attempt gives your opponent no free attack.
+  [0] attack.ranged | value 0 | condition: you may disarm with this attack; a failed attempt gives no free attack against you
+
+## talents/gunslinger--retreating-fire
+Name: Retreating Fire [Gunslinger]
+Rule: When moving away from a pursuer and you Run or take two move actions, make one ranged attack at -5 as part of a move action. Spend a Force Point to avoid the penalty.
+  [0] attack.ranged | value 0 | condition: retreating while running or double moving: one attack at -5 as part of a move (Force Point removes the penalty)
+
+## talents/gunslinger--swift-shot
+Name: Swift Shot [Gunslinger] | limited per encounter
+Rule: Once per encounter, make one ranged attack with a handheld weapon as a swift action. You cannot use your remaining actions to attack.
+  [0] attack.ranged | value 0 | per: item | condition: Swift Shot: one attack as a swift action, no other attacks this turn
+
+## talents/gunslinger--trigger-work
+Name: Trigger Work [Gunslinger]
+Rule: No attack penalty when using the Rapid Shot feat.
+  [0] attack.ranged | value 0 | condition: no penalty when using Rapid Shot
+
+## talents/hyperspace-explorer--deep-space-gambit
+Name: Deep-Space Gambit [Hyperspace Explorer] | limited per encounter
+Rule: Once per encounter, when you or a vehicle you occupy is attacked, force the attacker to reroll and keep the worse result.
+  [0] defense.reflex | value 0 | per: item | condition: Deep-Space Gambit: attacker rerolls and keeps the worse result
+
+## talents/infiltration--concealed-weapon-expert
+Name: Concealed Weapon Expert [Infiltration]
+Rule: Once per round, as a swift action, reroll an attack made unarmed or with a hold-out blaster, knife, vibrodagger or similar small concealable weapon, keeping the reroll.
+  [0] attack.all | value 0 | kind: reroll | per: round | condition: small concealable weapons or unarmed, once per round as a swift action: may reroll; the second result stands
+
+## talents/jedaii-ranger--in-balance
+Name: In Balance [Je'daii Ranger]
+Rule: +2 Force bonus to all defenses against [Dark Side] and [Light Side] powers. You may pick Sith Alchemy talents with Force Adept and Jedi Knight talent picks.
+  [0] defense.all | value 2 (force) | condition: against [Dark Side] or [Light Side] powers
+
+## talents/jedaii-ranger--jedaii-blade-expert
+Name: Je'daii Blade Expert [Je'daii Ranger]
+Rule: A weapon with the Je'daii template counts as a lightsaber, so it works with Lightsaber Combat, Lightsaber Forms and Duelist talents.
+  [0] attack.melee | value 0 | condition: a Je'daii template weapon counts as a lightsaber for Lightsaber Combat, Lightsaber Forms and Duelist talents
+
+## talents/jedaii-ranger--there-is-no-fear
+Name: There is No Fear [Je'daii Ranger] | SWITCH (its bonuses count only while switched on)
+Rule: As a swift action, spend a Force Point to remove one fear effect on you and gain +2 morale on attack rolls and skill checks for rounds equal to your Wisdom modifier (minimum 1). Switch this on while it lasts.
+  [0] attack.all | value 2 (morale) | condition: (none)
+
+## talents/jedi-artisan--masterwork-lightsaber
+Name: Masterwork Lightsaber [Jedi Artisan]
+Rule: Lightsabers you build get one extra accessory or modification. When you hit with one, you may reroll one damage die but must keep the new result. Mentoring another builder lowers their construction DC by 5.
+  [0] damage.melee | value 0 | weapon group: Lightsabers | kind: reroll | condition: with a lightsaber you built: may reroll one damage die, the second result stands
+
+## talents/jedi-artisan--perfect-attunement
+Name: Perfect Attunement [Jedi Artisan]
+Rule: When you spend a Force Point to add to an attack roll with a lightsaber you built, add the same amount to damage if the attack hits.
+  [0] damage.melee | value 0 | weapon group: Lightsabers | condition: lightsaber you built: add the Force Point roll you added to the attack to damage as well
+
+## talents/jedi-battlemaster--defensive-circle
+Name: Defensive Circle [Jedi Battlemaster] | SWITCH (its bonuses count only while switched on)
+Rule: As a swift action, you and allies under your Battle Meditation gain +2 insight to Reflex Defense while it lasts. You also gain +1 on Use the Force checks to Block and Deflect per adjacent ally wielding a lightsaber. Switch this on while it lasts.
+  [0] defense.reflex | value 2 (insight) | condition: (none)
+
+## talents/jedi-battlemaster--jedi-battle-commander
+Name: Jedi Battle Commander [Jedi Battlemaster] | SWITCH (its bonuses count only while switched on)
+Rule: Your Battle Meditation gives +2 insight on attack rolls instead of +1. Switch this on together with Battle Meditation.
+  [0] attack.all | value 1 (insight) | condition: (none)
+
+## talents/jedi-consular--improved-consulars-vitality
+Name: Improved Consular's Vitality [Jedi Consular]
+Rule: After you damage a target with a lightsaber attack, you can use Consular's Vitality as a free action instead of a swift action until the start of your next turn.
+  [0] damage.melee | value 0 | weapon group: Lightsabers | condition: after lightsaber damage: Consular's Vitality is a free action until your next turn
+
+## talents/jedi-guardian--battle-meditation
+Name: Battle Meditation [Jedi Guardian] | SWITCH (its bonuses count only while switched on)
+Rule: As a full-round action, spend a Force Point: you and allies within 6 squares gain +1 on attack rolls until the encounter ends. Allies must stay within 6 squares. Switch this on while it lasts.
+  [0] attack.all | value 1 (insight) | condition: (none)
+
+## talents/jedi-investigator--jedi-quarry
+Name: Jedi Quarry [Jedi Investigator]
+Rule: As a swift action, designate a target. Gain +2 speed on move actions that end adjacent to it, until it surrenders, drops to 0 hit points or the bottom of the condition track, or the encounter ends.
+  [0] speed | value 2 | condition: on a move action that ends adjacent to your quarry
+
+## talents/jedi-investigator--sense-deception
+Name: Sense Deception [Jedi Investigator]
+Rule: When someone makes a Deception or Persuasion check against your Will Defense, make a Use the Force check and use it in place of your Will Defense if higher.
+  [0] defense.will | value 0 | condition: against Deception or Persuasion: may use your Use the Force check result instead if higher
+
+## talents/jedi-investigator--unclouded-judgement
+Name: Unclouded Judgement [Jedi Investigator]
+Rule: When targeted by a Mind-Affecting Force Power or Force Talent, spend a Force Point as a reaction to negate its effects.
+  [0] defense.will | value 0 | condition: against mind-affecting powers and talents: spend a Force Point as a reaction to negate
+
+## talents/jedi-sentinel--gradual-resistance
+Name: Gradual Resistance [Jedi Sentinel]
+Rule: After a Force power damages you, you gain +2 to all defenses against that power for the rest of the encounter.
+  [0] defense.all | value 2 | condition: against a force power that has already damaged you this encounter
+
+## talents/jedi-sentinel--prime-targets
+Name: Prime Targets [Jedi Sentinel]
+Rule: +1 die of damage when you hit with a lightsaber a target that has not been attacked since the end of your last turn.
+  [0] damage.all | value 0 | weapon group: Lightsabers | condition: +1 die against a target not attacked since your last turn ended
+
+## talents/jedi-sentinel--reap-retribution
+Name: Reap Retribution [Jedi Sentinel]
+Rule: After a creature damages you with a Force power, you deal +2 damage to that creature for the rest of the encounter.
+  [0] damage.all | value 2 | marked | condition: against the creature marked by Reap Retribution
+
+## talents/jedi-sentinel--resist-the-dark-side
+Name: Resist the Dark Side [Jedi Sentinel]
+Rule: +5 to all defenses against [Dark Side] powers and against powers used by dark Force-users.
+  [0] defense.all | value 5 | condition: against [Dark Side] powers and powers from dark Force-users
+
+## talents/jedi-sentinel--steel-resolve
+Name: Steel Resolve [Jedi Sentinel]
+Rule: When you make a melee attack as a standard action, take -1 to -5 on the attack and gain twice that as an insight bonus to Will Defense, no more than your base attack bonus, until your next turn.
+  [0] attack.melee | value 0 | condition: standard action attack: take -1 to -5, gain twice that to Will Defense (max base attack bonus) until your next turn
+
+## talents/jedi-shadow--dark-deception
+Name: Dark Deception [Jedi Shadow]
+Rule: When someone senses you through the Force, you can appear to have a Dark Side Score equal to your Wisdom score. Deception becomes a class skill for you.
+  [1] defense.will | value 0 | condition: when sensed through the Force, you may appear to have a Dark Side Score equal to your Wisdom score
+
+## talents/jedi-shadow--improved-sentinels-gambit
+Name: Improved Sentinel's Gambit [Jedi Shadow]
+Rule: Use Sentinel's Gambit an extra number of times per encounter equal to half your class level (minimum 1).
+  [0] attack.all | value 0 | condition: Sentinel's Gambit: extra uses per encounter equal to half your class level (minimum 1)
+
+## talents/jedi-watchman--improved-quick-draw-lightsabers
+Name: Improved Quick Draw (Lightsabers) [Jedi Watchman]
+Rule: If carrying a lightsaber, draw, ignite and attack with it in the surprise round even if surprised. Once per turn, draw and ignite a lightsaber as a free action.
+  [1] attack.melee | value 0 | weapon group: Lightsabers | per: turn | condition: once per turn, draw and ignite a lightsaber as a free action
+
+## talents/jedi-weapon-master--twin-weapon-mastery
+Name: Twin Weapon Mastery [Jedi Weapon Master]
+Rule: When using Twin Weapon Style, you can move 2 squares between attacks without provoking attacks of opportunity.
+  [0] speed | value 0 | condition: Twin Weapon Style: move 2 squares between attacks without provoking
+
+## talents/jensaarai-defender--attune-armor
+Name: Attune Armor [Jensaarai Defender]
+Rule: As a full-round action, spend a Force Point to attune a suit of armor. Its armor bonus rises by 2 and its maximum Dexterity bonus by 1, permanently, for you only.
+  [0] defense.reflex | value 0 | condition: tick Attuned on the armor you attuned: +2 armor bonus and +1 maximum Dexterity bonus
+
+## talents/jensaarai-defender--linked-defense
+Name: Linked Defense [Jensaarai Defender]
+Rule: As a swift action, take a penalty of up to -5 on your attack rolls, no more than your base attack bonus, to give an ally in sight the same amount as a bonus to Reflex Defense until your next turn.
+  [0] attack.all | value 0 | condition: Linked Defense: take up to -5 (at most your base attack bonus) to give an ally that much Reflex Defense
+
+## talents/keetael--force-direction
+Name: Force Direction [Keetael]
+Rule: When you spend a Force Point on a ranged attack roll, you may add +3 (or +4 if you roll d8s) instead of rolling.
+  [0] attack.ranged | value 0 | condition: Force Point on the attack: take +3 (+4 with d8s) instead of rolling
+
+## talents/keetael--force-momentum
+Name: Force Momentum [Keetael]
+Rule: When you spend a Force Point on a melee attack roll and hit, also add the Force Point result to damage.
+  [0] damage.melee | value 0 | condition: Force Point added to the hitting attack: add its result to damage
+
+## talents/knights-resolve--knights-morale
+Name: Knight's Morale [Knight's Resolve] | SWITCH (its bonuses count only while switched on)
+Rule: When an ally within 12 squares and in sight hits with a lightsaber, you gain +1 morale bonus to all defenses until the end of your next turn. Switch this on while it lasts.
+  [0] defense.all | value 1 (morale) | condition: (none)
+
+## talents/korunnai-adept--akk-dog-trainers-actions
+Name: Akk Dog Trainer's Actions [Korunnai Adept]
+Rule: As a standard action, attack and choose: Attack in Concert (if your dog is adjacent and you hit, +1d6 + its Strength modifier piercing damage), Fall Upon Prey (your dog charges; both take -5 on attacks) or Paired Maul (on a hit, your dog gains +2 on its next attack).
+  [0] attack.all | value 0 | condition: Akk Dog actions: Attack in Concert, Fall Upon Prey (-5) or Paired Maul
+
+## talents/korunnai-adept--protective-reaction
+Name: Protective Reaction [Korunnai Adept]
+Rule: An enemy adjacent to your akk dog that attacks you provokes an attack of opportunity from the dog.
+  [0] defense.reflex | value 0 | condition: attacked by an enemy adjacent to your akk dog: the attacker provokes an attack of opportunity from the dog
+
+## talents/krath--krath-intuition
+Name: Krath Intuition [Krath] | limited per encounter
+Rule: Once per encounter, spend a Force Point to treat damage from a Sith alchemical weapon as the maximum roll.
+  [0] damage.all | value 0 | per: encounter | condition: once per encounter with a Sith alchemical weapon: spend a Force Point for maximum damage
+
+## talents/krath--krath-surge
+Name: Krath Surge [Krath] | limited per encounter
+Rule: Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.
+  [0] damage.all | value 0 | per: item | condition: Krath Surge on a Force power: +1 die of damage
+
+## talents/light-side--at-peace
+Name: At Peace [Light Side] | SWITCH (its bonuses count only while switched on)
+Rule: Spend a Force Point to gain a +2 Force bonus to all defenses until the encounter ends or you attack. Switch this on while it lasts.
+  [0] defense.all | value 2 (force) | condition: (none)
+
+## talents/lightsaber-combat--redirect-shot
+Name: Redirect Shot [Lightsaber Combat]
+Rule: Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.
+  [0] attack.ranged | value 0 | condition: redirected bolt: normal range penalties from your position, normal weapon damage
+
+## talents/lightsaber-combat--riposte
+Name: Riposte [Lightsaber Combat] | limited per encounter
+Rule: Once per encounter, as a reaction, make a lightsaber attack against a creature whose non-area melee attack you just negated with Block.
+  [0] attack.melee | value 0 | weapon group: Lightsabers | per: item | condition: Riposte: against an attacker you just Blocked
+
+## talents/lightsaber-forms--djem-so
+Name: Djem So [Lightsaber Forms]
+Rule: Once per round, when an opponent hits you in melee, spend a Force Point as a reaction to attack it immediately.
+  [0] damageTaken | value 0 | per: round | condition: hit in melee: once per round, spend a Force Point as a reaction to attack that opponent at once
+
+## talents/lightsaber-forms--juyo
+Name: Juyo [Lightsaber Forms] | limited per encounter
+Rule: Once per encounter, as a swift action, spend a Force Point to designate an opponent. Each round you may reroll your first attack against it and keep the better result.
+  [0] attack.melee | value 0 | kind: reroll | per: item | condition: against your Juyo target: reroll your first attack each round and keep the better result
+
+## talents/lightsaber-forms--shien
+Name: Shien [Lightsaber Forms]
+Rule: +5 on the attack roll when you redirect a deflected bolt.
+  [0] attack.ranged | value 5 | condition: on a redirected blaster bolt
+
+## talents/loyal-protector--protector-actions
+Name: Protector Actions [Loyal Protector]
+Rule: As a standard action, make an attack and choose: Bodyguard (redirect that target's next damaging attack on you to an adjacent follower), Diversion Attack (move a follower toward it if it attacks your side), or The Best Defense (it takes -1 on attacks per ranged-armed follower with sight).
+  [0] attack.all | value 0 | condition: Protector Actions: Bodyguard, Diversion Attack or The Best Defense rider
+
+## talents/loyal-protector--punishing-protection
+Name: Punishing Protection [Loyal Protector] | limited per encounter
+Rule: Once per encounter, as a reaction to being damaged by an attack or Force power, a follower makes an immediate attack against the attacker. Until your next turn, each time you are damaged again, another follower can attack that attacker.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter, as a reaction: a follower attacks the attacker; until your next turn each further hit lets another follower attack
+
+## talents/luka-sene--quickseeing
+Name: Quickseeing [Luka Sene]
+Rule: As a free action on your turn, spend a Farseeing use and make a Use the Force check against a living creature within 12 squares. If it meets its Will Defense, gain +2 insight on attacks against it until the end of your turn.
+  [1] attack.all | value 2 (insight) | marked | condition: against your Quickseeing target until the end of your turn
+
+## talents/mandalorian-warrior--armored-mandalorian
+Name: Armored Mandalorian [Mandalorian Warrior]
+Rule: Add your armor's Fortitude bonus as an equipment bonus to your Elite Trooper damage reduction, up to your base Elite Trooper DR. Lightsabers that do not ignore your armor's DR do not ignore that DR either.
+  [0] damageTaken | value 0 | condition: Elite Trooper DR gains your armor's Fortitude bonus (up to your base Elite Trooper DR); lightsabers ignore it only if they ignore your armor's DR
+
+## talents/mandalorian-warrior--mandalorian-advance
+Name: Mandalorian Advance [Mandalorian Warrior] | limited per encounter
+Rule: Once per encounter, on your turn before any other action, move up to your speed as a free action.
+  [0] speed | value 0 | per: encounter | condition: once per encounter, on your turn before any other action: move up to your speed as a free action
+
+## talents/mandalorian-warrior--mandalorian-glory
+Name: Mandalorian Glory [Mandalorian Warrior] | limited per encounter
+Rule: Once per encounter, when you reduce an opponent to 0 hit points, gain +5 on your next attack roll in that encounter.
+  [0] attack.all | value 5 | per: item | condition: next attack after reducing an opponent to 0 hit points
+
+## talents/master-of-intrigue--retaliation
+Name: Retaliation [Master of Intrigue]
+Rule: When damage at or above your threshold moves you down the condition track, the next creature you hit and damage before the end of your next turn moves -1 step.
+  [0] damage.all | value 0 | condition: after you are pushed down the track, your next damaging hit moves the target -1 step
+
+## talents/mastermind--bodyguard-i
+Name: Bodyguard I [Mastermind]
+Rule: Once per turn, when attacked while adjacent to a minion from Attract Minion, redirect the attack to that minion as a reaction; resolve it against the minion's defenses.
+  [0] defense.all | value 0 | per: turn | condition: once per turn, adjacent to a minion: redirect an attack against you to that minion as a reaction
+
+## talents/mastermind--contingency-plan
+Name: Contingency Plan [Mastermind] | limited per encounter
+Rule: Once per encounter, when you fail an attack roll, skill check or opposed talent check, move up to your speed as a reaction.
+  [0] speed | value 0 | per: item | condition: after failing an attack, skill check or opposed talent check: move up to your speed as a reaction
+
+## talents/mastermind--shelter
+Name: Shelter [Mastermind]
+Rule: While adjacent to a minion, any cover bonus to your Reflex Defense increases by 2.
+  [0] defense.reflex | value 2 | condition: added to your cover bonus while adjacent to a minion
+
+## talents/melee-duelist--single-weapon-flourish-i
+Name: Single Weapon Flourish I [Melee Duelist]
+Rule: Wielding only one light melee weapon or lightsaber and making a full attack, once per turn move up to your speed as a free action at any time on your turn.
+  [0] speed | value 0 | per: turn | condition: full attack with a single light melee weapon or lightsaber: once per turn, move up to your speed as a free action
+
+## talents/melee-specialist--ignore-armor
+Name: Ignore Armor [Melee Specialist] | limited per encounter
+Rule: Once per encounter, when you make a melee attack, ignore the armor and equipment bonuses from the target's armor.
+  [0] attack.melee | value 0 | per: encounter | condition: once per encounter: ignore the target's armor and equipment bonuses
+
+## talents/melee-specialist--whirling-death
+Name: Whirling Death [Melee Specialist]
+Rule: While you wield a melee weapon, each enemy that begins its turn adjacent to you takes damage equal to your Strength bonus.
+  [0] damage.melee | value 0 + @abilities.str.mod | condition: wielding a melee weapon: each enemy starting its turn adjacent to you takes this damage
+
+## talents/mercenary--combined-fire
+Name: Combined Fire [Mercenary]
+Rule: +2 on damage rolls against a target an ally has damaged since the end of your last turn.
+  [0] damage.all | value 2 | condition: against a target an ally damaged since your last turn
+
+## talents/mercenary--focused-warrior
+Name: Focused Warrior [Mercenary] | SWITCH (its bonuses count only while switched on)
+Rule: When you damage an opponent you gain +5 morale bonus to Will Defense until the start of your next turn, lost if surprised or flat-footed. Switch this on while it lasts.
+  [0] defense.will | value 5 (morale) | condition: (none)
+
+## talents/mercenary--mercenarys-teamwork
+Name: Mercenary's Teamwork [Mercenary]
+Rule: +2 on damage rolls for each ally that has damaged your target since the end of your last turn, maximum +10.
+  [0] damage.all | value 0 | condition: +2 per ally that damaged the target since your last turn (max +10)
+
+## talents/mercenary--ruthless
+Name: Ruthless [Mercenary]
+Rule: When your melee or ranged damage exceeds a target's damage threshold, you gain +2 on damage rolls against it for the encounter.
+  [0] damage.all | value 2 | marked | condition: against your Ruthless target
+
+## talents/military-engineer--breaching-explosive
+Name: Breaching Explosive [Military Engineer]
+Rule: Your mines and fixed (non-grenade) explosives ignore the damage threshold of doors and walls.
+  [0] damage.all | value 0 | condition: mines and fixed explosives: ignore the damage threshold of doors and walls
+
+## talents/military-engineer--sabotage-device
+Name: Sabotage Device [Military Engineer]
+Rule: As a swift action, turn an object or weapon powered by an energy cell or power pack into a frag grenade; another swift action reverts it.
+  [0] attack.ranged | value 0 | condition: swift action: an object or weapon powered by an energy cell or power pack becomes a frag grenade
+
+## talents/military-tactics--one-for-the-team
+Name: One for the Team [Military Tactics]
+Rule: As a reaction, take half or all of the damage an attack deals to an adjacent ally. An adjacent ally can do the same for you.
+  [0] damageTaken | value 0 | condition: an adjacent ally may take half or all of this damage as a reaction; you may do the same for an adjacent ally
+
+## talents/misfortune--cunning-strategist
+Name: Cunning Strategist [Misfortune] | limited per encounter
+Rule: Once per encounter each, as a standard action: an attack that on damage gives the target -5 Reflex Defense until your next turn; an attack that gives the target -2 base speed until your next turn; or attacks at -5 against two foes within 2 squares of each other, rolling damage once.
+  [0] attack.all | value -5 | condition: Vicious Attack against each of two targets
+
+## talents/misfortune--improved-skirmisher
+Name: Improved Skirmisher [Misfortune] | SWITCH (its bonuses count only while switched on)
+Rule: If you move at least 2 squares before attacking and end in a different square, you gain +1 to all defenses until the start of your next turn. Switch this on when it applies.
+  [0] defense.all | value 1 | condition: (none)
+
+## talents/mystic--closed-mind
+Name: Closed Mind [Mystic]
+Rule: A creature using a Mind-Affecting effect against your Will Defense rolls twice and takes the lower result.
+  [0] defense.will | value 0 | kind: rollTwice | condition: mind-affecting attackers roll twice and take the lower result
+
+## talents/naval-officer--combined-fire
+Name: Combined Fire [Naval Officer]
+Rule: As a swift action, designate a target in sight; weapon batteries attacking it deal an extra die per 2 points the attack beats its Reflex Defense, instead of 3. With Tactical Fire on a capital ship, a weapon or battery can make a single attack.
+  [0] attack.ranged | value 0 | condition: Tactical Fire on a capital ship: a weapon or battery you designate may make a single attack
+
+## talents/naval-officer--legendary-commander
+Name: Legendary Commander [Naval Officer]
+Rule: Commanding a capital ship, its Reflex Defense uses the best of your heroic level plus half its armor bonus, the pilot's heroic level, or its armor bonus. Its gunners add half the higher of your or their heroic level to vehicle weapon damage, and generic crew is one quality higher (max Ace).
+  [1] damage.ranged | value 0 | condition: gunners on your capital ship add half the higher of your or their heroic level to vehicle weapon damage
+
+## talents/opportunist--advantageous-opening
+Name: Advantageous Opening [Opportunist]
+Rule: When an enemy or ally in sight rolls a natural 1 on an attack, you may make a melee or ranged attack against one target in range.
+  [0] attack.all | value 0 | condition: when anyone in sight rolls a natural 1 on an attack: make an attack
+
+## talents/opportunist--retribution
+Name: Retribution [Opportunist]
+Rule: When a target moves an ally in your sight down the condition track, you gain +2 insight on attack rolls against it until the end of your next turn.
+  [0] attack.all | value 2 (insight) | marked | condition: against your Retribution target
+
+## talents/order-of-shasa--deception-awareness
+Name: Deception Awareness [Order of Shasa]
+Rule: +5 Will Defense against Deception. Use Use the Force instead of Perception to sense deception or influence, counting as trained, and Perception rerolls apply to it.
+  [0] defense.will | value 5 | condition: against Deception

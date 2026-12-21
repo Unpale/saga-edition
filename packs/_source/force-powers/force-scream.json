@@ -1,0 +1,114 @@
+{
+  "_id": "sagaPeac9b657a7e",
+  "name": "Force Scream",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "All creatures within 12 squares that can hear you",
+    "versus": "fortitude",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Each affected target takes 1d6 Force damage this round and its damage threshold is 5 lower until the end of your next turn.",
+        "damage": "1d6"
+      },
+      {
+        "dc": 20,
+        "text": "Each affected target takes 2d6 Force damage this round and its damage threshold is 5 lower until the end of your next turn.",
+        "damage": "2d6"
+      },
+      {
+        "dc": 25,
+        "text": "Each affected target takes 3d6 Force damage this round and its damage threshold is 5 lower until the end of your next turn.",
+        "damage": "3d6"
+      },
+      {
+        "dc": 30,
+        "text": "Each affected target takes 4d6 Force damage this round and its damage threshold is 5 lower until the end of your next turn.",
+        "damage": "4d6"
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Spend a Force Point to lower the damage threshold by 10 instead of 5. Targets add a size modifier to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Threshold -5",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage threshold 5 lower.",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "atMargin": 0
+      },
+      {
+        "label": "Force Point: threshold -10",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage threshold 10 lower (in place of the 5).",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": -10,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "cost": "forcePoint"
+      }
+    ],
+    "description": "<p>A sonic burst. Compare one check with the Fortitude Defense of each creature in range that can hear you. Each creature the check equals or beats takes Force damage set by the check result and has its damage threshold lowered until the end of your next turn.</p>",
+    "sizeBonus": true,
+    "area": "around",
+    "areaRadius": 12,
+    "areaWho": "",
+    "range": 12
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 19000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

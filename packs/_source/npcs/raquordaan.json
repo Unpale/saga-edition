@@ -1,0 +1,347 @@
+{
+  "_id": "sagaN7b5e5fa8178",
+  "name": "Raquor'daan",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 4,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 15
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 3,
+    "noConstitution": false,
+    "hp": {
+      "value": 30,
+      "max": 30,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 10,
+    "speeds": [],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "darkvision",
+        "range": null
+      },
+      {
+        "kind": "scent",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Desert Beast 4</p>"
+  },
+  "prototypeToken": {
+    "name": "Raquor'daan",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "3a372fb3bf43adc5",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 4,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "c0c515f5383a6a2f",
+      "name": "Skill Training (Initiative)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "initiative",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0ecb6c42ab74b143",
+      "name": "Skill Training (Survival)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "survival",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +7 to hit, 1d6+6.</p>"
+      },
+      "_id": "b843871fe29a540c",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d4",
+        "damageType": "slashing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>2 of them. Listed at +7 to hit, 1d4+6.</p>"
+      },
+      "_id": "1b4027441a1fc92c",
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "name": "Tail Attack",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d3",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +7 to hit, 1d3+6.</p>"
+      },
+      "_id": "6ebeb335ffcc2936",
+      "folder": null,
+      "sort": 6000
+    },
+    {
+      "_id": "6bb822c55de62183",
+      "name": "Desert",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>May reroll a Survival check made to endure extreme heat and keep the better result.</p>",
+        "modifiers": [
+          {
+            "target": "skill.survival",
+            "value": 0,
+            "formula": "",
+            "condition": "enduring extreme heat: may reroll and keep the better result",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "kind": "reroll",
+            "keep": "better",
+            "skillUse": "survival-endure-extreme-temperatures"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 7000
+    },
+    {
+      "_id": "8ad7045649f58f27",
+      "name": "Poison",
+      "type": "hazard",
+      "img": "icons/svg/hazard.svg",
+      "system": {
+        "description": "<p>When its Claws or Tail Attack damage a living creature, the poison attacks at +10 against Fortitude Defense: -1 step on a hit. A creature it moves to the bottom of the condition track is immobilized, not unconscious. It attacks again each round until a DC 10 Treat Injury check cures it.</p>",
+        "attack": 10,
+        "defense": "fortitude",
+        "steps": -1,
+        "recurs": "turnStart",
+        "livingOnly": true,
+        "kinds": [
+          "poison"
+        ],
+        "keywords": [
+          "Poison"
+        ],
+        "onDamage": [
+          "Claw",
+          "Tail Attack"
+        ],
+        "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious.",
+        "skills": [
+          {
+            "skill": "treatInjury",
+            "dc": 10,
+            "requires": "",
+            "text": "Ends the poison.",
+            "ends": true
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 8000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 37000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 3,
+        "hp": 30,
+        "threshold": 13,
+        "reflex": 14,
+        "fortitude": 13,
+        "will": 12,
+        "bab": 3,
+        "initiative": 11,
+        "skills": {
+          "initiative": 11,
+          "perception": 9,
+          "survival": 9
+        }
+      }
+    }
+  }
+}

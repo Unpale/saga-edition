@@ -1,0 +1,217 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="core">
+  <div class="saga-columns">
+    <div class="saga-column">
+
+      <div class="block-head"><h3>{{localize "SAGA.Abilities"}}</h3></div>
+      <div class="abilities">
+        {{#each abilities}}
+        <div class="ability{{#if absent}} absent{{/if}}">
+          <button type="button" class="roll" data-action="rollAbility" data-ability="{{key}}" {{#if absent}}disabled{{/if}}
+                  data-tooltip="{{localize label}}">{{localize abbr}}</button>
+          {{#if absent}}
+          <span class="mod">&mdash;</span>
+          {{else}}
+          <span class="mod">{{mod}}</span>
+          <input type="number" name="system.abilities.{{key}}.value" value="{{value}}" aria-label="{{localize label}}">
+          {{#if increase}}<span class="increase" data-tooltip="{{localize 'SAGA.Progress.abilityIncrease'}}">{{increase}} = {{total}}</span>{{/if}}
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+
+      {{#if suspendedNote}}<p class="hint warn">{{suspendedNote}}</p>{{/if}}
+      {{#if classGoods.length}}<div class="class-uses">{{#each classGoods}}<span data-item-id="{{id}}"><button type="button" class="spend apply" data-action="classGoods" data-index="{{index}}" data-tooltip="{{tooltip}}"><i class="fa-solid fa-box-open" inert></i> {{label}}</button></span>{{/each}}</div>{{/if}}
+      {{#if classUses.length}}
+      <div class="class-uses">{{#each classUses}}<span data-item-id="{{id}}"><button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}"><i class="fa-solid fa-crosshairs" inert></i> {{label}}</button></span>{{/each}}</div>
+      {{/if}}
+      <div class="block-head"><h3>{{localize "SAGA.Attacks"}}</h3>
+        {{#if system.hasClasses}}
+        <span class="inline" data-tooltip="{{localize 'SAGA.Class.fromClasses'}}">{{localize "SAGA.BAB"}} <strong class="derived">+{{system.bab}}</strong></span>
+        {{else}}
+        <label class="inline">{{localize "SAGA.BAB"}} <input type="number" name="system.bab" value="{{system.bab}}"></label>
+        {{/if}}
+      </div>
+      <ol class="item-list attacks">
+        <li class="item-row">
+          <div class="item-line">
+            <span class="item-name plain">{{localize "SAGA.Roll.unarmedMelee"}}</span>
+            <button type="button" class="roll" data-action="rollAttack" data-attack="melee">{{localize "SAGA.Roll.attack"}} {{attack.melee}}</button>
+          </div>
+        </li>
+        <li class="item-row">
+          <div class="item-line">
+            <span class="item-name plain">{{localize "SAGA.Roll.unarmedRanged"}}</span>
+            <button type="button" class="roll" data-action="rollAttack" data-attack="ranged">{{localize "SAGA.Roll.attack"}} {{attack.ranged}}</button>
+          </div>
+        </li>
+        {{#each weapons}}
+        <li class="item-row draggable" data-item-id="{{id}}">
+          <div class="item-line">
+            <img src="{{img}}" alt="">
+            <a class="item-name" data-action="editItem">{{name}}</a>
+            {{#if stack}}<span class="stack{{#if stack.none}} none{{/if}}" data-tooltip="{{localize 'SAGA.Stack.tip'}}"><a data-action="stackStep" data-by="-1"><i class="fa-solid fa-minus" inert></i></a><b>{{stack.count}}</b><a data-action="stackStep" data-by="1"><i class="fa-solid fa-plus" inert></i></a></span>{{/if}}
+            <button type="button" class="roll" data-action="rollWeaponAttack">{{localize "SAGA.Roll.attack"}} {{attack}}</button>
+            <button type="button" class="roll" data-action="rollWeaponDamage">{{#if damage}}{{damage}} {{damageBonus}}{{else}}{{localize "SAGA.Roll.damage"}}{{/if}}</button>
+          </div>
+          {{#if modes}}<div class="item-line club-line mode-line"><span class="l">{{localize "SAGA.Mode.title"}}</span>{{{sagaModes modes}}}</div>{{/if}}
+          {{#if ammo}}
+          <div class="item-line club-line ammo-line">
+            <div class="saga-ammo{{#if ammo.empty}} empty{{else}}{{#if ammo.low}} low{{/if}}{{/if}}">
+              <i class="fa-solid fa-car-battery" inert></i><span class="kind">{{ammo.type}}</span>
+              {{#if ammo.counted}}<span class="bar"><i style="width:{{ammo.pct}}%"></i></span><span class="num">{{ammo.left}} / {{ammo.capacity}}</span>{{else}}<span class="note">{{ammo.note}}</span>{{/if}}
+              <span class="spare">{{ammo.spareLabel}}</span>
+            </div>
+            <button type="button" class="roll" data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Ammo.reloadTip'}}">{{localize "SAGA.Ammo.reload"}}{{#if ammo.action}} {{{sagaAction ammo.action}}}{{/if}}</button>
+          </div>
+          {{else}}{{#if generator}}
+          <div class="item-line club-line ammo-line"><span class="item-name plain">{{generator}}</span></div>
+          {{/if}}{{/if}}
+          {{#if stock}}
+          <div class="item-line club-line ammo-line">
+            <span class="item-name plain">{{stock.label}}</span>
+            <button type="button" class="roll" data-action="toggleStock" data-tooltip="{{localize 'SAGA.Ammo.stockTip'}}">{{stock.to}} {{{sagaAction "move"}}}</button>
+          </div>
+          {{/if}}
+          {{#if forms}}
+          <div class="item-line club-line">
+            <span class="item-name plain">{{localize "SAGA.Item.FormInUse"}}</span>
+            <select class="carry" data-form aria-label="{{localize 'SAGA.Item.FormInUse'}}">{{selectOptions forms selected=formValue}}</select>
+          </div>
+          {{/if}}
+          {{#if thrown}}
+          <div class="item-line club-line">
+            <span class="item-name plain">{{localize "SAGA.Roll.thrownLine"}}</span>
+            <button type="button" class="roll" data-action="rollWeaponAttack" data-thrown="1">{{localize "SAGA.Roll.attack"}} {{thrown.attack}}</button>
+            <button type="button" class="roll" data-action="rollWeaponDamage" data-thrown="1">{{thrown.damage}}</button>
+          </div>
+          {{/if}}
+          {{#if club}}
+          <div class="item-line club-line">
+            <span class="item-name plain">{{localize "SAGA.Roll.clubLine"}}</span>
+            <button type="button" class="roll" data-action="rollWeaponAttack" data-club="1">{{localize "SAGA.Roll.attack"}} {{club.attack}}</button>
+            <button type="button" class="roll" data-action="rollWeaponDamage" data-club="1">{{club.damage}}</button>
+          </div>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+      {{#unless weapons.length}}<p class="empty">{{localize "SAGA.Empty.weaponsCore"}}</p>{{/unless}}
+      <ol class="item-list uses">
+        <li class="item-row"><div class="item-line">
+          <span class="item-name plain">{{localize "SAGA.Grapple.row"}}</span>
+          {{#each grapple.holding}}<span class="hint">{{localize "SAGA.Grapple.holding"}} {{name}} <a data-action="releaseHold" data-scene="{{scene}}" data-token="{{token}}" data-tooltip="{{localize 'SAGA.Grapple.letGo'}}" aria-label="{{localize 'SAGA.Grapple.letGo'}}"><i class="fa-solid fa-xmark" inert></i></a></span>{{/each}}
+          {{#if grapple.grabbed}}<button type="button" class="roll" data-action="breakGrab">{{localize "SAGA.Grapple.breakGrab"}}</button>{{/if}}
+          <button type="button" class="roll" data-action="grab">{{localize "SAGA.Grapple.grab"}}</button>
+          {{#if grapple.mayGrapple}}<button type="button" class="roll" data-action="grapple">{{localize "SAGA.Grapple.grapple"}} {{grapple.total}}</button>{{/if}}
+          {{#if riding.may}}<button type="button" class="roll" data-action="mountUp">{{#if riding.on}}{{localize "SAGA.Riding.getOff" name=riding.on}}{{else}}{{localize "SAGA.Riding.getOn"}}{{/if}}</button>{{/if}}
+        </div></li>
+      </ol>
+      {{#if abilities.length}}
+      <div class="block-head sub"><h3>{{localize "SAGA.Trait.block"}}</h3></div>
+      <ol class="item-list uses">
+        {{#each abilities}}
+        <li class="item-row" data-item-id="{{id}}"><div class="item-line">
+          <a class="item-name" data-action="editItem">{{name}}</a> {{{sagaAction action}}}{{#if note}}<span class="hint">{{note}}</span>{{/if}}
+          {{#if used}}<button type="button" class="roll" data-action="resetAbility" data-tooltip="{{localize 'SAGA.Trait.spentTip'}}">{{localize "SAGA.Trait.spent"}}</button>{{else}}{{#if hazard}}<button type="button" class="roll" data-action="useOwnedHazard">{{label}}</button>{{/if}}{{#each effects}}<button type="button" class="roll" data-action="useEffect" data-index="{{index}}">{{label}}</button>{{/each}}{{/if}}
+        </div></li>
+        {{/each}}
+      </ol>
+      {{/if}}
+      {{#if combatBlock}}
+      <div class="block-head sub"><h3>{{localize "SAGA.SkillUse.combatBlock"}}</h3></div>
+      <ol class="item-list uses">
+        {{#each combatUses}}
+        <li class="item-row"><div class="item-line">
+          <span class="item-name plain">{{name}} {{{sagaAction action}}}</span>
+          <button type="button" class="roll" data-action="rollUse" data-use="{{key}}" data-skill="{{skill}}">{{label}} {{bonus}}</button>
+        </div></li>
+        {{/each}}
+        {{#each combatItems}}
+        <li class="item-row" data-item-id="{{id}}"><div class="item-line">
+          <span class="item-name plain">{{name}} {{{sagaAction action}}}</span>
+          {{#each effects}}<button type="button" class="roll" data-action="useEffect" data-index="{{index}}">{{label}}</button>{{/each}}
+        </div></li>
+        {{/each}}
+      </ol>
+      {{/if}}
+
+      <div class="block-head"><h3>{{localize "SAGA.Defenses"}}</h3></div>
+      <table class="saga-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>{{localize "SAGA.Total"}}</th>
+            <th>{{localize "SAGA.Defense.class"}}</th>
+            <th>{{localize "SAGA.Defense.armor"}}</th>
+            <th>{{localize "SAGA.Defense.natural"}}</th>
+            <th>{{localize "SAGA.Misc"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each defenses}}
+          <tr>
+            <td class="label">{{localize label}}</td>
+            <td class="total">{{total}}</td>
+            <td>{{#if @root.system.hasClasses}}<span class="derived" data-tooltip="{{localize 'SAGA.Class.fromClasses'}}">{{classBonus}}</span>{{else}}<input type="number" name="system.defenses.{{key}}.classBonus" value="{{classBonus}}">{{/if}}</td>
+            <td>{{#if armor}}<span class="derived" data-tooltip="{{localize 'SAGA.Armor.fromWorn'}}">{{armor}}</span>{{/if}}</td>
+            <td>{{#if isReflex}}<input type="number" name="system.defenses.reflex.naturalArmor" value="{{naturalArmor}}">{{/if}}</td>
+            <td><input type="number" name="system.defenses.{{key}}.misc" value="{{misc}}"></td>
+          </tr>
+          {{/each}}
+          <tr>
+            <td class="label">{{localize "SAGA.DR.label"}}</td>
+            <td class="total">{{system.dr}}</td>
+            <td colspan="3"></td>
+            <td><input type="number" name="system.damageReduction" value="{{system.damageReduction}}" min="0" data-tooltip="{{localize 'SAGA.DR.tip'}}"></td>
+          </tr>
+          <tr>
+            <td class="label">{{localize "SAGA.Threshold"}}</td>
+            <td class="total">{{system.threshold.total}}</td>
+            <td colspan="3"></td>
+            <td><input type="number" name="system.threshold.misc" value="{{system.threshold.misc}}"></td>
+          </tr>
+        </tbody>
+      </table>
+      {{#each armorNotes}}<p class="armor-note{{#if warn}} warn{{/if}}">{{text}}</p>{{/each}}
+      {{#each defenseNotes}}<p class="armor-note">{{this}}</p>{{/each}}
+
+      {{> saga.senses}}
+
+      {{> saga.immunities}}
+
+    </div>
+    <div class="saga-column">
+
+      <div class="block-head">
+        <h3>{{localize "SAGA.Skills"}}</h3>
+        <span class="trained-count {{trainedSkills.state}}" {{#if trainedSkills.breakdown}}data-tooltip="{{trainedSkills.breakdown}}"{{/if}}>
+          {{localize "SAGA.Trained"}} <strong>{{trainedSkills.picked}}</strong>{{#if trainedSkills.hasAllowance}} / {{trainedSkills.allowed}}{{/if}}{{#if trainedSkills.granted}} <span class="auto">+ {{trainedSkills.granted}} {{localize "SAGA.SkillsAuto"}}</span>{{/if}}
+        </span>
+      </div>
+      <table class="saga-table skills">
+        <thead>
+          <tr>
+            <th></th>
+            <th></th>
+            <th>{{localize "SAGA.Trained"}}</th>
+            <th>{{localize "SAGA.SkillFocusShort"}}</th>
+            <th>{{localize "SAGA.Misc"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each skills}}
+          <tr class="{{#if trained}}trained{{/if}}{{#if classSkill}} class-skill{{/if}}">
+            <td class="label"><button type="button" class="roll skill" data-action="rollSkill" data-skill="{{key}}">{{localize label}}</button><a class="skill-uses" data-action="skillUses" data-skill="{{key}}" data-tooltip="SAGA.SkillUse.panel.openFor"><i class="fa-solid fa-book" inert></i></a>
+              <small>{{localize ability}}</small>{{#if via}}<small class="via">{{localize "SAGA.SkillVia"}} {{via}}</small>{{/if}}{{#if notes}}<i class="fa-solid fa-circle-info note-mark" data-tooltip="{{notes}}"></i>{{/if}}{{#if classSkill}}<i class="class-mark" data-tooltip="{{localize 'SAGA.Class.classSkill'}}" aria-label="{{localize 'SAGA.Class.classSkill'}}"></i>{{/if}}</td>
+            <td class="total">{{total}}</td>
+            <td>{{#if granted}}<input type="checkbox" checked disabled data-tooltip="{{localize 'SAGA.SkillGranted'}}" aria-label="{{localize 'SAGA.SkillGranted'}}">{{else if cannotTrain}}<input type="checkbox" disabled data-tooltip="{{localize 'SAGA.SkillNotClass'}}" aria-label="{{localize 'SAGA.SkillNotClass'}}">{{else}}<input type="checkbox" name="system.skills.{{key}}.trained" {{checked trained}} aria-label="{{localize 'SAGA.Trained'}}">{{/if}}</td>
+            <td>{{#if focusGranted}}<input type="checkbox" checked disabled data-tooltip="{{localize 'SAGA.SkillFocusGranted'}}" aria-label="{{localize 'SAGA.SkillFocusGranted'}}">{{else}}<input type="checkbox" name="system.skills.{{key}}.focus" {{checked focus}} aria-label="{{localize 'SAGA.SkillFocus'}}">{{/if}}</td>
+            <td><input type="number" name="system.skills.{{key}}.misc" value="{{misc}}"></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</section>

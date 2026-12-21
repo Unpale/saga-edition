@@ -1,0 +1,29 @@
+{{#if weapons.length}}
+<ul class="station-weapons">
+  {{#each weapons}}
+  <li>
+    <button type="button" class="fire" data-action="crewAct" data-act="fire" data-weapon="{{id}}" {{#if blocked}}disabled data-tooltip="{{blockedText}}"{{/if}}>
+      <i class="fa-solid fa-crosshairs" inert></i> {{name}} <strong>{{attackText}}</strong></button>
+    {{#if unskilled}}<i class="fa-solid fa-triangle-exclamation note-mark" data-tooltip="{{localize 'SAGA.Vehicle.unskilled'}}"></i>{{/if}}
+    <span class="hint">{{damageText}}{{#if battery}} · {{localize "SAGA.Vehicle.batteryShort"}} {{battery}}{{/if}}{{#if severalText}} · {{severalText}}{{/if}}{{#if ammo}} · {{ammo}}{{/if}}</span>
+  </li>
+  {{/each}}
+</ul>
+{{/if}}
+{{> saga.shipOrders this}}
+{{#if maneuvers.length}}
+<div class="station-actions maneuvers">
+  {{#each maneuvers}}
+  <button type="button" class="turn-slot{{#if spent}} is-used{{/if}}{{#if flying}} is-on{{/if}}" data-action="crewAct" data-act="maneuver" data-item="{{id}}" data-tooltip="{{tip}}" {{#if blocked}}disabled{{/if}}>
+    <i class="fa-solid {{#if pattern}}fa-chess-board{{else}}fa-shuttle-space{{/if}}" inert></i> {{name}} {{#if aimed}}<small>{{aimed}}</small>{{/if}} {{{sagaAction action}}}</button>
+  {{/each}}
+</div>
+{{/if}}
+{{#if actions.length}}
+<div class="station-actions">
+  {{#each actions}}
+  <button type="button" class="turn-slot{{#if on}} is-on{{/if}}" data-action="crewAct" data-act="{{id}}" data-tooltip="{{tip}}<br><em>{{costLabel}}</em>" aria-pressed="{{on}}">
+    <i class="fa-solid {{icon}}" inert></i> {{label}}</button>
+  {{/each}}
+</div>
+{{/if}}

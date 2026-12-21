@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAbec16992241",
+  "name": "Uncanny Tracker",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It takes no penalty on Survival checks to Track while moving at full speed.</p>",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 5,
+        "condition": "Track while moving at full speed (cancels the -5 penalty)"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gutkurr"
+      ],
+      "plain": "Uncanny Tracker",
+      "covers": [
+        "Uncanny Tracker"
+      ]
+    }
+  }
+}

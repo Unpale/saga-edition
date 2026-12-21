@@ -1,0 +1,33 @@
+{
+  "_id": "sagaK6b1f2d62773",
+  "name": "Guide with Knees",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-guide-with-knees",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "start of your turn",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You have both hands free this round.",
+    "failure": "You can use only one hand this round, as the other is needed to control the mount.",
+    "tiers": [],
+    "description": "<p>Guide your mount with your knees so that both hands are free for combat or another action. The check is made at the start of your turn and takes no action.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

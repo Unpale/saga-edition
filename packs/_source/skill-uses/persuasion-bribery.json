@@ -1,0 +1,68 @@
+{
+  "_id": "sagaK70a7ce68e19",
+  "name": "Bribery",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-bribery",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Request within the official's regular duties",
+        "dc": 10
+      },
+      {
+        "label": "Outside the official's duties but within their ability",
+        "dc": 20
+      },
+      {
+        "label": "Outside the official's duties and not easily concealed",
+        "dc": 30
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Request is personally dangerous to the official",
+        "value": 15,
+        "to": "dc"
+      },
+      {
+        "label": "Bribe is double the going rate",
+        "value": -10,
+        "to": "dc"
+      },
+      {
+        "label": "Bribe is four times the going rate",
+        "value": -15,
+        "to": "dc"
+      },
+      {
+        "label": "Bribe is ten times the going rate or more",
+        "value": -20,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "After a failed check you cannot make another Persuasion check against that creature for 24 hours.",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Bribe a government official or other person of influence. The DC depends on the risk to the official's position if the bribe is discovered, modified by how dangerous the request is and how large the bribe is.</p>",
+    "common": false,
+    "retryWait": "day",
+    "retryPer": "target"
+  }
+}

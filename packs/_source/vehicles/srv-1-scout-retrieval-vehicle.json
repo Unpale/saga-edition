@@ -1,0 +1,181 @@
+{
+  "_id": "sagaV8fb2b77188d",
+  "name": "SRV-1 Scout/Retrieval Vehicle",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "tracked",
+    "size": "huge",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 38
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 140,
+      "max": 140,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "275 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 8,
+    "cargo": "3 Tons",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "7,500 (3,000 Used)",
+    "stations": [
+      {
+        "id": "8359dc9c",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b747207f",
+        "role": "gunner",
+        "label": "Medium Blaster Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "71f06df1",
+        "role": "gunner",
+        "label": "Medium Blaster Cannons",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "SRV-1 Scout/Retrieval Vehicle",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "5755553db96ea1e4",
+      "name": "Medium Blaster Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 2,
+        "cost": "2500",
+        "costBase": 2500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Restricted",
+        "station": "b747207f",
+        "damage": "4d10",
+        "multiplier": 1,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 34700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 14,
+        "flatFooted": 12,
+        "fortitude": 24,
+        "threshold": 34,
+        "hp": 140,
+        "initiative": 6,
+        "perception": 6,
+        "pilot": 6,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 26,
+        "baseAttack": 2,
+        "weapons": {
+          "Medium Blaster Cannons": {
+            "attack": 3,
+            "damage": "4d10"
+          }
+        }
+      }
+    }
+  }
+}

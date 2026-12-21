@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHz981be85e80",
+  "name": "Flash Moss",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Area",
+      "Contact",
+      "Energy",
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "The moss is pressed hard, such as stepped on or struck; attacks everything in a 6x6-square area.",
+    "attack": 5,
+    "defense": "reflex",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Blinded for 1d6 rounds.",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Can go off again every 1d6 hours.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 19,
+        "requires": "",
+        "text": "Knows what the moss does; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 14,
+        "requires": "",
+        "text": "Spots the moss on approach; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A plant that gives off a blinding flash when disturbed.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

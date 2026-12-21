@@ -1,0 +1,47 @@
+{
+  "_id": "sagaF6f21e16e0dc",
+  "name": "Friends in Low Places",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Gather Information",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "market.less",
+        "value": 1,
+        "condition": ""
+      },
+      {
+        "target": "skill.gatherInformation",
+        "value": 0,
+        "condition": "may replace Knowledge (Bureaucracy) to acquire a licence for Restricted or Military items"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When acquiring a license for a Restricted or Military item, you may use Gather Information in place of Knowledge (Bureaucracy). The Black Market cost multiplier for such items is reduced by 1.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 290000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

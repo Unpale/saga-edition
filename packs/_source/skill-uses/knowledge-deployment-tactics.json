@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK7dc0c0dbbda",
+  "name": "Deployment Tactics",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeTactics"
+    ],
+    "key": "knowledge-deployment-tactics",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Until your next turn you and allies gain +1 on attacks against flanked opponents or +1 Reflex Defense against attacks of opportunity (+2 with Born Leader or Battle Analysis).",
+    "failure": "No bonus.",
+    "tiers": [],
+    "description": "<p>Until your next turn you and allies gain +1 on attacks against flanked opponents or +1 Reflex Defense against attacks of opportunity (+2 with Born Leader or Battle Analysis). No bonus.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

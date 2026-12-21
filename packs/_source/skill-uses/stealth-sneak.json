@@ -1,0 +1,95 @@
+{
+  "_id": "sagaK49cbdd93aca",
+  "name": "Sneak",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-sneak",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Hampering circumstances",
+        "value": -2,
+        "to": "check"
+      },
+      {
+        "label": "Favorable circumstances",
+        "value": 2,
+        "to": "check"
+      },
+      {
+        "label": "Moved more than your speed this round",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Moved more than twice your speed this round",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Size: Fine",
+        "value": 20,
+        "to": "check"
+      },
+      {
+        "label": "Size: Diminutive",
+        "value": 15,
+        "to": "check"
+      },
+      {
+        "label": "Size: Tiny",
+        "value": 10,
+        "to": "check"
+      },
+      {
+        "label": "Size: Small",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Size: Large",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Size: Huge",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Size: Gargantuan",
+        "value": -15,
+        "to": "check"
+      },
+      {
+        "label": "Size: Colossal",
+        "value": -20,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Your Stealth result is the DC for Perception checks made to notice you; an observer whose Perception equals or exceeds it notices you. Circumstances that hamper or help sneaking give -2 or +2, moving fast gives a penalty, and your size modifies the check.</p>",
+    "common": true,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-notice-targets"
+  }
+}

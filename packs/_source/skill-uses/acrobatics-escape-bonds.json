@@ -1,0 +1,67 @@
+{
+  "_id": "sagaK520e8f3f33b",
+  "name": "Escape Bonds",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-escape-bonds",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "standard action (grapple), full-round action (net, tight space) or 1 minute (ropes, cuffs, manacles)",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Net",
+        "dc": 15
+      },
+      {
+        "label": "Tight space, per square",
+        "dc": 20
+      },
+      {
+        "label": "Binder cuffs",
+        "dc": 25
+      }
+    ],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Slip free of restraints, wriggle through a tight space, or escape a grapple. Ropes use a DC of the binder's Dexterity check + 10; a grapple uses the grappler's Grapple check as the DC. Escaping a grapple is a standard action; escaping a net or moving 1 square through a tight space is a full-round action; ropes, binder cuffs and manacles take 1 minute.</p>",
+    "common": true,
+    "dcFrom": "grapple",
+    "effects": [
+      {
+        "label": "Out of the grapple",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "freesGrapple": true
+      }
+    ],
+    "shortcut": "combat"
+  }
+}

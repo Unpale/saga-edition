@@ -1,0 +1,60 @@
+{
+  "_id": "sagaE44136c943c0",
+  "name": "Power Pack Bomb",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.2,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "illegal"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Power Pack Bomb: DC 15 (25 with a timing device; -5 with Tech Specialist); failing by 10+, or any failure with a timing device, detonates it immediately",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Improvised from 2-5 power packs and mesh tape. Mechanics DC 15 over 2 minutes (fail by 10+: it explodes at once); with a timing device DC 25 and a tool kit (any failure explodes); Tech Specialist lowers either DC by 5. Explodes 1d6 rounds after arming and cannot be disarmed. Area attack, 2-square burst: 2 damage dice per pack, of that pack's weapon die (d6 for a standard cell). Can be thrown like a grenade or placed.</p><p><em>Damage Varies**; Type Energy; Size Small.</em></p><p><em>Cost: N/A.</em></p>",
+    "stackable": true,
+    "size": "fine",
+    "plural": "Power Pack Bombs"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 765000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

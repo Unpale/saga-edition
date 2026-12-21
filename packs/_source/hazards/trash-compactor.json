@@ -1,0 +1,37 @@
+{
+  "_id": "sagaHz88497022ab",
+  "name": "Trash Compactor",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 10,
+    "keywords": [
+      "Artificial",
+      "Crushing"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature, droid or object starts its turn inside a fully closed compactor.",
+    "attack": null,
+    "defense": "",
+    "damage": "10d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "No attack roll is made; the damage is dealt automatically.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays inside.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "The walls take 10 rounds to close, stay shut for 5 rounds, then take 10 rounds to open again.",
+    "description": "<p>Closing walls that crush whatever is caught between them.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

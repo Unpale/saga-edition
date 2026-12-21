@@ -1,0 +1,83 @@
+{
+  "_id": "sagaK2ee15d6c884",
+  "name": "Balance",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-balance",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "8-15 cm wide",
+        "dc": 10
+      },
+      {
+        "label": "4-7 cm wide",
+        "dc": 15
+      },
+      {
+        "label": "Under 4 cm wide",
+        "dc": 20
+      },
+      {
+        "label": "Catch the ledge or wire after falling",
+        "dc": 15
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Slippery or unstable surface",
+        "value": 5,
+        "to": "dc"
+      }
+    ],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "You fall prone and must make a DC 15 Acrobatics check to catch the ledge or wire.",
+    "tiers": [],
+    "description": "<p>Move at half speed along a narrow surface such as a ledge or wire; the DC depends on its width. You are flat-footed while balancing unless trained in Acrobatics. If you take damage while balancing, check again at the same DC or fall.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "Fall prone",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": true,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

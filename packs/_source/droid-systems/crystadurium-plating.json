@@ -1,0 +1,67 @@
+{
+  "_id": "sagaR98a2728608a",
+  "name": "Crystadurium Plating",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 50000,
+    "costFactor": true,
+    "costText": "",
+    "weight": 30,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [
+      "military",
+      "rare"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "heavy",
+    "armorBonus": 10,
+    "maxDex": 2,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Crystadurium Plating: reduce damage from a blaster attack by 1 per die of damage",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Built-in heavy droid armor that lowers the damage of blaster attacks against the droid by 1 point for each die of damage rolled. A droid running in heavy armor moves at most 3 times its speed.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 855000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_id": "sagaN91fb15ad5c4",
+  "name": "Unleashed Force Blast",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Force Blast"
+    ],
+    "sensitive": true,
+    "power": "Force Blast",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "totalTimes": 2
+      }
+    ],
+    "description": "<p>The power's damage is doubled.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

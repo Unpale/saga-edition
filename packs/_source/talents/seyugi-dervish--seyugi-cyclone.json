@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT4130dfa9cd2",
+  "name": "Seyugi Cyclone",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Seyugi Dervish",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "keep": "second",
+        "max": 1,
+        "shape": "reach",
+        "when": [
+          "unarmed"
+        ],
+        "action": "standard",
+        "costsForce": true,
+        "confirm": true,
+        "condition": "everyone in reach, for a Force Point"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While wielding no weapons other than combat gloves, a stunning gauntlet or shockboxing gloves, spend a Force Point to use Whirlwind Attack as a standard action without the feat. Counts as a prerequisite for Whirlwind Attack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5343000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,110 @@
+{
+  "_id": "sagaY109f6e28b27",
+  "name": "Hardpoint",
+  "type": "vehicleSystem",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "weapon",
+    "quantity": 1,
+    "cost": "500",
+    "costBase": 500,
+    "costBySize": false,
+    "stock": false,
+    "emplacementPoints": 1,
+    "availability": "Military",
+    "station": "",
+    "damage": "",
+    "multiplier": 1,
+    "damageType": "",
+    "ion": false,
+    "attackBonus": 0,
+    "damageBonus": 0,
+    "range": "",
+    "rangesCharacter": "",
+    "rangesStarship": "",
+    "autofire": false,
+    "autofireOnly": false,
+    "area": "",
+    "areaRadius": 1,
+    "battery": 1,
+    "pointDefense": false,
+    "guided": false,
+    "group": "",
+    "tractor": false,
+    "hyperdriveClass": 0,
+    "driveSpeed": 0,
+    "ammoType": "",
+    "ammoCapacity": 0,
+    "ammoLeft": 0,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "armorBonus": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": -10,
+        "condition": "while carrying a heavy load of hardpoint arrays (more loaded arrays than the ship's cost modifier)",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.initiative",
+        "value": -10,
+        "condition": "while carrying a heavy load of hardpoint arrays (more loaded arrays than the ship's cost modifier)",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "speedStarship",
+        "value": 0,
+        "condition": "Hardpoints: a heavy load cuts speed to three quarters and limits all-out movement to three times speed",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "hp",
+        "value": 0,
+        "condition": "Hardpoints: each time damage moves the ship one step down the condition track, half the payload on its hardpoints is lost at random",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Hardpoints: DC 15 and 1 minute to swap a payload",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "Hardpoints: an empty hardpoint folds away and takes a DC 25 Perception or Use Computer check, modified by range, to notice",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>An external array of four mounts for missiles, torpedoes, bombs, mines (1 mount each, 2 if limited to Colossal or larger ships) or drop tanks. An array counts as one weapon; arrays with the same load can be fire-linked. Swapping a payload is DC 15 Mechanics and 1 minute. Loaded arrays above the ship's cost modifier, up to twice it, are a heavy load. Each step down the condition track from damage loses half the payload.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 171000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

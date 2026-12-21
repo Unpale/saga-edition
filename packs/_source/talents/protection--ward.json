@@ -1,0 +1,54 @@
+{
+  "_id": "sagaTcd66dbb7035",
+  "name": "Ward",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Protection",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "allies",
+        "duration": "turnEnd",
+        "text": "{source} gives you soft cover while you stay adjacent.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "type": "cover",
+            "nearSquares": 1,
+            "nearWho": "ally"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, designate an adjacent ally; you give it soft cover against all attacks while it stays adjacent, until the end of your next turn. You cannot be warded if you used Ward since your last turn, nor use it while you are warded.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5554000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb01f442fe85",
+  "name": "Blood in the Water",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+1 die of damage against a target that has taken damage since the start of its last turn.</p>",
+    "modifiers": [
+      {
+        "target": "damage.all",
+        "value": 0,
+        "dice": 1,
+        "when": [
+          "targetDamagedLately"
+        ],
+        "condition": "Blood in the Water: the target was damaged since your last turn began"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Firaxa"
+      ],
+      "plain": "Blood in the Water",
+      "covers": [
+        "Blood in the Water"
+      ]
+    }
+  }
+}

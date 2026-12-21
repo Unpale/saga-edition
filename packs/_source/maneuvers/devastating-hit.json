@@ -1,0 +1,38 @@
+{
+  "_id": "sagaMvb73a61400f",
+  "name": "Devastating Hit",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "gunner",
+    "descriptors": [
+      "gunner"
+    ],
+    "targets": "One vehicle within range.",
+    "check": "attack",
+    "tiers": [
+      {
+        "dc": 0,
+        "text": "Normal weapon damage plus 1 extra die.",
+        "dice": 1
+      },
+      {
+        "dc": 5,
+        "text": "Normal weapon damage plus 2 extra dice.",
+        "dice": 2
+      },
+      {
+        "dc": 10,
+        "text": "Normal weapon damage plus 3 extra dice.",
+        "dice": 3
+      }
+    ],
+    "special": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You make an attack that deals extra dice of damage the more it beats the target's Reflex Defense.</p>",
+    "does": "strike"
+  }
+}

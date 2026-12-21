@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKa4c6bdd98f9",
+  "name": "Weather the Extremes",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-survivor-of-ryloth",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per hour in extreme heat or cold.",
+    "success": "You and up to 10 allies can use the result in place of Fortitude Defense against the hazard's hourly attack.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>You and up to 10 allies can use the result in place of Fortitude Defense against the hazard's hourly attack.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "sagaF2cdba5d7a0d",
+  "name": "Stand Tall",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Allies strike back",
+        "trigger": "hurt",
+        "grantTo": "allies",
+        "within": 6,
+        "grants": "attack",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you take damage, every ally within 6 squares and in your line of sight can make a single attack against the attacker as a reaction.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 452000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

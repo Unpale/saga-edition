@@ -1,0 +1,58 @@
+{
+  "_id": "sagaT85f220d490f",
+  "name": "Expert Tracker",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Awareness",
+    "prerequisites": [
+      "Acute Senses"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 5,
+        "condition": "moving at normal speed",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-track"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>No penalty on Survival checks to follow tracks while moving at normal speed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1002000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

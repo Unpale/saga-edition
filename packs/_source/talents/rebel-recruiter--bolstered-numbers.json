@@ -1,0 +1,80 @@
+{
+  "_id": "sagaT134bfcf3a40",
+  "name": "Bolstered Numbers",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Rebel Recruiter",
+    "prerequisites": [
+      "Recruit Enemy"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-recruit-enemy"
+        ],
+        "within": 99
+      },
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "alongside": true,
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "type": "morale"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a successful Recruit Enemy, you and allies in sight gain +2 on attack rolls for the rest of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5673000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

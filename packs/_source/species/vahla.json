@@ -1,0 +1,96 @@
+{
+  "_id": "sagaSc882c376fa7",
+  "name": "Vahla",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": -2,
+      "int": 2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Vahla",
+    "rules": [],
+    "grantsFeats": [
+      "Force Sensitivity"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "forcePoints",
+        "value": 0,
+        "condition": "Dark Side Stigma: reducing your Dark Side Score by 1 costs 2 Force Points",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Vahla.</p><p>Bonus Feat: Force Sensitivity at 1st level. Dark Side Stigma: must spend 2 Force Points, not 1, to lower its Dark Side Score by 1. Heightened Agility: may reroll Acrobatics checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Vahla"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 119000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

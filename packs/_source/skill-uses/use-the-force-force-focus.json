@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK94cc4ff9f8d",
+  "name": "Force Focus",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-force-focus",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Regain one spent Force power.",
+    "failure": "No power regained.",
+    "tiers": [],
+    "description": "<p>Regain one spent Force power. No power regained.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

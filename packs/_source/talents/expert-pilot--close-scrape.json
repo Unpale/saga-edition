@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTc5866b80731",
+  "name": "Close Scrape",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "skillUse": "pilot-close-scrape"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "closeScrape"
+    ],
+    "description": "<p>Piloting a Colossal or smaller vehicle, make a Pilot check as a reaction against the attack roll of a critical hit; on success it becomes a normal hit.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "pilot-close-scrape"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5594000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

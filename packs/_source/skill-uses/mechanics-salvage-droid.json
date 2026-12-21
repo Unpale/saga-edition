@@ -1,0 +1,70 @@
+{
+  "_id": "sagaSalvDroid001",
+  "name": "Salvage a Destroyed Droid",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-salvage-droid",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "Hours to weeks, as the GM decides",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The droid is rebuilt: it regains hit points equal to its character level, and its persistent conditions are removed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>A destroyed droid is rebuilt with spare parts worth half of what it cost, paid when the work is done. A reactivated droid can help with Aid Another, but cannot do the work itself.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Rebuilt",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "@target.level",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "onlyKind": "droid",
+        "clearsPersistent": true,
+        "removes": [
+          "dead"
+        ]
+      }
+    ],
+    "bringsQuirk": true,
+    "price": "@cost / 2",
+    "onlyWithRule": "droidSalvage"
+  }
+}

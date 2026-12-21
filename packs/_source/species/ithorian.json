@@ -1,0 +1,129 @@
+{
+  "_id": "sagaS6d5619dca53",
+  "name": "Ithorian",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": -2,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": 2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Knowledge (Life Sciences))",
+        "skill": "knowledgeLifeSciences"
+      }
+    ],
+    "languages": "Basic, Ithorese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "species",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "steps": -1,
+        "blastAttack": "@level",
+        "blastDefense": "fortitude",
+        "blastHalf": true,
+        "blastArea": "cone",
+        "blastSize": 6,
+        "label": "Bellow",
+        "blastDamage": "3d6"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "steps": -1,
+        "blastAttack": "@level",
+        "blastDefense": "fortitude",
+        "blastHalf": true,
+        "blastArea": "cone",
+        "blastSize": 6,
+        "label": "Bellow with more dice",
+        "blastDamage": "(3 + @amount)d6",
+        "amountMax": "4",
+        "stepsFormula": "-1 - @amount"
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, +2 Cha, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ithorese.</p><p>Bellow: standard action, attack 1d20 + character level against the Fortitude Defense of every creature and unattended object in a 6-square cone; 3d6 sonic damage, half on a miss. Each use moves the Ithorian -1 step on the condition track; each extra 1d6 added costs another -1 step. Conditional Bonus Feat: Skill Focus (Knowledge (Life Sciences)) if trained in it. Iron Will: +2 species bonus to Will Defense. Survival Instinct: may reroll Survival checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Ithorese"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 141000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

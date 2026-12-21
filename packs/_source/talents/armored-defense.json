@@ -1,0 +1,29 @@
+{
+  "_id": "sagaTalArmoredDe",
+  "name": "Armored Defense",
+  "type": "talent",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "tree": "Armor Specialist",
+    "prerequisites": [],
+    "grantedSkills": [],
+    "rules": [
+      "armoredDefense"
+    ],
+    "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p><p><em>Applied automatically.</em></p>",
+    "modifiers": [],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

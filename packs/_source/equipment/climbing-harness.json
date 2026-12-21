@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE07e6f9fb04c",
+  "name": "Climbing Harness",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.7,
+    "cost": 45,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.climb",
+        "value": 0,
+        "condition": "With the harness on a line, you fall only if you fail by 10 or more",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "climb-climb-surface"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Secures the wearer to a climbing line. While using it, a failed Climb check causes a fall only if it fails by 10 or more.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 826000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

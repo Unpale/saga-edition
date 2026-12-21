@@ -1,0 +1,40 @@
+{
+  "_id": "sagaT35fe7476a6c",
+  "name": "Greater Focused Force Talisman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Item",
+    "prerequisites": [
+      "Force Talisman",
+      "Focused Force Talisman"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>The Force Point you spend through Focused Force Talisman does not count against the limit of one Force Point per turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5006000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

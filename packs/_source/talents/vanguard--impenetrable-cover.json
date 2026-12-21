@@ -1,0 +1,80 @@
+{
+  "_id": "sagaT134f4a60fc5",
+  "name": "Impenetrable Cover",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Vanguard",
+    "prerequisites": [
+      "Maximize Cover"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "dr",
+        "value": 0,
+        "formula": "@classLevel",
+        "condition": "Impenetrable Cover: while you have cover from the attacker",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "cover"
+        ],
+        "action": "",
+        "marked": false,
+        "allyMin": 0,
+        "allyWithin": 0,
+        "whenAny": [],
+        "stateAny": [],
+        "weaponNames": [],
+        "perAlly": "",
+        "unless": [],
+        "state": [],
+        "confirm": false,
+        "rider": false,
+        "dice": 0,
+        "within": 0,
+        "extraDamage": "",
+        "ability": "",
+        "abilityBelow": 0,
+        "abilityAtLeast": 0,
+        "forItem": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While you have cover against a target, you gain damage reduction equal to your class level against it, as long as you still have cover when it attacks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5089000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

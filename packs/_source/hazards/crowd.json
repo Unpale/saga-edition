@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHzecac6fe5e9",
+  "name": "Crowd",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature or droid starts its turn in the crowd.",
+    "attack": 4,
+    "defense": "reflex",
+    "damage": "2d10",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the crowd.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgeSocialSciences",
+        "dc": 24,
+        "requires": "",
+        "text": "Reads how the crowd will move; +5 bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "persuasion",
+        "dc": 19,
+        "requires": "",
+        "text": "Gets the crowd to make way for the character and allies; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "The crowd's attitude modifies the hazard: Hostile +5 to attack and +1d10 damage; Unfriendly +2 to attack; Indifferent no change; Friendly -2 to attack; Helpful -5 to attack and -1d10 damage.",
+    "description": "<p>A dense mass of people that blocks movement and can trample those caught in it.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

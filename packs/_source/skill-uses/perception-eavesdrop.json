@@ -1,0 +1,45 @@
+{
+  "_id": "sagaK0271b879dad",
+  "name": "Eavesdrop",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-eavesdrop",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Normal surroundings, or distant and ambient noises",
+        "dc": 10
+      },
+      {
+        "label": "Relatively noisy area",
+        "dc": 15
+      },
+      {
+        "label": "Particularly loud area",
+        "dc": 25
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "As a swift action you may try again to see or hear something you failed, or believe you failed, to notice.",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Listen in on a conversation in a language you understand; noisy surroundings raise the DC. The same DC 10 check lets you detect and identify distant or ambient noises by actively listening.</p>",
+    "common": true
+  }
+}

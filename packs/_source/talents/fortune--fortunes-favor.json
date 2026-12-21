@@ -1,0 +1,67 @@
+{
+  "_id": "sagaTd388d1e6c80",
+  "name": "Fortune's Favor",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 0,
+        "type": "",
+        "condition": "the free standard action may be used for something other than an attack",
+        "group": "",
+        "useSkill": "",
+        "on": "crit",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you score a critical hit you gain a free standard action, which must be used before your turn ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Free standard action, used to attack",
+        "trigger": "crit",
+        "asks": true,
+        "applies": "self",
+        "duration": "manual",
+        "grants": "attack"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1023000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

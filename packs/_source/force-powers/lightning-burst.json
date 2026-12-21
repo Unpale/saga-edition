@@ -1,0 +1,81 @@
+{
+  "_id": "sagaP3cf96d8b9ca",
+  "name": "Lightning Burst",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "All enemies adjacent to you",
+    "versus": "reflex",
+    "tiers": [],
+    "damage": "3d6",
+    "halfOnMiss": true,
+    "special": "Force Point when activating: +2d6 damage. Can be maintained as a standard action if you have not moved since activating it: make a new Use the Force check against the Reflex Defense of each enemy then adjacent to you.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Hit: -1 step",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atMargin": 0
+      },
+      {
+        "label": "Force Point: +2d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDamage": "2d6"
+      }
+    ],
+    "description": "<p>Lightning arcs from your body into every enemy next to you. One Use the Force check is compared with each target's Reflex Defense: a hit deals Force damage and moves the target 1 step down the condition track; a miss deals half damage and no condition step.</p>",
+    "area": "adjacent",
+    "areaRadius": 1,
+    "areaWho": "enemies",
+    "maintain": "standard",
+    "maintainHurt": false,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 45000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "sagaK2821e88d9be",
+  "name": "Start Battle",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "initiative"
+    ],
+    "key": "initiative-start-battle",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Piloting a Colossal vehicle (any class)",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Piloting a Gargantuan vehicle",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Piloting a Huge vehicle",
+        "value": -2,
+        "to": "check"
+      },
+      {
+        "label": "Piloting a Large vehicle",
+        "value": -1,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When a fight starts, each character aware of it makes an Initiative check and acts in order from highest result to lowest. A character piloting a vehicle applies the vehicle's size modifier to the check.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

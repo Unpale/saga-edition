@@ -1,0 +1,45 @@
+{
+  "_id": "sagaAb860c276c73",
+  "name": "Poison (Raquor'daan)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Claws or Tail Attack damage a living creature, the poison attacks at +10 against Fortitude Defense: -1 step on a hit. A creature it moves to the bottom of the condition track is immobilized, not unconscious. It attacks again each round until a DC 10 Treat Injury check cures it.</p>",
+    "attack": 10,
+    "defense": "fortitude",
+    "steps": -1,
+    "recurs": "turnStart",
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Claw",
+      "Tail Attack"
+    ],
+    "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious.",
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 10,
+        "requires": "",
+        "text": "Ends the poison.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Raquor'daan"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

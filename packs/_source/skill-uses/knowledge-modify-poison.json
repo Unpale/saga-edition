@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKec88bff9da8",
+  "name": "Modify Poison",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeLifeSciences"
+    ],
+    "key": "knowledge-modify-poison",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Change the poison's delivery method (contact, ingested or inhaled).",
+    "failure": "The delivery method is unchanged.",
+    "tiers": [],
+    "description": "<p>Change the poison's delivery method (contact, ingested or inhaled). The delivery method is unchanged.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

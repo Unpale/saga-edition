@@ -1,0 +1,43 @@
+{
+  "_id": "sagaHza4c5d771d0",
+  "name": "Power Diffusion Tunnel",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature is in the tunnel when a burst of energy passes through.",
+    "attack": null,
+    "defense": "",
+    "damage": "1d4",
+    "damageType": "electricity",
+    "each": "CL of the station",
+    "eachMax": 20,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "No attack roll is made; the damage is dealt automatically.",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Every 3 rounds.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "A buffer in the tunnel has 10 hit points: if one is damaged, use Power Diffusion Tunnel (Damaged Buffer).",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A corridor of buffers through which surplus power is bled off.</p>"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT5c86447db3a",
+  "name": "Sith Reverence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Believer Disciple",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 1,
+        "condition": "",
+        "type": "morale",
+        "nearSquares": 20,
+        "nearWho": "ally",
+        "nearOnly": "darker"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>+1 morale bonus on attack rolls while within 20 squares and in sight of an ally whose Dark Side Score is at least yours.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5114000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "sagaK51557232bbd",
+  "name": "Deceive: Deceptive Appearance",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-deceive-deceptive-appearance",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute to 2 weeks, by difficulty",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception of each character who sees it",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Simple deception",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Moderate deception",
+        "value": 0,
+        "to": "check"
+      },
+      {
+        "label": "Difficult deception",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Incredible deception",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Outrageous deception",
+        "value": -20,
+        "to": "check"
+      },
+      {
+        "label": "Rushed (time of one step easier)",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "A failed check generally leaves the target too suspicious for another Deception in the same circumstances.",
+    "success": "The viewer believes the appearance is authentic.",
+    "failure": "That viewer detects the deception.",
+    "tiers": [],
+    "description": "<p>Create a disguise, forged document or other false appearance. Roll once when it is made; the result is compared to the Perception check of every character who later encounters it. Creating it takes 1 minute for a simple deception, 10 minutes for moderate, 1 hour for difficult, 1 day for incredible and 2 weeks for outrageous. You may rush it, taking the time of the next easier step (minimum simple) for a -10 penalty.</p>",
+    "common": true,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-sense-deception",
+    "retryWait": "never",
+    "retryPer": "target"
+  }
+}

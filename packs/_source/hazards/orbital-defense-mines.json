@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHz9d0d0abe68",
+  "name": "Orbital Defense Mines",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Space",
+    "trigger": "A starship tries to pass through the mine net around a protected world.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "(3d10) * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count, for 5 rounds.",
+    "initiative": 8,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 16,
+        "requires": "",
+        "text": "As a reaction, halves the damage (one-quarter if already halved).",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 16,
+        "requires": "",
+        "text": "Detects the mines; as a standard action, tracks them on sensors for +2 dodge bonus to the ship's Reflex Defense against them.",
+        "ends": false
+      }
+    ],
+    "special": "Assumes the ship is crossing a net covering the whole planet. If the mines cover only some squares instead, they trigger when a ship enters a mine's square or one next to it, and do not recur.",
+    "description": "<p>Hidden mines that home in on approaching ships and explode.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

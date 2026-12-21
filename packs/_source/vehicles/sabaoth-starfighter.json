@@ -1,0 +1,130 @@
+{
+  "_id": "sagaV573d523c897",
+  "name": "Sabaoth Starfighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 36
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 75,
+      "max": 75,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,110 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 0,
+    "cargo": "50 Kilograms",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "170,000 (72,000 Used)",
+    "stations": [
+      {
+        "id": "9b11b236",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "Sabaoth Starfighter",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "3a1500876de67a91",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "9b11b236",
+        "quantity": 4,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 3000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 32300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 17,
+        "flatFooted": 11,
+        "fortitude": 23,
+        "threshold": 33,
+        "hp": 75,
+        "initiative": 12,
+        "perception": 8,
+        "pilot": 12,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 28,
+        "baseAttack": 5,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 8,
+            "damage": "4d10x2"
+          }
+        }
+      }
+    }
+  }
+}

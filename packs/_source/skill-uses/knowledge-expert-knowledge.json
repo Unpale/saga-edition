@@ -1,0 +1,48 @@
+{
+  "_id": "sagaKefe7cc46dc0",
+  "name": "Expert Knowledge",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeBureaucracy",
+      "knowledgeGalacticLore",
+      "knowledgeLifeSciences",
+      "knowledgePhysicalSciences",
+      "knowledgeSocialSciences",
+      "knowledgeTactics",
+      "knowledgeTechnology"
+    ],
+    "key": "knowledge-expert-knowledge",
+    "trained": true,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Simple question",
+        "dc": 15
+      },
+      {
+        "label": "Tough question",
+        "dc": 25
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "No retry; the roll represents what you know.",
+    "success": "You know the answer to the question.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Answer a question within your field of study that calls for some expertise. The DC runs from 15 for simple questions to 25 for tough ones, and the Gamemaster may adjust it for the character's personal experience of the subject.</p>",
+    "common": true,
+    "retryWait": ""
+  }
+}

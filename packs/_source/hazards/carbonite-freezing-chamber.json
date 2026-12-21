@@ -1,0 +1,57 @@
+{
+  "_id": "sagaHzd9db887e96",
+  "name": "Carbonite Freezing Chamber",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A living creature is in the chamber when it is set off; the freezing takes 1 round.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "3d8",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Frozen in carbonite: unconscious, and can take no actions until thawed.",
+    "missEffect": "No damage, but the creature is frozen all the same.",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 15,
+        "requires": "",
+        "text": "A creature next to the chamber that takes damage from a melee attack keeps from falling in.",
+        "ends": false
+      }
+    ],
+    "special": "The slab has 70 hit points and DR 10, and protects whoever is inside even in vacuum. For coming out of it, use Carbonite Freezing Chamber (Thawed). Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "unconscious"
+    ],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A pit 3 meters deep that flash-freezes its contents in carbonite, worked from a control panel beside it.</p>",
+    "blocksActions": [
+      "standard",
+      "move",
+      "swift"
+    ]
+  }
+}

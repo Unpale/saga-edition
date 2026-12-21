@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHzde35e08809",
+  "name": "Radiation (Mild)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [],
+    "environment": "Radiation",
+    "trigger": "A creature is exposed to mild radiation.",
+    "attack": 1,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical kit",
+        "text": "Treats the radiation.",
+        "ends": true
+      }
+    ],
+    "special": "A creature killed by radiation can be revived, but reviving it does not remove the radiation; that must be treated separately.",
+    "description": "<p>Mild radiation exposure; the attack ignores damage reduction and shield rating.</p>",
+    "kinds": [
+      "radiation"
+    ],
+    "grade": 1
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "_id": "sagaF5bb85d27e91",
+  "name": "Separatist Military Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 1,
+        "condition": "only one attack per turn",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance",
+        "when": [
+          "allyAdjacent"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While adjacent to at least one ally, gain a +1 circumstance bonus on one attack roll on your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 422000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

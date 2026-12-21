@@ -1,0 +1,295 @@
+{
+  "_id": "sagaNaf78b1f74c9",
+  "name": "Shyrack",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 4,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 9
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 4
+      }
+    },
+    "clManual": 3,
+    "noConstitution": false,
+    "hp": {
+      "value": 26,
+      "max": 26,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [
+      {
+        "mode": "fly",
+        "squares": 6
+      }
+    ],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "scent",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 8
+      },
+      "fortitude": {
+        "misc": 4
+      },
+      "will": {
+        "misc": 4
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Subterranean Beast 4</p>"
+  },
+  "prototypeToken": {
+    "name": "Shyrack",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "215858323759b2e0",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 4,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "6dded8dd5e03eaf9",
+      "name": "Skill Focus (Perception)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "perception",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "39645f90e866fe9f",
+      "name": "Skill Training (Survival)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "survival",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +6 to hit, 1d6+3.</p>"
+      },
+      "_id": "ec94304c9d5dd7eb",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "729f8b34b20d95c7",
+      "name": "Overwhelm",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>+2 on melee attack rolls for each allied creature of its kind next to both it and its target.</p>",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "formula": "",
+            "condition": "Overwhelm: for each allied Shyrack next to both it and the target",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "perAlly": "allyNearTarget"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "eb966d5811412684",
+      "name": "Subterranean",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>May reroll a Perception check; the second result stands.</p>",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "formula": "",
+            "condition": "may reroll; the second result stands",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "kind": "reroll",
+            "keep": "second"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 40900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 3,
+        "hp": 26,
+        "threshold": 16,
+        "reflex": 17,
+        "fortitude": 16,
+        "will": 17,
+        "bab": 3,
+        "initiative": 1,
+        "skills": {
+          "perception": 15,
+          "survival": 10
+        }
+      }
+    }
+  }
+}

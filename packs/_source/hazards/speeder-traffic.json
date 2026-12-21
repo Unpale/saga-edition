@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHz5e78b208cc",
+  "name": "Speeder Traffic",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature starts its turn in the traffic.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "4d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the traffic.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 23,
+        "requires": "",
+        "text": "Weaves through; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "jump",
+        "dc": 23,
+        "requires": "",
+        "text": "Dodges or leaps between speeders; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 18,
+        "requires": "",
+        "text": "Watches for oncoming speeders; +1 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>Fast-moving vehicles in a busy traffic lane.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

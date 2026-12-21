@@ -1,0 +1,45 @@
+{
+  "_id": "sagaFd5bbed5d5b9",
+  "name": "Force Regimen Mastery",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Force Sensitivity"
+    ],
+    "grantsFeats": [],
+    "requirements": "Trained in Use the Force",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "forceRegimens",
+        "value": 0,
+        "condition": "",
+        "formula": "max(1, 1 + @abilities.wis.mod)"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Learn 1 + your Wisdom modifier (minimum 1) Force Regimens. Can be taken more than once. If your Wisdom modifier rises permanently, gain one Force Regimen per time taken.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 271000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

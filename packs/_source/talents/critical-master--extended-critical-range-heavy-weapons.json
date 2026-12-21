@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT11f4c212ea3",
+  "name": "Extended Critical Range (Heavy Weapons)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Critical Master",
+    "prerequisites": [],
+    "requirements": "Base attack bonus +10, Weapon Proficiency (Heavy Weapons)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "critRange",
+        "value": 19,
+        "condition": "",
+        "group": "Heavy Weapons",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your critical range with heavy weapons widens by 1, such as 19-20. Only a natural 20 is an automatic hit.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5157000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

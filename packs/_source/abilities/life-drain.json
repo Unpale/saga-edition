@@ -1,0 +1,28 @@
+{
+  "_id": "sagaAb8933b92db3",
+  "name": "Life Drain",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A living creature its Sting damages also moves -1 persistent step down the condition track. One its Sting brings to 0 hit points dies, unless it spends a Force Point to fall unconscious instead.</p>",
+    "defense": "",
+    "steps": -1,
+    "persistent": true,
+    "livingOnly": true,
+    "onDamage": [
+      "Sting"
+    ],
+    "special": "Reduced to 0 hit points by the Sting: killed, unless it spends a Force Point to be unconscious instead."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Energy Spider"
+      ],
+      "plain": "Life Drain",
+      "covers": [
+        "Life Drain"
+      ]
+    }
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "_id": "sagaSf5462e9f426",
+  "name": "Near-Human (Ability Adjustment)",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [
+      {
+        "label": "+2 Strength, -2 Dexterity",
+        "abilities": {
+          "str": 2,
+          "dex": -2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Strength, -2 Constitution",
+        "abilities": {
+          "str": 2,
+          "dex": 0,
+          "con": -2,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Strength, -2 Intelligence",
+        "abilities": {
+          "str": 2,
+          "dex": 0,
+          "con": 0,
+          "int": -2,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Strength, -2 Wisdom",
+        "abilities": {
+          "str": 2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": -2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Strength, -2 Charisma",
+        "abilities": {
+          "str": 2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": -2
+        }
+      },
+      {
+        "label": "+2 Dexterity, -2 Strength",
+        "abilities": {
+          "str": -2,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Dexterity, -2 Constitution",
+        "abilities": {
+          "str": 0,
+          "dex": 2,
+          "con": -2,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Dexterity, -2 Intelligence",
+        "abilities": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": -2,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Dexterity, -2 Wisdom",
+        "abilities": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": -2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Dexterity, -2 Charisma",
+        "abilities": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": -2
+        }
+      },
+      {
+        "label": "+2 Constitution, -2 Strength",
+        "abilities": {
+          "str": -2,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Constitution, -2 Dexterity",
+        "abilities": {
+          "str": 0,
+          "dex": -2,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Constitution, -2 Intelligence",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": -2,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Constitution, -2 Wisdom",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": -2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Constitution, -2 Charisma",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "cha": -2
+        }
+      },
+      {
+        "label": "+2 Intelligence, -2 Strength",
+        "abilities": {
+          "str": -2,
+          "dex": 0,
+          "con": 0,
+          "int": 2,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Intelligence, -2 Dexterity",
+        "abilities": {
+          "str": 0,
+          "dex": -2,
+          "con": 0,
+          "int": 2,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Intelligence, -2 Constitution",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": -2,
+          "int": 2,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Intelligence, -2 Wisdom",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 2,
+          "wis": -2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Intelligence, -2 Charisma",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 2,
+          "wis": 0,
+          "cha": -2
+        }
+      },
+      {
+        "label": "+2 Wisdom, -2 Strength",
+        "abilities": {
+          "str": -2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Wisdom, -2 Dexterity",
+        "abilities": {
+          "str": 0,
+          "dex": -2,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Wisdom, -2 Constitution",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": -2,
+          "int": 0,
+          "wis": 2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Wisdom, -2 Intelligence",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": -2,
+          "wis": 2,
+          "cha": 0
+        }
+      },
+      {
+        "label": "+2 Wisdom, -2 Charisma",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "cha": -2
+        }
+      },
+      {
+        "label": "+2 Charisma, -2 Strength",
+        "abilities": {
+          "str": -2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 2
+        }
+      },
+      {
+        "label": "+2 Charisma, -2 Dexterity",
+        "abilities": {
+          "str": 0,
+          "dex": -2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 2
+        }
+      },
+      {
+        "label": "+2 Charisma, -2 Constitution",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": -2,
+          "int": 0,
+          "wis": 0,
+          "cha": 2
+        }
+      },
+      {
+        "label": "+2 Charisma, -2 Intelligence",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": -2,
+          "wis": 0,
+          "cha": 2
+        }
+      },
+      {
+        "label": "+2 Charisma, -2 Wisdom",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": -2,
+          "cha": 2
+        }
+      }
+    ],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "reach": 1,
+    "hands": 2,
+    "naturalWeapons": [],
+    "bonusFeats": 1,
+    "bonusTrainedSkills": 0,
+    "featOrSkill": true,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic",
+    "rules": [],
+    "grantsFeats": [],
+    "grantsUses": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> choose +2 to one ability and -2 to another. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>A Near-Human is a Human with one trait in place of either the bonus feat or the bonus trained skill, and one to three small physical differences (eyes, skin, hair, fingers and the like) that normally have no effect on play. Ability Adjustment: One ability score is 2 higher and another, also of the player's choice, 2 lower.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Which it keeps, the bonus feat or the bonus trained skill, is asked when it is dropped. Its choice of ability modifiers is asked when it is dropped, and can be changed on this sheet.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

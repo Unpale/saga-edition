@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHz62c8de0a13",
+  "name": "Dim Light",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Subterranean",
+    "trigger": "A creature stands in shadowy light, up to twice the radius of a light source.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "It has concealment.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Darkvision and low-light vision ignore this concealment. On a scene whose light is judged, concealment is already worked out from the light.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "concealed"
+    ],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Shadowy light that makes whoever stands in it harder to see. It stays on the creature until taken off.</p>"
+  }
+}

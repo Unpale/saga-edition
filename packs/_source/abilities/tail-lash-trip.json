@@ -1,0 +1,26 @@
+{
+  "_id": "sagaAbc0135f6f0a",
+  "name": "Tail Lash Trip",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Its tail lash, on a hit, is followed by a grapple check to trip the target, as a free action.</p>",
+    "defense": "",
+    "onDamage": [
+      "Tail Lash"
+    ],
+    "grabs": "grapple",
+    "trigger": "Its tail lash hits."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Varactyl"
+      ],
+      "plain": "Tail Lash Trip",
+      "covers": [
+        "Trip"
+      ]
+    }
+  }
+}

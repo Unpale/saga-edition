@@ -1,0 +1,60 @@
+{
+  "_id": "sagaFaf67784d403",
+  "name": "Survivor of Ryloth",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Twi'lek",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-survivor-of-ryloth"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per hour in extreme heat or cold, make a Survival check; you and up to 10 allies can use the result in place of Fortitude Defense against the hazard's hourly attack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "survival-survivor-of-ryloth"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 206000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

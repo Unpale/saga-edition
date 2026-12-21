@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK9cc5b39ed74",
+  "name": "Disturbing Presence",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-disturbing-presence",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Move through enemies' threatened areas or fighting spaces without provoking attacks of opportunity; each such square costs 2 squares of movement.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Move through enemies' threatened areas or fighting spaces without provoking attacks of opportunity; each such square costs 2 squares of movement.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

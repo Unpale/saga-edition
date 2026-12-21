@@ -1,0 +1,37 @@
+{
+  "_id": "sagaT1967b3e786b",
+  "name": "Fall Back",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Squad Leader (Elite Trooper)",
+    "prerequisites": [],
+    "requirements": "Charisma 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Each member of your squad may at once move 2 squares, without drawing attacks of opportunity.</p><p>Your squad is you and up to as many others as your Elite Trooper level plus your Charisma modifier (at least one), on foot, in your line of sight and able to hear you; you name them as a free action on your first turn, and nobody is in two squads.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 9000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

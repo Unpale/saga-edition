@@ -1,0 +1,79 @@
+{
+  "_id": "sagaT2c538a9f94d",
+  "name": "Progenitor's Call",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Order of Shasa",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "use-the-force-progenitors-call"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Persistent condition (DC 15 Treat Injury or 8 hours rest); loses its standard action next turn.",
+        "modifiers": [],
+        "action": "standard",
+        "losesAction": "standard",
+        "persistent": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, make a Use the Force check against a target's Will Defense. On a success it moves -1 persistent step on the condition track and loses its standard action next turn. Once per creature per encounter; removed by DC 15 Treat Injury or 8 hours rest. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-progenitors-call"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5487000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

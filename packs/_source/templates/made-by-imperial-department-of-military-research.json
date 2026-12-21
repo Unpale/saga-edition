@@ -1,0 +1,26 @@
+{
+  "_id": "sagaTplef615fba9",
+  "_key": "!items!sagaTplef615fba9",
+  "name": "Made by Imperial Department of Military Research",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Built with tracking and recording gear: it sends its records on command to a reporting station or the nearest Imperial installation.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Built with tracking and recording gear: it sends its records on command to a rep"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

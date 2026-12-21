@@ -1,0 +1,49 @@
+{
+  "_id": "sagaTb904b725f81",
+  "name": "Burst Transfer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "2nd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.halfTime",
+        "value": 1,
+        "condition": "",
+        "skillUse": "use-computer-access-information"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "double the binary data sent to another Burst Transfer droid each round"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Double the Binary data you transfer to other Burst Transfer droids per round, and access information with Use Computer in half the time.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid2",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5755000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

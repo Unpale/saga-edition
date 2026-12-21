@@ -1,0 +1,39 @@
+{
+  "_id": "sagaHz9b9acd273e",
+  "name": "Razor Mushroom",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Contact",
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature or object touches the mushroom.",
+    "attack": 3,
+    "defense": "reflex",
+    "damage": "1d6+2",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Once per mushroom, when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "description": "<p>A fungus that lashes out with sharp edges when someone gets too close.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

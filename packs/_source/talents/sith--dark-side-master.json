@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT3adb4898d69",
+  "name": "Dark Side Master",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [
+      "Dark Side Adept"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "spend a Force Point to keep the better result of the reroll",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "darkSide"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you reroll for a [Dark Side] power, spend a Force Point to keep the better of the two results.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1176000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

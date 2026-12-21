@@ -1,0 +1,45 @@
+{
+  "_id": "sagaMvc2699f27e6",
+  "name": "Engine Hit",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "gunner",
+    "descriptors": [
+      "gunner"
+    ],
+    "targets": "One vehicle you just damaged with a critical hit or for at least its damage threshold.",
+    "check": "attack",
+    "tiers": [
+      {
+        "dc": 0,
+        "text": "The target's speed drops by 1 square for the rest of the encounter. An engineer aboard it can repair this with a full-round action and a DC 20 Mechanics check.",
+        "speed": 1,
+        "check": 20
+      },
+      {
+        "dc": 5,
+        "text": "The target's speed drops by 2 squares for the rest of the encounter. An engineer aboard it can repair this with a full-round action and a DC 25 Mechanics check.",
+        "speed": 2,
+        "check": 25
+      },
+      {
+        "dc": 10,
+        "text": "The target's speed drops by 3 squares for the rest of the encounter. An engineer aboard it can repair this with a full-round action and a DC 30 Mechanics check.",
+        "speed": 3,
+        "check": 30
+      }
+    ],
+    "special": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>After a critical hit or a hit at or above the damage threshold, you cripple the target's engines and lower its speed.</p>",
+    "does": "cripple",
+    "answers": [
+      "vehicleHit"
+    ],
+    "answersWithin": 0
+  }
+}

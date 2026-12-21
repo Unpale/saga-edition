@@ -1,0 +1,195 @@
+{
+  "_id": "sagaP71adcac0dd8",
+  "name": "Vornskr's Ferocity",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "Juyo",
+    "target": "One enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Make one lightsaber melee attack against the target; it deals +1 die of damage on a hit.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Make one lightsaber melee attack against the target; it deals +2 dice of damage on a hit.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Make one lightsaber melee attack against the target; it deals +3 dice of damage on a hit.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Make one lightsaber melee attack against the target; it deals +4 dice of damage on a hit.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Juyo talent: this power does not have the Dark Side descriptor for you. Force Point: you may use this power at the end of a charge.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 20: +1 die of damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Vornskr's Ferocity"
+            ],
+            "dice": 1
+          }
+        ],
+        "atResult": 20,
+        "endsOn": "attack",
+        "cost": ""
+      },
+      {
+        "label": "DC 25: +2 dice of damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Vornskr's Ferocity"
+            ],
+            "dice": 2
+          }
+        ],
+        "atResult": 25,
+        "endsOn": "attack",
+        "cost": ""
+      },
+      {
+        "label": "DC 30: +3 dice of damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Vornskr's Ferocity"
+            ],
+            "dice": 3
+          }
+        ],
+        "atResult": 30,
+        "endsOn": "attack",
+        "cost": ""
+      },
+      {
+        "label": "DC 35: +4 dice of damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Vornskr's Ferocity"
+            ],
+            "dice": 4
+          }
+        ],
+        "atResult": 35,
+        "endsOn": "attack",
+        "cost": ""
+      }
+    ],
+    "description": "<p>Lightsaber form power. You make one lightsaber melee attack that deals extra dice of damage, set by the check, if it hits.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 88000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

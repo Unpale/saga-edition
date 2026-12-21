@@ -1,0 +1,12 @@
+import { pathToFileURL } from "node:url"; import path from "node:path";
+globalThis.foundry = { utils: {}, data: { fields: {} }, abstract: {}, applications: { api: { ApplicationV2: class {} } } }; globalThis.Hooks = { on() {}, once() {} };
+const u = await import(pathToFileURL(path.join(process.argv[2], "module/upgrades.mjs")));
+let bad = 0, n = 0; const eq = (name, got, want) => { n++; if ( JSON.stringify(got) !== JSON.stringify(want) ) { bad++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
+const ring = form => ({ id: "ring", type: "upgrade", _source: { system: { fittedTo: "dag", mounts: true, mountOn: "rifle", alters: [{ field: "damage", how: "stepUp", value: "", on: "", cap: 0, form: "Mounted" }, { field: "size", how: "set", value: "large", on: "", cap: 0, form: "Mounted" }] } } });
+const dagger = form => ({ id: "dag", name: "Vibrodagger", type: "weapon", _source: { system: { damage: "2d4", damageType: "piercing", group: "Advanced Melee Weapons", size: "tiny", form, stripped: [] } } });
+const crew = form => { const items = [ring(), dagger(form)]; items.get = id => items.find(i => i.id === id); return { items }; };
+const on = u.mountedForms({ id: "rifle", parent: crew("Mounted") });
+eq("mounted: the rifle can stab", [on.forms.map(f => [f.label, f.damage, f.damageType, f.group, f.ranged, f.noAmmo]), on.size], [[["Vibrodagger", "2d6", "piercing", "Advanced Melee Weapons", "no", true]], "large"]);
+eq("not mounted: nothing", u.mountedForms({ id: "rifle", parent: crew("") }), { forms: [], size: "" });
+eq("another weapon: nothing", u.mountedForms({ id: "pistol", parent: crew("Mounted") }).forms.length, 0);
+console.log(bad ? `${bad} of ${n} failed` : `${n} passed`); process.exit(bad ? 1 : 0);

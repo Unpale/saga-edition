@@ -1,0 +1,125 @@
+{
+  "_id": "sagaP650c3e07281",
+  "name": "Infiltrator",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 4,
+    "fortitude": 0,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Camouflage",
+      "Bothan SpyNet",
+      "Infiltration",
+      "Spy"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "perception",
+      "stealth"
+    ],
+    "needFeats": [
+      "Skill Focus (Stealth)"
+    ],
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Camouflage",
+      "Spy"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Unarmed Stun",
+        "text": "You can declare before an unarmed attack that it is meant to stun. The attack then deals stun damage and +1 die of damage. The extra damage becomes +2 dice at 6th level and +3 dice at 10th level."
+      },
+      {
+        "level": 4,
+        "name": "Lead Infiltrator",
+        "text": "You can make one Stealth check for a number of allies in your line of sight equal to your Charisma bonus (minimum 1); your result replaces their Stealth checks. Allies must stay in your line of sight to keep the benefit. At 8th level the number of allies is doubled."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "Unarmed Stun: stun damage, with more dice",
+        "when": [
+          "unarmed"
+        ],
+        "dice": 1,
+        "fromLevel": 2,
+        "confirm": true
+      },
+      {
+        "target": "damage.stun",
+        "value": 1,
+        "condition": "",
+        "when": [
+          "unarmed"
+        ],
+        "confirm": true,
+        "fromLevel": 2
+      },
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "",
+        "when": [
+          "unarmed"
+        ],
+        "dice": 1,
+        "confirm": true,
+        "fromLevel": 6
+      },
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "",
+        "when": [
+          "unarmed"
+        ],
+        "dice": 1,
+        "confirm": true,
+        "fromLevel": 10
+      }
+    ],
+    "description": "<p>A stealth specialist who slips into guarded places, knocks out foes with stunning unarmed attacks, and sneaks a whole team in on a single Stealth check.</p>",
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Lead Infiltrator",
+        "leads": "stealth|stealth-sneak",
+        "leadsMost": "max(1, @abilities.cha.mod) * (1 + min(1, floor(@classLevel / 8)))",
+        "fromLevel": 4
+      }
+    ]
+  }
+}

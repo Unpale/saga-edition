@@ -1,0 +1,281 @@
+{
+  "_id": "sagaN86cc44ed023",
+  "name": "Ukian Torbull",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 1,
+    "size": "huge",
+    "abilities": {
+      "str": {
+        "value": 19
+      },
+      "dex": {
+        "value": 9
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 8
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "clManual": 0,
+    "noConstitution": false,
+    "hp": {
+      "value": 10,
+      "max": 10,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 12,
+    "speeds": [],
+    "languages": [],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 3
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "survival": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Huge Beast 1</p>"
+  },
+  "prototypeToken": {
+    "name": "Ukian Torbull",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 3,
+    "height": 3
+  },
+  "items": [
+    {
+      "_id": "1ec30e992cac8125",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 1,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "bee039b4ccf9b385",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Gore",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "2d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +4 to hit, 2d6+4.</p>"
+      },
+      "_id": "3af736fb08f5771d",
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "name": "Tail Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d8",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +4 to hit, 1d8+4.</p>"
+      },
+      "_id": "9083ba00095f1d2c",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "8f1e61c10d67ffeb",
+      "name": "Tame",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Its rider has a +5 circumstance bonus on Ride checks.</p>"
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "9b86173928cc6ad9",
+      "name": "Thick Hide",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>+3 natural armor bonus to Reflex Defense.</p>"
+      },
+      "folder": null,
+      "sort": 6000
+    },
+    {
+      "_id": "d7428c67341bb9e2",
+      "name": "Voracious",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>-5 on Endurance checks to go without food.</p>",
+        "modifiers": [
+          {
+            "target": "skill.endurance",
+            "value": -5,
+            "formula": "",
+            "type": "",
+            "condition": "ignoring hunger",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 7000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 49600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 0,
+        "hp": 10,
+        "threshold": 27,
+        "reflex": 11,
+        "fortitude": 17,
+        "will": 10,
+        "bab": 0,
+        "initiative": -1,
+        "skills": {
+          "survival": 4
+        }
+      }
+    }
+  }
+}

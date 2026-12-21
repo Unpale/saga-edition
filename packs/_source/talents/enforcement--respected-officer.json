@@ -1,0 +1,44 @@
+{
+  "_id": "sagaTab5bcd3dbf8",
+  "name": "Respected Officer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Enforcement",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Indifferent becomes friendly",
+        "applies": "target",
+        "duration": "manual",
+        "attitude": 1
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>You automatically improve an indifferent character's attitude to friendly with no check.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5167000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

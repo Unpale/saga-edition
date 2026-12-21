@@ -1,0 +1,45 @@
+{
+  "_id": "sagaFce2e8a9de6f",
+  "name": "Artillery Shot",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "area.squares",
+        "value": 2,
+        "condition": "",
+        "whenAny": [
+          "beyondPointBlank"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Attacking with a proficient burst or splash weapon at a target beyond point-blank range, you can affect two extra squares adjacent to the burst radius or splash area.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 408000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

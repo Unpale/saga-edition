@@ -1,0 +1,47 @@
+{
+  "_id": "sagaK8fd06de9d81",
+  "name": "Mounted Defense",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-mounted-combat",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per round.",
+    "success": "The weapon hit on you or your mount is negated.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The weapon hit on you or your mount is negated.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "attack",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "round",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [],
+    "answers": [
+      "attacked",
+      "mount"
+    ]
+  }
+}

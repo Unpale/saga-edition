@@ -1,0 +1,134 @@
+{
+  "_id": "sagaVa84f546806a",
+  "name": "LR1K Sonic Cannon",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "emplacement",
+    "size": "large",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 21
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 18
+      }
+    },
+    "hp": {
+      "value": 30,
+      "max": 30,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 2,
+      "starship": "1 square"
+    },
+    "cover": "cover",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "9,000 (5,000 Used)",
+    "stations": [
+      {
+        "id": "47831a3a",
+        "role": "gunner",
+        "label": "Sonic Cannon",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "1d95213d",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p><p>Sonic Cannon: range not given.</p>"
+  },
+  "prototypeToken": {
+    "name": "LR1K Sonic Cannon",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "9e3440cc2f15b259",
+      "name": "Sonic Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "47831a3a",
+        "quantity": 1,
+        "battery": 2,
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "sonic",
+        "range": "",
+        "tractor": false,
+        "guided": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 23100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 4,
+        "reflex": 10,
+        "flatFooted": 10,
+        "fortitude": 15,
+        "threshold": 20,
+        "hp": 30,
+        "initiative": 5,
+        "perception": 6,
+        "pilot": null,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 12,
+        "baseAttack": 2,
+        "weapons": {
+          "Sonic Cannon": {
+            "attack": 8,
+            "damage": "4d10x2 (Sonic)"
+          }
+        }
+      }
+    }
+  }
+}

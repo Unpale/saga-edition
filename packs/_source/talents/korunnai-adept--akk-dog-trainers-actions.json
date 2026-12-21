@@ -1,0 +1,123 @@
+{
+  "_id": "sagaT0c73bfdfa8f",
+  "name": "Akk Dog Trainer's Actions",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Korunnai Adept",
+    "prerequisites": [
+      "Akk Dog Master"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Attack in Concert",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "With the akk dog next to the target.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "formula": "@followerStr",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "extraDamage": "1d6"
+          }
+        ],
+        "action": "free",
+        "endsOn": "damage"
+      },
+      {
+        "label": "Paired Maul",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "next attack against the target {source} hit",
+            "group": "",
+            "useSkill": "",
+            "type": "competence",
+            "marked": true,
+            "markedBy": "Akk Dog Trainer's Actions",
+            "markOf": "source"
+          }
+        ],
+        "action": "free",
+        "endsOn": "attack"
+      },
+      {
+        "label": "Paired Maul: target",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Hit by {source}.",
+        "modifiers": [],
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you attack as a standard action, choose one: Attack in Concert (with your akk dog next to the target, a hit deals 1d6 + its Strength modifier more, piercing), Fall Upon Prey (your dog charges as well; both attacks have -5, in place of the charge's bonus) or Paired Maul (if you hit, your dog has +2 competence on its next attack against that target).</p><p><em>Attack in Concert and Paired Maul have buttons; Fall Upon Prey is an order on the Followers tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "orders": [
+      {
+        "label": "Fall Upon Prey",
+        "action": "standard",
+        "does": "attack",
+        "who": "one",
+        "squares": 0,
+        "attack": -5,
+        "ranged": false,
+        "moves": true,
+        "leaderToo": true,
+        "skill": "",
+        "chain": false
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5116000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

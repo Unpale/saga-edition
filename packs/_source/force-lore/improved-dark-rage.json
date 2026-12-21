@@ -1,0 +1,45 @@
+{
+  "_id": "sagaLf48c57f1d93",
+  "name": "Improved Dark Rage",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Dark Rage",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Dark Rage: Dark Rage does not bar skills or tasks needing patience and concentration; may be activated in the surprise round even if surprised",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Dark Rage"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>While under Dark Rage you may still use skills and perform tasks that need patience and concentration. You can always activate Dark Rage in the surprise round, even when you are surprised.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 19000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

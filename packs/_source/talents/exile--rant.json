@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTc7f092c992f",
+  "name": "Rant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Exile",
+    "prerequisites": [],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "encounter",
+        "label": "Deny a move action",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-intimidate"
+        ],
+        "triggerNear": 6,
+        "asks": true,
+        "losesAction": "move",
+        "text": "Instead of the usual result; one ally takes a move action at once."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you Intimidate an enemy within 6 squares that can hear, see and understand you, you can deny it a move action on its next turn instead of the normal result, and one ally takes a move action at once as a reaction.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5914000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

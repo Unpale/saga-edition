@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT56a17499d78",
+  "name": "Greater Weapon Focus (Fira)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Order of Shasa",
+    "prerequisites": [],
+    "requirements": "Weapon Focus (Fira)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 1,
+        "condition": "",
+        "group": "Fira",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>+1 on melee attack rolls with a fira, stacking with Weapon Focus.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5486000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "sagaU8fe930fc328",
+  "name": "Rangefinder",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 200,
+    "costText": "",
+    "availability": "Licensed",
+    "only": "Ranged weapons",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Rangefinder: does not stack with a targeting scope",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The weapon takes no range penalty against targets at short range. This does not stack with a targeting scope, though a weapon can carry both and use the scope when aiming at targets at medium or long range.</p>",
+    "prefix": "Rangefinding",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "range"
+    ],
+    "alters": [
+      {
+        "field": "shortNoPenalty",
+        "how": "set",
+        "value": "yes",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 28000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

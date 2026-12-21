@@ -1,0 +1,34 @@
+{
+  "_id": "sagaN0ccf8f6a456",
+  "name": "Unleashed Force Grip",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Force Grip"
+    ],
+    "sensitive": true,
+    "power": "Force Grip",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Force Grip goes on with no action for rounds equal to half the Charisma modifier (at least 1). Damage still calls for a check to hold it.",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "setMaintain": "free"
+      }
+    ],
+    "description": "<p>The power keeps going with no action for a number of rounds equal to half your Charisma modifier (at least 1). Taking damage still calls for the Use the Force check that holds it.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 21000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

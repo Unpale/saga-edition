@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT3d90b92b3b5",
+  "name": "Durable",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "5th-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "One step at most",
+        "trigger": "hurtThreshold",
+        "cost": "forcePoint",
+        "action": "reaction",
+        "oneStep": true
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Stop short of the bottom",
+        "trigger": "hurtThreshold",
+        "notBottom": true,
+        "uses": "1"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>The first time each encounter you would reach the bottom of the condition track, stop at -4 instead. When one attack would move you several steps, spend a Force Point as a reaction to move only -1.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid5",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5767000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

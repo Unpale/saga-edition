@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT36087b02122",
+  "name": "Burning Assault",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Rocket Jumper",
+    "prerequisites": [
+      "Jet Pack Training"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Jet pack as a flamethrower (one charge; not while flying)",
+        "action": "standard",
+        "blastDamage": "3d6",
+        "blastAttack": "@attack.ranged",
+        "blastDefense": "reflex",
+        "blastHalf": true,
+        "blastArea": "cone",
+        "blastSize": 6
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, spend a jet pack charge to attack with it as a flamethrower you are proficient with. Not while flying.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5455000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

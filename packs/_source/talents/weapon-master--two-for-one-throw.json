@@ -1,0 +1,64 @@
+{
+  "_id": "sagaTf82620e0fd5",
+  "name": "Two-For-One Throw",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Weapon Master",
+    "prerequisites": [],
+    "requirements": "Weapon Focus (Simple Weapons)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": -10,
+        "condition": "throw two similar weapons with one hand (short range at most)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "fullAttack",
+          "thrownWeapon"
+        ],
+        "action": "standard",
+        "confirm": true,
+        "state": [],
+        "dice": 0,
+        "attacks": 1
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, throw two similar weapons at once with one hand at the same target or square, each attack at -10. Weapons must be at least one size smaller than you; short range at most.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5908000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

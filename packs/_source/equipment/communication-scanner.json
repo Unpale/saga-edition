@@ -1,0 +1,65 @@
+{
+  "_id": "sagaEd8da83918bb",
+  "name": "Communication Scanner",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Detection and Surveillance",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 1000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 5,
+        "condition": "to decipher an encrypted message received by the Communication Scanner",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Communication Scanner: DC 15 to count and identify transmissions within 50 km; DC 20 for a broadcast's direction and distance",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Intercepts and records comlink, transceiver and HoloNet traffic; unencrypted broadcasts are picked up automatically. Use Computer DC 15 shows the number and types of transmissions within 50 km; DC 20 gives a broadcast's direction and distance. +5 equipment bonus to decipher encrypted messages it receives. Finds a tightbeam comlink only when in the beam's path.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 751000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

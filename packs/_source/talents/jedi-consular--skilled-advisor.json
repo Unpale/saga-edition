@@ -1,0 +1,84 @@
+{
+  "_id": "sagaTb3c8217dc25",
+  "name": "Skilled Advisor",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Spend a full-round action advising an ally to give it +5 on its next skill check, or +10 if you spend a Force Point. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "+5",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Advised by {source}. Remove after your next skill check.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 5,
+            "type": "",
+            "condition": "next skill check only, then remove Skilled Advisor",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "+10 (Force Point)",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Advised by {source}. Remove after your next skill check.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 10,
+            "type": "",
+            "condition": "next skill check only, then remove Skilled Advisor",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1043000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

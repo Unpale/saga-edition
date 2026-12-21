@@ -1,0 +1,53 @@
+{
+  "_id": "sagaMv43aaf83a3b",
+  "name": "Target Lock",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "dogfight"
+    ],
+    "targets": "One opponent in a dogfight with you.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "When attacking the target in the dogfight: +1 on opposed Pilot checks and +1 on attack rolls.",
+        "check": 1,
+        "attack": 1
+      },
+      {
+        "dc": 20,
+        "text": "When attacking the target in the dogfight: +2 on opposed Pilot checks and +1 on attack rolls.",
+        "check": 2,
+        "attack": 1
+      },
+      {
+        "dc": 25,
+        "text": "When attacking the target in the dogfight: +2 on opposed Pilot checks and +2 on attack rolls.",
+        "check": 2,
+        "attack": 2
+      },
+      {
+        "dc": 30,
+        "text": "When attacking the target in the dogfight: +5 on opposed Pilot checks and +2 on attack rolls.",
+        "check": 5,
+        "attack": 2
+      },
+      {
+        "dc": 35,
+        "text": "When attacking the target in the dogfight: +5 on opposed Pilot checks and +5 on attack rolls.",
+        "check": 5,
+        "attack": 5
+      }
+    ],
+    "special": "If the target successfully disengages, the benefit ends, even if you start a new dogfight with it.",
+    "action": "standard",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You lock onto a dogfight opponent, gaining bonuses on the opposed Pilot checks and attack rolls to hit it.</p>",
+    "does": "lock"
+  }
+}

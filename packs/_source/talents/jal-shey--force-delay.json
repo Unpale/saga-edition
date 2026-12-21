@@ -1,0 +1,93 @@
+{
+  "_id": "sagaT3cb2e4922a8",
+  "name": "Force Delay",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jal Shey",
+    "prerequisites": [],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "move",
+        "skillUse": "persuasion-force-delay"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Move action",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Loses its move action on its next turn.",
+        "modifiers": [],
+        "action": "move",
+        "losesAction": "move"
+      },
+      {
+        "label": "Standard action (Force Point)",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Loses its standard action on its next turn.",
+        "modifiers": [],
+        "action": "standard",
+        "losesAction": "standard"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, make a Persuasion check against the Will Defense of a target with Intelligence 3 or more that understands you. It loses its move action next turn, or its standard action if you spend a Force Point.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-force-delay"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5470000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

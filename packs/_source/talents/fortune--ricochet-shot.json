@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT0c571c99d3f",
+  "name": "Ricochet Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [
+      "Knack",
+      "Lucky Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.cover",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "ranged",
+          "cover"
+        ],
+        "confirm": true,
+        "condition": "one step less cover, half damage"
+      },
+      {
+        "target": "damage.times",
+        "value": 0.5,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "ranged",
+          "cover"
+        ],
+        "rider": true
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>On a ranged attack against a target with cover, you may reduce its cover by one step, but the attack deals only half damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5788000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

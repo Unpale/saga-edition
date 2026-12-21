@@ -1,0 +1,80 @@
+{
+  "_id": "sagaRe5def7b3fb0",
+  "name": "Remote Receiver Jammer",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 2000,
+    "costFactor": false,
+    "costText": "",
+    "weight": 2,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [
+      "military"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Remote Receiver Jammer (standard action): compare the result to the Will Defense of each droid with a remote receiver and no backup processor; if it equals or beats it, that droid takes no actions and is flat-footed until its next turn. Repeat each turn",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Remote Receiver Jammer",
+        "applies": "enemies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Jammed by {source}: if a droid with a remote receiver and no backup processor, takes no actions and is flat-footed until the start of its next turn.",
+        "modifiers": []
+      }
+    ],
+    "rules": [],
+    "description": "<p>Standard action: make a Use Computer check that affects every droid with a remote receiver and no backup processor (the jammer's range is very short). At the start of each affected droid's turn, if the check equals or beats its Will Defense, that droid can take no actions and is flat-footed until the start of its next turn. The jammer must be activated again each turn with a new check.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 862000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

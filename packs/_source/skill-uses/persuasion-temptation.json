@@ -1,0 +1,54 @@
+{
+  "_id": "sagaKc9b257d89e2",
+  "name": "Temptation",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-temptation",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "One opponent in line of sight.",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "If the target spends a Force Point before your next turn, it adds 1 to its Dark Side Score or moves -1 step on the condition track, as it chooses. If it spends a Destiny Point, it adds 2 to its Dark Side Score or moves -2 steps.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Tempt an opponent: spending a Force Point or a Destiny Point before your next turn then costs it.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Tempted",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Spending a Force Point before {source}'s next turn: +1 Dark Side Score or -1 step, as it chooses. A Destiny Point: +2 or -2 steps.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "tempts": true
+      }
+    ]
+  }
+}

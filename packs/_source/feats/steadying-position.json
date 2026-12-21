@@ -1,0 +1,51 @@
+{
+  "_id": "sagaF7b52b43a602",
+  "name": "Steadying Position",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Careful Shot"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.dex",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "ranged",
+          "aim"
+        ],
+        "confirm": true,
+        "condition": "you are prone"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you are prone and Aim before a ranged attack, the target loses its Dexterity bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

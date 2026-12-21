@@ -1,0 +1,46 @@
+{
+  "_id": "sagaKc90adf28d10",
+  "name": "Shield Gauntlet Deflect",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-shield-gauntlet-deflect",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The ranged attack is negated. Against autofire you take half damage.",
+    "failure": "The attack resolves normally. Against autofire you take full damage.",
+    "tiers": [],
+    "description": "<p>The ranged attack is negated. Against autofire you take half damage. The attack resolves normally. Against autofire you take full damage.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "attack",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "round",
+    "retryPer": "use",
+    "consumes": [],
+    "effects": [],
+    "answers": [
+      "ranged"
+    ]
+  }
+}

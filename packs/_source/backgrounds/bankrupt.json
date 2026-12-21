@@ -1,0 +1,32 @@
+{
+  "_id": "sagaBga427fb7231",
+  "name": "Bankrupt",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "deception",
+      "gatherInformation",
+      "survival"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Bankrupt: Survival also sustains you in urban or civilized surroundings",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>Survival can be used to sustain yourself in towns and other civilized places.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

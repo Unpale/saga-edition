@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTda46b6f9d6b",
+  "name": "Droid Smash",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "4th-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "formula": "@abilities.str.mod",
+        "condition": "Droid Smash",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "oneHanded"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When wielding a melee weapon in one hand, add twice your Strength bonus to damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid4",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5252000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

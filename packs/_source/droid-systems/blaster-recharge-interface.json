@@ -1,0 +1,66 @@
+{
+  "_id": "sagaRab06fcfa67d",
+  "name": "Blaster Recharge Interface",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 300,
+    "costFactor": false,
+    "costText": "",
+    "weight": 1,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [
+      "licensed"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Blaster Recharge Interface: recharging a power pack (swift action) costs hit points equal to the blaster's damage die size (d8 = 8)",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Hand accessory. As a swift action the droid plugs in and recharges a standard power pack. Each recharge costs the droid hit points equal to the die size of the blaster's damage (8 for a weapon that deals 3d8).</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 894000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

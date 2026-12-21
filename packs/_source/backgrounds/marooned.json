@@ -1,0 +1,43 @@
+{
+  "_id": "sagaBg5c31cc5fff",
+  "name": "Marooned",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "ride",
+      "survival",
+      "swim"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.treatInjury",
+        "value": 5,
+        "formula": "",
+        "type": "",
+        "condition": "first aid on yourself: no penalty",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "treat-injury-first-aid"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 5,
+        "formula": "",
+        "type": "",
+        "condition": "a droid repairing itself: no penalty",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-repair"
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>No penalty on Treat Injury checks to give first aid to yourself (for a droid, on Mechanics checks to repair itself).</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT50a2660c571",
+  "name": "Insightful Aim",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Agent of Ossus",
+    "prerequisites": [],
+    "requirements": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "Aim by the Force",
+        "action": "swift",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "condition": "",
+            "formula": "max(0, @skills.useTheForce - @attack.ranged)"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, spend a Force Point to use your Use the Force modifier in place of your ranged attack bonus until the start of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5234000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "sagaAbca84696084",
+  "name": "Tail Slap",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature hit by its Tail Slap is knocked prone. With Power Attack, its Tail Slap deals extra damage equal to the points spent (the second Tail Slap line already counts this).</p>",
+    "defense": "",
+    "onDamage": [
+      "Tail Slap"
+    ],
+    "prone": true
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Horax"
+      ],
+      "plain": "Tail Slap",
+      "covers": [
+        "Tail Slap"
+      ]
+    }
+  }
+}

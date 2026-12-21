@@ -1,0 +1,102 @@
+{
+  "_id": "sagaT0c50ed59875",
+  "name": "Relentless",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [
+      "Hunter's Mark",
+      "Hunter's Target"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Attacks and effects from your Hunter's Target that would move you down the condition track do not.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "Hunter's Target",
+        "text": "Its attacks and effects cannot move {source} along the condition track.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "type": "",
+            "condition": "against {source}: this cannot move {source} along the condition track",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "hurt by your Hunter's Target: no step down",
+        "trigger": "hurtThreshold",
+        "steps": 1,
+        "asks": true,
+        "triggerUnless": [
+          "stun",
+          "ion"
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "hurt by your Hunter's Target: no step down",
+        "trigger": "hurtThreshold",
+        "steps": 2,
+        "asks": true,
+        "triggerWhen": [
+          "stun"
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "hurt by your Hunter's Target: no step down",
+        "trigger": "hurtThreshold",
+        "steps": 2,
+        "asks": true,
+        "triggerWhen": [
+          "ion"
+        ],
+        "triggerUnless": [
+          "stun"
+        ]
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1109000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

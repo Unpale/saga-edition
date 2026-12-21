@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHzef112a588d",
+  "name": "Collision (Colossal)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A drifting or unguided object and a vehicle, creature or structure enter the same space.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "8d6",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The object takes the same damage, and so do all aboard the vehicles involved.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 15,
+        "requires": "",
+        "text": "As a reaction, halves the damage to everything involved; at starship scale there is no collision at all. Not during all-out movement.",
+        "ends": false
+      }
+    ],
+    "special": "An area attack. Add the object's Strength modifier to the damage. Those aboard a vehicle that gives them cover take less by its damage threshold. The damage is doubled if the colliding vehicle is using all-out movement.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A Colossal object, such as an asteroid or a craft with nobody at the controls, running into something. A vehicle that rams on purpose does so from its own sheet.</p>"
+  }
+}

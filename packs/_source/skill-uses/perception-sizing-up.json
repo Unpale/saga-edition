@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKa6fd64766c8",
+  "name": "Sizing Up",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-sizing-up",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per encounter.",
+    "success": "Against a target in sight within 6 squares: +2 on skill checks and attacks against it for the encounter.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Against a target in sight within 6 squares: +2 on skill checks and attacks against it for the encounter.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

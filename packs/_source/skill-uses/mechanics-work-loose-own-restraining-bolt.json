@@ -1,0 +1,33 @@
+{
+  "_id": "sagaKf449e4b5edd",
+  "name": "Work Loose Own Restraining Bolt",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-work-loose-own-restraining-bolt",
+    "trained": true,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "A droid with a heuristic processor, after a DC 20 Charisma check. Failing the Charisma check bars another try for 24 hours.",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The droid removes its own restraining bolt.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>A droid with a heuristic processor tries to remove the restraining bolt fitted to it: first a DC 20 Charisma check, then this check.</p>",
+    "common": false,
+    "effects": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz7a3282cd73",
+  "name": "Rocky Ground",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Subterranean",
+    "trigger": "A creature starts its turn on the rocky ground.",
+    "attack": 4,
+    "defense": "reflex",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays on the rocky ground.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "jump",
+        "dc": 14,
+        "requires": "",
+        "text": "Jumps over the rubble; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "stealth",
+        "dc": 19,
+        "requires": "",
+        "text": "Moving at half speed, takes no damage.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the target also moves 1 square backward.",
+    "description": "<p>Loose stones and rubble that make footing treacherous.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

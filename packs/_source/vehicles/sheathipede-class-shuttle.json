@@ -1,0 +1,163 @@
+{
+  "_id": "sagaV30e8bd99e03",
+  "name": "Sheathipede-Class Shuttle",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceTransport",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 45
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 19
+      }
+    },
+    "hp": {
+      "value": 140,
+      "max": 140,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 6,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 4
+    },
+    "maxVelocity": "880 km/h",
+    "space": {
+      "character": 6,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 6,
+    "cargo": "150 Tons",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "dab8ca45",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "",
+    "escapePods": 1
+  },
+  "prototypeToken": {
+    "name": "Sheathipede-Class Shuttle",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "ebb276d566d5b870",
+      "name": "Starship Shields, SR 35",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "2500 (Base)",
+        "costBase": 2500,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 35,
+        "shieldCurrent": 35,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 35. Only for ships of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 33700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 4,
+        "reflex": 8,
+        "flatFooted": 6,
+        "fortitude": 27,
+        "threshold": 77,
+        "hp": 140,
+        "initiative": -3,
+        "perception": 5,
+        "pilot": -3,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 37,
+        "baseAttack": 0,
+        "weapons": {}
+      }
+    }
+  }
+}

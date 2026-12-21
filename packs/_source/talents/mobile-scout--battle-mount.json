@@ -1,0 +1,108 @@
+{
+  "_id": "sagaTfad9d5aecfb",
+  "name": "Battle Mount",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mobile Scout",
+    "prerequisites": [
+      "Expert Rider",
+      "Terrain Guidance"
+    ],
+    "requirements": "Trained in Ride",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "Covered Attack: attack from behind the mount",
+        "action": "standard",
+        "grants": "attack",
+        "uses": "1",
+        "usesKey": "covered",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "type": "cover"
+          }
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "Reduce Profile: better cover",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "ride-use-mount-as-cover"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesKey": "profile",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 10,
+            "condition": "",
+            "type": "cover"
+          }
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "Reduce Profile: cover all the same",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "ride-use-mount-as-cover"
+        ],
+        "triggerFailBy": 9,
+        "asks": true,
+        "uses": "1",
+        "usesKey": "profile",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "type": "cover"
+          }
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Swift Attack Mount",
+        "action": "swift",
+        "grants": "mountAttack",
+        "uses": "1",
+        "usesKey": "mount"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: Covered Attack (attack as a standard action while using your mount as cover, needs a free hand), Reduce Profile (Use Mount as Cover success gives improved cover; failing by under 10 still gives cover), Swift Attack Mount (your mount attacks as a swift action).</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5921000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

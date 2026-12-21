@@ -1,0 +1,99 @@
+{
+  "_id": "sagaF56028ef8db8",
+  "name": "Improved Disarm",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Melee Defense"
+    ],
+    "grantsFeats": [],
+    "requirements": "Intelligence 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 5,
+        "condition": "Improved Disarm",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "disarm"
+        ],
+        "action": "",
+        "whenAny": [],
+        "stateAny": [],
+        "weaponNames": [],
+        "perAlly": "",
+        "unless": [],
+        "state": [],
+        "confirm": false,
+        "rider": false,
+        "dice": 0,
+        "within": 0,
+        "extraDamage": "",
+        "ability": "",
+        "abilityBelow": 0,
+        "abilityAtLeast": 0,
+        "forItem": "",
+        "allyMin": 0,
+        "allyWithin": 0,
+        "marked": false
+      },
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "if it fails, the opponent gets no free attack against you",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "disarm"
+        ],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Gain +5 on melee attack rolls to Disarm. If your Disarm fails, the opponent gets no free attack against you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 131000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

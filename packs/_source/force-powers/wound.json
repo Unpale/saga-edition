@@ -1,0 +1,63 @@
+{
+  "_id": "sagaPd180c4cd981",
+  "name": "Wound",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "One creature within 6 squares and in line of sight",
+    "versus": "fortitude",
+    "tiers": [],
+    "damage": "4d6",
+    "halfOnMiss": false,
+    "special": "The target adds a size modifier to its Fortitude Defense against this power: Colossal +50, Gargantuan +20, Huge +10, Large +5, Medium or smaller +0. Force Point: +2d6 Force damage. If the damage moves the target down the condition track, that condition is persistent until surgery with a DC 20 Treat Injury check.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: +2d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDamage": "2d6"
+      }
+    ],
+    "description": "<p>Deals Force damage to a creature if the check equals or beats its Fortitude Defense. A condition track step caused by this damage becomes persistent.</p>",
+    "sizeBonus": true,
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 26000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

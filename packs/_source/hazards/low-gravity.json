@@ -1,0 +1,97 @@
+{
+  "_id": "sagaHzb7a3abdc6a",
+  "name": "Low Gravity",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Climatic",
+    "trigger": "A creature is in gravity between 0.1 and 0.8 of normal.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Carrying capacity is doubled. Speed in every mode is a quarter higher, rounded down to the square, and at least 1 square.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 20,
+        "requires": "",
+        "text": "Trained only: no penalty on attack rolls from the gravity.",
+        "ends": false
+      }
+    ],
+    "special": "A creature native to low gravity, or with the Spacehound talent, takes no attack penalty. The speed bonus of 1 square is for a speed of 4 to 7; a speed of 8 to 11 gains 2. Falling damage is rolled on d4s.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.climb",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.jump",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.swim",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "ability.str",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "to lift or move a heavy unsecured object",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "speed",
+        "value": 1,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>Weak gravity: lifting, leaping and walking come easily, aiming does not. It stays on the creature until taken off.</p>"
+  }
+}

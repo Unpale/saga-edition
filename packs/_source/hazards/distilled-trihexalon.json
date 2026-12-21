@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz8ab0fea0b9",
+  "name": "Distilled Trihexalon",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Artificial",
+      "Contact",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature touches the poison.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "This refined batch is made so that it does not affect Twi'leks.",
+    "description": "<p>A weakened, refined form of a powerful chemical weapon.</p>",
+    "kinds": [
+      "contact",
+      "poison"
+    ],
+    "grade": null
+  }
+}

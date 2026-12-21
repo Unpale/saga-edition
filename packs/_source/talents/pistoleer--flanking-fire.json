@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT099d99b3487",
+  "name": "Flanking Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Pistoleer",
+    "prerequisites": [],
+    "requirements": "Dual Weapon Mastery I",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "flanked by two or more foes, two pistols: attack only flankers, at least two of them",
+        "group": "Pistols",
+        "useSkill": "",
+        "when": [
+          "fullAttack"
+        ],
+        "action": "standard",
+        "state": [
+          "holdingTwoWeapons"
+        ],
+        "confirm": true,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While flanked by two or more foes and wielding two pistols, make a full attack as a standard action if you attack only foes flanking you and at least two of them.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5871000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

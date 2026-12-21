@@ -1,0 +1,60 @@
+{
+  "_id": "sagaFf026ae2d969",
+  "name": "Metamorph",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Constitution 13, Shapeshift species trait, Trained in Deception",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "condition": "for as many rounds a day as your Constitution score"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Small",
+        "action": "fullRound",
+        "sizeStep": -1,
+        "text": "A size smaller."
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Large",
+        "action": "fullRound",
+        "sizeStep": 1,
+        "text": "A size larger."
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When using your Shapeshift trait, spend a full-round action to grow or shrink one size step, for up to your Constitution score in rounds per day. Small: +1 Reflex Defense, +5 Stealth, three-quarters carrying capacity. Large: -1 Reflex Defense, -5 Stealth, double carrying capacity, +5 damage threshold, +1 square reach.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 298000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

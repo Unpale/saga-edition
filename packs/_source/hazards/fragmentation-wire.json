@@ -1,0 +1,46 @@
+{
+  "_id": "sagaHzaa5ac04193",
+  "name": "Fragmentation Wire",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature enters a square with the wire, or the wire is broken; a hit sets it off against everything in a 1-square splash.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "2d6",
+    "damageType": "slashing",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Once for each square of wire: going off destroys it.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 20,
+        "requires": "",
+        "text": "Tells it from razor wire.",
+        "ends": false
+      }
+    ],
+    "special": "On a miss it does not go off. Its squares are difficult terrain. Each square of wire has DR 1, 4 hit points, damage threshold 10 and break DC 15. Destroyed wire can no longer immobilize.",
+    "description": "<p>Wire that goes off when it is disturbed.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "sagaHzbd2b7e5f85",
+  "name": "Fire",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Artificial",
+      "Natural",
+      "Fire"
+    ],
+    "environment": "Climatic",
+    "trigger": "A creature, droid or object takes fire damage.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The damage is fire damage.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until the flames are put out.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "A creature can put out the flames as a full-round action.",
+    "description": "<p>Anything that takes fire damage catches fire and keeps burning.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "fire"
+  }
+}

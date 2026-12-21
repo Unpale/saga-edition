@@ -1,0 +1,101 @@
+{
+  "_id": "sagaT22e4c4663e8",
+  "name": "Stinging Jab",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shockboxer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "deal half damage to halve the target's melee damage until your next turn ends",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "unarmed"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      },
+      {
+        "target": "damage.times",
+        "value": 0.5,
+        "type": "half",
+        "when": [
+          "unarmed"
+        ],
+        "confirm": true
+      }
+    ],
+    "effects": [
+      {
+        "label": "You dealt half damage",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.times",
+            "value": 0.5,
+            "type": "half",
+            "when": [
+              "melee"
+            ],
+            "condition": "melee damage is halved"
+          }
+        ],
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you hit with an unarmed attack, you can deal half damage; the target then deals half damage with melee attacks until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5983000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

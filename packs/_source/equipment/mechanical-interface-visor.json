@@ -1,0 +1,65 @@
+{
+  "_id": "sagaEe95a1bfc507",
+  "name": "Mechanical Interface Visor",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 1250,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Visor: may attempt trained-only uses even if untrained",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>The wearer can attempt trained-only uses of Mechanics while untrained and gets a +2 equipment bonus on all Mechanics checks. Cannot be worn with helmeted armor or any other head-worn device.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 844000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

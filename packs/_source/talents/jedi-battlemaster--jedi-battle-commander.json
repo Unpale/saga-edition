@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT6f421e1c598",
+  "name": "Jedi Battle Commander",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Battlemaster",
+    "prerequisites": [
+      "Battle Meditation"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "addTo": "Battle Meditation",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "type": "insight"
+          }
+        ],
+        "applies": "self",
+        "duration": "manual",
+        "label": "",
+        "text": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your Battle Meditation gives +2 insight on attack rolls instead of +1.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5428000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

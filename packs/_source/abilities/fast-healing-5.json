@@ -1,0 +1,28 @@
+{
+  "_id": "sagaAb371c077a24",
+  "name": "Fast Healing 5",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Regains 5 hit points at the end of each of its turns, up to its maximum, for as long as it lives.</p>",
+    "fastHealing": 5
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Beck-tori",
+        "Bull Rancor",
+        "Chrysalis Rancor",
+        "Dathomiri Rancor",
+        "Kintan Strider",
+        "Rancor",
+        "Terentatek",
+        "Tra'cor"
+      ],
+      "plain": "Fast Healing 5",
+      "covers": [
+        "Fast Healing"
+      ]
+    }
+  }
+}

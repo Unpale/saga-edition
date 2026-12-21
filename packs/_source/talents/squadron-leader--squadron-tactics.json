@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT1c4ba3b854e",
+  "name": "Squadron Tactics",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Squadron Leader",
+    "prerequisites": [
+      "Squadron Maneuvers"
+    ],
+    "requirements": "Charisma 13, Wisdom 13, Starship Tactics",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May use {source}'s starship maneuver once on its next turn, making its own checks.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you use a non-attack pattern starship maneuver, each ship in your squadron may use the same maneuver once on its next turn, rolling its own checks.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5614000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

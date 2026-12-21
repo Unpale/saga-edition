@@ -1,0 +1,96 @@
+{
+  "_id": "sagaT17fb191c6eb",
+  "name": "Suppress Force",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [
+      "Influence Savant"
+    ],
+    "requirements": "Mind Trick",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "skillUse": "use-the-force-suppress-force"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Use the Force check negated by {source}; the action fails.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Suppress the check",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "foeCheck",
+        "triggerTags": [
+          "useTheForce"
+        ],
+        "triggerNear": 12,
+        "spendsPower": "Mind Trick",
+        "checkSkill": "useTheForce",
+        "checkDc": "@total",
+        "negates": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction when a creature with Intelligence 3 or more within 12 squares in sight makes a Use the Force check, spend a use of Mind Trick and make an opposed Use the Force check. If you equal or beat it, its check and action fail.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-suppress-force"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5310000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

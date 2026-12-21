@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHza74981db76",
+  "name": "Jagged Sinkhole",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 9,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Subterranean",
+    "trigger": "A ground vehicle ends its turn in the sinkhole, or any vehicle lands in it.",
+    "attack": 9,
+    "defense": "reflex",
+    "damage": "(2d10+2) * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The vehicle becomes immobile.",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 8,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 22,
+        "requires": "",
+        "text": "Recognizes the sinkhole.",
+        "ends": false
+      },
+      {
+        "skill": "pilot",
+        "dc": 22,
+        "requires": "",
+        "text": "As a move action, drives the vehicle free so it can move normally.",
+        "ends": true
+      },
+      {
+        "skill": "useTheForce",
+        "dc": 0,
+        "requires": "",
+        "text": "Move Object can pull a trapped vehicle out; DC varies.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>Sharp volcanic rock over a hidden hole that traps and tears at vehicles.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

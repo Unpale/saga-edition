@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT5bd742307ac",
+  "name": "Cover Escape",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [],
+    "requirements": "Block or Deflect",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "The ally moves",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-block",
+          "use-the-force-deflect"
+        ],
+        "grantTo": "ally",
+        "within": 1,
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true,
+        "text": "When a Force Point was spent to protect an adjacent ally."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point to negate an attack on an adjacent ally with Block or Deflect, that ally can move 2 squares as a free action without provoking attacks of opportunity.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5947000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

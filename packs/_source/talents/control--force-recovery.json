@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT402e91cb2d5",
+  "name": "Force Recovery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Control",
+    "prerequisites": [
+      "Equilibrium"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you catch a second wind, regain 1d6 extra hit points per Force Point you have, maximum 10d6.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "secondWind",
+        "heal": "(min(10, @forcePoints))d6"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1095000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

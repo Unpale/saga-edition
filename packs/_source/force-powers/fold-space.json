@@ -1,0 +1,137 @@
+{
+  "_id": "sagaPf242b844e92",
+  "name": "Fold Space",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "One held or unattended object within 6 squares and in line of sight, or one vehicle you occupy",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Move a Medium or smaller object up to 6 squares.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Move a Large or smaller object up to 12 squares.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Move a Huge or smaller object up to 18 squares.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Move a Gargantuan or smaller object up to 24 squares.",
+        "damage": ""
+      },
+      {
+        "dc": 40,
+        "text": "Move a Colossal or smaller object up to 30 squares.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: either raise the largest size you can move by two categories, up to Colossal (Cruiser), or double the distance moved.",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Moves Medium or smaller 6 squares",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "atResult": 20,
+        "movesTarget": 6,
+        "sizeUpTo": "medium"
+      },
+      {
+        "label": "Moves Large or smaller 12 squares",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "atResult": 25,
+        "movesTarget": 12,
+        "sizeUpTo": "large"
+      },
+      {
+        "label": "Moves Huge or smaller 18 squares",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "atResult": 30,
+        "movesTarget": 18,
+        "sizeUpTo": "huge"
+      },
+      {
+        "label": "Moves Gargantuan or smaller 24 squares",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "atResult": 35,
+        "movesTarget": 24,
+        "sizeUpTo": "gargantuan"
+      },
+      {
+        "label": "Moves Colossal or smaller 30 squares",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "atResult": 40,
+        "movesTarget": 30,
+        "sizeUpTo": "colossal"
+      },
+      {
+        "label": "Force Point: two sizes bigger",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "cost": "forcePoint",
+        "sizeMore": 2
+      },
+      {
+        "label": "Force Point: twice as far",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "cost": "forcePoint",
+        "moveTimes": 2
+      }
+    ],
+    "description": "<p>You bend space to move an object almost instantly from one place to another. The check sets the largest object you can move and how far. Anything inside the object, creatures included, goes with it.</p>",
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 54000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

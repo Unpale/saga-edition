@@ -1,0 +1,47 @@
+{
+  "_id": "sagaKc106ef6475b",
+  "name": "Identify",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "gatherInformation"
+    ],
+    "key": "gather-information-identify",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1d6 hours",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Quick Intel: halve the time (trained only, declared before rolling)",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "You learn commonly known facts about the item, such as its function."
+      },
+      {
+        "dc": 25,
+        "text": "One additional fact or useful piece of information, and one more for each further 5 points."
+      }
+    ],
+    "description": "<p>Identify the salient features of an unknown item, such as strange weaponry or a relic, by finding and consulting the right experts. Commonly known facts such as the item's function need DC 20; every 5 points above the DC gives one more fact or useful detail. The normal limits and time of Gather Information apply, and some items cannot be identified by a skill check.</p>",
+    "common": false
+  }
+}

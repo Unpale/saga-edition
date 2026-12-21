@@ -1,0 +1,33 @@
+{
+  "_id": "sagaAb09da2e2115",
+  "name": "Pack Lord",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>A hit deals +1 die of damage for each Vanx next to both it and the target.</p>",
+    "modifiers": [
+      {
+        "target": "damage.all",
+        "value": 0,
+        "formula": "",
+        "condition": "Pack Lord: +1 die for each Vanx next to both it and the target",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "dice": 1,
+        "perAlly": "allyNearTarget"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Vanx Alpha"
+      ],
+      "plain": "Pack Lord",
+      "covers": [
+        "Pack Lord"
+      ]
+    }
+  }
+}

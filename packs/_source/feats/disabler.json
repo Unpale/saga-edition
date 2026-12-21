@@ -1,0 +1,64 @@
+{
+  "_id": "sagaF52d3bd43c1b",
+  "name": "Disabler",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.dieStep",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Ion Pistol"
+        ]
+      },
+      {
+        "target": "weapon.accurate",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Ion Rifle"
+        ]
+      },
+      {
+        "target": "attack.ranged",
+        "keep": "second",
+        "max": 1,
+        "condition": "an Ion Grenade's burst radius is 3 squares",
+        "weaponNames": [
+          "Ion Grenade"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With proficient ion weapons: Ion Grenade burst radius becomes 3 squares, Ion Pistol damage dice become d8 instead of d6, and the Ion Rifle counts as an Accurate weapon.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 389000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

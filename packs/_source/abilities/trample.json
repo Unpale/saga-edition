@@ -1,0 +1,45 @@
+{
+  "_id": "sagaAb665c6db821",
+  "name": "Trample",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>As a standard action it makes a melee attack against the Reflex Defense of an adjacent target at least one size smaller. A hit deals its damage as usual; a miss deals half.</p>",
+    "action": "standard",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Trample (standard action, adjacent target): a miss still deals half damage",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "natural",
+          "targetSmaller"
+        ],
+        "action": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Trample",
+      "covers": [
+        "Trample"
+      ]
+    }
+  }
+}

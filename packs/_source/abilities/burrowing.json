@@ -1,0 +1,42 @@
+{
+  "_id": "sagaAba8b686b228",
+  "name": "Burrowing",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Moves underground through dirt and rocky soil, not solid rock. Its speed there is typically 3 squares, more or less according to the soil. For Subterranean creatures.</p>",
+    "requirements": "Subterranean",
+    "modifiers": [
+      {
+        "target": "speed",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Burrowing: typically 3 squares underground, through soil but not solid rock",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Burrowing",
+      "covers": [
+        "Burrowing"
+      ]
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "sagaTb24a4de1712",
+  "name": "Assault Tactics",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "knowledge-assault-tactics"
+      },
+      {
+        "group": "",
+        "useSkill": "",
+        "target": "damage.all",
+        "value": 0,
+        "condition": "against your designated target: +1d6",
+        "extraDamage": "1d6",
+        "marked": true
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check to designate a target. You and allies who can hear you deal +1d6 damage to it until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Assaulting {source}'s designated target.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "type": "",
+            "condition": "against {source}'s designated target: +1d6",
+            "group": "",
+            "useSkill": "",
+            "marked": true,
+            "markedBy": "Assault Tactics",
+            "markOf": "source",
+            "extraDamage": "1d6"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Designated by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1,
+    "grantsUses": [
+      "knowledge-assault-tactics"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1164000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

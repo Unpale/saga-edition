@@ -1,0 +1,77 @@
+{
+  "_id": "sagaT4ffbe7f2ff1",
+  "name": "Draw a Bead",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sharpshooter",
+    "prerequisites": [
+      "Precision Shot"
+    ],
+    "requirements": "Base attack bonus +10",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "formula": "max(1, @abilities.dex.mod)",
+        "condition": "against your Draw a Bead target, when the hit deals damage",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Designated by {source}: their damaging ranged hits add their Dexterity bonus. Ends when unconscious, dead or out of their sight.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per round, as a swift action, designate one enemy beyond point-blank range. Your ranged hits that damage it add your Dexterity bonus (minimum +1) to damage, until it is unconscious, dead or out of sight. One target at a time.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5977000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

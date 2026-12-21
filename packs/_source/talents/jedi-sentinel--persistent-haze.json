@@ -1,0 +1,42 @@
+{
+  "_id": "sagaT9a8a508f317",
+  "name": "Persistent Haze",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [
+      "Clear Mind",
+      "Force Haze"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "hazeStays"
+    ],
+    "description": "<p>When a creature hidden by your Force Haze attacks, the others stay totally concealed without a new Use the Force check. Only the attacker loses concealment.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5802000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

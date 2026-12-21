@@ -1,0 +1,30 @@
+{
+  "_id": "sagaTpldf2777774",
+  "_key": "!items!sagaTpldf2777774",
+  "name": "Living Vehicle",
+  "type": "trait",
+  "img": "icons/svg/oak.svg",
+  "system": {
+    "description": "<p>A living craft: challenge level +2. One hit does not wear its Shield Rating down, only autofire does. Treat Injury repairs it, not Mechanics, and it heals half its Fortitude Defense in hit points each day it rests 8 hours. Its energy weapons deal fire damage; its dovin basals (character scale 7d10×2, frigate 5d10×5, cruiser and up 7d10×5; no long range) take 10 off a shield they exceed instead of dealing damage, and can serve as tractor beams.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "vehicle"
+      ],
+      "kind": "vehicle",
+      "summary": "CL +2, a living shield, fire weapons",
+      "clPlus": 2,
+      "energyToFire": true
+    },
+    "modifiers": [],
+    "rules": [
+      "livingShield"
+    ],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

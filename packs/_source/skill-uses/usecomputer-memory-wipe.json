@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK3996a8613f1",
+  "name": "Memory Wipe",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "usecomputer-memory-wipe",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute per class level erased",
+    "needs": [],
+    "only": "The droid is shut down.",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "One class level is erased for each minute of work. Wiped completely, the droid is a basic model again with no class abilities.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Erase a droid's memory, a class level at a time, back toward its factory state.</p>",
+    "common": false,
+    "effects": [],
+    "wipesQuirks": true
+  }
+}

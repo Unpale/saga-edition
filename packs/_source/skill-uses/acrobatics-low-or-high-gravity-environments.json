@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK542d7bb8c27",
+  "name": "Low or High Gravity Environments",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-low-or-high-gravity-environments",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Negate the penalties to attack rolls that low gravity and high gravity environments impose.</p>",
+    "common": false
+  }
+}

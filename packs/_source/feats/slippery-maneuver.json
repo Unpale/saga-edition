@@ -1,0 +1,55 @@
+{
+  "_id": "sagaF41d23f1b5c3",
+  "name": "Slippery Maneuver",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Dodge"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "mark.more",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "Dodge"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "slipsAway"
+    ],
+    "description": "<p>Dodge applies against two opponents. When you Withdraw from a target you are dodging, you may move your full speed, though you still provoke if you leave a threatened area by more than 1 square.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 302000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

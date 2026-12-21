@@ -1,0 +1,82 @@
+{
+  "_id": "sagaP6761f876211",
+  "name": "Pushing Slash",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "telekinetic"
+    ],
+    "form": "Niman",
+    "target": "One enemy within reach",
+    "versus": "fortitude",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Make one lightsaber melee attack. If it hits and your check equals or exceeds the target's Fortitude Defense, push the target 2 squares away from you.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "Make one lightsaber melee attack. If it hits and your check equals or exceeds the target's Fortitude Defense, push the target 3 squares away from you.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Make one lightsaber melee attack. If it hits and your check equals or exceeds the target's Fortitude Defense, push the target 4 squares away from you.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Make one lightsaber melee attack. If it hits and your check equals or exceeds the target's Fortitude Defense, push the target 5 squares away from you.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Niman talent: your check is also compared with the Fortitude Defense of every other adjacent enemy; each one it equals or exceeds is pushed 1 square away. This is an area attack. Force Point: the target of the lightsaber attack (only) is knocked prone at the end of its forced movement.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: knocked prone",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "cost": "forcePoint",
+        "prone": true
+      }
+    ],
+    "description": "<p>Lightsaber form power. You make one lightsaber melee attack. If it hits, it deals its damage and your Use the Force result is also set against the target's Fortitude Defense; on a success the target is pushed away from you. The push does not provoke attacks of opportunity. A grabbed or grappled target cannot be moved.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 78000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

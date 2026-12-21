@@ -1,0 +1,23 @@
+{
+  "_id": "sagaAb325eb6fda4",
+  "name": "Trip (Varactyl)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "rules": [
+      "trip"
+    ],
+    "description": "<p>After a hit with its tail lash it may try to trip the target as a free action that does not provoke: an opposed grapple check, as with the Trip feat.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Varactyl"
+      ],
+      "plain": "Trip",
+      "covers": [
+        "Trip"
+      ]
+    }
+  }
+}

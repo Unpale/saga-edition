@@ -1,0 +1,34 @@
+{
+  "_id": "sagaNe5996049b80",
+  "name": "Unleashed Corruption",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Corruption"
+    ],
+    "sensitive": true,
+    "power": "Corruption",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "round",
+        "text": "Takes half of Corruption's damage again at the start of {source}'s turn, for 5 rounds.",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "rounds": 5
+      }
+    ],
+    "description": "<p>A target the power damages takes the further half damage each round for 5 rounds, not for 1.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 18000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

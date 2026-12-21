@@ -1,0 +1,422 @@
+{
+  "_id": "sagaN9ba4d825f60",
+  "name": "Hssiss",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 5,
+    "size": "large",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 10
+      }
+    },
+    "clManual": 4,
+    "noConstitution": false,
+    "hp": {
+      "value": 47,
+      "max": 47,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 8,
+    "speeds": [
+      {
+        "mode": "swim",
+        "squares": 8
+      }
+    ],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 9
+      },
+      "fortitude": {
+        "misc": 4
+      },
+      "will": {
+        "misc": 4
+      }
+    },
+    "skills": {
+      "stealth": {
+        "trained": true,
+        "misc": 5
+      }
+    },
+    "notes": "<p>Large Aquatic Beast 5</p>"
+  },
+  "prototypeToken": {
+    "name": "Hssiss",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2
+  },
+  "items": [
+    {
+      "_id": "a213f494b7a9b9cb",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 5,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "732cf520040832e3",
+      "name": "Pin",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "target",
+            "duration": "round",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Pinned by {source}: cannot move or take actions and loses Dexterity bonus to Reflex Defense.",
+            "modifiers": [],
+            "action": "",
+            "statuses": [
+              "pinned",
+              "flatFooted"
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "pin"
+        ],
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "aebfdad2710d56ef",
+      "name": "Power Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Strength 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "self",
+            "duration": "round",
+            "amountMax": "@bab",
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "-@amount"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "condition": "in two hands",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [
+                  "twoHanded"
+                ],
+                "action": "",
+                "formula": "@amount",
+                "unless": [
+                  "targetVehicle"
+                ]
+              }
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Before attacking on your turn, subtract up to your base attack bonus from all melee attack rolls and add it to melee damage (twice the amount with a two-handed weapon or one held in two hands) until your next turn. No bonus against objects or vehicles.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d8",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +6 to hit, 1d8+11.</p>"
+      },
+      "_id": "6a87842b674d0a66",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "slashing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>2 of them. Listed at +6 to hit, 1d6+11.</p>"
+      },
+      "_id": "ba9b203ad8fdce79",
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "095f998a23232cef",
+      "name": "Aquatic",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
+        "modifiers": [
+          {
+            "target": "skill.swim",
+            "value": 0,
+            "formula": "",
+            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    },
+    {
+      "_id": "87f1585875b512ae",
+      "name": "Drag Away",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>After it pins a creature with the Pin feat, it may move up to its speed as a free action, dragging the target to a square next to it of its choice. This movement provokes no attacks of opportunity.</p>",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "when": [
+              "grapple"
+            ],
+            "action": "free",
+            "condition": "Drag Away: after a successful Pin, move your speed dragging the target; no attacks of opportunity"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 7000
+    },
+    {
+      "_id": "6cae146c58dbf9e5",
+      "name": "Improved Grab",
+      "type": "hazard",
+      "img": "icons/svg/hazard.svg",
+      "system": {
+        "description": "<p>A creature its Bite hits is grabbed.</p>",
+        "defense": "",
+        "onDamage": [
+          "Bite"
+        ],
+        "grabs": "grab",
+        "trigger": "Its bite hits."
+      },
+      "folder": null,
+      "sort": 8000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 21600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 4,
+        "hp": 47,
+        "threshold": 24,
+        "reflex": 20,
+        "fortitude": 19,
+        "will": 15,
+        "bab": 3,
+        "initiative": 4,
+        "skills": {
+          "stealth": 9
+        }
+      }
+    }
+  }
+}

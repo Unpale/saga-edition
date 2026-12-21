@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTedbee0d4eca",
+  "name": "Ruthless",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Assassin",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Bonus standard action",
+        "trigger": "drop",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "givesAction": "standard"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you drop a foe to 0 hit points or to the bottom of the condition track, take an immediate bonus standard action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5830000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

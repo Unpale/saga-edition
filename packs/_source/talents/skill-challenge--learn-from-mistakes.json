@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTbda63b5848b",
+  "name": "Learn from Mistakes",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Skill Challenge",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "challengeLearn"
+    ],
+    "description": "<p>When you fail in a skill challenge, the next ally to act there gets +2 on a check using a different action and skill.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5731000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT911743bd760",
+  "name": "Improved Riposte",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [
+      "Block",
+      "Riposte"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Riposte"
+        ],
+        "forgetsRepeat": "block-deflect"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When a Block leads to a successful Riposte, that Block does not count toward your cumulative Use the Force penalty. Later Blocks before your next turn count normally.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5377000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

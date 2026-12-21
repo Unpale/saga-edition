@@ -1,0 +1,67 @@
+{
+  "_id": "sagaT53eff2bb5cd",
+  "name": "Dual Weapon Flourish I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Melee Duelist",
+    "prerequisites": [],
+    "requirements": "Dual Weapon Mastery I, Weapon Finesse",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "one attack with each of two light melee weapons or lightsabers, same target, as a standard action",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "twoWeapons",
+          "fullAttack"
+        ],
+        "action": "standard",
+        "confirm": true,
+        "state": [],
+        "dice": 0,
+        "whenAny": [
+          "light",
+          "lightsaber"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Wielding only two light melee weapons or two lightsabers, when you make a single attack as a standard action you may attack the same target with the other weapon as a free action, with normal two-weapon penalties.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5447000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAbf8a0405cd1",
+  "name": "Limited Vision",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Sees well in the dark but not far: creatures 12 squares away or more have total concealment from it.</p>",
+    "rules": [
+      "limitedVision"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Limited Vision",
+      "covers": [
+        "Limited Vision"
+      ]
+    }
+  }
+}

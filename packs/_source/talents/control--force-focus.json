@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT29be0998047",
+  "name": "Force Focus",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Control",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "fullRound",
+        "skillUse": "use-the-force-force-focus"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a full-round action, make a DC 15 Use the Force check to regain one spent Force power.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-force-focus"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1094000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "sagaTfa49dcde8e8",
+  "name": "Manifest Guardian Spirit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Guardian Spirit",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "type": "morale"
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 2,
+            "type": "morale"
+          },
+          {
+            "target": "defense.will",
+            "value": 2,
+            "type": "morale"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point as a swift action to manifest your spirit for the encounter. While it is within 12 squares, gain +1 morale on attack rolls, +2 morale on Use the Force and +2 morale to Will Defense.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5320000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

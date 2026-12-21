@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTbc42bd53a01",
+  "name": "Preserving Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Privateer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "preservingShot"
+    ],
+    "description": "<p>When vehicle weapon damage would destroy a vehicle, you may deal half damage, move it -1 step on the condition track, and disable its engines and hyperdrive until repaired.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5197000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

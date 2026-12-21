@@ -1,0 +1,21 @@
+{
+  "_id": "sagaBg43c57b4127",
+  "name": "Cerea Origin",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "planet",
+    "skills": [
+      "acrobatics",
+      "knowledgeLifeSciences",
+      "survival"
+    ],
+    "anyKnowledge": false,
+    "picks": 2,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "Cerean",
+    "modifiers": [],
+    "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know its language.</p>"
+  }
+}

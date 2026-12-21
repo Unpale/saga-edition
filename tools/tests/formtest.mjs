@@ -1,0 +1,91 @@
+import path from "node:path"; import fs from "node:fs"; import { pathToFileURL } from "node:url";
+const sys = process.argv[2];
+const F = await import(pathToFileURL(path.join(sys, "module/formula.mjs")));
+const M = await import(pathToFileURL(path.join(sys, "module/modifiers.mjs")));
+const dir = path.join(sys, "packs/_source/talents");
+const all = fs.readdirSync(dir).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
+const get = name => structuredClone(all.find(t => t.name === name));
+let fails = 0;
+const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fails++; console.log(ok ? "pass" : "FAIL", name, ok ? "" : `\n   got  ${JSON.stringify(got)}\n   want ${JSON.stringify(want)}`); };
+const data = { level: 9, halfLevel: 4, classLevel: 5, abilities: { cha: { mod: 3, value: 16 }, wis: { mod: -1, value: 8 } }, forceTalents: 8, darkSide: 2 };
+eq("plain number", F.evalFormula("10", data), 10);
+eq("class level", F.evalFormula("@classLevel", data), 5);
+eq("10 + class level", F.evalFormula("10 + @classLevel", data), 15);
+eq("half class level, rounded down", F.evalFormula("floor(@classLevel / 2)", data), 2);
+eq("3 x class level", F.evalFormula("3 * @classLevel", data), 15);
+eq("ability modifier with a minimum", [F.evalFormula("max(1, @abilities.cha.mod)", data), F.evalFormula("max(1, @abilities.wis.mod)", data)], [3, 1]);
+eq("ability score", F.evalFormula("@abilities.cha.value", data), 16);
+eq("Force talents, capped", F.evalFormula("min(6, @forceTalents)", data), 6);
+eq("unknown variable counts as 0", F.evalFormula("5 + @nothing", data), 5);
+eq("anything that is not arithmetic is refused", [F.evalFormula("process.exit()", data), F.evalFormula("alert(1)", data), F.evalFormula("@level; 1", data), F.evalFormula("constructor", data)], [0, 0, 0, 0]);
+// class level by tree
+const classes = [{ system: { levels: 9, talentTrees: ["Armor Specialist", "Commando"] } }, { system: { levels: 3, talentTrees: ["Fortune", "Awareness"] } }, { system: { levels: 1, talentTrees: ["Awareness", "Bounty Hunter"] } }];
+const sysd = { level: 13, halfLevel: 6, abilities: { cha: { mod: 2, value: 14 } }, darkSide: 0 };
+const fd = tree => F.formulaData({ system: sysd, classes, talents: [{ system: { tree: "Sense" } }, { system: { tree: "Commando" } }, { system: { tree: "Alter" } }], forceTrees: ["Alter", "Sense"], tree }).classLevel;
+eq("class level counts every class that grants the tree", [fd("Commando"), fd("Awareness"), fd("Bounty Hunter"), fd("Sense")], [9, 4, 1, 13]);
+eq("Force talents counted", F.formulaData({ system: sysd, classes, talents: [{ system: { tree: "Sense" } }, { system: { tree: "Commando" } }, { system: { tree: "alter" } }], forceTrees: ["Alter", "Sense"] }).forceTalents, 2);
+// in the engine
+const resolve = (item, formula) => F.evalFormula(formula, data);
+const drTalent = { name: "Roll With It", system: { modifiers: [{ target: "dr", value: 0, formula: "@classLevel", condition: "", group: "" }] } };
+eq("damage reduction equal to class level", M.collectModifiers([drTalent], resolve).totals, { dr: 5 });
+eq("without a resolver a formula adds nothing", M.collectModifiers([drTalent]).totals, { dr: 0 });
+const will = { name: "Psychic Citadel", system: { modifiers: [{ target: "defense.will", value: 0, formula: "@classLevel", type: "force", condition: "", group: "" }] } };
+eq("Will Defense bonus equal to class level", M.collectModifiers([will], resolve).totals, { "defense.will": 5 });
+const ht = M.collectModifiers([get("Hunter's Target")], resolve);
+eq("Hunter's Target damage: applied when the marked creature is targeted", M.rollModifiers(ht.reminders, ["damage.ranged"], "", { against: ["Actor.prey"], marks: ["Hunter's Target"] }), { bonus: 5, dice: 0, extra: [], several: 0, notes: ["Hunter's Target: +5 applied against your marked target"], triggered: [] });
+eq("Hunter's Target damage: silent against anyone else", M.rollModifiers(ht.reminders, ["damage.ranged"], "", { against: ["Actor.other"], marks: [] }), { bonus: 0, dice: 0, extra: [], several: 0, notes: [], triggered: [] });
+eq("Hunter's Target damage: reminded when nobody is targeted", M.rollModifiers(ht.reminders, ["damage.ranged"], "", { against: [], marks: [] }).notes, ["Hunter's Target: +5 against your Hunter's Target"]);
+eq("it never reaches the sheet totals", ht.totals, {});
+const ds = M.collectModifiers([get("Dark Side Scourge")], resolve);
+eq("Dark Side Scourge adds its worked-out amount against a target with a Dark Side Score", M.rollModifiers(ds.reminders, ["damage.melee"], "", { when: ["melee", "targetDarkSide"] }).bonus, 3);
+eq("Dark Side Scourge adds nothing against anyone else", M.rollModifiers(ds.reminders, ["damage.melee"], "", { when: ["melee"] }).bonus, 0);
+// An amount chosen when an effect is used: Power Attack
+eq("base attack bonus and the chosen amount are read", [F.evalFormula("@bab", { bab: 7 }), F.evalFormula("-@amount", { amount: 3 }), F.evalFormula("2 * @amount", { amount: 3 })], [7, -3, 6]);
+eq("formulaData carries the base attack bonus", F.formulaData({ system: { ...sysd, bab: 9 } }).bab, 9);
+const pa = JSON.parse(fs.readFileSync(path.join(sys, "packs/_source/feats/power-attack.json"), "utf8")).system.effects[0];
+eq("Power Attack asks for up to the base attack bonus", pa.amountMax, "@bab");
+// As the effect stores them once used with 3: formulas worked out, as effectData does.
+const used = { name: "Power Attack", system: { modifiers: pa.modifiers.map(m => ({ ...m, value: F.evalFormula(m.formula, { amount: 3 }), formula: "" })) } };
+const pm = M.collectModifiers([used]);
+eq("the attack penalty is on the sheet's melee attack", pm.totals["attack.melee"], -3);
+eq("ranged attacks are untouched", pm.totals["attack.ranged"] ?? 0, 0);
+const dmg = when => M.rollModifiers(pm.reminders, ["damage.melee"], "", { when }).bonus;
+eq("damage one-handed, two-handed, and against a vehicle", [dmg(["melee", "oneHanded"]), dmg(["melee", "twoHanded"]), dmg(["melee", "twoHanded", "targetVehicle"])], [3, 6, 0]);
+eq("ranged damage is untouched", M.rollModifiers(pm.reminders, ["damage.ranged"], "", { when: ["ranged"] }).bonus, 0);
+// The other amounts a player picks
+const src = (pack, file) => JSON.parse(fs.readFileSync(path.join(sys, "packs/_source", pack, file), "utf8")).system;
+const usedAs = (name, def, amount) => ({ name, system: { modifiers: def.modifiers.map(m => ({ ...m, value: (m.value ?? 0) + F.evalFormula(m.formula, { amount }), formula: "" })) } });
+const pb = src("feats", "power-blast.json").effects[0];
+const strong = M.collectModifiers([usedAs("Power Blast", pb, 4)], undefined, { scores: { str: 14 } });
+const weak = M.collectModifiers([usedAs("Power Blast", pb, 4)], undefined, { scores: { str: 10 } });
+const pba = (c, when) => (c.totals["attack.ranged"] ?? 0) + M.rollModifiers(c.reminders, ["attack.ranged"], "", { when }).bonus;
+eq("Power Blast: ranged attacks, with and without Strength 13, and with a vehicle's weapon", [pba(strong, ["ranged"]), pba(weak, ["ranged"]), pba(weak, ["ranged", "vehicleWeapon"])], [-4, -9, -4]);
+const pbd = when => M.rollModifiers(strong.reminders, ["damage.ranged"], "", { when }).bonus;
+eq("Power Blast: damage on a shot, an area attack, a vehicle", [pbd(["ranged"]), pbd(["ranged", "area"]), pbd(["ranged", "targetVehicle"])], [4, 0, 0]);
+const md = src("feats", "melee-defense.json").effects[0];
+eq("Melee Defense asks for at most 5, and no more than the base attack bonus", [F.evalFormula(md.amountMax, { bab: 9 }), F.evalFormula(md.amountMax, { bab: 2 })], [5, 2]);
+const mdm = M.collectModifiers([usedAs("Melee Defense", md, 3)]).totals;
+eq("Melee Defense: melee attacks down, Reflex Defense up", [mdm["attack.melee"], mdm["attack.ranged"] ?? 0, mdm["defense.reflex"]], [-3, 0, 3]);
+const ld = src("talents", "jensaarai-defender--linked-defense.json").effects;
+eq("Linked Defense: the ally's part asks, the user's part rides along", [ld[0].applies, !!ld[0].amountMax, ld[1].applies, ld[1].alongside], ["allies", true, "self", true]);
+eq("Linked Defense: Reflex for the ally, attacks for the user", [M.collectModifiers([usedAs("a", ld[0], 2)]).totals["defense.reflex"], M.collectModifiers([usedAs("b", ld[1], 2)]).totals["attack.melee"]], [2, -2]);
+// A modifier that reads another item's chosen amount: the resolver is handed the modifier.
+const bs = { name: "Beam Splitter", system: src("upgrades", "beam-splitter.json") };
+// Fitted, its lines are tied to the one weapon, as upgradeSources does.
+bs.system.modifiers = bs.system.modifiers.map(m => ({ ...m, weaponNames: ["id:w1"] }));
+const bsm = amount => M.collectModifiers([bs], (item, formula, modifier) => F.evalFormula(formula, { amount: modifier.amountOf === "Power Blast" ? amount : 0 }));
+const bsd = (amount, when, ticked) => M.rollModifiers(bsm(amount).reminders, ["damage.ranged"], "", { when, weaponNames: ["id:w1"], sources: new Set(ticked ? ["Beam Splitter"] : []) }).bonus;
+eq("Beam Splitter: ticked, not ticked, on an area attack, with no Power Blast", [bsd(4, ["ranged"], true), bsd(4, ["ranged"], false), bsd(4, ["ranged", "area"], true), bsd(0, ["ranged"], true)], [4, 0, 0, 0]);
+// Modifiers tied to particular powers or uses by tag
+const pike = { name: "Lightsaber Pike", system: src("weapons", fs.readdirSync(path.join(sys, "packs/_source/weapons")).find(n => /lightsaber-pike/.test(n))) };
+const pk = M.collectModifiers([pike]);
+const utf = tags => M.rollModifiers(pk.reminders, ["skill.useTheForce"], "", { skipPlain: true, tags }).bonus;
+eq("the pike's penalty: on Block, on Deflect, not on Battle Strike, not on a plain check", [utf(["block"]), utf(["deflect"]), utf(["battle strike", "force power"]), utf([])], [-2, -2, 0, 0]);
+eq("it is never on the sheet's Use the Force", pk.totals["skill.useTheForce"] ?? 0, 0);
+eq("nor offered as an option on another power", M.rollOptions(pk.reminders, ["skill.useTheForce"], "", { tags: ["battle strike"] }).bonuses.length, 0);
+const adept = { name: "Dark Side Adept", system: get("Dark Side Adept").system };
+const rr = tags => M.rollOptions(M.collectModifiers([adept]).reminders, ["skill.useTheForce"], "", { tags }).rerolls.length;
+eq("Dark Side Adept's reroll: on a dark side power only", [rr(["force lightning", "force power", "darkside"]), rr(["battle strike", "force power"])], [1, 0]);
+const bstr = src("force-powers", "battle-strike.json").effects;
+eq("Battle Strike: three results by DC and one bought with a Force Point", [bstr.filter(e => e.atResult).map(e => e.atResult), bstr.filter(e => e.cost === "forcePoint").length, bstr.every(e => e.endsOn === "attack")], [[15, 20, 25], 1, true]);
+console.log(fails ? fails + " FAILED" : "all passed");

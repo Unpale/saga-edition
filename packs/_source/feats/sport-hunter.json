@@ -1,0 +1,88 @@
+{
+  "_id": "sagaF5314856959e",
+  "name": "Sport Hunter",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "Sport Hunter (Slugthrower Pistol, point-blank)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "pointBlank"
+        ],
+        "action": "",
+        "weaponNames": [
+          "Slugthrower Pistol"
+        ],
+        "dice": 1,
+        "state": [],
+        "confirm": false
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 1,
+        "condition": "with a Sporting Blaster Rifle",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "aim"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With proficient slugthrowers and sporting weapons: Slugthrower Pistol +1 die of damage at point-blank range; Slugthrower Rifle damage dice become d12 instead of d8; Sporting Blaster Pistol rerolls 1s on damage dice; Sporting Blaster Rifle gets +1 on attacks after you Aim.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

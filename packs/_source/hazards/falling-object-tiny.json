@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHz0fa377cb91",
+  "name": "Falling Object (Tiny)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Civilized",
+    "trigger": "The object lands wholly or partly in a creature's space.",
+    "attack": -5,
+    "defense": "reflex",
+    "damage": "1d4",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 15,
+        "requires": "",
+        "text": "Trained only: halves the damage of the object.",
+        "ends": false
+      }
+    ],
+    "special": "An area attack. An object forced downward (a piston, a closing door) counts as two sizes larger.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A Tiny object dropping onto whoever is below it.</p>"
+  }
+}

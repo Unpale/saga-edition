@@ -1,0 +1,20 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="starship">
+  <div class="suite-bar">
+    <button type="button" class="readout roll" data-action="rollSkill" data-skill="{{starship.skill}}"><span class="value">{{starship.skillTotal}}</span><span class="eyebrow">{{localize (concat "SAGA.Skill." starship.skill)}}</span></button>
+    <div class="readout"><span class="value">{{starship.ready}}<small> / {{starship.total}}</small></span><span class="eyebrow">{{localize "SAGA.Suite.readyCount"}}</span></div>
+    <div class="readout{{#if starship.over}} overdue{{/if}}" data-tooltip="{{localize 'SAGA.Maneuver.allowedTip'}}"><span class="value">{{starship.total}}<small> / {{starship.allowed}}</small></span><span class="eyebrow">{{localize "SAGA.Maneuver.allowed"}}</span></div>
+    <button type="button" class="regain" data-action="regainAll" data-type="maneuver" {{#unless starship.anySpent}}disabled{{/unless}}><i class="fa-solid fa-rotate-left" inert></i> {{localize "SAGA.Suite.regainAll"}}</button>
+  </div>
+  <div class="block-head">
+      <h3>{{localize "SAGA.Starship.maneuvers"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="maneuver"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Starship.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="maneuver"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if starship.rows.length}}
+    <ol class="item-list">
+      {{#each starship.rows}}{{> saga.itemRow this spendable=true}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.maneuvers"}}</p>
+    {{/if}}
+</section>

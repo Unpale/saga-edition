@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT6ce79ff1b0f",
+  "name": "Liberate",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Aing-Tii Monk",
+    "prerequisites": [
+      "Aura of Freedom"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "removes": [
+          "grabbed",
+          "grappled",
+          "immobilized",
+          "pinned"
+        ],
+        "grantTo": "other",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point as a swift action: one grabbed, grappled or immobilized ally within 12 squares in sight is freed and may move half its speed as a reaction without provoking.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5324000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

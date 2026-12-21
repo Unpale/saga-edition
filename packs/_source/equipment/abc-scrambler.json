@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE31ee83b9861",
+  "name": "ABC Scrambler",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 3,
+    "cost": 3000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 5,
+        "condition": "against grenade launchers, micro grenade launchers and missile launchers",
+        "group": "",
+        "useSkill": "",
+        "type": "deflection"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Worn on a belt or armor. Gives +5 deflection to Reflex Defense against grenade launchers, micro grenade launchers and missile launchers.</p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 816000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK952f1e918b4",
+  "name": "Astrogate",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-astrogate",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute",
+    "needs": [],
+    "only": "Untrained use allowed with a Navicomputer aboard a starship",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each 1 day cut from travel time (declared before rolling)",
+        "value": 5,
+        "to": "dc"
+      },
+      {
+        "label": "Voluntarily double the travel time",
+        "value": 5,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Plot a safe course through hyperspace. The check is made at the end of the plotting time and its DC depends on astrogation factors. A navicomputer lets a character aboard a starship attempt this untrained. Before rolling you may plot aggressively: each +5 to the DC cuts travel time by 1 day; where that would leave less than 1 day, the remaining time is halved instead, to a minimum of 1 hour. Or you may double the travel time for a +5 circumstance bonus.</p>",
+    "common": true
+  }
+}

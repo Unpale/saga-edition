@@ -1,0 +1,24 @@
+{
+  "_id": "sagaN285f5f861ce",
+  "name": "Unleashed Bantha Rush",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Bantha Rush"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Use it with Bantha Rush: you move the target 5 squares farther and it is knocked prone.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

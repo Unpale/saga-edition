@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTca31fba777e",
+  "name": "Telekinetic Prodigy",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [
+      "Telekinetic Savant"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "forcePowers",
+        "value": 0,
+        "condition": "",
+        "formula": "min(@owned.forceTraining, @powers.moveObject)"
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "the extra power must be [Telekinetic]"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you take Force Training and pick Move Object, add one extra [Telekinetic] Force power to your suite, at most one per Force Training feat.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5227000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

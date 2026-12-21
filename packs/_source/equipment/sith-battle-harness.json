@@ -1,0 +1,96 @@
+{
+  "_id": "sagaE8eec8eeee97",
+  "name": "Sith Battle Harness",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 90,
+    "cost": 5000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 2,
+        "condition": "while riding a mount fitted with this harness",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "defense.reflex",
+        "value": 0,
+        "condition": "The harness cockpit gives its rider improved cover",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Harness mount",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Wearing a Sith battle harness: +4 equipment bonus to Reflex and Fortitude Defense.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          },
+          {
+            "target": "defense.fortitude",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "description": "<p>Fitted to a large riding beast. The rider gains improved cover and +2 equipment on Ride checks; the mount gains +4 equipment to Reflex Defense and Fortitude Defense. Includes a built-in blaster cannon with unlimited ammunition.</p>",
+    "stackable": false,
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 819000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

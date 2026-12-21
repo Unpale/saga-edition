@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz5b43efa245",
+  "name": "Frozen Lake",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A creature starts its turn on the lake; attacks everything in a 4x4-square area.",
+    "attack": 8,
+    "defense": "reflex",
+    "damage": "2d12",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it gets off the lake.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "jump",
+        "dc": 27,
+        "requires": "",
+        "text": "Jumps across the weak ice; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 22,
+        "requires": "",
+        "text": "Spots weak ice that could give way under weight.",
+        "ends": false
+      }
+    ],
+    "special": "A creature that falls through and is pulled out cannot regain hit points until it rests for at least 1 hour in a normal environment.",
+    "description": "<p>Thin patches of ice that can give way under anyone crossing.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

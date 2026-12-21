@@ -1,0 +1,47 @@
+{
+  "_id": "sagaAb8d1ad7f4fc",
+  "name": "Thickened Hide",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>May use its Fortitude Defense in place of its Reflex Defense against melee attacks, except those made with a lightsaber. For a creature with natural armor.</p>",
+    "requirements": "Natural armor",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Thickened Hide: Fortitude Defense may be used instead against this attack",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "melee"
+        ],
+        "action": "",
+        "unless": [
+          "lightsaber"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Thickened Hide",
+      "covers": [
+        "Thickened Hide"
+      ]
+    }
+  }
+}

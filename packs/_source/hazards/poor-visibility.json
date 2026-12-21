@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHz6f6be3109f",
+  "name": "Poor Visibility",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A creature or vehicle is in clouds, fog, vapor, a nebula or light to moderate dust.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "It has concealment from everyone who is not adjacent.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "concealed"
+    ],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Surroundings that blur whatever is in them. It stays on the target until taken off.</p>"
+  }
+}

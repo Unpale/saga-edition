@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT3ac71f2162a",
+  "name": "Cortosis Retaliation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Armor",
+    "prerequisites": [
+      "Cortosis Defense"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "parried with a cortosis gauntlet",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "melee",
+          "lightsaber"
+        ],
+        "asks": true,
+        "grants": "meleeAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you parry a lightsaber attack with a cortosis gauntlet, you may make an immediate attack of opportunity against the attacker.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5541000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

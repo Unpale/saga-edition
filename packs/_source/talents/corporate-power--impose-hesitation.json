@@ -1,0 +1,77 @@
+{
+  "_id": "sagaT7e6b29964ad",
+  "name": "Impose Hesitation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Corporate Power",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-impose-hesitation"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Loses a swift action and cannot take full-round actions on its next turn.",
+        "modifiers": [],
+        "action": "",
+        "losesAction": "swift"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a Persuasion check against each opponent in a 6-square cone who can see, hear and understand you. Those whose Will Defense you meet lose a swift action and cannot take full-round actions on their next turn. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-impose-hesitation"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5405000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

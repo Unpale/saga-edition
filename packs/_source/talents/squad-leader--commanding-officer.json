@@ -1,0 +1,50 @@
+{
+  "_id": "sagaTa786615a28d",
+  "name": "Commanding Officer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Squad Leader",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Gain a follower of any of the follower templates, with one armor proficiency it qualifies for and proficiency with rifles. Can be taken more than once, to at most three followers.</p><p><em>Followers are recruited on the Followers tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "follower": {
+      "gives": 1,
+      "most": 3,
+      "species": "",
+      "armorFeat": true,
+      "feats": [
+        "Weapon Proficiency (Rifles)"
+      ],
+      "skills": [],
+      "allFeats": [],
+      "allBab": 0,
+      "allSpecies": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5074000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

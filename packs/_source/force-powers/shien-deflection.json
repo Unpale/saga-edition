@@ -1,0 +1,104 @@
+{
+  "_id": "sagaP5c09d3ac7ec",
+  "name": "Shien Deflection",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Shien",
+    "target": "Yourself and one enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "If your check equals or exceeds the incoming attack roll, the attack deals half damage on a hit. Then move up to your speed toward the attacker; if you end within reach, make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "If your check equals or exceeds the incoming attack roll, the attack deals half damage on a hit. Then move up to your speed +2 squares toward the attacker; if you end within reach, make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "If your check equals or exceeds the incoming attack roll, the attack deals half damage on a hit. Then move up to your speed +4 squares toward the attacker; if you end within reach, make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "If your check equals or exceeds the incoming attack roll, the attack deals half damage on a hit. Then move up to your speed +6 squares toward the attacker; if you end within reach, make one lightsaber melee attack against it.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Shien talent: until the start of your next turn you take no cumulative penalty on Use the Force checks for repeated Deflect attempts. Force Point: if your check equals or exceeds the incoming attack roll, you take no damage from that attack.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Half damage from the attack",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "atMargin": 0,
+        "nextDamage": "half"
+      },
+      {
+        "label": "Force Point: no damage from the attack",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "nextDamage": "none"
+      }
+    ],
+    "description": "<p>Lightsaber form power. Used as a reaction when an enemy makes a ranged attack against you that is not an area attack. You may halve that attack's damage, then move toward the attacker; if you end within reach of it you may make one lightsaber melee attack against it. The check sets how far you can move.</p>",
+    "attacks": 1,
+    "versusAttack": true,
+    "answers": [
+      "ranged"
+    ],
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 82000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT3898556e5d4",
+  "name": "Folded Space Mastery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Aing-Tii Monk",
+    "prerequisites": [],
+    "requirements": "Fold Space",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "piloting: Fold Space can move your vehicle and occupants; the check replaces astrogation",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "Fold Space"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While piloting, use Fold Space to move your vehicle and its occupants if your check could move an object its size, using your Use the Force result in place of an astrogation Use Computer check. Travel is instant and needs no hyperdrive.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5323000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

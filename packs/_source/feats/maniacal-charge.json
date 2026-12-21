@@ -1,0 +1,93 @@
+{
+  "_id": "sagaF6d6527da373",
+  "name": "Maniacal Charge",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Maniacal Charge: free Persuasion intimidate vs target and enemies passed; beaten target flat-footed",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "charge"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "Intimidated target",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Flat-footed and denied your Dexterity bonus until the start of {source}'s next turn.",
+        "modifiers": [],
+        "action": "",
+        "statuses": [
+          "flatFooted"
+        ]
+      },
+      {
+        "label": "Intimidated bystander",
+        "applies": "enemies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot make attacks of opportunity against {source} during this charge.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you charge, make a free Persuasion check to intimidate your target and each enemy you pass within 1 square. Enemies passed that you beat cannot make attacks of opportunity against you; a target you beat loses its Dexterity bonus and is flat-footed until the start of your next turn. Not with Intimidator.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 344000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

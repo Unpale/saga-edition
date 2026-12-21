@@ -1,0 +1,38 @@
+{
+  "_id": "sagaF613f86adcb0",
+  "name": "Running Attack",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Dexterity 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "splitMove"
+    ],
+    "description": "<p>When attacking with a melee or ranged weapon you may move both before and after the attack, as long as the total distance does not exceed your speed.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 148000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,143 @@
+{
+  "_id": "sagaP1fa7779c17a",
+  "name": "Jedi Master",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 3,
+    "fortitude": 3,
+    "will": 3,
+    "forcePoints": 7,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Duelist"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 12,
+    "minBab": 0,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needFeats": [
+      "Force Sensitivity",
+      "Weapon Proficiency (Lightsabers)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "The Jedi",
+    "needTechniques": 1,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 1,
+        "name": "Fearless",
+        "text": "You are immune to fear effects."
+      },
+      {
+        "level": 1,
+        "name": "Serenity",
+        "text": "As a full-round action you enter a meditative trance and may stay in it as long as you wish. You remain aware of your surroundings but are otherwise helpless and can take no other actions. You leave the trance as a swift action, and your first attack roll or Use the Force check in the following round counts as a natural 20."
+      },
+      {
+        "level": 1,
+        "name": "Force Talent Access",
+        "text": "Talents gained from this class may be chosen from this class's talent trees or from any Force talent tree, including Force tradition talent trees."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "modifiers": [],
+    "description": "<p>A five-level class for an experienced Jedi: immune to fear, gaining Force secrets and extra Force Points, and able to meditate to guarantee a natural 20.</p>",
+    "immune": [
+      "fear"
+    ],
+    "effects": [
+      {
+        "label": "Serenity",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "In a trance: aware, but helpless and taking no other action.",
+        "modifiers": [],
+        "action": "fullRound",
+        "statuses": [
+          "helpless"
+        ]
+      },
+      {
+        "label": "Serenity: leave the trance",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "The first attack roll or Use the Force check in the following round counts as a natural 20.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "minDie",
+            "dieFrom": 1,
+            "dieTo": 19,
+            "dieAs": 20
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "minDie",
+            "dieFrom": 1,
+            "dieTo": 19,
+            "dieAs": 20
+          }
+        ],
+        "action": "swift",
+        "removes": [
+          "helpless"
+        ],
+        "endsOn": "attackOrCheck"
+      }
+    ],
+    "anyForceTree": true
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "_id": "sagaT7b6fa5a5743",
+  "name": "Unsettling Presence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Imperial Inquisitor",
+    "prerequisites": [
+      "Force Interrogation"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-unsettling-presence"
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "while within 6 squares of {source}",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.all",
+            "value": -2,
+            "condition": "while within 6 squares of {source}",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, spend a Force Point and make a Use the Force check. For the encounter, creatures within 6 squares whose Will Defense your result equals or beats take -2 on attack rolls and skill checks while within 6 squares.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-unsettling-presence"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5178000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

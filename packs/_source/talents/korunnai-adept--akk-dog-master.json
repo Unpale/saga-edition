@@ -1,0 +1,70 @@
+{
+  "_id": "sagaT316142e7c1f",
+  "name": "Akk Dog Master",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Korunnai Adept",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "a Force power you activate that targets you may target your akk dog instead",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Gain an akk dog follower, made with any of the follower templates. It has the Power Attack feat, and a Force power of yours that targets you can target it instead. It counts toward your number of followers.</p><p><em>Followers are recruited on the Followers tab. The choice of target is a reminder on the rolls.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "follower": {
+      "gives": 1,
+      "most": 0,
+      "species": "Akk Dog",
+      "armorFeat": false,
+      "feats": [
+        "Power Attack"
+      ],
+      "skills": [],
+      "allFeats": [],
+      "allBab": 0,
+      "allSpecies": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5115000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

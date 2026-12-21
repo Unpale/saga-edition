@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT6de40932a04",
+  "name": "Masterwork Lightsaber",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Artisan",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "",
+        "group": "Lightsabers",
+        "useSkill": "",
+        "kind": "rerollDie",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "selfBuilt"
+        ],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Lightsabers you build get one extra accessory or modification. When you hit with one, you may reroll one damage die but must keep the new result. Mentoring another builder lowers their construction DC by 5.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5274000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

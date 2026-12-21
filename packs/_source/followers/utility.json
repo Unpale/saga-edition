@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHedf52f01189",
+  "name": "Utility",
+  "type": "followerTemplate",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "abilityChoices": [
+      "int",
+      "cha"
+    ],
+    "abilityBonus": 2,
+    "ability": "",
+    "baseAttack": "threeQuarters",
+    "feats": [
+      "Armor Proficiency (Light) | Weapon Proficiency (Pistols)"
+    ],
+    "grantedSkills": [],
+    "skillPicks": 1,
+    "only": "",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A follower with a trade: +2 to Intelligence or Charisma, +2 to Will Defense, proficient with light armor or with pistols, and trained in one skill of choice other than Use the Force. Base attack bonus goes up three levels in every four.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

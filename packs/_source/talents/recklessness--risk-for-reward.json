@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT1f9bae6bbf3",
+  "name": "Risk for Reward",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Recklessness",
+    "prerequisites": [
+      "Find Openings"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "opportunity"
+        ],
+        "grants": "attack",
+        "action": "reaction",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when an enemy damages you with an attack of opportunity, you can make one melee or ranged attack as a reaction.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5680000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

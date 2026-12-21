@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHz750a7a5854",
+  "name": "Falling Damage",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Civilized",
+    "trigger": "A creature, droid, object or vehicle falls.",
+    "attack": 20,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "damageType": "",
+    "each": "3 meters (2 squares) fallen",
+    "eachMax": 20,
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "",
+    "missEffect": "A creature or droid still lands prone.",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 15,
+        "requires": "",
+        "text": "Trained only: the fall counts as 3 meters shorter, and 3 more for every 10 points over the DC. If no damage is left, it lands on its feet.",
+        "ends": false
+      },
+      {
+        "skill": "jump",
+        "dc": 15,
+        "requires": "",
+        "text": "When jumping down on purpose: the fall counts as 3 meters shorter, and 3 more for every 10 points over the DC. If no damage is left, it lands on its feet.",
+        "ends": false
+      }
+    ],
+    "special": "A fall of more than 60 meters counts as 60 meters when it is being shortened.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Hitting the ground after a fall.</p>",
+    "gravityDice": true
+  }
+}

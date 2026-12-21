@@ -1,0 +1,53 @@
+{
+  "_id": "sagaK77a4378fa0b",
+  "name": "Access and Reprogram Electronic Device",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-access-and-reprogram-electronic-device",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute to 1 day, by type of information",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Establish a wireless connection",
+        "dc": 10
+      },
+      {
+        "label": "General information (1 minute)",
+        "dc": 15
+      },
+      {
+        "label": "Specific information (10 minutes)",
+        "dc": 20
+      },
+      {
+        "label": "Private information (1 hour)",
+        "dc": 25
+      },
+      {
+        "label": "Secret information (1 day, 8 hours; Helpful computer only)",
+        "dc": 30
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Reach the information held in an electronic device. First connect it to an Indifferent, Friendly or Helpful computer (a full-round action) by wire or wirelessly; a wireless link is established like a network connection, a wired one may need only the right cable or an improvised connection. The attitudes, DCs and times for Access Information apply to devices too, though most self-contained devices do not set off alarms or isolate your connection.</p>",
+    "common": false
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT1cb6fe57ee5",
+  "name": "Aggressive Surge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Unpredictable",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Charge: the movement",
+        "trigger": "secondWind",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Charge: the attack (choose Charge)",
+        "trigger": "secondWind",
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you catch a second wind, you may make a charge as a free action if a legal target is available.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5682000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

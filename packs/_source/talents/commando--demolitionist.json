@@ -1,0 +1,44 @@
+{
+  "_id": "sagaT4933bf18ce0",
+  "name": "Demolitionist",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Commando",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "charge.dice",
+        "value": 2,
+        "condition": "",
+        "onlyFor": [
+          "charge"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Explosives you set with Mechanics deal 2 extra dice of damage. Can be taken more than once; the dice stack.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1017000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "sagaMvf1c41b3086",
+  "name": "Angle Deflector Shields",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "attackPattern"
+    ],
+    "targets": "Self; you pick one other vehicle as the favoured direction.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Choose one other vehicle. Your Shield Rating counts double against attacks from it and half (rounded down) against attacks from everyone else. You can change the chosen vehicle as a swift action."
+      }
+    ],
+    "special": "Requires a vehicle with SR 5 or more. You can end the pattern as a swift action; the maneuver stays spent.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You concentrate your shields toward one enemy vehicle, strengthening them against it and weakening them against everyone else.</p>",
+    "does": "angle"
+  }
+}

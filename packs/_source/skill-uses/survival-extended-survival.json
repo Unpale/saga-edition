@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK587cd4cf69e",
+  "name": "Extended Survival",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-extended-survival",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The DC of your Basic Survival checks is reduced by 5 on days spent using the campsite.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When you must survive in an uncivilized area for more than 48 hours, find a suitable location for a basic shelter and campsite.</p>",
+    "common": false
+  }
+}

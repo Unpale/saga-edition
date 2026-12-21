@@ -1,0 +1,35 @@
+{
+  "_id": "sagaT8a28065b89d",
+  "name": "Hyperdriven",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Spacer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per day aboard a starship, add your class level to one attack roll, skill check or ability check, even after seeing the result.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1078000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

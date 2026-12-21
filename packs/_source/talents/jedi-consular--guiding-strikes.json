@@ -1,0 +1,79 @@
+{
+  "_id": "sagaT9d94f9cbea2",
+  "name": "Guiding Strikes",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "against the target {source} struck",
+            "group": "",
+            "useSkill": "",
+            "type": "circumstance",
+            "marked": true,
+            "markedBy": "Guiding Strikes",
+            "markOf": "source"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Struck by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After you damage a target with a lightsaber attack on your turn, spend a swift action before the turn ends: allies adjacent to that target get +2 on melee attacks against it until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5633000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

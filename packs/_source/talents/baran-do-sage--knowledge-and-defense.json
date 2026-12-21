@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT58fe8968a63",
+  "name": "Knowledge and Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Baran Do Sage",
+    "prerequisites": [
+      "Enhanced Danger Sense"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.denied",
+        "formula": "max(0, @abilities.wis.mod)",
+        "keep": "second",
+        "max": 1
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you would be denied your Dexterity bonus to Reflex Defense, add your Wisdom bonus instead.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5329000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,45 @@
+{
+  "_id": "sagaK1772031a685",
+  "name": "Innuendo",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-innuendo",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "The recipient must be trained in Deception",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Simple message, general concepts",
+        "dc": 10
+      },
+      {
+        "label": "Complex message",
+        "dc": 15
+      },
+      {
+        "label": "Most complicated message",
+        "dc": 25
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Pass a secret message to another character trained in Deception through gestures, code words and body language. The DC depends on how complex the message is. Anyone who can both see and hear the message may make a Perception check against the same DC to decipher it; the Gamemaster may modify the DC for noise, dim light and distance.</p>",
+    "common": false
+  }
+}

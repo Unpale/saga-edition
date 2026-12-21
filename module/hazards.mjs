@@ -1,0 +1,434 @@
+/**
+ * Hazards: dangers with no statistics of a creature. A poison, a blizzard, an exposed conduit.
+ *
+ *     A hazard is an item of its own type. Used, it makes one attack roll against a defense of each creature it is
+ *     aimed at (the tokens targeted, or else those selected); a hit deals its damage and whatever else it does
+ *     (steps down the condition track, persistent or not, knocked prone), a miss half the damage where it says so.
+ *     What it does is applied at once to the creatures the user may edit, and offered as a button otherwise.
+ *
+ *     One that comes back each round leaves an effect on whoever it hit, and attacks that creature again by
+ *     itself at the start of each of its turns, until the effect is taken off: by a suggested skill that ends it
+ *     (treating a poison), by a miss where one miss ends it (a poison), or by hand. One that acts on an initiative
+ *     count of its own can be put in the turn order, and asks the GM for its targets when its turn comes.
+ *
+ *     Everything it does comes from its fields. See HazardData in data/item.mjs.
+ */
+import { rollModifiers } from "./modifiers.mjs";
+import { SAGA } from "./config.mjs";
+import { immuneTo as turnedAway, immunityText } from "./immunity.mjs";
+import { relay, onRelay } from "./relay.mjs";
+import { applyDamageTo } from "./damage.mjs";
+import { tokensNear, coverFromPoint, coverForTokens, spaceOf } from "./cover.mjs";
+import { areaOutcome, shareOf, inArea } from "./area.mjs";
+import { placeArea } from "./placement.mjs";
+import { startFor } from "./effects.mjs";
+import { takeAction } from "./turn.mjs";
+
+import { persistentFor, persistentEnds } from "./recovery.mjs";
+const ID = "saga-edition";
+const H = (key, data) => data ? game.i18n.format(`SAGA.Hazard.${key}`, data) : game.i18n.localize(`SAGA.Hazard.${key}`);
+const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
+const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
+
+/* -------------------------------------------- */
+/*  Pure parts                                  */
+/* -------------------------------------------- */
+
+/** Whether a creature is untouched by a hazard that harms only the living. */
+export function immuneTo(h, target) {
+  return (!!h.livingOnly && (!!target.droid || !!target.vehicle)) || !!immunityTo(h, target);
+}
+
+/** The immunity of the creature's that turns the hazard away, by the kinds of effect the hazard is. */
+export function immunityTo(h, target) {
+  return turnedAway(target.immune ?? [], [...(h.kinds ?? [])], h.grade ?? null);
+}
+
+/** The defense a hazard is set against: the creature's own, less what its armor adds where the hazard ignores that. */
+export function defenseAgainst(h, target) {
+  const d = target.defenses?.[h.defense];
+  const total = (typeof d === "number") ? d : (d?.total ?? 10);
+  // (What guards it against hazards, or against this kind of them, and is not in the figure on its sheet.)
+  const more = target.guards?.(h.defense, ["hazard", ...[...(h.kinds ?? [])]]) ?? 0;
+  return total + more - ((h.ignoresEquipment && (typeof d === "object")) ? (d?.armor ?? 0) : 0);
+}
+
+/**
+ * How one creature fares against a hazard's attack.
+ * @param {object} h        The hazard's fields
+ * @param {object} target   { defenses, droid, vehicle }
+ * @param {object} roll     { natural, total }: null when the hazard makes no attack
+ * @param {number} damage   What its damage dice came to
+ * @returns {{immune: boolean, hit: boolean, defense: number|null, amount: number, steps: number}}
+ */
+export function judgeHazard(h, target, roll, damage = 0) {
+  if ( immuneTo(h, target) ) return { immune: true, entry: immunityTo(h, target), hit: false, defense: null, amount: 0, steps: 0 };
+  if ( (h.attack === null) || (h.attack === undefined) || !h.defense || !roll ) return { immune: false, hit: true, defense: null, amount: damage, steps: h.steps ?? 0 };
+  const defense = defenseAgainst(h, target);
+  // Over an area it goes as any area attack: cover, Evasion, and a roll under 10 against nobody.
+  if ( h.area && (h.defense === "reflex") ) {
+    const o = areaOutcome({ ...roll, reflex: defense, cover: target.cover ?? "none", evasion: !!target.evasion });
+    return { immune: false, hit: o.hit, defense, amount: (o.hit || h.halfOnMiss) ? shareOf(damage, o.share) : 0, steps: o.hit ? (h.steps ?? 0) : 0, reason: o.reason };
+  }
+  const hit = (roll.natural === 20) || ((roll.natural !== 1) && (roll.total >= defense));
+  return { immune: false, hit, defense, amount: hit ? damage : (h.halfOnMiss ? Math.floor(damage / 2) : 0), steps: hit ? (h.steps ?? 0) : 0 };
+}
+
+/** Damage for so many of something: each count of dice, and each plain number, that many times. */
+export const timesDamage = (formula, n) => String(formula ?? "").replace(/(\d+)(d\d+)?/g, (m, a, die) => `${Number(a) * n}${die ?? ""}`);
+
+/** So many dice more: added to the first dice of a formula. */
+export const moreDice = (formula, n) => n ? String(formula ?? "").replace(/(\d+)(?=d\d)/, count => `${Math.max(0, Number(count) + n)}`) : formula;
+/** Charges set off together: two dice more each time their number doubles. */
+export const togetherDice = n => (n > 1) ? 2 * Math.floor(Math.log2(n)) : 0;
+
+/** Whether a hazard comes back by itself for a creature it has hit. */
+export const lingers = h => ["turnStart", "ownerTurn", "initiative", "minute", "hour", "day"].includes(h.recurs) || (h.skills ?? []).some(s => s.ends) || !!h.persistent;
+
+/* -------------------------------------------- */
+
+const plain = doc => ({ name: doc.name, img: doc.img ?? "icons/svg/hazard.svg", uuid: doc.uuid ?? "", owner: doc.parent?.uuid ?? doc.owner ?? "", ownerName: doc.parent?.name ?? doc.ownerName ?? "", system: (doc.system?.toObject?.() ?? foundry.utils.deepClone(doc.system)) });
+const targetOf = (actor, { area = "", cover = "none" } = {}) => ({ cover: ((cover !== "none") && actor.system.rules?.has("areaCover")) ? "total" : cover, evasion: !!actor.system.rules?.has("evasion"), defenses: actor.system.defenses, droid: !!(actor.system.noConstitution || actor.system.hasDroidSystems), vehicle: actor.type === "vehicle", immune: actor.system.immune ?? [],
+  guards: (defense, kinds) => rollModifiers(actor.system.modifiers?.reminders ?? [], [`defense.${defense}`], "", { skipPlain: true, kinds, when: area ? ["area"] : [] }).bonus });
+const carried = actor => actor.effects.filter(e => e.flags?.[ID]?.hazard);
+
+/** Do to one creature what a hazard did to it. */
+export const applyHazard = (actor, hazard, r, o) => applyOne(actor, hazard, r, o);
+
+async function applyOne(actor, hazard, r, { released = false } = {}) {
+  const h = hazard.system;
+  if ( r.immune ) return;
+  // Something on the creature puts off what is done to it: all of this waits for the end of its next turn.
+  const delay = (!released && (hazard.owner !== actor.uuid)) ? actor.effects.find(e => e.flags?.[ID]?.delaysDamage && !e.flags[ID].held) : null;
+  if ( delay ) {
+    await delay.update({ [`flags.${ID}.held`]: { kind: "hazard", hazard, r, ownTurn: game.combat?.combatant?.actor?.uuid === actor.uuid } });
+    return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+      content: `<p>${escape(game.i18n.format("SAGA.Damage.delayedEffect", { name: actor.name, what: hazard.name, effect: delay.name }))}</p>` });
+  }
+  if ( r.amount > 0 ) await applyDamageTo(actor, r.amount, { ignoreDR: !!h.ignoresDR, ignoreShield: !!h.ignoresSR, kind: ["ion", "stun"].includes(h.damageType) ? h.damageType : "", types: h.damageType ? [h.damageType] : [] });
+  const now = carried(actor).find(e => e.flags[ID].hazard.name === hazard.name);
+  if ( !r.hit ) {
+    // One miss is the end of a hazard that says so (a poison): it is gone from the creature, and what it left with it.
+    if ( now && h.endsOnMiss ) { await actor.deleteEmbeddedDocuments("ActiveEffect", [now.id]); if ( h.persistent && actor.system.conditionPersistent ) await actor.update(persistentEnds(actor, hazard.name)); }
+    return;
+  }
+  const update = {};
+  if ( r.steps && ("condition" in actor.system) ) update["system.condition"] = Math.clamp(actor.system.condition - r.steps, 0, SAGA.conditionTrack.length - 1);
+  if ( h.persistent && r.steps && ("conditionPersistent" in actor.system) ) Object.assign(update, persistentFor(actor, hazard.name));
+  if ( Object.keys(update).length ) await actor.update(update);
+  if ( h.prone && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) await actor.toggleStatusEffect("prone", { active: true });
+  // A hit that takes hold: its owner grabs the creature, or grapples it at once (for whoever runs the owner).
+  if ( h.grabs && hazard.owner ) {
+    const owner = fromUuidSync(hazard.owner), token = actor.token ?? actor.getActiveTokens()[0]?.document;
+    if ( owner?.isOwner && token ) { const { grapple, grabHold } = await import("./grapple.mjs"); if ( h.grabs === "grab" ) await grabHold(owner, token); else await grapple(owner, { free: true, held: true, token }); }
+  }
+  // Conditions and modifiers a hit leaves, for their rounds; a second hit renews them.
+  if ( [...(h.statuses ?? [])].length || (h.modifiers ?? []).length || ([...(h.blocksActions ?? [])].length && !lingers(h)) || ((h.lasts > 0) && h.effect) ) {
+    const old = actor.effects.filter(e => e.flags?.[ID]?.hazardLeft === hazard.name).map(e => e.id);
+    if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
+    const data = { name: hazard.name, img: hazard.img, description: h.effect ?? "", statuses: [...(h.statuses ?? [])],
+      flags: { [ID]: { hazardLeft: hazard.name, of: hazard.name, blocksActions: lingers(h) ? [] : [...(h.blocksActions ?? [])], from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target", rules: [],
+        modifiers: (h.modifiers ?? []).map(m => ({ ...m, versus: (m.versus === "source") ? (hazard.owner ?? "") : (m.versus ?? "") })) } } };
+    if ( h.lasts > 0 ) {
+      data.duration = { value: h.lasts, units: "rounds", expiry: "turnStart" };
+      const mine = game.combat?.started ? game.combat.getCombatantsByActor(actor)[0] : null;
+      if ( mine ) data.start = startFor(game.combat, mine);
+    }
+    await actor.createEmbeddedDocuments("ActiveEffect", [data]);
+  }
+  // What stays on the creature: the hazard itself, to come back for it or to be treated.
+  if ( !now && lingers(h) ) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: [h.recurrence, h.special].filter(Boolean).join(" "), flags: { [ID]: { hazard, of: hazard.name, blocksActions: [...(h.blocksActions ?? [])], modifiers: [], rules: [] } } }]);
+}
+
+/** What somebody has that counts for an explosive or a mine they set. */
+function chargeTotal(setter, what, kind) {
+  const m = setter?.system.modifiers;
+  return (m?.totals?.[what] ?? 0) + rollModifiers(m?.reminders ?? [], [what], "", { tags: [kind] }).bonus;
+}
+
+/** How an explosive is set off, where there is a choice: how many together, and its shape. Null: called off. */
+async function askCharge(hazard, setter, most) {
+  const h = hazard.system, shapes = (h.area === "burst") && (chargeTotal(setter, "charge.shape", h.explosive) > 0), ground = chargeTotal(setter, "charge.ground", h.explosive) > 0, many = (h.explosive === "charge") && (most > 1);
+  if ( !shapes && !many && !ground ) return { count: 1, shape: "", ground: "" };
+  const radius = h.areaRadius;
+  const shape = !shapes ? "" : `<fieldset><legend>${escape(H("shape"))}</legend><div class="saga-pills">${[["", "shapeBurst", radius], ["line", "shapeLine", radius * 2], ["cone", "shapeCone", radius * 3]].map(([key, word, n]) =>
+    `<label class="saga-pill"><input type="radio" name="shape" value="${key}"${key ? "" : " checked"}><span>${escape(H(word, { n }))}</span></label>`).join("")}</div></fieldset>`;
+  const count = !many ? "" : `<label class="saga-each"><span>${escape(H("together"))}</span><input type="number" name="n" value="1" min="1" max="${most}" step="1"></label>`;
+  const after = !ground ? "" : `<fieldset><legend>${escape(H("ground"))}</legend><div class="saga-pills">${["", "rough", "clear"].map(key => `<label class="saga-pill"><input type="radio" name="ground" value="${key}"${key ? "" : " checked"}><span>${escape(H(`groundKind.${key || "none"}`))}</span></label>`).join("")}</div></fieldset>`;
+  return foundry.applications.api.DialogV2.prompt({ classes: ["saga"], window: { title: hazard.name }, rejectClose: false, position: { width: 380 }, content: `<div class="saga-roll-dialog">${count}${shape}${after}</div>`,
+    ok: { label: H("place"), callback: (event, button) => { const f = button.form.elements; return { count: Math.min(most, Math.max(1, Math.floor(Number(f.n?.value ?? 1)) || 1)), shape: f.shape?.value ?? "", ground: f.ground?.value ?? "" }; } } });
+}
+
+/** Have the user place a hazard's area on the map. Null: called off. */
+async function placeHazard(h, shape, from = null) {
+  const pick = key => game.i18n.localize(`SAGA.Area.pick.${key}`), g = canvas.grid.size;
+  if ( (h.area === "burst") && !shape ) return placeArea({ kind: "burst", radius: h.areaRadius, hint: pick("burst") });
+  if ( h.area === "square" ) return placeArea({ kind: "square", radius: h.areaRadius / 2, hint: pick("burst") });
+  const { placeLine } = await import("./ground.mjs");
+  // (A burst from each square of the cord: as wide as that burst, and as much longer at both ends.)
+  if ( h.area === "cord" ) return placeLine({ length: h.areaLength + (2 * h.areaRadius), width: (2 * h.areaRadius) + 1, hint: H("pickCord") });
+  if ( from && (h.area === "cone") ) return placeArea({ kind: "cone", radius: h.areaRadius, token: from, hint: pick("cone") });
+  // A line or a cone starts from the square the thing lies in: that first, then which way.
+  const at = await placeArea({ kind: "square", radius: 0.5, hint: H("pickSquare") });
+  if ( !at ) return null;
+  const start = { x: at.centre.x - (g / 2), y: at.centre.y - (g / 2), width: 1, height: 1, parent: canvas.scene };
+  const area = (shape === "line") ? await placeLine({ length: 2 * h.areaRadius, token: start, hint: pick("line") }) : await placeArea({ kind: "cone", radius: h.areaRadius * (shape === "cone" ? 3 : 1), token: start, hint: pick("cone") });
+  return area ? { ...area, centre: area.centre ?? at.centre } : null;
+}
+
+/**
+ * A hazard attacks: whoever is in its area once that is placed on the map; with none, the creatures targeted, or else those selected.
+ * @param {Item|object} source   A hazard item, or what one left on a creature
+ * @param {object} [o]
+ * @param {Token[]} [o.tokens]   Whom it attacks, when not the user's targets
+ * @param {boolean} [o.again]    It comes back for a creature it has hit before
+ * @param {Actor} [o.setter]     Who set it: what they have for explosives and mines counts
+ * @param {number} [o.most]      How many of it there are to set off together
+ */
+export async function hazardAttack(source, { tokens = null, again = false, setter = null, most = 1, from = null } = {}) {
+  const hazard = source.system?.toObject || source.uuid ? plain(source) : foundry.utils.deepClone(source);
+  const h = hazard.system;
+  const covers = new Map();
+  let placed = null, spent = 1;
+  if ( h.explosive && setter && !again ) {
+    h.damage = moreDice(h.damage, chargeTotal(setter, "charge.dice", h.explosive));
+    if ( ["burst", "cord"].includes(h.area) ) h.areaRadius += chargeTotal(setter, "charge.radius", h.explosive);
+  }
+  if ( h.area && !tokens && !again && canvas?.ready ) {
+    const how = await askCharge(hazard, setter, most);
+    placed = how ? await placeHazard(h, how.shape, from) : null;
+    if ( !placed ) return;
+    spent = how.count; h.damage = moreDice(h.damage, togetherDice(spent));
+    if ( how.ground && placed.centre ) { const { roughGround } = await import("./ground.mjs"); await roughGround({ scene: canvas.scene.id, centre: placed.centre, radius: h.areaRadius, name: hazard.name, clear: how.ground === "clear" }); if ( how.ground === "clear" ) h.damage = ""; }
+    const floor = canvas.level?.id ?? "";
+    tokens = canvas.scene.tokens.filter(t => t.actor && (t !== from) && !t.hidden && (!floor || !t.level || (t.level === floor)) && inArea(spaceOf(t), placed, canvas.grid.size));
+    for ( const t of tokens ) covers.set(t.id, (placed.kind === "line" && h.area === "cord") ? "none" : placed.centre ? coverFromPoint(placed.centre, t).level : from ? coverForTokens(from, t).level : "none");
+  }
+  const aimed = (tokens ?? (game.user.targets.size ? [...game.user.targets] : canvas.tokens.controlled)).map(t => t.document ?? t).filter(t => t.actor);
+  if ( !aimed.length && !placed ) return ui.notifications.warn(H("noTargets", { name: hazard.name }));
+  // Damage for each of something: how many is asked, once. (What stays on a creature has its damage already worked out.)
+  if ( h.each && h.damage && !again ) {
+    const n = await foundry.applications.api.DialogV2.prompt({ window: { title: hazard.name }, rejectClose: false, position: { width: 340 },
+      content: `<label class="saga-each"><span>${escape(H("howMany", { what: h.each }))}</span><input type="number" name="n" value="1" min="1" step="1"${h.eachMax ? ` max="${h.eachMax}"` : ""} autofocus></label>`,
+      ok: { label: H("attackButton"), callback: (event, button) => Number(button.form.elements.n.value) } });
+    if ( !(n >= 1) ) return;
+    const count = Math.min(Math.floor(n), h.eachMax || Infinity);
+    h.damage = timesDamage(h.damage, count); h.each = "";
+  }
+  // Dice that go by the gravity where it happens: that of the scene of whoever it falls on.
+  const pull = h.gravityDice ? SAGA.gravity[(aimed[0]?.parent ?? canvas?.scene)?.flags?.[ID]?.gravity]?.die : null;
+  if ( pull && h.damage ) h.damage = h.damage.replace(/d6\b/g, pull);
+  const attacks = (h.attack !== null) && (h.attack !== undefined) && !!h.defense;
+  const attack = attacks ? await new foundry.dice.Roll(`1d20 + ${h.attack}`).evaluate() : null;
+  const damage = h.damage && foundry.dice.Roll.validate(h.damage) ? await new foundry.dice.Roll(h.damage).evaluate() : null;
+  const roll = attack ? { natural: attack.dice[0].results[0].result, total: attack.total } : null;
+  const rows = aimed.map(t => { const { entry, ...j } = judgeHazard(h, targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), roll, damage?.total ?? 0); return { scene: t.parent.id, token: t.id, name: t.name, ...j, by: entry ? immunityText(entry) : "" }; });
+  // Whoever the user may edit takes it at once; for the rest there is a button.
+  const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);
+  if ( mine ) for ( const [i, r] of rows.entries() ) await applyOne(aimed[i].actor, hazard, r);
+  const does = [h.steps ? H(h.persistent ? "stepsPersistent" : "steps", { steps: Math.abs(h.steps) }) : "", h.prone ? H("prone") : "", h.effect].filter(Boolean);
+  const unusedFacts = [attacks ? H("attackLine", { bonus: signed(h.attack), defense: game.i18n.localize(`SAGA.Defense.${h.defense}`) }) : H("noAttack"), damage ? H("damageLine", { formula: h.damage, total: damage.total }) : "",
+    h.ignoresDR ? H("ignoresDR") : "", h.ignoresSR ? H("ignoresSR") : "", h.ignoresEquipment ? H("ignoresEquipment") : ""].filter(Boolean);
+  const ignores = [h.ignoresDR ? H("ignoresDR") : "", h.ignoresSR ? H("ignoresSR") : "", h.ignoresEquipment ? H("ignoresEquipment") : ""].filter(Boolean);
+  // The card is drawn from this (module/card.mjs): what each viewer may see is decided there.
+  return foundry.documents.ChatMessage.implementation.create({
+    speaker: { alias: hazard.ownerName ? `${hazard.ownerName}: ${hazard.name}` : hazard.name }, rolls: [attack, damage].filter(Boolean), content: escape(hazard.name),
+    flags: { [ID]: { hazardCard: { hazard, rows, applied: mine, again, spent, nobody: !!placed && !rows.length,
+      attack: attacks ? { total: roll.total, natural: roll.natural, bonus: h.attack, defense: game.i18n.localize(`SAGA.Defense.${h.defense}`) } : null,
+      damage: damage ? { total: damage.total, formula: h.damage } : null,
+      said: { cl: h.cl ? H("cl", { cl: h.cl }) : "", ignores, onHit: does.join("; "), onMiss: h.missEffect ?? "", recurs: h.recurrence ?? "", special: h.special ?? "" },
+      skills: (h.skills ?? []).map(s => ({ label: `${game.i18n.localize(`SAGA.Skill.${s.skill}`)} ${H("dc", { dc: s.dc })}`, tip: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean).join(" ") })),
+      join: (h.recurs === "initiative") && !!game.combat && !again } } }
+  });
+}
+
+/** A suggested skill against a hazard: a check by the character the user is acting for, which ends the hazard where it says so. */
+async function rollSkill(hazard, index) {
+  const s = hazard.system.skills?.[index];
+  const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character;
+  if ( !s || !actor?.isOwner ) return ui.notifications.warn(H("whoRolls"));
+  const { promptCheck } = await import("./rolls.mjs");
+  const skill = actor.system.skills?.[s.skill];
+  if ( !skill ) return;
+  const message = await promptCheck(actor, { mod: skill.total ?? 0, flavor: H("skillFlavor", { skill: game.i18n.localize(`SAGA.Skill.${s.skill}`), name: hazard.name }), targets: [`skill.${s.skill}`, "skill.all"], untrained: !skill.trained,
+    use: { resolve: () => ({ dc: { value: s.dc, label: H("dc", { dc: s.dc }) }, notes: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean) }) } });
+  const total = message?.flags?.[ID]?.roll?.total ?? message?.rolls?.[0]?.total;
+  if ( !message || !(total >= s.dc) || !s.ends ) return;
+  // It is over for whoever was being seen to: the creatures targeted that carry it, or else the one who rolled.
+  const tended = [...game.user.targets].map(t => t.actor).filter(a => a && carried(a).some(e => e.flags[ID].hazard.name === hazard.name));
+  for ( const who of (tended.length ? tended : [actor]) ) {
+    const ids = carried(who).filter(e => e.flags[ID].hazard.name === hazard.name).map(e => e.id);
+    if ( !ids.length ) continue;
+    await relay("endEffects", { actor: who.uuid, ids });
+    if ( hazard.system.persistent && who.isOwner && who.system.conditionPersistent ) await who.update(persistentEnds(who, hazard.name));
+    await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("ended", { name: hazard.name, who: who.name }))}</p>` });
+  }
+}
+
+/* -------------------------------------------- */
+/*  A hazard a creature owns: something it does */
+/* -------------------------------------------- */
+
+const ownedHazards = actor => (actor?.items ?? []).filter(item => item.type === "hazard");
+const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.()[0]?.document ?? null;
+/** Those near a token that a hazard of its actor's is for: everyone, or only the other side. */
+function nearFor(token, squares, who) {
+  return tokensNear(token, squares).filter(other => other.actor && (other.id !== token.id) && !other.actor.statuses?.has("dead")
+    && ((who !== "enemies") || (other.disposition !== token.disposition)));
+}
+/** Whether a creature has the same thing of its own: one that spares its kind leaves such a creature alone. */
+const hasLike = (actor, item) => ownedHazards(actor).some(other => other.name === item.name);
+
+/**
+ * A creature uses a hazard of its own: the action it takes, how often it may, and whom it is set against
+ * (everyone within its reach, or whoever is targeted).
+ */
+export async function useOwnedHazard(actor, item) {
+  const h = item.system;
+  if ( h.limit && h.used ) return ui.notifications.warn(H("spent", { name: item.name }));
+  let tokens = null;
+  if ( h.reach > 0 ) {
+    const token = tokenOf(actor);
+    if ( !token ) return ui.notifications.warn(H("noToken", { name: actor.name }));
+    tokens = nearFor(token, h.reach, h.who).filter(other => (h.who !== "unlike") || !hasLike(other.actor, item));
+    if ( !tokens.length ) return ui.notifications.warn(H("nobodyNear", { name: item.name, squares: h.reach }));
+  } else if ( !game.user.targets.size && !canvas.tokens.controlled.length ) return ui.notifications.warn(H("noTargets", { name: item.name }));
+  if ( h.action && !(await takeAction(actor, h.action, { times: h.actionTimes ?? 1, what: item.name })) ) return;
+  if ( h.limit ) await item.update({ "system.used": true });
+  return hazardAttack(item, { tokens: tokens ?? [...game.user.targets] });
+}
+
+/** A dose of a contact poison goes on a weapon in hand, for its next hit that deals damage. One of the stack is used up. */
+export async function coatWeapon(actor, item, weapon) {
+  if ( !weapon ) return;
+  await weapon.setFlag(ID, "coated", { hazard: item.system.hazard, name: item.name });
+  if ( (item.system.quantity ?? 1) > 1 ) await item.update({ "system.quantity": item.system.quantity - 1 }); else await item.delete();
+  return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+    content: `<p>${foundry.utils.escapeHTML(H("coated", { name: actor.name, weapon: weapon.name, poison: item.name }))}</p>` });
+}
+
+/** Damage was dealt with a weapon: whatever its wielder has that follows that weapon's damage attacks the one damaged. */
+export async function ridersAfterDamage(roll, actor) {
+  const dealer = roll?.actor ? fromUuidSync(roll.actor) : null;
+  const weapon = dealer?.items?.get(roll?.item ?? "");
+  const token = tokenOf(actor);
+  if ( !dealer || !weapon || !token ) return;
+  // A poison on the blade: this hit carries it, and it is gone.
+  const coat = weapon.getFlag(ID, "coated");
+  if ( coat?.hazard ) {
+    await weapon.unsetFlag(ID, "coated");
+    const poison = await hazardByName(coat.hazard);
+    if ( poison ) await hazardAttack(poison, { tokens: [token] });
+  }
+  const name = weapon.name.trim().toLowerCase();
+  for ( const item of ownedHazards(dealer) ) {
+    const on = [...(item.system.onDamage ?? [])].map(n => String(n).trim().toLowerCase());
+    if ( !(on.includes("*") || on.some(n => (n === name) || name.startsWith(n))) ) continue;
+    // (Set against the attack roll: only when it reaches that defense too. Its dice are the weapon's.)
+    const h = item.system;
+    if ( h.versusAttackRoll && !((roll?.total ?? 0) >= (actor.system.defenses?.[h.versusAttackRoll]?.total ?? Infinity)) ) continue;
+    const die = /d\d+/.exec(weapon.system.damage ?? "")?.[0] ?? "d6";
+    await hazardAttack(h.weaponDice ? { ...item.toObject(), uuid: item.uuid, system: { ...h.toObject(), damage: `${h.weaponDice}${die}` } } : item, { tokens: [token] });
+  }
+}
+
+/** A turn begins: whatever stands near enough with something that reaches whoever starts a turn there, sets it on them. */
+async function auras(combat) {
+  const token = combat.combatant?.token;
+  if ( !token?.actor || !token.parent ) return;
+  for ( const other of token.parent.tokens ) {
+    if ( (other.id === token.id) || !other.actor || other.actor.statuses?.has("dead") || other.actor.statuses?.has("unconscious") ) continue;
+    for ( const item of ownedHazards(other.actor) ) {
+      const h = item.system;
+      if ( !(h.aura > 0) || ((h.who === "enemies") && (other.disposition === token.disposition)) || ((h.who === "unlike") && hasLike(token.actor, item)) ) continue;
+      if ( tokensNear(other, h.aura).some(t => t.id === token.id) ) await hazardAttack(item, { tokens: [token] });
+    }
+  }
+}
+
+/** Put a hazard that acts on a count of its own into the turn order. */
+async function joinFight(hazard) {
+  const combat = game.combat;
+  if ( !combat || !game.user.isGM ) return;
+  if ( combat.combatants.some(c => c.getFlag(ID, "hazard")?.name === hazard.name) ) return ui.notifications.info(H("joined", { name: hazard.name }));
+  const roll = await new foundry.dice.Roll(`1d20 + ${hazard.system.initiative ?? 0}`).evaluate();
+  await combat.createEmbeddedDocuments("Combatant", [{ name: hazard.name, img: hazard.img, initiative: roll.total, flags: { [ID]: { hazard } } }]);
+  await roll.toMessage({ speaker: { alias: hazard.name }, flavor: escape(H("joinCard", { name: hazard.name })) });
+}
+
+/** Use a hazard by its name: a poison a character carries points at the hazard it is. */
+export async function hazardByName(name) {
+  const want = String(name ?? "").trim().toLowerCase();
+  if ( !want ) return null;
+  const world = game.items.find(i => (i.type === "hazard") && (i.name.trim().toLowerCase() === want));
+  if ( world ) return world;
+  const pack = game.packs.get(`${ID}.hazards`), entry = pack ? (await pack.getIndex()).find(e => e.name.trim().toLowerCase() === want) : null;
+  return entry ? pack.getDocument(entry._id) : null;
+}
+
+/** Whether a point lies in a placed device's square. */
+const inDevice = (r, p) => { const s = r.shapes[0]; return s && (p.x >= s.x) && (p.x < s.x + s.width) && (p.y >= s.y) && (p.y < s.y + s.height); };
+
+export function registerHazards() {
+  onRelay("placeDevice", async ({ scene: id, centre, side, name, hazard, holds, text }) => {
+    const scene = game.scenes.get(id), half = side * (scene?.grid.size ?? 100) / 2;
+    if ( !scene ) return;
+    await scene.createEmbeddedDocuments("Region", [{ name, color: "#3aa0d8", visibility: CONST.REGION_VISIBILITY.ALWAYS,
+      shapes: [{ type: "rectangle", x: centre.x - half, y: centre.y - half, width: 2 * half, height: 2 * half }], flags: { [ID]: { device: { hazard, holds, text } } } }]);
+  });
+  // Crossing a device's edge: its hazard. Coming in: held, if it holds.
+  Hooks.on("moveToken", async (token, movement, options) => {
+    if ( !game.users.activeGM?.isSelf || !token.actor || options?.sagaPushed ) return;
+    const g = token.parent.grid.size, mid = p => ({ x: p.x + (token.width * g / 2), y: p.y + (token.height * g / 2) });
+    for ( const r of token.parent.regions ) {
+      const d = r.flags?.[ID]?.device;
+      if ( !d ) continue;
+      const was = inDevice(r, mid(movement.origin)), now = inDevice(r, mid(movement.destination));
+      if ( was === now ) continue;
+      if ( d.hazard ) { const h = await hazardByName(d.hazard); if ( h ) await hazardAttack(h, { tokens: [token.object ?? token] }); }
+      if ( now && d.holds && !token.actor.statuses.has("immobilized") ) {
+        await token.actor.toggleStatusEffect("immobilized", { active: true });
+        await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: token.actor }),
+          content: `<p>${escape(game.i18n.format("SAGA.Device.held", { name: token.name, device: r.name }))}</p>${d.text ? `<p class="hint">${escape(d.text)}</p>` : ""}` });
+      }
+    }
+  });
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const card = message.flags?.[ID]?.hazardCard;
+    if ( !card ) return;
+    html.querySelector("[data-saga-hazard-apply]")?.addEventListener("click", async event => {
+      let done = 0;
+      for ( const r of card.rows ) { const actor = game.scenes.get(r.scene)?.tokens.get(r.token)?.actor; if ( !actor?.isOwner ) continue; await applyOne(actor, card.hazard, r); done++; }
+      if ( !done ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
+      event.currentTarget.disabled = true;
+    });
+    for ( const button of html.querySelectorAll("[data-saga-hazard-skill]") ) button.addEventListener("click", () => rollSkill(card.hazard, Number(button.dataset.sagaHazardSkill)));
+    html.querySelector("[data-saga-hazard-join]")?.addEventListener("click", () => joinFight(card.hazard));
+  });
+
+  // The start of a turn: whatever a creature carries that comes back each round attacks it again; and a hazard
+  // whose own turn it is asks for its targets. One client does it: the GM's.
+  Hooks.on("updateCombat", async (combat, changed, options) => {
+    if ( !(("turn" in changed) || ("round" in changed)) || (options?.direction === -1) || !combat.started || !game.users.activeGM?.isSelf ) return;
+    const c = combat.combatant;
+    const own = c?.getFlag(ID, "hazard");
+    if ( own ) {
+      return foundry.documents.ChatMessage.implementation.create({ speaker: { alias: own.name }, whisper: game.users.filter(u => u.isGM).map(u => u.id),
+        content: `<div class="saga-hazard-card"><p class="head"><i class="fa-solid fa-triangle-exclamation" inert></i> <strong>${escape(H("itsTurn", { name: own.name }))}</strong></p><p>${escape(H("itsTurnHint"))}</p>
+          <div class="saga-card-buttons"><button type="button" data-saga-hazard-turn="1">${escape(H("attackTargets"))}</button></div></div>`, flags: { [ID]: { hazardTurn: own } } });
+    }
+    const token = c?.token;
+    if ( !token?.actor ) return;
+    for ( const e of carried(token.actor) ) if ( e.flags[ID].hazard.system.recurs === "turnStart" ) await hazardAttack(e.flags[ID].hazard, { tokens: [token], again: true });
+    await auras(combat);
+    // What comes back on the turn of the creature that gave it: for everyone here who carries one of its.
+    for ( const other of (token.parent?.tokens ?? []) ) {
+      if ( !other.actor ) continue;
+      for ( const e of carried(other.actor) ) if ( (e.flags[ID].hazard.system.recurs === "ownerTurn") && (e.flags[ID].hazard.owner === token.actor.uuid) ) await hazardAttack(e.flags[ID].hazard, { tokens: [other], again: true });
+    }
+  });
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const own = message.flags?.[ID]?.hazardTurn;
+    if ( own ) html.querySelector("[data-saga-hazard-turn]")?.addEventListener("click", () => hazardAttack(own, { again: true }));
+  });
+}

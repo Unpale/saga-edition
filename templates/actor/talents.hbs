@@ -1,0 +1,23 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="talents">
+  <div class="suite-bar">
+    <button type="button" class="regain" data-action="resetUses" data-limit="day"><i class="fa-solid fa-sun" inert></i> {{localize "SAGA.Limit.newDay"}}</button>
+    <button type="button" class="regain" data-action="rest" data-tooltip="{{localize 'SAGA.Recovery.restTip'}}"><i class="fa-solid fa-bed" inert></i> {{localize "SAGA.Recovery.restTitle"}}</button>
+    <p class="hint">{{localize "SAGA.Limit.hint"}}</p>
+  </div>
+  {{#if pendingChoices}}<p class="armor-note warn">{{localize "SAGA.Talent.pending"}} {{pendingChoices}}</p>{{/if}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Talent.title"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="talent"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Talent.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="talent"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if talentTrees.length}}
+    {{#each talentTrees}}
+    <div class="tree-head"><h4>{{label}}</h4><span class="count">{{rows.length}}</span></div>
+    <ol class="item-list">
+      {{#each rows}}{{> saga.itemRow this}}{{/each}}
+    </ol>
+    {{/each}}
+  {{else}}
+  <p class="empty">{{localize "SAGA.Empty.talents"}}</p>
+  {{/if}}
+</section>

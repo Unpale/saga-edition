@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT31caf48ac31",
+  "name": "Combat Repairs",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "4th-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "repair yourself as a full-round action",
+        "per": "day",
+        "action": "fullRound",
+        "when": [
+          "onSelf"
+        ],
+        "skillUse": "mechanics-repair"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per day, repair yourself with Mechanics as a full-round action instead of 1 hour.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid4",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5251000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

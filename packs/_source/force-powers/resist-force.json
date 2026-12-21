@@ -1,0 +1,140 @@
+{
+  "_id": "sagaPc2abdbbc1e9",
+  "name": "Resist Force",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "Self",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "+1 to one Defense of your choice against Force powers used on you until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "+2 to one Defense of your choice against Force powers used on you until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "+5 to one Defense of your choice against Force powers used on you until the start of your next turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: the bonus applies to two Defenses of your choice. Maintain as a swift action each round. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep it going. Several instances can run at once; each needs its own use of the power and its own swift action every round.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 15: +1",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+1 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "defense.all",
+            "value": 1,
+            "condition": "one Defense of your choice",
+            "group": "",
+            "useSkill": "",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "atResult": 15
+      },
+      {
+        "label": "DC 20: +2",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+2 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "defense.all",
+            "value": 2,
+            "condition": "one Defense of your choice",
+            "group": "",
+            "useSkill": "",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: +5",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+5 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "defense.all",
+            "value": 5,
+            "condition": "one Defense of your choice",
+            "group": "",
+            "useSkill": "",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "atResult": 25
+      }
+    ],
+    "description": "<p>Shields you against Force powers by raising one of your Defenses, chosen when used, until your next turn begins.</p>",
+    "maintain": "swift",
+    "maintainHurt": true,
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 23000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

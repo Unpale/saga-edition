@@ -1,0 +1,44 @@
+{
+  "_id": "sagaBg9aaaf1d18b",
+  "name": "Exiled",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "gatherInformation",
+      "knowledgeGalacticLore",
+      "survival"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": 5,
+        "formula": "",
+        "type": "competence",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Exiled: a course is plotted in half the time",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-computer-astrogate"
+      }
+    ],
+    "grantsFeats": [
+      "Skill Focus (Knowledge (Galactic Lore))"
+    ],
+    "description": "<p>A safe hyperspace course is plotted in half the usual time. You have Skill Focus (Knowledge (Galactic Lore)).</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

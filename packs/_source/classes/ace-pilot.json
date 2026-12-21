@@ -1,0 +1,74 @@
+{
+  "_id": "sagaP940d9decc88",
+  "name": "Ace Pilot",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 4,
+    "fortitude": 2,
+    "will": 0,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Expert Pilot",
+      "Gunner",
+      "Spacer",
+      "Squadron Leader",
+      "Blockade Runner",
+      "Wingman"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "pilot"
+    ],
+    "needFeats": [
+      "Vehicular Combat"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Vehicle Dodge",
+        "text": "Any vehicle you pilot gains a dodge bonus to its Reflex Defense equal to one-half your class level, rounded down (+1 at 2nd level, up to +5 at 10th). Anything that makes you lose your Dexterity bonus to Reflex Defense also removes this bonus. Dodge bonuses stack with each other."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "vehicleReflex",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "dodge",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>A vehicle specialist whose talents improve piloting, gunnery and squadron work, and who makes any vehicle they fly harder to hit.</p>"
+  }
+}

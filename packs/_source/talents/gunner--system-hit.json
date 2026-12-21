@@ -1,0 +1,40 @@
+{
+  "_id": "sagaT65e1bbe9f37",
+  "name": "System Hit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunner",
+    "prerequisites": [
+      "Expert Gunner"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "systemHit"
+    ],
+    "description": "<p>When your damage equals or exceeds a vehicle's damage threshold, it moves an extra step down the condition track.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "effects": [],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1136000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

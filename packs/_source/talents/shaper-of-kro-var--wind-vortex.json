@@ -1,0 +1,62 @@
+{
+  "_id": "sagaTd858482dc65",
+  "name": "Wind Vortex",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shaper of Kro Var",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Concealment from all targets.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "against thrown weapons",
+            "group": "",
+            "useSkill": "",
+            "type": "circumstance"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point as a swift action: until the encounter ends you have concealment from all targets and +2 circumstance bonus to Reflex Defense against thrown weapons.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5352000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

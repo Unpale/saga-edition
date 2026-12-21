@@ -1,0 +1,81 @@
+{
+  "_id": "sagaS9ea5113ef8f",
+  "name": "Near-Human (Visually Striking)",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "reach": 1,
+    "hands": 2,
+    "naturalWeapons": [],
+    "bonusFeats": 1,
+    "bonusTrainedSkills": 0,
+    "featOrSkill": true,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic",
+    "rules": [],
+    "grantsFeats": [],
+    "grantsUses": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "formula": "max(0, @abilities.cha.mod)",
+        "type": "",
+        "condition": "against Humans, Near-Humans and similar humanoids (Visually Striking: Charisma bonus doubled)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>A Near-Human is a Human with one trait in place of either the bonus feat or the bonus trained skill, and one to three small physical differences (eyes, skin, hair, fingers and the like) that normally have no effect on play. Visually Striking: Its Charisma bonus counts twice on Persuasion checks made on Humans, Near-Humans and similar humanoids.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Which it keeps, the bonus feat or the bonus trained skill, is asked when it is dropped.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 522000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

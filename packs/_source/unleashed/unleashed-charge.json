@@ -1,0 +1,45 @@
+{
+  "_id": "sagaN10d570b5e0d",
+  "name": "Unleashed Charge",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [],
+    "sensitive": false,
+    "power": "",
+    "action": "standard",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "+5 on attack rolls and -2 to Reflex Defense.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "defense.reflex",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "description": "<p>Move up to twice your speed (at least 2 squares) in a straight line, through obstructed ground and past allies, then make a full attack, all as one standard action. You have +5 on each attack roll and -2 to Reflex Defense until the start of your next turn. Improved Charge and Powerful Charge give their benefits as well.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

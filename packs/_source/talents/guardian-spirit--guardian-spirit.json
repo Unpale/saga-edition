@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT97e0f7eda7d",
+  "name": "Guardian Spirit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Guardian Spirit",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "consult your spirit to learn immediate consequences",
+        "skillUse": "use-the-force-search-your-feelings"
+      },
+      {
+        "target": "force.reserve",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Search Your Feelings can consult your spirit to learn immediate consequences and destiny effects. You also gain one bonus Force Point each day, usable only on Force Powers, Techniques or Secrets, lost if unspent.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5319000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

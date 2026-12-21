@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT81e4e167721",
+  "name": "Share Talent",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Instructor",
+    "prerequisites": [],
+    "requirements": "At least 1 talent from the Lightsaber Combat, Duelist or Lightsaber Forms talent trees",
+    "repeatable": true,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Has the talent shared by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a Lightsaber Combat, Duelist or Lightsaber Forms talent you have. Once per day as a standard action, spend a Force Point to grant it for the encounter to up to half your class level in allies within 12 squares trained in Use the Force. Can be taken more than once for different talents.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5280000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

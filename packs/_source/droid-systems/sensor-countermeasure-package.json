@@ -1,0 +1,64 @@
+{
+  "_id": "sagaRb4e56197bf5",
+  "name": "Sensor Countermeasure Package",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 1000,
+    "costFactor": false,
+    "costText": "",
+    "weight": 2,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Sensor Countermeasure Package: roll to avoid detection; equal or beat a Perception check made through non-visual sensor equipment and the droid stays undetected",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Jams incoming sensor signals. The droid may make a Use Computer check to avoid detection: if the result equals or beats a Perception check made to detect it through non-visual sensor equipment, it stays undetected.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 871000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

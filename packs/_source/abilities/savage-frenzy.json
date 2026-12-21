@@ -1,0 +1,33 @@
+{
+  "_id": "sagaAb307a53f177",
+  "name": "Savage Frenzy",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>While below half its hit points it gains +2 on all attack rolls and deals +1 die of damage with all attacks.</p>",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 2,
+        "condition": "below half its hit points"
+      },
+      {
+        "target": "damage.all",
+        "value": 0,
+        "dice": 1,
+        "condition": "below half its hit points"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mastif Phalone"
+      ],
+      "plain": "Savage Frenzy",
+      "covers": [
+        "Savage Frenzy"
+      ]
+    }
+  }
+}

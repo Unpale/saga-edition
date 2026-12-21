@@ -1,0 +1,79 @@
+{
+  "_id": "sagaT70f20c8c7c3",
+  "name": "Focused Targeting",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Trooper",
+    "prerequisites": [
+      "Comrades in Arms"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "against the target {source} damaged",
+            "group": "",
+            "useSkill": "",
+            "marked": true,
+            "markedBy": "Focused Targeting",
+            "markOf": "source"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damaged by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you damage a target, allies within 3 squares gain +2 on damage rolls against it until the start of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5084000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

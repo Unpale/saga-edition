@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHz2e39c0710a",
+  "name": "Uncharted Debris (Colossal)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "The collision alarm sounds, and the pilot fails to avoid the object.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "8d6",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 15,
+        "requires": "",
+        "text": "Avoids the collision. The DC is 5 higher for each round between the alarm and the check.",
+        "ends": false
+      }
+    ],
+    "special": "Resolved as a collision: add the object's Strength modifier to the damage. It may be a vessel with a disabled hyperdrive, its crew perhaps still alive.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A Colossal object nobody had charted, straight ahead.</p>"
+  }
+}

@@ -1,0 +1,2187 @@
+/**
+ * Every roll a character makes: checks, attacks and damage.
+ *
+ * A roll looks at who is targeted (for bonuses and penalties against one particular creature), notices a
+ * natural 20 or a critical hit, and puts on its chat card whatever follows from that: reminders, a damage
+ * button, buttons for talents that trigger, and buttons to apply the damage.
+ */
+
+import { penaltiesFor, autofireOf, bandsOf } from "./traits.mjs";
+import { modeView, modePicked } from "./firemode.mjs";
+import { coverAboard } from "./vehicle.mjs";
+import { againstMe, under } from "./fleet.mjs";
+import { SAGA } from "./config.mjs";
+import { classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf } from "./modifiers.mjs";
+import { relay } from "./relay.mjs";
+import { useEffect, tradesFor, setTrade, isSpent as optionSpent, markUsed, applyRuleEffect, flatFootedTo, endSpentEffects, applyGains } from "./effects.mjs";
+import { applyDamageTo } from "./damage.mjs";
+import { unawareNow } from "./combat.mjs";
+import { takeAction } from "./turn.mjs";
+import { useOpportunity, onDistracted } from "./threat.mjs";
+import { useShots, shotsFor, ammoView } from "./ammo.mjs";
+import { usesOneUp, throwOne } from "./stacks.mjs";
+import { immuneTo, immunitiesAgainst, immuneLine } from "./immunity.mjs";
+import { spendForcePoint, rollForceBonus, mayCallDarkSide } from "./forcepoints.mjs";
+import { coverForTokens, coverFromPoint, flankedBy, flanksFromAfar, alliesNear, spaceOf, COVER_BONUS, COVER_LEVELS, sameFloor } from "./cover.mjs";
+import { inArea, areaOutcome, shareOf } from "./area.mjs";
+import { placeArea, showArea, clearArea } from "./placement.mjs";
+import { besideWall } from "./near.mjs";
+import { rangeLimits, rangeBand, bandPenalty, weaponHandling } from "./range.mjs";
+import { actionIcon } from "./actions.mjs";
+import { concealmentForTokens, CONCEALMENT_LEVELS } from "./concealment.mjs";
+import { noticeWith, stoodStill, onGround } from "./senses.mjs";
+import { logEvent, recentCircumstances } from "./events.mjs";
+import { entryFor, followersOf } from "./leading.mjs";
+import { armedInSight } from "./cover.mjs";
+
+const ID = "saga-edition";
+const escape = text => foundry.utils.escapeHTML(String(text));
+const speakerFor = actor => foundry.documents.ChatMessage.implementation.getSpeaker({ actor });
+const list = notes => (notes.length
+  ? `<ul class="saga-roll-notes">${notes.map(note => `<li>${escape(note)}</li>`).join("")}</ul>` : "");
+
+/** Set up the chat card buttons. */
+/** What a weapon is called on a card: its nickname if it has one. */
+const called = item => { const nick = String(item?.system?.nickname ?? "").trim(); return nick ? `\u201c${nick}\u201d` : (item?.name ?? ""); };
+
+export function configureRolls() {
+  Hooks.on("renderChatMessageHTML", onRenderChatMessage);
+}
+
+/** Who a roll is aimed at, so bonuses and penalties against one particular creature can apply themselves. */
+export function rollContext(actor) {
+  const targets = [...game.user.targets].map(token => token.actor).filter(Boolean);
+  // The talents of yours whose mark is on one of the creatures you are aiming at.
+  // And everyone's marks on them, as "whose|which", for what an ally gave you against the creature they marked.
+  const marks = targets.flatMap(target => target.effects.filter(e => e.active && e.flags?.[ID]?.mark)
+    .flatMap(e => [...((e.flags[ID].fromActor === actor.uuid) ? [e.flags[ID].mark] : []), `${e.flags[ID].fromActor}|${e.flags[ID].mark}`]));
+  return {
+    marks: [...new Set(marks)],
+    against: targets.map(target => target.uuid),
+    abilities: Object.fromEntries(Object.entries(actor.system.abilities).map(([key, ability]) => [key, ability.mod]))
+  };
+}
+
+/** Whether a character is proficient with a weapon of this kind (its group; an exotic one, its own name). */
+export const weaponProficient = (actor, s, name = "") => { const has = actor.system.weaponProficiencies, g = String(s?.group ?? "").trim().toLowerCase(); return !g || !!has?.has(g) || !!has?.has(String(name).trim().toLowerCase()); };
+
+/** Whether a weapon group is that of an exotic weapon. */
+const exoticGroup = name => SAGA.groupsOf.exotic.has(String(name ?? "").trim().toLowerCase());
+
+/** Attack and damage numbers for one weapon, with weapon-group talents added and reminders gathered. */
+export function weaponNumbers(actor, item, context, { asClub = false, thrown = false } = {}) {
+  const system = actor.system;
+  // Thrown, a melee weapon attacks as a ranged one but still deals its melee damage.
+  const hurled = thrown && !item.system.ranged && !asClub;
+  // Swung as a club (Gun Club), a ranged weapon is a melee weapon of the club's group and damage.
+  const kind = ((item.system.ranged || hurled) && !asClub) ? "ranged" : "melee";
+  const damageKind = hurled ? "melee" : kind;
+  const group = asClub ? SAGA.club.group : (item.system.group ?? "");
+  const reminders = system.modifiers.reminders;
+  // What the weapon is comes from its own fields, never from what its group is called.
+  const lightsaber = (damageKind === "melee") && !asClub && !!item.system.lightsaber;
+  // A melee weapon held in two hands adds the damage ability's bonus a second time. That ability is
+  // Strength, or Dexterity for a lightsaber with Ataru when it is the higher.
+  const ab = system.abilities;
+  const damageAbility = (lightsaber && system.rules.has("ataru")) ? Math.max(ab.str.mod, ab.dex.mod) : ab.str.mod;
+  // How the weapon sits in this wielder's hands, from its size against theirs. A weapon with no size set
+  // goes by its own Light and Two-Handed boxes.
+  const handling = weaponHandling(item.system.size, system.size, Object.keys(SAGA.sizes));
+  const light = handling ? (handling === "light") : !!item.system.light;
+  const loose = (handling === "twoHanded") && (item.system.hands === 1) && system.rules.has("oneHandGrip");
+  const bothHands = ((handling === "twoHanded") && !loose) || (item.system.hands === 2);
+  // A weapon that is not in hand has to be drawn first; one made for two hands is clumsy in one.
+  const inHand = !!item.system.natural || !!item.system.mounted || (item.system.carry === "held");
+  const oneHanded = item.system.oneHandPenalty && inHand && !bothHands ? SAGA.oneHandPenalty : 0;
+  const grip = ((kind === "melee") && bothHands && !light && !asClub) ? Math.max(0, damageAbility) : 0;
+  // The form the weapon is in may adjust its attacks and has a rule of its own to remember.
+  const formAttack = asClub ? 0 : (item.system.formAttack ?? 0);
+  const formNote = asClub ? "" : (item.system.formNote ?? "");
+  const formLabel = asClub ? "" : (item.system.activeForm?.label ?? "");
+  // What the weapon is and how it is held are circumstances of every attack with it, so whatever is tied
+  // to them (a bonus with lightsabers, with a weapon in two hands, with slashing weapons) counts by itself.
+  const sy = item.system;
+  const props = asClub ? ["melee", "asClub", "bludgeoning", bothHands ? "twoHanded" : "oneHanded"] : [
+    kind, ...(hurled ? ["thrown"] : []), ...(sy.natural ? ["natural", "unarmed"] : item.flags?.[ID]?.bare ? ["unarmed"] : []), ...(sy.improvised ? ["improvised"] : []),
+    ...((hurled || (sy.ranged && (sy.range === "thrown"))) ? ["thrownWeapon"] : []), ...(lightsaber ? ["lightsaber"] : []), ...(sy.exotic ? ["exotic"] : []), ...(light ? ["light"] : []),
+    bothHands ? "twoHanded" : "oneHanded", ...(sy.damage2 ? ["doubleWeapon"] : []), ...(sy.ion ? ["ion"] : []), ...(sy.selfBuilt ? ["selfBuilt"] : []),
+    // (On foot aboard a starship, where the scene says it is one.)
+    ...(((actor.token?.parent ?? actor.getActiveTokens?.(false, true)?.find(t => t.parent === globalThis.canvas?.scene)?.parent)?.flags?.[ID]?.aboardStarship) ? ["aboardStarship"] : []), ...((sy.stock === "extended") ? ["stockExtended"] : []),
+    ...[sy.damageType, sy.damageTypeMode === "and" ? sy.damageTypeAlt : ""].filter(type => ["energy", "bludgeoning", "piercing", "slashing"].includes(type))];
+  const names = asClub ? [SAGA.club.group.toLowerCase()] : [item.name, group, item.system.activeForm?.label ?? "", `id:${item.id}`, ...(item.system.tags ?? []), ...(item.id ? (actor.itemTypes?.upgrade ?? []).filter(u => u.system.fittedTo === item.id).map(u => u.name) : [])].map(text => text.trim().toLowerCase()).filter(Boolean);
+  // Aimed at a vehicle: true of the attack and of its damage, even when damage is rolled by itself.
+  const atVehicle = [...(game.user?.targets ?? [])].some(token => token.actor?.type === "vehicle") ? ["targetVehicle"] : [];
+  // (For a master of all of them, what counts for one exotic weapon counts for this one.)
+  if ( item.system.exotic && !asClub && system.rules.has("exoticAlike") ) for ( const r of system.modifiers.reminders ) if ( r.group && exoticGroup(r.group) ) names.push(r.group.trim().toLowerCase());
+  const within = { ...(context ?? {}), when: [...new Set([...(context?.when ?? []), ...props, ...atVehicle])], weaponNames: names };
+  const attack = rollModifiers(reminders, [`attack.${kind}`], group, within);
+  const damage = rollModifiers(reminders, [`damage.${damageKind}`], group, within);
+  // Without proficiency in the weapon's group, attacks take a penalty. A weapon with no group, or one
+  // swung as a club with Gun Club, is not checked.
+  const wanted = group.trim().toLowerCase();
+  const exotic = !!item.system.exotic && ([...(system.familiarWeapons ?? [])].some(n => item.name.trim().toLowerCase().startsWith(n)) || system.rules.has("exoticMastery") || (system.rules.has("exoticAlike") && [...system.weaponProficiencies].some(exoticGroup)));
+  const proficient = !wanted || asClub || exotic || (!!item.system.improvised && system.rules.has("improvisedProficient")) || !!item.flags?.[ID]?.bare || system.weaponProficiencies.has(wanted)
+    || system.weaponProficiencies.has(item.name.trim().toLowerCase())
+    // (A weapon its species knows as its own.)
+    || [...(system.familiarWeapons ?? [])].some(n => item.name.trim().toLowerCase().startsWith(n));
+  if ( !proficient ) props.push("notProficient");
+  const proficiency = proficient ? 0 : Math.min(0, SAGA.nonProficientPenalty + Math.max(0, system.modifiers?.totals?.["nonProficient.less"] ?? 0));
+  if ( !proficient ) attack.notes.unshift(game.i18n.format("SAGA.Roll.notProficient", { group, penalty: proficiency }));
+  if ( oneHanded ) attack.notes.unshift(game.i18n.format("SAGA.Carry.oneHandPenalty", { penalty: oneHanded }));
+  if ( !inHand && !asClub ) attack.notes.unshift(game.i18n.localize(`SAGA.Carry.notInHand.${item.system.carry}`));
+  // Weapon Finesse: Dexterity instead of Strength on attacks with light melee weapons and lightsabers.
+  const finesse = ((kind === "melee") && system.rules.has("weaponFinesse") && (light || lightsaber))
+    ? Math.max(0, ab.dex.mod - ab.str.mod) : 0;
+  return {
+    kind,
+    damageKind,
+    hurled,
+    props,
+    names,
+    // Extra dice of the weapon's own kind that its damage gains, and extra dice of a fixed kind.
+    damageDice: damage.dice,
+    damageExtra: damage.extra,
+    group,
+    handling,
+    proficient,
+    proficiency,
+    formLabel,
+    attackAdjust: proficiency + finesse + oneHanded + formAttack + (loose ? SAGA.looseGrip : 0),
+    attackWarnings: [...(loose ? [game.i18n.format("SAGA.Carry.looseGrip", { penalty: SAGA.looseGrip })] : []), ...(formNote ? [`${formLabel}: ${formNote}`] : []), ...(oneHanded ? [game.i18n.format("SAGA.Carry.oneHandPenalty", { penalty: oneHanded })] : []),
+      ...((!inHand && !asClub) ? [game.i18n.localize(`SAGA.Carry.notInHand.${item.system.carry}`)] : [])],
+    formula: asClub ? SAGA.club.damage : item.system.damage,
+    // A weapon that attacks by itself uses its own bonus and nothing of its wielder's.
+    fixed: (sy.attackFixed ?? null) !== null && !asClub,
+    attack: ((sy.attackFixed ?? null) !== null && !asClub) ? sy.attackFixed : system.attack[kind] + attack.bonus + proficiency + finesse + oneHanded + formAttack + (loose ? SAGA.looseGrip : 0),
+    attackNotes: attack.notes,
+    damage: (sy.plainDamage && !asClub) ? 0 : (lightsaber ? system.damage.lightsaber : system.damage[damageKind]) + damage.bonus + grip,
+    damageNotes: damage.notes,
+    critRange: Math.min(critThreshold(reminders, group), (!asClub && (sy.critRange >= 2)) ? sy.critRange : 20),
+    // A weapon marked as ignoring damage reduction does (lightsabers are).
+    ignoreDR: !asClub && !!item.system.ignoresDR
+  };
+}
+
+/** Remember, for this combat, that the actor has made an attack: some bonuses last until their target has. */
+function markAttacked(actor) {
+  const combat = game.combat?.started ? game.combat : null;
+  const entry = combat?.combatants.find(c => c.actor === actor);
+  if ( entry && entry.isOwner && !entry.getFlag(ID, "attacked") ) entry.setFlag(ID, "attacked", true);
+}
+
+/** How much a low die is raised by: 0 when the rule does not apply to this result. */
+function liftFor(floor, natural) {
+  return (floor && (natural >= floor.from) && (natural <= floor.to)) ? floor.as - natural : 0;
+}
+
+/** The same roll with a fixed amount added, so the card shows the die as rolled and what it was raised by. */
+async function raised(roll, amount) {
+  const Roll = foundry.dice.Roll;
+  return Roll.fromTerms([...roll.terms,
+    new foundry.dice.terms.OperatorTerm({ operator: "+" }),
+    new foundry.dice.terms.NumericTerm({ number: amount })].map(term => { if ( !term._evaluated ) term._evaluated = true; return term; }));
+}
+
+/** Add dice of a formula's own kind to it: 3d8 with one more die is 4d8. A formula that is not plain dice is left alone. */
+export function addDice(formula, extra) {
+  if ( !extra ) return formula;
+  const m = /^\s*(\d+)d(\d+)(.*)$/.exec(formula ?? "");
+  return m ? `${Math.max(1, Number(m[1]) + extra)}d${m[2]}${m[3]}` : formula;
+}
+
+/** Does an effect that waits for a trigger belong to this roll? */
+function offeredOn(effect, targets, group) {
+  const want = effect.rollTarget;
+  const hit = targets.some(t => (t === want)
+    || ((want === "attack.all") && t.startsWith("attack."))
+    || ((want === "skill.all") && t.startsWith("skill.")));
+  if ( !hit ) return false;
+  return !effect.group || (group && (effect.group.trim().toLowerCase() === group.trim().toLowerCase()));
+}
+
+/**
+ * Roll d20 plus a modifier.
+ * @param {Actor} actor
+ * @param {object} o
+ * @param {number} o.mod         The modifier before anything aimed at a particular target
+ * @param {string} o.flavor      What the roll is
+ * @param {string[]} o.targets   Modifier targets this roll counts as, e.g. ["skill.stealth", "skill.all"]
+ * @param {string} [o.group]     Weapon group, for attacks with a weapon
+ * @param {boolean} [o.attack]   An attack roll: a natural 20 is a critical hit
+ * @param {Item} [o.item]        The weapon, so the card can offer its damage
+ * @param {number} [o.critRange] Lowest natural roll that threatens a critical hit
+ * @param {object} [o.area]      An area attack: { kind, centre, radius, primary }. The roll is compared with
+ *                               everyone in the area, and a critical hit does not double the damage.
+ * @param {object} [o.choices]   What the player picked in the roll dialog (see promptCheck). Without it,
+ *                               every conditional reminder is listed on the card, as for attacks.
+ */
+export async function rollCheck(actor, { mod, flavor, targets, group = "", attack = false, item = null, critRange = 20, asClub = false, choices = null, area = null, stun = false, thrown = false, versusDefense = "" }) {
+  const reminders = actor.system.modifiers.reminders;
+  if ( attack ) markAttacked(actor);
+  // An aimed attack switches on whatever of theirs waits for one.
+  const aimed = !!choices?.aim;
+  const context = { ...rollContext(actor), skipPlain: !!choices, when: [...new Set([...(aimed ? ["aim"] : []), ...(choices?.when ?? [])])],
+    riders: new Set(choices?.sources ?? []), distance: choices?.distance ?? null, twoWeaponPenalty: choices?.twoWeaponPenalty ?? 0,
+    weaponNames: choices?.weaponNames ?? [], allies: choices?.allies ?? null, tags: choices?.tags ?? [], craft: choices?.craft ?? "",
+    // Options of a full attack that add attacks: their penalty is weighed with the others for several attacks.
+    ...(choices?.confirmed?.length ? { sources: new Set(choices.confirmed) } : {}) };
+  const before = rollModifiers(reminders, targets, group, context);
+  // The dialog's choices: a typed bonus, ticked conditional bonuses, and how the die is rolled.
+  const chosen = [];
+  let extra = 0;
+  let dice = "1d20";
+  const mode = choices?.mode ?? "roll";
+  if ( choices ) {
+    const sign = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
+    if ( mode === "take10" ) { dice = "10"; chosen.push(game.i18n.localize("SAGA.Check.took10")); }
+    else if ( mode === "take20" ) { dice = "20"; chosen.push(game.i18n.localize("SAGA.Check.took20")); }
+    else if ( mode === "twice" ) {
+      const count = Math.max(2, choices.twice.count ?? 2);
+      dice = `${count}d20kh`;
+      chosen.push(game.i18n.format((count > 2) ? "SAGA.Check.rolledTimes" : choices.twice.keep === "either" ? "SAGA.Check.rolledTwiceEither" : "SAGA.Check.rolledTwiceBetter", { source: choices.twice.source, count }));
+      if ( choices.twice.dropCompetence && choices.competence ) {
+        extra -= choices.competence;
+        chosen.push(game.i18n.format("SAGA.Check.competenceDropped", { amount: sign(-choices.competence) }));
+      }
+    }
+    for ( const used of (choices.traits ?? []) ) chosen.push(used);
+    // Penalties for making several attacks, after whatever of theirs reduces them.
+    if ( before.several ) chosen.push(game.i18n.format("SAGA.Situation.several", { penalty: before.several }));
+    else if ( choices.twoWeaponPenalty ) chosen.push(game.i18n.localize("SAGA.Situation.severalNone"));
+    // Fixed adjustments that come with how the attack is made (autofire).
+    for ( const fixed of (choices.fixed ?? []) ) { extra += fixed.value; chosen.push(`${sign(fixed.value)} ${fixed.label}`); }
+    if ( aimed ) chosen.push(game.i18n.localize("SAGA.Cover.aimed"));
+    if ( stun ) chosen.push(game.i18n.localize("SAGA.Area.stunSet"));
+    // Cover: a bonus to the target's Reflex Defense, which aiming ignores.
+    for ( const c of (choices.cover ?? []) ) {
+      if ( c.level === "none" ) continue;
+      const who = c.name || game.i18n.localize("SAGA.Cover.theTarget");
+      if ( c.level === "total" ) chosen.push(game.i18n.format("SAGA.Cover.cardTotal", { name: who }));
+      else if ( aimed ) chosen.push(game.i18n.format("SAGA.Cover.cardIgnored", { name: who, level: game.i18n.localize(`SAGA.Cover.level.${c.level}`) }));
+      else chosen.push(game.i18n.format("SAGA.Cover.card", { name: who, level: game.i18n.localize(`SAGA.Cover.level.${c.level}`), bonus: COVER_BONUS[c.level] })
+        + (c.why ? ` (${c.why})` : ""));
+    }
+    if ( choices.manual ) { extra += choices.manual; chosen.push(game.i18n.format("SAGA.Check.manualBonus", { amount: sign(choices.manual) })); }
+    for ( const b of (choices.bonuses ?? []) ) { extra += b.value; chosen.push(`${sign(b.value)} ${b.label}`); }
+    for ( const n of (choices.notes ?? []) ) chosen.push(n);
+  }
+  // The target's concealment from this attacker: a penalty on the attack. An area attack is not aimed at a creature.
+  const hidden = context.when.includes("targetTotalConcealment") ? "total" : context.when.includes("targetConcealed") ? "concealment" : "";
+  if ( attack && !area && hidden ) {
+    extra += SAGA.concealment[hidden];
+    const why = choices?.concealWhy ? ` (${choices.concealWhy})` : "";
+    chosen.push(game.i18n.format(`SAGA.Concealment.card.${hidden}`, { penalty: SAGA.concealment[hidden] }) + why);
+    if ( (hidden === "total") && context.when.includes("opportunity") ) chosen.push(game.i18n.localize("SAGA.Concealment.noOpportunity"));
+  }
+  // Motion Vision: a target that has kept still is hard for the attacker to make out.
+  if ( attack && !area && context.when.includes("targetNotMoved") ) {
+    extra += SAGA.motionVisionPenalty;
+    chosen.push(game.i18n.format("SAGA.Sense.card.motionVision", { penalty: SAGA.motionVisionPenalty }));
+  }
+  // What an enemy craft's tactic makes of the one aimed at, for this attacker's side.
+  // (A vehicle's weapon has had it counted already.)
+  const aimedNow = (attack && !choices?.ownArea && !context.when.includes("vehicleWeapon") && (game.user.targets.size === 1)) ? [...game.user.targets][0].actor : null;
+  const exposed = aimedNow ? againstMe(aimedNow, actor, context.when) : null;
+  for ( const n of (exposed?.notes ?? []) ) { extra += n.value; chosen.push(`${n.value >= 0 ? "+" : "\u2212"}${Math.abs(n.value)} ${n.label}`); }
+  if ( exposed ) critRange = Math.min(critRange, exposed.critRange);
+  // A threat range that depends on this very attack, or is so much wider.
+  if ( attack ) {
+    const said = { when: context.when, sources: new Set(choices?.sources ?? []), weaponNames: choices?.weaponNames ?? [] };
+    critRange = Math.min(critRange, critThreshold(reminders, group, said)) - ((actor.system.modifiers?.totals?.["crit.wider"] ?? 0) + rollModifiers(reminders, ["crit.wider"], group, { ...context, sources: said.sources }).bonus);
+  }
+  let finalMod = mod + before.bonus + extra;
+  // Made by somebody else, the check comes to a number that stands.
+  if ( mode === "fixed" ) { dice = String(choices.fixedTotal - finalMod); chosen.push(choices.fixedBy); }
+  // The creature it is set against makes it be rolled twice, and the worse kept.
+  // (An attack too, of a kind something of the target's names: a fear effect's attack roll.)
+  const worstFor = attack ? ((choices?.kinds ?? []).length ? { defense: versusDefense || item?.system?.attackDefense || "reflex", kinds: choices.kinds } : null) : choices?.versus;
+  if ( (dice === "1d20") && worstFor?.defense && (game.user.targets.size === 1) ) {
+    const them = [...game.user.targets][0].actor, m = them?.system.modifiers;
+    if ( (them !== actor) && ((((attack ? 0 : (m?.totals?.["checkedWorst"] ?? 0))) + rollModifiers((m?.reminders ?? []).filter(r => !attack || r.versusKinds?.length), ["checkedWorst"], "", { tags: [worstFor.defense], kinds: worstFor.kinds ?? [] }).bonus) > 0) ) {
+      dice = "2d20kl"; chosen.push(game.i18n.format("SAGA.Check.rolledTwiceWorse", { name: [...game.user.targets][0].name })); }
+  }
+  let roll = await new foundry.dice.Roll(`${dice} + @mod`, { mod: finalMod }).evaluate();
+  const kept = roll.dice[0]?.results?.find(r => r.active) ?? roll.dice[0]?.results?.[0];
+  const natural = kept?.result ?? 0;
+  // A low die that counts as a higher one (Exceptional Skill): the difference is shown as its own term.
+  const lift = liftFor(choices?.floor, natural);
+  if ( lift ) {
+    roll = await raised(roll, lift);
+    chosen.push(game.i18n.format("SAGA.Check.lifted", { source: choices.floor.source, natural, as: choices.floor.as }));
+  }
+  let verdict = null;
+  // One target: the attack is set against its Reflex Defense, with whatever of the target's own counts
+  // against an attack like this one, and its cover.
+  // An attack that works out its own area (a vehicle's strafing run) is not judged here against the one creature marked.
+  const aimedAt = (attack && !area && !choices?.ownArea && (game.user.targets.size === 1)) ? [...game.user.targets][0] : null;
+  const covers = (choices?.cover ?? []).map(c => c.level);
+  // The defense attacked: Reflex Defense unless the weapon says another.
+  // A hit that is a critical hit by how far it beat the defense, where something says so of this attack.
+  let marginCrit = false, marginBy = null, beatBy5 = false;
+  const helping = attack && !area && (context.when.includes("aidAlly") ? "aidAlly" : context.when.includes("hinder") ? "hinder" : "");
+  if ( helping ) {
+    const sure = ((actor.system.modifiers?.totals?.["aid.sure"] ?? 0) + rollModifiers(reminders, ["aid.sure"], group, { ...context, tags: ["attack"] }).bonus) > 0, works = sure || ((natural !== 1) && ((natural === 20) || (roll.total >= SAGA.aidDefense)));
+    chosen.push(game.i18n.format(works ? "SAGA.Situation.helpWorks" : "SAGA.Situation.helpFails", { defense: SAGA.aidDefense }));
+    verdict = { kind: "help", defense: SAGA.aidDefense };
+    if ( works ) setTimeout(() => helpAttack(actor, helping, aimedAt), 50);
+  }
+  const versusKey = versusDefense ? versusDefense : (item?.system?.attackDefense && !asClub) ? item.system.attackDefense : "reflex";
+  if ( !helping && aimedAt?.actor?.system.defenses?.reflex && !covers.includes("total") ) {
+    const about = context.when.filter(key => SAGA.attackKeys.includes(key));
+    // Whatever of the target's is against the creature it has marked: this attacker, if its mark is on them.
+    const theirMarks = [...new Set(actor.effects.filter(e => e.active && e.flags?.[ID]?.mark).flatMap(e => [...((e.flags[ID].fromActor === aimedAt.actor.uuid) ? [e.flags[ID].mark] : []), `${e.flags[ID].fromActor}|${e.flags[ID].mark}`]))];
+    const theirs = rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks,
+      against: [actor.uuid], kinds: [...(stun ? ["stun"] : []), ...(choices?.kinds ?? [])] });
+    // What this attack ignores of it: cover (so many steps, or what creatures give), the armor worn, dodge and deflection.
+    const shed = key => (actor.system.modifiers?.totals?.[`ignore.${key}`] ?? 0) + rollModifiers(reminders, [`ignore.${key}`], group, { ...context, sources: new Set(choices?.sources ?? []) }).bonus;
+    const cut = shed("cover"), soft = shed("softCover");
+    const softOnly = !!choices?.cover?.length && choices.cover.every(c => c.soft);
+    const eased = level => (soft && softOnly) ? "none" : COVER_LEVELS[Math.max(0, COVER_LEVELS.indexOf(level) - cut)] ?? level;
+    let cover = aimed ? 0 : Math.max(0, ...covers.map(level => COVER_BONUS[eased(level)] ?? 0));
+    const m2 = aimedAt.actor.system.modifiers, mineNow = attackerToken(actor);
+    // The attacker shelters behind a creature: so does one who knows how to use that.
+    if ( !aimed && !cover && aimedAt.actor.system.rules?.has("sharesCover") && mineNow && (mineNow.parent === aimedAt.document.parent)
+      && coverForTokens(aimedAt.document, mineNow).reasons.some(x => x.startsWith("creature:")) ) { cover = COVER_BONUS.cover; chosen.push(game.i18n.format("SAGA.Roll.sharedCover", { name: aimedAt.name, bonus: cover })); }
+    if ( cover ) cover += m2?.totals?.["cover.more"] ?? 0;
+    // (A cover bonus of its own, already in its defense, is the same bonus: the better one counts.)
+    if ( cover && (versusKey === "reflex") ) cover = Math.max(0, cover - (m2?.byType?.["defense.reflex"]?.cover ?? 0));
+    if ( (cut || soft) && covers.some(level => (COVER_BONUS[level] ?? 0) > (COVER_BONUS[eased(level)] ?? 0)) ) chosen.push(game.i18n.localize("SAGA.Roll.coverIgnored"));
+    const their = aimedAt.actor.system, bared = (versusKey === "reflex") ? ((shed("armor") ? (their.defenses.reflex.armor ?? 0) : 0) + (shed("dodge") ? (their.dodgeBonus ?? 0) : 0)) : 0;
+    const dodges = their.modifiers?.byType?.["defense.reflex"]?.dodge ?? 0;
+    if ( bared ) chosen.push(game.i18n.format("SAGA.Roll.bared", { name: aimedAt.name, bonus: bared }));
+    // Flanked by one who knows how, or pressed from three sides: as good as flat-footed to this attacker.
+    const pressed = (versusKey === "reflex") && !their.rules?.has("noFlank") && ((actor.system.rules?.has("flankersFlat") && context.when.includes("flanking"))
+      || (actor.system.rules?.has("crowdFlat") && ((choices?.allies?.counts?.allyNearTarget ?? choices?.allies?.allyNearTarget ?? 0) >= 2)));
+    const open = !!shed("dex");
+    const denied = (versusKey === "reflex") && (pressed || open || context.when.includes("targetUnaware") || context.when.includes("targetFlatFooted"))
+      && (pressed || open || !their.rules?.has("uncannyDodge") || !!their.helpless);
+    const instead = denied ? (their.modifiers?.totals?.["defense.denied"] ?? 0) : 0;
+    const caught = denied ? (aimedAt.actor.system.defenses.reflex.dexBonus ?? 0) + (shed("dodge") ? 0 : dodges) - instead : 0;
+    const dodged = denied && !shed("dodge") ? theirs.bonus - rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks, against: [actor.uuid], kinds: [...(stun ? ["stun"] : []), ...(choices?.kinds ?? [])], leaves: ["dodge"] }).bonus : 0;
+    const was = ((versusKey === "reflex") && (context.when.includes("targetUnaware") || context.when.includes("targetFlatFooted"))) ? (aimedAt.actor.system.defenses.reflex.dexBonus ?? 0) : 0;
+    void was;
+    if ( caught > 0 ) chosen.push(game.i18n.format("SAGA.Roll.noDex", { name: aimedAt.name, bonus: caught }));
+    // (Against another defense where the attack says so, a larger creature's size counts for it.)
+    const bulk = choices?.sizeBonus ? (SAGA.powerSizeBonus?.[aimedAt.actor.system.size] ?? 0) : 0;
+    if ( bulk ) chosen.push(game.i18n.format("SAGA.Roll.sizeBonus", { name: aimedAt.name, bonus: bulk }));
+    const defense = aimedAt.actor.system.defenses[versusKey].total + theirs.bonus + ((versusKey === "reflex") ? cover : 0) - caught - bared - dodged + bulk;
+    // (A spirit: no attack touches it.)
+    const ghost = !!item && !!aimedAt.actor.system.rules?.has("incorporeal");
+    // A coup de grace hits a helpless creature by itself.
+    const coup = context.when.includes("coupDeGrace") && (!!aimedAt.actor.system.helpless || !!aimedAt.actor.statuses?.has("unconscious"));
+    const hit = !ghost && (coup || ((natural !== 1) && ((natural === 20) || (roll.total >= defense))));
+    if ( ghost ) chosen.push(game.i18n.format("SAGA.Template.passesThrough", { name: aimedAt.name }));
+    const byMargin = critMargin(reminders, context.tags ?? []);
+    beatBy5 = hit && ((roll.total - defense) >= 5);
+    marginCrit = hit && (byMargin !== null) && ((roll.total - defense) >= byMargin);
+    marginBy = byMargin;
+    chosen.push(game.i18n.format(hit ? "SAGA.Roll.hits" : "SAGA.Roll.misses", { name: aimedAt.name, defense: game.i18n.localize(`SAGA.Defense.${versusKey}`) }));
+    logEvent(actor, hit ? "attack" : "miss", [aimedAt.actor]);
+    if ( !hit && item?.parent && item.system.stackable && (rollModifiers(reminders, ["throw.returns"], group, context).bonus > 0) ) { await item.update({ "system.quantity": (item.system.quantity ?? 0) + 1 }); chosen.push(game.i18n.format("SAGA.Roll.returned", { name: item.name })); }
+    verdict = { kind: "attack", name: aimedAt.name, defense, target: aimedAt.actor.uuid, versus: versusKey, label: game.i18n.localize(`SAGA.Defense.${versusKey}`) };
+    for ( const note of theirs.notes ) chosen.push(`${aimedAt.name}: ${note}`);
+    // What of the target's needs its player's say-so against an attack like this one: named, not counted.
+    const maybe = rollOptions(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: about });
+    for ( const b of maybe.bonuses ) chosen.push(game.i18n.format("SAGA.Roll.targetMay", { name: aimedAt.name, what: `${b.value > 0 ? "+" : ""}${b.value} ${b.label}` }));
+  }
+  // A check used on a creature: set against the defense chosen, with whatever of the creature's counts
+  // against a check of this kind.
+  // (A check in a skill challenge is against its DC, whoever is targeted.)
+  const versus = String(choices?.call ?? "").startsWith("challenge:") ? "" : choices?.versus;
+  const onto = (!attack && versus?.defense && (game.user.targets.size === 1)) ? [...game.user.targets][0] : null;
+  // What the creature is immune to does nothing to it: by the kinds of effect this is, and the defense it is set against.
+  const ofKinds = [...new Set([...(versus?.kinds ?? []), ...(choices?.kinds ?? [])])];
+  const immune = onto?.actor ? immuneTo(immunitiesAgainst(onto.actor, actor), [...ofKinds, `${versus.defense}Defense`]) : null;
+  if ( immune ) chosen.push(immuneLine(onto.name, immune));
+  // Set against no defense: said of each creature targeted that is immune to it.
+  if ( !onto && !attack && ofKinds.length ) for ( const aimed of game.user.targets ) {
+    const entry = aimed.actor ? immuneTo(immunitiesAgainst(aimed.actor, actor), ofKinds) : null;
+    if ( entry ) chosen.push(immuneLine(aimed.name, entry));
+  }
+  if ( !immune && onto?.actor?.system.defenses?.[versus.defense] ) {
+    const lost = ["insight", "morale"].filter(type => ((actor.system.modifiers?.totals?.[`ignore.${type}`] ?? 0) + rollModifiers(reminders, [`ignore.${type}`], "", { tags: [...(choices?.tags ?? []), ...targets.map(t => t.replace("skill.", ""))] }).bonus) > 0);
+    const left = lost.reduce((sum, type) => sum + (onto.actor.system.modifiers?.byType?.[`defense.${versus.defense}`]?.[type] ?? 0), 0);
+    const theirs = rollModifiers(onto.actor.system.modifiers?.reminders ?? [], [`defense.${versus.defense}`], "", { leaves: lost, skipPlain: true, kinds: versus.kinds ?? [], when: classKeys(actor), against: [actor.uuid] });
+    if ( left ) chosen.push(game.i18n.format("SAGA.Roll.leftOut", { name: onto.name, bonus: left }));
+    const defense = onto.actor.system.defenses[versus.defense].total - left + theirs.bonus + (versus.extra?.(onto.actor) ?? 0);
+    const what = game.i18n.localize(`SAGA.Defense.${versus.defense}`);
+    chosen.push(game.i18n.format(roll.total >= defense ? "SAGA.Roll.beats" : "SAGA.Roll.fails", { name: onto.name, defense: what }));
+    verdict = { kind: "versus", name: onto.name, defense, label: what, on: onto.actor.uuid };
+    for ( const note of theirs.notes ) chosen.push(`${onto.name}: ${note}`);
+  }
+  // A check against a difficulty: said on the card, with what the result brings.
+  if ( !attack && choices?.dc && (choices.dc.value !== null) ) {
+    const d = choices.dc;
+    chosen.push(d.sure && (roll.total < d.value) ? game.i18n.format("SAGA.SkillUse.sureHelp", { dc: d.value }) : game.i18n.format(roll.total >= d.value ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: d.value, why: d.label ? ` (${d.label})` : "" }));
+    if ( !verdict ) verdict = { kind: "dc", dc: d.value, ...(d.sure ? { sure: true } : {}) };
+  }
+  if ( choices?.outcome ) for ( const line of (choices.outcome(roll.total) ?? []) ) chosen.push(line);
+  // A use that switches something on for whoever succeeds: until the start of their next turn.
+  if ( choices?.gains ) await applyGains(actor, choices.gains, roll.total);
+  if ( choices?.charged ) {
+    await applyRuleEffect(actor, { name: game.i18n.localize("SAGA.Situation.chargeEffect"), text: game.i18n.localize("SAGA.Situation.chargeText"),
+      modifiers: [{ target: "defense.reflex", value: SAGA.charge.reflex, formula: "", type: "", condition: "", group: "", useSkill: "" }], duration: "round" });
+  }
+  // An Initiative check made during an encounter is the character's place in it.
+  // (Rolled as another skill that stands in for it, it is an Initiative check all the same.)
+  const initiative = targets.includes("skill.initiative") || targets.includes("initiative");
+  if ( initiative ) await setInitiative(actor, roll.total);
+  // An area attack: who is in the area, and what each of them takes.
+  // (What the attack leaves out of a defense is kept with its area, for when it is judged again.)
+  const ignores = (area && attack) ? Object.fromEntries(["cover", "armor", "dodge"].map(key => [key, (actor.system.modifiers?.totals?.[`ignore.${key}`] ?? 0) + rollModifiers(reminders, [`ignore.${key}`], group, { ...context, sources: new Set(choices?.sources ?? []) }).bonus])) : {};
+  if ( area ) area.ignores = ignores;
+  const struck = area ? resolveArea(actor, area, { total: roll.total, natural, ignores, types: item ? [item.system.damageType, item.system.damageTypeAlt].filter(Boolean) : [] }) : null;
+  // Rerolls are decided after seeing the die, so they wait on the card. A die rolled twice, or not
+  // rolled at all, has none.
+  const rerolls = (choices && (mode === "roll")) ? (choices.rerolls ?? []).filter(r => (r.keep !== "twenty") || ((natural >= r.least) && (natural < 20))) : [];
+
+  // What this roll set off.
+  const triggers = [];
+  let banner = "";
+  // A natural 1 on a check that is not an attack is only worth a banner if something reacts to it.
+  const after1 = (natural === 1) ? rollModifiers(reminders, targets, group, { ...context, triggers: ["natural1"] }).triggered : [];
+  if ( natural === 20 ) triggers.push("natural20");
+  if ( natural === 1 ) triggers.push("natural1");
+  if ( natural >= 19 ) triggers.push("natural19");
+  if ( attack && !area && context.when.includes("coupDeGrace") && (verdict?.kind === "attack") ) { triggers.push("crit"); banner = "SAGA.Roll.coupDeGrace"; }
+  else if ( area && (natural === 20) ) banner = "SAGA.Area.natural20";
+  else if ( attack && (natural === 20) ) { triggers.push("crit"); banner = "SAGA.Roll.critical"; }
+  else if ( attack && marginCrit ) { triggers.push("crit"); banner = "SAGA.Roll.criticalMargin"; }
+  else if ( attack && (natural >= critRange) ) { triggers.push("crit"); banner = "SAGA.Roll.criticalThreat"; }
+  else if ( attack && (natural === 1) ) banner = "SAGA.Roll.natural1";
+  else if ( natural === 20 ) banner = "SAGA.Roll.natural20";
+  else if ( (natural === 1) && after1.length ) banner = "SAGA.Roll.natural1Plain";
+  const after = rollModifiers(reminders, targets, group, { ...context, triggers });
+
+  // Talents with something to apply when this happens.
+  const offers = [];
+  for ( const owned of actor.items ) {
+    (owned.system.effects ?? []).forEach((effect, index) => {
+      if ( effect.on && triggers.includes(effect.on) && offeredOn((effect.rollTarget === "skill.@chosen") ? { ...effect, rollTarget: `skill.${owned.system.chosenSkill || "none"}` } : effect, targets, group) ) {
+        offers.push({ item: owned.id, index, label: effect.label ? `${owned.name}: ${effect.label}` : owned.name });
+      }
+    });
+  }
+
+  const crit = triggers.includes("crit");
+  const buttons = [];
+  if ( item && !helping ) {
+    buttons.push(`<button type="button" data-saga-damage="normal">${game.i18n.localize("SAGA.Roll.rollDamage")}</button>`);
+    // A double weapon's other end has damage of its own.
+    if ( item.system.damage2 && !asClub ) buttons.push(`<button type="button" data-saga-damage="second">${game.i18n.localize("SAGA.Roll.rollDamageSecond")}</button>`);
+    if ( crit && !area ) buttons.push(`<button type="button" data-saga-damage="crit">${game.i18n.localize("SAGA.Roll.rollCritDamage")}</button>`);
+  }
+  const damageKinds = (item && !helping) ? ["normal", ...((item.system.damage2 && !asClub) ? ["second"] : []), ...((crit && !area) ? ["crit"] : [])] : [];
+  // A Force Point is spent after seeing the roll: a button on the card, for a character that has Force Points.
+  if ( actor.system.forcePoints ) buttons.push(forceButton());
+  offers.forEach((offer, i) => buttons.push(`<button type="button" data-saga-offer="${i}">${escape(offer.label)}</button>`));
+  rerolls.forEach((r, i) => buttons.push(`<button type="button" class="saga-reroll" data-saga-reroll="${i}" data-tooltip="${escape(r.label)}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.Check.rerollButton", { source: r.source, keep: game.i18n.localize(`SAGA.Check.keep.${r.keep}`) }))}${r.action ? ` ${actionIcon(r.action)}` : ""}</button>`));
+
+  // What lasts for one attack is used up by this one.
+  // What lasts for a whole attack action is used up by its last attack; until then it only lends its damage.
+  const carried = attack ? [...await endSpentEffects(actor, "attack", context.marks ?? []),
+    ...await endSpentEffects(actor, "attackAction", context.marks ?? [], { keep: choices?.lastOfAction === false })] : [];
+  // What ends once its bonus is chosen: chosen now.
+  const ticked = new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean));
+  const usedUp = ticked.size ? actor.effects.filter(e => e.flags?.[ID]?.endsWhenChosen && (ticked.has(e.name) || ticked.has(e.flags[ID].from))).map(e => e.id) : [];
+  if ( usedUp.length && actor.isOwner ) await actor.deleteEmbeddedDocuments("ActiveEffect", usedUp);
+  return roll.toMessage({
+    speaker: speakerFor(actor),
+    flavor: escape(flavor),
+    flags: { [ID]: { roll: { actor: actor.uuid, round: (attack && game.combat?.started) ? `${game.combat.id}.${game.combat.round}` : "", item: item?.id ?? null, targets, group, weaponNames: choices?.weaponNames ?? [], tags: choices?.tags ?? [], offers, asClub, aimed, stun, thrown, when: [...(choices?.when ?? []), ...(beatBy5 ? ["beatBy5"] : [])], sources: choices?.sources ?? [...new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean))], distance: choices?.distance ?? null, allies: choices?.allies ?? null, damageType: choices?.damageType ?? "", area: struck?.targets ?? null,
+      name: flavor, total: roll.total, natural, verdict, gains: choices?.gains ?? null, fixedDamage: choices?.fixedDamage ?? null, call: choices?.call ?? null, areaIn: area ?? null, damageKinds, initiative, maim: !!choices?.maim, forceDie: choices?.forceDie ?? null, power: choices?.power ?? null,
+      // What an effect used up by this attack said of its damage: the damage roll from this card still has it.
+      carried,
+      // What the card is drawn from (module/card.mjs). A reroll or a Force Point adds to "history".
+      card: { title: flavor, sub: actor.name, banner: banner ? game.i18n.format(banner, { natural, margin: marginBy }) : "", crit, lines: chosen, notes: [...after.triggered, ...before.notes],
+        remember: choices?.remember ?? [], mod: finalMod, dice, attack: !!attack, areaKind: area?.kind ?? "" },
+      history: [],
+      check: rerolls.length ? { name: flavor, mod: finalMod, natural, total: roll.total, rerolls, rerolled: "", floor: choices?.floor ?? null } : null } } }
+  });
+}
+
+/* -------------------------------------------- */
+/*  The roll dialog                             */
+/* -------------------------------------------- */
+
+/**
+ * What an attack's damage asks the player about, when nothing of the same item is asked about the attack itself: an option of
+ * the attack like any other, whose damage then counts ("Mighty Swing: +1 die").
+ */
+export function damageChoices(reminders, kind, group, context, have) {
+  const named = new Set([...have.bonuses, ...have.notes].map(e => e.source));
+  const about = [`damage.${kind}`, "ignore.dr", "ignore.threshold", "ignore.cover", "ignore.softCover", "ignore.armor", "ignore.dodge", "ignore.dex", "damage.times", "damage.max", "damage.afterStun", "damage.stun", "crit.times", "crit.wider", "critRange", "force.toDamage", "attack.shape"];
+  const found = rollOptions(reminders.filter(r => r.confirm && !r.kind && !named.has(r.source)), about, group, context), once = new Set();
+  return [...found.bonuses, ...found.notes].filter(e => !once.has(e.source) && once.add(e.source)).map(({ value, dice, ...e }) => ({ ...e, damageOnly: true }));
+}
+
+/**
+ * Ask how a skill or ability check is made, then roll it. The dialog offers only what this character
+ * has: a typed bonus, their conditional bonuses and special uses as tick boxes, taking 10 or 20, and
+ * any way they have to roll twice. Rerolls are not asked about here: they become buttons on the card.
+ * @param {Actor} actor
+ * @param {object} o   As for rollCheck: mod, flavor, targets
+ * @param {boolean} [o.fast]  Skip the dialog and roll at once (shift-click)
+ * @param {boolean} [o.untrained]  A skill used untrained: taking 10 is then not allowed, unless a trait of theirs says otherwise
+ */
+export async function promptCheck(actor, { mod, flavor, targets, fast = false, untrained = false, attack = null, use = null }) {
+  const mods = actor.system.modifiers;
+  // What is already known about the attack when the dialog opens: the weapon, and where the target is.
+  const early = attack ? detectRange(actor, attack.item, attack.thrown) : null;
+  const props = attack ? (attack.props ?? [attack.kind, "unarmed"]) : [];
+  // What this roll is, by name: modifiers tied to particular powers or uses look for these.
+  const tags = [...(use?.tags ?? []), ...(untrained ? ["untrained"] : [])].map(tag => String(tag).trim().toLowerCase()).filter(Boolean);
+  const options = rollOptions(mods.reminders, targets, attack?.group ?? "", { tags, craft: use?.craft ?? "", marks: attack ? (rollContext(actor).marks ?? []) : [], when: [...props, ...(use?.when ?? []), ...(attack ? detectSituation(actor, attack.kind === "melee").fixed : [])],
+    undecided: [...SAGA.whenUndecided, "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "cover"], distance: early?.distance ?? null, weaponNames: attack?.names ?? [] });
+  if ( attack ) options.notes.push(...damageChoices(mods.reminders, attack.kind, attack.group ?? "", { tags, when: [...props, ...(use?.when ?? []), ...detectSituation(actor, attack.kind === "melee").fixed],
+    undecided: [...SAGA.whenUndecided, "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "cover"], distance: early?.distance ?? null, weaponNames: attack.names ?? [] }, options));
+  // Rolled twice by what it is ("to start a dogfight, roll twice"): no choice of the player's.
+  const tied = attack ? null : use?.twice ? { source: use.twice, label: use.twice, keep: "better", count: 2 } : (options.twice.filter(e => e.tied).sort((a, b) => (b.count ?? 2) - (a.count ?? 2))[0] ?? null);
+  // Two weapons in hand, or a double weapon: both may be attacked with, at a penalty.
+  // Two weapons are chosen in the dialog, as part of a full attack: an attack rolled at once is a single one.
+  const twoOn = false;
+  // What it costs this attack, after whatever of theirs reduces it.
+  const twoNet = twoOn ? rollModifiers(mods.reminders, targets, attack.group ?? "", { when: [...props, "twoWeapons"], weaponNames: attack.names ?? [], twoWeaponPenalty: SAGA.twoWeaponPenalty, skipPlain: true }).several : 0;
+  // Trades of an amount for something else (so much off the attack for as much damage): made in this dialog.
+  const trades = fast ? [] : tradesFor(actor, targets);
+  // The circumstances something of this character's is tied to: only those are worth showing or asking about.
+  // Being unaware or flat-footed costs the target its Dexterity bonus whoever attacks, so those always count.
+  const usedKeys = new Set(["targetUnaware", "targetFlatFooted", ...mods.reminders.flatMap(r => [...(r.when ?? []), ...(r.whenAny ?? []), ...(r.unless ?? []), r.perAlly ?? ""])]);
+  // A note is a choice when ticking it does something: it uses up a use, takes an action or shots, or brings
+  // its item's damage with it. Anything else is only a rule to remember, and is listed without a box.
+  const carriesDamage = new Set(mods.reminders.filter(r => (r.target ?? "").startsWith("damage.") && r.condition && (r.value || r.dice || r.extraDamage)).map(r => r.source));
+  if ( attack?.item && (attack.item.system.carry === "carried") && !attack.item.system.natural ) {
+    const found = rollOptions(mods.reminders, ["attack.draws"], attack.group ?? "", { tags, when: props, undecided: SAGA.whenUndecided, weaponNames: attack.names ?? [] });
+    options.notes.push(...[...found.bonuses, ...found.notes].map(({ value, dice, ...e }) => ({ ...e, draws: true })));
+  }
+  const isChoice = n => !!(n.damageOnly || n.draws || n.per || n.action || n.shots || carriesDamage.has(n.source));
+  // (Another action for a use of a skill is chosen in the list of what the use takes, not ticked besides.)
+  const inList = n => !!(use?.actionOf && n.skillUse && n.action && (n.action !== use.action));
+  const choiceNotes = options.notes.filter(n => isChoice(n) && !inList(n)), plainNotes = options.notes.filter(n => !isChoice(n));
+  // What rollCheck needs to know about an attack, besides the choices.
+  const pass = attack ? { group: attack.group ?? "", attack: true, item: attack.item ?? null, critRange: attack.critRange ?? 20, asClub: !!attack.asClub, thrown: !!attack.thrown } : {};
+  const covers = attack ? detectCover(actor, attack.kind === "melee") : [];
+  const range = attack ? detectRange(actor, attack.item, attack.thrown) : null;
+  const situation = attack ? detectSituation(actor, attack.kind === "melee") : null;
+  const notice = (attack || (use?.notice === false)) ? null : detectNotice(actor, targets);
+  const melee = (attack?.kind === "melee") ? detectReach(actor, attack.item) : null;
+  if ( fast ) {
+    // An attack is a standard action of the turn.
+    if ( attack && !use?.free && !(await takeAction(actor, "standard", { what: flavor })) ) return null;
+    // A use of a skill takes the action it says, with its usual difficulty.
+    if ( use?.action && !(await takeAction(actor, use.action, { times: use.optionOf?.({})?.actionTimes ?? use.actionTimes ?? 1, what: flavor })) ) return null;
+    const plainUse = use?.resolve ? use.resolve({}) : null;
+    // Rolled at once, with no dialog. A burst or splash weapon is still an area attack; autofire needs the dialog.
+    const firing = firingOf(attack?.item);
+    const area = attack ? await chooseArea(actor, attack.item, firing) : null;
+    if ( area === false ) return null;
+    // Its shots are taken once the attack is on: a placement called off uses none.
+    if ( attack && !attack.thrown && !attack.asClub && !(await useShots(attack.item, shotsFor({ autofire: firingOf(attack.item).autofire }), { stun: firingOf(attack.item).stun })) ) return null;
+    // A grenade, or one of a handful of knives: thrown, it is gone.
+    if ( attack?.item && !attack.asClub && usesOneUp(attack.item.system, !!attack.thrown) && !(await throwOne(attack.item)) ) return null;
+    // One weapon thrown from the hand: it is on the floor now.
+    if ( attack?.item && attack.thrown && !attack.item.system.stackable && attack.item.isOwner ) await attack.item.update({ "system.carry": "dropped" });
+    const reach = attack ? rangeChoice(range, range?.band, { item: attack.item, stun: firing.stun, distance: placedDistance(actor, area) }) : { fixed: [], notes: [], band: "" };
+    const outOfReach = (melee && (melee.away !== null) && (melee.away > melee.reach)) ? [game.i18n.format("SAGA.Range.reachOut", melee)] : [];
+    return rollCheck(actor, { mod, flavor, targets, ...pass, area, stun: firing.stun,
+      choices: { mode: tied ? "twice" : "roll", twice: tied, rerolls: options.rerolls, floor: options.floor, cover: area ? [] : covers, notes: [...reach.notes, ...outOfReach, ...(plainUse?.notes ?? [])],
+        dc: plainUse?.dc ?? null, outcome: plainUse?.outcome ?? null, gains: plainUse?.gains ?? null, call: use?.call ?? null, power: use?.power ?? null, tags, kinds: use?.kinds ?? [], versus: (use?.versus && !attack) ? { defense: use.versus, kinds: use.kinds ?? [], extra: use?.versusExtra ?? null } : null,
+        distance: placedDistance(actor, area) ?? range?.distance ?? null, weaponNames: attack?.names ?? [], allies: situation?.allies ?? null,
+        twoWeaponPenalty: twoOn ? SAGA.twoWeaponPenalty : 0,
+        when: attack ? circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : covers, firing, area, props, situation, twoWeapons: twoOn }) : (use?.when ?? []),
+        fixed: [...(plainUse?.fixed ?? []), ...(firing.autofire ? [{ value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []), ...reach.fixed] } });
+  }
+
+  // What was already used this encounter or today is shown, but cannot be picked.
+  const isSpent = e => optionSpent(actor, e);
+  const spentNote = e => isSpent(e) ? ` <em class="spent">${game.i18n.localize(`SAGA.Check.used.${e.span || "encounter"}`)}</em>` : "";
+  // Traits that allow taking 10 or 20 a limited number of times are options of their own, so their use can be counted.
+  const free10 = options.take10.filter(t => !t.per), limited10 = options.take10.filter(t => t.per);
+  const free20 = options.take20.filter(t => !t.per), limited20 = options.take20.filter(t => t.per);
+  const competence = targets.reduce((sum, target) => sum + (mods.competence?.[target] ?? 0), 0);
+  const L = key => game.i18n.localize(`SAGA.Check.${key}`);
+  const tick = (name, label, e) => `<label class="saga-tick${isSpent(e) ? " off" : ""}"><input type="checkbox" name="${name}"${isSpent(e) ? " disabled" : ""}><span>${escape(label)}${e?.action ? ` ${actionIcon(e.action)}` : ""}${spentNote(e)}</span></label>`;
+  const traits = entries => entries.map(e => `<small class="trait">${escape(e.label)}</small>`).join("");
+  // Taking 10 is not allowed on a skill used untrained, unless something of theirs allows it.
+  // Nor in a fight: threats and distractions rule it out, unless something of theirs says otherwise.
+  const inFight = !!game.combat?.started && (!!entryFor(game.combat, actor) || game.combat.combatants.some(c => c.actor?.uuid === actor.uuid));
+  const no10 = ((untrained || inFight) && !free10.length) || (use?.take10 === false);
+  const no20 = targets.includes("skill.initiative") || (use?.take20 === false);
+  const signed = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
+  // The number at the top is the one on the sheet, so the two never disagree.
+  const shown = attack?.shown ?? mod;
+  const plainContent = () => `<div class="saga-roll-dialog">
+    <p class="headline"><span>${escape(flavor)}</span><strong>${signed(shown)}</strong></p>
+    <div class="form-group"><label for="saga-manual">${L("manual")}</label>
+      <div class="form-fields"><input id="saga-manual" type="number" name="manual" value="0" step="1" autofocus></div></div>
+    ${trades.map((t, i) => `<div class="form-group saga-trade"><label>${escape(t.name)}${t.action ? ` ${actionIcon(t.action)}` : ""}</label>
+      <div class="form-fields"><range-picker name="trade.${i}" min="0" max="${t.max}" step="1" value="${t.current}"></range-picker></div></div>`).join("")}
+    ${attack ? fireFieldset(attack.item, { twoWeapons: twoOn ? twoNet : null }) : ""}
+    ${attack ? rangeFieldset(range, attack.item) : ""}
+    ${melee ? reachFieldset(melee) : ""}
+    ${attack ? situationFieldset(situation, attack.kind, usedKeys) : ""}
+    ${notice ? noticeFieldset(notice) : ""}
+    ${use?.html ?? ""}
+    ${attack ? "" : versusFieldset(targets, use?.versus)}
+    ${attack ? coverFieldset(covers, attack.kind) : ""}
+    ${options.bonuses.length ? `<fieldset><legend>${L("bonuses")}</legend>
+      ${options.bonuses.map((b, i) => tick(`bonus.${i}`, `${signed(b.value)} ${b.label}`, b)).join("")}</fieldset>` : ""}
+    ${choiceNotes.length ? `<fieldset><legend>${L("notes")}</legend>
+      ${choiceNotes.map((n, i) => tick(`note.${i}`, n.label, n)).join("")}</fieldset>` : ""}
+    ${plainNotes.length ? `<details class="saga-byhand saga-remember"><summary>${L("remember")} (${plainNotes.length})</summary><ul>${plainNotes.map(n => `<li>${escape(n.label)}</li>`).join("")}</ul></details>` : ""}
+    ${options.rerolls.length ? `<p class="hint">${escape(game.i18n.format("SAGA.Check.rerollHint", { sources: [...new Set(options.rerolls.map(r => r.source))].join(", ") }))}</p>` : ""}
+  </div>`;
+
+  // ---- The attack dialog: choices on the left, what the attack comes to on the right ----
+  const AD = (key, data) => data ? game.i18n.format(`SAGA.AttackDialog.${key}`, data) : game.i18n.localize(`SAGA.AttackDialog.${key}`);
+  const offers = attack ? actor.items.filter(i => i.system.offerOnAttack) : [];
+  // The second weapon of a full attack with two: the other one in hand, or the other end of a double weapon.
+  const otherWeapon = attack?.item ? (actor.items.find(i => (i.type === "weapon") && (i.id !== attack.item.id) && (i.system.carry === "held")) ?? (attack.item.system.damage2 ? attack.item : null)) : null;
+  const canTwo = !!attack?.item && !attack.asClub && !!actor.system.canTwoWeapons && !!otherWeapon;
+
+  const optionKey = o => `${o.item}:${o.index}`;
+  const mainKeys = new Set([...options.bonuses, ...choiceNotes].map(optionKey));
+  const second = (canTwo && (otherWeapon.id !== attack.item.id)) ? (() => {
+    const w = weaponNumbers(actor, otherWeapon, rollContext(actor));
+    const r = detectRange(actor, otherWeapon, false);
+    const o = rollOptions(mods.reminders, [`attack.${w.kind}`], w.group, { tags, when: [...w.props, ...(situation?.fixed ?? [])],
+      undecided: [...SAGA.whenUndecided, "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "cover"], distance: r?.distance ?? null, weaponNames: w.names });
+    o.notes.push(...damageChoices(mods.reminders, w.kind, w.group, { tags, when: [...w.props, ...(situation?.fixed ?? [])],
+      undecided: [...SAGA.whenUndecided, "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "cover"], distance: r?.distance ?? null, weaponNames: w.names }, o));
+    const notes = o.notes.filter(isChoice);
+    // What it shares with the first weapon follows that weapon's chips; the rest are its own.
+    return { w, range: r, melee: (w.kind === "melee") ? detectReach(actor, otherWeapon) : null, bonuses: o.bonuses, notes,
+      ownBonuses: o.bonuses.filter(e => !mainKeys.has(optionKey(e))), ownNotes: notes.filter(e => !mainKeys.has(optionKey(e))) };
+  })() : null;
+
+  /** Everything the dialog says, as rollCheck takes it. Nothing here costs or changes anything, so the preview uses it too. */
+  const choicesFor = (p, area = null) => {
+    const q = { ...p };
+    const k = ["charge", "fullAttack", "opportunity", "coupDeGrace"].includes(q.kind) ? q.kind : (q.kind ? "" : (use?.kind ?? ""));
+    if ( k ) q[`sit.${k}`] = true;
+    if ( q.setting ) Object.assign(q, modePicked(q.setting));
+    const full = k === "fullAttack";
+    const two = full && canTwo && !!q.twoWeapons;
+    const ticked = options.bonuses.filter((b, i) => q[`bonus.${i}`] && (!b.attacks || full || (b.action === "standard")));
+    // An option that adds attacks is weighed with the other penalties for several attacks, not as a plain bonus.
+    const extras = ticked.filter(b => b.attacks), bonuses = ticked.filter(b => !b.attacks);
+    const notes = choiceNotes.filter((n, i) => q[`note.${i}`]);
+    const forceDie = options.forceDice.filter((n, i) => q[`force.${i}`]);
+    const cover = covers.map((c, i) => ({ ...c, level: COVER_LEVELS.includes(q[`cover.${i}`]) ? q[`cover.${i}`] : c.level, why: (q[`cover.${i}`] === c.level) ? c.why : "" }));
+    const firing = firingOf(attack.item, q);
+    const reach = rangeChoice(range, q.band, { item: attack.item, stun: firing.stun, distance: placedDistance(actor, area) });
+    const outOfReach = (melee && (melee.away !== null) && (melee.away > melee.reach)) ? [game.i18n.format("SAGA.Range.reachOut", melee)] : [];
+    const fireFixed = firing.autofire ? [q.brace ? { value: autofireOf(attack.item?.system, true), label: game.i18n.localize("SAGA.Area.braced") } : { value: autofireOf(attack.item?.system, false), label: game.i18n.localize("SAGA.Area.autofire") }].filter(x => x.value) : [];
+    const baseFixed = [...(q["sit.maim"] ? [{ value: SAGA.maimPenalty, label: game.i18n.localize("SAGA.Situation.maimed") }] : []),
+      ...(q["sit.charge"] ? [{ value: SAGA.charge.attack, label: game.i18n.localize("SAGA.Situation.short.charge") }] : [])];
+    // (A granted attack may come with the benefit of aiming.)
+    const aim = !area && (!!q.aim || !!use?.aimed);
+    const picks = [...bonuses, ...extras, ...notes, ...forceDie];
+    const damageType = SAGA.damageTypes.includes(q.damageType) ? q.damageType : "";
+    const choices = {
+      fixed: [...fireFixed, ...baseFixed, ...reach.fixed], dc: null, outcome: null, gains: null, call: null, tags,
+      charged: !!q["sit.charge"], maim: !!q["sit.maim"], kinds: [...(use?.kinds ?? [])], versus: null, sizeBonus: !!use?.sizeBonus, fixedDamage: use?.fixedDamage ?? null,
+      concealWhy: (situation && (q.conceal === situation.conceal.level)) ? situation.conceal.why : "",
+      weaponNames: attack.names ?? [], allies: situation?.allies ?? null,
+      twoWeaponPenalty: two ? SAGA.twoWeaponPenalty : 0,
+      distance: placedDistance(actor, area) ?? range?.distance ?? null,
+      cover: area ? [] : cover, aim,
+      // An attack that is rolled twice by what grants it (a power's own attack) is rolled so.
+      mode: options.twice.some(e => e.tied) ? "twice" : "roll", twice: options.twice.filter(e => e.tied).sort((a, b) => (b.count ?? 2) - (a.count ?? 2))[0] ?? null, competence: 0,
+      manual: Number(q.manual) || 0, traits: [], bonuses,
+      when: circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : cover, aim, firing, area, twoWeapons: two, props, situation, said: q }),
+      sources: [...new Set(picks.map(e => e.source))], confirmed: extras.map(e => e.source),
+      notes: [...notes.map(n => n.label), ...reach.notes, ...outOfReach,
+        ...(damageType ? [game.i18n.format("SAGA.DamageTypes.chosen", { type: game.i18n.localize(`SAGA.DamageType.${damageType}`) })] : [])],
+      damageType, rerolls: options.rerolls, floor: options.floor,
+      forceDie: forceDie.length ? { dice: forceDie.reduce((sum, e) => sum + e.dice, 0), darkSide: forceDie.reduce((sum, e) => sum + e.darkSide, 0), source: forceDie.map(e => e.source).join(", ") } : null,
+      remember: plainNotes.map(n => n.label)
+    };
+    return { q, full, two, bonuses, extras, notes, forceDie, picks, firing, baseFixed, choices, area, cover };
+  };
+
+  /** The attacks this comes to: one, more with what adds attacks to a full attack, and the other weapon's. */
+  const planOf = (c, base) => {
+    const main = { item: attack.item, mod: base, targets, group: attack.group ?? "", critRange: attack.critRange ?? 20, asClub: !!attack.asClub, thrown: !!attack.thrown,
+      stun: c.firing.stun, choices: c.choices, picks: c.picks, name: attack.item ? called(attack.item) : flavor, shots: attack.item ? shotsFor({ autofire: c.firing.autofire, options: c.picks.map(e => e.shots ?? 0) }) : 0 };
+    const plan = Array.from({ length: 1 + c.extras.reduce((sum, e) => sum + e.attacks, 0) }, () => main);
+    if ( c.two && otherWeapon ) {
+      if ( otherWeapon.id === attack.item.id ) plan.push({ ...main, name: AD("otherEnd", { weapon: called(attack.item) }) });
+      else {
+        const q = c.q, w = weaponNumbers(actor, otherWeapon, rollContext(actor));
+        // Its own setting, range and options; what it shares with the first weapon goes by that weapon's chips.
+        const ticked = new Set([...c.bonuses, ...c.extras, ...c.notes].map(optionKey));
+        const all = [...second.bonuses.filter(e => ticked.has(optionKey(e))), ...second.ownBonuses.filter((e, i) => q[`bonus2.${i}`])];
+        const extras2 = all.filter(e => e.attacks), bonuses2 = all.filter(e => !e.attacks);
+        const notes2 = [...second.notes.filter(e => ticked.has(optionKey(e))), ...second.ownNotes.filter((e, i) => q[`note2.${i}`])];
+        const picks2 = [...bonuses2, ...extras2, ...notes2];
+        const firing2 = firingOf(otherWeapon, q.setting2 ? { setting: q.setting2 } : {});
+        const reach2 = rangeChoice(second.range, q.band2, { item: otherWeapon, stun: firing2.stun, distance: null });
+        const fire2 = firing2.autofire ? [{ value: autofireOf(otherWeapon.system, false), label: game.i18n.localize("SAGA.Area.autofire") }] : [];
+        const type2 = SAGA.damageTypes.includes(q.damageType2) ? q.damageType2 : "";
+        const entry = { item: otherWeapon, mod: w.fixed ? w.attack : actor.system.attack[w.kind] + w.attackAdjust, targets: w.fixed ? [] : [`attack.${w.kind}`], group: w.group, critRange: w.critRange,
+          asClub: false, thrown: false, stun: firing2.stun, name: called(otherWeapon), picks: picks2, firing: firing2,
+          shots: shotsFor({ autofire: firing2.autofire, options: picks2.map(e => e.shots ?? 0) }),
+          choices: { ...c.choices, fixed: [...fire2, ...c.baseFixed, ...reach2.fixed], weaponNames: w.names, damageType: type2, aim: false, bonuses: bonuses2,
+            sources: [...new Set(picks2.map(e => e.source))], confirmed: extras2.map(e => e.source),
+            notes: [...notes2.map(n => n.label), ...reach2.notes, ...(type2 ? [game.i18n.format("SAGA.DamageTypes.chosen", { type: game.i18n.localize(`SAGA.DamageType.${type2}`) })] : [])],
+            when: circumstances({ ranged: w.kind === "ranged", band: reach2.band, melee: second.melee, range: second.range, cover: c.cover, aim: false, firing: firing2, area: null, twoWeapons: true, props: w.props, situation, said: q }) } };
+        for ( let n = 1 + extras2.reduce((sum, e) => sum + e.attacks, 0); n > 0; n-- ) plan.push(entry);
+      }
+    }
+    return plan;
+  };
+
+  const contextOf = ch => ({ ...rollContext(actor), skipPlain: true, tags, when: [...new Set([...(ch.aim ? ["aim"] : []), ...ch.when])], riders: new Set(ch.sources),
+    sources: new Set(ch.confirmed ?? []), distance: ch.distance, twoWeaponPenalty: ch.twoWeaponPenalty, weaponNames: ch.weaponNames, allies: ch.allies });
+  /** What the amounts set in the dialog, and not yet in force, add to a number. */
+  const tradeDelta = (p, target, group, context) => trades.reduce((sum, t, i) => {
+    const v = Math.clamp(Math.floor(Number(p[`trade.${i}`]) || 0), 0, t.max);
+    if ( v === t.current ) return sum;
+    const g = amount => { if ( !amount ) return 0; const col = t.collect(amount); return (col.totals[target] ?? 0) + rollModifiers(col.reminders, [target], group, context).bonus; };
+    return sum + g(v) - g(t.current);
+  }, 0);
+  const mineOnly = e => e.active && !["target", "enemies"].includes(e.flags?.[ID]?.applies);
+  /** Effects on the attacker that bear on attacks or their damage: named in the dialog so it is plain they count. */
+  const inForce = () => actor.effects.filter(e => mineOnly(e) && (e.flags?.[ID]?.modifiers ?? []).some(m => /^(attack|damage)\./.test(m.target ?? "")));
+  /** What the first attack uses up: the attacks after it do not have it. */
+  const oneShot = () => collectModifiers(actor.effects.filter(e => mineOnly(e) && (e.flags?.[ID]?.endsOn === "attack")).map(e => ({ name: e.name, system: { modifiers: e.flags[ID].modifiers ?? [] } })));
+  /** What one attack of the plan comes to, and what it is made of. */
+  const sumAttack = (a, p, c, i = 0) => {
+    const ch = a.choices, context = contextOf(ch);
+    const before = rollModifiers(actor.system.modifiers.reminders, a.targets, a.group, context);
+    const hidden = context.when.includes("targetTotalConcealment") ? "total" : context.when.includes("targetConcealed") ? "concealment" : "";
+    const parts = [[AD("base"), a.mod + before.bonus - before.several]];
+    if ( before.several ) parts.push([AD("several"), before.several]);
+    for ( const fixed of ch.fixed ) parts.push([fixed.label, fixed.value]);
+    for ( const b of ch.bonuses ) parts.push([b.short ?? b.label, b.value]);
+    if ( ch.manual ) parts.push([AD("situational"), ch.manual]);
+    if ( hidden && !c.area ) parts.push([game.i18n.localize(`SAGA.Concealment.level.${hidden}`), SAGA.concealment[hidden]]);
+    if ( !c.area && context.when.includes("targetNotMoved") ) parts.push([AD("unmoved"), SAGA.motionVisionPenalty]);
+    const traded = a.targets.reduce((sum, target) => sum + tradeDelta(p, target, a.group, context), 0);
+    if ( traded ) parts.push([AD("traded"), traded]);
+    if ( i > 0 ) {
+      const col = oneShot();
+      const gone = a.targets.reduce((sum, target) => sum + (col.totals[target] ?? 0) + rollModifiers(col.reminders, [target], a.group, context).bonus, 0);
+      if ( gone ) parts.push([AD("usedUp"), -gone]);
+    }
+    return { total: parts.reduce((sum, [, value]) => sum + value, 0), parts };
+  };
+  /** The damage one attack of the plan would roll. */
+  const damageOf = (a, p, i = 0) => {
+    if ( !a.item ) return "";
+    const ch = a.choices;
+    const ctx = { ...rollContext(actor), tags, when: [...(ch.aim ? ["aim"] : []), ...ch.when], sources: new Set(ch.sources), riders: new Set(ch.sources), distance: ch.distance, allies: ch.allies };
+    const w = weaponNumbers(actor, a.item, ctx, { asClub: a.asClub, thrown: a.thrown });
+    const sy = a.item.system;
+    const base = (a.stun && sy.stunDamage) ? sy.stunDamage : w.formula;
+    if ( !base ) return "";
+    let bonus = w.damage + tradeDelta(p, `damage.${w.damageKind}`, w.group, { ...ctx, weaponNames: w.names, skipPlain: true });
+    let dice = w.damageDice;
+    const extra = [...(w.damageExtra ?? [])].filter(part => part !== "@otherWeapon");
+    if ( i > 0 ) {
+      const col = oneShot(), target = `damage.${w.damageKind}`;
+      const gone = rollModifiers(col.reminders, [target], w.group, { ...ctx, when: [...new Set([...ctx.when, ...w.props])], weaponNames: w.names });
+      bonus -= (col.totals[target] ?? 0) + gone.bonus;
+      dice -= gone.dice;
+      for ( const part of gone.extra ) { const at = extra.indexOf(part); if ( at >= 0 ) extra.splice(at, 1); }
+    }
+    return `${addDice(base, dice)}${bonus ? ` ${bonus > 0 ? "+" : "\u2212"} ${Math.abs(bonus)}` : ""}${extra.map(part => ` + ${part}`).join("")}`;
+  };
+
+  const attackContent = () => {
+    const it = attack.item, s = it?.system;
+    const S = key => game.i18n.localize(`SAGA.Situation.${key}`);
+    const R = (key, data) => data ? game.i18n.format(`SAGA.Range.${key}`, data) : game.i18n.localize(`SAGA.Range.${key}`);
+    const Ar = (key, data) => data ? game.i18n.format(`SAGA.Area.${key}`, data) : game.i18n.localize(`SAGA.Area.${key}`);
+    const chip = (name, label, o = {}) => `<label class="saga-chip${o.cls ? ` ${o.cls}` : ""}${o.off ? " off" : ""}"${o.tip ? ` data-tooltip="${escape(o.tip)}"` : ""}><input type="${o.radio ? "radio" : "checkbox"}" name="${name}"${o.value ? ` value="${o.value}"` : ""}${o.on ? " checked" : ""}${o.off ? " disabled data-spent=\"1\"" : ""}><span>${o.icon ? `<i class="fa-solid ${o.icon}" inert></i>` : ""}${escape(label)}${o.small ? `<small>${escape(o.small)}</small>` : ""}</span></label>`;
+    // A choice of one among a few is a row of the same chips.
+    const seg = (name, entries) => `<div class="chips set">${entries.map(e => chip(name, e.label, { radio: true, value: e.value, on: e.on, tip: e.tip, icon: e.icon, small: e.small })).join("")}</div>`;
+    // The weapon as it is set, which can be put right here.
+    const rows = [];
+    const modes = it ? modeView(it) : null;
+    if ( modes ) rows.push([AD("setting"), seg("setting", modes.modes.map(m => ({ value: m.key, on: m.on, icon: m.icon, label: m.label, tip: `${m.tip}${m.on ? "" : ` ${Ar("switchMode")}`}` })))]);
+    if ( s && (s.damageTypeMode === "or") && s.damageType && s.damageTypeAlt ) rows.push([AD("damageType"), seg("damageType", [s.damageType, s.damageTypeAlt].map((type, i) => ({ value: type, on: !i, label: game.i18n.localize(`SAGA.DamageType.${type}`) })))]);
+    if ( range ) {
+      const bands = [...SAGA.rangeBands, "beyond"];
+      const label = (band, i) => band === "beyond" ? R("band.beyond")
+        : (s.arc && (band === "pointBlank")) ? `${R("band.pointBlank")} (0-${range.limits[0]}): ${R("arcNoFire")}`
+        : `${R(`band.${band}`)} (${i ? range.limits[i - 1] + 1 : 0}-${range.limits[i]}): ${bandPenalty(band, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s) }).penalty || R("noPenalty")}`;
+      rows.push([AD("range"), `<select name="band">${bands.map((band, i) => `<option value="${band}"${band === range.band ? " selected" : ""}>${escape(label(band, i))}</option>`).join("")}</select>
+        <small>${range.distance === null ? R("unmeasured") : R("measured", { distance: range.distance })}</small>`]);
+    }
+    if ( melee && (melee.away !== null) ) rows.push([AD("reach"), `<span class="${melee.away > melee.reach ? "warn" : ""}">${escape(R(melee.away <= melee.reach ? "reachIn" : "reachOut", melee))}</span>`]);
+    const hints = [...(s?.stun === "only" ? [Ar("stunOnly", { range: s.stunRange })] : []), ...(s?.area ? [Ar(`${s.area}Hint`, { radius: s.areaRadius })] : []),
+      ...((s?.autofire && !s.single) ? [Ar("autofireOnly", { penalty: SAGA.autofirePenalty })] : [])];
+    // What can be switched on for this attack.
+    const amount = b => [b.value ? signed(b.value) : "", b.dice ? `${b.dice > 0 ? "+" : ""}${b.dice} ${AD(Math.abs(b.dice) === 1 ? "die" : "dice")}` : ""].filter(Boolean).join(", ");
+    const opts = [
+      ...(attack.kind === "ranged" ? [chip("aim", game.i18n.localize("SAGA.Cover.aim"), { tip: game.i18n.localize("SAGA.Cover.aimHint"), on: !!use?.aimed })] : []),
+      ...((s?.autofire && (!s.single || s.canBrace)) ? [chip("brace", Ar("brace"), { off: s.stock === "folded", tip: s.stock === "folded" ? Ar("braceFolded") : Ar("braceHint", { penalty: SAGA.bracedPenalty }) })] : []),
+      ...options.bonuses.map((b, i) => b.attacks ? "" : chip(`bonus.${i}`, b.short, { small: amount(b), tip: `${b.label}${isSpent(b) ? ` ${L(`used.${b.span || "encounter"}`)}` : ""}`, off: isSpent(b) })),
+      ...choiceNotes.map((n, i) => chip(`note.${i}`, n.short, { tip: `${n.label}${isSpent(n) ? ` ${L(`used.${n.span || "encounter"}`)}` : ""}`, off: isSpent(n) })),
+      ...options.forceDice.map((n, i) => chip(`force.${i}`, n.short, { small: AD("onForcePoint"), tip: n.label })),
+      ...(![...options.bonuses, ...choiceNotes].some(e => ["fullRound", "standard", "move", "swift"].includes(e.action)) ? [] : (options.quicker ?? [])).map((n, i) => chip(`quick.${i}`, n.short, { small: AD("quicker"), tip: `${n.label}${isSpent(n) ? ` ${L(`used.${n.span || "encounter"}`)}` : ""}`, off: isSpent(n) })),
+      ...trades.map((t, i) => `<span class="saga-chip step" data-tooltip="${escape(AD("tradeTip", { max: t.max }))}"><span>${escape(t.name)}${t.action ? ` ${actionIcon(t.action)}` : ""}</span><button type="button" data-step="-1" aria-label="${escape(AD("less"))}">−</button><input type="number" name="trade.${i}" min="0" max="${t.max}" step="1" value="${t.current}"><button type="button" data-step="1" aria-label="${escape(AD("more"))}">+</button></span>`),
+      ...offers.map(o => `<button type="button" class="saga-chip act" data-offer="${o.id}" data-tooltip="${escape(AD("offerTip"))}"><i class="fa-solid fa-bolt" inert></i><span>${escape(o.name)}</span><i class="fa-solid fa-angle-right go" inert></i></button>`)
+    ].filter(Boolean);
+    // What kind of attack it is: one of these, and what a full attack may add.
+    const kinds = [chip("kind", AD("standard"), { radio: true, value: "standard", on: !use?.kind }),
+      ...(attack.kind === "melee" ? [chip("kind", S("short.charge"), { radio: true, value: "charge", tip: S("charge") })] : []),
+      chip("kind", S("short.fullAttack"), { radio: true, value: "fullAttack", tip: AD("fullTip") }),
+      chip("kind", S("short.opportunity"), { radio: true, value: "opportunity", tip: S("opportunity"), on: use?.kind === "opportunity" }),
+      // Against a helpless creature: a coup de grace.
+      ...((situation?.fixed ?? []).includes("targetHelpless") ? [chip("kind", S("short.coupDeGrace"), { radio: true, value: "coupDeGrace", tip: S("coupDeGrace") })] : [])];
+    const adds = [
+      ...options.bonuses.map((b, i) => b.attacks ? chip(`bonus.${i}`, b.short, { cls: (b.action === "standard") ? "" : "needs-full", small: amount(b), tip: `${b.label}${isSpent(b) ? ` ${L(`used.${b.span || "encounter"}`)}` : ""}`, off: isSpent(b) }) : ""),
+      ...(canTwo ? [chip("twoWeapons", Ar("twoWeapons"), { cls: "needs-full", small: otherWeapon.id === it.id ? AD("bothEnds") : otherWeapon.name, tip: Ar("twoWeaponsTip", { penalty: SAGA.twoWeaponPenalty }) })] : [])
+    ].filter(Boolean);
+    const also = [...(attack.kind === "melee" ? [chip("sit.grapple", S("short.grapple"), { tip: S("grapple") })] : []),
+      ...(((attack.kind === "melee") || actor.system.rules?.has("rangedDisarm")) ? [chip("sit.disarm", S("short.disarm"), { tip: S("disarm") })] : []),
+      chip("sit.aidAlly", S("short.aidAlly"), { tip: S("aidAlly") }), chip("sit.hinder", S("short.hinder"), { tip: S("hinder") }),
+      ...(SAGA.options?.maiming ? [chip("sit.maim", S("short.maim"), { tip: S("maim") })] : [])];
+    return `<div class="saga-roll-dialog saga-attack">
+      <div class="col choices">
+        <div class="line"><label for="saga-manual">${L("manual")}</label><input id="saga-manual" type="number" name="manual" value="0" step="1"></div>
+        ${rows.length || hints.length ? `<h4>${AD("weapon")}</h4>
+          ${rows.length ? `<table class="settings">${rows.map(([key, value]) => `<tr><th>${escape(key)}</th><td>${value}</td></tr>`).join("")}</table>` : ""}
+          ${hints.map(text => `<p class="hint">${escape(text)}</p>`).join("")}` : ""}
+        ${opts.length ? `<h4>${AD("options")}</h4><div class="chips">${opts.join("")}</div>` : ""}
+        <h4>${AD("thisAttack")}</h4>
+        <div class="chips">${kinds.join("")}</div>
+        ${adds.length ? `<div class="chips adds">${adds.join("")}</div>` : ""}
+        ${also.length ? `<div class="chips">${also.join("")}</div>` : ""}
+        ${second ? (() => {
+          const o = otherWeapon, s2 = o.system, rows2 = [];
+          const modes2 = modeView(o);
+          if ( modes2 ) rows2.push([AD("setting"), seg("setting2", modes2.modes.map(m => ({ value: m.key, on: m.on, icon: m.icon, label: m.label, tip: `${m.tip}${m.on ? "" : ` ${Ar("switchMode")}`}` })))]);
+          if ( (s2.damageTypeMode === "or") && s2.damageType && s2.damageTypeAlt ) rows2.push([AD("damageType"), seg("damageType2", [s2.damageType, s2.damageTypeAlt].map((type, i) => ({ value: type, on: !i, label: game.i18n.localize(`SAGA.DamageType.${type}`) })))]);
+          if ( second.range ) rows2.push([AD("range"), `<select name="band2">${[...SAGA.rangeBands, "beyond"].map((band, i) => `<option value="${band}"${band === second.range.band ? " selected" : ""}>${escape(band === "beyond" ? R("band.beyond") : `${R(`band.${band}`)} (${i ? second.range.limits[i - 1] + 1 : 0}-${second.range.limits[i]}): ${bandPenalty(band, { accuracy: s2.accuracy, easyShort: !!s2.shortNoPenalty, penalties: penaltiesFor(s) }).penalty || R("noPenalty")}`)}</option>`).join("")}</select>`]);
+          if ( second.melee && (second.melee.away !== null) ) rows2.push([AD("reach"), `<span class="${second.melee.away > second.melee.reach ? "warn" : ""}">${escape(R(second.melee.away <= second.melee.reach ? "reachIn" : "reachOut", second.melee))}</span>`]);
+          const chips2 = [...second.ownBonuses.map((b, i) => chip(`bonus2.${i}`, b.short, { small: amount(b), tip: b.label, off: isSpent(b) })),
+            ...second.ownNotes.map((n, i) => chip(`note2.${i}`, n.short, { tip: n.label, off: isSpent(n) }))];
+          return `<div class="second" data-second hidden><h4>${escape(AD("second", { weapon: called(o) }))}</h4>
+            ${rows2.length ? `<table class="settings">${rows2.map(([key, value]) => `<tr><th>${escape(key)}</th><td>${value}</td></tr>`).join("")}</table>` : ""}
+            ${chips2.length ? `<div class="chips">${chips2.join("")}</div>` : ""}
+            ${(rows2.length || chips2.length) ? "" : `<p class="hint">${AD("secondPlain")}</p>`}</div>`;
+        })() : ""}
+        <div class="quiet">${situationFieldset(situation, attack.kind, usedKeys, true)}${coverFieldset(covers, attack.kind, true)}</div>
+      </div>
+      <div class="col readout">
+        <p class="name">${escape(attack.item ? called(attack.item) : flavor)}</p>
+        <p class="sub">${escape([...game.user.targets][0] ? AD("against", { name: [...game.user.targets].map(t => t.name).join(", ") }) : AD("noTarget"))}</p>
+        ${flavor.split(" \u2013 ").slice(1).map(text => `<p class="warnline"><i class="fa-solid fa-triangle-exclamation" inert></i>${escape(text)}</p>`).join("")}
+        <div data-inforce></div>
+        <h4>${AD("preview")}</h4>
+        <div class="preview" data-preview></div>
+        <p class="parts" data-parts></p>
+        <div class="shots" data-shots></div>
+        ${plainNotes.length ? `<details class="saga-byhand saga-remember"><summary>${L("remember")} (${plainNotes.length})</summary><ul>${plainNotes.map(n => `<li>${escape(n.label)}</li>`).join("")}</ul></details>` : ""}
+      </div>
+    </div>`;
+  };
+
+  const renderPreview = (el, p) => {
+    const c = choicesFor(p), plan = planOf(c, mod);
+    const sums = plan.map((a, i) => sumAttack(a, p, c, i));
+    const active = inForce();
+    el.querySelector("[data-inforce]").innerHTML = active.length ? `<h4>${escape(AD("inForce"))}</h4><p class="saga-known">${active.map(e => `<span>${escape(e.name)}${(e.flags[ID].endsOn === "attack") ? ` <small>${escape(AD(plan.length > 1 ? "firstOnly" : "thisAttack1"))}</small>` : ""}</span>`).join("")}</p>` : "";
+    el.querySelector("[data-preview]").innerHTML = `<table><thead><tr><th></th><th></th><th>${escape(AD("attack"))}</th><th>${escape(AD("damage"))}</th></tr></thead>${plan.map((a, i) => `<tr><td class="n">${i + 1}</td><td class="who">${plan.some(o => o.name !== plan[0].name) ? escape(a.name) : ""}</td>
+      <td class="b">${signed(sums[i].total)}</td><td class="d">${escape(damageOf(a, p, i))}</td></tr>`).join("")}</table>`;
+    el.querySelector("[data-parts]").innerHTML = sums[0].parts.filter(([, value], i) => value || !i).map(([label, value]) => `<span><b>${signed(value)}</b> ${escape(label)}</span>`).join("");
+    // Shots: what this uses of each weapon, and what is left in it afterwards.
+    const used = new Map();
+    for ( const a of plan ) if ( a.item && !a.asClub && !a.thrown ) used.set(a.item, (used.get(a.item) ?? 0) + a.shots);
+    el.querySelector("[data-shots]").innerHTML = [...used].map(([item, n]) => {
+      const view = ammoView(actor, item);
+      if ( !view?.counted ) return "";
+      const after = view.left - n;
+      return `<div class="ammo${after < 0 ? " short" : ""}"><span>${escape(AD("uses", { n, weapon: used.size > 1 ? item.name : "" }).trim())}</span><span>${escape(after < 0 ? AD("notEnough", { left: view.left }) : AD("left", { left: after, capacity: view.capacity }))}</span>
+        <i class="bar"><i style="width:${Math.round(Math.clamp(after / view.capacity, 0, 1) * 100)}%"></i></i></div>`;
+    }).join("");
+    const label = el.querySelector("button[data-action=roll] span");
+    if ( label ) label.textContent = plan.length > 1 ? AD("rollMany", { n: plan.length }) : AD("rollOne");
+  };
+
+  const wireAttack = el => {
+    const form = el.querySelector("form");
+    const refresh = () => {
+      try {
+        const full = form.querySelector('input[name="kind"]:checked')?.value === "fullAttack";
+        for ( const input of form.querySelectorAll(".needs-full input") ) { input.disabled = !full || !!input.dataset.spent; input.closest("label").classList.toggle("off", input.disabled); }
+        for ( const step of form.querySelectorAll(".saga-chip.step") ) step.classList.toggle("on", (Number(step.querySelector("input").value) || 0) > 0);
+        const block = form.querySelector("[data-second]");
+        if ( block ) block.hidden = !(full && form.querySelector('input[name="twoWeapons"]')?.checked);
+        renderPreview(el, new foundry.applications.ux.FormDataExtended(form).object);
+      }
+      catch ( err ) { console.error(err); }
+    };
+    form.addEventListener("change", refresh);
+    form.addEventListener("input", refresh);
+    for ( const button of form.querySelectorAll("[data-step]") ) button.addEventListener("click", () => {
+      const input = button.parentElement.querySelector("input");
+      input.value = Math.clamp((Number(input.value) || 0) + Number(button.dataset.step), Number(input.min), Number(input.max));
+      refresh();
+    });
+    // Something used as part of making the attack: it is used now, and the numbers follow.
+    for ( const button of form.querySelectorAll("[data-offer]") ) button.addEventListener("click", async () => {
+      const item = actor.items.get(button.dataset.offer);
+      if ( !item ) return;
+      button.disabled = true;
+      if ( item.type === "forcePower" ) await (await import("./force.mjs")).usePower(actor, item);
+      else await useEffect(actor, item, 0);
+      if ( attack.remod ) mod = attack.remod();
+      button.disabled = false;
+      refresh();
+    });
+    refresh();
+  };
+
+  /** Everything decided: pay for it, then roll each attack. */
+  const finishAttack = async p => {
+    const first = choicesFor(p), q = first.q, sy = attack.item?.system;
+    // Switching the weapon between single shots and autofire, or to and from stun, is a swift action each.
+    const switched = {};
+    if ( sy?.autofire && sy.single && ((q.fire === "autofire") !== !!sy.autofireOn) ) switched["system.autofireOn"] = q.fire === "autofire";
+    if ( (sy?.stun === "setting") && (!!q.stun !== !!sy.stunOn) ) switched["system.stunOn"] = !!q.stun;
+    if ( Object.keys(switched).length ) {
+      if ( !(await takeAction(actor, "swift", { what: game.i18n.localize("SAGA.Area.switchMode"), deed: "mode" })) ) return null;
+      if ( attack.item.isOwner && attack.item.parent ) await attack.item.update(switched);
+    }
+    const bracing = actionFor(mods.reminders, "brace", "swift", 2, { when: [...props, "autofire", ...(situation?.fixed ?? [])] }), aiming = actionFor(mods.reminders, "aim", "swift", 2);
+    if ( q.brace && !(await takeAction(actor, bracing.kind, { times: bracing.times, what: game.i18n.localize("SAGA.Area.brace") })) ) return null;
+    const opportunityNotes = [];
+    if ( q["sit.opportunity"] ) {
+      opportunityNotes.push(...await useOpportunity(actor, attack.item
+        ? { ranged: !!sy.ranged, natural: !!sy.natural, opportunity: !!sy.opportunity, unarmed: props.includes("unarmed") } : { unarmed: true }));
+    }
+    if ( q.aim && !rollModifiers(mods.reminders, ["aim.safe"], attack.group ?? "", { when: [...props, "aim"], weaponNames: attack.names ?? [] }).bonus ) onDistracted(actor, "aim");
+    if ( props.includes("unarmed") && !props.includes("natural") && !actor.system.rules?.has("martialArts") && !q["sit.opportunity"] ) onDistracted(actor, "unarmed");
+    const bank = actor.getFlag(ID, "aimBank"), banked = (q.aim && bank && (bank.on === ([...game.user.targets][0]?.actor?.uuid ?? ""))) ? bank.n : 0;
+    if ( q.aim && !use?.aimed && (aiming.times > banked) && !(await takeAction(actor, aiming.kind, { times: aiming.times - banked, what: game.i18n.localize("SAGA.Cover.aim") })) ) return null;
+    if ( q.aim && bank ) await actor.unsetFlag(ID, "aimBank");
+    const early = planOf(first, mod);
+    const allPicks = [...new Map([...first.forceDie, ...early.flatMap(a => a.picks ?? [])].map(e => [`${optionKey(e)}|${e.label}`, e])).values()];
+    // One option made an action quicker: the costliest of those that take one.
+    const quick = (options.quicker ?? []).find((n, i) => q[`quick.${i}`] && !isSpent(n));
+    if ( quick ) {
+      const order = ["fullRound", "standard", "move", "swift"], slow = allPicks.filter(e => order.includes(e.action)).sort((a, b) => order.indexOf(a.action) - order.indexOf(b.action))[0];
+      if ( slow ) { allPicks.splice(allPicks.indexOf(slow), 1, { ...slow, action: order[order.indexOf(slow.action) + 1] ?? "", replaces: (slow.replaces || ["standard", "fullRound"].includes(slow.action)) && (slow.action !== "swift") }); await markUsed(actor, [quick]); }
+    }
+    for ( const e of allPicks ) if ( e.costsForce && !(await spendForcePoint(actor)) ) return null;
+    // An option that says what the attack costs stands in for its usual action; any other costs its own besides.
+    const instead = allPicks.find(e => e.replaces || ["standard", "fullRound"].includes(e.action));
+    // (A coup de grace is a full-round action, unless something of theirs makes it less.)
+    const coup = q["sit.coupDeGrace"] ? actionFor(mods.reminders, "coupDeGrace", "fullRound") : null;
+    const cost = (q["sit.opportunity"] || use?.free) ? "" : instead ? instead.action : coup ? coup.kind : first.full ? "fullRound" : "standard";
+    if ( cost && !(await takeAction(actor, cost, { times: instead?.actionTimes ?? coup?.times ?? 1, what: flavor, charge: !!q["sit.charge"] })) ) return null;
+    for ( const used of allPicks ) if ( (used !== instead) && used.action && !(await takeAction(actor, used.action, { times: used.actionTimes ?? 1, what: used.label })) ) return null;
+    await markUsed(actor, allPicks);
+    if ( allPicks.some(e => e.draws) && attack.item?.isOwner ) await attack.item.update({ "system.carry": "held" });
+    // The second weapon put on another setting: a swift action of its own.
+    const other = early.find(a => a.firing);
+    if ( other ) {
+      const s2 = other.item.system, changed = {};
+      if ( s2.autofire && s2.single && (other.firing.autofire !== !!s2.autofireOn) ) changed["system.autofireOn"] = other.firing.autofire;
+      if ( (s2.stun === "setting") && (other.firing.stun !== !!s2.stunOn) ) changed["system.stunOn"] = other.firing.stun;
+      if ( Object.keys(changed).length ) {
+        if ( !(await takeAction(actor, "swift", { what: game.i18n.localize("SAGA.Area.switchMode"), deed: "mode" })) ) return null;
+        if ( other.item.isOwner ) await other.item.update(changed);
+      }
+    }
+    if ( first.firing.autofire && first.firing.stun && sy?.single && (sy.stun === "setting") ) { ui.notifications.warn("SAGA.Area.oneSetting", { localize: true }); return null; }
+    // An area attack: where it lands is chosen on the map.
+    const area = attack.item ? await chooseArea(actor, attack.item, first.firing, allPicks.find(e => e.shape)) : null;
+    if ( area === false ) return null;
+    const c = choicesFor(p, area);
+    c.choices.notes.push(...opportunityNotes);
+    const plan = planOf(c, mod);
+    let last = null;
+    for ( const [i, a] of plan.entries() ) {
+      // Its shots are taken as each attack is made: one that cannot fire ends the sequence.
+      if ( a.item && !a.thrown && !a.asClub && !(await useShots(a.item, a.shots)) ) break;
+      if ( a.item && !a.asClub && usesOneUp(a.item.system, !!a.thrown) && !(await throwOne(a.item)) ) break;
+      if ( a.item && a.thrown && !a.item.system.stackable && a.item.isOwner ) await a.item.update({ "system.carry": "dropped" });
+      const name = (a.item === attack.item) && (a.name === plan[0].name) ? flavor : game.i18n.format("SAGA.Roll.WeaponAttack", { weapon: a.name });
+      // After the first attack, what it used up is gone from the numbers.
+      const now = ((i > 0) && a.item) ? weaponNumbers(actor, a.item, rollContext(actor), { asClub: a.asClub, thrown: a.thrown }) : null;
+      const modNow = now ? (now.fixed ? now.attack : actor.system.attack[now.kind] + now.attackAdjust) : a.mod;
+      last = await rollCheck(actor, { mod: modNow, flavor: plan.length > 1 ? `${name} (${i + 1}/${plan.length})` : name, targets: a.targets, group: a.group, attack: true, item: a.item,
+        critRange: a.critRange, asClub: a.asClub, thrown: a.thrown, versusDefense: attack.versus ?? "", area, stun: a.stun, choices: { ...a.choices, lastOfAction: i === plan.length - 1 } });
+    }
+    return last;
+  };
+
+  const content = attack ? attackContent() : plainContent();
+  // How it is rolled is the button pressed: rolling the die, taking 10 or 20, or any way they have to roll twice.
+  // One that is not open to them now is shown switched off, and says why when pointed at.
+  const plainText = html => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const spentTip = e => isSpent(e) ? ` ${L(`used.${e.span || "encounter"}`)}` : "";
+  const names = entries => entries.map(e => e.label).join("; ");
+  const modes = [
+    { value: "roll", label: L("roll"), icon: "fa-solid fa-dice-d20", primary: true },
+    ...(attack ? [] : [
+      { value: "take10", label: L("take10"), off: no10, tip: (use?.take10 === false) ? L("notForUse") : (no10 && inFight && !untrained) ? L("take10Fight") : no10 ? L("take10Untrained") : [L("take10Hint"), names(free10)].filter(Boolean).join(" ") },
+      ...limited10.map((e, i) => ({ value: `t10.${i}`, label: L("take10"), off: isSpent(e), tip: `${e.label}${spentTip(e)}`, more: e.label })),
+      { value: "take20", label: L("take20"), off: no20, tip: (use?.take20 === false) ? L("notForUse") : targets.includes("skill.initiative") ? L("take20Initiative") : [L("take20Hint"), names(free20)].filter(Boolean).join(" ") },
+      ...limited20.map((e, i) => ({ value: `t20.${i}`, label: L("take20"), off: isSpent(e), tip: `${e.label}${spentTip(e)}`, more: e.label }))
+    ]),
+    ...options.fixed.map((e, i) => ({ value: `fixed.${i}`, label: String(e.value), off: isSpent(e), icon: "fa-solid fa-user-check", tip: `${e.label}${spentTip(e)}`, more: e.source })),
+    ...options.twice.map((e, i) => ({ value: `twice.${i}`, label: game.i18n.format("SAGA.Check.twice", { keep: game.i18n.localize(`SAGA.Check.keep.${e.keep}`) }), off: isSpent(e), icon: "fa-solid fa-dice",
+      tip: [e.label, (e.dropCompetence && competence) ? game.i18n.format("SAGA.Check.competenceDropped", { amount: signed(-competence) }) : "", spentTip(e)].filter(Boolean).join(" "), more: e.label }))
+  ];
+  const picked = await foundry.applications.api.DialogV2.wait({
+    window: { title: flavor, icon: "fa-solid fa-dice-d20" },
+    classes: ["saga", "saga-roll-window", ...(attack ? ["saga-attack-window"] : [])],
+    position: { width: attack ? 780 : 420 },
+    content,
+    buttons: modes.map(m => ({ action: m.value, label: m.more ? `${m.label}: ${plainText(m.more)}` : m.label, icon: m.icon ?? "", default: !!m.primary, disabled: !!m.off, class: m.primary ? "primary" : "",
+      callback: (event, button) => ({ ...new foundry.applications.ux.FormDataExtended(button.form).object, mode: m.value }) })),
+    render: (event, dialog) => {
+      const el = dialog.element ?? dialog;
+      for ( const m of modes ) { const b = el.querySelector(`button[data-action="${m.value}"]`); if ( b && m.tip ) b.dataset.tooltip = plainText(m.tip); }
+      // The number at the top follows what is traded.
+      const head = el.querySelector(".headline strong");
+      const refresh = () => { head.textContent = signed(shown + trades.reduce((sum, t, i) => sum + (t.deltas[Number(el.querySelector(`range-picker[name="trade.${i}"]`)?.value) || 0] ?? 0) - t.deltas[t.current], 0)); };
+      if ( trades.length && head ) { el.addEventListener("change", refresh); el.addEventListener("input", refresh); }
+      if ( attack ) wireAttack(el);
+    },
+    rejectClose: false
+  });
+  if ( !picked ) return null;
+
+  // What was traded is set first: the roll is then made with it in force.
+  for ( const [i, t] of trades.entries() ) {
+    const amount = Math.clamp(Math.floor(Number(picked[`trade.${i}`]) || 0), 0, t.max);
+    if ( amount === t.current ) continue;
+    await setTrade(actor, t, amount);
+    mod += t.deltas[amount] - t.deltas[t.current];
+  }
+  if ( attack ) return finishAttack(picked);
+  const modeValue = String(picked.mode ?? "roll");
+  const twice = modeValue.startsWith("twice.") ? options.twice[Number(modeValue.slice(6))] : (modeValue === "roll") ? tied : null;
+  // A limited trait picked to take 10 or 20.
+  const limitedTake = modeValue.startsWith("t10.") ? limited10[Number(modeValue.slice(4))]
+    : modeValue.startsWith("t20.") ? limited20[Number(modeValue.slice(4))] : null;
+  const stands = modeValue.startsWith("fixed.") ? options.fixed[Number(modeValue.slice(6))] : null;
+  const mode = stands ? "fixed" : twice ? "twice" : modeValue.startsWith("t10.") ? "take10" : modeValue.startsWith("t20.") ? "take20" : modeValue;
+  const bonuses = options.bonuses.filter((b, i) => picked[`bonus.${i}`]);
+  const notes = choiceNotes.filter((n, i) => picked[`note.${i}`]);
+  // What this takes of the turn: an attack is a standard action, a full attack a full-round action, an
+  // attack of opportunity nothing; aiming first is two swift actions; a charge includes its movement.
+  const opportunityNotes = [];
+  if ( attack ) {
+    // Switching the weapon between single shots and autofire, or to and from stun, is a swift action each.
+    const sy = attack.item?.system, switched = {};
+    if ( picked.setting ) Object.assign(picked, modePicked(picked.setting));
+    if ( sy?.autofire && sy.single && ((picked.fire === "autofire") !== !!sy.autofireOn) ) switched["system.autofireOn"] = picked.fire === "autofire";
+    if ( (sy?.stun === "setting") && (!!picked.stun !== !!sy.stunOn) ) switched["system.stunOn"] = !!picked.stun;
+    if ( Object.keys(switched).length ) {
+      if ( !(await takeAction(actor, "swift", { what: game.i18n.localize("SAGA.Area.switchMode"), deed: "mode" })) ) return null;
+      if ( attack.item.isOwner && attack.item.parent ) await attack.item.update(switched);
+    }
+    // Bracing an autofire-only weapon: two swift actions immediately before the attack.
+    if ( picked.brace && !(await takeAction(actor, "swift", { times: 2, what: game.i18n.localize("SAGA.Area.brace") })) ) return null;
+    // An attack of opportunity is counted, and what stands against it is said.
+    if ( picked["sit.opportunity"] ) {
+      opportunityNotes.push(...await useOpportunity(actor, attack.item
+        ? { ranged: !!sy.ranged, natural: !!sy.natural, opportunity: !!sy.opportunity, unarmed: props.includes("unarmed") } : { unarmed: true }));
+    }
+    // Aiming, or striking unarmed without the training for it, lets the guard down.
+    if ( picked.aim ) onDistracted(actor, "aim");
+    if ( props.includes("unarmed") && !props.includes("natural") && !actor.system.rules?.has("martialArts") && !picked["sit.opportunity"] ) onDistracted(actor, "unarmed");
+    if ( picked.aim && !(await takeAction(actor, "swift", { times: 2, what: game.i18n.localize("SAGA.Cover.aim") })) ) return null;
+    const kind = picked["sit.opportunity"] ? "" : picked["sit.fullAttack"] ? "fullRound" : "standard";
+    if ( kind && !(await takeAction(actor, kind, { what: flavor, charge: !!picked["sit.charge"] })) ) return null;
+  }
+  // A use of a skill takes the action it says.
+  const useAction = use?.actionOf ? use.actionOf(picked) : use?.action, otherway = use?.optionOf?.(picked) ?? null;
+  if ( useAction && !(await takeAction(actor, useAction, { times: otherway ? (otherway.actionTimes ?? 1) : (use?.actionTimes ?? 1), what: flavor })) ) return null;
+  if ( otherway?.per ) await markUsed(actor, [otherway]);
+  await use?.remember?.(picked);
+  const usePicked = use?.resolve ? use.resolve(picked) : null;
+  // Options ticked that take an action of their own.
+  for ( const used of [twice, stands, limitedTake, ...bonuses, ...notes] ) {
+    if ( used?.costsForce && !(await spendForcePoint(actor)) ) return null;
+    if ( used?.action && !(await takeAction(actor, used.action, { times: used.actionTimes ?? 1, what: used.label })) ) return null;
+  }
+  // Whatever of this is limited has now been used, until the encounter or the day is over.
+  await markUsed(actor, [twice, stands, limitedTake, ...bonuses, ...notes]);
+  // The cover of each target as the dialog left it: what was detected, or what the player set instead.
+  const cover = covers.map((c, i) => ({ ...c, level: COVER_LEVELS.includes(picked[`cover.${i}`]) ? picked[`cover.${i}`] : c.level,
+    why: (picked[`cover.${i}`] === c.level) ? c.why : "" }));
+  // An area attack: where it lands is chosen on the map, and cover is judged for each creature in it.
+  const firing = firingOf(attack?.item, picked);
+  // A weapon can be on only one setting other than its usual one. One that only fires on autofire may stun as well.
+  if ( firing.autofire && firing.stun && attack.item.system.single && (attack.item.system.stun === "setting") ) {
+    ui.notifications.warn("SAGA.Area.oneSetting", { localize: true });
+    return null;
+  }
+  const area = attack ? await chooseArea(actor, attack.item, firing, null, { opportunity: !!picked["sit.opportunity"] }) : null;
+  if ( area === false ) return null; // called off
+  // Its shots are taken once the attack is on: a placement called off uses none.
+  if ( attack && !attack.thrown && !attack.asClub && !(await useShots(attack.item, shotsFor({ autofire: firingOf(attack.item, picked).autofire, options: [...bonuses, ...notes].map(used => used.shots ?? 0) }))) ) return null;
+  if ( attack?.item && !attack.asClub && usesOneUp(attack.item.system, !!attack.thrown) && !(await throwOne(attack.item)) ) return null;
+  const reach = attack ? rangeChoice(range, picked.band, { item: attack.item, stun: firing.stun, distance: placedDistance(actor, area) }) : { fixed: [], notes: [], band: "" };
+  const outOfReach = (melee && (melee.away !== null) && (melee.away > melee.reach)) ? [game.i18n.format("SAGA.Range.reachOut", melee)] : [];
+  return rollCheck(actor, { mod, flavor, targets, ...pass, area, stun: firing.stun, choices: {
+    fixed: [...(firing.autofire ? [picked.brace ? { value: SAGA.bracedPenalty, label: game.i18n.localize("SAGA.Area.braced") } : { value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []),
+      ...(picked["sit.maim"] ? [{ value: SAGA.maimPenalty, label: game.i18n.localize("SAGA.Situation.maimed") }] : []),
+      ...(picked["sit.charge"] ? [{ value: SAGA.charge.attack, label: game.i18n.localize("SAGA.Situation.charge") }] : []), ...reach.fixed,
+      ...(notice ? noticeFixed(picked.notice, picked.notice === notice.level ? notice.why : "") : []), ...(usePicked?.fixed ?? [])],
+    dc: usePicked?.dc ?? null, outcome: usePicked?.outcome ?? null, gains: usePicked?.gains ?? null, call: use?.call ?? null, power: use?.power ?? null, tags,
+    charged: !!picked["sit.charge"],
+    maim: !!picked["sit.maim"],
+    kinds: use?.kinds ?? [],
+    versus: picked.versus ? { defense: picked.versus, kinds: SAGA.effectKinds.filter(kind => picked[`kind.${kind}`] || (use?.kinds ?? []).includes(kind)), extra: use?.versusExtra ?? null } : null,
+    concealWhy: (situation && (picked.conceal === situation.conceal.level)) ? situation.conceal.why : "",
+    weaponNames: attack?.names ?? [], allies: situation?.allies ?? null,
+    twoWeaponPenalty: twoOn ? SAGA.twoWeaponPenalty : 0,
+    distance: placedDistance(actor, area) ?? range?.distance ?? null,
+    // Aiming and the cover of single targets do not apply to an area.
+    cover: area ? [] : cover, aim: area ? false : !!picked.aim,
+    mode, twice, competence, fixedTotal: stands?.value ?? 0, fixedBy: stands?.label ?? "",
+    manual: Number(picked.manual) || 0,
+    // The traits that let them take 10 or 20 here are named on the card, so the table can see why.
+    traits: limitedTake ? [limitedTake.label] : (mode === "take10" ? free10 : mode === "take20" ? free20 : []).map(t => t.label),
+    bonuses,
+    when: attack ? circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : cover, aim: !area && !!picked.aim, firing, area,
+      twoWeapons: twoOn, props, situation, said: picked }) : (use?.when ?? []),
+    // What was ticked carries over to the damage roll: the same items' damage lines then count there.
+    sources: [...new Set([...bonuses, ...notes].map(entry => entry.source))],
+    notes: [...notes.map(n => n.label), ...opportunityNotes, ...reach.notes, ...outOfReach, ...(usePicked?.notes ?? []),
+      ...(SAGA.damageTypes.includes(picked.damageType) ? [game.i18n.format("SAGA.DamageTypes.chosen", { type: game.i18n.localize(`SAGA.DamageType.${picked.damageType}`) })] : [])],
+    damageType: SAGA.damageTypes.includes(picked.damageType) ? picked.damageType : "",
+    rerolls: options.rerolls,
+    floor: options.floor
+  } });
+}
+
+/** The die already rolled is taken for a 20: the total goes up by the difference, and an attack is a critical hit. */
+async function countsAsTwenty(message, actor, option) {
+  const r = message.flags[ID].roll;
+  if ( !message.canUserModify(game.user, "update") ) return;
+  const was = r.natural ?? 0;
+  await message.update({ [`flags.${ID}.roll.natural`]: 20, [`flags.${ID}.roll.check.rerolled`]: option.source,
+    ...((r.card?.attack && r.damageKinds?.length && !r.area) ? { [`flags.${ID}.roll.damageKinds`]: [...new Set([...r.damageKinds, "crit"])], [`flags.${ID}.roll.card.crit`]: true } : {}) });
+  return applyToCard(message, actor, { bonus: 20 - was, line: game.i18n.format("SAGA.Check.asTwenty", { source: option.source, natural: was }) }, true);
+}
+
+/** Use one of a check's rerolls from its chat card. */
+export async function rerollCheck(message, actor, index) {
+  const check = message.flags[ID].roll.check;
+  const option = check?.rerolls?.[index];
+  if ( !option || check.rerolled ) return;
+  if ( optionSpent(actor, option) ) {
+    return ui.notifications.warn(game.i18n.format("SAGA.Check.alreadyUsed", { source: option.source, when: game.i18n.localize(`SAGA.Check.used.${option.span || "encounter"}`) }));
+  }
+  // One that takes a Force Point of its own.
+  if ( option.costsForce && !(await spendForcePoint(actor)) ) return;
+  await markUsed(actor, [option]);
+  const usedUp = actor.effects.filter(e => e.flags?.[ID]?.endsWhenChosen && ((e.name === option.source) || (e.flags[ID].from === option.source))).map(e => e.id);
+  if ( usedUp.length && actor.isOwner ) await actor.deleteEmbeddedDocuments("ActiveEffect", usedUp);
+  if ( option.keep === "twenty" ) return countsAsTwenty(message, actor, option);
+  let roll = await new foundry.dice.Roll("1d20 + @mod", { mod: check.mod + (option.bonus ?? 0) }).evaluate();
+  const natural = roll.dice[0]?.results?.[0]?.result ?? 0;
+  const lift = liftFor(check.floor, natural);
+  if ( lift ) roll = await raised(roll, lift);
+  const numbers = { first: check.total, second: roll.total };
+  let verdict;
+  if ( option.keep === "second" ) verdict = game.i18n.format("SAGA.Check.result.second", numbers);
+  else if ( option.keep === "better" ) verdict = game.i18n.format("SAGA.Check.result.better", { ...numbers, kept: Math.max(check.total, roll.total) });
+  else verdict = game.i18n.format("SAGA.Check.result.either", numbers);
+  // The result that stands goes on the same card; the first one is kept in its history.
+  const standsNew = (option.keep === "second") || (roll.total >= check.total);
+  const was = message.flags[ID].roll;
+  if ( message.canUserModify(game.user, "update") ) {
+    await message.update({ rolls: [...message.rolls.map(x => x.toJSON()), roll.toJSON()],
+      [`flags.${ID}.roll.total`]: standsNew ? roll.total : check.total, [`flags.${ID}.roll.natural`]: standsNew ? natural : was.natural, [`flags.${ID}.roll.rerollKeep`]: option.keep ?? "either",
+      [`flags.${ID}.roll.card.mod`]: standsNew ? check.mod + (option.bonus ?? 0) : was.card?.mod,
+      [`flags.${ID}.roll.history`]: [...(was.history ?? []), { tag: game.i18n.localize("SAGA.Card.rerolled"), line: `${option.label}: ${verdict}` }] });
+    foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
+  }
+  // What the result switches on goes by the result that stands.
+  const kept = (option.keep === "second") ? roll.total : Math.max(check.total, roll.total);
+  if ( message.flags[ID].roll.gains ) await applyGains(actor, message.flags[ID].roll.gains, kept);
+  if ( message.flags[ID].roll.power ) {
+    const v = message.flags[ID].roll.verdict, ctx = message.flags[ID].power?.ctx, F = await import("./force.mjs");
+    // A power's whole result is worked out again from the result that stands.
+    if ( ctx ) await F.settlePower(actor, await fromUuid(ctx.item), message, kept, ctx, false);
+    else await F.applyPowerResult(actor, message.flags[ID].roll.power, kept, (v?.kind === "versus") ? kept >= v.defense : null);
+  }
+  // What a skill use's result does is worked out again from the result that stands.
+  if ( message.flags[ID].useResult ) await (await import("./useresults.mjs")).settleUse(actor, message, kept, false);
+  // One reroll per roll: the card remembers which was used.
+  if ( message.canUserModify(game.user, "update") ) await message.update({ [`flags.${ID}.roll.check.rerolled`]: option.source });
+}
+
+/** Set the character's initiative in the encounter under way, if they are in it. */
+async function setInitiative(actor, total) {
+  // The encounter being viewed first, then any other the character is in.
+  const mine = [game.combat, ...game.combats].filter(Boolean).map(combat => combat.combatants.find(c => c.actor === actor)).find(Boolean);
+  if ( !mine?.isOwner ) return false;
+  await mine.update({ initiative: total });
+  return true;
+}
+
+const forceButton = () => `<button type="button" class="saga-force" data-saga-force="1"><i class="fa-solid fa-star" inert></i> ${game.i18n.localize("SAGA.Force.button")}</button>`;
+
+/**
+ * Spend a Force Point on a roll already made, from its chat card: the best of the dice for the character's
+ * level is added to the roll's total, and the result is judged again against whatever the roll was set
+ * against (the target's defense, or everyone in the area).
+ */
+export async function forceOnCard(message, actor, { payer = actor, gift = null } = {}) {
+  const r = message.flags[ID].roll;
+  if ( gift?.natural ) await message.update({ [`flags.${ID}.roll.natural`]: gift.natural });
+  if ( gift?.line ) return applyToCard(message, actor, { bonus: gift.amount, line: gift.line }, true);
+  if ( gift ) return applyToCard(message, actor, { bonus: gift.negates ? -Math.max(0, r.total ?? 0) : gift.amount, line: gift.negates ? game.i18n.format("SAGA.Force.negated", { source: gift.source }) : game.i18n.format("SAGA.Force.cardFixedBy", { bonus: `${gift.amount >= 0 ? "+" : "\u2212"}${Math.abs(gift.amount)}`, source: gift.source }) }, true);
+  if ( r.forced ) return;
+  const F = (key, data) => game.i18n.format(`SAGA.Force.${key}`, data);
+  if ( (payer.system.forcePoints?.value ?? 0) < 1 ) return ui.notifications.warn("SAGA.Force.none", { localize: true });
+  // Optional rule: a character not yet far down the dark path may call on it for one more die.
+  let dark = false;
+  if ( SAGA.options?.darkSideTemptation && mayCallDarkSide(actor.system.darkSide ?? 0, actor.system.abilities?.wis?.value ?? 10) ) {
+    dark = !!(await foundry.applications.api.DialogV2.confirm({ window: { title: "SAGA.Force.title" }, content: `<p>${F("darkAsk")}</p>`, rejectClose: false }));
+  }
+  // Something of theirs may stand in for the roll of the dice: chosen before they are rolled.
+  const about = { group: r.group ?? "", when: r.when ?? [], tags: r.tags ?? [], weaponNames: r.weaponNames ?? [] }, stand = forceInsteadOf(payer.system.modifiers?.reminders ?? [], r.targets ?? [], about).filter(x => !optionSpent(payer, { ...x, per: x.per }));
+  let fixed = null;
+  if ( stand.length ) {
+    const how = await foundry.applications.api.DialogV2.wait({ window: { title: "SAGA.Force.title", icon: "fa-solid fa-star" }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
+      buttons: [{ action: "roll", label: game.i18n.localize("SAGA.Force.rollDice"), default: true }, ...stand.map((x, i) => ({ action: `s${i}`, label: `${x.source}: ${x.value ? `+${x.value}` : game.i18n.localize("SAGA.Force.most")}` }))] });
+    // (So much more for each size something of theirs makes the Force Point's dice larger.)
+    const steps = forceDiceFor(payer.system.modifiers?.reminders ?? [], r.targets ?? [], { group: r.group ?? "", when: r.when ?? [], tags: r.tags ?? [], weaponNames: r.weaponNames ?? [] }).step;
+    stand.forEach(x => { if ( x.perStep && x.value ) x.value += x.perStep * steps; });
+    if ( !how ) return;
+    fixed = how.startsWith("s") ? stand[Number(how.slice(1))] : null;
+    if ( fixed?.per ) await markUsed(payer, [fixed]);
+  }
+  if ( !(await spendForcePoint(payer, { tags: [...(r.tags ?? []), ...(r.power ? ["force power"] : [])] })) ) return;
+  // Something of theirs that gives more dice on this roll's Force Point (chosen when the roll was made).
+  const force = await rollForceBonus(payer, { dark, fixed, more: r.forceDie?.dice ?? 0, darkSide: r.forceDie?.darkSide ?? 0, source: r.forceDie?.source ?? "",
+    ...forceDiceFor(payer.system.modifiers?.reminders ?? [], r.targets ?? [], about) });
+  // (On somebody else's card, what was rolled is put on it by the GM's client.)
+  if ( !message.canUserModify(game.user, "update") ) return relay("lendForce", { message: message.id, force: { bonus: force.bonus, line: `${payer.name}: ${force.line}` } });
+  return applyToCard(message, actor, force);
+}
+
+/** A roll's total changes after the fact, and everything that hangs on it is worked out again. `gift`: no Force Point of its maker's was spent. */
+export async function applyToCard(message, actor, force, gift = false) {
+  const r = message.flags[ID].roll;
+  const total = (r.total ?? 0) + force.bonus;
+  const lines = [force.line];
+  const v = r.verdict;
+  if ( v?.kind === "attack" ) {
+    const was = (r.natural !== 1) && ((r.natural === 20) || (r.total >= v.defense));
+    const hit = (r.natural !== 1) && ((r.natural === 20) || (total >= v.defense));
+    lines.push(game.i18n.format(hit ? "SAGA.Roll.hits" : "SAGA.Roll.misses", { name: v.name, defense: v.label ?? game.i18n.localize("SAGA.Defense.reflex") }));
+    const them = fromUuidSync(v.target);
+    if ( hit && !was && them ) logEvent(actor, "attack", [them]);
+  }
+  else if ( v?.kind === "versus" ) lines.push(game.i18n.format(total >= v.defense ? "SAGA.Roll.beats" : "SAGA.Roll.fails", { name: v.name, defense: v.label }));
+  else if ( v?.kind === "dc" ) lines.push(game.i18n.format(total >= v.dc ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: v.dc, why: "" }));
+  // What the result switches on is worked out again from the new total.
+  if ( r.gains ) { const gained = await applyGains(actor, r.gains, total); if ( gained?.text ) lines.push(gained.text); }
+  const again = r.power ? message.flags[ID].power?.ctx : null;
+  if ( r.power && !again ) { const aim = v?.target ? canvas.tokens?.placeables.find(t => t.actor?.uuid === v.target) : null;
+    const line = await (await import("./force.mjs")).applyPowerResult(actor, r.power, total, (v?.kind === "versus") ? total >= v.defense : null,
+      { kept: !!r.kept, margins: ((v?.kind === "versus") && aim && (total >= v.defense)) ? [{ token: aim, margin: total - v.defense }] : [] }); if ( line ) lines.push(line); }
+  const struck = r.areaIn ? resolveArea(actor, r.areaIn, { total, natural: r.natural, ignores: r.areaIn.ignores ?? {} }) : null;
+  if ( r.initiative && await setInitiative(actor, total) ) lines.push(game.i18n.format("SAGA.Force.initiative", { total }));
+  // The same card takes the new total; what was already rolled for damage stays, shared out again over an area.
+  if ( message.canUserModify(game.user, "update") ) {
+    const damage = message.flags[ID].damage;
+    const said = lines.filter((line, i) => !i || !(v && (i === 1)));
+    await message.update({ [`flags.${ID}.roll.total`]: total, ...(gift ? {} : { [`flags.${ID}.roll.forced`]: true, [`flags.${ID}.roll.forceBonus`]: force.bonus }), ...(again ? {} : { [`flags.${ID}.roll.area`]: struck ? struck.targets : (r.area ?? null) }),
+      [`flags.${ID}.roll.history`]: [...(r.history ?? []), { tag: game.i18n.localize(gift ? "SAGA.Card.changed" : "SAGA.Card.forceSpent"), line: said.join(" ") }],
+      ...((damage && struck) ? { [`flags.${ID}.damage.area`]: struck.targets.map(t => ({ ...t, amount: shareOf(damage.total, t.share) })) } : {}) });
+    foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
+  }
+  // A power's whole result is worked out again from the new total: its lines, its effects, each creature's share.
+  if ( again ) await (await import("./force.mjs")).settlePower(actor, await fromUuid(again.item), message, total, again, false);
+  if ( message.flags[ID].useResult ) await (await import("./useresults.mjs")).settleUse(actor, message, total, false);
+}
+
+/** The id a bare-handed strike goes by: it is no item of anyone's. */
+export const UNARMED = "sagaUnarmedStrik";
+
+/** A creature's unarmed strike, in the shape of a weapon: the damage its size gives it. Null: none is listed for that size. */
+export function unarmedStrike(actor) {
+  const usual = SAGA.unarmedDamage[actor?.system?.size];
+  if ( !usual ) return null;
+  const ladder = SAGA.unarmedSteps, damage = ladder[Math.clamp(ladder.indexOf(usual) + (actor.system.modifiers?.totals?.["unarmed.step"] ?? 0), 0, ladder.length - 1)];
+  return new foundry.documents.Item.implementation({ _id: UNARMED, name: game.i18n.localize("SAGA.Roll.unarmedStrike"), type: "weapon", img: "icons/svg/combat.svg",
+    system: { group: "Unarmed", damage, damageType: "bludgeoning", carry: "held" }, flags: { [ID]: { bare: true } } }, { parent: actor });
+}
+/** A weapon of a creature's by its id, its bare hands included. */
+export const weaponOf = (actor, id) => actor?.items?.get(id) ?? ((id === UNARMED) ? unarmedStrike(actor) : null);
+
+/** Roll a weapon's attack. */
+export function rollWeaponAttack(actor, item, { asClub = false, fast = false, thrown = false, granted = null } = {}) {
+  // A stripping that went badly leaves it not working until it is fixed.
+  if ( item?.system?.broken ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: item.name })); return null; }
+  const w = weaponNumbers(actor, item, rollContext(actor), { asClub, thrown });
+  // Two or more sizes larger than its wielder: it cannot be used.
+  if ( w.handling === "tooLarge" ) {
+    return ui.notifications.warn(game.i18n.format("SAGA.Handling.cannot", { weapon: item.name, name: actor.name }));
+  }
+  return promptCheck(actor, {
+    // "shown" is the number on the sheet: what the roll comes to before anything is decided in the dialog.
+    fast, attack: { kind: w.kind, group: w.group, item, critRange: w.critRange, asClub, thrown: w.hurled, props: w.props, names: w.names, shown: w.attack, ...(granted?.versus ? { versus: granted.versus } : {}),
+      // The plain bonus worked out afresh, for when something used from the dialog changes it.
+      remod: () => { const now = weaponNumbers(actor, item, rollContext(actor), { asClub, thrown }); return now.fixed ? now.attack : actor.system.attack[now.kind] + now.attackAdjust; } },
+    // rollCheck adds weapon-group bonuses and anything aimed at the target, so start from the plain bonus.
+    mod: w.fixed ? w.attack : actor.system.attack[w.kind] + w.attackAdjust,
+    flavor: game.i18n.format(asClub ? "SAGA.Roll.ClubAttack" : (w.hurled ? "SAGA.Roll.ThrownAttack" : "SAGA.Roll.WeaponAttack"),
+      { weapon: w.formLabel ? `${called(item)} (${w.formLabel})` : called(item) })
+      + (w.proficient ? "" : ` \u2013 ${game.i18n.format("SAGA.Roll.notProficient", { group: w.group, penalty: w.proficiency })}`)
+      + w.attackWarnings.map(text => ` \u2013 ${text}`).join(""),
+    targets: w.fixed ? [] : [`attack.${w.kind}`],
+    // An attack something else grants (a Force power): its tags, and no action of its own.
+    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null } : null
+  }).then(made => made);
+}
+
+/* -------------------------------------------- */
+/*  Cover                                       */
+/* -------------------------------------------- */
+
+/** How far an area placed on the map is from the attacker, in squares: to the centre of a burst or an autofire spray. */
+function placedDistance(actor, area) {
+  const from = attackerToken(actor);
+  if ( !area?.centre || !from || !canvas?.ready ) return null;
+  return squaresBetween(middleOf(from), area.centre);
+}
+
+/** The token an actor attacks from: one they have selected, or else their first on the scene. */
+function attackerToken(actor) {
+  const own = actor.getActiveTokens(false, true);
+  return own.find(token => token.object?.controlled) ?? own[0] ?? null;
+}
+
+/**
+ * The cover of each creature the user is targeting, worked out from the scene.
+ * With nobody targeted there is one line for "the target", for the player to set by hand.
+ * @returns {{name: string, level: string, why: string, detected: boolean}[]}
+ */
+const COVER_ORDER = ["none", "cover", "improved", "total"];
+function detectCover(actor, melee) {
+  const from = attackerToken(actor);
+  const targets = [...game.user.targets].map(token => token.document).filter(Boolean);
+  if ( !targets.length ) return [{ name: "", level: "none", why: "", detected: false }];
+  return targets.map(target => {
+    if ( !from || (from.parent !== target.parent) ) return { name: target.name, level: "none", why: "", detected: false };
+    const eye = melee ? null : actor.effects.find(e => e.active && (e.flags?.[ID]?.shotFrom?.scene === target.parent.id))?.flags[ID].shotFrom;
+    const found = eye ? { reasons: [], ...coverFromPoint(eye, target) } : coverForTokens(from, target, { melee });
+    const why = found.reasons.map(reason => reason.startsWith("creature:")
+      ? game.i18n.format("SAGA.Cover.why.creature", { name: reason.slice(9) })
+      : game.i18n.localize(`SAGA.Cover.why.${reason}`));
+    if ( SAGA.options?.proneTotalCover && target.actor?.statuses?.has("prone") && ["cover", "improved"].includes(found.level) ) {
+      return { name: target.name, level: "total", why: [...new Set([...why, game.i18n.localize("SAGA.Cover.why.prone")])].join(", "), detected: true };
+    }
+    // Aboard a vehicle, its crew cover counts when it is better than what the map gives.
+    const riding = coverAboard(target.actor);
+    if ( riding && (COVER_ORDER.indexOf(riding.level) > COVER_ORDER.indexOf(found.level)) ) {
+      return { name: target.name, level: riding.level, why: [...new Set([...why, riding.name])].join(", "), detected: true };
+    }
+    return { name: target.name, level: found.level, why: [...new Set(why)].join(", "), detected: true, soft: !!found.reasons.length && found.reasons.every(reason => reason.startsWith("creature:")) };
+  });
+}
+
+/* -------------------------------------------- */
+/*  Area attacks                                */
+/* -------------------------------------------- */
+
+/** How a weapon is being fired, from its own settings and what the dialog said. */
+function firingOf(item, picked = {}) {
+  const s = item?.system;
+  if ( !s ) return { autofire: false, stun: false };
+  // A weapon that cannot fire single shots is always on autofire; one that only stuns always stuns.
+  if ( picked.setting ) picked = { ...picked, ...modePicked(picked.setting) };
+  const fire = picked.fire ?? (s.autofireOn ? "autofire" : "single");
+  const autofire = !!s.autofire && (!s.single || (fire === "autofire"));
+  const stun = (s.stun === "only") || ((s.stun === "setting") && (("stun" in picked) ? !!picked.stun : !!s.stunOn));
+  return { autofire, stun };
+}
+
+/** The dialog's section for how the weapon is fired: single shot or autofire, stun, and what area it has. */
+function fireFieldset(item, { twoWeapons = null } = {}) {
+  const s = item?.system;
+  if ( !s ) return "";
+  const A = (key, data) => data ? game.i18n.format(`SAGA.Area.${key}`, data) : game.i18n.localize(`SAGA.Area.${key}`);
+  const parts = [];
+  if ( twoWeapons !== null ) parts.push(`<p class="saga-known"><span>${A("twoWeaponsNow", { penalty: twoWeapons || game.i18n.localize("SAGA.Area.noPenalty") })}</span></p>`);
+  // The setting it is on, as the switch on its row has it; another can be picked here, for a swift action.
+  const modes = modeView(item);
+  if ( modes ) parts.push(`<div class="saga-seg">${modes.modes.map(m => `<label data-tooltip="${escape(m.tip)}${m.on ? "" : ` ${escape(A("switchMode"))}`}"><input type="radio" name="setting" value="${m.key}"${m.on ? " checked" : ""}><span><i class="fa-solid ${m.icon}" inert></i> ${escape(m.label)}</span></label>`).join("")}</div>`);
+  // A weapon that only fires on autofire can be braced first, for a lighter penalty.
+  if ( s.autofire && !s.single ) parts.push(`<p class="hint">${A("autofireOnly", { penalty: SAGA.autofirePenalty })}</p>
+    ${s.stock === "folded" ? `<p class="hint">${A("braceFolded")}</p>` : ""}
+    <label class="saga-tick${s.stock === "folded" ? " off" : ""}"><input type="checkbox" name="brace"${s.stock === "folded" ? " disabled" : ""}><span>${A("brace")}<small>${A("braceHint", { penalty: SAGA.bracedPenalty })}</small></span></label>`);
+  // A weapon with two damage types to choose between: one is picked before the attack roll.
+  if ( (s.damageTypeMode === "or") && s.damageType && s.damageTypeAlt ) {
+    parts.push(`<div class="saga-seg">${[s.damageType, s.damageTypeAlt].map((type, i) => `<label><input type="radio" name="damageType" value="${type}"${i ? "" : " checked"}><span>${escape(game.i18n.format("SAGA.DamageTypes.deal", { type: game.i18n.localize(`SAGA.DamageType.${type}`) }))}</span></label>`).join("")}</div>`);
+  }
+  if ( s.stun === "only" ) parts.push(`<p class="hint">${A("stunOnly", { range: s.stunRange })}</p>`);
+  if ( s.area ) parts.push(`<p class="hint">${A(`${s.area}Hint`, { radius: s.areaRadius })}</p>`);
+  return parts.length ? `<fieldset><legend>${A("title")}</legend>${parts.join("")}</fieldset>` : "";
+}
+
+/**
+ * Work out the area of an attack, having the user place it on the map where it has a place to choose.
+ * @returns {Promise<object|null|false>}  null: not an area attack. false: called off.
+ */
+async function chooseArea(actor, item, firing, option = null, { opportunity = false } = {}) {
+  // A pack, a swarm or a squad: a melee attack is an area attack on all within its reach (not an attack of opportunity).
+  if ( !option && !opportunity && item && !item.system.ranged && actor.system.rules?.has("unitMelee") ) return unitReach(actor, item);
+  const area = await placeShot(actor, item, firing, option);
+  const at = area?.centre ?? (area?.primarySpace ? { x: area.primarySpace.x + (area.primarySpace.w / 2), y: area.primarySpace.y + (area.primarySpace.h / 2) } : null);
+  if ( !at || !["burst", "splash"].includes(area.kind) ) return area;
+  // Squares something of the attacker's adds to a burst or a splash, each pointed out.
+  const mods = actor.system.modifiers ?? {}, from = attackerToken(actor), limits = bandsOf(item.system, rangeLimits(item.system, SAGA.weaponRanges));
+  const far = !!(from && limits && canvas?.ready) && (squaresBetween(middleOf(from), at) > limits[0]);
+  const more = (mods.totals?.["area.squares"] ?? 0) + rollModifiers(mods.reminders ?? [], ["area.squares"], item.system.group ?? "", { when: ["area", far ? "beyondPointBlank" : "pointBlank"], weaponNames: [item.name.toLowerCase()] }).bonus;
+  for ( let n = 0; n < more; n++ ) {
+    const one = await placeArea({ kind: "square", radius: 0.5, hint: game.i18n.format("SAGA.Area.pickExtra", { n: more - n }) });
+    if ( !one ) break;
+    (area.also ??= []).push(one);
+  }
+  return area;
+}
+
+/**
+ * The melee area of a pack, a swarm or a squad: those within its reach. A pack or a swarm takes in allies too, all but
+ * allied packs and swarms; a squad picks whom, with its enemies ticked.
+ */
+async function unitReach(actor, item) {
+  const from = attackerToken(actor);
+  if ( !from ) return null;
+  const { reachOf } = await import("./threat.mjs"), { tokensNear } = await import("./cover.mjs");
+  const far = Math.max(1, item.system.reach || 0, reachOf(actor));
+  let near = tokensNear(from, far, { adjacent: far === 1 }).filter(t => t.actor && !t.hidden);
+  const chooses = actor.system.rules?.has("unitMeleeChooses");
+  if ( !chooses ) near = near.filter(t => (t.disposition !== from.disposition) || !t.actor.system.rules?.has("unitMelee"));
+  else if ( near.length ) {
+    const got = await foundry.applications.api.DialogV2.prompt({ window: { title: item.name }, classes: ["saga", "saga-roll-window"], rejectClose: false,
+      content: `<div class="saga-roll-dialog"><p>${escape(game.i18n.localize("SAGA.Template.whomToStrike"))}</p><div class="chips">${near.map(t => `<label class="saga-chip"><input type="checkbox" name="${t.id}"${(t.disposition !== from.disposition) ? " checked" : ""}><span>${escape(t.name)}</span></label>`).join("")}</div></div>`,
+      ok: { label: game.i18n.localize("SAGA.Template.strike"), callback: (event, button) => [...button.form.querySelectorAll("input:checked")].map(i => i.name) } });
+    if ( !got ) return false;
+    near = near.filter(t => got.includes(t.id));
+  }
+  if ( !near.length ) { ui.notifications.info(game.i18n.localize("SAGA.Template.nobodyInReach")); return false; }
+  return { kind: "list", radius: far, centre: null, spaces: near.map(t => spaceOf(t)), primarySpace: spaceOf(from) };
+}
+
+/** The area of a shot itself: see chooseArea. */
+async function placeShot(actor, item, firing, option = null) {
+  const s = item?.system;
+  if ( !s ) return null;
+  // Made over another area by an option of its own: everyone in reach, those targeted, a line, a cone, a single square.
+  if ( option?.shape ) {
+    const from = attackerToken(actor), size = Math.max(1, option.shapeSize || 1), pick = key => game.i18n.localize(`SAGA.Area.pick.${key}`);
+    if ( (option.shape === "reach") && from ) {
+      const { reachOf } = await import("./threat.mjs"), far = Math.max(1, item.system.reach || 0, reachOf(actor)), { tokensNear } = await import("./cover.mjs");
+      const near = tokensNear(from, far, { adjacent: far === 1 }).filter(t => t.actor && (t.disposition !== from.disposition));
+      return { kind: "list", radius: far, centre: null, spaces: near.map(t => spaceOf(t)), primarySpace: spaceOf(from) };
+    }
+    if ( (option.shape === "targets") || (option.shape === "each") ) {
+      const those = [...game.user.targets].slice(0, size).map(t => t.document);
+      if ( !those.length ) { ui.notifications.warn("SAGA.Area.needTarget", { localize: true }); return false; }
+      // ("each": no area at all, only one roll for several creatures: each is hit or missed, and takes all of it or none.)
+      return { kind: "list", radius: 1, centre: null, spaces: those.map(t => spaceOf(t)), primarySpace: spaceOf(those[0]), exact: option.shape === "each" };
+    }
+    if ( option.shape === "line" ) return (await (await import("./ground.mjs")).placeLine({ length: size, token: from, hint: pick("line") })) ?? false;
+    if ( (option.shape === "cone") && from ) return (await placeArea({ kind: "cone", radius: size, token: from, hint: pick("cone") })) ?? false;
+    if ( option.shape === "single" ) return (await placeArea({ kind: "burst", radius: 0.75, token: from, hint: pick("burst") })) ?? false;
+  }
+  // The weapon's own area comes first; otherwise autofire sprays the four squares round a corner.
+  // (A pack, a swarm or a squad: its ranged attacks splash 1 square, or 1 more.)
+  const splashes = !!s.ranged && actor.system.rules?.has("unitSplash");
+  const kind = (s.area === "square") ? "autofire" : (s.area || (firing.autofire ? "autofire" : (splashes ? "splash" : "")));
+  if ( !kind ) return null;
+  const A = key => game.i18n.localize(`SAGA.Area.${key}`);
+  if ( kind === "splash" ) {
+    const primary = [...game.user.targets][0]?.document;
+    if ( !primary ) { ui.notifications.warn("SAGA.Area.needTarget", { localize: true }); return false; }
+    const area = { kind, radius: ((s.area === "splash") ? s.areaRadius : 0) + (splashes ? 1 : 0) + (actor.system.modifiers?.totals?.["area.radius"] ?? 0), primary: primary.uuid, primarySpace: spaceOf(primary) };
+    showArea(area);
+    clearArea(8000);
+    return area;
+  }
+  const token = attackerToken(actor);
+  if ( (kind === "cone") && !token ) { ui.notifications.warn("SAGA.Area.needToken", { localize: true }); return false; }
+  const placed = await placeArea({ kind, radius: kind === "autofire" ? 1 : s.areaRadius + ((kind === "burst") ? (actor.system.modifiers?.totals?.["area.radius"] ?? 0) : 0), token, hint: A(`pick.${kind}`) });
+  return placed ?? false;
+}
+
+/**
+ * Compare an area attack's roll with everyone in the area.
+ * @returns {{html: string, targets: {scene: string, token: string, name: string, share: string}[]}}
+ */
+function resolveArea(actor, area, { total, natural, ignores = {}, types = [] }) {
+  const shedding = key => ignores[key] ?? 0;
+  const from = attackerToken(actor);
+  const primary = area.primary ? fromUuidSync(area.primary) : null;
+  const scene = primary?.parent ?? from?.parent ?? canvas.scene;
+  if ( !scene ) return { html: "", targets: [] };
+  const grid = scene.grid.size;
+  const rows = [];
+  for ( const token of scene.tokens ) {
+    if ( !token.actor || token.hidden || !sameFloor(primary ?? from, token) ) continue;
+    const space = spaceOf(token);
+    let beside = false, cover = { level: "none" };
+    if ( area.kind === "splash" ) {
+      if ( token === primary ) { if ( from ) cover = coverForTokens(from, token); }
+      else if ( inArea(space, area, grid) ) {
+        // Those round the target: half or nothing, with cover judged from the target's middle.
+        beside = true;
+        const p = area.primarySpace;
+        cover = coverFromPoint({ x: p.x + (p.w / 2), y: p.y + (p.h / 2) }, token, [primary]);
+      }
+      else continue;
+    }
+    else {
+      if ( !inArea(space, area, grid) ) continue;
+      // A burst is judged from its centre. Autofire and cones come from the attacker.
+      if ( area.kind === "burst" ) cover = coverFromPoint(area.centre, token);
+      else if ( from && (from !== token) ) cover = coverForTokens(from, token);
+    }
+    // The attacker's -2 or -5 against a concealed creature, set against that creature alone.
+    const hidden = (from && (from !== token) && (from.parent === token.parent)) ? concealmentForTokens(from, token).level : "none";
+    const bared = (shedding("dodge") ? (token.actor.system.dodgeBonus ?? 0) : 0) + (shedding("armor") ? (token.actor.system.defenses?.reflex?.armor ?? 0) : 0);
+    if ( (cover.level !== "none") && shedding("cover") ) cover = { ...cover, level: COVER_LEVELS[Math.max(0, COVER_LEVELS.indexOf(cover.level) - shedding("cover"))] ?? cover.level };
+    const guard = (token.actor === actor) ? 0 : -bared + rollModifiers(token.actor.system.modifiers?.reminders ?? [], ["defense.reflex"], "", { skipPlain: true, when: ["area", ...((area.kind === "autofire") ? ["autofire", "ranged"] : [])], against: [actor.uuid] }).bonus;
+    const sheltered = (cover.level !== "none") && token.actor.system.rules?.has("areaCover");
+    // Friends of whoever made it are spared a share, where something of theirs says so.
+    const friend = !!from && (token !== from) && (token.disposition === from.disposition) && !!(actor.system.modifiers?.totals?.["area.sparesAllies"]);
+    // (Of a kind that misses for nothing, by something of the creature's that works against that damage: half on a hit, none on a miss.)
+    const missNone = !area.exact && (token.actor.system.modifiers?.reminders ?? []).some(x => (x.target === "area.missNone") && (x.value > 0) && (!x.against?.length || x.against.some(t => types.includes(t))));
+    const judged = sheltered ? { hit: false, share: "none", reason: "cover" } : areaOutcome({ total, natural, reflex: (token.actor.system.defenses?.reflex?.total ?? 10) + guard - (SAGA.concealment[hidden] ?? 0), cover: cover.level,
+      evasion: !area.exact && (!!token.actor.system.rules?.has("evasion") || friend), beside, ...(area.exact ? { minimum: 0 } : {}) });
+    const result = area.exact ? { ...judged, share: judged.hit ? "full" : "none", reason: "" } : (missNone && !judged.hit) ? { ...judged, share: "none", reason: "evasion" } : judged;
+    rows.push({ token, cover: cover.level, hidden, ...result });
+  }
+  const A = key => game.i18n.localize(`SAGA.Area.${key}`);
+  const line = r => `<tr><td>${escape(r.token.name)}</td><td class="${r.hit ? "hit" : "miss"}">${A(r.hit ? "hit" : "miss")}</td>
+    <td>${A(`share.${r.share}`)}${r.reason ? ` <small>(${A(`reason.${r.reason}`)})</small>` : ""}${(r.hidden && (r.hidden !== "none")) ? ` <small>(${game.i18n.format(`SAGA.Concealment.card.${r.hidden}`, { penalty: SAGA.concealment[r.hidden] })})</small>` : ""}</td></tr>`;
+  const html = `<p class="saga-banner">${A(`card.${area.kind}`)}</p>`
+    + (rows.length ? `<table class="saga-area">${rows.map(line).join("")}</table>` : `<p class="saga-roll-notes">${A("nobody")}</p>`);
+  return { html, targets: rows.map(r => ({ scene: scene.id, token: r.token.id, name: r.token.name, share: r.share, cover: r.cover })) };
+}
+
+/* -------------------------------------------- */
+/*  Range                                       */
+/* -------------------------------------------- */
+
+/** The distance between two points of the scene, in squares, counted the way the scene counts. */
+function squaresBetween(a, b) {
+  const measured = canvas.grid.measurePath([a, b]).distance;
+  return Math.round(measured / (canvas.scene.grid.distance || 1));
+}
+
+const middleOf = token => { const sp = spaceOf(token); return { x: sp.x + (sp.w / 2), y: sp.y + (sp.h / 2) }; };
+
+/**
+ * What the weapon's range does to this attack. With a target and the attacker's token on the scene the
+ * distance is measured; without, the player says which band it is.
+ * @returns {{limits: number[], distance: number|null, band: string}|null}  null: the weapon has no range to check
+ */
+function detectRange(actor, item, thrown = false) {
+  const s = item?.system;
+  if ( !(s?.ranged || thrown) || (s.area === "cone") ) return null;
+  const limits = bandsOf(s, rangeLimits(s, SAGA.weaponRanges));
+  if ( !limits ) return null;
+  const from = attackerToken(actor);
+  const target = [...game.user.targets][0]?.document;
+  const distance = (from && target && canvas?.ready && (from.parent === target.parent)) ? squaresBetween(middleOf(from), middleOf(target)) : null;
+  const band = distance === null ? "pointBlank" : rangeBand(distance, limits, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s), lost: s.rangeBandsLost ?? 0 }).band;
+  return { limits, distance, band };
+}
+
+/**
+ * Whether a melee attack reaches its target: the creature's reach or the weapon's, whichever is longer,
+ * against how many squares away the target's space is.
+ * @returns {{reach: number, away: number|null, adjacent: boolean}}
+ */
+function detectReach(actor, item) {
+  const reach = Math.max(actor.system.reach ?? SAGA.defaultReach, item?.system?.reach ?? 0);
+  const from = attackerToken(actor);
+  const target = [...game.user.targets][0]?.document;
+  if ( !from || !target || (from.parent !== target.parent) ) return { reach, away: null, adjacent: false };
+  const a = spaceOf(from), b = spaceOf(target), grid = from.parent.grid.size;
+  // Squares between the two spaces, plus one: next to each other is 1 square away.
+  const gap = Math.max(0, a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h));
+  const away = Math.round(gap / grid) + 1;
+  return { reach, away, adjacent: away <= 1 };
+}
+
+/** The dialog's reach section, for a melee attack. */
+function reachFieldset(melee) {
+  const R = (key, data) => data ? game.i18n.format(`SAGA.Range.${key}`, data) : game.i18n.localize(`SAGA.Range.${key}`);
+  if ( melee.away === null ) return "";
+  const line = melee.away === null ? R("reachUnmeasured", melee) : R(melee.away <= melee.reach ? "reachIn" : "reachOut", melee);
+  return `<fieldset><legend>${R("reachTitle")}</legend><p class="hint${(melee.away !== null) && (melee.away > melee.reach) ? " warn" : ""}">${escape(line)}</p></fieldset>`;
+}
+
+/** The circumstances of an attack that switch modifiers on by themselves: see SAGA.modifierWhen. */
+function circumstances({ ranged, band, melee, range, cover = [], aim = false, firing = {}, area = null, twoWeapons = false, props = [], situation = null, said = null }) {
+  const when = [...props];
+  // What is known of the target, and what the dialog said (or, with no dialog, what was detected).
+  if ( situation ) {
+    when.push(...situation.fixed);
+    const yes = key => said ? !!said[`sit.${key}`] : false;
+    // Asked only when there is no target on the map to read them from.
+    const asked = !!said;
+    if ( asked ? yes("flanking") : situation.flanking ) when.push("flanking");
+    if ( asked ? yes("targetFlatFooted") : situation.flatFooted ) when.push("targetFlatFooted");
+    if ( asked ? yes("targetProne") : situation.prone ) when.push("targetProne");
+    if ( said ? yes("targetUnaware") : situation.unaware ) when.push("targetUnaware");
+    if ( ranged && (asked ? yes("intoMelee") : situation.intoMelee) ) when.push("intoMelee");
+    if ( said ? yes("noAllyCloser") : situation.closest ) when.push("noAllyCloser");
+    if ( situation.motion && (said ? yes("targetNotMoved") : situation.unmoved) ) when.push("targetNotMoved");
+    const hidden = said ? (CONCEALMENT_LEVELS.includes(said.conceal) ? said.conceal : "none") : situation.conceal.level;
+    if ( hidden === "concealment" ) when.push("targetConcealed");
+    if ( hidden === "total" ) when.push("targetTotalConcealment");
+    for ( const key of ["charge", "fullAttack", "opportunity", "grapple", "disarm", "aidAlly", "hinder", "coupDeGrace"] ) if ( yes(key) ) when.push(key);
+  }
+  if ( aim ) when.push("aim");
+  if ( firing.autofire ) when.push("autofire");
+  if ( firing.stun ) when.push("stun");
+  if ( area ) when.push("area");
+  if ( twoWeapons ) when.push("twoWeapons");
+  // Cover that counts: aiming ignores it.
+  if ( !aim && cover.some(c => ["cover", "improved"].includes(c.level)) ) when.push("cover");
+  if ( ranged && band ) when.push(band === "pointBlank" ? "pointBlank" : "beyondPointBlank");
+  if ( ranged && ["pointBlank", "short"].includes(band) ) when.push("shortOrCloser");
+  // Next to the attacker: measured for a melee attack, or a ranged one at a distance of 1 square.
+  if ( melee?.adjacent || (ranged && (range?.distance !== null) && (range?.distance !== undefined) && (range.distance <= 1)) ) when.push("adjacent");
+  return when;
+}
+
+/** The dialog's range section. */
+function rangeFieldset(range, item) {
+  if ( !range ) return "";
+  const R = (key, data) => data ? game.i18n.format(`SAGA.Range.${key}`, data) : game.i18n.localize(`SAGA.Range.${key}`);
+  const s = item.system;
+  const bands = [...SAGA.rangeBands, "beyond"];
+  const label = (band, i) => band === "beyond" ? R("band.beyond")
+    : (s.arc && (band === "pointBlank")) ? `${R("band.pointBlank")} (0-${range.limits[0]}): ${R("arcNoFire")}`
+    : `${R(`band.${band}`)} (${i ? range.limits[i - 1] + 1 : 0}-${range.limits[i]}): ${bandPenalty(band, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s) }).penalty || R("noPenalty")}`;
+  return `<fieldset><legend>${R("title")}</legend>
+    <div class="cover-line"><span class="who">${range.distance === null ? R("unmeasured") : R("measured", { distance: range.distance })}</span>
+      <select name="band">${bands.map((band, i) => `<option value="${band}"${band === range.band ? " selected" : ""}>${escape(label(band, i))}</option>`).join("")}</select>
+      ${s.accuracy ? `<small>${R(`accuracy.${s.accuracy}`)}</small>` : ""}
+    </div></fieldset>`;
+}
+
+/**
+ * The range adjustment of an attack as rollCheck takes it: a fixed penalty with its label, or a note.
+ * @param {object} range     From detectRange
+ * @param {string} band      The band chosen in the dialog
+ * @param {object} o         { item, stun, distance } - distance replaces the measured one (an area placed on the map)
+ */
+function rangeChoice(range, band, { item, stun, distance = null }) {
+  if ( !range ) return { fixed: [], notes: [], band: "" };
+  const s = item.system;
+  const R = (key, data) => data ? game.i18n.format(`SAGA.Range.${key}`, data) : game.i18n.localize(`SAGA.Range.${key}`);
+  const measured = distance ?? range.distance;
+  // On stun a weapon reaches a set distance and takes no range penalty.
+  if ( stun ) {
+    return { fixed: [], band: "pointBlank", notes: ((measured !== null) && (measured > s.stunRange)) ? [R("beyondStun", { range: s.stunRange, distance: measured })] : [] };
+  }
+  // A distance measured after the dialog (an area placed on the map) decides the band.
+  const result = (distance !== null) ? rangeBand(distance, range.limits, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s), lost: s.rangeBandsLost ?? 0 })
+    : bandPenalty(band || range.band, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s) });
+  const where = measured === null ? R(`band.${result.band}`) : R("at", { band: R(`band.${result.band}`), distance: measured });
+  if ( s.arc && (result.band === "pointBlank") ) return { fixed: [], band: result.band, notes: [R("tooClose", { where })] };
+  if ( result.band === "beyond" ) return { fixed: [], band: result.band, notes: [R("outOfRange", { where })] };
+  return { fixed: result.penalty ? [{ value: result.penalty, label: where }] : [], notes: [], band: result.band };
+}
+
+/**
+ * What can be told about the target of an attack and how it stands to the attacker: the first creature
+ * targeted. Some of it the player may correct in the dialog (see situationFieldset).
+ * @returns {{flanking: boolean, flatFooted: boolean, prone: boolean, fixed: string[]}}
+ */
+function detectSituation(actor, melee) {
+  const from = attackerToken(actor);
+  const target = [...game.user.targets][0]?.document;
+  const them = target?.actor;
+  const fixed = [];
+  let allyCounts = null, closest = false;
+  let conceal = { level: "none", why: "", detected: false };
+  const motion = (actor.system.sensed ?? []).some(sense => sense.kind === "motionVision");
+  let unmoved = false;
+  const combat = game.combat?.started ? game.combat : null;
+  // On the attacker's own turn: whether their token has moved since it began (see onTokenMove).
+  const mine = combat?.combatants.find(c => c.actor === actor);
+  if ( mine && (combat.combatant === mine) ) fixed.push(mine.getFlag(ID, "moved") ? "moved" : "notMoved");
+  if ( combat?.getFlag(ID, "surprise") ) fixed.push("surpriseRound");
+  if ( them ) {
+    const ts = them.system, sizes = Object.keys(SAGA.sizes);
+    fixed.push(...recentCircumstances(actor, them));
+    if ( ts.condition > 0 ) fixed.push("targetConditionDown");
+    if ( ts.hp && (ts.hp.value < ts.hp.max) ) fixed.push("targetHurt");
+    if ( ts.hp && (ts.hp.value <= ts.hp.max / 2) ) fixed.push("targetHalfHp");
+    if ( ts.darkSide > 0 ) fixed.push("targetDarkSide");
+    fixed.push(...classKeys(them));
+    if ( them.statuses?.has("grabbed") || them.statuses?.has("grappled") ) fixed.push("targetGrappled");
+    const theirs = sizes.indexOf(ts.size), own = sizes.indexOf(actor.system.size);
+    if ( (theirs >= 0) && (own >= 0) && (theirs !== own) ) fixed.push(theirs > own ? "targetLarger" : "targetSmaller");
+    if ( (theirs >= 0) && (theirs >= sizes.indexOf("huge")) ) fixed.push("targetHuge");
+    if ( them.system.noConstitution || them.system.hasDroidSystems ) fixed.push("targetDroid");
+    if ( them.type === "vehicle" ) fixed.push("targetVehicle");
+    if ( them.system.rules?.has("forceSensitivity") ) fixed.push("targetForce");
+    if ( them.system.helpless || them.statuses?.has("unconscious") ) fixed.push("targetHelpless");
+    // The first attack on it this round.
+    const round = combat ? `${combat.id}.${combat.round}` : "";
+    if ( !round || !game.messages.contents.slice(-60).some(m => { const r = m.flags?.[ID]?.roll; return r && (r.round === round) && (r.actor === actor.uuid) && (r.verdict?.target === them.uuid); }) ) fixed.push("firstOnTarget");
+    // It has not yet had a turn in this combat: the first round, with its turn still to come.
+    const place = combat ? combat.turns.findIndex(c => c.actor === them) : -1;
+    if ( combat && (place >= 0) && !combat.turns[place].getFlag(ID, "acted") ) fixed.push("targetNotActed");
+    // It has made no attack in this combat (see markAttacked).
+    if ( combat && (place >= 0) && !combat.turns[place].getFlag(ID, "attacked") ) fixed.push("targetNotAttacked");
+    // An attacker that sees only movement: whether the target has moved in the last round (see onTokenMove).
+    if ( motion && combat && (place >= 0) ) unmoved = stoodStill(combat.turns[place].getFlag(ID, "movedRound") ?? null, combat.round);
+  }
+  if ( from ) {
+    const allies = alliesNear(from, target ?? null);
+    allyCounts = allies.counts;
+    // Followers with a ranged weapon in hand who can see the target: what some of their leader's actions are worth.
+    allyCounts.targetDamagedByAlly = them ? (recentCircumstances(actor, them).helpers ?? 0) : 0;
+    allyCounts.followerArmed = target ? armedInSight(followersOf(actor), target).length : 0;
+    if ( allyCounts.followerArmed ) fixed.push("followerArmed");
+    closest = !!target && (allies.closer === 0);
+    // Concealment is between two creatures: what the target has from the attacker, and the other way round.
+    if ( target && (target.parent === from.parent) ) {
+      const found = concealmentForTokens(from, target, { melee });
+      conceal = { level: found.level, why: found.why.join(", "), detected: true };
+      if ( concealmentForTokens(target, from, { melee }).level !== "none" ) fixed.push("concealedFromTarget");
+    }
+    if ( target && (target.parent === from.parent) && besideWall(actor, from) && coverForTokens(target, from).reasons.some(x => !x.startsWith("creature:")) ) fixed.push("meCovered");
+    if ( allies.nearAttacker ) fixed.push("allyAdjacent");
+    if ( allies.nearTarget ) fixed.push("allyNearTarget");
+  }
+  return {
+    flanking: !!((melee || (from && target && flanksFromAfar(from, target))) && from && target && !target.actor?.system.rules?.has("noFlank") && flankedBy(from, target)),
+    flatFooted: !!(them?.statuses?.has("flatFooted") || them?.system.helpless || flatFootedTo(them, actor)),
+    prone: !!them?.statuses?.has("prone"),
+    // A target on the map: its state and where the allies stand are read, not asked.
+    targeted: !!them && !!from,
+    intoMelee: !melee && fixed.includes("allyNearTarget"),
+    // It cannot know the attacker is there: the attacker's token is hidden, or the attacker is invisible.
+    // Or it was caught unaware when the fight began, and this is still the surprise round.
+    unaware: !!(from?.hidden || actor.statuses?.has("invisible") || (them && unawareNow(combat, them))),
+    conceal,
+    motion, unmoved,
+    allies: allyCounts,
+    // No ally stands nearer the target than the attacker.
+    closest,
+    fixed
+  };
+}
+
+/** Help with an attack came off: a friend is better against that creature on their next attack, or that creature worse on its own. */
+async function helpAttack(actor, how, at) {
+  const amount = 2 + (actor.system.modifiers?.totals?.["aid.given"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["aid.given"], "", { tags: ["attack"] }).bonus;
+  const { pickTarget } = await import("./effects.mjs"), name = game.i18n.localize(`SAGA.Situation.short.${how}`);
+  if ( (how === "hinder") && at?.actor ) { const last = game.messages.contents.toReversed().find(m => (m.flags?.[ID]?.roll?.actor === actor.uuid) && (m.flags[ID].roll.verdict?.kind === "help")), t = last?.flags[ID].roll.total ?? 0;
+    import("./triggers.mjs").then(T => T.tell(actor, at.actor, ["useSuccess"], { tags: ["hinder", ...((t >= (at.actor.system.defenses?.will?.total ?? Infinity)) ? ["hinder-will"] : [])], total: t })); }
+  const whom = (how === "hinder") ? at : await pickTarget(actor, game.i18n.localize("SAGA.Situation.helpWhom"));
+  if ( !whom?.actor ) return;
+  const doc = whom.document ?? whom, mod = { target: "attack.all", value: (how === "hinder") ? -amount : amount, formula: "", type: "", condition: "", group: "", useSkill: "" };
+  await relay("applyEffects", { keep: true, tempHp: null, targets: [{ scene: doc.parent.id, token: doc.id, steps: 0,
+    data: { name, img: "icons/svg/sword.svg", origin: actor.uuid, description: "", flags: { [ID]: { fromActor: actor.uuid, rules: [], endsOn: "attack", modifiers: [(how === "aidAlly" && at) ? { ...mod, versus: at.actor.uuid } : mod, ...(((how === "aidAlly") && ((actor.system.modifiers?.totals?.["aid.barrage"] ?? 0) > 0)) ? [{ target: "damage.all", value: 0, marginDice: 1, formula: "", type: "", condition: "", group: "", useSkill: "" }] : [])] } } } }] });
+}
+
+/** The dialog's section for what kind of attack this is and how the target stands. Each line is a circumstance modifiers can be tied to. */
+function situationFieldset(situation, kind, used = null, bare = false) {
+  const rel = key => !used || used.has(key);
+  const T = key => game.i18n.localize(`SAGA.Situation.${key}`);
+  // What only the player can say (a charge, a full attack) is a button pressed in or not.
+  const pill = name => `<label class="saga-pill" data-tooltip="${escape(T(name))}"><input type="checkbox" name="sit.${name}"><span>${escape(T(`short.${name}`))}</span></label>`;
+  const tick = (name, on) => rel(name) ? `<label class="saga-tick"><input type="checkbox" name="sit.${name}"${on ? " checked" : ""}><span>${T(name)}</span></label>` : "";
+  const pills = [...(kind === "melee" ? ["charge"] : []), "fullAttack", "opportunity", ...(kind === "melee" ? ["grapple", "disarm"] : []), ...(SAGA.options?.maiming ? ["maim"] : [])];
+  // What was read off the map is said in a line. It is asked about only where the map cannot tell, and
+  // that is folded away: every answer starts as what was detected.
+  const known = [
+    ...(situation.targeted ? [["flanking", (kind === "melee") && situation.flanking], ["targetFlatFooted", situation.flatFooted], ["targetProne", situation.prone],
+      ["targetHelpless", situation.fixed.includes("targetHelpless")], ["intoMelee", (kind === "ranged") && situation.intoMelee]] : []),
+    ["targetUnaware", situation.unaware], ["noAllyCloser", situation.closest], ["targetNotMoved", situation.motion && situation.unmoved]
+  ].filter(([key, on]) => on && rel(key)).map(([key]) => T(`short.${key}`));
+  if ( situation.conceal.detected && (situation.conceal.level !== "none") ) known.push(`${game.i18n.localize(`SAGA.Concealment.level.${situation.conceal.level}`)}${situation.conceal.why ? ` (${situation.conceal.why})` : ""}`);
+  const line = situation.targeted
+    ? (known.length ? `<p class="saga-known">${known.map(k => `<span>${escape(k)}</span>`).join("")}</p>` : `<p class="hint">${T("nothingSpecial")}</p>`)
+    : `<p class="hint">${T("noTarget")}</p>`;
+  // With a target on the map its own state is read and not asked; without one, it may be said by hand.
+  const byHand = `${kind === "melee" ? tick("flanking", situation.flanking) : ""}${tick("targetFlatFooted", situation.flatFooted)}${tick("targetProne", situation.prone)}${kind === "ranged" ? tick("intoMelee", situation.intoMelee) : ""}`;
+  return `${bare ? `<div class="group"><h4>${T("title")}</h4>` : `<fieldset class="saga-sit"><legend>${T("title")}</legend>`}
+    ${bare ? "" : `<div class="saga-pills">${pills.map(pill).join("")}</div>`}
+    ${line}
+    <details class="saga-byhand"><summary>${T(situation.targeted ? "adjust" : "byHand")}</summary>
+      ${byHand}${tick("targetUnaware", situation.unaware)}${tick("noAllyCloser", situation.closest)}${situation.motion ? tick("targetNotMoved", situation.unmoved) : ""}
+      <div class="cover-line"><span class="who">${T("concealment")}</span>
+        <select name="conceal">${CONCEALMENT_LEVELS.map(level => `<option value="${level}"${level === situation.conceal.level ? " selected" : ""}>${game.i18n.localize(`SAGA.Concealment.level.${level}`)}</option>`).join("")}</select></div>
+    </details>
+  ${bare ? "</div>" : "</fieldset>"}`;
+}
+
+/**
+ * For a Perception check: the concealment of the creature the user is targeting, from the one checking.
+ * @returns {{level: string, why: string, detected: boolean}|null}  null when the check is not Perception
+ */
+function detectNotice(actor, targets) {
+  if ( !targets.includes("skill.perception") ) return null;
+  const from = attackerToken(actor), target = [...game.user.targets][0]?.document;
+  if ( !from || !target || (from.parent !== target.parent) ) return { level: "none", why: "", detected: false };
+  const found = concealmentForTokens(from, target);
+  // Senses other than sight: smell and warmth make nothing of concealment up close, and tremors need no check.
+  const sense = noticeWith({ senses: actor.system.sensed ?? [], level: found.level, distance: found.distance, grounded: onGround(target) });
+  if ( !sense.by && (found.level !== "none") && actor.system.rules?.has("perceiveConcealed") ) {
+    return { level: "none", detected: true, why: game.i18n.localize("SAGA.Sense.noticeRule") };
+  }
+  if ( !sense.by && (found.level !== "none") && (found.distance <= (actor.system.modifiers?.totals?.["notice.within"] ?? 0)) ) return { level: "none", detected: true, why: game.i18n.localize("SAGA.Sense.noticeRule") };
+  if ( sense.by ) {
+    return { level: sense.level, detected: true, auto: sense.auto,
+      why: game.i18n.format(`SAGA.Sense.${sense.auto ? "noticeAuto" : "noticeBy"}`, { sense: game.i18n.localize(`SAGA.Sense.${sense.by}`), distance: found.distance }) };
+  }
+  return { level: found.level, why: found.why.join(", "), detected: true };
+}
+
+/** The dialog's section for it. */
+function noticeFieldset(notice) {
+  const L = key => game.i18n.localize(`SAGA.Concealment.${key}`);
+  return `<fieldset><legend>${L("noticeTitle")}</legend><div class="cover-line"><span class="who">${game.i18n.localize("SAGA.Situation.concealment")}</span>
+      <select name="notice">${CONCEALMENT_LEVELS.map(level => `<option value="${level}"${level === notice.level ? " selected" : ""}>${L(`level.${level}`)}${SAGA.concealmentNotice[level] ? ` (${SAGA.concealmentNotice[level]})` : ""}</option>`).join("")}</select>
+      <small>${escape(notice.detected ? (notice.why || L("detectedNone")) : game.i18n.localize("SAGA.Cover.notDetected"))}</small>
+    </div></fieldset>`;
+}
+
+/** What it costs the check, as rollCheck takes fixed adjustments. */
+function noticeFixed(level, why) {
+  const penalty = SAGA.concealmentNotice[level];
+  return penalty ? [{ value: penalty, label: game.i18n.localize(`SAGA.Concealment.notice.${level}`) + (why ? ` (${why})` : "") }] : [];
+}
+
+/** The skill a check is of, from what it counts as: "skill.useTheForce" -> "useTheForce". */
+const skillOf = targets => (targets.find(t => t.startsWith("skill.") && !["skill.all"].includes(t)) ?? "").slice(6);
+
+/**
+ * The dialog's section for a skill used on a creature: which of its defenses the check is set against,
+ * and the kinds of effect this is, which its defenses may be better or worse against.
+ */
+function versusFieldset(targets, forUse = null) {
+  if ( game.user.targets.size !== 1 ) return "";
+  const skill = skillOf(targets);
+  if ( !skill ) return "";
+  const V = key => game.i18n.localize(`SAGA.Versus.${key}`);
+  // A use of the skill says which defense it is set against; a plain check has the skill's usual one.
+  const usual = (forUse !== null && forUse !== undefined) ? (forUse || "") : (SAGA.skillVersus[skill] ?? "");
+  const defenses = ["", "reflex", "fortitude", "will"];
+  return `<fieldset><legend>${escape(game.i18n.format("SAGA.Versus.title", { name: [...game.user.targets][0].name }))}</legend>
+    <div class="cover-line"><span class="who">${V("defense")}</span>
+      <select name="versus">${defenses.map(key => `<option value="${key}"${key === usual ? " selected" : ""}>${key ? game.i18n.localize(`SAGA.Defense.${key}`) : V("none")}</option>`).join("")}</select></div>
+    <details><summary>${V("kinds")}</summary><div class="saga-kinds">${SAGA.effectKinds.map(kind => `<label class="saga-tick"><input type="checkbox" name="kind.${kind}"${kind === skill ? " checked" : ""}><span>${game.i18n.localize(`SAGA.EffectKind.${kind}`)}</span></label>`).join("")}</div></details>
+  </fieldset>`;
+}
+
+/** The dialog's cover section: one line per target, and the choice to aim. */
+function coverFieldset(covers, kind, bare = false) {
+  const C = key => game.i18n.localize(`SAGA.Cover.${key}`);
+  // Cover read off the map is said in a line; the choice itself is folded away, set to what was read.
+  const said = covers.filter(c => c.detected).map(c => `<span>${escape(c.name || C("theTarget"))}: ${escape(c.level === "none" ? C("saidNone") : `${C(`option.${c.level}`)}${c.why ? ` (${c.why})` : ""}`)}</span>`);
+  const rows = covers.map((c, i) => `<div class="cover-line">
+      <span class="who">${escape(c.name || C("theTarget"))}</span>
+      <select name="cover.${i}">${COVER_LEVELS.map(level => `<option value="${level}"${level === c.level ? " selected" : ""}>${C(`option.${level}`)}</option>`).join("")}</select>
+    </div>`).join("");
+  const aim = ((kind === "ranged") && !bare) ? `<div class="saga-pills"><label class="saga-pill" data-tooltip="${escape(C("aimHint"))}"><input type="checkbox" name="aim"><span>${C("aim")}</span></label></div>` : "";
+  if ( !rows && !aim ) return "";
+  return `${bare ? `<div class="group"><h4>${C("title")}</h4>` : `<fieldset class="cover saga-sit"><legend>${C("title")}</legend>`}
+    ${aim}${said.length ? `<p class="saga-known">${said.join("")}</p>` : ""}
+    ${rows ? `<details class="saga-byhand"><summary>${C(said.length ? "adjust" : "byHand")}</summary>${rows}</details>` : ""}
+  ${bare ? "</div>" : "</fieldset>"}`;
+}
+
+/** Roll a weapon's damage. A critical hit doubles it. */
+export async function rollWeaponDamage(actor, item, { crit = false, asClub = false, aimed = false, area = null, stun = false, second = false, damageType = "", thrown = false, when = [], sources = [], distance = null, allies = null, maim = false, carried = [], into = null, tags = [], fixed = null } = {}) {
+  const context = { ...rollContext(actor), tags, when: [...(aimed ? ["aim"] : []), ...when], sources: new Set(sources), riders: new Set(sources), distance, allies };
+  // An option chosen in place of what other items add to the damage: their lines are left out of it.
+  const reminders0 = actor.system.modifiers.reminders, instead = new Set(reminders0.filter(r => sources.includes(r.source) && r.insteadOf?.length).flatMap(r => r.insteadOf.map(n => String(n).trim().toLowerCase())));
+  if ( instead.size ) actor.system.modifiers = { ...actor.system.modifiers, reminders: reminders0.filter(r => !(instead.has(String(r.source).trim().toLowerCase()) && String(r.target).startsWith("damage."))) };
+  try {
+  const w = weaponNumbers(actor, item, context, { asClub, thrown });
+  // What the attack used up (a power that readied this one strike) still counts for its damage.
+  if ( carried.length ) {
+    const col = collectModifiers(carried.map(c => ({ name: c.name, system: { modifiers: c.modifiers } })));
+    const more = rollModifiers(col.reminders, [`damage.${w.damageKind}`], w.group, { ...context, when: [...new Set([...context.when, ...w.props])], weaponNames: w.names });
+    w.damage += (col.totals[`damage.${w.damageKind}`] ?? 0) + more.bonus;
+    w.damageDice += more.dice;
+    w.damageExtra = [...(w.damageExtra ?? []), ...more.extra];
+    w.damageNotes = [...w.damageNotes, ...carried.map(c => c.name)];
+  }
+  // Each who helped with it so is worth a die for every 3 it beat its target by, up to their number and to 5.
+  const helped = carried.reduce((n, c) => n + c.modifiers.reduce((s, m) => s + (m.marginDice ?? 0), 0), 0), onCard = into?.flags?.[ID]?.roll;
+  if ( helped && (onCard?.verdict?.kind === "attack") ) w.damageDice += Math.max(0, Math.min(5, helped, Math.floor((onCard.total - onCard.verdict.defense) / 3)));
+  // Against a target an enemy craft's tactic lays open, and for one whose own side's craft lets it ignore a vehicle's armor.
+  const only = (game.user.targets.size === 1) ? [...game.user.targets][0].actor : null;
+  if ( only ) {
+    const exposed = againstMe(only, actor, [...context.when, ...w.props, ...(only.system.hasDroidSystems ? ["targetDroid"] : [])]);
+    w.damage += exposed.damage; w.damageDice += exposed.dice;
+    if ( (only.type === "vehicle") && under(actor, "ignoresReduction") ) w.ignoreDR = true;
+  }
+  // A primed shot: its extra dice, this once.
+  if ( item?.getFlag?.(ID, "primedShot") ) { w.damageDice += item.system.primeDice || 1; w.damageNotes = [...w.damageNotes, game.i18n.localize("SAGA.Item.PrimedShot")]; if ( item.isOwner ) await item.unsetFlag(ID, "primedShot"); }
+  // "The other weapon's damage": the base dice of the other weapon of its kind in hand.
+  if ( (w.damageExtra ?? []).includes("@otherWeapon") ) {
+    const other = (actor.itemTypes.weapon ?? []).find(o => (o.id !== item.id) && (o.system.carry === "held") && !o.system.ranged && (!!o.system.lightsaber === !!item.system.lightsaber));
+    w.damageExtra = w.damageExtra.map(part => (part === "@otherWeapon") ? (other?.system.damage ?? "") : part).filter(Boolean);
+  }
+  if ( !foundry.dice.Roll.validate((stun && item.system.stunDamage) ? item.system.stunDamage : w.formula) ) {
+    return ui.notifications.warn(game.i18n.format("SAGA.Roll.NoDamage", { weapon: item.name }));
+  }
+  // What else of the wielder's bears on this damage: what it ignores, what multiplies it.
+  const bare = { ...context, when: [...new Set([...context.when, ...w.props, ...([...(game.user.targets ?? [])].some(t => t.actor?.type === "vehicle") ? ["targetVehicle"] : [])])], weaponNames: w.names };
+  const lent = carried.length ? collectModifiers(carried.map(c => ({ name: c.name, system: { modifiers: c.modifiers } }))) : null;
+  const less = key => (actor.system.modifiers.totals?.[key] ?? 0) + rollModifiers(actor.system.modifiers.reminders, [key], w.group, bare).bonus
+    + (lent ? (lent.totals[key] ?? 0) + rollModifiers(lent.reminders, [key], w.group, bare).bonus : 0);
+  // On stun the weapon deals its stun damage, which is its normal damage unless it has one of its own.
+  const dice = addDice((stun && item.system.stunDamage) ? item.system.stunDamage : ((second && item.system.damage2) ? item.system.damage2 : w.formula), w.damageDice);
+  // The damage types this hit deals, for damage reduction that some types get past.
+  const sy = item.system;
+  const types = asClub ? ["bludgeoning"] : stun ? ["stun"] : [
+    ...((sy.damageTypeMode === "or") ? [damageType || sy.damageType] : [sy.damageType, ...(sy.damageTypeMode === "and" ? [sy.damageTypeAlt] : [])]),
+    ...(sy.ion ? ["ion"] : []),
+    // (What the weapon is tagged as: damage reduction against blasters alone goes by it.)
+    ...[...(sy.tags ?? [])].map(tag => `tag:${String(tag).trim().toLowerCase()}`)].filter(Boolean);
+  const kind = (stun || less("damage.stun")) ? "stun" : (item.system.ion ? "ion" : "");
+  if ( (kind === "stun") && !stun ) types.splice(0, types.length, "stun");
+  const more = (w.damageExtra ?? []).filter(part => foundry.dice.Roll.validate(part)).map(part => ` + ${part}`).join("");
+  // What a Force Point added to the attack goes on its damage too, where something says so.
+  const fromForce = (into?.flags?.[ID]?.roll?.forceBonus ?? 0) * less("force.toDamage");
+  if ( fromForce ) w.damageNotes = [...w.damageNotes, game.i18n.format("SAGA.Damage.forceToo", { bonus: fromForce })];
+  // (Damage of an amount the attack was granted with: that, and nothing rolled.)
+  const formula = (fixed !== null) ? String(Math.max(0, fixed)) : crit ? `(${dice} + @bonus${more}) * ${2 + less("crit.times")}${fromForce ? ` + ${fromForce}` : ""}` : `${dice} + @bonus${more}${fromForce ? ` + ${fromForce}` : ""}`;
+  const most = less("damage.max") > 0;
+  const roll = await new foundry.dice.Roll(formula, { bonus: w.damage }).evaluate(most ? { maximize: true } : {});
+  if ( most ) w.damageNotes = [...w.damageNotes, game.i18n.localize("SAGA.Damage.atMost")];
+  // What multiplies the whole of it.
+  const times = less("damage.times") || 1;
+  const dealt = Math.max(1, Math.floor((maim ? Math.floor(roll.total / 2) : roll.total) * times));
+  const onCrit = crit
+    ? rollModifiers(actor.system.modifiers.reminders, [`damage.${w.damageKind}`], w.group, { ...context, triggers: ["crit"] }).triggered : [];
+  await endSpentEffects(actor, "damage", context.marks ?? []);
+  const targets = [...game.user.targets].filter(token => token.actor);
+  const names = targets.map(token => escape(token.name)).join(", ");
+  // After an area attack: what each creature in the area takes, by the share the attack roll gave it.
+  // (Two dice more for whatever in it is a pack, a swarm or a squad.)
+  const tough = (area ?? []).filter(t => (t.share !== "none") && game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.system.rules?.has("areaHurtsMore"));
+  const twoMore = tough.length ? (await new foundry.dice.Roll(`2${/d\d+/.exec(w.formula)?.[0] ?? "d6"}`).evaluate()).total : 0;
+  const shares = (area ?? []).map(t => ({ ...t, amount: shareOf(dealt + (tough.includes(t) ? twoMore : 0), t.share), ...(tough.includes(t) ? { label: `${game.i18n.localize(`SAGA.Area.share.${t.share}`)}, ${game.i18n.format("SAGA.Template.twoMore", { n: twoMore })}` } : {}) }));
+  const title = game.i18n.format(crit ? "SAGA.Roll.WeaponCritDamage" : "SAGA.Roll.WeaponDamage", { weapon: asClub ? game.i18n.format("SAGA.Roll.asClub", { weapon: called(item) }) : called(item) });
+  // What the card says of the damage, and what the buttons that apply it need.
+  const damageRoll = { total: dealt, formula: roll.formula, crit, second, types, kind,
+    notes: [...(w.ignoreDR ? [game.i18n.localize("SAGA.Damage.ignoresDR")] : []), ...(kind ? [game.i18n.localize(`SAGA.Damage.kind.${kind}`)] : []), ...onCrit, ...w.damageNotes,
+      ...(maim ? [game.i18n.format("SAGA.Damage.maimHalf", { dealt })] : (times !== 1) ? [game.i18n.format("SAGA.Damage.times", { times })] : ((dealt !== roll.total) ? [game.i18n.localize("SAGA.Damage.atLeastOne")] : []))] };
+  // So many dice more once stun damage has been halved.
+  const afterDice = (kind === "stun") ? less("damage.afterStun") : 0, after = afterDice ? (await new foundry.dice.Roll(`${afterDice}${/d\d+/.exec(w.formula)?.[0] ?? "d6"}`).evaluate()).total : 0;
+  if ( after ) damageRoll.notes.push(game.i18n.format("SAGA.Damage.afterHalf", { n: after }));
+  // A die of it may be rolled again; it may be added to an ally's hit; the target's threshold may count as half.
+  const offered = rollOptions(actor.system.modifiers.reminders, [`damage.${w.damageKind}`], w.group, { when: bare.when, weaponNames: w.names, tags, marks: context.marks ?? [] }).dieRerolls
+    .filter(o => !optionSpent(actor, o) && ((o.kind !== "rerollLowest") || ((roll.dice ?? []).reduce((n, d) => n + (d.results?.length ?? 0), 0) >= 2)));
+  const damage = { total: dealt, after, lessDR: less("ignore.dr"), lessThreshold: less("ignore.threshold"), ignoreDR: w.ignoreDR, kind, types, area: shares, actor: actor.uuid, when: context.when, maim,
+    halfThreshold: less("threshold.half") > 0, joins: less("damage.joins") > 0, dieRerolls: (fixed !== null) ? [] : offered, perDie: (crit ? 2 + less("crit.times") : 1) * times,
+    targets: targets.map(token => ({ scene: token.document.parent.id, token: token.id })) };
+  // What gives up its bonus for this damage roll is switched off now.
+  for ( const r of actor.system.modifiers.reminders.filter(x => x.switchesOff && sources.includes(x.source)) ) { const own = actor.items.get(r.item); if ( own?.system.active ) await own.update({ "system.active": false }); }
+  // Rolled from an attack's card: it goes into that card.
+  if ( into?.canUserModify(game.user, "update") ) {
+    foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
+    // The creatures the attack was made against are the ones the damage is for, whoever is targeted now.
+    const aimed = into.flags[ID]?.roll?.verdict?.target ? canvas.tokens?.placeables.find(t => t.actor?.uuid === into.flags[ID].roll.verdict.target) : null;
+    if ( aimed && !shares.length ) damage.targets = [{ scene: aimed.document.parent.id, token: aimed.id }];
+    return into.update({ rolls: [...into.rolls.map(x => x.toJSON()), roll.toJSON()], [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage });
+  }
+  return roll.toMessage({
+    speaker: speakerFor(actor),
+    flavor: escape(title),
+    flags: { [ID]: { roll: { actor: actor.uuid, item: item.id, name: title, total: null, natural: 0, verdict: null, damageKinds: [], history: [],
+      card: { title, sub: actor.name, damageOnly: true, lines: [], notes: [], remember: [] }, damageRoll }, damage } }
+  });
+  } finally { if ( instead.size ) actor.system.modifiers = { ...actor.system.modifiers, reminders: reminders0 }; }
+}
+
+/**
+ * A die of a damage roll rolled again (one chosen, or the lowest): the new result stands, and the damage follows it.
+ * @param {ChatMessage} message   The card with the damage on it
+ * @param {number} index          Which of its offers
+ */
+async function rerollDamageDie(message, index) {
+  const f = message.flags[ID], damage = f.damage, o = damage?.dieRerolls?.[index], actor = fromUuidSync(damage?.actor ?? "");
+  if ( !o || damage.dieRerolled || !actor?.isOwner ) return;
+  const roll = message.rolls.at(-1), dice = (roll?.dice ?? []).flatMap(d => (d.results ?? []).filter(x => x.active !== false).map(x => ({ faces: d.faces, result: x.result })));
+  if ( !dice.length ) return;
+  let pick = dice.reduce((low, d) => (d.result < low.result) ? d : low, dice[0]);
+  if ( o.kind === "rerollDie" && (dice.length > 1) ) {
+    const at = await foundry.applications.api.DialogV2.wait({ window: { title: o.source }, rejectClose: false, content: `<p>${escape(game.i18n.localize("SAGA.Damage.whichDie"))}</p>`,
+      buttons: dice.map((d, i) => ({ action: `d${i}`, label: `d${d.faces}: ${d.result}`, callback: () => i })) });
+    if ( (at === null) || (at === undefined) ) return;
+    pick = dice[at];
+  }
+  const again = await new foundry.dice.Roll(`1d${pick.faces}`).evaluate();
+  const delta = (again.total - pick.result) * (damage.perDie ?? 1), total = Math.max(1, (damage.total ?? 0) + delta);
+  await markUsed(actor, [o]);
+  const line = game.i18n.format("SAGA.Damage.dieRerolled", { source: o.source, was: pick.result, now: again.total, total });
+  await message.update({ [`flags.${ID}.damage.total`]: total, [`flags.${ID}.damage.dieRerolled`]: line, [`flags.${ID}.damage.area`]: (damage.area ?? []).map(t => ({ ...t, amount: shareOf(total, t.share) })),
+    ...(f.roll?.damageRoll ? { [`flags.${ID}.roll.damageRoll.total`]: total, [`flags.${ID}.roll.damageRoll.notes`]: [...(f.roll.damageRoll.notes ?? []), line] } : {}) });
+}
+
+/**
+ * This hit's damage added to an ally's earlier one on the same creature, as one hit: the earlier one is taken back, and the two together
+ * are dealt again (damage reduction, shields and the threshold once).
+ */
+async function joinDamage(message) {
+  const damage = message.flags[ID].damage, me = fromUuidSync(damage?.actor ?? ""), t = damage?.targets?.[0];
+  const them = t ? game.scenes.get(t.scene)?.tokens.get(t.token)?.actor : null;
+  if ( !me || !them || damage.joined ) return ui.notifications.warn("SAGA.Damage.nothingToJoin", { localize: true });
+  const side = d => (d?.token ?? d?.getActiveTokens?.(false, true)[0])?.disposition;
+  const earlier = game.messages.contents.slice(-40).reverse().find(m => { const x = m.flags?.[ID]; const from = x?.dealt?.opts?.from ? fromUuidSync(x.dealt.opts.from) : null;
+    return x?.undo && !x.undone && (x.undo.actor === them.uuid) && from && (from !== me) && (side(from) === side(me)); });
+  if ( !earlier ) return ui.notifications.warn("SAGA.Damage.nothingToJoin", { localize: true });
+  const was = earlier.flags[ID].dealt;
+  const { undoDamage } = await import("./damage.mjs");
+  await undoDamage(earlier, { quiet: true });
+  await message.update({ [`flags.${ID}.damage.joined`]: true });
+  await applyDamageTo(them, (was.amount ?? 0) + (damage.total ?? 0), { ...was.opts, types: [...new Set([...(was.opts.types ?? []), ...(damage.types ?? [])])], message: message.id, again: { why: game.i18n.format("SAGA.Damage.joined", { name: me.name }) } });
+}
+
+/** Wire the buttons on roll and damage cards. */
+function onRenderChatMessage(message, html) {
+  const flags = message.flags?.[ID];
+  if ( !flags ) return;
+
+  const rolled = flags.roll;
+  if ( rolled ) {
+    const actorOf = () => {
+      const actor = fromUuidSync(rolled.actor);
+      if ( !actor?.isOwner ) { ui.notifications.warn("SAGA.Roll.notYours", { localize: true }); return null; }
+      return actor;
+    };
+    for ( const button of html.querySelectorAll("[data-saga-damage]") ) {
+      button.addEventListener("click", () => {
+        const actor = actorOf();
+        const item = weaponOf(actor, rolled.item);
+        if ( item ) rollWeaponDamage(actor, item, { fixed: rolled.fixedDamage ?? null, crit: button.dataset.sagaDamage === "crit", asClub: !!rolled.asClub, aimed: !!rolled.aimed, area: rolled.area, stun: !!rolled.stun, tags: rolled.tags ?? [], second: button.dataset.sagaDamage === "second", damageType: rolled.damageType ?? "", thrown: !!rolled.thrown, carried: rolled.carried ?? [], into: message, when: rolled.when ?? [], sources: rolled.sources ?? [], distance: rolled.distance ?? null, allies: rolled.allies ?? null, maim: !!rolled.maim });
+      });
+    }
+    for ( const button of html.querySelectorAll("[data-saga-force]") ) {
+      if ( rolled.forced ) { button.disabled = true; continue; }
+      button.addEventListener("click", () => {
+        const actor = actorOf();
+        if ( actor ) forceOnCard(message, actor);
+      });
+    }
+    for ( const button of html.querySelectorAll("[data-saga-reroll]") ) {
+      if ( rolled.check?.rerolled ) {
+        button.disabled = true;
+        continue;
+      }
+      // A reroll limited to once per encounter or day that has been used since this card was made.
+      const option = rolled.check?.rerolls?.[Number(button.dataset.sagaReroll)];
+      // (One that waits for a Force Point spent on the roll.)
+      if ( option?.needsForce && !rolled.forced ) { button.hidden = true; continue; }
+      const owner = fromUuidSync(rolled.actor);
+      if ( owner && optionSpent(owner, option) ) {
+        button.disabled = true;
+        button.dataset.tooltip = game.i18n.localize(`SAGA.Check.used.${option.span || "encounter"}`);
+        continue;
+      }
+      button.addEventListener("click", () => {
+        const actor = actorOf();
+        if ( actor ) rerollCheck(message, actor, Number(button.dataset.sagaReroll));
+      });
+    }
+    if ( rolled.check?.rerolled ) {
+      const used = document.createElement("p");
+      used.className = "saga-rerolled";
+      used.textContent = game.i18n.format("SAGA.Check.rerolledWith", { source: rolled.check.rerolled });
+      html.querySelector(".saga-card-buttons")?.after(used);
+    }
+    for ( const button of html.querySelectorAll("[data-saga-offer]") ) {
+      button.addEventListener("click", () => {
+        const actor = actorOf();
+        const offer = rolled.offers?.[Number(button.dataset.sagaOffer)];
+        const item = actor?.items.get(offer?.item);
+        if ( item ) useEffect(actor, item, offer.index);
+      });
+    }
+  }
+
+  const damage = flags.damage;
+  // Damage that got through brings on what follows that weapon's damage (a creature's poison).
+  const dealTo = async (actor, amount, o) => {
+    const was = (actor.system.hp?.value ?? 0) + (actor.system.hp?.temp ?? 0);
+    // (A vehicle weapon's shot says more of itself: who fired, from what craft, and what its hit does besides.)
+    const shot = flags.vehicleShot;
+    if ( shot?.negated ) return ui.notifications.info("SAGA.Vehicle.fire.negated", { localize: true });
+    await applyDamageTo(actor, amount, { afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, ...o, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item } : null,
+      ...(shot ? { attackers: [shot.vehicle], extraStep: shot.extraStep ?? 0, ignoreShield: !!shot.ignoresShield, drainsShield: shot.drains ?? 0 } : {}) });
+    if ( shot ) Hooks.callAll("saga.shotLanded", message, actor);
+    if ( ((actor.system.hp?.value ?? 0) + (actor.system.hp?.temp ?? 0)) < was ) { const { ridersAfterDamage } = await import("./hazards.mjs"); await ridersAfterDamage(flags.roll, actor); }
+  };
+  if ( damage ) {
+    // A die of it rolled again; this hit added to an ally's.
+    const dealer = fromUuidSync(damage.actor ?? "");
+    const extra = [...(damage.dieRerolled ? [] : (damage.dieRerolls ?? []).map((o, i) => ({ text: game.i18n.format(`SAGA.Damage.${o.kind}`, { source: o.source }), go: () => rerollDamageDie(message, i) }))),
+      ...((damage.joins && !damage.joined) ? [{ text: game.i18n.localize("SAGA.Damage.join"), go: () => joinDamage(message) }] : [])];
+    if ( dealer?.isOwner && extra.length && game.messages.contents.slice(-12).includes(message) ) {
+      const box = document.createElement("div");
+      box.className = "saga-card-buttons";
+      for ( const x of extra ) { const b = document.createElement("button"); b.type = "button"; b.textContent = x.text; b.addEventListener("click", () => { b.disabled = true; x.go(); }); box.append(b); }
+      (html.querySelector(".message-content") ?? html).append(box);
+    }
+    if ( damage.dieRerolled ) { const p = document.createElement("p"); p.className = "saga-rerolled"; p.textContent = damage.dieRerolled; (html.querySelector(".message-content") ?? html).append(p); }
+    for ( const button of html.querySelectorAll("[data-saga-apply-area]") ) {
+      button.addEventListener("click", async () => {
+        // Each creature of the area takes its own share. Only those the user may edit: the GM does them all.
+        let done = 0;
+        for ( const t of (damage.area ?? []) ) {
+          const actor = game.scenes.get(t.scene)?.tokens.get(t.token)?.actor;
+          if ( !actor?.isOwner ) continue;
+          // In an area each creature has its own cover from the blast.
+          const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
+          if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
+          if ( (t.amount > 0) && damage.actor ) { const dealer = fromUuidSync(damage.actor); if ( dealer ) await logEvent(dealer, "damage", [actor]); }
+          done++;
+        }
+        if ( !done ) ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
+      });
+    }
+    // One creature of an area, by itself.
+    for ( const button of html.querySelectorAll("[data-saga-apply-one]") ) {
+      button.addEventListener("click", async () => {
+        const t = (damage.area ?? [])[Number(button.dataset.sagaApplyOne)];
+        const actor = t ? game.scenes.get(t.scene)?.tokens.get(t.token)?.actor : null;
+        if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
+        const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
+        if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
+        const dealer = damage.actor ? fromUuidSync(damage.actor) : null;
+        if ( dealer && (t.amount > 0) ) await logEvent(dealer, "damage", [actor]);
+      });
+    }
+    for ( const button of html.querySelectorAll("[data-saga-apply-damage]") ) {
+      button.addEventListener("click", async () => {
+        const actors = button.dataset.who === "targets"
+          ? damage.targets.map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.actor)
+          : (button.dataset.who === "targeted") ? [...game.user.targets].map(token => token.actor)
+          : canvas.tokens.controlled.map(token => token.actor);
+        const allowed = [...new Set(actors.filter(actor => actor?.isOwner))];
+        if ( !allowed.length ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
+        const amount = button.dataset.sagaApplyDamage === "half" ? Math.floor(damage.total / 2) : damage.total;
+        for ( const actor of allowed ) await dealTo(actor, amount, { ignoreDR: damage.ignoreDR, lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: damage.when ?? [], maim: !!damage.maim, from: damage.actor ?? "" });
+        const dealer = damage.actor ? fromUuidSync(damage.actor) : null;
+        if ( dealer && (amount > 0) ) await logEvent(dealer, "damage", allowed);
+      });
+    }
+  }
+}

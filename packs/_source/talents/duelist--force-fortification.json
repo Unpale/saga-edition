@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT86d7450bf29",
+  "name": "Force Fortification",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a reaction, spend a Force Point to turn a critical hit against you into a normal hit, even if you already spent a Force Point this round.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "A critical hit becomes a normal hit",
+        "trigger": "attacked",
+        "applies": "self",
+        "duration": "round",
+        "action": "reaction",
+        "cost": "forcePoint",
+        "nextDamage": "half"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1115000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

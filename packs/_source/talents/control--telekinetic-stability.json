@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT3af01b1dd14",
+  "name": "Telekinetic Stability",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Control",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Stand fast",
+        "trigger": "pushed",
+        "cost": "forcePoint",
+        "undoesPush": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an attack or effect would move you against your will, spend a Force Point to negate the movement.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5581000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

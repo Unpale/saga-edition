@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK5022530baa9",
+  "name": "Know Direction",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-know-direction",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Work out which direction is north, where cardinal directions have meaning.</p>",
+    "common": true
+  }
+}

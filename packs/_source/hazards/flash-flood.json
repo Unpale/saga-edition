@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHza6f8ee7bb9",
+  "name": "Flash Flood",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 7,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Aquatic",
+    "trigger": "The encounter starts, or a round chosen by the GM starts.",
+    "attack": 7,
+    "defense": "reflex",
+    "damage": "1d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count, for 10 rounds.",
+    "initiative": 8,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 22,
+        "requires": "",
+        "text": "As a reaction to being hit, stays on its feet.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 17,
+        "requires": "",
+        "text": "Recognizes the area as prone to flash floods.",
+        "ends": false
+      },
+      {
+        "skill": "swim",
+        "dc": 17,
+        "requires": "",
+        "text": "As part of a move action, swims normally in the flood; only after five rounds of flooding.",
+        "ends": false
+      }
+    ],
+    "special": "The flood gains a cumulative +1 to attack for each round after the first. The water is knee-high after 3 rounds, waist-high after 5 and over a human's head after 10; from then on the area is flooded and the GM may use normal swimming or the Flooded River hazard.",
+    "description": "<p>Water that rises across the ground within moments, knocking people over.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

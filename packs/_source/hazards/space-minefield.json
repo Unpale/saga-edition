@@ -1,0 +1,45 @@
+{
+  "_id": "sagaHz5a2559cee4",
+  "name": "Space Minefield",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 15,
+    "keywords": [
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Space",
+    "trigger": "A starship starts its turn in the minefield.",
+    "attack": 17,
+    "defense": "reflex",
+    "damage": "(3d10) * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of the starship's turn while it stays in the minefield.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 32,
+        "requires": "",
+        "text": "Dodges the mines; +5 circumstance bonus to the ship's Reflex Defense against them for the round.",
+        "ends": false
+      }
+    ],
+    "special": "A square can hold 1d6+3 mines, but each ship is attacked only once per square.",
+    "description": "<p>A field of space mines.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

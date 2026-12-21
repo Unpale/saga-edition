@@ -1,0 +1,41 @@
+{
+  "_id": "sagaAbebfecc756b",
+  "name": "Aquatic",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
+    "modifiers": [
+      {
+        "target": "skill.swim",
+        "value": 0,
+        "formula": "",
+        "condition": "Aquatic: no check needed to swim; cannot drown",
+        "group": "",
+        "useSkill": "",
+        "type": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Beck-tori",
+        "Dark Lizard",
+        "Dark Lizard Alpha",
+        "Felucian Ripper",
+        "Greethka",
+        "Hssiss",
+        "Marsh Haunt",
+        "Tra'cor",
+        "Aiwha",
+        "Kaadu",
+        "Narglatch"
+      ],
+      "plain": "Aquatic",
+      "covers": [
+        "Aquatic"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "sagaTa6c6e5d23ae",
+  "name": "Contingency Plan",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mastermind",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "After a failed roll",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "trigger": "miss",
+        "usesKey": "plan"
+      },
+      {
+        "label": "After a failed roll",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "trigger": "useFailure",
+        "usesKey": "plan"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you fail an attack roll, skill check or opposed talent check, move up to your speed as a reaction.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5713000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

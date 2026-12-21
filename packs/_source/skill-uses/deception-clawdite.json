@@ -1,0 +1,89 @@
+{
+  "_id": "sagaK865991c30ba",
+  "name": "Startle",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-clawdite",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The attacker takes -5 on that attack roll.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The attacker takes -5 on that attack roll.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Startled",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "attack.all",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [],
+            "formula": "",
+            "dice": 0,
+            "extraDamage": "",
+            "kind": "",
+            "skillUse": ""
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ],
+    "answers": [
+      "attacked"
+    ]
+  }
+}

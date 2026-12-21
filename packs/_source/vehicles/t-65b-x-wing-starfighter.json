@@ -1,0 +1,202 @@
+{
+  "_id": "sagaV3f0e20a2a45",
+  "name": "T-65B X-Wing Starfighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 10,
+    "abilities": {
+      "str": {
+        "value": 42
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 7,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,050 km/h",
+    "space": {
+      "character": 4,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "110 kg",
+    "consumables": "1 week",
+    "carriedCraft": "",
+    "hyperdrive": "Class 1, 10-jump memory (astromech droid)",
+    "availability": "Military",
+    "cost": "150,000 (65,000 used)",
+    "stations": [
+      {
+        "id": "85222039",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "694f6a1c",
+        "role": "copilot",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "ebfc6055",
+        "role": "systemOperator",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "a8a3ccf8",
+        "role": "engineer",
+        "label": "Astromech socket",
+        "actor": "",
+        "cover": "cover"
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "T-65B X-Wing Starfighter",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "babe6669d2a35d0e",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "85222039",
+        "damageType": "energy",
+        "damage": "6d10",
+        "multiplier": 2,
+        "range": "laserCannon",
+        "autofire": true,
+        "emplacementPoints": 3,
+        "costBase": 12000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "db2d46faa173e849",
+      "name": "Proton Torpedoes",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "85222039",
+        "damageType": "",
+        "damage": "9d10",
+        "multiplier": 2,
+        "range": "missile",
+        "guided": true,
+        "area": "splash",
+        "areaRadius": 4,
+        "ammoType": "Proton torpedoes",
+        "ammoCapacity": 6,
+        "ammoLeft": 6,
+        "emplacementPoints": 1,
+        "costBase": 2500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "47a4348a725d6ccc",
+      "name": "Deflector Shield Generator",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "shield",
+        "shieldRating": 15,
+        "shieldCurrent": 15,
+        "active": true,
+        "emplacementPoints": 1,
+        "costBase": 1000,
+        "costBySize": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "392de4bc69d67574",
+      "name": "Hyperdrive, Class 1",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "hyperdrive",
+        "hyperdriveClass": 1,
+        "emplacementPoints": 3,
+        "costBase": 3000,
+        "costBySize": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

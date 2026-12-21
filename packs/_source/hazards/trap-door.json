@@ -1,0 +1,64 @@
+{
+  "_id": "sagaHzecd37267f7",
+  "name": "Trap Door",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature moves onto an active trap door and fails the Climb check.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Falls through to wherever the door leads; use Falling Damage if there is a drop.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 23,
+        "requires": "",
+        "text": "Notices the trap door.",
+        "ends": false
+      },
+      {
+        "skill": "climb",
+        "dc": 28,
+        "requires": "",
+        "text": "Catches itself and does not fall.",
+        "ends": false
+      },
+      {
+        "skill": "climb",
+        "dc": 28,
+        "requires": "",
+        "text": "Climbs the smooth walls of the chute back to the hatch.",
+        "ends": false
+      }
+    ],
+    "special": "It may lead to a cell, or to something worse. The skill DCs are for a station of CL 8 and change with the CL.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A hatch in the floor that drops trespassers into another part of the station.</p>"
+  }
+}

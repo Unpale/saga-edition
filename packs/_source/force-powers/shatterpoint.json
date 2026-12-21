@@ -1,0 +1,149 @@
+{
+  "_id": "sagaP381469ed4e7",
+  "name": "Shatterpoint",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "Self",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 25,
+        "text": "If your next attack this encounter hits, the target's damage threshold counts as 5 lower against it.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "If your next attack this encounter hits, the target's damage threshold counts as 10 lower against it.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "If your next attack this encounter hits, the target's damage threshold counts as 15 lower against it.",
+        "damage": ""
+      },
+      {
+        "dc": 40,
+        "text": "If your next attack this encounter hits, the target's damage threshold counts as 20 lower against it.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: that attack also ignores the target's damage reduction.",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 25: threshold -5",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "ignore.threshold",
+            "value": 5,
+            "condition": ""
+          }
+        ],
+        "atResult": 25,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 30: threshold -10",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "ignore.threshold",
+            "value": 10,
+            "condition": ""
+          }
+        ],
+        "atResult": 30,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 35: threshold -15",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "ignore.threshold",
+            "value": 15,
+            "condition": ""
+          }
+        ],
+        "atResult": 35,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 40: threshold -20",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "ignore.threshold",
+            "value": 20,
+            "condition": ""
+          }
+        ],
+        "atResult": 40,
+        "endsOn": "attack"
+      }
+    ],
+    "description": "<p>Reveals a weak point: your next attack made before the encounter ends treats the target's damage threshold as lower if it hits.</p>",
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 38000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT04d4aafe2f0",
+  "name": "Vehicle Mechanic",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "2nd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "mechanics-vehicle-mechanic"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per day, spend three swift actions in successive rounds on a DC 20 Mechanics check to restore 1d8 hit points to a vehicle, plus 1 per point over the DC, and move it +1 step on the condition track.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid2",
+    "action": "swift",
+    "actionTimes": 3,
+    "grantsUses": [
+      "mechanics-vehicle-mechanic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5247000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

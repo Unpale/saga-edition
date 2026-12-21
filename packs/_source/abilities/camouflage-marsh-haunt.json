@@ -1,0 +1,26 @@
+{
+  "_id": "sagaAbf2c9d31e95",
+  "name": "Camouflage (Marsh Haunt)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It ignores its size modifier on Stealth checks.</p>",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 10
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Marsh Haunt"
+      ],
+      "plain": "Camouflage",
+      "covers": [
+        "Camouflage"
+      ]
+    }
+  }
+}

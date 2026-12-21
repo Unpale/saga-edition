@@ -1,0 +1,41 @@
+{
+  "_id": "sagaHz9aca9b1d15",
+  "name": "Null Gas",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 12,
+    "keywords": [
+      "Atmosphere",
+      "Artificial",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature is exposed to the gas.",
+    "attack": 14,
+    "defense": "fortitude",
+    "damage": "3d10",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays exposed.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [],
+    "special": "After 1 minute of exposure, the creature is treated as being in vacuum and suffers suffocation.",
+    "description": "<p>A gas that removes the oxygen from the air.</p>",
+    "kinds": [
+      "atmosphere",
+      "poison"
+    ],
+    "grade": null
+  }
+}

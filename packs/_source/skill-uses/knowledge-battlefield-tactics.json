@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK31e6a8048e2",
+  "name": "Battlefield Tactics",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeTactics"
+    ],
+    "key": "knowledge-battlefield-tactics",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "3 swift actions on consecutive rounds",
+    "needs": [],
+    "only": "Commander of a Unit in Mass Combat",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "No retry; the roll represents what you know.",
+    "success": "Other characters in your Unit gain extra standard actions.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>As the Commander of a Unit in Mass Combat, use your tactical knowledge to grant extra standard actions to other characters in your Unit. Activating it takes three swift actions made on consecutive rounds. The base DC is 20.</p>",
+    "common": false,
+    "shortcut": "combat",
+    "retryWait": ""
+  }
+}

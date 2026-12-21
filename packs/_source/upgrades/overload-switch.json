@@ -1,0 +1,79 @@
+{
+  "_id": "sagaUc78ec04cb6c",
+  "name": "Overload Switch",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 250,
+    "costText": "",
+    "availability": "Military",
+    "only": "Energy weapons (not grenades, mines or other explosives)",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": -5,
+        "condition": "when throwing the overloaded weapon (improvised thrown weapon)",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "Overload switch (swift action): thrown weapon explodes in a 2-square burst for double its normal damage dice as energy damage and is destroyed",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>As a swift action, set the weapon to explode. It becomes an improvised thrown weapon (-5 on the ranged attack) with a 2-square burst, dealing energy damage equal to double its normal damage dice. A weapon two or more sizes larger than you cannot be thrown and detonates at the end of your turn. The weapon is destroyed.</p>",
+    "prefix": "Overloadable",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [
+      "Grenades"
+    ],
+    "onlyDamage": [
+      "energy"
+    ],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 26000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

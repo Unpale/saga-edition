@@ -1,0 +1,64 @@
+{
+  "_id": "sagaRfbba48da021",
+  "name": "Flying",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "locomotion",
+    "quantity": 1,
+    "cost": 200,
+    "costFactor": true,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 9,
+      "medium": 12,
+      "large": 12
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "speed",
+        "value": 0,
+        "condition": "Flying: this is a fly speed; not hampered by any terrain",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Engines that let the droid fly freely. No kind of terrain hampers its movement.</p>",
+    "costBasis": "speed",
+    "builtInWeapons": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 804000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

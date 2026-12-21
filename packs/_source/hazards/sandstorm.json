@@ -1,0 +1,55 @@
+{
+  "_id": "sagaHzcb1d02cef2",
+  "name": "Sandstorm",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Area",
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A creature starts its turn in the storm.",
+    "attack": 6,
+    "defense": "fortitude",
+    "damage": "2d10+1",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "hour",
+    "recurrence": "Every hour until the creature leaves the storm.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 21,
+        "requires": "",
+        "text": "Recognizes the coming storm; the whole group gets +1 circumstance bonus to Fortitude Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 16,
+        "requires": "",
+        "text": "Sees the storm before it arrives.",
+        "ends": false
+      }
+    ],
+    "special": "Everything in the storm has concealment. A target in a sealed protective suit is unaffected.",
+    "description": "<p>Wind-driven sand that scours exposed skin and hides everything from view.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT7ae3dfb27d0",
+  "name": "Blaster Turret II",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Turret",
+    "prerequisites": [
+      "Blaster Turret I"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "strike.dieStep",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "Blaster Turret I"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "Blaster Turret I",
+        "text": "Turret: Init +8, Perception +8, Reflex 12, 15 hp, threshold 10, 3d8 damage; remote control within 12 squares.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your turret improves: Initiative and Perception +8, Reflex 12, 15 hit points, threshold 10, 3d8 damage, and remote control within 12 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5222000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

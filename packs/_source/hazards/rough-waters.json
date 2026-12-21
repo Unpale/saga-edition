@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHz287ba18d0a",
+  "name": "Rough Waters",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Aquatic",
+    "trigger": "A creature or vessel starts its turn in the rough water.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "2d8+2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time it is triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 14,
+        "requires": "",
+        "text": "Recognizes rough water and how it affects swimmers and boats.",
+        "ends": false
+      },
+      {
+        "skill": "pilot",
+        "dc": 14,
+        "requires": "",
+        "text": "As a reaction, steers a water vehicle clear of the hazard.",
+        "ends": false
+      },
+      {
+        "skill": "swim",
+        "dc": 14,
+        "requires": "",
+        "text": "As a reaction, avoids the hazard.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>Choppy, wind-whipped water that batters swimmers and boats.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

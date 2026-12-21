@@ -1,0 +1,52 @@
+{
+  "_id": "sagaFc2221c8ab3a",
+  "name": "Knife Trick",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Lightning Draw",
+      "Quick Draw"
+    ],
+    "grantsFeats": [],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.draws",
+        "value": 0,
+        "condition": "a concealed weapon, for an attack of opportunity",
+        "when": [
+          "opportunity",
+          "melee"
+        ],
+        "confirm": true
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "concealedThreatens"
+    ],
+    "description": "<p>With a concealed weapon you threaten squares as if armed with a melee weapon. When you can make an attack of opportunity, you may draw a successfully concealed weapon and make one attack with it.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 296000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

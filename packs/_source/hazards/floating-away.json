@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHzcf84dc793f",
+  "name": "Floating Away",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A creature is moved by force, such as a Bantha Rush or a telekinetic Force power.",
+    "attack": 7,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Thrown 6 squares in the direction pushed; cannot move under its own power without a fly speed until it lands.",
+    "missEffect": "Thrown 3 squares in the direction pushed.",
+    "recurs": "once",
+    "recurrence": "Resolves when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "climb",
+        "dc": 16,
+        "requires": "",
+        "text": "As a reaction, grabs something solid and is not moved further; only if something stable is within reach.",
+        "ends": false
+      }
+    ],
+    "special": "The throw can be vertical as well as horizontal. A target thrown upward drifts back down to its starting height without taking falling damage.",
+    "description": "<p>In very low gravity, a hard push can send someone drifting a long way.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

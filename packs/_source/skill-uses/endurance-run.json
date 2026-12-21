@@ -1,0 +1,66 @@
+{
+  "_id": "sagaK5c70dab38bf",
+  "name": "Run",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-run",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each previous check",
+        "value": 1,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You move -1 persistent step on the condition track, removed only by resting for as long as you ran; during that rest you can move only at normal speed.",
+    "tiers": [],
+    "description": "<p>Run up to four times your speed in a straight line (three times in heavy armor or with a heavy load), losing your Dexterity bonus to Reflex Defense. You can run for a number of rounds equal to your Constitution score freely; after that you must check each round you keep running, the DC rising by 1 for each previous check.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

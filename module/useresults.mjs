@@ -1,0 +1,180 @@
+/**
+ * What the result of a skill use does.
+ *
+ * A use carries effects, as a talent or a Force power does. Each is tied to the result: by the total reached
+ * (atResult), by how far the check succeeded (atMargin) or by how far it failed (atFailBy). When the use is rolled
+ * the ones its result calls for are put in place: hit points given back, steps on the condition track, a
+ * condition, damage, a change of attitude. A Force Point or a reroll afterwards works it out again.
+ *
+ * A use set against another's check asks the other side to roll: a request goes to whoever runs each target,
+ * and each answer settles the use against that creature.
+ */
+
+import { useEffect } from "./effects.mjs";
+import { SAGA } from "./config.mjs";
+import { relay } from "./relay.mjs";
+
+const ID = "saga-edition";
+const U = (key, data) => data ? game.i18n.format(`SAGA.SkillUse.${key}`, data) : game.i18n.localize(`SAGA.SkillUse.${key}`);
+const has = value => (value !== null) && (value !== undefined);
+
+/**
+ * Give whatever of an item's effects a result calls for.
+ * @param {Actor} actor       Who made the check
+ * @param {Item} item         The use (or anything else with effects tied to a result)
+ * @param {object} o
+ * @param {number} o.total            The check
+ * @param {boolean|null} o.success    Whether it succeeded; null when it was set against nothing
+ * @param {number} [o.by]             By how much it succeeded or failed
+ * @param {Token[]} [o.tokens]        The creatures it was made on
+ * @returns {Promise<string[]>}  What was given, by label
+ */
+export async function applyByResult(actor, item, { total, success = null, by = 0, tokens = [], given = null, vars = {}, leeway = 0, shield = null }) {
+  const all = (item.system.effects ?? []).map((def, index) => ({ def, index }));
+  const said = [];
+  const give = async e => { if ( (await useEffect(actor, item, e.index, { free: true, given, vars, tokens: shield ? [shield] : tokens, asTarget: !!shield })) !== false ) said.push(e.def.label || item.name); };
+  // By the total: what the highest result reached gives.
+  const reached = all.filter(e => (e.def.atResult > 0) && (total >= e.def.atResult));
+  const top = Math.max(0, ...reached.map(e => e.def.atResult));
+  for ( const e of reached.filter(x => x.def.atResult === top) ) await give(e);
+  // By how far it succeeded, or failed: everything that margin reaches.
+  if ( success === true ) for ( const e of all.filter(x => has(x.def.atMargin) && (by >= x.def.atMargin)) ) await give(e);
+  if ( success === false ) for ( const e of all.filter(x => has(x.def.atFailBy) && (by >= x.def.atFailBy + ((x.def.atFailBy > 0) ? (leeway ?? 0) : 0))) ) await give(e);
+  return [...new Set(said)];
+}
+
+/**
+ * Take back what an earlier working-out of a roll put on creatures: effects from these sources, steps on the
+ * condition track, a change of attitude, hit points given back. Damage dealt is not undone.
+ */
+export async function takeBack(actor, given, sources, tokens) {
+  for ( const [key, had] of Object.entries(given ?? {}) ) {
+    if ( !had || (typeof had !== "object") ) continue;
+    const token = (key === "self") ? null : tokens.find(t => t.id === key);
+    const them = (key === "self") ? actor : token?.actor;
+    if ( !them ) continue;
+    const gone = them.effects.filter(e => sources.has(e.origin) && (e.flags?.[ID]?.fromActor === actor.uuid) && !e.flags?.[ID]?.maintains).map(e => e.id);
+    if ( gone.length ) await relay("endEffects", { actor: them.uuid, ids: gone, taken: true });
+    const where = token ? { scene: token.document.parent.id, token: token.id } : null;
+    if ( (had.steps || had.attitude) && where ) await relay("applyEffects", { keep: false, tempHp: null, targets: [{ ...where, data: { flags: { [ID]: { attitude: -(had.attitude ?? 0) } } }, steps: -(had.steps ?? 0) }] });
+    else if ( had.steps ) await actor.update({ "system.condition": Math.clamp((actor.system.condition ?? 0) + had.steps, 0, CONFIG.SAGA.conditionTrack.length - 1) });
+    if ( had.healed && where ) await relay("adjustHp", { ...where, delta: -had.healed });
+    Object.assign(had, { steps: 0, heal: 0, hurt: 0, healed: 0, harm: 0, attitude: 0 });
+  }
+}
+
+/**
+ * Work out what a use's roll comes to and put it in place. `first` is false when the total changed afterwards.
+ * What was settled before the roll is kept on the card: flags.useResult { use, targets, given, base }.
+ */
+export async function settleUse(actor, message, total, first = true) {
+  const ctx = foundry.utils.deepClone(message.flags?.[ID]?.useResult);
+  const item = ctx?.use ? await fromUuid(ctx.use) : null;
+  if ( !item || !actor?.isOwner ) return;
+  const tokens = (ctx.targets ?? []).map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.object).filter(t => t?.actor);
+  if ( !first ) await takeBack(actor, ctx.given, new Set([item.uuid]), tokens);
+  ctx.given ??= {};
+  const v = message.flags?.[ID]?.roll?.verdict;
+  const against = (v?.kind === "dc") ? v.dc : (v?.kind === "versus") ? v.defense : null;
+  // Set against another's check, with someone to make it: nothing is settled until they have answered.
+  const waits = (item.system.against === "opposed") && item.system.opposedSkill && tokens.length;
+  // (Made for a friend, what it gives is theirs.)
+  const shield = ctx.shield ? game.scenes.get(ctx.shield.scene)?.tokens.get(ctx.shield.token)?.object : null;
+  const success = (waits || (against === null)) ? null : (!!v.sure || (total >= against));
+  // Optional rule: a block that exactly equals the attack locks the blades.
+  if ( first && success && item.system.lockOnTie && SAGA.options?.saberLock && (against !== null) && (total === against) && ctx.attacker ) import("./sabers.mjs").then(m => m.saberLock(actor, fromUuidSync(ctx.attacker)));
+  // Optional rule, droid quirks: a quirk waiting on a droid comes with its repair; a memory wipe takes its software quirks.
+  if ( first && success && (item.system.bringsQuirk || item.system.wipesQuirks) ) import("./droid.mjs").then(m => m.quirksAfter(item.system, tokens.map(t => t.actor)));
+  // Made on several creatures, it is judged against each one's own defense.
+  if ( (item.system.against === "defense") && (tokens.length > 1) ) {
+    const lines = [], { tell } = await import("./triggers.mjs");
+    for ( const t of tokens ) {
+      const d = t.actor.system.defenses?.[item.system.defense]?.total ?? 10, ok = total >= d;
+      const got = await applyByResult(actor, item, { total, success: ok, by: Math.abs(total - d), tokens: [t], given: ctx.given, vars: { total, margin: total - d, dc: d, skill: ctx.skill || "all" } });
+      if ( first && item.system.retryWait ) await rememberTry(actor, item.system, [t], ok);
+      if ( first ) await tell(actor, t.actor, [ok ? "useSuccess" : "useFailure"], { tags: [item.name, item.system.key, ctx.skill].filter(Boolean), total });
+      lines.push(`${t.name}: ${game.i18n.localize(ok ? "SAGA.Card.beats" : "SAGA.Card.fails")}${got.length ? ` (${got.join(", ")})` : ""}`);
+    }
+    const was = message.flags?.[ID]?.roll?.card ?? {}, kept = first ? (was.outcome ?? []) : (ctx.base ?? []);
+    ctx.base = kept;
+    return message.canUserModify(game.user, "update") ? message.update({ [`flags.${ID}.useResult`]: ctx, [`flags.${ID}.roll.card.outcome`]: [...kept, ...lines] }) : null;
+  }
+  const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
+    vars: { total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
+  if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker });
+  // A failure is remembered: some uses may not be tried again, or not yet.
+  if ( first && item.system.retryWait && (success !== null) ) await rememberTry(actor, item.system, tokens, success);
+  // Set against another's check: each creature it was made on is asked for theirs.
+  if ( first && (item.system.against === "opposed") && item.system.opposedSkill && tokens.length ) {
+    const { postCall } = await import("./skilluse.mjs");
+    await postCall({ skill: item.system.opposedSkill, alt: item.system.opposedAlt || "", use: item.system.opposedUse || "", dc: total - (item.system.opposedBonus ?? 0), hidden: false,
+      actors: tokens.map(t => t.actor), opposes: { message: message.id, actor: actor.uuid, total, tokens: tokens.map(t => ({ scene: t.document.parent.id, token: t.id, actor: t.actor.uuid })) } });
+  }
+  const told = { tokens, tags: [item.name, item.system.key, ctx.skill, ...(item.system.tags ?? [])].filter(Boolean), versus: (item.system.against === "defense") ? item.system.defense : "", total };
+  if ( success !== null ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success, ...told })), 300);
+  const card = message.flags?.[ID]?.roll?.card ?? {};
+  const base = first ? (card.outcome ?? []) : (ctx.base ?? []);
+  ctx.base = base;
+  if ( !message.canUserModify(game.user, "update") ) return;
+  return message.update({ [`flags.${ID}.useResult`]: ctx,
+    [`flags.${ID}.roll.card.outcome`]: [...base, ...(said.length ? [game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })] : [])] });
+}
+
+/** A key for "this use on this creature", or for the use alone. */
+const tryKey = (system, token) => (system.retryPer === "use" || !token) ? "any" : token.actor.uuid.replaceAll(".", "_");
+
+async function rememberTry(actor, system, tokens, success) {
+  const key = system.key;
+  for ( const token of (tokens.length ? tokens : [null]) ) {
+    const path = `failed.${key}.${tryKey(system, token)}`;
+    if ( success ) { if ( actor.getFlag(ID, path) ) await actor.unsetFlag(ID, path); }
+    else await actor.setFlag(ID, path, { n: (((actor.getFlag(ID, path)?.combat ?? "") === (game.combat?.id ?? "")) ? (actor.getFlag(ID, path)?.n ?? 0) : 0) + 1, time: game.time.worldTime, combat: game.combat?.id ?? "", round: game.combat?.round ?? 0, wait: system.retryWait });
+  }
+}
+
+/**
+ * Whether a use may be tried now, after an earlier failure.
+ * @returns {string}  Why not, or "" when it may
+ */
+export function refusedRetry(actor, use, tokens, more = 0) {
+  if ( !use?.retryWait ) return "";
+  for ( const token of (tokens.length ? tokens : [null]) ) {
+    const was = actor.getFlag(ID, `failed.${use.key}.${tryKey(use, token)}`);
+    if ( !was ) continue;
+    // (Something of theirs allows so many more tries in one encounter.)
+    if ( more && ((was.n ?? 1) <= more) && (was.combat === (game.combat?.id ?? "")) ) continue;
+    const who = token ? { name: token.name } : { name: "" };
+    if ( use.retryWait === "never" ) return U(token ? "noRetryOn" : "noRetry", who);
+    if ( (use.retryWait === "day") && (game.time.worldTime < was.time + 86400) ) return U(token ? "noRetryDayOn" : "noRetryDay", who);
+    if ( (use.retryWait === "encounter") && was.combat && (game.combat?.id === was.combat) ) return U("noRetryEncounter");
+    if ( (use.retryWait === "round") && was.combat && (game.combat?.id === was.combat) && (game.combat.round === was.round) ) return U("noRetryRound");
+  }
+  return "";
+}
+
+/** The other side's answer to a use set against their check: settle the use against that creature. Called on the GM's client. */
+export async function answerOpposed(call, roll) {
+  const o = call?.opposes;
+  if ( !o || !game.users.activeGM?.isSelf ) return;
+  const roller = fromUuidSync(o.actor), origin = game.messages.get(o.message);
+  const where = (o.tokens ?? []).find(t => t.actor === roll.actor);
+  const token = where ? game.scenes.get(where.scene)?.tokens.get(where.token)?.object : null;
+  const ctx = origin?.flags?.[ID]?.useResult;
+  const item = ctx?.use ? await fromUuid(ctx.use) : null;
+  if ( !roller || !token || !item ) return;
+  // The one who made the use wins only by beating the answer: an answer that equals it stops them.
+  const success = o.total > roll.total + (item.system.opposedBonus ?? 0);
+  const theirs = roll.total + (item.system.opposedBonus ?? 0);
+  const given = foundry.utils.deepClone(ctx.given ?? {});
+  const said = await applyByResult(roller, item, { total: o.total, success, by: Math.abs(o.total - theirs), tokens: [token], given,
+    vars: { total: o.total, margin: o.total - theirs, dc: theirs, skill: ctx.skill || "all" } });
+  if ( item.system.retryWait ) await rememberTry(roller, item.system, [token], success);
+  import("./triggers.mjs").then(async T => {
+    await T.tell(roller, token.actor, [success ? "useSuccess" : "useFailure"], { tags: [item.name, item.system.key, ctx.skill].filter(Boolean), total: o.total });
+    // (What answers an enemy who failed against one's own check: told to the one who stopped them.)
+    if ( !success ) await T.tell(token.actor, roller, ["foiled"], { tags: [item.name, item.system.key, ctx.skill].filter(Boolean), total: theirs });
+  });
+  const card = origin.flags?.[ID]?.roll?.card ?? {};
+  const line = `${token.name}: ${U(success ? "opposedWon" : "opposedLost", { total: theirs })}${said.length ? ` ${game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })}` : ""}`;
+  return origin.update({ [`flags.${ID}.useResult.given`]: given, [`flags.${ID}.roll.card.outcome`]: [...(card.outcome ?? []), line] });
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "sagaMv9d6e032122",
+  "name": "Strike Formation",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "attackPattern"
+    ],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "+1 die of damage on all damage rolls with your ship's weapon systems, and -2 to your vehicle's Reflex Defense."
+      }
+    ],
+    "special": "You can end the pattern at any time as a swift action; the maneuver stays spent.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": -2,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 20
+      },
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "dice": 1,
+        "atResult": 20
+      }
+    ],
+    "description": "<p>Your ship deals an extra die of weapon damage at the cost of -2 Reflex Defense.</p>",
+    "does": ""
+  }
+}

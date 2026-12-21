@@ -1,0 +1,167 @@
+{
+  "_id": "sagaP296ecfe3cd7",
+  "name": "Dark Transfer",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide"
+    ],
+    "form": "",
+    "target": "One other living creature within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "The target heals hit points equal to your character level.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "The target heals hit points equal to 2 x your character level.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "The target heals hit points equal to 3 x your character level.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "The target heals hit points equal to 4 x your character level.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Every use moves you 1 persistent step down the condition track, removed only by 8 hours of rest. Force Point: you do not move down the condition track for that use.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 15: heals your level",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 15,
+        "endsOn": "",
+        "heal": "@level",
+        "cost": ""
+      },
+      {
+        "label": "DC 20: heals 2 x your level",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 20,
+        "endsOn": "",
+        "heal": "2 * @level",
+        "cost": ""
+      },
+      {
+        "label": "DC 25: heals 3 x your level",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 25,
+        "endsOn": "",
+        "heal": "3 * @level",
+        "cost": ""
+      },
+      {
+        "label": "DC 30: heals 4 x your level",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 30,
+        "endsOn": "",
+        "heal": "4 * @level",
+        "cost": ""
+      },
+      {
+        "label": "Cost: -1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Persistent condition from Dark Transfer; removed by 8 hours of rest.",
+        "modifiers": [],
+        "isCost": true,
+        "persistent": true
+      },
+      {
+        "label": "Force Point: no step down",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDamage": "",
+        "waivesCost": true
+      }
+    ],
+    "description": "<p>Restores hit points to another living creature, at the cost of moving yourself 1 persistent step down the condition track.</p>",
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 42000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

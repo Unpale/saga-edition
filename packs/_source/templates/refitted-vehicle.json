@@ -1,0 +1,26 @@
+{
+  "_id": "sagaTplb6f6bd05c",
+  "_key": "!items!sagaTplb6f6bd05c",
+  "name": "Refitted Vehicle",
+  "type": "trait",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>An older model with modern parts. Sold at its used price +20%, and Rare. Mechanics checks to repair it are 5 harder. It needs an hour of maintenance with a tool kit each week; each day it goes without after that, it moves 1 persistent step down its condition track.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "vehicle"
+      ],
+      "kind": "vehicle",
+      "summary": "Harder to repair, weekly maintenance"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

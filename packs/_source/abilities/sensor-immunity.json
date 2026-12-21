@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb30320798fb",
+  "name": "Sensor Immunity",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Life-form scanning sensors cannot detect it.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "K'kayeh Dreambeast"
+      ],
+      "plain": "Sensor Immunity",
+      "covers": [
+        "Sensor Immunity"
+      ]
+    }
+  }
+}

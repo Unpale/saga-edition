@@ -1,0 +1,37 @@
+{
+  "_id": "sagaTpl086f86382",
+  "_key": "!items!sagaTpl086f86382",
+  "name": "Made by Colicoid Creation Nest",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Fearless: once per encounter, one attack ignores the penalties of its place on the condition track.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Fearless: once per encounter, one attack ignores the penalties of its place on t"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": [
+      {
+        "label": "Ignore the condition track on this attack",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "Its next attack takes no condition track penalty.",
+        "endsOn": "attack",
+        "max": 1,
+        "usesPer": "encounter"
+      }
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

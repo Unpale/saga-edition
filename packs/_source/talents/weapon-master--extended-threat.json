@@ -1,0 +1,43 @@
+{
+  "_id": "sagaT2bcdfffa0e3",
+  "name": "Extended Threat",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Weapon Master",
+    "prerequisites": [],
+    "requirements": "Weapon Focus with the chosen weapon",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "threat.ranged",
+        "value": 2,
+        "condition": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>With a ranged weapon that can make attacks of opportunity, you threaten all squares within 2 squares.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5906000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

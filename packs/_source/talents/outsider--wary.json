@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT0ca54cda154",
+  "name": "Wary",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outsider",
+    "prerequisites": [
+      "Outsider's Eye"
+    ],
+    "requirements": "Trained in Perception",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "an enemy failed against your Perception",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "grantSquares": "",
+        "uses": "max(1, @abilities.dex.mod)",
+        "usesPer": "turn",
+        "trigger": "foiled",
+        "triggerTags": [
+          "stealth",
+          "deception"
+        ],
+        "givesAction": "move",
+        "asks": true,
+        "grants": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy fails a Stealth or Deception check opposed by your Perception, take a move action as a reaction. Several failures in one turn give at most your Dexterity modifier in move actions (minimum 1).</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5928000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

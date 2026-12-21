@@ -1,0 +1,90 @@
+{
+  "_id": "sagaAdbc0157dd09",
+  "name": "Matrix Armor",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "armorType": "heavy",
+    "reflex": 9,
+    "fortitude": 3,
+    "maxDex": 1,
+    "attuned": false,
+    "powered": false,
+    "upgradeSlots": 1,
+    "noSpeedPenalty": false,
+    "layered": false,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "charges": 0,
+    "chargesLeft": 0,
+    "fit": "medium",
+    "weight": 25,
+    "cost": 9000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DR 30 against this energy shot",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerTags": [
+          "energy"
+        ],
+        "needsState": "fightingDefensively",
+        "cutBy": "30"
+      },
+      {
+        "label": "DR 30 against this energy shot",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "hurtDrop",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerTags": [
+          "energy"
+        ],
+        "needsState": "fightingDefensively",
+        "cutBy": "30"
+      }
+    ],
+    "rules": [],
+    "description": "<p>Once per encounter, while Fighting Defensively, the wearer may take a Reaction to gain DR 30 against one ranged Energy attack.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 656000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

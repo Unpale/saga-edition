@@ -1,0 +1,50 @@
+{
+  "_id": "sagaKb2e09f2a3e7",
+  "name": "Sense Force",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-sense-force",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Locate a disturbance (full-round action)",
+        "dc": 15
+      },
+      {
+        "label": "Sense Force-users within 100 km (full-round action)",
+        "dc": 15
+      },
+      {
+        "label": "Sense Yuuzhan Vong within 1 km (standard action)",
+        "dc": 20
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You learn the distance and general direction to the location of the disturbance.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>You sense disturbances in the Force automatically: a place strong in the dark side within 1 km, a relative, companion or close friend in mortal danger or great pain within 10,000 light years, a great disturbance anywhere in the galaxy. A check as a full-round action gives the distance and general direction of a disturbance. A separate check can actively sense other Force-users within 100 km, and another the hole in the Force left by Yuuzhan Vong within 1 km.</p>",
+    "common": true,
+    "effectKinds": [
+      "senseForce"
+    ],
+    "granted": false,
+    "shortcut": "force"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT1f36ef5d417",
+  "name": "Cast Suspicion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Provocateur",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "turnEnd",
+        "text": "No morale or insight bonuses on attack rolls; its allies cannot aid it.",
+        "losesTypes": [
+          "morale",
+          "insight"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, one enemy in sight loses morale and insight bonuses on attack rolls and cannot be aided by its allies until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5555000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

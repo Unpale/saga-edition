@@ -1,0 +1,61 @@
+{
+  "_id": "sagaF8ad9cbb9807",
+  "name": "Unified Squadron",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Pilot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 3,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "formula": "",
+        "type": "competence",
+        "vehicleKinds": []
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "unifiedSquadron"
+    ],
+    "description": "<p>+3 competence bonus on Pilot checks, +1 more per ally within 12 squares who also has this feat (max +7). You always succeed at Avoid Collision with vehicles piloted by allies who have this feat.</p><p><em>Applied automatically. Collisions with squadron mates who have the feat are always avoided.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 226000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

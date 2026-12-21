@@ -1,0 +1,24 @@
+{
+  "_id": "sagaNe543c52db85",
+  "name": "Unleashed Ignite Fervor",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Ignite Fervor"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Use it with Ignite Fervor: every ally within line of sight gets its damage bonus.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

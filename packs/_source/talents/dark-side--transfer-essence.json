@@ -1,0 +1,40 @@
+{
+  "_id": "sagaT451b514f81c",
+  "name": "Transfer Essence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side",
+    "prerequisites": [],
+    "requirements": "Dark Side Score equal to Wisdom score",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you die you become a Dark Side Spirit for up to 10 rounds. As a standard action, make a Use the Force check against an adjacent target's Will Defense to deal 8d6 stun damage and possess it if it drops; or enter an adjacent object and wait.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-transfer-essence"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5314000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

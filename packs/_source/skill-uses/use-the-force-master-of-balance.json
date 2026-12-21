@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK92417bac9ed",
+  "name": "Master of Balance",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-master-of-balance",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once it succeeds, wait 24 hours to try again.",
+    "success": "Spend a Force Point to negate Dark Side Points from [Dark Side] powers in your suite, up to your Wisdom modifier (minimum 1).",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Spend a Force Point to negate Dark Side Points from [Dark Side] powers in your suite, up to your Wisdom modifier (minimum 1).</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "day",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

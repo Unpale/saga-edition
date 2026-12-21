@@ -1,0 +1,63 @@
+{
+  "_id": "sagaHz1ab39a111a",
+  "name": "Spiner Plant",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Contact",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature touches the plant.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "2d8",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time it is triggered.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 18,
+        "requires": "",
+        "text": "Identifies the plant.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 23,
+        "requires": "",
+        "text": "Spots the plant before it fires; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "stealth",
+        "dc": 28,
+        "requires": "",
+        "text": "Harvests the plant without setting it off; +5 bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "Its thorns deliver Plant Toxin.",
+    "description": "<p>A plant that fires poisoned thorns at anything that brushes it.</p>",
+    "kinds": [
+      "contact",
+      "poison"
+    ],
+    "grade": null
+  }
+}

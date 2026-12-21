@@ -1,0 +1,101 @@
+{
+  "_id": "sagaTe5866ebde4a",
+  "name": "Pistol Duelist",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "threshold.half",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "halve the threshold"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Stand Ready: attack and +4 Reflex",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Lasts until the end of your next turn.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "standard",
+        "grants": "rangedAttack",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "standReady"
+      },
+      {
+        "label": "Halve the threshold",
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "grants": "rangedAttack",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "halfThreshold"
+      },
+      {
+        "label": "Aimed attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "grants": "rangedAttack",
+        "grantAimed": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "aimedShot"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action: a pistol attack against a target with halved damage threshold; an attack with the benefits of aiming; or an attack plus +4 Reflex Defense until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5711000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

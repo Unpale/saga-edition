@@ -1,0 +1,47 @@
+{
+  "_id": "sagaF60ae0c05620",
+  "name": "Strong Bellow",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Ithorian",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "effect.steps",
+        "value": 1,
+        "condition": "",
+        "per": "encounter",
+        "onlyFor": [
+          "Bellow",
+          "Bellow with more dice"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you use your Bellow species attack, you move one step less down the condition track.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 185000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

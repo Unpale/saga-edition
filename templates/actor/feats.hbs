@@ -1,0 +1,15 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="feats">
+  {{#if pendingChoices}}<p class="armor-note warn">{{localize "SAGA.Feat.pending"}} {{pendingChoices}}</p>{{/if}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Feat.title"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="feat"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Feat.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="feat"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if items.feat.length}}
+    <ol class="item-list">
+      {{#each items.feat}}{{> saga.itemRow this}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.feats"}}</p>
+    {{/if}}
+</section>

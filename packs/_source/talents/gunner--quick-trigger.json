@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT04891304169",
+  "name": "Quick Trigger",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunner",
+    "prerequisites": [
+      "Expert Gunner"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "quickTrigger"
+    ],
+    "description": "<p>When an enemy vehicle leaves your square or an adjacent one, make an attack of opportunity against it.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1135000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

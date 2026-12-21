@@ -1,0 +1,103 @@
+{
+  "_id": "sagaT00e5ef99837",
+  "name": "Visionary Attack",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [
+      "WatchCircle Initiate"
+    ],
+    "requirements": "Farseeing Force power",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-visionary-attack"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Reroll the miss",
+        "applies": "self",
+        "duration": "round",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": -5
+          }
+        ],
+        "text": "",
+        "action": "reaction",
+        "trigger": "miss",
+        "spendsPower": "Farseeing",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "makesReroll": true,
+        "rerollStands": true
+      },
+      {
+        "label": "Reroll the ally's miss",
+        "applies": "self",
+        "duration": "round",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": -5
+          }
+        ],
+        "text": "",
+        "action": "reaction",
+        "trigger": "allyMiss",
+        "spendsPower": "Farseeing",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "makesReroll": true,
+        "rerollStands": true,
+        "triggerNear": 12
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction when you or an ally within 12 squares misses, spend a Farseeing use and make a Use the Force check; if it meets the target's Will Defense the attacker rerolls. Once per attack. You take -5 cumulative on Use the Force until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-visionary-attack"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5387000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

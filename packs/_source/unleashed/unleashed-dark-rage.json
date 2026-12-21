@@ -1,0 +1,50 @@
+{
+  "_id": "sagaN06a43d21c33",
+  "name": "Unleashed Dark Rage",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Dark Rage"
+    ],
+    "sensitive": true,
+    "power": "Dark Rage",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "text": "+10 rage bonus on melee attack and damage rolls.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 10,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 10,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ],
+        "cost": "destinyPoint"
+      }
+    ],
+    "description": "<p>You have a +10 rage bonus on melee attack and damage rolls for the rest of the encounter.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 19000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

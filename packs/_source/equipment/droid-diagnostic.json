@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE06b808a033d",
+  "name": "Droid Diagnostic",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": 400,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 2,
+        "condition": "on a droid connected to the diagnostic",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A handheld analyser that shows damage and faults in a droid plugged into it, giving a +2 equipment bonus on Mechanics checks on that droid.</p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 853000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

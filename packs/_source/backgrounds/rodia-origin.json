@@ -1,0 +1,21 @@
+{
+  "_id": "sagaBg4d55f9dcf6",
+  "name": "Rodia Origin",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "planet",
+    "skills": [
+      "climb",
+      "stealth",
+      "survival"
+    ],
+    "anyKnowledge": false,
+    "picks": 2,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "Rodese",
+    "modifiers": [],
+    "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know its language.</p>"
+  }
+}

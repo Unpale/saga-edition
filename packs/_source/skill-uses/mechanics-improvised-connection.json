@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK95a10df17e6",
+  "name": "Improvised Connection",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-improvised-connection",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed.",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Connect electronic devices or computers to each other without the proper cables, using improvised materials.</p>",
+    "common": false
+  }
+}

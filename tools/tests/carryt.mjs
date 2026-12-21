@@ -1,0 +1,18 @@
+import { pathToFileURL } from "node:url";
+const { carryLoad, weightOf, fitsIn } = await import(pathToFileURL(process.argv[2] + "/module/carry.mjs"));
+const R = { heavyHalf: 0.5, lift: 0.5, strain: 1 };
+let pass = 0, fail = 0; const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
+const st = (str, weight, size = 1) => carryLoad({ str, weight, size }, R);
+eq("str 12 marks", [st(12, 0).heavyAt, st(12, 0).lift, st(12, 0).strain], [36, 72, 144]);
+eq("str 15 lift", st(15, 0).lift, 112.5);
+eq("35.9 light", st(12, 35.9).state, "light");
+eq("36 heavy", st(12, 36).state, "heavy");
+eq("72 still heavy", st(12, 72).state, "heavy");
+eq("72.1 overloaded", [st(12, 72.1).state, st(12, 72.1).overloaded, st(12, 72.1).heavy], ["overloaded", true, true]);
+eq("144.1 too much", st(12, 144.1).state, "tooMuch");
+eq("nothing is light", st(0, 0).state, "light");
+eq("small", st(12, 27, 0.75).state, "heavy");
+eq("large", [st(12, 71, 2).state, st(12, 72, 2).state], ["light", "heavy"]);
+eq("weight", weightOf([{ weight: 2, quantity: 3 }, { weight: 5, carry: "dropped" }, { weight: 1.5 }]), 7.5);
+eq("fits", [fitsIn(10, 8, 2), fitsIn(10, 8, 2.1), fitsIn(0, 500, 500)], [true, false, true]);
+console.log(pass, "pass", fail, "fail");

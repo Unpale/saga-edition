@@ -1,0 +1,217 @@
+{
+  "_id": "sagaV754b0e13246",
+  "name": "T4-B Heavy Tank",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "tracked",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 12,
+    "abilities": {
+      "str": {
+        "value": 52
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 200,
+      "max": 200,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 9,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "40 km/h",
+    "space": {
+      "character": 4,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 3,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "300 Kilograms",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "fffb0847",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "7785c7e8",
+        "role": "gunner",
+        "label": "Heavy Laser Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "36e6552e",
+        "role": "gunner",
+        "label": "Concussion Missiles, Triple",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "T4-B Heavy Tank",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "74e31765292b28c6",
+      "name": "Heavy Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "6000",
+        "costBase": 6000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Military",
+        "station": "7785c7e8",
+        "damage": "5d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 2,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3ee674d90b2f9d92",
+      "name": "Concussion Missiles, Triple",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "36e6552e",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "8d10",
+        "multiplier": 2,
+        "area": "burst",
+        "areaRadius": 2,
+        "range": "missile",
+        "tractor": false,
+        "guided": true,
+        "damageType": "energy",
+        "ammoType": "Concussion Missiles",
+        "ammoCapacity": 30,
+        "ammoLeft": 30
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 36500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 12,
+        "reflex": 15,
+        "flatFooted": 14,
+        "fortitude": 31,
+        "threshold": 51,
+        "hp": 200,
+        "initiative": 2,
+        "perception": 6,
+        "pilot": 2,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 38,
+        "baseAttack": 2,
+        "weapons": {
+          "Heavy Laser Cannons": {
+            "attack": 4,
+            "damage": "5d10x2, 2-Square Splash"
+          },
+          "Concussion Missiles, Triple": {
+            "attack": 4,
+            "damage": "8d10x2, 2-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

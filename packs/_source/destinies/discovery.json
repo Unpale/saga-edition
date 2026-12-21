@@ -1,0 +1,66 @@
+{
+  "_id": "sagaD2b30165cbeb",
+  "name": "Discovery",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>You are destined to find a person, a species, an object or a place that was lost or unknown. It is found only after a long search, or by chance on a path you set out on long ago.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "",
+    "modifiers": [
+      {
+        "target": "defense.all",
+        "value": 1,
+        "formula": "",
+        "type": "destiny",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "allies",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": -1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ]
+  }
+}

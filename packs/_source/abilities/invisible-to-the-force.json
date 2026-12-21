@@ -1,0 +1,28 @@
+{
+  "_id": "sagaAb16415d1779",
+  "name": "Invisible to the Force",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>No Force power, Force talent or Use the Force check can detect it, including Sense Force, Sense Surroundings and Telepathy.</p>",
+    "rules": [
+      "forceInvisible"
+    ],
+    "immune": [
+      "senseForce",
+      "senseSurroundings",
+      "telepathy"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Taozin"
+      ],
+      "plain": "Invisible to the Force",
+      "covers": [
+        "Invisible to the Force"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_id": "sagaFa5be8bd553b",
+  "name": "Rapid Assault",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Double Attack or Dual Weapon Mastery I, Base attack bonus +6",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 0,
+        "condition": "spend a Force Point: two attacks as a standard action (two weapons, or Double Attack), never more than two",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "fullAttack"
+        ],
+        "action": "standard",
+        "confirm": true
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Wielding two weapons or a weapon you can use Double Attack with, spend a Force Point to make two attacks as a standard action. The usual penalties apply, and you never make more than two attacks this way.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 280000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

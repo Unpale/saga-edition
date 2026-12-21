@@ -1,0 +1,26 @@
+{
+  "_id": "sagaTpl754d860bc",
+  "_key": "!items!sagaTpl754d860bc",
+  "name": "Made by Roche",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Easy to modify: +5 on Mechanics checks to modify its appendages, accessories and tools mounted on appendages (not when it works on itself).</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Easy to modify: +5 on Mechanics checks to modify its appendages, accessories and"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

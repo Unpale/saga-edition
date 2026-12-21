@@ -1,0 +1,68 @@
+{
+  "_id": "sagaTcb68ce7e7fe",
+  "name": "Targeting Package",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "4th-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Next attack only, against a target in sight at point-blank range or in reach. Lost if you take another action first.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend two swift actions in one round to gain +2 on attack and damage rolls with your next attack against a target in point-blank range or reach and in sight. Lost if you take another action first. Stacks with Point-Blank Shot.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid4",
+    "action": "swift",
+    "actionTimes": 2,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5253000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

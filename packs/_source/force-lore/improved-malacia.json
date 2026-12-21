@@ -1,0 +1,52 @@
+{
+  "_id": "sagaLab40b06cc05",
+  "name": "Improved Malacia",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Malacia",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Kept going as a swift action",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "setMaintain": "swift"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Keeping up the damage threshold penalty from Malacia takes a swift action each round instead of a standard action.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 30000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

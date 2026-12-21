@@ -1,0 +1,33 @@
+{
+  "_id": "sagaBg6e916ac4a8",
+  "name": "Disgraced",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "deception",
+      "gatherInformation",
+      "stealth"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "a deceptive appearance for yourself is one step simpler",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "deception-deceive-deceptive-appearance"
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>Making a deceptive appearance for yourself counts as one step simpler.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

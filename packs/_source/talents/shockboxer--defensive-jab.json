@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT860379a1c62",
+  "name": "Defensive Jab",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shockboxer",
+    "prerequisites": [
+      "Retaliation Jab"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Unarmed and fighting defensively",
+        "grants": "meleeAttack",
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When unarmed and you Fight Defensively, make one unarmed attack against an adjacent target as a free action.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5980000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

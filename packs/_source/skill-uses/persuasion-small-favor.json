@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK985a7f95228",
+  "name": "Small Favor",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-small-favor",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per day.",
+    "success": "+10 competence on one Gather Information or Knowledge check within 24 hours.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>+10 competence on one Gather Information or Knowledge check within 24 hours.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "day",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE546d081e249",
+  "name": "Field Kit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 10,
+    "cost": 1000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "A field kit is required for checks to endure extreme temperatures",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "survival-endure-extreme-temperatures"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A pack of survival supplies: two purifying canteens, a sunshield roll, a week of ration packs, two glow rods, two breath masks, 24 filters, 12 atmosphere canisters and an all-temperature cloak. Required to make Survival checks to endure extreme temperatures.</p>",
+    "stackable": false,
+    "size": "small"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 809000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

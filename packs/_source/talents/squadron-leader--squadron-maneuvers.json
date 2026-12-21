@@ -1,0 +1,57 @@
+{
+  "_id": "sagaTe15ca0973a5",
+  "name": "Squadron Maneuvers",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Squadron Leader",
+    "prerequisites": [],
+    "requirements": "Charisma 13, any talent from the Expert Pilot or Gunner talent tree",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Has the benefits of {source}'s chosen Expert Pilot or Gunner talent.",
+        "modifiers": [],
+        "action": "",
+        "lendsFrom": [
+          "Expert Pilot",
+          "Gunner"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose an Expert Pilot or Gunner talent you have. Once per encounter, as a standard action, give its benefits to your whole squadron until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5613000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

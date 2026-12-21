@@ -1,0 +1,59 @@
+{
+  "_id": "sagaEbb4edc0ea6d",
+  "name": "Holo Converter",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Communications",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": 3000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 5,
+        "condition": "Posing as another person over a holo transmission",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "deception-deceive-deceptive-appearance"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Attaches to a holoprojector and alters the outgoing image and voice, including apparent gender and species, with up to 10 stored personas. Gives a +5 equipment bonus on Deception checks to convince the receiver you are someone else.</p><p><em>Data types Holo.</em></p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 711000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

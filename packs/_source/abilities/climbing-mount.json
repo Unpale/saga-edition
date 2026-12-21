@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb22b38bc755",
+  "name": "Climbing Mount",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Falling, it catches itself with a Climb check at the surface's own DC, with no increase. A rider trained in Ride is caught with it.</p>",
+    "modifiers": [
+      {
+        "target": "skill.climb",
+        "value": 20,
+        "formula": "",
+        "type": "",
+        "condition": "catching itself when falling: no increase to the DC",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Bolotaur"
+      ],
+      "plain": "Climbing Mount",
+      "covers": [
+        "Climbing Mount"
+      ]
+    }
+  }
+}

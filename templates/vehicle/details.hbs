@@ -1,0 +1,46 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.own"}}</h3></div>
+  <div class="vehicle-grid">
+    {{#each abilities}}
+    <label>{{localize label}} <input type="number" name="system.abilities.{{key}}.value" value="{{value}}" min="0"> <span class="unit">{{mod}}</span></label>
+    {{/each}}
+    <label>{{localize "SAGA.Vehicle.armor"}} <input type="number" name="system.armor" value="{{system.armor}}" min="0"></label>
+    <label>{{localize "SAGA.DR.label"}} <input type="number" name="system.damageReduction" value="{{system.damageReduction}}" min="0"></label>
+    <label>{{localize "SAGA.Vehicle.speedCharacter"}} <input type="number" name="system.speed.character" value="{{system.speed.character}}" min="0"></label>
+    {{#if isStarship}}<label>{{localize "SAGA.Vehicle.speedStarship"}} <input type="number" name="system.speed.starship" value="{{system.speed.starship}}" min="0"></label>{{/if}}
+    <label>{{localize "SAGA.Vehicle.maxVelocity"}} <input type="text" name="system.maxVelocity" value="{{system.maxVelocity}}"></label>
+    <label>{{localize "SAGA.Vehicle.spaceCharacter"}} <input type="number" name="system.space.character" value="{{system.space.character}}" min="1"></label>
+    {{#if isStarship}}<label>{{localize "SAGA.Vehicle.spaceStarship"}} <input type="text" name="system.space.starship" value="{{system.space.starship}}"></label>{{/if}}
+    <label>{{localize "SAGA.Vehicle.cover"}} <select name="system.cover">{{selectOptions covers selected=system.cover localize=true}}</select></label>
+    <label>{{localize "SAGA.Vehicle.computerFriendly"}} <input type="checkbox" name="system.computerFriendly" {{checked system.computerFriendly}}></label>
+  </div>
+  {{#if group}}
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.group.title"}}</h3><span class="hint">{{localize "SAGA.Vehicle.group.hint"}}</span></div>
+  {{#if group.leader}}<p class="hint">{{localize "SAGA.Vehicle.group.leaderIs"}} {{group.leader}}</p>{{/if}}
+  <div class="vehicle-grid">
+    <label>{{localize "SAGA.Vehicle.group.benefit"}} <select name="system.group.benefit">{{selectOptions group.benefits selected=system.group.benefit localize=true}}</select></label>
+  </div>
+  {{#if group.members.length}}
+  <ol class="item-list vehicle-systems">
+    {{#each group.members}}
+    <li class="item-row"><div class="item-line"><span class="item-name">{{name}}</span>
+      <span class="controls"><button type="button" class="icon" data-action="removeMember" data-uuid="{{uuid}}" data-tooltip="{{localize 'SAGA.Vehicle.group.remove'}}"><i class="fa-solid fa-xmark" inert></i></button></span></div></li>
+    {{/each}}
+  </ol>
+  {{else}}<p class="empty">{{localize "SAGA.Vehicle.group.none"}}</p>{{/if}}
+  {{/if}}
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.crewHead"}}</h3></div>
+  <div class="vehicle-grid">
+    <label>{{localize "SAGA.Vehicle.crew"}} <input type="number" name="system.crew" value="{{system.crew}}" min="0"></label>
+    <label>{{localize "SAGA.Vehicle.quality"}} <select name="system.quality">{{selectOptions qualities selected=system.quality localize=true}}</select></label>
+    <label>{{localize "SAGA.Vehicle.passengers"}} <input type="number" name="system.passengers" value="{{system.passengers}}" min="0"></label>
+    <label>{{localize "SAGA.Vehicle.escapePods"}} <input type="number" name="system.escapePods" value="{{system.escapePods}}" min="0"></label>
+    <label>{{localize "SAGA.Vehicle.cargo"}} <input type="text" name="system.cargo" value="{{system.cargo}}"></label>
+    <label>{{localize "SAGA.Vehicle.consumables"}} <input type="text" name="system.consumables" value="{{system.consumables}}"></label>
+    <label>{{localize "SAGA.Vehicle.carriedCraft"}} <input type="text" name="system.carriedCraft" value="{{system.carriedCraft}}"></label>
+    {{#if isStarship}}<label>{{localize "SAGA.Vehicle.hyperdrive"}} <input type="text" name="system.hyperdrive" value="{{system.hyperdrive}}"></label>
+    <label data-tooltip="{{localize 'SAGA.Vehicle.hyperdriveFrom'}}">{{localize "SAGA.VehicleSystem.hyperdriveClass"}} <span class="unit">{{#if hyperdriveClass}}×{{hyperdriveClass}}{{else}}–{{/if}}</span></label>{{/if}}
+    <label>{{localize "SAGA.Item.Availability"}} <input type="text" name="system.availability" value="{{system.availability}}"></label>
+    <label>{{localize "SAGA.Item.Cost"}} <input type="text" name="system.cost" value="{{system.cost}}"></label>
+  </div>
+</section>

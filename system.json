@@ -1,0 +1,350 @@
+{
+  "id": "saga-edition",
+  "title": "Star Wars Saga Edition",
+  "description": "A from-scratch system for the Star Wars Roleplaying Game, Saga Edition. Game rules and game content (classes, talents, feats, items); no setting lore.",
+  "version": "0.44.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "esmodules": [
+    "saga.mjs"
+  ],
+  "styles": [
+    "styles/saga.css",
+    "styles/hud.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biography",
+          "notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "biography",
+          "notes"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "workstation": {}
+    },
+    "Item": {
+      "class": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "species": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "feat": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "talent": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "forcePower": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "maneuver": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "droidSystem": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "destiny": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "vehicleSystem": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "forceTechnique": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "forceSecret": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "unleashed": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "forceRegimen": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "forceTradition": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "upgrade": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "skillUse": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "hazard": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "background": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "followerTemplate": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    },
+    "RegionBehavior": {
+      "concealment": {}
+    }
+  },
+  "socket": true,
+  "packs": [
+    {
+      "name": "classes",
+      "label": "Heroic Classes",
+      "path": "packs/classes",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "species",
+      "label": "Species",
+      "path": "packs/species",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "talents",
+      "label": "Talents",
+      "path": "packs/talents",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "feats",
+      "label": "Feats",
+      "path": "packs/feats",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "armor",
+      "label": "Armor",
+      "path": "packs/armor",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "weapons",
+      "label": "Weapons",
+      "path": "packs/weapons",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "destinies",
+      "label": "Destinies",
+      "path": "packs/destinies",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "equipment",
+      "label": "Equipment",
+      "path": "packs/equipment",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "droid-systems",
+      "label": "Droid Systems",
+      "path": "packs/droid-systems",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "droids",
+      "label": "Droids",
+      "path": "packs/droids",
+      "type": "Actor",
+      "system": "saga-edition"
+    },
+    {
+      "name": "tables",
+      "label": "Tables",
+      "path": "packs/tables",
+      "type": "RollTable",
+      "system": "saga-edition"
+    },
+    {
+      "name": "vehicles",
+      "label": "Vehicles",
+      "path": "packs/vehicles",
+      "type": "Actor",
+      "system": "saga-edition"
+    },
+    {
+      "name": "vehicle-systems",
+      "label": "Vehicle Systems",
+      "path": "packs/vehicle-systems",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "force-lore",
+      "label": "Force Techniques, Secrets, Regimens and Traditions",
+      "path": "packs/force-lore",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "force-powers",
+      "label": "Force Powers",
+      "path": "packs/force-powers",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "upgrades",
+      "label": "Equipment Upgrades",
+      "path": "packs/upgrades",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "skill-uses",
+      "label": "Skill Uses",
+      "path": "packs/skill-uses",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "hazards",
+      "label": "Hazards",
+      "path": "packs/hazards",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "npcs",
+      "label": "NPCs and Creatures",
+      "path": "packs/npcs",
+      "type": "Actor",
+      "system": "saga-edition"
+    },
+    {
+      "name": "abilities",
+      "label": "Creature Abilities",
+      "path": "packs/abilities",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "backgrounds",
+      "label": "Backgrounds",
+      "path": "packs/backgrounds",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "maneuvers",
+      "label": "Starship Maneuvers",
+      "path": "packs/maneuvers",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "unleashed",
+      "label": "Unleashed Abilities",
+      "path": "packs/unleashed",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "followers",
+      "label": "Follower Templates",
+      "path": "packs/followers",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
+      "name": "templates",
+      "label": "Templates",
+      "path": "packs/templates",
+      "type": "Item",
+      "system": "saga-edition"
+    }
+  ],
+  "grid": {
+    "distance": 1,
+    "units": "sq"
+  },
+  "primaryTokenAttribute": "hp",
+  "initiative": "1d20 + @skills.initiative.total"
+}

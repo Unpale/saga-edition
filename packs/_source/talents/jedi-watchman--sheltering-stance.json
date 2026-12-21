@@ -1,0 +1,41 @@
+{
+  "_id": "sagaTc345e033462",
+  "name": "Sheltering Stance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Watchman",
+    "prerequisites": [
+      "Vigilance"
+    ],
+    "requirements": "Block or Deflect",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "shieldsAllies"
+    ],
+    "description": "<p>While adjacent to an ally, use Block or Deflect on attacks against it without spending a Force Point.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5438000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

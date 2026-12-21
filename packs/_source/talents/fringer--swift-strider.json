@@ -1,0 +1,100 @@
+{
+  "_id": "sagaT056c4af2c47",
+  "name": "Swift Strider",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fringer",
+    "prerequisites": [
+      "Long Stride",
+      "Sidestep"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Blurring Burst",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Sudden Assault",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "No Reflex Defense penalty for this charge.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Weaving Stride",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "for each attack of opportunity made against you during the move (cumulative)",
+            "group": "",
+            "useSkill": "",
+            "type": "dodge"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: move your speed as a move action and gain +2 Reflex Defense for the encounter; charge as a standard action with no Reflex Defense penalty; or move your speed as a move action gaining a cumulative +2 dodge bonus to Reflex Defense per attack of opportunity provoked, until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5795000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

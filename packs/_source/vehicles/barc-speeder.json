@@ -1,0 +1,174 @@
+{
+  "_id": "sagaV86bdd7a71dc",
+  "name": "BARC Speeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 5,
+    "abilities": {
+      "str": {
+        "value": 19
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 45,
+      "max": 45,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "520 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 1,
+    "cargo": "5 Kilograms",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "8,300 (1,550 Used)",
+    "stations": [
+      {
+        "id": "65124101",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "039303d9",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "BARC Speeder",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "1758fbafd45ca3d4",
+      "name": "Light Blaster Cannons, Twin",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "1200",
+        "costBase": 7200,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Licensed",
+        "station": "65124101",
+        "damage": "5d10",
+        "multiplier": 1,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "blasterCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 5700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 5,
+        "reflex": 14,
+        "flatFooted": 10,
+        "fortitude": 14,
+        "threshold": 19,
+        "hp": 45,
+        "initiative": 11,
+        "perception": 8,
+        "pilot": 11,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 14,
+        "baseAttack": 5,
+        "weapons": {
+          "Light Blaster Cannons, Twin": {
+            "attack": 8,
+            "damage": "5d10"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "sagaF76a82255d24",
+  "name": "Never Surrender",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Endurance",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.endurance",
+        "keep": "second",
+        "max": 1,
+        "per": "item",
+        "skillUse": "endurance-never-surrender"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Stay up at 1 hit point",
+        "trigger": "hurtDrop",
+        "action": "reaction",
+        "checkSkill": "endurance",
+        "checkDc": "@damage",
+        "leavesAt": 1,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>The first time in an encounter you would drop to 0 hit points, make an Endurance check as a reaction, DC equal to the damage dealt. On a success you drop to 1 hit point instead.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "endurance-never-surrender"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 396000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT270589d90ac",
+  "name": "Force Directed Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blazing Chain",
+    "prerequisites": [],
+    "requirements": "Trained in Use the Force",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "turnEnd",
+        "label": "Judge the next shot from a square",
+        "action": "swift",
+        "endsOn": "attack",
+        "shotFrom": 12
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, pick a square within 12 squares in sight. Your next energy weapon ranged attack before your next turn ends uses that square as its origin for cover and concealment; you still need line of sight to the target.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5934000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

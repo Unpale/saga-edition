@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK2a04e822953",
+  "name": "Improved Sleight of Hand",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-improved-sleight-of-hand",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception of observers, who must beat both this and your Sleight of Hand check",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Observers must beat both this check and your Sleight of Hand Stealth check with Perception.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Observers must beat both this check and your Sleight of Hand Stealth check with Perception.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "perception",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

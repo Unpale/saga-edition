@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT3ff0912e323",
+  "name": "Attract Minion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mastermind",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You gain a loyal nonheroic minion whose level is three-quarters of your character level. Can be taken more than once for more minions, though normally only one travels with you.</p><p><em> Its Use button on the Talents tab picks the minion.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Bring a minion",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "bringsMinion": "floor(@level * 3 / 4)"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1161000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

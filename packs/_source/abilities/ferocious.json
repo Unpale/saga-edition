@@ -1,0 +1,32 @@
+{
+  "_id": "sagaAb8848427d9b",
+  "name": "Ferocious",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It may reroll a failed attack roll made with a natural weapon, but must keep the reroll.</p>",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "second",
+        "when": [
+          "natural"
+        ],
+        "condition": "Ferocious: reroll a failed attack; the second result stands"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mantellian Savrip (Beast)"
+      ],
+      "plain": "Ferocious",
+      "covers": [
+        "Ferocious"
+      ]
+    }
+  }
+}

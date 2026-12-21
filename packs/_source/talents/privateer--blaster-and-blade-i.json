@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT84084215fea",
+  "name": "Blaster and Blade I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Privateer",
+    "prerequisites": [],
+    "requirements": "Dual Weapon Mastery I, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Pistols)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "one attack with this and one with the pistol in the other hand, as a standard action",
+        "group": "Advanced Melee Weapons",
+        "useSkill": "",
+        "when": [
+          "twoWeapons",
+          "fullAttack"
+        ],
+        "action": "standard",
+        "state": [
+          "holdingTwoWeapons"
+        ],
+        "confirm": true,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a single attack with an advanced melee weapon as a standard action, make a pistol attack as a free action if holding both. Both attacks take the normal two-weapon penalties.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5191000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

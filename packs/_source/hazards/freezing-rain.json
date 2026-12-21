@@ -1,0 +1,54 @@
+{
+  "_id": "sagaHzca5a066818",
+  "name": "Freezing Rain",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A creature or object starts its turn in the freezing rain.",
+    "attack": 6,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Every 10 minutes until the creature leaves the storm.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "endurance",
+        "dc": 26,
+        "requires": "",
+        "text": "Pushes on through the storm; +5 circumstance bonus to Fortitude Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 16,
+        "requires": "",
+        "text": "Recognizes the freezing rain before it arrives.",
+        "ends": false
+      }
+    ],
+    "special": "The persistent condition cannot be recovered until the victim rests for at least 1 hour in a normal environment. An object exposed for 1 hour or more ices over: attacks and skill checks using it take -2 until the ice is cleared.",
+    "description": "<p>Icy rain that chills to the bone and coats everything in ice.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

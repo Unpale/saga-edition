@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT1a6077b58f5",
+  "name": "Instruction",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Ideologue",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May make one skill check using {source}'s skill modifier (not Use the Force) before the encounter ends.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter as a standard action, an ally within 6 squares may make one skill check this encounter using your skill modifier, except Use the Force. Can be taken more than once for extra uses.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5170000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

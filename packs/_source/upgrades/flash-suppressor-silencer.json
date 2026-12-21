@@ -1,0 +1,78 @@
+{
+  "_id": "sagaU60335a2970c",
+  "name": "Flash Suppressor/Silencer",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 0,
+    "cost": 400,
+    "costText": "",
+    "availability": "Common",
+    "only": "Slugthrowers of Small size or larger",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Flash Suppressor/Silencer: -10 on Perception checks to hear or see the shot",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Perception checks to hear the shot or spot the muzzle flash of this weapon take a -10 penalty. The weapon's maximum range is shortened by two range increments.</p>",
+    "prefix": "Silenced",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "small",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "rangeBandsLost",
+        "how": "add",
+        "value": "2",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 42000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

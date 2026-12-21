@@ -1,0 +1,58 @@
+{
+  "_id": "sagaT235e9ecd691",
+  "name": "Hotwire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outlaw Tech",
+    "prerequisites": [],
+    "requirements": "Trained in Mechanics",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "mechanics",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-computer-improve-access"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use your Mechanics modifier instead of Use Computer to improve access, counting as trained. Use Computer rerolls you have can reroll the Mechanics check instead.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5608000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

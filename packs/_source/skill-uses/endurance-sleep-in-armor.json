@@ -1,0 +1,73 @@
+{
+  "_id": "sagaKe9c7da3bd8c",
+  "name": "Sleep in Armor",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-sleep-in-armor",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Light armor",
+        "dc": 10
+      },
+      {
+        "label": "Medium armor",
+        "dc": 15
+      },
+      {
+        "label": "Heavy armor",
+        "dc": 20
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You do not sleep and move -1 persistent step on the condition track, removed only by sleeping for 8 hours.",
+    "tiers": [],
+    "description": "<p>Sleep while wearing armor; the DC depends on the armor type.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

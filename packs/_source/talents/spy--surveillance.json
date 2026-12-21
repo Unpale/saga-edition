@@ -1,0 +1,127 @@
+{
+  "_id": "sagaT8ebe1c32c14",
+  "name": "Surveillance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Spy",
+    "prerequisites": [],
+    "requirements": "Trained in Perception",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "perception-surveillance"
+      },
+      {
+        "target": "attack.all",
+        "value": 2,
+        "condition": "Surveillance target",
+        "group": "",
+        "useSkill": "",
+        "type": "insight",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "marked": true,
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Until the end of {source}'s next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "against {source}'s Surveillance target",
+            "group": "",
+            "useSkill": "",
+            "type": "insight",
+            "marked": true,
+            "markedBy": "Surveillance",
+            "markOf": "source"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Under {source}'s surveillance.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a full-round action, make a Perception check against DC 15 or the target's Stealth result, whichever is higher. On success you and allies in sight who can hear you gain +2 insight on attacks against it until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsUses": [
+      "perception-surveillance"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5219000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

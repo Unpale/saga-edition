@@ -1,0 +1,73 @@
+{
+  "_id": "sagaF01837832551",
+  "name": "Hobbling Strike",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Sneak Attack, Rapid Shot or Rapid Strike",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.all",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "instead of that extra damage: the target is 1 square slower for the encounter",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "confirm": true,
+        "insteadOf": [
+          "Sneak Attack",
+          "Rapid Shot",
+          "Rapid Strike"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "encounter",
+        "label": "Slowed",
+        "stackTo": 12,
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -1,
+            "keep": "second",
+            "max": 1
+          }
+        ],
+        "trigger": "damage",
+        "triggerTags": [
+          "Hobbling Strike"
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Whenever you would deal extra damage from Sneak Attack, Rapid Shot or Rapid Strike, you may instead reduce the target's speed by 1 square until the end of the encounter.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 439000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

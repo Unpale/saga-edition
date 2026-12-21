@@ -1,0 +1,53 @@
+{
+  "_id": "sagaL464231a60e5",
+  "name": "Linked Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "force",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Linked Power: neither power can be altered by techniques, secrets or Force Points",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Link a second power to it",
+        "cost": "forcePoint",
+        "grants": "power",
+        "nextTurn": true,
+        "plain": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Spend a Force Point when you use a Force power to link a second Force power to it. The second power goes off as a free action at the start of your next turn. Neither power can be modified in any way, including by Force techniques, Force secrets or Force Points.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 69000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

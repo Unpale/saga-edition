@@ -1,0 +1,60 @@
+{
+  "_id": "sagaTb1220f140bc",
+  "name": "Fear Me",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infamy",
+    "prerequisites": [
+      "Attract Minion",
+      "Inspire Fear I",
+      "Inspire Fear II"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction when one of your minions moves down the condition track, reduce the steps by 1 and it regains hit points equal to your heroic level. Not on a minion at 0 hit points or the bottom of the track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "allyHurt"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5797000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

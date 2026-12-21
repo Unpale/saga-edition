@@ -1,0 +1,39 @@
+{
+  "_id": "sagaHzbc93fd0fa1",
+  "name": "Smoke",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A creature starts its turn in the smoke.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the smoke.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Everything in the smoke has concealment.",
+    "description": "<p>Choking smoke that blocks vision and stings the eyes.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

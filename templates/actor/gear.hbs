@@ -1,0 +1,62 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="gear">
+  <div class="suite-bar">
+    <div class="readout resource wide"><input type="number" name="system.credits" value="{{system.credits}}"><span class="eyebrow">&#xE1C0; {{localize "SAGA.Credits"}}</span></div>
+    <button type="button" class="suite-tool{{#if ledger.owe}} due{{/if}}" data-action="openLedger" data-tooltip="{{localize 'SAGA.Ledger.openTip'}}"><i class="fa-solid fa-book-open" inert></i> {{localize "SAGA.Ledger.name"}}{{#if ledger.owe}} <b>{{ledger.count}}</b>{{/if}}</button>
+    {{#if shops}}<button type="button" class="suite-tool" data-open-shop><i class="fa-solid fa-store" inert></i> {{localize "SAGA.Shop.title"}}</button>{{/if}}
+    <div class="readout{{#if load.warn}} warn{{/if}}" data-tooltip="{{load.tip}}"><span class="value">{{totalWeight}}<small> / {{load.heavyAt}} kg</small></span><span class="eyebrow">{{localize "SAGA.Gear.carried"}}{{#if load.warn}}: {{load.label}}{{/if}}</span></div>
+    <div class="readout{{#if hands.over}} warn{{/if}}" {{#if hands.over}}data-tooltip="{{localize 'SAGA.Carry.tooMany'}}"{{/if}}><span class="value">{{hands.used}}<small> / {{hands.max}}</small></span><span class="eyebrow">{{localize "SAGA.Carry.hands"}}</span></div>
+  </div>
+  {{#if powered.length}}
+  <div class="block-head"><h3>{{localize "SAGA.Run.heading"}}</h3><span class="hint">{{localize "SAGA.Run.hint"}}</span></div>
+  <ol class="item-list powered-list">
+    {{#each powered}}
+    <li class="item-row{{#if running}} is-running{{/if}}" data-item-id="{{id}}">
+      <div class="item-line">
+        {{#if canSwitch}}<button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleActive" aria-pressed="{{active}}" data-tooltip="{{localize 'SAGA.Limit.switch'}}">{{#if active}}{{localize "SAGA.Limit.on"}}{{else}}{{localize "SAGA.Limit.off"}}{{/if}}</button>{{/if}}
+        <img src="{{img}}" alt="">
+        <a class="item-name" data-action="editItem">{{name}}</a>
+        <span class="tags"><span class="tag">{{host}}</span>{{#if run}}<span class="tag{{#if empty}} warn{{/if}}">{{run}}</span>{{/if}}{{#if store}}<span class="tag">{{store}}</span>{{/if}}{{#if running}}<span class="tag fit">{{localize "SAGA.Run.running"}}</span>{{/if}}</span>
+        {{#if canUse}}<button type="button" class="add" data-action="useCharge" data-tooltip="{{localize 'SAGA.Run.useTip'}}"><i class="fa-solid fa-bolt" inert></i> {{localize "SAGA.Run.use"}}</button>{{/if}}
+        {{#if runs}}<button type="button" class="add" data-action="newCell" data-tooltip="{{localize 'SAGA.Run.newCellTip'}}"><i class="fa-solid fa-battery-full" inert></i> {{localize "SAGA.Run.newCell"}}</button>{{/if}}
+      </div>
+    </li>
+    {{/each}}
+  </ol>
+  {{/if}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Gear.weapons"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="weapon"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Gear.addWeapon"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="weapon"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if items.weapon.length}}
+    <ol class="item-list">
+      {{#each items.weapon}}{{> saga.itemRow this grippable=true}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.weapons"}}</p>
+    {{/if}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Gear.armor"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="armor"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Gear.addArmor"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="armor"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if items.armor.length}}
+    <ol class="item-list">
+      {{#each items.armor}}{{> saga.itemRow this wearable=true}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.armor"}}</p>
+    {{/if}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Gear.equipment"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="equipment"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Gear.addEquipment"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="equipment"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if items.equipment.length}}
+    <ol class="item-list">
+      {{#each items.equipment}}{{> saga.itemRow this}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.equipment"}}</p>
+    {{/if}}
+</section>

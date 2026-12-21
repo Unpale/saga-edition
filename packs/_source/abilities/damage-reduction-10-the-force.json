@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAb8fdf28b6f7",
+  "name": "Damage Reduction 10 (the Force)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Damage reduction 10, against damage dealt by the Force only.</p>",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 10,
+        "formula": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "against": [
+          "force"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Derriphan"
+      ],
+      "plain": "Damage Reduction 10 (the Force)",
+      "covers": [
+        "Damage Reduction 10 vs Force effects"
+      ]
+    }
+  }
+}

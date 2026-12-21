@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT76dc8d9ba1a",
+  "name": "Acrobatic Recovery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.acrobatics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "acrobatics-acrobatic-recovery"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When something would knock you prone, make a DC 20 Acrobatics check to stay on your feet.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "acrobatics-acrobatic-recovery"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1044000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

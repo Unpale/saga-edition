@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT5557a721c47",
+  "name": "Rising Anger",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blazing Chain",
+    "prerequisites": [],
+    "requirements": "Force Sensitivity, Dark Side Score 1 or more",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "condition": "next attack only; +1 more per further use before attacking, maximum +5",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per round, as a reaction when an enemy damages an ally or moves it down the condition track, gain +1 morale on your next attack roll. Repeated uses before you attack stack to +5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "allyHurt"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5936000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "sagaVfa5b5b50f73",
+  "name": "PAC",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 30
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 8,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "50 km/h",
+    "space": {
+      "character": 6,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "skilled",
+    "passengers": 112,
+    "cargo": "4 Tons",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "37,000",
+    "stations": [
+      {
+        "id": "962f8dee",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "8afbff33",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Crew: 2 OOM-Series Battle Droids (Skilled Crew Quality).</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "PAC",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 28300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 4,
+        "reflex": 9,
+        "flatFooted": 8,
+        "fortitude": 20,
+        "threshold": 70,
+        "hp": 120,
+        "initiative": -3,
+        "perception": 6,
+        "pilot": -3,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 32,
+        "baseAttack": 2,
+        "weapons": {}
+      }
+    }
+  }
+}

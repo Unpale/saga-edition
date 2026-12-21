@@ -1,0 +1,103 @@
+{
+  "_id": "sagaLffca2708f16",
+  "name": "Vo'ren's Third Cadence",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "3 hours",
+    "needs": "A lightsaber, 180 wax cylinders and 16,290 ball bearings",
+    "tiers": [
+      {
+        "dc": 23,
+        "text": "+1 Force bonus on ranged attack rolls made with the Redirect Shot talent."
+      },
+      {
+        "dc": 28,
+        "text": "+2 Force bonus on ranged attack rolls made with the Redirect Shot talent."
+      },
+      {
+        "dc": 33,
+        "text": "+2 Force bonus on ranged attack rolls made with the Redirect Shot talent. You may spend Force Points on Use the Force checks to Block or Deflect even when it is not your turn, outside the one Force Point per round limit."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 23,
+        "onlyFor": [
+          "Redirect Shot"
+        ]
+      },
+      {
+        "target": "attack.ranged",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 28,
+        "onlyFor": [
+          "Redirect Shot"
+        ]
+      },
+      {
+        "target": "attack.ranged",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 33,
+        "onlyFor": [
+          "Redirect Shot"
+        ]
+      },
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "Force Points on Block or Deflect, even when it is not your turn",
+        "group": "",
+        "useSkill": "",
+        "atResult": 33,
+        "onlyFor": [
+          "block",
+          "deflect"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>An advanced lightsaber precision drill that improves redirected shots and your defense against irregular attacks. Make a Use the Force check with a penalty equal to your Dark Side Score; the result sets the benefit.</p>",
+    "darkSidePenalty": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 82000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

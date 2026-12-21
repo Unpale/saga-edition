@@ -1,0 +1,43 @@
+{
+  "_id": "sagaMvc04eb4446b",
+  "name": "Evasive Action",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "dogfight"
+    ],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Attempt to disengage from the dogfight at once, with no action needed, with +2 on the opposed Pilot check.",
+        "check": 2
+      },
+      {
+        "dc": 20,
+        "text": "Attempt to disengage from the dogfight at once, with no action needed, with +5 on the opposed Pilot check.",
+        "check": 5
+      },
+      {
+        "dc": 25,
+        "text": "Attempt to disengage from the dogfight at once, with no action needed, with +10 on the opposed Pilot check.",
+        "check": 10
+      },
+      {
+        "dc": 30,
+        "text": "Attempt to disengage from the dogfight at once, with no action needed, with +20 on the opposed Pilot check.",
+        "check": 20
+      }
+    ],
+    "special": "",
+    "action": "move",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You make an immediate, boosted attempt to break out of a dogfight.</p>",
+    "does": "disengage"
+  }
+}

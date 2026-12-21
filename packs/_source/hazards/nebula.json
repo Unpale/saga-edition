@@ -1,0 +1,47 @@
+{
+  "_id": "sagaHz9de3deb185",
+  "name": "Nebula",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A starship starts its turn in the nebula.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "(2d6) * 2",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "hour",
+    "recurrence": "Every hour until the starship leaves.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "mechanics",
+        "dc": 24,
+        "requires": "",
+        "text": "Keeps the dust and gas out of the ship's systems for 1 hour; can be repeated each hour.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Fortitude Defense by 5 or more, one system of the GM's choice stops working and cannot be repaired until the ship leaves the nebula.",
+    "description": "<p>A cloud of dust and gas that clogs a starship's systems.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

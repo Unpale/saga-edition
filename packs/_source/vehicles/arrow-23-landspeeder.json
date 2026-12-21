@@ -1,0 +1,170 @@
+{
+  "_id": "sagaVd639c2aa473",
+  "name": "Arrow-23 Landspeeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 2,
+    "abilities": {
+      "str": {
+        "value": 32
+      },
+      "dex": {
+        "value": 19
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 120,
+      "max": 120,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 5,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "400 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "normal",
+    "passengers": 5,
+    "cargo": "800 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "10,800 (3,400 Used)",
+    "stations": [
+      {
+        "id": "ba739ca9",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "de997e8d",
+        "role": "gunner",
+        "label": "Grenade Launcher",
+        "actor": "",
+        "cover": "cover"
+      }
+    ],
+    "notes": "<p>Cover not given (left at the default).</p><p>Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Arrow-23 Landspeeder",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "76f5b70941178912",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "ba739ca9",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 1,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 4000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e22c5c666e25c8a4",
+      "name": "Grenade Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "de997e8d",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d6",
+        "multiplier": 1,
+        "area": "burst",
+        "areaRadius": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 3600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 2,
+        "reflex": 17,
+        "flatFooted": 13,
+        "fortitude": 21,
+        "threshold": 31,
+        "hp": 120,
+        "initiative": 7,
+        "perception": 5,
+        "pilot": 7,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 9,
+        "baseAttack": 0,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 1,
+            "damage": "4d10"
+          },
+          "Grenade Launcher": {
+            "attack": 1,
+            "damage": "4d6, 2-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

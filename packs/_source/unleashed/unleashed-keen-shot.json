@@ -1,0 +1,40 @@
+{
+  "_id": "sagaN7341935da18",
+  "name": "Unleashed Keen Shot",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Keen Shot"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "Attacks ignore all cover.",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "condition": "Unleashed Keen Shot: ignore all cover",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "description": "<p>Use it when you make a ranged attack. Until the start of your next turn your attacks ignore all cover.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

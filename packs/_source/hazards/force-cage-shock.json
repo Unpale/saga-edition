@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHzCageShk001",
+  "name": "Force Cage Shock",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature breaks into or out of a force cage.",
+    "attack": null,
+    "defense": "",
+    "damage": "3d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "description": "<p>The charge of a force cage, against whoever breaks in or out.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "energy",
+    "area": "",
+    "areaRadius": 1,
+    "explosive": "charge"
+  }
+}

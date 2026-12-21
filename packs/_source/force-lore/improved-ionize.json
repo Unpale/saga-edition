@@ -1,0 +1,42 @@
+{
+  "_id": "sagaL56c1bd1ed5e",
+  "name": "Improved Ionize",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Ionize",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Full ion damage, not halved",
+        "cost": "forcePoint",
+        "fullDamage": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use Ionize, you may spend a Force Point so the target takes the full ion damage instead of having it halved after it is compared with its damage threshold.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

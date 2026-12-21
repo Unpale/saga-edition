@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT77cf5ba1a2b",
+  "name": "Dark Healing Field",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [
+      "Dark Healing",
+      "Improved Dark Healing"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-dark-healing-field"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, spend a Force Point and make a Use the Force check against the Fortitude Defense of up to three creatures within 12 squares. Each hit takes 1d6 per Sith Apprentice and Sith Lord level, half on a miss. You heal half the total damage.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-dark-healing-field"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5397000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHz88a4f31bb2",
+  "name": "Death Sticks (Withdrawal)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "An addicted creature goes a day without a death stick.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "day",
+    "recurrence": "Each further day without a dose.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "",
+        "text": "Made by someone else, once per day, after a week without a dose: breaks the addiction. Others can aid the check.",
+        "ends": true
+      }
+    ],
+    "special": "Short of breaking the addiction, only another death stick removes the persistent condition.",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>What an addict suffers without the drug.</p>"
+  }
+}

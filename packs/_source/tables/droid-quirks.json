@@ -1,0 +1,602 @@
+{
+  "_id": "sagaT6c7dd4e974d",
+  "name": "Droid Quirks",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "2d20",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "<p>Optional rule. Roll for the quirk a droid gains.</p>",
+  "results": [
+    {
+      "_id": "sagaQ2d934587ef6",
+      "type": "document",
+      "name": "Paranoid",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRf32f47f2395",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ99ffeb5f2d2",
+      "type": "document",
+      "name": "Talkative",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR9e73363e811",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ39b58180fad",
+      "type": "document",
+      "name": "Overconfident",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR6d1cc4d3f59",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQe32e334fd60",
+      "type": "document",
+      "name": "Aggressive",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRf896258e672",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQc68c7cecc5b",
+      "type": "document",
+      "name": "Obsessive",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR342c7ee5866",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQf07dca3f48f",
+      "type": "document",
+      "name": "Morose",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR99f29f9500e",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ9cf02ca150e",
+      "type": "document",
+      "name": "Leaky",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR332b9fc385f",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ32db2de4f3a",
+      "type": "document",
+      "name": "Excitable",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR0c913428a44",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQe803878ff98",
+      "type": "document",
+      "name": "Possessive",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRa2d0bd0b56b",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ01725ff1865",
+      "type": "document",
+      "name": "Vocoder Glitch",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        11,
+        11
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR856605c5c5d",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ0a22d163b5a",
+      "type": "document",
+      "name": "Sullen",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        12,
+        12
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRa894742fbdf",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ1959a48bdaa",
+      "type": "document",
+      "name": "Amenable",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        13,
+        13
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR2175474e751",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ637887dc589",
+      "type": "document",
+      "name": "Incomplete Memory Wipe",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        14,
+        14
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRe3ac3115f7d",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQba8f0ff777d",
+      "type": "document",
+      "name": "Short Circuit",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        15,
+        15
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRcca91cf9586",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ829525f933b",
+      "type": "document",
+      "name": "Visual Impairment",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        16,
+        16
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRb5b3dc0f9b2",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ11825c2884e",
+      "type": "document",
+      "name": "Slow",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        17,
+        17
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRbd18e1ff814",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQad786d02be8",
+      "type": "document",
+      "name": "Curious",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        18,
+        18
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRa4a20516d38",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ327dc0b0e23",
+      "type": "document",
+      "name": "Faulty System",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        19,
+        19
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR19b7299838c",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ1e8f15fa96a",
+      "type": "document",
+      "name": "Easily Distracted",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRc539b30217d",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ390ee1e2083",
+      "type": "document",
+      "name": "Audio Glitch",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        21,
+        21
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRaf63d2f442f",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ650efbc2ca2",
+      "type": "document",
+      "name": "Helpful",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        22,
+        22
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR0af1ea523a3",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ49164ec39a8",
+      "type": "document",
+      "name": "Locomotion Malfunction",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        23,
+        23
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR022bf22e0cd",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQa3d399efd25",
+      "type": "document",
+      "name": "Temperature Variations",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        24,
+        24
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR7e80d982961",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQc0f825c7218",
+      "type": "document",
+      "name": "Focused",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        25,
+        25
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR279830b6b5e",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQc772d5dfeb6",
+      "type": "document",
+      "name": "Faulty Wiring",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        26,
+        26
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR15808a53322",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ8f32514d547",
+      "type": "document",
+      "name": "Sprung Hatch",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        27,
+        27
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR3c290513279",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ78185da7363",
+      "type": "document",
+      "name": "Loyal",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        28,
+        28
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR0f78ae44cd0",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQbe9836e2073",
+      "type": "document",
+      "name": "Arrogant",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        29,
+        29
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR64c477f5095",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ60a6ecc23ec",
+      "type": "document",
+      "name": "Honest",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        30,
+        30
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR2b3c4e9e0df",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQd460cd7661c",
+      "type": "document",
+      "name": "Nervous",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        31,
+        31
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRae27357834c",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ1a2f0ba35d5",
+      "type": "document",
+      "name": "Argumentative",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        32,
+        32
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR7783830c9ec",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ300b3153918",
+      "type": "document",
+      "name": "Noisy",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        33,
+        33
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR4dd0dcfbfdb",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ63aa43afe3a",
+      "type": "document",
+      "name": "Overprotective",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        34,
+        34
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRab200f14ece",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ5ff699feea2",
+      "type": "document",
+      "name": "Alternate Personality",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        35,
+        35
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR5c5d06a0989",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQfb432f04f02",
+      "type": "document",
+      "name": "Suspicious",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        36,
+        36
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR185664a5358",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQe6e535c7dc7",
+      "type": "document",
+      "name": "Rude",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        37,
+        37
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRa275e8f6055",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQbe6301ad64b",
+      "type": "document",
+      "name": "Center of Attention",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        38,
+        38
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR7b7b63d9d06",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQ7715f829da5",
+      "type": "document",
+      "name": "Impulsive",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        39,
+        39
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaR061c85b5f46",
+      "flags": {}
+    },
+    {
+      "_id": "sagaQdab682c2534",
+      "type": "document",
+      "name": "Blaster Happy",
+      "img": "icons/svg/clockwork.svg",
+      "description": "",
+      "weight": 1,
+      "range": [
+        40,
+        40
+      ],
+      "drawn": false,
+      "documentUuid": "Compendium.saga-edition.droid-systems.Item.sagaRf35e2a5d18d",
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

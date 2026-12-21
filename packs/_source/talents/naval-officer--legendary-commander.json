@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT6396e03d2be",
+  "name": "Legendary Commander",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Naval Officer",
+    "prerequisites": [
+      "Born Leader"
+    ],
+    "requirements": "Charisma 13, Intelligence 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "legendaryCommander"
+    ],
+    "description": "<p>Commanding a capital ship, its Reflex Defense uses the best of your heroic level plus half its armor bonus, the pilot's heroic level, or its armor bonus. Its gunners add half the higher of your or their heroic level to vehicle weapon damage, and generic crew is one quality higher (max Ace).</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5606000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

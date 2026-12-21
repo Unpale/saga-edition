@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTfa492d1e35f",
+  "name": "Mechanized Rider",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mobile Scout",
+    "prerequisites": [],
+    "requirements": "Trained in Ride, Trained in Pilot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 0,
+        "condition": "on a speeder, swoop or similar vehicle",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "Fast Mount or Dismount",
+          "Soft Fall",
+          "Stay in Saddle",
+          "Use Mount as Cover"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>On a speeder, swoop or similar vehicle you can use the Ride applications Fast Mount or Dismount, Soft Fall, Stay in Saddle and Use Mount as Cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5923000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

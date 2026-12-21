@@ -1,0 +1,80 @@
+{
+  "_id": "sagaAda309676af7",
+  "name": "Biohazard Suit",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "armorType": "medium",
+    "reflex": 0,
+    "fortitude": 3,
+    "maxDex": 0,
+    "attuned": false,
+    "powered": false,
+    "upgradeSlots": 1,
+    "noSpeedPenalty": false,
+    "layered": false,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "charges": 0,
+    "chargesLeft": 0,
+    "fit": "medium",
+    "weight": 9,
+    "cost": 4000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "licensed"
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "condition": "Biohazard Suit: 1 hour of air",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Immunity to all atmospheric hazards, inhaled poisons, and diseases spread by inhalation or contact. Holds 1 hour of breathable air before the filter and canister need replacing.</p>",
+    "immune": [
+      "atmosphere",
+      "inhaledPoison",
+      "catchingDisease"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 647000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

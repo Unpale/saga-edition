@@ -1,0 +1,56 @@
+{
+  "_id": "sagaTcef20b5b4ae",
+  "name": "Force Talisman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Item",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.@chosen",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "force",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it you gain +1 to one defense of your choice. One at a time; if destroyed you must wait 24 hours. Switch this on while you carry it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1131000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT3f9aceae7fd",
+  "name": "Greater Force Talisman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Item",
+    "prerequisites": [
+      "Force Talisman"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As Force Talisman, but the +1 applies to all three defenses. It does not stack with a Force Talisman.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Talisman",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "type": "force"
+          }
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1132000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

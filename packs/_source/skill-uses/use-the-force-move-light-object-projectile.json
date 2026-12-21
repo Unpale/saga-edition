@@ -1,0 +1,62 @@
+{
+  "_id": "sagaK47578f8b7c7",
+  "name": "Move Light Object: Projectile",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-move-light-object-projectile",
+    "trained": true,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat; object of 5 kg or less in line of sight",
+    "against": "defense",
+    "dc": 15,
+    "defense": "reflex",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The object hits and deals 1d6 bludgeoning damage.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Hurl a light object of up to 5 kg at a target. The check must reach DC 15 and also beat the target's Reflex Defense for the object to hit. It otherwise counts as a ranged attack for talents and feats that interact with ranged attacks.</p>",
+    "common": true,
+    "granted": false,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Bludgeoning damage",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "1d6",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

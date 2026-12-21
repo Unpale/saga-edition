@@ -1,0 +1,64 @@
+{
+  "_id": "sagaK543de3d1560",
+  "name": "Soft Fall",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-soft-fall",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You take no damage from the fall.",
+    "failure": "You take 1d6 points of falling damage.",
+    "tiers": [],
+    "description": "<p>React instantly when you fall off a mount, for instance when it is killed or falls, to avoid taking damage.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Falling damage",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "1d6",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ],
+    "answers": [
+      "mountDown"
+    ]
+  }
+}

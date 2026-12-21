@@ -1,0 +1,38 @@
+{
+  "_id": "sagaF08eedce38ca",
+  "name": "Inborn Resilience",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Zabrak",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "inbornResilience"
+    ],
+    "description": "<p>Permanently reduce your species bonus to one Defense to +0 and raise your species bonus to another Defense to +2.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 210000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

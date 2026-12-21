@@ -1,0 +1,66 @@
+{
+  "_id": "sagaR6c814741742",
+  "name": "YV Sensor Package",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 1000,
+    "costFactor": false,
+    "costText": "",
+    "weight": 3,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [
+      "military"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 10,
+        "condition": "to detect Yuuzhan Vong within 12 squares and in line of sight",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Sensors tuned to Yuuzhan Vong, even disguised ones: +10 on Perception checks to detect Yuuzhan Vong within 12 squares and in line of sight of the droid.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 873000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

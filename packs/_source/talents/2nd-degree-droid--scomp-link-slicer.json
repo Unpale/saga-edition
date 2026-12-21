@@ -1,0 +1,68 @@
+{
+  "_id": "sagaT31ac788fd9a",
+  "name": "Scomp Link Slicer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "2nd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "Any two talents from the Slicer talent tree (Burst Transfer can count as one)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "skillUse": "use-computer-disable-or-erase-program",
+        "condition": "physically linked to a friendly computer: 5 minutes, DC 15",
+        "per": "encounter",
+        "max": 1
+      },
+      {
+        "target": "skill.useComputer",
+        "condition": "physically linked: lock out a rival programmer you beat",
+        "per": "encounter",
+        "max": 1
+      }
+    ],
+    "effects": [
+      {
+        "label": "Avoid the trace",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "The trace is avoided.",
+        "action": "reaction",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "useComputer"
+        ],
+        "triggerFailBy": 10,
+        "asks": true,
+        "uses": "1",
+        "usesKey": "trace"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While physically linked, once per encounter each: disable or erase a program on a friendly computer (5 minutes, DC 15); lock out a rival programmer you beat; or as a reaction avoid a trace when you fail by 10 or less.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid2",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5758000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

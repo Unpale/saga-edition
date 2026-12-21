@@ -1,0 +1,127 @@
+{
+  "_id": "sagaVd4defa35191",
+  "name": "Wind Skiff",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "wheeled",
+    "size": "huge",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 31
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 10
+      }
+    },
+    "hp": {
+      "value": 40,
+      "max": 40,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 2,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "300 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 4,
+    "cargo": "900 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "13,000 (3,500 Used)",
+    "stations": [
+      {
+        "id": "8ada3ce0",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Debris Clearing Cannon: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Wind Skiff",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "503d5d738499c149",
+      "name": "Debris Clearing Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "8ada3ce0",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 1,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 43600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 14,
+        "flatFooted": 10,
+        "fortitude": 20,
+        "threshold": 30,
+        "hp": 40,
+        "initiative": 7,
+        "perception": 5,
+        "pilot": 7,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 20,
+        "baseAttack": 0,
+        "weapons": {
+          "Debris Clearing Cannon": {
+            "attack": 0,
+            "damage": "3d10"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_id": "sagaTpl3e7d2f47a",
+  "_key": "!items!sagaTpl3e7d2f47a",
+  "name": "Made by Arakyd Industries",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Once a day it may make a Persuasion or Use Computer check against its own Will Defense: on a success its behavioral inhibitor lets it do one forbidden thing, until that is done.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Once a day it may make a Persuasion or Use Computer check against its own Will D"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": [
+      {
+        "label": "Bypass its inhibitor",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "Its behavioral inhibitor allows one forbidden action, until it is done.",
+        "max": 1,
+        "usesPer": "day"
+      }
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

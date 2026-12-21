@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHz9ce17fa955",
+  "name": "Forgotten Minefield",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 13,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Contact",
+      "Energy",
+      "Fire"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature enters a mine's square or a square next to it; attacks that creature and everyone next to the mine.",
+    "attack": 15,
+    "defense": "reflex",
+    "damage": "6d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Thrown 6 squares in a random direction.",
+    "missEffect": "Thrown 3 squares in a random direction.",
+    "recurs": "once",
+    "recurrence": "Once per mine, when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 26,
+        "requires": "",
+        "text": "As part of a move action, passes next to mines without setting them off.",
+        "ends": false
+      }
+    ],
+    "special": "Each mine fills 1 square. Place at least one mine per hero, more on large battlefields.",
+    "description": "<p>Hidden, unmarked mines that blow up under those who walk over them.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

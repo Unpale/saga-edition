@@ -1,0 +1,86 @@
+{
+  "_id": "sagaT15822e4a165",
+  "name": "Dark Preservation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side",
+    "prerequisites": [
+      "Power of the Dark Side"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "stay where you were on the condition track; raise your Dark Side Score by 1",
+        "trigger": "hurtThreshold",
+        "steps": 1,
+        "cost": "forcePoint",
+        "triggerUnless": [
+          "stun",
+          "ion"
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "stay where you were on the condition track; raise your Dark Side Score by 1",
+        "trigger": "hurtThreshold",
+        "steps": 2,
+        "cost": "forcePoint",
+        "triggerWhen": [
+          "stun"
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "stay where you were on the condition track; raise your Dark Side Score by 1",
+        "trigger": "hurtThreshold",
+        "steps": 2,
+        "cost": "forcePoint",
+        "triggerWhen": [
+          "ion"
+        ],
+        "triggerUnless": [
+          "stun"
+        ]
+      },
+      {
+        "label": "stay where you were on the condition track; raise your Dark Side Score by 1",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "conditionStep",
+        "cost": "forcePoint",
+        "undoesSteps": true,
+        "raisesDarkSide": 1
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an effect would move you down the condition track, spend a Force Point and raise your Dark Side Score by 1 to negate it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5582000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,53 @@
+{
+  "_id": "sagaFd5fe363d89e",
+  "name": "Shrewd Bargainer",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Quarren",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.insight",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "persuasion"
+        ]
+      },
+      {
+        "target": "ignore.morale",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "persuasion"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you make a Persuasion check against a target's Will Defense, it gets no insight or morale bonuses to that defense.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 194000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

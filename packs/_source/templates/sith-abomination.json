@@ -1,0 +1,36 @@
+{
+  "_id": "sagaTpl51631a95a",
+  "_key": "!items!sagaTpl51631a95a",
+  "name": "Sith Abomination",
+  "type": "trait",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>A creature twisted by Sith alchemy: challenge level +1, Constitution +4, Intelligence and Wisdom −2, a Dark Side Score equal to its Wisdom, Force Sensitivity, and an abominable presence that other abominations ignore.</p>",
+    "template": {
+      "abilities": {
+        "con": 4,
+        "int": -2,
+        "wis": -2
+      },
+      "bySize": [],
+      "brings": [
+        "feats:Force Sensitivity",
+        "abilities:Abominable Presence"
+      ],
+      "fits": [
+        "beast",
+        "character"
+      ],
+      "kind": "creature",
+      "summary": "CL +1, Con +4, Int and Wis −2, dark, abominable presence",
+      "clPlus": 1,
+      "darkSideIsWisdom": true
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

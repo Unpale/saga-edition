@@ -1,0 +1,45 @@
+{
+  "_id": "sagaTa2982da6ec8",
+  "name": "Vahl's Brand",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Ember of Vahl",
+    "prerequisites": [
+      "Empower Weapon"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.all",
+        "value": 0,
+        "condition": "extra damage from an empowered weapon is fire damage"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Extra damage you deal with an empowered weapon counts as fire damage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5591000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

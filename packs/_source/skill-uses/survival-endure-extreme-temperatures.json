@@ -1,0 +1,62 @@
+{
+  "_id": "sagaKe0beba6981c",
+  "name": "Endure Extreme Temperatures",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-endure-extreme-temperatures",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "once per day",
+    "needs": [
+      "Field Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Once per day, ignore the effects of extreme cold or extreme heat for the next 24 hours.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "Enduring extreme temperatures",
+        "applies": "self",
+        "duration": "day",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Ignore the effects of extreme cold or heat.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

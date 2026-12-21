@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTpl55882ad6d",
+  "_key": "!items!sagaTpl55882ad6d",
+  "name": "Prototype Vehicle",
+  "type": "trait",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>Hand-built and finely tuned: Strength, Dexterity and Intelligence +2, starship speed +1, damage threshold lower by its size (Large −1, Huge −2, Gargantuan −5, Colossal or bigger −10), and one rolled benefit and one rolled drawback.</p><p>It needs 8 hours and a DC 20 Mechanics check a month, or loses its ability increases and its benefit (not its drawback) and moves 1 step down its condition track.</p>",
+    "template": {
+      "abilities": {
+        "str": 2,
+        "dex": 2,
+        "int": 2
+      },
+      "bySize": [
+        {
+          "size": "large",
+          "threshold": -1
+        },
+        {
+          "size": "huge",
+          "threshold": -2
+        },
+        {
+          "size": "gargantuan",
+          "threshold": -5
+        },
+        {
+          "size": "colossal",
+          "threshold": -10
+        },
+        {
+          "size": "colossalFrigate",
+          "threshold": -10
+        },
+        {
+          "size": "colossalCruiser",
+          "threshold": -10
+        },
+        {
+          "size": "colossalStation",
+          "threshold": -10
+        }
+      ],
+      "brings": [],
+      "fits": [
+        "vehicle"
+      ],
+      "kind": "vehicle",
+      "summary": "Abilities +2, speed +1, a benefit and a drawback",
+      "speedPlus": 1,
+      "rollsPrototype": true
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,59 @@
+{
+  "_id": "sagaHz27db78e866",
+  "name": "Icy Ground",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Artificial",
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A creature or wheeled vehicle moves onto the ice.",
+    "attack": 4,
+    "defense": "reflex",
+    "damage": "2d10",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "Ends the target's move action; it must use a move action to stand.",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time it is triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "jump",
+        "dc": 19,
+        "requires": "",
+        "text": "Jumps over the ice; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "pilot",
+        "dc": 14,
+        "requires": "",
+        "text": "Keeps control of a wheeled vehicle even if the attack hits.",
+        "ends": false
+      },
+      {
+        "skill": "stealth",
+        "dc": 24,
+        "requires": "",
+        "text": "Moving at half speed, is not affected by the attack.",
+        "ends": false
+      }
+    ],
+    "special": "When a fallen target tries to stand, the ice makes an attack of opportunity at -5; on a hit the target falls prone again but takes no further damage. Gear that gives grip on ice, such as spiked boots, avoids the attack, as do vehicles that do not touch the ground.",
+    "description": "<p>Slick ice that makes anyone moving across it likely to fall.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

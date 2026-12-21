@@ -1,0 +1,38 @@
+{
+  "_id": "sagaK8ef0e7fef1c",
+  "name": "Extreme Conditions",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "climb"
+    ],
+    "key": "climb-extreme-conditions",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each extreme condition",
+        "value": 5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Climbing at high altitude, in bad weather or temperature, or on unusual surfaces requires proper climbing and survival gear, and each such circumstance can raise the DC by 5 on top of the regular modifiers. Specialised climbing gear, typically costing the same as a Field Kit, negates these increases.</p>",
+    "common": false
+  }
+}

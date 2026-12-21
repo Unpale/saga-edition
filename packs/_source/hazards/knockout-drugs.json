@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz8cf4eaf825",
+  "name": "Knockout Drugs",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Artificial",
+      "Ingested",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature swallows the drug.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical kit",
+        "text": "Treats the drug.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>A drug slipped into food or drink that knocks the victim out.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

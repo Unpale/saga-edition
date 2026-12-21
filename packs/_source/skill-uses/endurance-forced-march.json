@@ -1,0 +1,66 @@
+{
+  "_id": "sagaK8ee98cda17f",
+  "name": "Forced March",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-forced-march",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "each hour of walking after 8 hours",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each hour after the first check",
+        "value": 2,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You move -1 persistent step on the condition track, removed only by resting for 8 hours.",
+    "tiers": [],
+    "description": "<p>Each hour of walking after the first 8 requires a check; the DC rises by 2 for each hour after the first.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

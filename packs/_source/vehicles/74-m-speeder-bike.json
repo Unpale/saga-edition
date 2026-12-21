@@ -1,0 +1,135 @@
+{
+  "_id": "sagaVdeb9ab6a383",
+  "name": "74-M Speeder Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 1,
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 40,
+      "max": 40,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "500 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 1,
+    "cargo": "10 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "4,000 Used",
+    "stations": [
+      {
+        "id": "989871fa",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "023208da",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "74-M Speeder Bike",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "eaa9c5e4fcf7a6b5",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "989871fa",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "1d8",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 1,
+        "reflex": 16,
+        "flatFooted": 10,
+        "fortitude": 14,
+        "threshold": 19,
+        "hp": 40,
+        "initiative": 12,
+        "perception": 6,
+        "pilot": 12,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 11,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 4,
+            "damage": "1d8x2"
+          }
+        }
+      }
+    }
+  }
+}

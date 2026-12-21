@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK71e9cddf129",
+  "name": "Catching Yourself When Falling",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "climb"
+    ],
+    "key": "climb-catching-yourself-when-falling",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Catching yourself on a wall",
+        "value": 20,
+        "to": "dc"
+      },
+      {
+        "label": "Catching yourself on a slope",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Catch yourself while falling. The DC is the wall's Climb DC + 20, or the slope's Climb DC + 10.</p>",
+    "common": true
+  }
+}

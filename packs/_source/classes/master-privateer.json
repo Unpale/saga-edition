@@ -1,0 +1,102 @@
+{
+  "_id": "sagaPc18e218f61e",
+  "name": "Master Privateer",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 2,
+    "fortitude": 0,
+    "will": 4,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Infamy",
+      "Spacer",
+      "Privateer",
+      "Piracy"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "deception",
+      "pilot"
+    ],
+    "needFeats": [
+      "Vehicular Combat"
+    ],
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Misfortune",
+      "Smuggling",
+      "Spacer"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 1,
+        "name": "Lure of Piracy",
+        "text": "If you are lost to the dark side you become a known pirate and can take no further levels in this class."
+      },
+      {
+        "level": 2,
+        "name": "Veteran Privateer",
+        "text": "When you make a melee attack roll you can, as a free action, give yourself a +2 competence bonus on that roll. You can do this a number of times per encounter equal to half your class level, rounded down (once at 2nd level, five times at 10th)."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A licensed raider at home in a cockpit and in boarding actions, who can sharpen melee attacks several times each encounter.</p>",
+    "effects": [
+      {
+        "label": "Veteran Privateer",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "formula": "",
+            "type": "competence",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "free",
+        "endsOn": "attack",
+        "uses": "floor(@classLevel / 2)",
+        "fromLevel": 2
+      }
+    ],
+    "refusesDark": true
+  }
+}

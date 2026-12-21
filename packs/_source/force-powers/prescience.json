@@ -1,0 +1,158 @@
+{
+  "_id": "sagaP919ad07868f",
+  "name": "Prescience",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "One creature in line of sight",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "+1 insight bonus to all defenses against the target's attacks and effects, and +1 insight on attack rolls against it, until the end of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "+2 insight bonus to all defenses against the target's attacks and effects, and +2 insight on attack rolls against it, until the end of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "+3 insight bonus to all defenses against the target's attacks and effects, and +3 insight on attack rolls against it, until the end of your next turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point when activating: affect one more target in line of sight.",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 15: +1",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+1 insight to all defenses against the chosen target and to attack rolls against it.",
+        "modifiers": [
+          {
+            "type": "insight",
+            "target": "defense.all",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          },
+          {
+            "type": "insight",
+            "target": "attack.all",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          }
+        ],
+        "atResult": 15
+      },
+      {
+        "label": "DC 20: +2",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+2 insight to all defenses against the chosen target and to attack rolls against it.",
+        "modifiers": [
+          {
+            "type": "insight",
+            "target": "defense.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          },
+          {
+            "type": "insight",
+            "target": "attack.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          }
+        ],
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: +3",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+3 insight to all defenses against the chosen target and to attack rolls against it.",
+        "modifiers": [
+          {
+            "type": "insight",
+            "target": "defense.all",
+            "value": 3,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          },
+          {
+            "type": "insight",
+            "target": "attack.all",
+            "value": 3,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "versus": "target"
+          }
+        ],
+        "atResult": 25
+      }
+    ],
+    "description": "<p>You read one creature's intentions. Depending on the check, you gain an insight bonus to all your defenses against attacks and effects that come from that creature, and the same insight bonus on your attack rolls against it, until the end of your next turn.</p>",
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 47000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

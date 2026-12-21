@@ -1,0 +1,56 @@
+{
+  "_id": "sagaT6cb69fa99ab",
+  "name": "Harrying Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sharpshooter",
+    "prerequisites": [
+      "Pinning Shot",
+      "Precision Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot use a standard action to make an attack roll on its next turn.",
+        "modifiers": [],
+        "action": "standard"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When your ranged attack damages an enemy you Aimed at, it cannot use a standard action to make an attack roll on its next turn. Stunning effect.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5979000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,98 @@
+{
+  "_id": "sagaFcba6a37a6b9",
+  "name": "Strong in the Force",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6",
+        "group": "",
+        "useSkill": "",
+        "kind": "forceStep",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.all",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      },
+      {
+        "target": "ability.str",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      },
+      {
+        "target": "ability.dex",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      },
+      {
+        "target": "ability.con",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      },
+      {
+        "target": "ability.int",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      },
+      {
+        "target": "ability.wis",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      },
+      {
+        "target": "ability.cha",
+        "kind": "forceStep",
+        "value": 1,
+        "condition": "a Force Point rolls d8 in place of d6"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point to add to an attack roll, skill check or ability check, roll d8s instead of d6s.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 153000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

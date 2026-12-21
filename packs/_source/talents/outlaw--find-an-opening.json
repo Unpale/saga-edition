@@ -1,0 +1,55 @@
+{
+  "_id": "sagaTdc7c8a8d51c",
+  "name": "Find an Opening",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outlaw",
+    "prerequisites": [
+      "Seize the Moment"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Seize the Moment given up",
+        "applies": "self",
+        "duration": "turnEnd",
+        "endsOn": "attack",
+        "action": "reaction",
+        "text": "Aiming takes a single swift action.",
+        "modifiers": [
+          {
+            "target": "action.aim",
+            "action": "swift",
+            "actionTimes": 1
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you could use Seize the Moment, you may give up the swift action to be able to aim as a single swift action on your turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5857000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT9e81f332a86",
+  "name": "Surprise Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Smuggling",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Begin the fight",
+        "trigger": "",
+        "triggerTags": [],
+        "startsFight": true,
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>If you fail a Deception check to convey deceptive information, start combat with a free unarmed attack in the surprise round, or weapon attack with Quick Draw; all others are surprised.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5208000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

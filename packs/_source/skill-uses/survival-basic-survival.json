@@ -1,0 +1,32 @@
+{
+  "_id": "sagaKd493c5b92e1",
+  "name": "Basic Survival",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-basic-survival",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "once per day",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "You are safe and fed for 24 hours, and feed one extra person per 2 points of your result above 10.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Once per day, avoid natural hazards and keep yourself safe and fed in the wild for the next 24 hours. You also provide food and water for one more person for every 2 points by which your result exceeds 10.</p>",
+    "common": true
+  }
+}

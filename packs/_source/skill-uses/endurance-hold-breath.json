@@ -1,0 +1,66 @@
+{
+  "_id": "sagaK9f5475ddc33",
+  "name": "Hold Breath",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-hold-breath",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each additional round",
+        "value": 2,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You must breathe or move -1 step on the condition track. At the bottom of the track you fall unconscious, and if still unable to breathe on your next turn you die.",
+    "tiers": [],
+    "description": "<p>You can hold your breath for a number of rounds equal to your Constitution score. After that you must check each round to keep holding it, the DC rising by 2 each additional round.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

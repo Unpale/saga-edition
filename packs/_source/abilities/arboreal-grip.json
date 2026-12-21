@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb5c914f0eae",
+  "name": "Arboreal Grip",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+20 species bonus on opposed grapple checks to resist being pulled off the tree it clings to.</p>",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 20,
+        "type": "species",
+        "when": [
+          "grapple"
+        ],
+        "condition": "resisting being pulled from its tree"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Ysalamiri"
+      ],
+      "plain": "Arboreal Grip",
+      "covers": [
+        "Arboreal Grip"
+      ]
+    }
+  }
+}

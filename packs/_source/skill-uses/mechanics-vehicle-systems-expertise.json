@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK9df43e53aa2",
+  "name": "Rapid Systems Control",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-vehicle-systems-expertise",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 30,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Recharge Shields or Reroute Power with a single swift action.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Recharge Shields or Reroute Power with a single swift action.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

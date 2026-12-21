@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHz3cd8c44286",
+  "name": "Irksh Poison",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 13,
+    "keywords": [
+      "Ingested",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature swallows the poison.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "8d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 28,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>A deadly ingested poison.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

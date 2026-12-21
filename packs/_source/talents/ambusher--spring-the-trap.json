@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT2422897cbb2",
+  "name": "Spring the Trap",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Ambusher",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "springsTrap"
+    ],
+    "description": "<p>If you and all your allies beat every opponent's Initiative at the start of combat, you automatically get a surprise round, even if they knew you were there.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5646000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

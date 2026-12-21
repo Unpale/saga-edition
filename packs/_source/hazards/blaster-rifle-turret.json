@@ -1,0 +1,46 @@
+{
+  "_id": "sagaHz9d11d44910",
+  "name": "Blaster Rifle Turret",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "The turret sees a creature; attacks everyone in a 2x2-square area.",
+    "attack": 5,
+    "defense": "reflex",
+    "damage": "3d8",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 5,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "stealth",
+        "dc": 0,
+        "requires": "",
+        "text": "Opposed by the turret's Perception (+5, darkvision); on a win the character goes unnoticed.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>An automated gun that fires on anything it detects.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

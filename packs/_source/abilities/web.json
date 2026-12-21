@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAba8323a2a9b",
+  "name": "Web",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>As a standard action it makes an area attack against the Reflex Defense of every creature in a 4x4-square area, no square farther than 20 squares away. Creatures hit are immobilized until they escape.</p>",
+    "action": "standard",
+    "attack": 7,
+    "defense": "reflex",
+    "statuses": [
+      "immobilized"
+    ],
+    "lasts": 0,
+    "keywords": [
+      "Area"
+    ],
+    "effect": "Immobilized until it escapes."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Taozin"
+      ],
+      "plain": "Web",
+      "covers": [
+        "Web"
+      ]
+    }
+  }
+}

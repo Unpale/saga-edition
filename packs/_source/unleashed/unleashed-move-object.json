@@ -1,0 +1,34 @@
+{
+  "_id": "sagaNe1fac4bad80",
+  "name": "Unleashed Move Object",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Move Object"
+    ],
+    "sensitive": true,
+    "power": "Move Object",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "",
+        "modifiers": [],
+        "cost": "destinyPoint",
+        "totalTimes": 2
+      }
+    ],
+    "description": "<p>When you hurl one object or creature into another with the power, its damage is doubled.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 25000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

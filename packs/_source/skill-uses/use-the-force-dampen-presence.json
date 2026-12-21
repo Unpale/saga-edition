@@ -1,0 +1,50 @@
+{
+  "_id": "sagaK159cfeea7ed",
+  "name": "Dampen Presence",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-dampen-presence",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is higher level than you",
+        "value": 5,
+        "to": "dc",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The creature forgets meeting you. Mind-affecting.",
+    "failure": "The creature remembers you.",
+    "tiers": [],
+    "description": "<p>The creature forgets meeting you. Mind-affecting. The creature remembers you.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

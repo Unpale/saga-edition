@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK24be4bd725c",
+  "name": "Biotech Modification",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-biotech-specialist",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 day per 1,000 credits",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "The biotech device, armor, weapon or vehicle gains one trait.",
+    "failure": "The credits are lost.",
+    "tiers": [],
+    "description": "<p>The biotech device, armor, weapon or vehicle gains one trait. The credits are lost.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

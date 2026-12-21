@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAba41392d50e",
+  "name": "Mnggal-Mnggal Seed",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature that swallows a seed is attacked at +6 against its Fortitude Defense every 4 hours (+10 after 12 hours) until the seed is removed. Once it hits, the creature takes 1d12 damage and -1 step each hour; at 0 hit points or the bottom of the condition track it becomes a Mnggal-Mnggal Zombie.</p>",
+    "attack": 6,
+    "defense": "fortitude",
+    "trigger": "A creature swallows a seed.",
+    "effect": "From now on: 1d12 damage and -1 step each hour; at 0 hit points or the bottom of the track it becomes a Mnggal-Mnggal Zombie.",
+    "missEffect": "It attacks again in 4 hours.",
+    "recurrence": "Every 4 hours until it hits; +10 instead of +6 after 12 hours.",
+    "special": "Ends only when the seed is physically removed."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mnggal-Mnggal"
+      ],
+      "plain": "Mnggal-Mnggal Seed",
+      "covers": [
+        "Mnggal-Mnggal Seed"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "sagaR3c290513279",
+  "name": "Sprung Hatch",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "quirk",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Sprung Hatch: a panel pops open on damage over its threshold",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A panel will not stay shut. It pops open whenever the droid takes damage over its damage threshold. Closing it is a swift action and lasts a round. A DC 15 Mechanics check as a full-round action secures it for a while.</p><p><em>A hardware quirk: it goes when the faulty part is replaced or repaired.</em></p>",
+    "builtInWeapons": [],
+    "costBasis": "",
+    "origin": "hardware"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3034000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

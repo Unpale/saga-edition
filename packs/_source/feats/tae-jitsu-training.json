@@ -1,0 +1,121 @@
+{
+  "_id": "sagaF4ed622eaf98",
+  "name": "Tae-Jitsu Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Dodge",
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "Trained in Initiative",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Tae-Jitsu: damage dice rise one step (max d12)",
+        "group": "Unarmed",
+        "useSkill": "",
+        "on": "crit",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "defense.reflex",
+        "value": 1,
+        "condition": "against your primary adversary (Dodge)",
+        "group": "",
+        "useSkill": "",
+        "type": "dodge",
+        "marked": true,
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Primary adversary",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Primary adversary of {source}, who gains Dodge against you.",
+        "modifiers": [],
+        "action": "swift",
+        "trigger": "hit",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "label": "Expertise: if it is your primary adversary",
+        "applies": "target",
+        "duration": "turnEnd",
+        "trigger": "crit",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "asks": true,
+        "marksAs": "Tae-Jitsu Expertise",
+        "text": "-2 on attack rolls until the end of {source}'s next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2
+          }
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Unarmed critical hits deal damage one die step higher (max d12). Once per encounter, after a successful unarmed attack, spend a swift action to make that enemy your primary adversary: you gain Dodge against it and one other enemy for the encounter. Tae-Jitsu Expertise: a critical hit on your primary adversary gives it -2 on attacks until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 217000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

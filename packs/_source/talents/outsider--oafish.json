@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT260c7a1e6ba",
+  "name": "Oafish",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outsider",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Add to the result",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "deception",
+          "persuasion"
+        ],
+        "addsToRoll": "1d6 + @abilities.wis.mod",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you fail a Deception or Persuasion check, add 1d6 + your Wisdom modifier to the result.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5925000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

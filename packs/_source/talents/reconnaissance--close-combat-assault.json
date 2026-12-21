@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTaf5a07a2a54",
+  "name": "Close-Combat Assault",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Reconnaissance",
+    "prerequisites": [
+      "Reconnaissance Team Leader"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Each of your followers has the Point-Blank Shot feat.</p><p><em>Your followers are given the feat, and later ones have it from the start.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "follower": {
+      "gives": 0,
+      "most": 0,
+      "species": "",
+      "armorFeat": false,
+      "feats": [],
+      "skills": [],
+      "allFeats": [
+        "Point-Blank Shot"
+      ],
+      "allBab": 0,
+      "allSpecies": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5065000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

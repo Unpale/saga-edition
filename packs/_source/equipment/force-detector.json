@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE4645fcc37c3",
+  "name": "Force Detector",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 9,
+    "cost": 2000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Force Detector: 5 rounds and DC 15 to learn whether the target has the Force Sensitivity feat",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Tests a living being for Force sensitivity. Using it takes 5 rounds and a DC 15 Use Computer check; on a success it shows whether the target has the Force Sensitivity feat.</p>",
+    "stackable": false,
+    "size": "small"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 850000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

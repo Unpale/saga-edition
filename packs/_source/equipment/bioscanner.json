@@ -1,0 +1,57 @@
+{
+  "_id": "sagaEb306de4b3b0",
+  "name": "Bioscanner",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "category": "Medical",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 3500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 2,
+        "condition": "to identify ailments with the bioscanner",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Handheld diagnostic scanner. Gives its user +2 on Knowledge (Life Sciences) checks made to identify ailments.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 783000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

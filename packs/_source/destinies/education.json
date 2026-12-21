@@ -1,0 +1,174 @@
+{
+  "_id": "sagaDea274a046d4",
+  "name": "Education",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>You are destined to train or teach another being, or a group, in something of great importance, so that they can go on to destinies of their own. It is fulfilled only when the training is complete, after months or years.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "One class skill of your choice gains the bonus.",
+    "modifiers": [
+      {
+        "target": "skill.@chosen",
+        "value": 5,
+        "formula": "",
+        "type": "destiny",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "allies",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.str",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.dex",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.con",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.int",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.wis",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.cha",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.str",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.dex",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.con",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.int",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.wis",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.cha",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ]
+  }
+}

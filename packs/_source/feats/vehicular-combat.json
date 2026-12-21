@@ -1,0 +1,62 @@
+{
+  "_id": "sagaF6a3b88866fe",
+  "name": "Vehicular Combat",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Pilot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "round",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "skillUse": "pilot-vehicular-combat"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "vehicularCombat"
+    ],
+    "description": "<p>Once per round as a reaction while piloting a vehicle or starship, negate a weapon hit with a Pilot check against the attack roll. While piloting you are proficient with pilot-operated vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "pilot-vehicular-combat"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 160000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

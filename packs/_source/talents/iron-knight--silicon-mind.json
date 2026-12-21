@@ -1,0 +1,65 @@
+{
+  "_id": "sagaTe2db26ae0ae",
+  "name": "Silicon Mind",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Iron Knight",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 0,
+            "formula": "max(1, @abilities.cha.mod)",
+            "condition": "against Use the Force checks",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point as a reaction to gain a bonus to Will Defense equal to your Charisma modifier, minimum +1, against Use the Force checks until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5336000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

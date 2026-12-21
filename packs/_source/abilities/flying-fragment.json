@@ -1,0 +1,38 @@
+{
+  "_id": "sagaAbe290878ca5",
+  "name": "Flying Fragment",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>As a swift action it can launch fragments of itself as a ranged attack; they stay airborne for the encounter before rejoining it. As a move action it can split into two forms each one size smaller, or two forms can merge into one a size larger.</p>",
+    "shortcut": "combat",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "action": "swift",
+        "condition": "Flying Fragment: fragments of itself as a ranged attack"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Divide or Merge",
+        "applies": "self",
+        "action": "move",
+        "duration": "manual",
+        "text": "Splits into two forms one size smaller, or two forms merge into one a size larger."
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mnggal-Mnggal"
+      ],
+      "plain": "Flying Fragment",
+      "covers": [
+        "Flying Fragment"
+      ]
+    }
+  }
+}

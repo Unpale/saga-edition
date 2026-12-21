@@ -1,0 +1,55 @@
+{
+  "_id": "sagaTb16600ecec0",
+  "name": "Uncanny Luck",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [
+      "Knack",
+      "Lucky Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 16,
+        "condition": "",
+        "kind": "asTwenty",
+        "per": "item"
+      },
+      {
+        "target": "attack.all",
+        "value": 16,
+        "condition": "",
+        "kind": "asTwenty",
+        "per": "item"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, treat one d20 roll of 16 or higher as a natural 20.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5789000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

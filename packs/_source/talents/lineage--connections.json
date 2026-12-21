@@ -1,0 +1,35 @@
+{
+  "_id": "sagaT17f8776e146",
+  "name": "Connections",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lineage",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Obtain licensed, restricted, military or illegal equipment without fees or background checks, up to your character level x 1,000 credits in total. Black market cost multipliers are 1 lower for you.</p><p><em>Not automated.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1066000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

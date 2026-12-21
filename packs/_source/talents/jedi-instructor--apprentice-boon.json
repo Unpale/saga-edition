@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTbe52d1ce9d7",
+  "name": "Apprentice Boon",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Instructor",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "force.lend",
+        "value": 12,
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "skill.useTheForce"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction, spend a Force Point to add to the Use the Force check of an ally within 12 squares with a lower Use the Force bonus than yours, rolling dice for your level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5277000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT5517f74db23",
+  "name": "Guaranteed Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Pistoleer",
+    "prerequisites": [],
+    "requirements": "Dual Weapon Mastery I",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "a pistol in each hand",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "miss",
+        "triggerGroup": "Pistols",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "area",
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "damage": "@halfLevel"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Wielding two pistols, a single ranged attack as a standard action deals half your heroic level in damage even on a miss. Uses one shot from the other pistol.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5872000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

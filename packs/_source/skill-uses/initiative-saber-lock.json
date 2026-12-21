@@ -1,0 +1,36 @@
+{
+  "_id": "sagaK04ab007a4b3",
+  "name": "Saber Lock",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "initiative"
+    ],
+    "key": "initiative-saber-lock",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Block talent",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Initiative",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The higher result makes an immediate unarmed attack against the other as a free action, and the saber lock ends.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Optional rule. When a character with the Block talent rolls Use the Force to negate an attack and the result exactly equals the attack roll, the attack is negated and the lightsabers lock. Attacker and blocker make opposed Initiative checks.</p>",
+    "common": false,
+    "shortcut": "combat",
+    "granted": true,
+    "opposedSkill": "initiative",
+    "opposedUse": "initiative-saber-lock"
+  }
+}

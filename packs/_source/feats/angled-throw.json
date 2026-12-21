@@ -1,0 +1,52 @@
+{
+  "_id": "sagaF9b9773b165c",
+  "name": "Angled Throw",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Dexterity 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.cover",
+        "value": 2,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Grenades",
+          "Frag Grenade",
+          "Stun Grenade",
+          "Ion Grenade",
+          "Thermal Detonator"
+        ],
+        "confirm": true,
+        "condition": "bounced off a surface (Reflex Defense 15): not total cover"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When throwing a grenade or grenade-like weapon, bounce it off a nearby surface: if the attack roll beats Reflex Defense 15, ignore Cover and Improved Cover, but not Total Cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 235000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

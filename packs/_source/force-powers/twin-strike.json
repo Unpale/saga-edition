@@ -1,0 +1,214 @@
+{
+  "_id": "sagaP84a352f52d8",
+  "name": "Twin Strike",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Jar'Kai",
+    "target": "One enemy within reach",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Make one lightsaber melee attack against the target. On a hit, add the base damage of your other lightsaber to the damage roll.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Make one lightsaber melee attack against the target with a +1 Force bonus on the attack roll. On a hit, add the base damage of your other lightsaber to the damage roll.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Make one lightsaber melee attack against the target with a +2 Force bonus on the attack roll. On a hit, add the base damage of your other lightsaber to the damage roll.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "You must be wielding two lightsabers. Jar'Kai talent: until the end of your next turn your deflection bonus from the Lightsaber Defense talent is tripled instead of doubled. Force Point: the attack deals +1 die of damage.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "DC 25: +1 on the attack",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+1 Force bonus on the Twin Strike lightsaber attack.",
+        "modifiers": [
+          {
+            "type": "force",
+            "target": "attack.melee",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Twin Strike"
+            ]
+          },
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Twin Strike"
+            ],
+            "dice": 0,
+            "extraDamage": "@otherWeapon",
+            "kind": ""
+          }
+        ],
+        "atResult": 25,
+        "endsOn": "attack"
+      },
+      {
+        "label": "DC 30: +2 on the attack",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+2 Force bonus on the Twin Strike lightsaber attack.",
+        "modifiers": [
+          {
+            "type": "force",
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Twin Strike"
+            ]
+          },
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Twin Strike"
+            ],
+            "dice": 0,
+            "extraDamage": "@otherWeapon",
+            "kind": ""
+          }
+        ],
+        "atResult": 30,
+        "endsOn": "attack"
+      },
+      {
+        "label": "Force Point: +1 die of damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "The Twin Strike lightsaber attack deals +1 die of damage.",
+        "modifiers": [
+          {
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "dice": 1,
+            "when": [
+              "lightsaber"
+            ],
+            "onlyFor": [
+              "Twin Strike"
+            ]
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "attack",
+        "cost": "forcePoint"
+      },
+      {
+        "label": "DC 15: the other lightsaber's damage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [
+              "Twin Strike"
+            ],
+            "dice": 0,
+            "extraDamage": "@otherWeapon",
+            "kind": ""
+          }
+        ],
+        "atResult": 15,
+        "endsOn": "attack",
+        "cost": ""
+      }
+    ],
+    "description": "<p>Lightsaber form power. You make one lightsaber melee attack; if it hits, you add the base damage of your other lightsaber to the damage roll. Higher checks add a Force bonus to the attack roll.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 85000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

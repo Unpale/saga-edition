@@ -1,0 +1,23 @@
+import { pathToFileURL } from "node:url";
+const { prestigeUnmet, gainedBy, featuresText, parseFeatures } = await import(pathToFileURL(process.argv[2] + "/module/prestige.mjs"));
+let pass = 0, fail = 0; const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
+const keys = (need, who) => prestigeUnmet(need, who).map(u => u.key);
+const ace = { minLevel: 7, needSkills: ["pilot"], needFeats: ["Vehicular Combat"] };
+eq("ace none", keys(ace, { level: 6 }), ["level", "skill", "feat"]);
+eq("ace met", keys(ace, { level: 7, trained: ["pilot"], feats: ["vehicular combat"] }), []);
+eq("either feat", keys({ needFeats: ["Point-Blank Shot | Flurry"] }, { feats: ["Flurry"] }), []);
+eq("feat with choice", keys({ needFeats: ["Weapon Focus"] }, { feats: ["Weapon Focus (Rifles)"] }), []);
+eq("choice needed", keys({ needFeats: ["Weapon Focus (Rifles)"] }, { feats: ["Weapon Focus (Pistols)"] }), ["feat"]);
+eq("trees", keys({ needTalents: 2, needTalentTrees: ["Awareness"] }, { talents: [{ tree: "awareness" }, { tree: "Camouflage" }] }), ["talents"]);
+eq("trees met", keys({ needTalents: 2, needTalentTrees: ["Awareness", "Camouflage"] }, { talents: [{ tree: "awareness" }, { tree: "Camouflage" }] }), []);
+eq("force talents", keys({ needTalents: 3, needForceTalents: true }, { talents: [{ force: true }, { force: true }, { tree: "x" }] }), ["forceTalents"]);
+eq("bab", keys({ minBab: 7 }, { bab: 6 }), ["bab"]);
+eq("dark side", keys({ needDarkSideWis: true }, { darkSide: 11, wis: 12 }), ["darkSide"]);
+eq("dark side met", keys({ needDarkSideWis: true }, { darkSide: 12, wis: 12 }), []);
+eq("named", keys({ needTalentNames: ["Dastardly Strike"], needSystems: ["Heuristic Processor"], needTradition: "The Jedi", needDroid: true, needSpecies: "Yuuzhan Vong", needPowers: ["Farseeing"], needTechniques: 1 }, {}),
+  ["talentName", "system", "tradition", "techniques", "power", "droid", "species"]);
+eq("named met", keys({ needTalentNames: ["Dastardly Strike"], needTradition: "The Jedi", needPowers: ["Farseeing"], needTechniques: 1 }, { talentNames: ["dastardly strike"], traditions: ["The Jedi"], powers: ["farseeing"], techniques: 2 }), []);
+eq("gained", [gainedBy(["2", "4", "6"], 1), gainedBy(["2", "4", "6"], 4), gainedBy([2, 3, 4, 5], 10)], [0, 2, 4]);
+const fs = [{ level: 2, name: "Vehicle Dodge", text: "A dodge bonus - half class level." }, { level: 1, name: "A", text: "b" }];
+eq("round trip", parseFeatures(featuresText(fs)), [fs[1], fs[0]]);
+console.log(pass, "pass", fail, "fail");

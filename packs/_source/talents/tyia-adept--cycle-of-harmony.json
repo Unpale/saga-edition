@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT54aeb0d6d07",
+  "name": "Cycle of Harmony",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Tyia Adept",
+    "prerequisites": [
+      "Tyia Adept"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "5 + max(1, @abilities.cha.mod)",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cycle of Harmony from {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a reaction when an ally within 12 squares in sight takes damage or moves down the condition track, give a different ally in range bonus hit points equal to 5 + your Charisma modifier, minimum +1, until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "allyHurt"
+    ],
+    "answersWithin": 12
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5353000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

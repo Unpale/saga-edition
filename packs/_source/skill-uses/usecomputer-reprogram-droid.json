@@ -1,0 +1,49 @@
+{
+  "_id": "sagaK257f6966821",
+  "name": "Reprogram Droid",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "usecomputer-reprogram-droid",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "30 minutes",
+    "needs": [],
+    "only": "The droid is shut down for the work, unless it reprograms itself (it is then helpless until done). Factory-set skills, feats and talents cannot be changed.",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "A feat or talent",
+        "value": -5,
+        "to": "check",
+        "auto": ""
+      },
+      {
+        "label": "Droid reprogramming itself",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The droid obeys a new master, its stored data is copied, a trained skill, feat or talent is changed, or chosen memories are erased.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Reprogram a droid: give it a new master, copy what its memory holds, change a trained skill, feat or talent it gained beyond its factory settings, or erase chosen memories. To put in a skill you must be trained in it, and a feat or talent you must have, or else buy the package for it.</p>",
+    "common": false,
+    "effects": [],
+    "effectKinds": [
+      "reprogram"
+    ]
+  }
+}

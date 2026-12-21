@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT62a590d865c",
+  "name": "Directed Action",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Override",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May make a Deception, Mechanics, Persuasion, Pilot, Ride, Treat Injury or Use Computer check now as a free action, using {source}'s Intelligence modifier.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, a droid that hears and understands you makes a Deception, Mechanics, Persuasion, Pilot, Ride, Treat Injury or Use Computer check as a free action, using your Intelligence modifier if it likes.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5747000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaE820dd5fdd5f",
+  "name": "Poison Filter",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Bio-Implants",
+    "implant": "bioImplant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 2500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 5,
+        "formula": "",
+        "type": "equipment",
+        "condition": "against poison",
+        "group": "",
+        "useSkill": "",
+        "versusKinds": [
+          "poison"
+        ]
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A bio-implant that neutralises toxins in the blood: +5 equipment bonus to Fortitude Defense against poison.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 898000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "sagaVe9a0619fbf0",
+  "name": "QuickFire Speeder Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 60,
+      "max": 60,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "600 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "5 Kilograms",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "14,000 (9,000 Used)",
+    "stations": [
+      {
+        "id": "e8f92989",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "QuickFire Speeder Bike",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "033b878022477a24",
+      "name": "Blaster Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "e8f92989",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 1,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 1200,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 30300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 19,
+        "flatFooted": 13,
+        "fortitude": 16,
+        "threshold": 21,
+        "hp": 60,
+        "initiative": 11,
+        "perception": 6,
+        "pilot": 11,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 13,
+        "baseAttack": 2,
+        "weapons": {
+          "Blaster Cannon": {
+            "attack": 7,
+            "damage": "3d10"
+          }
+        }
+      }
+    }
+  }
+}

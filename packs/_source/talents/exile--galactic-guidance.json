@@ -1,0 +1,89 @@
+{
+  "_id": "sagaTe86ce29469a",
+  "name": "Galactic Guidance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Exile",
+    "prerequisites": [],
+    "requirements": "Trained in Knowledge (Galactic Lore)",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "skillUse": "knowledge-galactic-lore-galactic-guidance"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Reroll the failed check",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "allyFails",
+        "triggerNear": 6,
+        "triggerTags": [
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "useComputer",
+          "survival",
+          "treatInjury"
+        ],
+        "checkSkill": "knowledgeGalacticLore",
+        "checkDc": "25",
+        "makesReroll": true,
+        "rerollStands": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, a DC 25 Knowledge (Galactic Lore) check lets an ally within 6 squares reroll a failed Intelligence- or Wisdom-based skill check other than Perception.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsUses": [
+      "knowledge-galactic-lore-galactic-guidance"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5913000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

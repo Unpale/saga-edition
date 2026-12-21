@@ -1,0 +1,73 @@
+{
+  "_id": "sagaKb3047d6a7ed",
+  "name": "Revivify",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-revivify",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [
+      "Medical Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Using a Medpac (equipment bonus)",
+        "value": 2,
+        "to": "check",
+        "auto": "hasItem:Medpac"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The creature is unconscious instead of dead.",
+    "failure": "The creature cannot be revived.",
+    "tiers": [],
+    "description": "<p>Revive a creature that has just died. You must reach it within 1 round of its death.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Revived",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [
+          "unconscious"
+        ],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ],
+    "deadWithin": 1
+  }
+}

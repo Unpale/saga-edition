@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHz892441e994",
+  "name": "Malfunctioning Blast Door",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature tries to move through the door.",
+    "attack": 6,
+    "defense": "reflex",
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Special: see the special rules.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 26,
+        "requires": "",
+        "text": "Dives through; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 21,
+        "requires": "",
+        "text": "Repairs the door so it works normally.",
+        "ends": true
+      },
+      {
+        "skill": "useComputer",
+        "dc": 21,
+        "requires": "",
+        "text": "Overrides the controls and locks the door open.",
+        "ends": true
+      }
+    ],
+    "special": "Each round the door opens on one random initiative count and shuts on another; the GM rolls initiative for it.",
+    "description": "<p>A blast door slamming open and shut at random.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_id": "sagaT89d6014cdf6",
+  "name": "Master Manipulator",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infamy",
+    "prerequisites": [
+      "Notorious"
+    ],
+    "requirements": "Skill Focus (Persuasion)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Change attitude",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion"
+        ],
+        "asks": true,
+        "grants": "use",
+        "grantUse": "persuasion-change-attitude",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "again"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Intimidate",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion"
+        ],
+        "asks": true,
+        "grants": "use",
+        "grantUse": "persuasion-intimidate",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "again"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After a successful Persuasion check, immediately make a second Persuasion check against the same target, for the same or a different use.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5896000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,431 @@
+## feats/staggering-attack
+Name: Staggering Attack
+Rule: Whenever a feat or talent would give you extra dice of damage, you may forgo them to move the target 2 squares per die given up. This movement does not provoke attacks of opportunity.
+  [0] damage.all | value 0 | condition: Staggering Attack: forgo extra damage dice to move the target 2 squares per die, without provoking
+
+## feats/stand-tall
+Name: Stand Tall | limited per encounter
+Rule: Once per encounter, when you take damage, every ally within 6 squares and in your line of sight can make a single attack against the attacker as a reaction.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter: allies within 6 squares in sight may attack the attacker as a reaction
+
+## feats/stay-up
+Name: Stay Up | limited per encounter
+Rule: Once per encounter, when an attack would damage you, take half damage instead and move -1 step on the condition track.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter: take half damage from an attack and move -1 step on the condition track
+
+## feats/strong-bellow
+Name: Strong Bellow | limited per encounter
+Rule: Once per encounter, when you use your Bellow species attack, you move one step less down the condition track.
+  [0] attack.all | value 0 | per: encounter | condition: once per encounter, Bellow: move one step less down the condition track
+
+## feats/suppression-fire
+Name: Suppression Fire
+Rule: When you Aid Another to penalize an enemy's attacks and your attack roll beats its Will Defense, it must end its next turn with Cover from you if possible. Targets of your character level or higher are immune. Mind-affecting fear effect.
+  [0] attack.ranged | value 0 | condition: Aid Another to penalize attacks: if the roll beats Will Defense, the target must end its next turn in Cover from you (not if its level is equal or higher)
+
+## feats/sure-climber
+Name: Sure Climber
+Rule: You have a climb speed of 4 squares while not distracted or threatened.
+  [0] speed | value 0 | condition: climb speed 4 squares while not distracted or threatened
+
+## feats/swarm
+Name: Swarm
+Rule: +1 circumstance bonus on melee attack rolls for each ally adjacent to your target.
+  [0] attack.melee | value 1 (circumstance) | condition: Swarm: for each ally next to the target
+
+## feats/tae-jitsu-training
+Name: Tae-Jitsu Training | limited per encounter
+Rule: Unarmed critical hits deal damage one die step higher (max d12). Once per encounter, after a successful unarmed attack, spend a swift action to make that enemy your primary adversary: you gain Dodge against it and one other enemy for the encounter. Tae-Jitsu Expertise: a critical hit on your primary adversary gives it -2 on attacks until the end of your next turn.
+  [1] defense.reflex | value 1 (dodge) | marked | condition: against your primary adversary (Dodge)
+
+## feats/ter-s-k-si-training
+Name: Teräs Käsi Training
+Rule: Once per round, when your unarmed attack hits, the target's damage threshold counts as 5 lower for that attack. Teras Kasi Basics: your unarmed damage is that of one size larger.
+  [0] attack.melee | value 0 | weapon group: Unarmed | per: round | condition: once per round on a hit: the target's damage threshold counts as 5 lower for this attack
+
+## feats/throw
+Name: Throw
+Rule: When you Trip a foe with a grapple attack, place it Prone in any unoccupied space up to 1 square beyond your reach and deal your unarmed damage as bludgeoning damage. It is no longer grappled.
+  [0] attack.melee | value 0 | condition: Throw: after a successful Trip, place the foe Prone up to 1 square beyond reach and deal unarmed damage
+
+## feats/trench-warrior
+Name: Trench Warrior
+Rule: While adjacent to a wall or object that gives you cover from a target's ranged attacks, gain a +1 circumstance bonus on attack rolls against that target.
+  [0] attack.all | value 1 (circumstance) | condition: against a target while adjacent to a wall or object giving you cover from its ranged attacks
+
+## feats/trip
+Name: Trip
+Rule: When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.
+  [0] attack.melee | value 0 | condition: Trip: winning grapple knocks the foe Prone; not in the same round as Pin
+
+## feats/tumble-defense
+Name: Tumble Defense
+Rule: When an opponent tumbles through a square you threaten with a proficient melee weapon, add your base attack bonus to its Acrobatics DC; if it fails, you get an attack of opportunity as normal. Not while flat-footed.
+  [0] attack.melee | value 0 | condition: Tumble Defense: add your base attack bonus to the DC of opponents tumbling through your threatened squares; not while flat-footed
+
+## feats/turn-and-burn
+Name: Turn and Burn
+Rule: With the Withdraw action, move up to 2 squares out of threatened squares without provoking and move up to your full speed. Spend a Force Point as a reaction to an enemy ending its move adjacent to you to Withdraw. Needs hovering, flying, wheeled or tracked locomotion.
+  [0] speed | value 0 | condition: Withdraw: up to 2 squares out of threat without provoking, full speed; Force Point: Withdraw as a reaction
+
+## feats/unstoppable-force
+Name: Unstoppable Force
+Rule: Gain a +5 insight bonus to Fortitude and Will Defense against attacks and effects that require a Use the Force check.
+  [0] defense.fortitude | value 5 (insight) | condition: against attacks or effects requiring a Use the Force check
+  [1] defense.will | value 5 (insight) | condition: against attacks or effects requiring a Use the Force check
+
+## feats/unswerving-resolve
+Name: Unswerving Resolve
+Rule: When a fear or mind-affecting effect targets you and fails, gain a temporary Force Point that lasts until the end of your next turn. Not if you negated the effect.
+  [0] defense.will | value 0 | condition: a fear or mind-affecting effect fails against you: gain a temporary Force Point until the end of your next turn (not if you negated it)
+
+## feats/unwavering-focus
+Name: Unwavering Focus
+Rule: As a reaction when a mind-affecting effect makes a skill check against your Will Defense, that check takes -2.
+  [0] defense.will | value 0 | condition: reaction: a mind-affecting skill check against your Will Defense takes -2
+
+## feats/unwavering-resolve
+Name: Unwavering Resolve
+Rule: Gain a +5 insight bonus to Will Defense against Deception and Persuasion checks.
+  [0] defense.will | value 5 (insight) | condition: against Deception and Persuasion checks
+
+## feats/vehicular-combat
+Name: Vehicular Combat
+Rule: Once per round as a reaction while piloting a vehicle or starship, negate a weapon hit with a Pilot check against the attack roll. While piloting you are proficient with pilot-operated vehicle weapons.
+  [1] attack.ranged | value 0 | condition: while piloting: proficient with pilot-operated vehicle weapons
+
+## feats/warrior-heritage
+Name: Warrior Heritage | SWITCH (its bonuses count only while switched on)
+Rule: +2 morale bonus to Will Defense while you wield an atlatl or cesta. Switch this on while it lasts.
+  [0] defense.will | value 2 (morale) | condition: (none)
+
+## feats/wary-defender
+Name: Wary Defender | SWITCH (its bonuses count only while switched on)
+Rule: When you Fight Defensively, gain a +2 competence bonus to Fortitude and Will Defense until the start of your next turn. Switch this on while it lasts.
+  [0] defense.fortitude | value 2 (competence) | condition: (none)
+  [1] defense.will | value 2 (competence) | condition: (none)
+
+## feats/whirlwind-attack
+Name: Whirlwind Attack
+Rule: As a full-round action, make an area attack with your melee weapon: one attack roll applied to every target within your reach.
+  [0] attack.melee | value 0 | condition: Whirlwind Attack: full-round action, one attack roll against every target in reach (area attack)
+
+## feats/wicked-strike
+Name: Wicked Strike
+Rule: Once per turn on your turn, when a single non-area Rapid Strike attack deals damage, make a second attack at -2 against another target within your reach. On a hit it takes half the original attack's damage.
+  [0] attack.melee | value 0 | per: turn | condition: Wicked Strike: once per turn after a damaging Rapid Strike, attack a second target in reach at -2 for half the original damage
+
+## feats/withdrawal-strike
+Name: Withdrawal Strike
+Rule: Choose a melee exotic weapon or melee weapon group you are proficient with. While wielding it, adjacent opponents cannot Withdraw from squares you threaten, though they may still tumble.
+  [0] attack.melee | value 0 | weapon group: @chosen | condition: adjacent opponents cannot Withdraw from squares you threaten (they may still tumble)
+
+## species/amani
+Name: Amani
+Rule: Acceleration: when using the Run action, may roll into a ball to double its speed, taking -5 on Perception checks. Expert Climber: may take 10 on Climb even when distracted or threatened. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Reach: natural reach of 2 squares. Resilient: +1 species bonus to Fortitude Defense.
+  [1] speed | value 0 | condition: Acceleration: when running, may roll into a ball to double speed (-5 on Perception meanwhile)
+  [3] attack.all | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+  [4] attack.melee | value 0 | condition: Reach: natural reach of 2 squares
+
+## species/anzati
+Name: Anzati
+Rule: Bonus Class Skills: Stealth and Survival are always class skills. Energy Drain: swift action once per round against a target it has grabbed: the target moves -1 step on the condition track (persistent until it rests 8 hours) and the Anzati gains 5 + half its level bonus hit points; repeatable each round until the target escapes or falls unconscious. Low-Light Vision. Mesmerize: standard action, attack (level + Charisma modifier) against the Will Defense of one target within 6 squares; on a hit the target loses its next standard action, on a miss it is immune for 24 hours (mind-affecting). Presence Sense: species bonus on Survival to Track a living creature equal to its Force Points.
+  [2] attack.all | value 0 | condition: Mesmerize: standard action, attack bonus = level + Cha modifier vs Will Defense, one target within 6 squares; on a miss the target is immune 24 hours
+
+## species/balosar
+Name: Balosar
+Rule: Heightened Awareness: while its antennapalps are extended, may reroll Perception checks, keeping the second result; extending or retracting them is a Free Action, and retracted it passes as Human without a Deception check. Mental Fortitude: +2 species bonus to Will Defense against Deception and Persuasion. Toxic Resistance: +5 species bonus to Fortitude Defense against poisons and toxic atmospheres.
+  [1] defense.will | value 2 (species) | condition: against Deception and Persuasion
+  [2] defense.fortitude | value 5 (species) | condition: against poisons and toxic atmospheres
+
+## species/barabel
+Name: Barabel
+Rule: Darkvision: ignores all concealment from darkness, but sees no color in total darkness. Intimidating Presence: may reroll Persuasion checks to Intimidate, keeping the second result. Natural armor: +2 to Reflex Defense, stacking with armor. Natural Weapons: unarmed attacks may deal 1d6 slashing (claws), piercing (bite) or bludgeoning (tail); always armed. Primitive: no Pistol, Rifle or Heavy Weapon proficiency as starting feats. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation and no persistent conditions from it. Stun Resistance: +5 species bonus to damage threshold against stun damage.
+  [4] attack.ranged | value 0 | condition: Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+  [5] defense.fortitude | value 5 (species) | condition: against radiation; never gains a persistent condition from radiation
+  [6] threshold | value 5 (species) | condition: against stun damage
+
+## species/cathar
+Name: Cathar | limited per encounter
+Rule: Bonus Class Skills: Climb and Stealth are always class skills. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Reactive Claw: once per encounter, after damaging a foe with a melee attack, may make one claw attack against it as a Swift Action (needs a free hand).
+  [1] attack.melee | value 0 | per: encounter | condition: Reactive Claw: once per encounter after damaging a target in melee, Swift Action claw attack against it (one hand free)
+
+## species/celegian
+Name: Celegian
+Rule: Flight: fly speed 6 squares and can hover, but cannot fly with a heavy load; swim speed 10 squares. Broadcast Telepath: may use the Telepathy application of Use the Force untrained without Force Sensitivity, and automatically succeeds with willing targets within 60 squares and in line of sight. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Special Equipment: suffocates unless inside a Celegian life-support chamber.
+  [0] speed | value 0 | condition: Fly speed 6 squares (hovers; cannot fly with a heavy load); no walking speed stated. Swim speed 10 squares
+
+## species/chagrian
+Name: Chagrian
+Rule: Breathe Underwater: cannot drown in water. Low-Light Vision: ignores concealment (not total) from darkness. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation.
+  [2] defense.fortitude | value 5 (species) | condition: against radiation
+
+## species/chistori
+Name: Chistori | limited per day
+Rule: Cold-Blooded: -5 to Fortitude Defense to resist extreme cold. Damage Reduction: DR 2 from thick scales. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest.
+  [0] defense.fortitude | value -5 | condition: to resist extreme cold
+
+## species/codru-ji
+Name: Codru-Ji
+Rule: Conditional bonus feat: gains Dual Weapon Mastery I if it meets that feat's prerequisites (Dex 13, base attack bonus +1). Extra Arms: can hold up to four items or weapons, so may wield two two-handed weapons, but gains no extra attacks. Skilled Grappler: +5 species bonus on Grab and Grapple checks.
+  [0] attack.all | value 0 | condition: Conditional bonus feat: Dual Weapon Mastery I once you meet its prerequisites (Dex 13, base attack bonus +1)
+  [1] attack.all | value 0 | condition: Extra Arms: may hold up to four items or weapons, e.g. two two-handed weapons; no extra attacks
+
+## species/dashade
+Name: Dashade
+Rule: Environmental Adaptation: +5 species bonus to Fortitude Defense against extreme temperatures and radiation. Force Resistance: +5 to Will Defense against any use of Use the Force. Frightening Visage: may reroll Persuasion checks to Intimidate, keeping the better result.
+  [0] defense.fortitude | value 5 (species) | condition: against extreme temperatures and radiation
+  [1] defense.will | value 5 | condition: against any use of the Use the Force skill
+
+## species/devaronian
+Name: Devaronian | limited per encounter
+Rule: Ability modifiers differ by sex: males +2 Dex, -2 Wis, -2 Cha; females +2 Int, +2 Wis, -2 Dex (the male set is recorded; adjust for a female). Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Natural Curiosity: once per encounter as a standard action, Perception check against one target in line of sight (DC 15, or its Stealth if hiding); on a success, +1 insight bonus on attack rolls against that target.
+  [1] attack.all | value 1 (insight) | marked | condition: against the target of Natural Curiosity
+
+## species/elomin
+Name: Elomin | limited per encounter
+Rule: Driven: +5 species bonus to Will Defense against mind-affecting effects. Impose Order: once per encounter, as a swift action, each ally within 12 squares may move up to half its speed as a reaction without provoking attacks of opportunity.
+  [0] defense.will | value 5 (species) | condition: against mind-affecting effects
+
+## species/ewok
+Name: Ewok
+Rule: Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Sneaky: may reroll Stealth checks, keeping the second result.
+  [0] attack.all | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+
+## species/falleen
+Name: Falleen
+Rule: Hold Breath: can hold its breath for 25 x its Constitution score rounds before Endurance checks are needed. Pheromones: Standard Action special attack against an adjacent creature (bonus = character level + Charisma modifier) against Fortitude Defense; a hit moves the target -1 step on the condition track, and a target reduced to -5 steps becomes Friendly instead of unconscious. A miss makes the target immune for 24 hours. Works as an inhaled poison, once per round per creature, not on Hostile creatures. Pheromone Acclimation: +5 species bonus to Fortitude Defense against other Falleen pheromones.
+  [1] attack.all | value 0 | condition: Pheromones: Standard Action, adjacent creature, d20 + level + Cha modifier vs Fortitude; miss = immune 24 hours; not vs Hostile
+  [2] defense.fortitude | value 5 (species) | condition: against other Falleen pheromones
+
+## species/feeorin
+Name: Feeorin | limited per encounter
+Rule: Brutal: once per encounter, after a successful melee attack, treats the target's damage threshold as 5 lower for that attack. Great Fortitude: +2 species bonus to Fortitude Defense. Inborn Resilience: may catch a Second Wind while unconscious (no action, on its turn), which also moves it +3 steps on the condition track. Low-Light Vision. Stronger by Age: +1 species bonus to Strength and Constitution at Middle Age, +2 at Old; its Int, Wis and Cha do not rise and its Str, Dex and Con do not fall with age.
+  [0] attack.melee | value 0 | per: encounter | condition: Brutal: once per encounter after a hit, treat the target's damage threshold as 5 lower
+
+## species/felucian
+Name: Felucian | limited per encounter
+Rule: Bonus Feat: Force Sensitivity. Breathe Underwater: cannot drown. Low-Light Vision. Natural Camouflage: may reroll Stealth checks to Sneak, keeping the better result. Force Blast: once per encounter, may make an untrained Use the Force check to use the Force Blast power; with Force Training it instead adds one Force Blast to its suite for free. Primitive. Weapon Familiarity: treats the Felucian skullblade as a simple melee weapon.
+  [4] attack.ranged | value 0 | per: item | condition: Primitive: does not gain Weapon Proficiency (Pistols), (Rifles) or (Heavy Weapons) as starting feats
+
+## species/gamorrean
+Name: Gamorrean
+Rule: Bonus Feat: gains Improved Damage Threshold. Great Fortitude: +2 species bonus to Fortitude Defense. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Weapon Familiarity: treats the Arg'garok as an advanced melee weapon instead of exotic.
+  [1] attack.all | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+
+## species/gand
+Name: Gand
+Rule: Darkvision. Hardy: whenever it catches a Second Wind, regains 5 + its character level additional hit points. Limb Regeneration: regrows a lost limb in 1d10 days, removing the persistent penalties of the loss. Special Equipment: suffocates without its breathing apparatus and cannot speak other languages without a transliterator; starts play with both. Weapon Familiarity: Gand weapons count as their base type.
+  [3] attack.all | value 0 | condition: Weapon Familiarity: Gand weapons are treated as their base type, not exotic
+
+## species/gendai
+Name: Gen'Dai
+Rule: Fast Healing: after catching a second wind, regains 5 hit points at the end of each of its turns until killed, the encounter ends or it reaches half its hit points. Hibernation: may use the Force Trance application of Use the Force untrained and without Force Sensitivity, and stay in the trance indefinitely without aging, food, water or air. Mental Instability: -1 Wisdom per age category past Adult and never gains Wisdom from age. Regeneration: regrows lost limbs in 1d10 minutes, removing the persistent penalties. Resilient Physiology: damage threshold is doubled (after feats and size) only when checking whether an attack kills it.
+  [2] damageTaken | value 0 | condition: Resilient Physiology: damage threshold is doubled (after feats and size) when checking whether an attack kills you
+  [3] damageTaken | value 0 | condition: Regeneration: lost limbs regrow in 1d10 minutes, removing their persistent penalties
+
+## species/geonosian
+Name: Geonosian
+Rule: Flight: fly speed 6 squares, but cannot fly while carrying a heavy load; climb speed 3 squares. Low-Light Vision: ignores concealment (not total) from darkness. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation and never gains a persistent condition from radiation.
+  [0] speed | value 0 | condition: Fly speed 6 squares (not while carrying a heavy load); climb speed 3 squares
+  [2] defense.fortitude | value 5 (species) | condition: against radiation; never gains a persistent condition from radiation
+
+## species/givin
+Name: Givin
+Rule: Damage Reduction: DR 2 from its shell (species bonus). Deductive Reasoning: may reroll any Knowledge check, keeping the second result. Great Fortitude: +2 species bonus to Fortitude Defense. Vacuum Immunity: immune to vacuum and to inhaled chemicals and poisons.
+  [10] damageTaken | value 0 | condition: Vacuum Immunity: immune to vacuum and inhaled poisons
+
+## species/gran
+Name: Gran | limited per encounter
+Rule: Conditional Bonus Feat: Precise Shot if it has Point-Blank Shot. Darkvision. Innate Accuracy: once per encounter, may Aim with one Swift Action instead of two. Target Awareness: no distance penalty on Perception checks to notice targets within 50 squares.
+  [0] attack.ranged | value 0 | per: item | condition: Conditional Bonus Feat: Precise Shot if it has Point-Blank Shot (add by hand)
+  [2] attack.ranged | value 0 | per: encounter | condition: Innate Accuracy: once per encounter, Aim with a single Swift Action
+
+## species/gungan
+Name: Gungan
+Rule: Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Hold Breath: may hold breath for 25 x Constitution score rounds before Endurance checks are needed. Lightning Reflexes: +2 species bonus to Reflex Defense. Low-Light Vision: ignores concealment (not total) from darkness. Weapon Familiarity: treats the atlatl, cesta and electropole as simple melee weapons.
+  [0] speed | value 0 | condition: Swim speed 4 squares
+
+## species/hutt
+Name: Hutt
+Rule: Force Resistance: +5 to Will Defense against any use of the Use the Force skill. Supreme Stability: cannot be knocked prone. Silver Tongued: may reroll Persuasion checks, keeping the better result.
+  [0] defense.will | value 5 | condition: against Use the Force
+  [1] defense.reflex | value 0 | condition: Supreme Stability: immune to being knocked prone
+
+## species/ishi-tib
+Name: Ishi Tib
+Rule: Swim speed 4 squares. Breathe Underwater: cannot drown. Ecological Awareness: may reroll Knowledge (Life Sciences), keeping the better result. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Low-Light Vision. Natural Weapons: beak, 1d6 piercing in place of unarmed damage; always armed.
+  [0] speed | value 0 | condition: Swim speed 4 squares
+
+## species/ithorian
+Name: Ithorian
+Rule: Bellow: standard action, attack 1d20 + character level against the Fortitude Defense of every creature and unattended object in a 6-square cone; 3d6 sonic damage, half on a miss. Each use moves the Ithorian -1 step on the condition track; each extra 1d6 added costs another -1 step. Conditional Bonus Feat: Skill Focus (Knowledge (Life Sciences)) if trained in it. Iron Will: +2 species bonus to Will Defense. Survival Instinct: may reroll Survival checks, keeping the second result.
+  [0] attack.all | value 0 | condition: Bellow: standard action, 1d20 + character level vs Fortitude of all in a 6-square cone; 3d6 sonic, half on a miss; -1 condition step per use and per extra 1d6
+
+## species/kaleesh
+Name: Kaleesh
+Rule: Conditional bonus feat: Skill Focus (Survival) while trained in Survival. Darkvision: ignores all concealment from darkness, but sees no color in total darkness. Driven: +5 species bonus to Will Defense against mind-affecting effects. Persistent: may reroll Endurance checks, keeping the second result.
+  [1] defense.will | value 5 (species) | condition: against mind-affecting effects
+
+## species/kerkoiden
+Name: Kerkoiden
+Rule: Predator's Heritage: +2 species bonus on damage rolls against a target that has taken damage since the start of the Kerkoiden's last turn. Social Cunning: may use its Wisdom modifier instead of its Charisma modifier on Deception and Persuasion checks.
+  [0] damage.all | value 2 (species) | condition: against a target damaged since the start of your last turn
+
+## species/kissai
+Name: Kissai | limited per encounter
+Rule: Inspired: any morale or insight bonus it receives is increased by +1. Warrior's Awareness: once per encounter as a Reaction, gains Uncanny Dodge I and II until the start of its next turn. Weapon Familiarity: treats the Massassi lanvarok as a simple ranged weapon.
+  [0] attack.all | value 0 | condition: Inspired: any morale or insight bonus received is +1 higher
+  [2] defense.all | value 0 | condition: Inspired: any morale or insight bonus received is +1 higher
+
+## species/lurmen
+Name: Lurmen
+Rule: Expert Climber: may take 10 on Climb even when distracted or threatened. Mender: if trained in Treat Injury, lowers the DC of every Treat Injury use by its Wisdom modifier. Primitive: no Pistol, Rifle or Heavy Weapon proficiency as starting feats. Roller: as a swift action, curls up and gains +4 squares of speed, but may then only Move, Withdraw, Catch a Second Wind, Drop an Item, Recover and Run; uncurling is another swift action.
+  [2] attack.ranged | value 0 | condition: Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+
+## species/mantellian-savrip
+Name: Mantellian Savrip
+Rule: Natural Armor: +2 natural armor bonus to Reflex Defense, stacking with armor. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Poison: a living target damaged by the claws is attacked with 1d20 + character level against Fortitude Defense; on a hit it moves -1 step on the condition track, and at the end of the track it is immobilized rather than unconscious. Primitive: no starting proficiency with pistols, rifles or heavy weapons. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage for 5 + Con modifier rounds; no patient skills; afterwards -1 persistent step until 10 minutes of rest.
+  [3] attack.all | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+
+## species/massassi
+Name: Massassi
+Rule: Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Duty Bound: once per encounter, on receiving any morale bonus, gains bonus hit points equal to 4 x character level until the end of the encounter. Primitive: no starting proficiency with pistols, rifles or heavy weapons. Warrior's Awareness: once per encounter as a Reaction, gains Uncanny Dodge I and II until the start of its next turn. Weapon Familiarity: treats the Massassi lanvarok as a simple ranged weapon.
+  [0] attack.ranged | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols), (Rifles) or (Heavy Weapons) as starting feats
+
+## species/mon-calamari
+Name: Mon Calamari
+Rule: Breathe Underwater: cannot drown in water. Conditional Bonus Feat: Skill Focus (Perception) if trained in Perception. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Low-Light Vision: ignores concealment (not total) from darkness.
+  [0] speed | value 0 | condition: Swim speed 4 squares
+
+## species/nautolan
+Name: Nautolan
+Rule: Breathe Underwater: cannot drown in water. Damage Reduction 2 (species). Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Low-Light Vision: ignores concealment (not total) from darkness. Pheromonal Sensor: may reroll Perception checks to Sense Deception or Sense Influence, keeping the second result, or the better result while underwater.
+  [0] speed | value 0 | condition: Swim speed 4 squares
+
+## species/nazren
+Name: Nazren | limited per encounter
+Rule: Resilience: once per encounter, when damage equal to or above its damage threshold would move it down the condition track, moves 1 step fewer (minimum 0).
+  [0] damageTaken | value 0 | per: encounter | condition: Resilience: once per encounter, when damage meets your threshold, move 1 fewer step down the condition track (minimum 0)
+
+## species/nelvaanian
+Name: Nelvaanian
+Rule: Low-Light Vision: ignores concealment (not total) from darkness. Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Shadow Swiftness: if it starts its turn with concealment from a target or unnoticed by it, moving through that target's threatened area provokes no attacks of opportunity this turn.
+  [1] attack.ranged | value 0 | condition: Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+  [3] speed | value 0 | condition: Shadow Swiftness: if you start your turn concealed from or unnoticed by a target, moving through its threatened squares provokes no attacks of opportunity until your turn ends
+
+## species/noghri
+Name: Noghri
+Rule: Conditional Bonus Feat: Running Attack at 1st level if it meets the prerequisite (Dexterity 13). Primitive: no starting proficiency with pistols, rifles or heavy weapons. Scent: within 10 squares ignores cover and concealment for Perception, and suffers no poor-visibility penalty when tracking.
+  [0] attack.all | value 0 | condition: Conditional Bonus Feat: Running Attack at 1st level with Dexterity 13+ (add by hand)
+  [1] attack.ranged | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols), (Rifles) or (Heavy Weapons) as starting feats
+
+## species/palowick
+Name: Pa'lowick
+Rule: Expert Swimmer: may reroll any Swim check, keeping the second result, and may take 10 on Swim even when distracted or threatened. Hold Breath: holds its breath for 25 x Constitution rounds before needing Endurance checks. Primitive: does not gain Weapon Proficiency (Heavy Weapons), (Pistols) or (Rifles) as starting feats even if its class grants them.
+  [3] attack.ranged | value 0 | condition: Primitive: no starting Weapon Proficiency (Pistols, Rifles, Heavy Weapons) from class
+
+## species/pauan
+Name: Pau'an
+Rule: Authority: adds +1 to any insight or morale bonus it grants to itself or others. Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Low-Light Vision: ignores concealment (not total) from darkness.
+  [0] attack.all | value 0 | condition: Authority: any insight or morale bonus you grant to yourself or others is 1 higher
+
+## species/quarren
+Name: Quarren
+Rule: Breathe Underwater: cannot drown in water. Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Low-Light Vision: ignores concealment (not total) from darkness.
+  [0] speed | value 0 | condition: Swim speed 4 squares
+
+## species/rakata
+Name: Rakata
+Rule: Ancient Knowledge: non-proficiency penalty with weapons is -2 instead of -5, and armor check penalty for unproficient armor drops a step (Heavy -5, Medium -2, Light none); once per encounter may use a trained-only use of Mechanics, Pilot, Treat Injury or Use Computer untrained. Conditional Bonus Feat: Weapon Focus (Simple Weapons) if proficient, or with a chosen proficient exotic melee weapon. Force Blind: cannot take Force Sensitivity. Primitive. Rage: once per day, Swift Action, +2 rage bonus on melee attack and damage for 5 + Con modifier rounds, no patience skills; then -1 persistent step until 10 minutes rest. Weapon Familiarity: Rakatan weapons count as their base type.
+  [0] attack.all | value 0 | condition: Ancient Knowledge: non-proficiency penalty is -2 instead of -5; unproficient armor check penalty one step lower
+  [5] attack.all | value 0 | condition: Conditional Bonus Feat: Weapon Focus (Simple Weapons) or a chosen proficient exotic melee weapon (add by hand)
+  [7] attack.ranged | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols), (Rifles) or (Heavy Weapons) as starting feats
+  [8] attack.all | value 0 | condition: Weapon Familiarity: Rakatan weapons are treated as their base type, not exotic
+
+## species/replica-droid
+Name: Replica Droid
+Rule: Variable Size: Small (speed 4) or Medium (speed 6), matching the species it imitates. Bonus Equipment: built with two of internal comlink, darkvision, diagnostics package, improved sensor package, internal storage, translator unit (DC 15). Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Droid Traits: functions as a 4th-degree droid with all droid immunities and traits, but needs no maintenance. Has no Constitution score.
+  [0] damageTaken | value 0 | condition: Droid Traits: has all droid immunities; operates as a 4th-degree droid without maintenance
+  [1] speed | value 0 | condition: Variable Size: speed 4 squares if built Small
+
+## species/selkath
+Name: Selkath | limited per encounter
+Rule: Swim speed 4 squares. Able Healers: whenever it restores hit points to another or aids someone doing so, the target regains 5 more; once per encounter as a Swift Action, gives an adjacent ally bonus hit points equal to 10 + its character level until the end of the encounter. Breathe Underwater: cannot drown. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened.
+  [0] speed | value 0 | condition: Swim speed 4 squares
+
+## species/shard
+Name: Shard
+Rule: Bonus Trained Skill: Use Computer, regardless of class. Droid Shell: inhabits a droid body; needs maintenance like a droid; immune to poison, radiation, noncorrosive atmospheric hazards and vacuum; heals only through the Repair Droid use of Mechanics and gets no natural healing unless it has Force Repair; counts as cybernetic for ion damage; may install appendages, droid armor, communications, compartment space, sensor systems and translator units at x1 cost. Keeps its Constitution score.
+  [0] damageTaken | value 0 | condition: Droid Shell: immune to poison, radiation, noncorrosive atmospheric hazards and vacuum; counts as cybernetic for ion damage; heals only by Repair Droid (Mechanics), no natural healing unless it has Force Repair
+
+## species/snivvian
+Name: Snivvian | limited per encounter
+Rule: Cold Resistance: +5 species bonus to Fortitude Defense against extreme cold. Observant: once per encounter, may use its Perception modifier in place of its Deception or Persuasion modifier.
+  [0] defense.fortitude | value 5 (species) | per: item | condition: against extreme cold
+
+## species/sorcerer-of-rhand
+Name: Sorcerer of Rhand
+Rule: May hover instead of walking. Beastly Traits: two traits tied to the dark side, created with GM approval or chosen from the Creature Generator. Bonus Feat: Force Sensitivity. Dark-Infused: bonus Force Training feat; half its powers must have the [Dark Side] descriptor and none the [Light Side] descriptor. Repulsive Appearance: may reroll Persuasion checks to Intimidate, keeping the better result, and has +5 Will Defense against Persuasion.
+  [2] defense.will | value 5 | condition: against Persuasion
+
+## species/stereb
+Name: Stereb
+Rule: Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics, but only when working with stone. Darkvision: ignores concealment, including total concealment, from darkness, but sees no colors in total darkness. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Subterranean: may take 10 on Survival underground even when distracted or threatened. Tough: +5 species bonus to damage threshold and +2 species bonus to Fortitude Defense.
+  [2] attack.all | value 0 | condition: Primitive: does not gain Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them
+
+## species/taung
+Name: Taung
+Rule: Armor Training: maximum Dexterity bonus of worn armor is 1 higher. Superior Defenses: +1 species bonus to all defenses. Warrior Culture: may reroll Knowledge (Tactics) checks, keeping the second result.
+  [0] defense.reflex | value 0 | condition: Armor Training: the maximum Dexterity bonus of your worn armor is increased by 1
+
+## species/thakwaash
+Name: Thakwaash | limited per encounter
+Rule: Irrepressible Mind: once per encounter, as a free action at the start of its turn, negates or removes any mind-affecting effects. Natural armor: +1 to Reflex Defense, stacking with armor.
+  [0] defense.will | value 0 | per: encounter | condition: Irrepressible Mind: once per encounter, free action at the start of your turn, negate or remove any mind-affecting effects
+
+## species/tof
+Name: Tof
+Rule: Bonus Feat: Rapid Shot or Rapid Strike (its choice) at 1st level. Conditional Bonus Feat: Mighty Swing at 1st level if it meets the prerequisite (Strength 13). Fearless: +5 species bonus to Will Defense against fear effects and against Intimidate.
+  [0] attack.all | value 0 | condition: Bonus feats at 1st level: Rapid Shot or Rapid Strike (choose one), plus Mighty Swing if Strength 13+
+  [1] defense.will | value 5 (species) | condition: against fear effects and Intimidate
+
+## species/toydarian
+Name: Toydarian
+Rule: Fly speed 6 squares; can hover; maximum altitude 2 squares; cannot fly with a heavy load. Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Force Resistance: +5 bonus to Will Defense against any use of the Use the Force skill.
+  [0] speed | value 0 | condition: Fly speed 6 squares; can hover; maximum altitude 2 squares; no flight with a heavy load
+  [1] defense.will | value 5 | condition: against Use the Force checks
+
+## species/ubese
+Name: Ubese
+Rule: Aggressive: after hitting with a Charge, its +2 charge bonus on attacks against that target lasts the rest of the encounter. Conditional Bonus Feat: Skill Focus (Perception) if trained in Perception. Survival Instinct: may reroll Survival checks, keeping the second result. Special Equipment: suffocates without a breath mask; starts with an environmental suit (as a combat jumpsuit with +2 equipment bonus to Fortitude Defense and a voice modulator).
+  [0] attack.all | value 0 | condition: Aggressive: after a Charge hit, the +2 charge bonus against that target lasts the encounter
+  [3] defense.fortitude | value 2 (equipment) | condition: while wearing the Ubese environmental suit
+
+## species/vurk
+Name: Vurk | limited per encounter
+Rule: Breathe Underwater: cannot drown in water. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Placid: once per encounter, as a free action, removes one fear effect affecting it. Survival Instinct: may reroll Survival checks, keeping the second result.
+  [0] speed | value 0 | per: item | condition: Swim speed 4 squares
+  [4] defense.will | value 0 | per: encounter | condition: Placid: once per encounter, as a free action, remove one fear effect affecting you
+
+## species/whiphid
+Name: Whiphid
+Rule: Cold Resistance: +5 species bonus to Fortitude Defense against extreme cold. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Scent: within 10 squares ignores cover and concealment for Perception, and suffers no poor-visibility penalty when tracking.
+  [0] defense.fortitude | value 5 (species) | condition: against extreme cold
+
+## species/wookiee
+Name: Wookiee | limited per day
+Rule: Expert Climber: may take 10 on Climb even when distracted or threatened. Extraordinary Recuperation: regains hit points from natural healing at double the normal rate. Intimidating Presence: may reroll Persuasion checks to intimidate, keeping the second result. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest. Weapon Familiarity: treats the bowcaster as a rifle and the ryyk blade as an advanced melee weapon.
+  [1] damageTaken | value 0 | condition: Extraordinary Recuperation: regains hit points at double the normal natural healing rate
+
+## species/yevetha
+Name: Yevetha | limited per encounter
+Rule: Mechanical Aptitude: once per encounter, treats one Mechanics check as a natural 20. Natural Weapons: retractable claws let unarmed attacks deal 1d6 slashing; always armed. Xenophobia: +2 species bonus to Will Defense against Persuasion checks by other species to improve its attitude.
+  [2] defense.will | value 2 (species) | per: item | condition: against Persuasion to improve your attitude by a creature of another species
+
+## species/yuuzhan-vong
+Name: Yuuzhan Vong
+Rule: Biotech Proficiency: no penalties when wielding Yuuzhan Vong biotech. Force Immunity: cannot take Force Sensitivity, make Use the Force checks or gain Force Points, and is immune to Force effects that target Will Defense. Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats. Weapon Familiarity: treats the amphistaff as a simple melee weapon instead of exotic.
+  [0] attack.all | value 0 | condition: Biotech Proficiency: no penalties when wielding Yuuzhan Vong biotech
+  [1] defense.will | value 0 | condition: Force Immunity: immune to Force effects that target Will Defense, including Force powers and Use the Force
+  [4] attack.ranged | value 0 | condition: Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats, even if the class grants them

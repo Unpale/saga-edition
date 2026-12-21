@@ -1,0 +1,119 @@
+{
+  "_id": "sagaPac51315fe70",
+  "name": "Malacia",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "lightSide"
+    ],
+    "form": "",
+    "target": "One living creature within 6 squares and in line of sight",
+    "versus": "fortitude",
+    "tiers": [],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: the damage threshold penalty is -10. Maintain as a standard action each round, with a new Use the Force check each time, to extend the threshold penalty. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep it going.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "-1 step, threshold -5",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "anchor": "recipient",
+        "atMargin": 0,
+        "whenKept": "first"
+      },
+      {
+        "label": "Force Point: -1 step, threshold -10",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "A further -5 to damage threshold: -10 in all with the -5 of the hit.",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ],
+        "cost": "forcePoint",
+        "anchor": "recipient"
+      },
+      {
+        "label": "Maintained: threshold -5",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "anchor": "recipient",
+        "atMargin": 0,
+        "whenKept": "kept"
+      }
+    ],
+    "description": "<p>Upsets a living creature's balance. If the check equals or beats its Fortitude Defense, it moves 1 step down the condition track and takes -5 to its damage threshold until the end of its next turn.</p>",
+    "maintain": "standard",
+    "maintainHurt": true,
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 34000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

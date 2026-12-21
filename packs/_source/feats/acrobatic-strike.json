@@ -1,0 +1,90 @@
+{
+  "_id": "sagaFb84c7952cf8",
+  "name": "Acrobatic Strike",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Acrobatics",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 2,
+        "condition": "next attack this turn against a foe whose Attack of Opportunity you avoided by Tumbling",
+        "group": "",
+        "useSkill": "",
+        "type": "competence",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "marked": true,
+        "unless": [
+          "opportunity"
+        ]
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": 0,
+        "condition": "successful Tumble past a foe: +2 competence on your next attack against it this turn",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "acrobatics-tumble"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Tumbled past",
+        "applies": "target",
+        "duration": "round",
+        "endsOn": "attack",
+        "text": "{source} tumbled past: +2 competence bonus on their next attack against this creature this turn.",
+        "modifiers": []
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>After you Tumble to avoid a foe's Attack of Opportunity, your next attack roll against that foe before the end of this turn gets a +2 competence bonus.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

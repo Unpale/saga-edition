@@ -1,0 +1,72 @@
+{
+  "_id": "sagaR635d2a1528d",
+  "name": "Interference Generator",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 2500,
+    "costFactor": false,
+    "costText": "",
+    "weight": 1,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [
+      "restricted"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Interference Generator",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Adjacent squares are masked: eavesdropping on or reviewing recordings of them needs a DC 30 Perception or Use Computer check.",
+        "modifiers": []
+      }
+    ],
+    "rules": [],
+    "description": "<p>Jams audio listening and recording gear in every square adjacent to the droid; the deluxe version jams video and holographic recorders too. Anyone eavesdropping on or reviewing a recording of the protected area needs a DC 30 Perception or Use Computer check to make out even fragments.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 908000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

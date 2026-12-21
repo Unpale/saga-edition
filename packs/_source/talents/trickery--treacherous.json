@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT581828010b4",
+  "name": "Treacherous",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Trickery",
+    "prerequisites": [
+      "Improved Soft Cover",
+      "Innocuous"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Adjacent to another creature: the attack targets it instead",
+        "trigger": "attacked",
+        "asks": true,
+        "grants": "move",
+        "grantSquares": "1",
+        "action": "reaction",
+        "redirects": "any"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When attacked while adjacent to a creature other than the attacker, move 1 square as a reaction and the attack targets that creature instead. Moving away from a threatening foe still provokes.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5880000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

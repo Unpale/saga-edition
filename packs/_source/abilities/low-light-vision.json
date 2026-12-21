@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAbbaf44fefcd",
+  "name": "Low-Light Vision",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Ignores concealment, but not total concealment, that comes from darkness.</p>",
+    "rules": [
+      "lowLightVision"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Low-Light Vision",
+      "covers": [
+        "Low-Light Vision"
+      ]
+    }
+  }
+}

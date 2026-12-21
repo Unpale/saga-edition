@@ -1,0 +1,75 @@
+{
+  "_id": "sagaTeeda4651963",
+  "name": "Load Launcher",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "5th-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.throwRange",
+        "value": 0,
+        "condition": "",
+        "formula": "2 * @abilities.str.mod",
+        "when": [
+          "improvised"
+        ]
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.ranged",
+        "value": 0,
+        "formula": "@abilities.str.mod",
+        "condition": "Load Launcher",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "thrownWeapon",
+          "improvised"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "improvisedProficient"
+    ],
+    "description": "<p>Proficient with improvised thrown objects; throw objects up to one size larger than you up to 2 x Strength bonus squares (min 1), adding your Strength bonus to damage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid5",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5769000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "sagaHz3cd9459b9a",
+  "name": "Quongoosh Essence",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Ingested",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature swallows the poison.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "A victim reaching the helpless step of the condition track from this poison is blinded instead of unconscious or helpless.",
+    "description": "<p>An ingested poison that paralyzes and blinds.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

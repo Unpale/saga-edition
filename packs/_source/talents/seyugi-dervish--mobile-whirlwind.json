@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT5d046cb5032",
+  "name": "Mobile Whirlwind",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Seyugi Dervish",
+    "prerequisites": [
+      "Seyugi Cyclone"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "After a Whirlwind Attack",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After resolving a Whirlwind Attack, you can move up to your speed.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5344000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK2bf7e363e93",
+  "name": "Create a Diversion to Hide an Item",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-create-a-diversion-to-hide-an-item",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "A failed check generally leaves the target too suspicious for another Deception in the same circumstances.",
+    "success": "You may attempt a Stealth check to hide the item on or near your person while the target is aware of you.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Distract an observer so that you can quickly hide an item while being watched.</p>",
+    "common": false,
+    "retryWait": "never",
+    "retryPer": "target"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_id": "sagaL3a6db96f232",
+  "name": "Improved Force Disarm",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Force Disarm",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Full-round: the target loses its +10 to Reflex Defense",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "optional": true,
+        "setAction": "fullRound"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>You may activate Force Disarm as a full-round action. If you do, the opponent does not get the usual +10 bonus to Reflex Defense against being disarmed.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

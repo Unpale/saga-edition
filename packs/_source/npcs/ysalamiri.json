@@ -1,0 +1,240 @@
+{
+  "_id": "sagaN0cf3f524f31",
+  "name": "Ysalamiri",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 1,
+    "size": "tiny",
+    "abilities": {
+      "str": {
+        "value": 3
+      },
+      "dex": {
+        "value": 7
+      },
+      "con": {
+        "value": 6
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 6
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "clManual": 0,
+    "noConstitution": false,
+    "hp": {
+      "value": 2,
+      "max": 2,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 2,
+    "speeds": [
+      {
+        "mode": "climb",
+        "squares": 2
+      }
+    ],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "stealth": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Tiny Beast 1</p>"
+  },
+  "prototypeToken": {
+    "name": "Ysalamiri",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "272579f202874548",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 1,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "04b5dfce53b8a8d6",
+      "name": "Skill Focus (Stealth)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "stealth",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d4",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at -3 to hit, 1d4-4.</p>"
+      },
+      "_id": "e25a6f6c142a7c1b",
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "_id": "ff6a6ba964b5bf12",
+      "name": "Arboreal Grip",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>+20 species bonus on opposed grapple checks to resist being pulled off the tree it clings to.</p>",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 20,
+            "type": "species",
+            "when": [
+              "grapple"
+            ],
+            "condition": "resisting being pulled from its tree"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "961510784ca2c053",
+      "name": "Nullify Force",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 6 squares of it no one can use Force powers, techniques or secrets or make any Use the Force check, and powers from outside do not reach in; powers in use stop when their user enters. It cannot be turned off.</p>"
+      },
+      "folder": null,
+      "sort": 5000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 52700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 0,
+        "hp": 2,
+        "threshold": 8,
+        "reflex": 10,
+        "fortitude": 8,
+        "will": 8,
+        "bab": 0,
+        "initiative": -2,
+        "skills": {
+          "stealth": 18
+        }
+      }
+    }
+  }
+}

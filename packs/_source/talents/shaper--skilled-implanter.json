@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT0b3d7d11473",
+  "name": "Skilled Implanter",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shaper",
+    "prerequisites": [],
+    "requirements": "Biotech Surgery",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "gentleImplants"
+    ],
+    "description": "<p>When you install a bio-implant with Biotech Surgery, the implant's attack bonus against the recipient's Fortitude Defense is halved.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5565000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

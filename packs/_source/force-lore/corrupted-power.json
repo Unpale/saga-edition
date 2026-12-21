@@ -1,0 +1,92 @@
+{
+  "_id": "sagaLae9e280a4bd",
+  "name": "Corrupted Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Corrupted Power (Dark Side Score must equal Wisdom; not on [Light Side] powers): spend a Force Point to make the power [Dark Side] and give opponents with a lower Dark Side Score -2 to all defenses against it, or a Destiny Point for -5",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Dark side: -2 to the defenses of those with a lower Dark Side Score",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "addsDescriptor": "darkSide",
+        "defensePenalty": 2,
+        "penaltyWho": "lowerDarkSide",
+        "needs": [
+          "darkSideIsWisdom",
+          "notLight"
+        ]
+      },
+      {
+        "label": "Dark side: -5 to the defenses of those with a lower Dark Side Score",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "addsDescriptor": "darkSide",
+        "defensePenalty": 5,
+        "penaltyWho": "lowerDarkSide",
+        "needs": [
+          "darkSideIsWisdom",
+          "notLight"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you activate a Force power, spend a Force Point to give it the [Dark Side] descriptor; opponents with a Dark Side Score below yours take -2 to all defenses against that activation, or -5 if you spend a Destiny Point instead. Usable only while your Dark Side Score equals your Wisdom score. Cannot be applied to [Light Side] powers.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 63000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

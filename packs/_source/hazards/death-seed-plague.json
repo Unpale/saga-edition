@@ -1,0 +1,46 @@
+{
+  "_id": "sagaHz0bc04e53b9",
+  "name": "Death Seed Plague",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Disease"
+    ],
+    "environment": "Diseases",
+    "trigger": "A creature is bitten by a droch.",
+    "attack": 1,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "-5 penalty to Fortitude Defense (does not stack with itself).",
+    "missEffect": "",
+    "recurs": "day",
+    "recurrence": "Once a day while untreated, after a successful first bite.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "",
+        "text": "Cures the disease (DC 15 with a bacta tank).",
+        "ends": true
+      }
+    ],
+    "special": "The page gives no statistics block; the numbers come from its text. The daily attack is given as 1d20+1 and the defense is not named; it is taken as Fortitude because diseases attack Fortitude. A creature moved to the bottom of the condition track dies.",
+    "description": "<p>A parasitic disease passed on by a droch bite that keeps working each day until cured.</p>",
+    "kinds": [
+      "disease"
+    ],
+    "grade": null
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE9434b0dd190",
+  "name": "Medisensor",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "category": "Medical",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 75,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "condition": "Medisensor: swift action on an adjacent creature reveals its current hit points, condition track position and the presence of disease, poison or radiation",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>As a swift action, scan an adjacent creature to learn its current hit points, its position on the condition track, and whether it is affected by disease, poison or radiation (presence only, no details).</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 781000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

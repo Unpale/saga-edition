@@ -1,0 +1,332 @@
+{
+  "_id": "sagaN856edc1ad99",
+  "name": "Womp Rat Pack",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 3,
+    "size": "large",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 4,
+    "noConstitution": false,
+    "hp": {
+      "value": 50,
+      "max": 50,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "lowLightVision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 10
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0,
+        "naturalArmor": 3
+      },
+      "fortitude": {
+        "misc": -4
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true,
+        "misc": -4
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true,
+        "misc": -5
+      }
+    },
+    "notes": "<p>Large Desert (Pack) Beast 3</p>"
+  },
+  "prototypeToken": {
+    "name": "Womp Rat Pack",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2
+  },
+  "items": [
+    {
+      "_id": "1709a166e0e148ab",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 3,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "7cd53cbe564ff4ed",
+      "name": "Skill Training (Endurance)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "endurance",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "638339a5fc0ec05c",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "hp",
+            "value": 0,
+            "formula": "@level",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d8",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +3 to hit, 1d8+6, Area Attack.</p>"
+      },
+      "_id": "81f6b58d82446e47",
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "b267a67ee1c234e6",
+      "name": "Overwhelm",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>+2 on melee attack rolls for each allied creature of its kind next to it.</p>",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "formula": "",
+            "condition": "Overwhelm: for each allied Womp Rat next to it",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "perAlly": "allyAdjacent"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "73d624bf909099bf",
+      "name": "Pack Traits",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Several creatures that move and fight as one. Its melee attacks are area attacks on every square within its reach, sparing an allied pack or swarm beside it; its ranged attacks have a 1-square splash. An area attack against it deals 2 more dice of damage.</p>",
+        "modifiers": [
+          {
+            "target": "damageTaken",
+            "value": 0,
+            "formula": "",
+            "condition": "an area attack deals +2 dice of damage to it",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          },
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "formula": "",
+            "condition": "an area attack against every square within reach",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          },
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "formula": "",
+            "condition": "1-square splash",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 52100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 4,
+        "hp": 50,
+        "threshold": 27,
+        "reflex": 11,
+        "fortitude": 12,
+        "will": 11,
+        "bab": 2,
+        "initiative": 1,
+        "skills": {
+          "endurance": 8,
+          "perception": 7,
+          "stealth": -5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT7e24ea7c75c",
+  "name": "Influential Friends",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lineage",
+    "prerequisites": [
+      "Connections"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 0,
+        "condition": "a contact makes this check for you; it takes 10 minutes times the result",
+        "kind": "fixed",
+        "formula": "25 + floor(@heroicLevel / 2)",
+        "per": "day"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per day, a contact makes a skill check for you, always taking 20 with a modifier of 5 + half your heroic level. It takes 10 minutes x the check result.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5132000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

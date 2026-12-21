@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHze12c1529e9",
+  "name": "Flooded River",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature starts its turn in the river.",
+    "attack": 6,
+    "defense": "reflex",
+    "damage": "2d10+1",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the river.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "survival",
+        "dc": 21,
+        "requires": "",
+        "text": "Finds the narrowest crossing; the character and allies get +1 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "swim",
+        "dc": 26,
+        "requires": "",
+        "text": "Swims at normal swim speed; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the target is swept downstream 6 squares per round and cannot choose its direction.",
+    "description": "<p>A swollen river with a current strong enough to carry people away.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "_id": "sagaVb6023403507",
+  "name": "Laser Borer",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 14,
+    "abilities": {
+      "str": {
+        "value": 32
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 90,
+      "max": 90,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 10,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "60 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "improved",
+    "crew": 1,
+    "quality": "ace",
+    "passengers": 0,
+    "cargo": "3 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "10,000 (3,000 Used)",
+    "stations": [
+      {
+        "id": "b0a84d4d",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Claws: range not given.</p><p>Laser Borer: range not given.</p><p>Laser Borer: fragmentation burst.</p><p>Melee: Claws (2) +12 (See Below).</p><p>Special actions: Battlefield Effects.</p><p>Also has: Fragmentation Burst.</p><p>Crew feats and talents: Crush, Pin.</p>"
+  },
+  "prototypeToken": {
+    "name": "Laser Borer",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "566ce308ba70790f",
+      "name": "Claws",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "b0a84d4d",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "1d6",
+        "multiplier": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1a4a1658c4fef909",
+      "name": "Laser Borer",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "b0a84d4d",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "cbf038d9c52aed8e",
+      "name": "Starship Shields, SR 15",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "1000 (Base)",
+        "costBase": 1000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 15,
+        "shieldCurrent": 15,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 15.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 22900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 14,
+        "reflex": 23,
+        "flatFooted": 19,
+        "fortitude": 21,
+        "threshold": 26,
+        "hp": 90,
+        "initiative": 15,
+        "perception": 12,
+        "pilot": 15,
+        "mechanics": 12,
+        "useComputer": 12,
+        "grapple": 26,
+        "baseAttack": 10,
+        "weapons": {
+          "Claws": {
+            "attack": 12,
+            "damage": "(1d6+11)x2"
+          },
+          "Laser Borer": {
+            "attack": 12,
+            "damage": "5d10x2, Fragmentation Burst"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "_id": "sagaF58a2f90739b",
+  "name": "Focused Rage",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Controlled Rage"
+    ],
+    "grantsFeats": [],
+    "requirements": "Rage species trait",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": -5,
+        "condition": "skills that need patience and concentration (normally barred)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "state": [
+          "raging"
+        ],
+        "confirm": true
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While raging, you can use skills that need patience and concentration, such as Mechanics, Stealth or Use the Force, at -5.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 241000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

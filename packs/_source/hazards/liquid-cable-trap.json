@@ -1,0 +1,45 @@
+{
+  "_id": "sagaHz2823f876d6",
+  "name": "Liquid Cable Trap",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature sets off the trap's sensor; it covers 2 by 2 squares.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Entangled: flat-footed and immobilized until freed.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "From the next round the creature, or an ally outside the trap, can break it free with a DC 20 Strength check. Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "flatFooted",
+      "immobilized"
+    ],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Dispensers in a doorway or passage that wrap whoever passes in hardening cable.</p>"
+  }
+}

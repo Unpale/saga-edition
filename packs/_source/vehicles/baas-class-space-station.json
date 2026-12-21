@@ -1,0 +1,191 @@
+{
+  "_id": "sagaVcc8edbc2d7f",
+  "name": "Baas-Class Space Station",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceStation",
+    "size": "colossalCruiser",
+    "scale": "character",
+    "cl": 7,
+    "abilities": {
+      "str": {
+        "value": 86
+      },
+      "dex": {
+        "value": 0
+      },
+      "int": {
+        "value": 20
+      }
+    },
+    "hp": {
+      "value": 900,
+      "max": 900,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 11,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "2x2 squares"
+    },
+    "cover": "total",
+    "crew": 250,
+    "quality": "normal",
+    "passengers": 100,
+    "cargo": "1,000,000 Tons",
+    "consumables": "2 Years",
+    "carriedCraft": "4 TIE Fighters",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "a74ef2f7",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "f2eba2a9",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "664f055e",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "e0552c57",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b9bc06f5",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p>",
+    "escapePods": 44
+  },
+  "prototypeToken": {
+    "name": "Baas-Class Space Station",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "28b4fbad182797ac",
+      "name": "Starship Shields, SR 200",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "50000 (Base)",
+        "costBase": 50000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 10,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 200,
+        "shieldCurrent": 200,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A shield generator that gives the ship a Shield Rating of 200. Only ships of Colossal (Cruiser) size or larger can fit it.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 5500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 7,
+        "reflex": 6,
+        "flatFooted": 6,
+        "fortitude": 48,
+        "threshold": 248,
+        "hp": 900,
+        "initiative": -10,
+        "perception": 5,
+        "pilot": -10,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 63,
+        "baseAttack": 0,
+        "weapons": {}
+      }
+    }
+  }
+}

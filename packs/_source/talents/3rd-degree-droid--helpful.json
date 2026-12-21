@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT4defd338cd3",
+  "name": "Helpful",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "3rd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 0,
+        "condition": "aid another on an adjacent ally's check as a swift action",
+        "per": "turn",
+        "action": "swift",
+        "when": [
+          "adjacent"
+        ],
+        "skillUse": "aid-another"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, aid another on an adjacent ally's skill check as a swift action instead of a standard action.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid3",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5249000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

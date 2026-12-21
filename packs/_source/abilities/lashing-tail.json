@@ -1,0 +1,29 @@
+{
+  "_id": "sagaAbc92e3f9fbe",
+  "name": "Lashing Tail",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Once a round, when an adjacent opponent attacks it in melee, it may attack that opponent with its tail as a reaction: +14 against Reflex Defense, 1d6+12 damage.</p>",
+    "action": "reaction",
+    "attack": 14,
+    "defense": "reflex",
+    "damage": "1d6+12",
+    "trigger": "An adjacent opponent attacks it in melee (once a round).",
+    "answers": [
+      "melee"
+    ],
+    "answersWithin": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Dark Lizard Alpha"
+      ],
+      "plain": "Lashing Tail",
+      "covers": [
+        "Lashing Tail"
+      ]
+    }
+  }
+}

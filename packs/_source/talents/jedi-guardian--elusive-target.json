@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT10db18e9033",
+  "name": "Elusive Target",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "defense.reflex",
+        "value": 5,
+        "condition": "Elusive Target: shot at while in a melee",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "intoMelee"
+        ],
+        "action": "",
+        "confirm": false,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While you are fighting in melee, ranged attacks against you take an extra -5 penalty, on top of the usual -5 for firing into melee.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1046000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

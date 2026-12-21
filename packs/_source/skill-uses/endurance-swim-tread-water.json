@@ -1,0 +1,71 @@
+{
+  "_id": "sagaKa70d57eb686",
+  "name": "Swim/Tread Water",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-swim-tread-water",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "each hour of swimming",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each consecutive hour",
+        "value": 2,
+        "to": "dc"
+      },
+      {
+        "label": "Only treading water",
+        "value": -5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You move -1 persistent step on the condition track, removed only by resting (not swimming or treading water) for as long as you swam.",
+    "tiers": [],
+    "description": "<p>Each hour that you swim requires a check; each consecutive hour raises the DC by 2, and merely treading water lowers it by 5.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "-1 persistent step",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

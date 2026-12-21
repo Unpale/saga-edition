@@ -1,0 +1,1557 @@
+import { SAGA, hpMode } from "../config.mjs";
+import { rollModifiers, actionFor } from "../modifiers.mjs";
+import { useEffect, refreshUses, spendItemUse, endSpan, usesOf } from "../effects.mjs";
+import { mountUp, ridingContext } from "../riding.mjs";
+import { goodsContext, takeGoods } from "../features.mjs";
+import { grappleContext, grab, grapple, breakGrab, release } from "../grapple.mjs";
+import { noPower, newCell, useCharge, poweredContext } from "../running.mjs";
+import { openDowntime, downtimeOn, stateNow } from "../downtime.mjs";
+import { rollCheck, rollWeaponAttack, rollWeaponDamage, weaponNumbers, promptCheck, unarmedStrike } from "../rolls.mjs";
+import { catchSecondWind } from "../damage.mjs";
+import { browseCompendium } from "../browse.mjs";
+import { onLevelsCompleted, onNewDay, useForcePoint } from "../forcepoints.mjs";
+import { takeAction, takeFreeAction, toggleSlot, turnContext } from "../turn.mjs";
+import { recover, tryToWake, restEightHours, rechargeShield, rechargeable } from "../recovery.mjs";
+import { carryAction } from "../turn.mjs";
+import { onDistracted } from "../threat.mjs";
+import { delay, actNow, ready, takeReadied, waitingContext } from "../waiting.mjs";
+import { toggleProne, toggleSqueeze, movementSkill } from "../conditions.mjs";
+import { reload, toggleStock, countsShots, tracksAmmo, ammoView } from "../ammo.mjs";
+import { modeView, switchMode } from "../firemode.mjs";
+import { openLedger, ledgerContext } from "../ledger.mjs";
+import { installPart } from "../implants.mjs";
+import { aboardContext, crewAct, shipOrder } from "../vehicle.mjs";
+import { upgradesContext, fitUpgrade, gainSlot } from "../upgrades.mjs";
+import { prestigeUnmet, prestigeWho } from "../prestige.mjs";
+import { openUsePanel, rollUse, shortcutsFor, findUse } from "../skilluse.mjs";
+import { weightOf, fitsIn } from "../carry.mjs";
+import { openWorkshop, namesOf } from "../workshop.mjs";
+import { stepCount } from "../stacks.mjs";
+import { performRegimen, useSecret, mayJoinTradition, regimenContext, usePower, traditionWarning } from "../force.mjs";
+import { unleashedContext, useUnleashed } from "../unleashed.mjs";
+import { followersContext, followerAct } from "../followers.mjs";
+import { isDroid, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck } from "../droid.mjs";
+import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
+import { weaponHandling } from "../range.mjs";
+import { senseLabels } from "../senses.mjs";
+import { immunityLabels } from "../immunity.mjs";
+import { buildProgression, progressionView, seedProgression, xpForLevel } from "../progression.mjs";
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
+
+const part = name => `systems/saga-edition/templates/actor/${name}.hbs`;
+const signed = n => (n >= 0 ? `+${n}` : `${n}`);
+
+/** Items whose effects may have a price that is asked for as they are used. (A Force power's or technique's is a choice in the power's dialog.) */
+const PAID_ON_USE = new Set(["talent", "feat", "class", "species"]);
+
+/**
+ * The character sheet. A header that never scrolls away holds what a player checks every turn
+ * (hit points, condition, defences, Force points); everything else lives in tabs.
+ */
+export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["saga", "sheet", "actor", "themed", "theme-dark"],
+    position: { width: 880, height: 860 },
+    window: { resizable: true },
+    form: { submitOnChange: true },
+    actions: {
+      rollSkill: SagaActorSheet.#rollSkill,
+      skillUses: SagaActorSheet.#skillUses,
+      rollAbility: SagaActorSheet.#rollAbility,
+      rollAttack: SagaActorSheet.#rollAttack,
+      rollWeaponAttack: SagaActorSheet.#rollWeaponAttack,
+      rollWeaponDamage: SagaActorSheet.#rollWeaponDamage,
+      setCondition: SagaActorSheet.#setCondition,
+      toggleItem: SagaActorSheet.#toggleItem,
+      toggleSpent: SagaActorSheet.#toggleSpent,
+      toggleWorn: SagaActorSheet.#toggleWorn,
+      toggleUsed: SagaActorSheet.#toggleUsed,
+      useEffect: SagaActorSheet.#useEffect,
+      rollUse: SagaActorSheet.#rollUse,
+      toggleStandIn: SagaActorSheet.#toggleStandIn,
+      useHazard: SagaActorSheet.#useHazard,
+      useOwnedHazard: SagaActorSheet.#useOwnedHazard,
+      pickBackgroundSkill: SagaActorSheet.#pickBackgroundSkill,
+      grab: SagaActorSheet.#grab,
+      mountUp: SagaActorSheet.#mountUp,
+      classGoods: SagaActorSheet.#classGoods,
+      grapple: SagaActorSheet.#grapple,
+      breakGrab: SagaActorSheet.#breakGrab,
+      releaseHold: SagaActorSheet.#releaseHold,
+      addLanguage: SagaActorSheet.#addLanguage,
+      removeLanguage: SagaActorSheet.#removeLanguage,
+      resetAbility: SagaActorSheet.#resetAbility,
+      addSpeed: SagaActorSheet.#addSpeed,
+      removeSpeed: SagaActorSheet.#removeSpeed,
+      newCell: SagaActorSheet.#newCell,
+      addSense: SagaActorSheet.#addSense,
+      removeSense: SagaActorSheet.#removeSense,
+      addImmunity: SagaActorSheet.#addImmunity,
+      removeImmunity: SagaActorSheet.#removeImmunity,
+      useCharge: SagaActorSheet.#useCharge,
+      followerDo: SagaActorSheet.#followerDo,
+      openDowntime: () => openDowntime(),
+      secondWind: SagaActorSheet.#secondWind,
+      removeEffect: SagaActorSheet.#removeEffect,
+      toggleGrip: SagaActorSheet.#toggleGrip,
+      toggleActive: SagaActorSheet.#toggleActive,
+      resetUses: SagaActorSheet.#resetUses,
+      regainAll: SagaActorSheet.#regainAll,
+      gainLevel: SagaActorSheet.#gainLevelAction,
+      removeLevel: SagaActorSheet.#removeLevel,
+      moveLevel: SagaActorSheet.#moveLevel,
+      rollLevelHp: SagaActorSheet.#rollLevelHp,
+      lockLevel: SagaActorSheet.#lockLevel,
+      unlockLevel: SagaActorSheet.#unlockLevel,
+      seedProgression: SagaActorSheet.#seedProgressionAction,
+      createItem: SagaActorSheet.#createItem,
+      browseItems: SagaActorSheet.#browseItems,
+      useForcePoint: SagaActorSheet.#useForcePoint,
+      toggleTurnSlot: SagaActorSheet.#toggleTurnSlot,
+      recover: SagaActorSheet.#recover,
+      delay: SagaActorSheet.#delay,
+      actNow: SagaActorSheet.#actNow,
+      ready: SagaActorSheet.#ready,
+      takeReadied: SagaActorSheet.#takeReadied,
+      toggleProne: SagaActorSheet.#toggleProne,
+      toggleSqueeze: SagaActorSheet.#toggleSqueeze,
+      rechargeShield: SagaActorSheet.#rechargeShield,
+      reloadWeapon: SagaActorSheet.#reloadWeapon,
+      repairDroid: SagaActorSheet.#repairDroid,
+      toggleShutDown: SagaActorSheet.#toggleShutDown,
+      rechargeDroid: SagaActorSheet.#rechargeDroid,
+      fitDroid: SagaActorSheet.#fitDroid,
+      maintainDroid: SagaActorSheet.#maintainDroid,
+      crewAct: SagaActorSheet.#crewAct,
+      shipOrder: SagaActorSheet.#shipOrder,
+      performRegimen: SagaActorSheet.#performRegimen,
+      useSecret: SagaActorSheet.#useSecret,
+      useUnleashed: SagaActorSheet.#useUnleashed,
+      usePower: SagaActorSheet.#usePower,
+      maintainPower: SagaActorSheet.#maintainPower,
+      gainSlot: SagaActorSheet.#gainSlot,
+      openVehicle: SagaActorSheet.#openVehicle,
+      toggleStock: SagaActorSheet.#toggleStock,
+      tryToWake: SagaActorSheet.#tryToWake,
+      endPersistent: SagaActorSheet.#endPersistent,
+      rest: SagaActorSheet.#rest,
+      freeAction: SagaActorSheet.#freeAction,
+      spendDestinyPoint: SagaActorSheet.#spendDestinyPoint,
+      destinyBonus: SagaActorSheet.#destinyBonus,
+      destinyPenalty: SagaActorSheet.#destinyPenalty,
+      destinyFulfil: SagaActorSheet.#destinyFulfil,
+      destinySacrifice: SagaActorSheet.#destinySacrifice,
+      destinyVengeance: SagaActorSheet.#destinyVengeance,
+      editItem: SagaActorSheet.#editItem,
+      openWorkshop: SagaActorSheet.#openWorkshop,
+      stackStep: SagaActorSheet.#stackStep,
+      setMode: SagaActorSheet.#setMode,
+      openLedger: SagaActorSheet.#openLedger,
+      deleteItem: SagaActorSheet.#deleteItem
+    }
+  };
+
+  static PARTS = {
+    header: { template: part("header") },
+    tabs: { template: "templates/generic/tab-navigation.hbs" },
+    core: { template: part("core"), scrollable: [""] },
+    force: { template: part("force"), scrollable: [""] },
+    gear: { template: part("gear"), scrollable: [""] },
+    crafting: { template: part("crafting"), scrollable: [""] },
+    talents: { template: part("talents"), scrollable: [""] },
+    feats: { template: part("feats"), scrollable: [""] },
+    followers: { template: part("followers"), scrollable: [""] },
+    classes: { template: part("classes"), scrollable: [""] },
+    droid: { template: part("droid"), scrollable: [""] },
+    starship: { template: part("starship"), scrollable: [""] },
+    destiny: { template: part("destiny"), scrollable: [""] },
+    notes: { template: part("notes"), scrollable: [""] },
+    settings: { template: part("settings"), scrollable: [""] }
+  };
+
+  /** Ordered by how often a player reaches for each during play. */
+  static TABS = {
+    primary: {
+      initial: "core",
+      labelPrefix: "SAGA.Tab",
+      tabs: [
+        { id: "core", icon: "fa-solid fa-crosshairs" },
+        { id: "force", icon: "fa-solid fa-hand-sparkles" },
+        { id: "gear", icon: "fa-solid fa-toolbox" },
+        { id: "crafting", icon: "fa-solid fa-screwdriver-wrench" },
+        { id: "talents", icon: "fa-solid fa-diagram-project" },
+        { id: "feats", icon: "fa-solid fa-medal" },
+        { id: "followers", icon: "fa-solid fa-people-group" },
+        { id: "classes", icon: "fa-solid fa-layer-group" },
+        { id: "droid", icon: "fa-solid fa-robot" },
+        { id: "starship", icon: "fa-solid fa-shuttle-space" },
+        { id: "destiny", icon: "fa-solid fa-star" },
+        { id: "notes", icon: "fa-solid fa-book-open" },
+        { id: "settings", icon: "fa-solid fa-gear", label: "", cssClass: "settings" }
+      ]
+    }
+  };
+
+  /** Items whose description is opened inline. Kept per sheet, not saved. */
+  #expanded = new Set();
+
+  /* -------------------------------------------- */
+  /*  Rendering                                   */
+  /* -------------------------------------------- */
+
+  /** The Droid tab only exists for characters with droid systems switched on. */
+  _prepareTabs(group) {
+    const tabs = super._prepareTabs(group);
+    if ( tabs.settings ) tabs.settings.tooltip = game.i18n.localize("SAGA.Tab.settings");
+    // Destinies are a rule a world may leave out: with it goes their tab.
+    if ( (group === "primary") && (SAGA.options?.destinies === false) && tabs.destiny ) {
+      delete tabs.destiny;
+      if ( this.tabGroups.primary === "destiny" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
+    }
+    // Followers have a tab where there are any, or something that brings them.
+    if ( (group === "primary") && tabs.followers && !followersContext(this.actor, weaponNumbers) ) {
+      delete tabs.followers;
+      if ( this.tabGroups.primary === "followers" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
+    }
+    if ( (group === "primary") && !this.actor.system.hasDroidSystems ) {
+      delete tabs.droid;
+      if ( this.tabGroups.primary === "droid" ) {
+        this.tabGroups.primary = "core";
+        Object.assign(tabs.core, { active: true, cssClass: "active" });
+      }
+    }
+    return tabs;
+  }
+
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const actor = this.actor;
+    const system = actor.system;
+    const rows = await this.#prepareItems();
+
+    Object.assign(context, { actor, system, editable: this.isEditable });
+    context.destiny = destinyContext(actor);
+    context.unleashed = unleashedContext(actor);
+    context.followers = followersContext(actor, weaponNumbers);
+    context.destiniesOn = SAGA.options?.destinies !== false;
+    context.grapple = grappleContext(actor);
+    context.riding = ridingContext(actor);
+    context.tongues = { ...(system.tongues ?? { given: [], own: [], allowed: 0, chosen: 0 }), common: SAGA.commonLanguages, over: (system.tongues?.chosen ?? 0) > (system.tongues?.allowed ?? 0) };
+    // The background, where that rule is in use: its relevant skills as a choice of so many.
+    context.backgroundsOn = !!SAGA.options?.backgrounds;
+    context.backgrounds = !context.backgroundsOn ? [] : (actor.itemTypes.background ?? []).map(item => { const b = item.system, taken = [...b.chosen].filter(key => b.relevant.includes(key)).slice(0, b.picks);
+      return { id: item.id, name: item.name, category: game.i18n.localize(`SAGA.Background.categories.${b.category}`), picks: b.picks, left: Math.max(0, b.picks - taken.length), language: b.language, untrainedBonus: b.untrainedBonus,
+        skills: b.relevant.map(key => ({ key, label: game.i18n.localize(`SAGA.Skill.${key}`), on: taken.includes(key) })) }; });
+    context.turn = turnContext(actor);
+    context.droid = droidContext(actor);
+    context.aboard = aboardContext(actor);
+    context.droidFit = Object.fromEntries(Object.entries(SAGA.droidFit).map(([category, steps]) => [category, steps.map(s => ({ ...s, label: game.i18n.localize(`SAGA.Skill.${s.skill}`) }))]));
+    context.droidInstall = Object.fromEntries(SAGA.droidSystemCategories.map(category => [category, game.i18n.localize(`SAGA.Droid.install.${category}`)]));
+    context.waiting = waitingContext(actor);
+    const shield = rechargeable(actor);
+    // A Shield Rating that effects give (a Force power): shown, with nothing to recharge.
+    context.effectShield = actor.system.shield?.effects ? { name: actor.system.shield.name, rating: actor.system.shield.rating } : null;
+    context.recharge = shield ? { name: shield.name, current: shield.system.shieldCurrent, rating: shield.system.shieldRating } : null;
+    context.conditions = {
+      prone: actor.statuses.has("prone"), squeezing: actor.statuses.has("squeezing"), immobilized: actor.statuses.has("immobilized"),
+      canSqueeze: Object.keys(SAGA.sizes).indexOf(system.size) >= Object.keys(SAGA.sizes).indexOf("large")
+    };
+
+    // Header
+    context.hpPercent = system.hp.max > 0
+      ? Math.clamp(Math.round((system.hp.value / system.hp.max) * 100), 0, 100) : 0;
+    context.conditionSteps = SAGA.conditionTrack.map((step, index) => ({
+      index,
+      label: `SAGA.Condition.${index}`,
+      active: index === system.condition,
+      passed: index < system.condition
+    }));
+    context.conditionEffect = system.helpless
+      ? game.i18n.localize("SAGA.Condition.effectHelpless")
+      : system.conditionPenalty
+        ? game.i18n.format("SAGA.Condition.effect", { penalty: system.conditionPenalty })
+        : game.i18n.localize("SAGA.Condition.effectNone");
+    context.sizes = Object.fromEntries(Object.entries(SAGA.sizes).map(([key, size]) => [key, size.label]));
+    context.defenses = ["reflex", "fortitude", "will"].map(key => ({
+      key, label: `SAGA.Defense.${key}`, isReflex: key === "reflex", ...system.defenses[key]
+    }));
+    // What the worn armour is doing, in plain words.
+    const worn = system.armor;
+    context.armorNotes = [];
+    if ( worn.worn ) {
+      const t = (key, data) => game.i18n.format(`SAGA.Armor.${key}`, data);
+      context.armorNotes.push({
+        text: t("wearing", { name: worn.name, type: game.i18n.localize(`SAGA.ArmorType.${worn.type}`) })
+          + " " + t(`uses.${worn.reflexUses}`, { bonus: signed(worn.armorBonus) })
+      });
+      if ( worn.dexCapped ) context.armorNotes.push({ text: t("dexCapped", { max: signed(worn.maxDex) }) });
+      if ( worn.slowed ) context.armorNotes.push({ text: t("slowed", { speed: worn.speed }) });
+      if ( !worn.proficient ) context.armorNotes.push({ warn: true, text: t("notProficient", { penalty: worn.checkPenalty }) });
+    }
+    // Buffs and debuffs currently on the character.
+    context.effects = actor.effects.filter(effect => effect.active).map(effect => ({
+      id: effect.id,
+      name: effect.name,
+      img: effect.img,
+      remaining: Number.isFinite(effect.duration.remaining) ? effect.duration.label : "",
+      tooltip: [effect.description, ...(effect.flags?.["saga-edition"]?.modifiers ?? []).map(m => {
+        const value = m.value ? `${m.value > 0 ? "+" : ""}${m.value} ` : "";
+        return `${value}${m.type ? `${m.type} ` : ""}${m.target}${m.condition ? `: ${m.condition}` : ""}`;
+      })].filter(Boolean).join("\n")
+    }));
+    context.secondWind = {
+      left: Math.max(0, system.secondWind.max - system.secondWind.used),
+      max: system.secondWind.max,
+      ready: (system.secondWind.used < system.secondWind.max) && !system.secondWind.spent
+        && (system.hp.value <= Math.floor(system.hp.max / 2))
+    };
+    context.movement = system.movement;
+    context.speedBase = system._source.speed;
+    context.quickRolls = ["initiative", "perception"].map(key => ({
+      key, label: `SAGA.Skill.${key}`, total: signed(system.skills[key].total)
+    }));
+
+    // Core
+    context.abilities = Object.entries(SAGA.abilities).map(([key, label]) => ({
+      key,
+      label,
+      abbr: `SAGA.AbilityAbbr.${key}`,
+      value: system.abilities[key].base,
+      total: system.abilities[key].value,
+      increase: (() => {
+        // Level-up increases and the species modifier, shown beside the typed score.
+        const extra = system.abilities[key].increase + (system.abilities[key].species ?? 0) + (system.abilities[key].gear ?? 0);
+        return extra ? `${extra > 0 ? "+" : "\u2212"}${Math.abs(extra)}` : "";
+      })(),
+      mod: signed(system.abilities[key].mod),
+      absent: system.noConstitution && (key === "con")
+    }));
+    context.skills = Object.entries(system.skills).map(([key, skill]) => ({
+      key,
+      label: `SAGA.Skill.${key}`,
+      ability: `SAGA.AbilityAbbr.${skill.ability}`,
+      classSkill: skill.classSkill,
+      // Only class skills can be trained. A box already ticked stays usable so it can be cleared.
+      cannotTrain: system.hasClasses && !skill.classSkill && !skill.picked,
+      granted: skill.granted,
+      trained: skill.trained,
+      focus: skill.focus,
+      focusGranted: skill.focusGranted,
+      misc: skill.misc,
+      total: signed(skill.total),
+      via: skill.via ? game.i18n.localize(`SAGA.Skill.${skill.via}`) : "",
+      notes: rollModifiers(system.modifiers.reminders, [`skill.${key}`, "skill.all"]).notes.join("\n")
+    }));
+    context.defenseNotes = ["reflex", "fortitude", "will"].flatMap(key =>
+      rollModifiers(system.modifiers.reminders, [`defense.${key}`]).notes
+        .map(note => `${game.i18n.localize(`SAGA.Defense.${key}`)} \u2013 ${note}`));
+    context.defenseNotes.push(...rollModifiers(system.modifiers.reminders, ["damageTaken"]).notes
+      .map(note => `${game.i18n.localize("SAGA.Damage.whenHit")} \u2013 ${note}`));
+    context.speedNotes = rollModifiers(system.modifiers.reminders, ["speed"]).notes.join("\n");
+    context.forcePointNotes = rollModifiers(system.modifiers.reminders, [SAGA.options?.dailyForcePoints ? "forcePointsDaily" : "forcePoints"]).notes.join("\n");
+    context.pendingChoices = system.modifiers.pending.join(", ");
+    const ts = system.trainedSkills;
+    context.trainedSkills = {
+      ...ts,
+      hasAllowance: ts.allowed !== null,
+      state: ts.allowed === null ? "" : ts.picked > ts.allowed ? "over" : ts.picked < ts.allowed ? "under" : "full",
+      breakdown: ts.sources.map(source => {
+        const label = source.ability ? game.i18n.localize(SAGA.abilities[source.ability]) : source.label;
+        return `${label} ${signed(source.value)}`;
+      }).join(", ")
+    };
+    context.attack = { melee: signed(system.attack.melee), ranged: signed(system.attack.ranged) };
+    // Shortcuts: the skill uses made in a fight, those of the Force, and whatever of the character's own is used in one.
+    const signedNumber = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
+    context.combatUses = shortcutsFor(actor, "combat").map(u => ({ ...u, bonus: signedNumber(u.total) }));
+    context.forceUses = shortcutsFor(actor, "force").map(u => ({ ...u, bonus: signedNumber(u.total) }));
+    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.afterHits);
+    // (One that gives a skill use is there already, as that use.)
+    context.combatItems = actor.items.filter(item => (item.type !== "trait") && (item.system.shortcut === "combat") && ![...(item.system.grantsUses ?? [])].length && (item.system.effects ?? []).some(e => pressed(e, item))).map(item => ({ id: item.id, name: item.name, action: item.system.action ?? "",
+      effects: item.system.effects.map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) }));
+    context.combatBlock = !!(context.combatUses.length || context.combatItems.length);
+    // What its kind can do: special abilities, and the hazards it owns (a poison, a roar), each with how it comes into play.
+    const A = (key, data) => data ? game.i18n.format(`SAGA.Trait.${key}`, data) : game.i18n.localize(`SAGA.Trait.${key}`);
+    context.abilities = [
+      ...(actor.itemTypes.trait ?? []).map(item => ({ id: item.id, name: item.name, action: item.system.action ?? "", used: !!item.system.used,
+        note: item.system.fastHealing ? A("healsNote", { healed: item.system.fastHealing }) : "",
+        effects: (item.system.effects ?? []).map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) })),
+      ...(actor.itemTypes.hazard ?? []).map(item => { const h = item.system; return { id: item.id, name: item.name, action: h.action ?? "", used: !!(h.limit && h.used), hazard: true,
+        note: [[...(h.onDamage ?? [])].length ? A("onDamage", { weapons: [...h.onDamage].map(n => (n === "*") ? A("anyWeapon") : n).join(", ") }) : "", h.aura ? A("aura", { squares: h.aura }) : "",
+          h.reach ? A("reach", { squares: h.reach }) : "", h.limit ? game.i18n.localize(`SAGA.Limit.${h.limit}`) : ""].filter(Boolean).join(" · "),
+        label: ((h.attack !== null) && (h.attack !== undefined) && h.defense) ? `${signedNumber(h.attack)} ${A("versus")} ${game.i18n.localize(`SAGA.Defense.${h.defense}`)}` : A("use") }; })
+    ].sort((a, b) => a.name.localeCompare(b.name));
+    context.speedsLine = Object.entries(actor.system.movement?.modes ?? {}).map(([mode, n]) => `${game.i18n.localize(`SAGA.SpeedMode.${mode}`)} ${n}`).join(", ");
+    context.speedModes = Object.fromEntries(SAGA.speedModes.map(key => [key, game.i18n.localize(`SAGA.SpeedMode.${key}`)]));
+    context.standIns = (actor.system.standIns ?? []).map(sub => ({ skill: sub.skill, on: !sub.off,
+      text: game.i18n.format("SAGA.Settings.standIn", { skill: game.i18n.localize(`SAGA.Skill.${sub.skill}`), by: game.i18n.localize(`SAGA.Skill.${sub.from}`), source: sub.source }) }));
+    context.attitudes = Object.fromEntries(SAGA.attitudes.map(key => [key, game.i18n.localize(`SAGA.Attitude.${key}`)]));
+    context.weapons = rows.weapon.map(row => {
+      const kind = row.item.system.ranged ? "ranged" : "melee";
+      const w = weaponNumbers(actor, row.item);
+      return {
+        ...row,
+        kind: `SAGA.Roll.${kind}`,
+        attack: signed(w.attack),
+        damage: row.item.system.damage,
+        damageBonus: signed(w.damage),
+        // A melee weapon that can be thrown has a second line for throwing it.
+        thrown: (!row.item.system.ranged && row.item.system.thrown) ? (() => {
+          const t = weaponNumbers(actor, row.item, undefined, { thrown: true });
+          return { attack: signed(t.attack), damage: `${row.item.system.damage} ${signed(t.damage)}` };
+        })() : null,
+        // The ways it can be used, when it has more than one.
+        forms: row.item.system.forms?.length ? Object.fromEntries(row.item.system.forms.map(form => [form.label, form.label])) : null,
+        formValue: row.item.system.activeForm?.label ?? "",
+        // What it is loaded with, and its stock.
+        ammo: ammoView(actor, row.item),
+        modes: modeView(row.item),
+        generator: row.item.system.generator ? game.i18n.localize(countsShots(row.item.system) ? "SAGA.Ammo.offGenerator" : "SAGA.Ammo.onGenerator") : "",
+        stock: row.item.system.stock ? { label: game.i18n.localize(`SAGA.Item.Stock${row.item.system.stock === "folded" ? "Folded" : "Extended"}`),
+          to: game.i18n.localize(row.item.system.stock === "folded" ? "SAGA.Ammo.extend" : "SAGA.Ammo.fold") } : null,
+        // Gun Club: a ranged weapon can also be swung as a club.
+        club: (row.item.system.ranged && system.rules.has("gunClub")) ? (() => {
+          const c = weaponNumbers(actor, row.item, undefined, { asClub: true });
+          return { attack: signed(c.attack), damage: `${c.formula} ${signed(c.damage)}` };
+        })() : null
+      };
+    });
+
+    // Item lists
+    context.items = rows;
+    context.talentTrees = this.#group(rows.talent, row => row.item.system.tree.trim(),
+      game.i18n.localize("SAGA.Talent.noTree"));
+    context.droidSystems = SAGA.droidSystemCategories.map(category => ({
+      category,
+      label: `SAGA.DroidSystem.${category}`,
+      rows: rows.droidSystem.filter(row => row.item.system.category === category)
+    }));
+    context.force = this.#suite(rows.forcePower, system.skills.useTheForce.total, "useTheForce");
+    context.force.allowed = system.forcePowersAllowed;
+    // Each power shows what it is marked as, and the lightsaber form it belongs to.
+    for ( const row of context.force.rows ) row.tags = [...(row.tags ?? []), ...[...(row.item.system.descriptors ?? [])].map(key => game.i18n.localize(`SAGA.ForcePower.descriptor.${key}`)), row.item.system.form].filter(Boolean);
+    context.starship = this.#suite(rows.maneuver, system.skills.pilot.total, "pilot");
+    // Starship Tactics gives 1 + Wisdom modifier (at least 1) maneuvers each time it is taken.
+    const tactics = actor.items.filter(item => item.system.rules?.has?.("starshipTactics")).length;
+    context.starship.allowed = tactics * Math.max(1, 1 + (system.abilities.wis?.mod ?? 0));
+    context.starship.over = context.starship.total > context.starship.allowed;
+    // What else the character has learned of the Force, each kind in its own list.
+    context.forceLore = [["forceTradition", "fa-people-group"], ["forceTechnique", "fa-hand-sparkles"], ["forceSecret", "fa-key"], ["forceRegimen", "fa-person-praying"]]
+      .map(([type, icon]) => ({ type, icon, label: `SAGA.ForceLore.heading.${type}`, empty: `SAGA.ForceLore.empty.${type}`,
+        // How many the character's classes have given, beside how many they have.
+        // (A regimen with nothing that lets one be known: 0 of them, so having one shows.)
+        allowed: { forceTechnique: system.forceTechniquesAllowed, forceSecret: system.forceSecretsAllowed, forceRegimen: actor.system.modifiers?.totals?.forceRegimens || 0 }[type] ?? null, owned: rows[type].length,
+        // What does not fit the rules: said under the list, nothing refused.
+        warnings: (type === "forceTradition") ? rows[type].map(row => traditionWarning(actor, row.item)).filter(Boolean) : [],
+        rows: rows[type].map(row => ({ ...row, secret: type === "forceSecret", perform: type === "forceRegimen",
+          tags: [...(row.tags ?? []), ...((type === "forceTradition") && row.item.system.tree ? [row.item.system.tree] : []), ...(row.item.system.power ? [row.item.system.power] : []),
+            ...((type === "forceRegimen") && row.item.system.time ? [row.item.system.time] : [])] })) }));
+    context.regimen = regimenContext(actor);
+    context.upgrades = upgradesContext(actor);
+    // Everything on the body weighs on it: weapons, armor and equipment, except what has been dropped.
+    const physicalRows = [...rows.weapon, ...rows.armor, ...rows.equipment];
+    const load = system.load;
+    context.totalWeight = load.weight;
+    // The load against what Strength and size allow, and what a heavy one costs.
+    const G = (key, data) => data ? game.i18n.format(`SAGA.Load.${key}`, data) : game.i18n.localize(`SAGA.Load.${key}`);
+    context.ledger = ledgerContext(this.actor);
+    // A way to the shops, while there is one to go to.
+    context.shops = (game.user.isGM || !game.settings.get("saga-edition", "vendorsLocked")) && game.settings.get("saga-edition", "vendors").list.some(v => v.open);
+    context.powered = poweredContext(this.actor);
+    // Immunities: those that come from what it owns are named; its own are edited in place.
+    const immune = immunityLabels(system.immune ?? []);
+    context.immune = {
+      given: immune.filter(i => !i.own), any: immune.length > 0, line: immune.map(i => i.text).join(", "),
+      own: (this.actor._source.system.immunities ?? []).map((i, index) => ({ index, kind: i.kind, upTo: i.upTo ?? "", note: i.note ?? "" })),
+      kinds: Object.fromEntries(Object.keys(SAGA.immunities).map(key => [key, game.i18n.localize(`SAGA.Immune.name.${key}`)]))
+    };
+    // Senses: those that come from what it owns are named; its own are edited in place.
+    const sensed = senseLabels(system.sensed), ownSenses = this.actor._source.system.senses ?? [];
+    context.senses = {
+      given: sensed.filter(s => !s.own), any: sensed.length > 0,
+      own: ownSenses.map((s, index) => ({ index, kind: s.kind, range: s.range ?? "", usual: SAGA.senseRanges[s.kind] ?? "", ranged: s.kind in SAGA.senseRanges,
+        tip: game.i18n.localize(`SAGA.Sense.does.${s.kind}`) })),
+      kinds: Object.fromEntries(SAGA.creatureSenses.map(kind => [kind, game.i18n.localize(`SAGA.Sense.${kind}`)])),
+      line: sensed.map(s => s.text).join(", ")
+    };
+    context.downtime = downtimeOn() ? { day: stateNow().day, period: stateNow().period?.label ?? "" } : null;
+    // What a class itself lets its character do to a creature (an assassin's mark): a button for each.
+    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits) ? "*" : ""),
+      label: (effect.label || c.name) + (usesOf(this.actor, c, index) ? ` ${usesOf(this.actor, c, index).left}/${usesOf(this.actor, c, index).max}` : ""), locked: (effect.fromLevel > 0) && ((c.system.levels ?? 0) < effect.fromLevel), tooltip: `${c.name}: ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}` })).filter(e => !e.addTo && !e.locked));
+    if ( this.actor.system.suspended?.size ) context.classUses = context.classUses.filter(u => !this.actor.system.suspended.has(u.id));
+    context.classGoods = goodsContext(this.actor);
+    context.suspendedNote = this.actor.system.suspended?.size ? game.i18n.format("SAGA.Class.suspended", { names: this.actor.itemTypes.class.filter(c => this.actor.system.suspended.has(c.id)).map(c => c.name).join(", ") }) : "";
+    // On the creature sheet they stand with its other abilities.
+    if ( this.actor.type === "npc" ) context.abilities = [...(context.abilities ?? []), ...context.classUses.map(u => ({ id: u.id, name: u.label, action: this.actor.items.get(u.id)?.system.effects[u.index]?.action ?? "", note: this.actor.items.get(u.id)?.name ?? "", classUse: true, effects: [{ index: u.index, label: game.i18n.localize("SAGA.Trait.use") }] }))];
+    context.load = { ...load, label: G(`state.${load.state}`), warn: load.heavy,
+      tip: [G("heavyAt", load), G("lift", load), G("strain", load), ...(load.heavy ? [G("heavyCost", { penalty: SAGA.carry.skillPenalty, skills: SAGA.carry.skills.map(key => game.i18n.localize(`SAGA.Skill.${key}`)).join(", ") })] : []),
+        ...(load.overloaded ? [G("overloadedCost")] : []), ...(load.state === "tooMuch" ? [G("tooMuchCost")] : [])].join("<br>") };
+    // What each container holds against what it can.
+    for ( const row of rows.equipment ) {
+      if ( !row.item.system.isContainer ) continue;
+      const inside = weightOf(physicalRows.filter(r => (r.item.system.carry === "stowed") && (r.item.system.container === row.item.id)).map(r => r.item.system));
+      const holds = row.item.system.capacity;
+      row.tags = [...(row.tags ?? []), holds > 0 ? G("holds", { inside: Math.round(inside * 10) / 10, holds }) : G("holdsAny", { inside: Math.round(inside * 10) / 10 })];
+    }
+    context.hands = { ...system.hands, over: system.hands.used > system.hands.max };
+    // Where each thing is: the choices depend on what it is and on which containers the character has.
+    const containers = rows.equipment.filter(row => row.item.system.isContainer);
+    const C = key => game.i18n.localize(`SAGA.Carry.${key}`);
+    for ( const row of physicalRows ) {
+      const s = row.item.system;
+      const options = {};
+      if ( row.item.type !== "armor" ) { options["held:1"] = C("held1"); options["held:2"] = C("held2"); }
+      if ( row.item.type !== "weapon" ) options.worn = C("worn");
+      options.carried = C("carried");
+      for ( const box of containers ) if ( box.item.id !== row.item.id ) options[`stowed:${box.item.id}`] = game.i18n.format("SAGA.Carry.stowedIn", { name: box.item.name });
+      options.dropped = C("dropped");
+      row.carryValue = s.carry === "held" ? `held:${s.hands}` : (s.carry === "stowed" ? `stowed:${s.container}` : s.carry);
+      // Each other place says what it takes to put the thing there from where it is now.
+      for ( const key of Object.keys(options) ) {
+        if ( key === row.carryValue ) continue;
+        const cost = carryAction(s.carry, key.split(":")[0], { weapon: row.item.type === "weapon", quickDraw: system.rules.has("quickDraw") });
+        const one = cost.action && (cost.action !== "none") ? game.i18n.localize(`SAGA.Action.${cost.action}`) : "";
+        const label = cost.action === "none" ? C("notInFight") : (cost.action ? ((cost.times > 1) ? game.i18n.format("SAGA.Action.several", { times: cost.times, action: one }) : one) : C("free"));
+        options[key] = `${options[key]} \u2013 ${label}`;
+      }
+      row.carryOptions = options;
+      // A container that is gone leaves its contents merely carried.
+      if ( !(row.carryValue in options) ) row.carryValue = "carried";
+      row.away = ["stowed", "dropped"].includes(s.carry);
+    }
+    context.degrees = { 1: "SAGA.Droid.degree1", 2: "SAGA.Droid.degree2", 3: "SAGA.Droid.degree3",
+      4: "SAGA.Droid.degree4", 5: "SAGA.Droid.degree5" };
+
+    // Level history
+    const talentCatalog = await SagaActorSheet.#talentCatalog();
+    const prog = buildProgression(system.progression, id => actor.items.get(id),
+      { hpMode: hpMode(), speciesFeats: actor.itemTypes.species[0]?.system.bonusFeats ?? 0 });
+    context.levels = progressionView(prog, {
+      classes: actor.itemTypes.class,
+      talents: actor.itemTypes.talent,
+      feats: actor.itemTypes.feat,
+      abilities: Object.fromEntries(Object.entries(SAGA.abilities).filter(([k]) => !((k === "con") && system.noConstitution)).map(([k, label]) => [k, game.i18n.localize(label)])),
+      loc: (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key)),
+      isGM: game.user.isGM,
+      catalog: talentCatalog,
+      featCatalog: await SagaActorSheet.#featCatalog(),
+      extraTrees: SagaActorSheet.#extraTrees(system, [...talentCatalog,
+        ...actor.itemTypes.talent.map(item => ({ tree: item.system.tree, openTo: item.system.openTo }))]),
+      known: [...actor.itemTypes.talent.map(item => item.name), ...system.featNames]
+    });
+    const number = n => n.toLocaleString(game.i18n.lang);
+    const canGain = game.user.isGM || system.experience.ready || (system.level === 0);
+    context.xp = {
+      value: number(system.xp),
+      next: system.experience.next === null ? null : number(system.experience.next),
+      ready: system.experience.ready,
+      canEdit: game.user.isGM,
+      canGain,
+      needed: system.experience.next === null ? "" : game.i18n.format("SAGA.XP.needed", {
+        xp: number(system.experience.next), level: system.level + 1
+      })
+    };
+    context.levelClasses = actor.itemTypes.class.map(c => ({ id: c.id, name: c.name, levels: c.system.levels }));
+    context.needsHistory = !system.hasProgression && actor.itemTypes.class.some(c => c.system.levels > 0);
+    context.hpBreakdown = system.hasProgression ? game.i18n.format("SAGA.Progress.hpBreakdown", {
+      levels: system.hp.fromLevels, con: signed(system.hp.fromCon), bonus: signed(system.hp.bonus)
+    }) : "";
+
+    // Notes
+    const enrich = html => foundry.applications.ux.TextEditor.implementation.enrichHTML(html, {
+      relativeTo: actor, rollData: actor.getRollData(), secrets: actor.isOwner
+    });
+    context.notes = {
+      field: system.schema.fields.notes, value: system.notes, enriched: await enrich(system.notes)
+    };
+    context.biography = {
+      field: system.schema.fields.biography, value: system.biography, enriched: await enrich(system.biography)
+    };
+    return context;
+  }
+
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    context.tab = context.tabs?.[partId];
+    return context;
+  }
+
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    // A right-click on gear offers to sell it (once for the window: it stays across renders).
+    if ( this.isEditable && !this.element.dataset.sagaSell ) { this.element.dataset.sagaSell = "1"; (await import("../selling.mjs")).sellMenu(this); }
+    this.element.querySelector("[data-open-shop]")?.addEventListener("click", async () => (await import("../shop-window.mjs")).openMarket({ actor: this.actor }));
+    this.element.querySelector("[data-open-station]")?.addEventListener("click", async () => (await import("../workstation.mjs")).openWorkstation());
+    this.element.querySelector(".level-history")?.addEventListener("change", event => this.#onLevelChange(event));
+    for ( const input of this.element.querySelectorAll("[data-immune]") ) {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        const list = foundry.utils.deepClone(this.actor._source.system.immunities ?? []), row = list[Number(input.dataset.index)];
+        if ( !row ) return;
+        if ( input.dataset.immune === "kind" ) row.kind = input.value;
+        else if ( input.dataset.immune === "upTo" ) row.upTo = (input.value === "") ? null : Math.max(0, Math.trunc(Number(input.value)) || 0);
+        else row.note = input.value.trim();
+        return this.actor.update({ "system.immunities": list });
+      });
+    }
+    for ( const input of this.element.querySelectorAll("[data-language]") ) {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        const list = [...(this.actor._source.system.languages ?? [])];
+        list[Number(input.dataset.index)] = input.value.trim();
+        return this.actor.update({ "system.languages": list });
+      });
+    }
+    for ( const input of this.element.querySelectorAll("[data-speed]") ) {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        const speeds = foundry.utils.deepClone(this.actor._source.system.speeds ?? []), row = speeds[Number(input.dataset.index)];
+        if ( !row ) return;
+        if ( input.dataset.speed === "mode" ) row.mode = input.value; else row.squares = Math.max(0, Math.trunc(Number(input.value)) || 0);
+        return this.actor.update({ "system.speeds": speeds });
+      });
+    }
+    for ( const input of this.element.querySelectorAll("[data-sense]") ) {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        const senses = foundry.utils.deepClone(this.actor._source.system.senses ?? []), row = senses[Number(input.dataset.index)];
+        if ( !row ) return;
+        if ( input.dataset.sense === "kind" ) Object.assign(row, { kind: input.value, range: null });
+        else row.range = (input.value === "") ? null : Math.max(0, Math.trunc(Number(input.value)) || 0);
+        return this.actor.update({ "system.senses": senses });
+      });
+    }
+    for ( const select of this.element.querySelectorAll("select[data-form]") ) {
+      select.addEventListener("change", async event => {
+        event.stopPropagation();
+        const item = this.actor.items.get(select.closest("[data-item-id]")?.dataset.itemId);
+        if ( !item ) return;
+        const to = select.value, from = item.system.activeForm?.label ?? "";
+        // A form an upgrade gives (a bayonet mounted) may take an action to change to or from.
+        const giver = (this.actor.itemTypes.upgrade ?? []).find(u => (u.system.fittedTo === item.id) && !u.system.off && (u.system.alters ?? []).some(a => a.form && ((a.form === to) || (a.form === from))));
+        const mounting = !!giver?.system.mounts && (giver.system.alters ?? []).some(a => a.form === to);
+        let onto = null;
+        if ( mounting ) {
+          // What it goes on: a ranged weapon of Medium size. The one it was on before, the only one there is, or the one picked.
+          const fits = this.actor.itemTypes.weapon.filter(w => (w.id !== item.id) && w._source.system.ranged && ((w._source.system.size || "medium") === "medium"));
+          if ( !fits.length ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.mountNone", { name: item.name })); select.value = from; return; }
+          onto = fits.find(w => w.id === giver.system.mountOn) ?? ((fits.length === 1) ? fits[0] : null);
+          if ( !onto ) {
+            const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: game.i18n.format("SAGA.Upgrade.mountTitle", { name: item.name }), icon: "fa-solid fa-link" }, classes: ["saga", "saga-roll-window"], position: { width: 420 }, rejectClose: false,
+              content: `<div class="saga-roll-dialog"><div class="form-group"><label>${foundry.utils.escapeHTML(game.i18n.localize("SAGA.Upgrade.mountOnto"))}</label><div class="form-fields"><select name="onto">${fits.map(w => `<option value="${w.id}">${foundry.utils.escapeHTML(w.name)}</option>`).join("")}</select></div></div></div>`,
+              ok: { callback: (ev, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
+            onto = picked?.onto ? this.actor.items.get(picked.onto) : null;
+            if ( !onto ) { select.value = from; return; }
+          }
+        }
+        // (Or its own: a weapon switched to another setting.)
+        const cost = giver ? giver.system.formAction : item.system.formAction;
+        if ( cost && !(await takeAction(this.actor, cost, { what: `${(giver ?? item).name}: ${to}` })) ) { select.value = from; return; }
+        if ( onto && (giver.system.mountOn !== onto.id) ) await giver.update({ "system.mountOn": onto.id });
+        // Taken off again, the weapon it was on goes back to being itself.
+        if ( giver?.system.mounts && !mounting ) { const was = this.actor.items.get(giver.system.mountOn); if ( was && (was._source.system.form === item.name) ) await was.update({ "system.form": "" }); }
+        item.update({ "system.form": to });
+      });
+    }
+    // Choosing what an upgrade is fitted to fits it there (a Mechanics check); with Shift held, it is simply set.
+    for ( const select of this.element.querySelectorAll("select[data-upgrade-host]") ) {
+      let shift = false;
+      select.addEventListener("pointerdown", event => { shift = event.shiftKey; });
+      select.addEventListener("change", async event => {
+        event.stopPropagation();
+        await fitUpgrade(this.actor, this.actor.items.get(select.closest("[data-item-id]").dataset.itemId), select.value, { byHand: shift });
+        this.render();
+      });
+    }
+    for ( const select of this.element.querySelectorAll("select[data-carry]") ) {
+      select.addEventListener("change", event => { event.stopPropagation(); this.#onCarryChange(select); });
+    }
+  }
+
+  /** Where a piece of gear is was changed: in a hand or two, worn, carried, stowed in a container, or dropped. */
+  async #onCarryChange(select) {
+    const item = this.actor.items.get(select.closest("[data-item-id]")?.dataset.itemId);
+    if ( !item ) return;
+    const [carry, extra] = select.value.split(":");
+    // A creature holds only what it has hands for. Refused before anything is spent.
+    if ( (carry === "held") && !this.#handsFor(item, Number(extra) || 1) ) return this.render();
+    // What moving it takes of the turn. Called off, it stays where it was.
+    const cost = carryAction(item.system.carry, carry, { weapon: item.type === "weapon", quickDraw: this.actor.system.rules.has("quickDraw") });
+    if ( cost.action && (cost.action !== "none") && !(await takeAction(this.actor, cost.action, { times: cost.times ?? 1, what: `${item.name}: ${game.i18n.localize(`SAGA.Carry.did.${cost.what}`)}`, deed: { draw: "draw", holster: "draw", drop: "drop" }[cost.what] ?? "handle" })) ) return this.render();
+    // Picking a thing up, or getting it out of where it is stowed, lets the guard down.
+    if ( cost.provokes ) onDistracted(this.actor, cost.what);
+    // A container holds only so much.
+    if ( carry === "stowed" ) {
+      const box = this.actor.items.get(extra);
+      const inside = weightOf(this.actor.items.filter(i => (i.id !== item.id) && (i.system.carry === "stowed") && (i.system.container === extra)).map(i => i.system));
+      const more = (item.system.weight ?? 0) * (item.system.quantity ?? 1);
+      if ( box && !fitsIn(box.system.capacity, inside, more) ) {
+        ui.notifications.warn(game.i18n.format("SAGA.Load.full", { name: box.name, holds: box.system.capacity, inside: Math.round(inside * 10) / 10, item: item.name, more: Math.round(more * 10) / 10 }));
+        return this.render();
+      }
+    }
+    const update = { _id: item.id, "system.carry": carry, "system.container": carry === "stowed" ? (extra ?? "") : "" };
+    if ( carry === "held" ) update["system.hands"] = Number(extra) || 1;
+    const updates = [update];
+    // One suit of armor is worn at a time: putting one on takes the other off.
+    if ( (item.type === "armor") && (carry === "worn") && !item.system.layered ) {
+      for ( const other of this.actor.itemTypes.armor ) if ( (other.id !== item.id) && other.system.equipped && !other.system.layered ) updates.push({ _id: other.id, "system.carry": "carried" });
+    }
+    return this.actor.updateEmbeddedDocuments("Item", updates);
+  }
+
+  /** Replace the level history after letting `change` edit a copy of it. */
+  async #updateProgression(change) {
+    const list = foundry.utils.deepClone(this.actor.system._source.progression);
+    await change(list);
+    return this.actor.update({ "system.progression": list });
+  }
+
+  /**
+   * Talent trees open to this character whatever class a level is in: the general Force trees and the
+   * character's own tradition for the Force-sensitive, and the tree of a droid's degree.
+   */
+  static #extraTrees(system, talents) {
+    const sensitive = system.rules.has("forceSensitivity");
+    const droid = system.hasDroidSystems ? `droid${system.droid.degree}` : null;
+    // Each talent says who its tree is open to.
+    const trees = talents.filter(t => (sensitive && (t.openTo === "forceSensitive")) || (droid && (t.openTo === droid))).map(t => t.tree);
+    if ( sensitive && system.forceTradition.trim() ) trees.push(system.forceTradition.trim());
+    // The talent tree of each Force tradition the character belongs to.
+    if ( sensitive ) for ( const tradition of (system.parent?.itemTypes?.forceTradition ?? []) ) trees.push(tradition.system.tree.trim());
+    return [...new Set(trees.filter(Boolean))];
+  }
+
+  /** The system's talents compendium, as a light list for the level history. */
+  static async #talentCatalog() {
+    const pack = game.packs.get("saga-edition.talents");
+    if ( !pack ) return [];
+    const index = await pack.getIndex({ fields: ["system.tree", "system.prerequisites", "system.requirements",
+      "system.repeatable", "system.openTo", "system.forceTalent"] });
+    return index.map(entry => ({
+      id: entry._id,
+      name: entry.name,
+      tree: entry.system?.tree ?? "",
+      openTo: entry.system?.openTo ?? "",
+      force: !!entry.system?.forceTalent || (entry.system?.openTo === "forceSensitive"),
+      prerequisites: [...(entry.system?.prerequisites ?? [])],
+      requirements: entry.system?.requirements ?? "",
+      repeatable: !!entry.system?.repeatable
+    }));
+  }
+
+  /** The system's feats compendium, as a light list for the level history. */
+  static async #featCatalog() {
+    const pack = game.packs.get("saga-edition.feats");
+    if ( !pack ) return [];
+    const index = await pack.getIndex({ fields: ["system.prerequisites", "system.requirements", "system.repeatable"] });
+    return index.map(entry => ({
+      id: entry._id,
+      name: entry.name,
+      prerequisites: [...(entry.system?.prerequisites ?? [])],
+      requirements: entry.system?.requirements ?? "",
+      repeatable: !!entry.system?.repeatable
+    }));
+  }
+
+  /** A class select, hit point box or choice in the level history was changed. */
+  async #onLevelChange(event) {
+    const control = event.target.closest("[data-level-field]");
+    if ( !control ) return;
+    event.stopPropagation(); // not a form field: keep the sheet's own submit out of it
+    const index = Number(control.closest("[data-level-index]").dataset.levelIndex);
+    const field = control.dataset.levelField;
+    let value = control.value;
+
+    // A talent picked from the compendium is first added to the character, then assigned to the level.
+    if ( ["talent", "classPick", "feat", "bonusFeat", "speciesFeat"].includes(field) && value.startsWith("pack:") ) {
+      const packId = ["talent", "classPick"].includes(field) ? "saga-edition.talents" : "saga-edition.feats";
+      const source = await game.packs.get(packId)?.getDocument(value.slice(5));
+      if ( !source ) return;
+      const [created] = await this.actor.createEmbeddedDocuments("Item", [source.toObject()]);
+      value = created.id;
+    }
+    return this.#updateProgression(list => {
+      const entry = list[index];
+      entry.choices ??= {};
+      if ( field === "classId" ) entry.classId = value;
+      else if ( field === "hp" ) entry.hp = Math.max(0, Number.parseInt(value) || 0);
+      else if ( field.startsWith("abilities.") ) {
+        const picks = [entry.choices.abilities?.[0] ?? null, entry.choices.abilities?.[1] ?? null];
+        picks[Number(field.split(".")[1])] = value || null;
+        entry.choices.abilities = picks;
+      }
+      else if ( field.startsWith("startingFeats.") ) {
+        const picks = [...(entry.choices.startingFeats ?? [])];
+        picks[Number(field.split(".")[1])] = value || null;
+        entry.choices.startingFeats = picks;
+      }
+      else entry.choices[field] = value || null;
+    });
+  }
+
+  /** Whether this user may add a level now. Players need the experience for it; the GM does not. */
+  #mayGainLevel() {
+    const system = this.actor.system;
+    if ( game.user.isGM ) return true;
+    const next = system._source.progression.length + 1;
+    if ( system.xp >= xpForLevel(next) ) return true;
+    ui.notifications.warn("SAGA.Progress.denied.xp", { localize: true });
+    return false;
+  }
+
+  /** Add one level of a class to the end of the history, first building the history if there is none. */
+  async #gainLevel(classId) {
+    if ( !this.#mayGainLevel() ) return;
+    // A class no one lost to the dark side goes on with.
+    const cls = this.actor.items.get(classId), s = this.actor.system;
+    if ( cls?.system.refusesDark && ((s.darkSide ?? 0) >= Math.max(1, s.abilities.wis.value)) ) { ui.notifications.warn(game.i18n.format("SAGA.Class.refused", { name: cls.name })); if ( !game.user.isGM ) return; }
+    return this.#updateProgression(list => {
+      if ( !list.length ) list.push(...seedProgression(this.actor.itemTypes.class));
+      list.push({ classId, hp: 0, choices: {} });
+    });
+  }
+
+  /** Turn every owned item into a display row, keyed by item type. */
+  async #prepareItems() {
+    const rows = Object.fromEntries(SAGA.itemTypes.map(type => [type, []]));
+    for ( const item of this.actor.items ) {
+      if ( !(item.type in rows) ) continue;
+      const expanded = this.#expanded.has(item.id);
+      // Gear goes by its nickname, or by the name its upgrades give it.
+      const gear = ["weapon", "armor", "equipment"].includes(item.type);
+      const names = gear ? namesOf(item) : null;
+      rows[item.type].push({
+        item,
+        id: item.id,
+        name: names ? names.shown : item.name,
+        aka: names?.changed ? item.name : "",
+        // A weapon that counts its shots shows them on its row.
+        ammo: (item.type === "weapon") ? ammoView(this.actor, item) : null,
+        modes: (item.type === "weapon") ? modeView(item) : null,
+        broken: !!item.system.broken,
+        // A stack has its count on the row, with a step either way.
+        stack: (["equipment", "weapon"].includes(item.type) && item.system.stackable) ? { count: item.system.quantity ?? 0, none: !(item.system.quantity > 0) } : null,
+        workshop: gear,
+        img: item.img,
+        expanded,
+        spent: !!item.system.spent,
+        // A power being kept going: the action that keeps it going another round.
+        maintain: (item.type === "forcePower") ? (kept => kept ? (kept.flags["saga-edition"].maintainAction || item.system.maintain) : "")(this.actor.effects.find(e => e.flags?.["saga-edition"]?.maintains === item.id)) : "",
+        limit: item.system.limit ?? "",
+        used: !!item.system.used,
+        action: item.system.action ?? "", actionTimes: item.system.actionTimes ?? 1,
+        // With several uses, how many are left.
+        usesLeft: (item.system.limit && (item.system.maxUses > 1)) ? `${Math.max(0, item.system.maxUses - (item.system.usedCount ?? 0))}/${item.system.maxUses}` : "",
+        activatable: !!item.system.activatable,
+        active: !!item.system.active,
+        melee: (item.type === "weapon") && !item.system.ranged,
+        // A weapon one size larger than its wielder is always held in both hands.
+        twoHanded: (item.system.hands === 2) || !this.actor.system.rules?.has("oneHandGrip") && (weaponHandling(item.system.size, this.actor.system.size, Object.keys(SAGA.sizes)) === "twoHanded"),
+        hazard: (item.type === "equipment") ? (item.system.hazard ?? "") : "",
+        effects: (item.system.effects ?? []).map((effect, index) => ({
+          addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits) ? "*" : ""),
+          action: effect.action || item.system.action || "",
+          index,
+          label: effect.label || game.i18n.localize("SAGA.Effect.use"),
+          tooltip: `${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}`
+        })).filter(effect => !effect.addTo), // those ride along with another talent's button
+        worn: !!item.system.equipped,
+        levels: item.system.levels,
+        tags: this.#tags(item),
+        description: expanded ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+          item.system.description, { relativeTo: item, secrets: item.isOwner }) : ""
+      });
+    }
+    for ( const list of Object.values(rows) ) list.sort((a, b) => a.item.sort - b.item.sort);
+    return rows;
+  }
+
+  /** Short facts shown beside an item's name, so the list answers questions without opening anything. */
+  #tags(item) {
+    const s = item.system;
+    const bonus = (key, n) => `${game.i18n.localize(key)} ${signed(n)}`;
+    switch ( item.type ) {
+      case "class": return [
+        `d${s.hitDie}`,
+        game.i18n.localize(`SAGA.Class.babTag.${s.bab}`),
+        ...["reflex", "fortitude", "will"].filter(key => s[key]).map(key => bonus(`SAGA.Defense.${key}`, s[key]))
+      ];
+      case "weapon": {
+        // Light, one-handed, two-handed or too large, for this character.
+        const handling = weaponHandling(s.size, this.actor.system.size, Object.keys(SAGA.sizes));
+        const types = [s.damageType, s.damageTypeAlt].filter(Boolean).map(type => game.i18n.localize(`SAGA.DamageType.${type}`))
+          .join(s.damageTypeMode === "or" ? " / " : " + ");
+        return [s.damage2 ? `${s.damage}/${s.damage2}` : s.damage, types, s.group, handling ? game.i18n.localize(`SAGA.Handling.${handling}`) : null,
+          s.reach ? game.i18n.format("SAGA.Item.ReachTag", { reach: s.reach }) : null, s.thrown ? game.i18n.localize("SAGA.Item.ThrownTag") : null].filter(Boolean);
+      }
+      case "armor": return [
+        game.i18n.localize(`SAGA.ArmorType.${s.armorType}`),
+        bonus("SAGA.Defense.reflex", s.reflex),
+        s.fortitude ? bonus("SAGA.Defense.fortitude", s.fortitude) : null,
+        s.maxDex === null ? null : bonus("SAGA.Item.MaxDexShort", s.maxDex),
+        s.shieldRating ? game.i18n.format("SAGA.Item.ShieldTag", { now: s.active ? s.shieldCurrent : s.shieldRating, rating: s.shieldRating }) : null,
+        (s.shieldRating && s.charges) ? game.i18n.format("SAGA.Item.ChargesTag", { left: s.chargesLeft, charges: s.charges }) : null,
+        (s.fit && (s.fit !== "medium")) ? game.i18n.format("SAGA.Item.FitTag", { size: game.i18n.localize(SAGA.sizes[s.fit].label) }) : null,
+        s.powered ? game.i18n.localize("SAGA.Item.PoweredTag") : null
+      ].filter(Boolean);
+      case "equipment": return [
+        ((s.quantity === 1) || s.stackable) ? null : `\u00d7${s.quantity}`,
+        s.weight ? `${s.weight} kg` : null
+      ].filter(Boolean);
+      default: return [];
+    }
+  }
+
+  /** Group rows under a heading, keeping headings in alphabetical order. */
+  #group(rows, getKey, fallback) {
+    const groups = new Map();
+    for ( const row of rows ) {
+      const key = getKey(row) || fallback;
+      if ( !groups.has(key) ) groups.set(key, []);
+      groups.get(key).push(row);
+    }
+    return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([label, list]) => ({ label, rows: list }));
+  }
+
+  /** A suite of use-once abilities (Force powers, starship maneuvers) and the skill that drives it. */
+  #suite(rows, skillTotal, skill) {
+    return {
+      rows,
+      skill,
+      skillTotal: signed(skillTotal),
+      ready: rows.filter(row => !row.spent).length,
+      total: rows.length,
+      anySpent: rows.some(row => row.spent)
+    };
+  }
+
+  /** Dropping a class is gaining a level in it. The class item is added only the first time. */
+  async _onDropItem(event, item) {
+    // Out of the workstation's loot: it is taken, not copied.
+    if ( item.parent?.type === "workstation" ) return (await import("../workstation.mjs")).takeLoot(item, this.actor);
+    // A droid part bought in a shop becomes the system it is once it is put on a droid.
+    if ( item.getFlag?.("saga-edition", "part") && isDroid(this.actor) ) {
+      const { partOf, usePart } = await import("../shop.mjs"), system = await partOf(item, "droidSystem");
+      if ( system ) { const made = await this._onDropItem(event, system); if ( made ) await usePart(item); return made; }
+    }
+    // Some species are only for followers.
+    if ( (item.type === "species") && item.system.followersOnly && (item.parent !== this.actor) && !this.actor.system.isFollower ) { ui.notifications.warn("SAGA.Follower.notAlone", { localize: true }); return null; }
+    // A character has one species: a new one replaces the old, and sets size and base speed.
+    if ( (item.type === "species") && (item.parent !== this.actor) && this.actor.isOwner ) {
+      const old = this.actor.itemTypes.species.map(s => s.id);
+      const data = item.toObject();
+      // A species with alternative ability modifiers asks which one this character has.
+      // (A few are buttons; many are a list, and so is what it keeps, the bonus feat or the trained skill.)
+      const asks = (data.system.variants?.length > 0) && !data.system.variant;
+      if ( data.system.featOrSkill || (asks && (data.system.variants.length > 6)) ) {
+        const L = key => foundry.utils.escapeHTML(game.i18n.localize(`SAGA.Species.${key}`));
+        const row = (name, label, options) => `<div class="form-group"><label>${label}</label><div class="form-fields"><select name="${name}">${options}</select></div></div>`;
+        const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: item.name }, position: { width: 420 }, rejectClose: false,
+          content: `${asks ? row("variant", L("variantLabel"), data.system.variants.map(v => `<option>${foundry.utils.escapeHTML(v.label)}</option>`).join("")) : ""}${data.system.featOrSkill ? row("keeps", L("keeps"), `<option value="feat">${L("keepsFeat")}</option><option value="skill">${L("keepsSkill")}</option>`) : ""}`,
+          ok: { label: L("take"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
+        if ( !picked ) return null;
+        if ( picked.variant ) data.system.variant = picked.variant;
+        if ( picked.keeps ) { data.system.bonusFeats = (picked.keeps === "feat") ? 1 : 0; data.system.bonusTrainedSkills = (picked.keeps === "skill") ? 1 : 0; }
+      }
+      else if ( asks ) {
+        const pick = await foundry.applications.api.DialogV2.wait({
+          window: { title: item.name },
+          content: `<p>${game.i18n.localize("SAGA.Species.variantAsk")}</p>`,
+          buttons: data.system.variants.map((v, i) => ({ action: `v${i}`, label: v.label, callback: () => v.label })),
+          rejectClose: false
+        });
+        if ( !pick ) return null;
+        data.system.variant = pick;
+      }
+      // Bonus feats chosen from a few: each asked now, and then held by name.
+      for ( const entry of [...(data.system.featChoices ?? [])] ) {
+        const options = entry.split("|").map(text => text.trim()).filter(Boolean);
+        const pick = (options.length < 2) ? options[0] : await foundry.applications.api.DialogV2.wait({ window: { title: game.i18n.localize("SAGA.Species.chooseFeat") },
+          content: `<p>${foundry.utils.escapeHTML(item.name)}</p>`, buttons: options.map((option, i) => ({ action: `f${i}`, label: option, callback: () => option })), rejectClose: false });
+        if ( !pick ) return null;
+        data.system.grantsFeats = [...(data.system.grantsFeats ?? []), pick];
+      }
+      const made = await this.actor.createEmbeddedDocuments("Item", [data]);
+      old.push(...this.actor.itemTypes.weapon.filter(w => w.getFlag("saga-edition", "fromSpecies")).map(w => w.id));
+      if ( old.length ) await this.actor.deleteEmbeddedDocuments("Item", old);
+      const wanted = [...(item.system.naturalWeapons ?? [])].map(name => name.trim().toLowerCase()).filter(Boolean);
+      const pack = wanted.length ? game.packs.get("saga-edition.weapons") : null;
+      if ( pack ) {
+        const entries = pack.index.filter(e => wanted.includes(e.name.trim().toLowerCase()));
+        const weapons = (await Promise.all(entries.map(e => pack.getDocument(e._id)))).map(w => {
+          const o = w.toObject();
+          foundry.utils.setProperty(o, "flags.saga-edition.fromSpecies", true);
+          return o;
+        });
+        if ( weapons.length ) await this.actor.createEmbeddedDocuments("Item", weapons);
+      }
+      // Gear its members start with: from the armor and equipment compendiums, by name.
+      const kit = [...(item.system.givesGear ?? [])].map(name => name.trim().toLowerCase()).filter(Boolean);
+      for ( const id of (kit.length ? ["saga-edition.armor", "saga-edition.equipment"] : []) ) {
+        const gearPack = game.packs.get(id);
+        const found = gearPack ? gearPack.index.filter(e => kit.includes(e.name.trim().toLowerCase())) : [];
+        const gear = (await Promise.all(found.map(e => gearPack.getDocument(e._id)))).map(g => { const o = g.toObject(); delete o._id; return o; });
+        if ( gear.length ) await this.actor.createEmbeddedDocuments("Item", gear);
+      }
+      // (A choice of the species may have a size and speed of its own.)
+      const variantNow = (data.system.variants ?? []).find(v => v.label === data.system.variant);
+      await this.actor.update({ "system.size": variantNow?.size || item.system.size, "system.speed": variantNow?.speed || item.system.speed });
+      // A droid chassis makes the character a droid of its degree, and comes with its systems.
+      if ( item.system.droidDegree > 0 ) {
+        await this.actor.update({ "system.noConstitution": true, "system.hasDroidSystems": true, "system.droid.degree": item.system.droidDegree });
+        const gone = this.actor.itemTypes.droidSystem.filter(s => s.getFlag("saga-edition", "fromChassis")).map(s => s.id);
+        if ( gone.length ) await this.actor.deleteEmbeddedDocuments("Item", gone);
+        const systemsPack = game.packs.get("saga-edition.droid-systems");
+        // "Walking | Tracked | Wheeled": the chassis is built with one of them, chosen now.
+        const listed = [];
+        for ( const entry of (item.system.droidSystems ?? []) ) {
+          const options = entry.split("|").map(text => text.trim()).filter(Boolean);
+          if ( options.length < 2 ) { listed.push(entry); continue; }
+          const picked = await foundry.applications.api.DialogV2.prompt({
+            window: { title: game.i18n.format("SAGA.Droid.chooseSystem", { name: item.name }), icon: "fa-solid fa-gears" }, classes: ["saga", "saga-roll-window"], position: { width: 380 },
+            content: `<div class="saga-roll-dialog"><div class="form-group"><label>${game.i18n.localize("SAGA.Droid.chooseSystemLabel")}</label><div class="form-fields">
+              <select name="pick">${options.map(option => `<option>${foundry.utils.escapeHTML(option)}</option>`).join("")}</select></div></div></div>`,
+            ok: { callback: (event, button) => button.form.elements.pick.value }, rejectClose: false });
+          listed.push(picked || options[0]);
+        }
+        const wantedSystems = listed.map(entry => /^(.*?)(?:\s*[x\u00d7*]\s*(\d+))?$/.exec(entry.trim())).filter(Boolean).map(m => ({ name: m[1].trim().toLowerCase(), quantity: Number(m[2]) || 1 }));
+        const built = [];
+        for ( const want of (systemsPack ? wantedSystems : []) ) {
+          const entry = systemsPack.index.find(e => e.name.trim().toLowerCase() === want.name);
+          if ( !entry ) continue;
+          const o = (await systemsPack.getDocument(entry._id)).toObject();
+          o.system.quantity = want.quantity;
+          foundry.utils.setProperty(o, "flags.saga-edition.fromChassis", true);
+          built.push(o);
+        }
+        if ( built.length ) await this.actor.createEmbeddedDocuments("Item", built);
+      }
+      return made[0] ?? null;
+    }
+    // A Force tradition has its own conditions for joining.
+    if ( (item.type === "forceTradition") && (item.parent !== this.actor) && !mayJoinTradition(this.actor, item) ) return null;
+    // One destiny is pursued at a time; the fulfilled ones are kept.
+    if ( (item.type === "destiny") && (item.parent !== this.actor) && !mayTakeDestiny(this.actor) ) return null;
+    // A rule the world leaves out takes nothing; and a character has one background.
+    if ( (item.parent !== this.actor) && (((item.type === "destiny") && (SAGA.options?.destinies === false)) || ((item.type === "background") && !SAGA.options?.backgrounds)) ) { ui.notifications.warn(game.i18n.format("SAGA.Background.ruleOff", { type: game.i18n.localize(`TYPES.Item.${item.type}`) })); return null; }
+    if ( (item.type === "background") && (item.parent !== this.actor) && (this.actor.itemTypes.background ?? []).length ) { ui.notifications.warn(game.i18n.localize("SAGA.Background.onlyOne")); return null; }
+    // A droid has no connection to the Force.
+    if ( isDroid(this.actor) && (item.parent !== this.actor) && ((item.type === "forcePower") || ((item.type === "feat") && item.system.rules?.has("forceSensitivity"))) ) {
+      ui.notifications.warn("SAGA.Droid.noForce", { localize: true });
+      return null;
+    }
+    // A cybernetic, implant or bio-implant is installed: what that takes is said, and its rejection rolled.
+    if ( (item.type === "equipment") && item.system.implant && (item.parent !== this.actor) && this.actor.isOwner ) return installPart(this.actor, item);
+    if ( (item.type !== "class") || (item.parent === this.actor) || !this.actor.isOwner ) {
+      return super._onDropItem(event, item);
+    }
+    if ( isDroid(this.actor) && item.system.noDroids ) { ui.notifications.warn(game.i18n.format("SAGA.Droid.noClass", { name: item.name })); return null; }
+    if ( !this.#mayGainLevel() ) return null;
+    const find = () => this.actor.itemTypes.class.find(c => c.name === item.name);
+    let cls = find();
+    // A prestige class has conditions for its first level. A player who does not meet them is told which;
+    // the GM is told too and may let it stand.
+    if ( !cls && item.system.prestige ) {
+      const unmet = prestigeUnmet(item.system, prestigeWho(this.actor)).map(u => game.i18n.format(`SAGA.Prestige.unmet.${u.key}`, { ...u.data, skill: u.data.skill ? game.i18n.localize(`SAGA.Skill.${u.data.skill}`) : "" }));
+      if ( unmet.length ) {
+        const list = `<p>${game.i18n.format("SAGA.Prestige.notMet", { name: item.name })}</p><ul>${unmet.map(line => `<li>${foundry.utils.escapeHTML(line)}</li>`).join("")}</ul>`;
+        if ( !game.user.isGM ) { ui.notifications.warn(`${game.i18n.format("SAGA.Prestige.notMet", { name: item.name })} ${unmet.join("; ")}`); return null; }
+        const sure = await foundry.applications.api.DialogV2.confirm({ window: { title: item.name }, content: `${list}<p>${game.i18n.localize("SAGA.Prestige.anyway")}</p>`, rejectClose: false });
+        if ( !sure ) return null;
+      }
+    }
+    if ( !cls ) {
+      // Bring the class in with no levels of its own: the history counts them.
+      const data = item.toObject();
+      data.system.levels = 0;
+      await this.actor.createEmbeddedDocuments("Item", [data]);
+      cls = find();
+    }
+    if ( cls ) await this.#gainLevel(cls.id);
+    return cls ?? null;
+  }
+
+  /* -------------------------------------------- */
+  /*  Rolls                                       */
+  /* -------------------------------------------- */
+
+  /** Open the skill uses panel at one skill. */
+  static #skillUses(event, target) {
+    return openUsePanel(this.actor, target.dataset.skill);
+  }
+
+  static async #rollSkill(event, target) {
+    const key = target.dataset.skill;
+    // An immobilized creature makes no checks with the skills of movement.
+    // A droid uses few skills untrained, unless its processor is a heuristic one.
+    if ( isDroid(this.actor) && !droidMayUseUntrained(key, { trained: this.actor.system.skills[key].trained, heuristic: this.actor.system.rules.has("heuristicProcessor") }) ) {
+      return ui.notifications.warn(game.i18n.format("SAGA.Droid.untrained", { skill: game.i18n.localize(`SAGA.Skill.${key}`) }));
+    }
+    if ( this.actor.statuses.has("immobilized") && movementSkill(key) ) return ui.notifications.warn("SAGA.Conditions.noMovementSkill", { localize: true });
+    // A plain check of the skill; a shift-click rolls it at once. Its uses are behind the book beside its name.
+    return rollUse(this.actor, key, null, { prompt: promptCheck, fast: event.shiftKey });
+  }
+
+  static #rollAbility(event, target) {
+    const key = target.dataset.ability;
+    const system = this.actor.system;
+    return promptCheck(this.actor, {
+      mod: system.halfLevel + system.abilities[key].mod + system.conditionPenalty
+        + (system.modifiers.totals[`ability.${key}`] ?? 0),
+      flavor: game.i18n.format("SAGA.Roll.AbilityCheck", { ability: game.i18n.localize(SAGA.abilities[key]) }),
+      targets: [`ability.${key}`],
+      fast: event.shiftKey
+    });
+  }
+
+  static #rollAttack(event, target) {
+    const kind = target.dataset.attack;
+    // With nothing else named, a melee attack is made with the body: it has damage of its own.
+    const strike = (kind === "melee") ? unarmedStrike(this.actor) : null;
+    if ( strike ) return rollWeaponAttack(this.actor, strike, { fast: event.shiftKey });
+    return promptCheck(this.actor, {
+      mod: this.actor.system.attack[kind],
+      flavor: game.i18n.localize(`SAGA.Roll.${kind}Attack`),
+      targets: [`attack.${kind}`],
+      attack: { kind, group: "" },
+      fast: event.shiftKey
+    });
+  }
+
+  static #rollWeaponAttack(event, target) {
+    return rollWeaponAttack(this.actor, this.#item(target), { asClub: !!target.dataset.club, thrown: !!target.dataset.thrown, fast: event.shiftKey });
+  }
+
+  static #rollWeaponDamage(event, target) {
+    return rollWeaponDamage(this.actor, this.#item(target), { asClub: !!target.dataset.club, thrown: !!target.dataset.thrown });
+  }
+
+  /** Catch a second wind, listing anything a talent adds to it. */
+  static async #secondWind() {
+    return catchSecondWind(this.actor, rollModifiers(this.actor.system.modifiers.reminders, ["secondWind"]).notes);
+  }
+
+  /* -------------------------------------------- */
+  /*  Sheet actions                               */
+  /* -------------------------------------------- */
+
+  #item(target) {
+    return this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+  }
+
+  static #setCondition(event, target) {
+    return this.actor.update({ "system.condition": Number(target.dataset.step) });
+  }
+
+  static #toggleItem(event, target) {
+    const id = target.closest("[data-item-id]").dataset.itemId;
+    if ( !this.#expanded.delete(id) ) this.#expanded.add(id);
+    return this.render();
+  }
+
+  /** Use one of a talent's or feat's buffs or debuffs: on yourself, or on your targets. */
+  /** Use a thing that is a hazard (a dose of poison) on whoever is targeted: the hazard attacks, and one of a stack is used up. */
+  static async #useHazard(event, target) {
+    const item = this.#item(target);
+    if ( !item?.system.hazard ) return;
+    const { hazardByName, hazardAttack } = await import("../hazards.mjs");
+    const hazard = await hazardByName(item.system.hazard);
+    if ( !hazard ) return ui.notifications.warn(game.i18n.format("SAGA.Hazard.unknown", { name: item.system.hazard }));
+    // A contact poison may instead go on a weapon in hand: it is then for that weapon's next hit that deals damage.
+    const blades = (hazard.system.kinds ?? []).includes?.("contact") || [...(hazard.system.kinds ?? [])].includes("contact")
+      ? (this.actor.itemTypes.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural) : [];
+    if ( blades.length ) {
+      const { coatWeapon } = await import("../hazards.mjs"), how = await foundry.applications.api.DialogV2.wait({ window: { title: item.name }, rejectClose: false,
+        content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Hazard.coatAsk", { name: item.name }))}</p>`,
+        buttons: [{ action: "now", label: game.i18n.localize("SAGA.Hazard.useNow") }, ...blades.map(w => ({ action: w.id, label: game.i18n.format("SAGA.Hazard.coatOn", { weapon: w.name }) }))] });
+      if ( !how ) return;
+      if ( how !== "now" ) return coatWeapon(this.actor, item, this.actor.items.get(how));
+    }
+    const many = item.system.stackable ? Math.max(1, item.system.quantity) : 1;
+    const card = await hazardAttack(hazard, { setter: this.actor, most: many });
+    if ( card?.id && item.system.stackable && (item.system.quantity > 0) ) await item.update({ "system.quantity": Math.max(0, item.system.quantity - (card.flags?.["saga-edition"]?.hazardCard?.spent ?? 1)) });
+  }
+
+  /** An immunity of the creature's own: the first it does not have yet. */
+  static #addImmunity() {
+    const list = foundry.utils.deepClone(this.actor._source.system.immunities ?? []);
+    const has = new Set((this.actor.system.immune ?? []).map(i => i.key)), keys = Object.keys(SAGA.immunities);
+    list.push({ kind: keys.find(key => !has.has(key)) ?? keys[0], upTo: null, note: "" });
+    return this.actor.update({ "system.immunities": list });
+  }
+
+  static #removeImmunity(event, target) {
+    const list = foundry.utils.deepClone(this.actor._source.system.immunities ?? []);
+    list.splice(Number(target.dataset.index), 1);
+    return this.actor.update({ "system.immunities": list });
+  }
+
+  /** A sense of the creature's own: the first it does not have yet. */
+  static #addSense() {
+    const senses = foundry.utils.deepClone(this.actor._source.system.senses ?? []);
+    const has = new Set((this.actor.system.sensed ?? []).map(s => s.kind));
+    senses.push({ kind: SAGA.creatureSenses.find(kind => !has.has(kind)) ?? SAGA.creatureSenses[0], range: null });
+    return this.actor.update({ "system.senses": senses });
+  }
+
+  static #removeSense(event, target) {
+    const senses = foundry.utils.deepClone(this.actor._source.system.senses ?? []);
+    senses.splice(Number(target.dataset.index), 1);
+    return this.actor.update({ "system.senses": senses });
+  }
+
+  /** Put a new energy cell in an upgrade that runs on one. */
+  static #newCell(event, target) {
+    const item = this.#item(target);
+    return item ? newCell(this.actor, item) : null;
+  }
+
+  /** One use of an upgrade that drains its cell each time. */
+  static #useCharge(event, target) {
+    const item = this.#item(target);
+    return item ? useCharge(this.actor, item) : null;
+  }
+
+  /** Roll one skill use from its shortcut. A shift-click rolls it at once. */
+  static #rollUse(event, target) {
+    const use = findUse(target.dataset.use, this.actor);
+    return use ? rollUse(this.actor, target.dataset.skill, use, { prompt: promptCheck, fast: event.shiftKey }) : null;
+  }
+
+  /** Switch a stand-in skill on or off: with it off, the skill is rolled as itself. */
+  static #toggleStandIn(event, target) {
+    const off = new Set(this.actor.system.plainSkills ?? []);
+    if ( target.checked ) off.delete(target.dataset.skill); else off.add(target.dataset.skill);
+    return this.actor.update({ "system.plainSkills": [...off] });
+  }
+
+  static #useEffect(event, target) {
+    return useEffect(this.actor, this.#item(target), Number(target.dataset.index));
+  }
+
+  /** Something the creature does that is a hazard of its own: it attacks whoever it reaches or whoever is targeted. */
+  static async #useOwnedHazard(event, target) {
+    const { useOwnedHazard } = await import("../hazards.mjs");
+    return useOwnedHazard(this.actor, this.#item(target));
+  }
+
+  /** One of a background's relevant skills is taken as a class skill, or given back: so many may be taken. */
+  static #pickBackgroundSkill(event, target) {
+    const item = this.#item(target), key = target.dataset.skill;
+    if ( !item ) return;
+    const b = item.system, taken = [...b.chosen].filter(k => b.relevant.includes(k));
+    const next = taken.includes(key) ? taken.filter(k => k !== key) : (taken.length < b.picks) ? [...taken, key] : (b.picks === 1) ? [key] : null;
+    if ( !next ) return ui.notifications.warn(game.i18n.format("SAGA.Background.noMore", { picks: b.picks }));
+    return item.update({ "system.chosen": next });
+  }
+
+  static #grab() { return grab(this.actor); }
+  static #mountUp() { return mountUp(this.actor); }
+  static #classGoods(event, target) { return takeGoods(this.actor, this.actor.items.get(target.closest("[data-item-id]").dataset.itemId), Number(target.dataset.index)); }
+  static #grapple() { return grapple(this.actor); }
+  static #breakGrab() { return breakGrab(this.actor); }
+  static #releaseHold(event, target) { return release(this.actor, game.scenes.get(target.dataset.scene)?.tokens.get(target.dataset.token) ?? null); }
+  static #addLanguage() { return this.actor.update({ "system.languages": [...(this.actor._source.system.languages ?? []), ""] }); }
+  static #removeLanguage(event, target) { const list = [...(this.actor._source.system.languages ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.languages": list }); }
+
+  /** A spent ability is ready again. */
+  static #resetAbility(event, target) { return this.#item(target)?.update({ "system.used": false }); }
+
+  static #addSpeed() { return this.actor.update({ "system.speeds": [...this.actor.system.toObject().speeds, { mode: "fly", squares: this.actor.system.speed }] }); }
+  static #removeSpeed(event, target) { const list = this.actor.system.toObject().speeds; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.speeds": list }); }
+
+  /** Remove a buff or debuff from this character. */
+  static #removeEffect(event, target) {
+    return this.actor.effects.get(target.closest("[data-effect-id]").dataset.effectId)?.delete();
+  }
+
+  /** Hold a melee weapon in one hand or two. */
+  /**
+   * Whether the creature has the hands to hold an item in so many of them, counting what it already holds.
+   * Says why not when it has not.
+   */
+  #handsFor(item, wanted = 1) {
+    const system = this.actor.system, sizes = Object.keys(SAGA.sizes);
+    const needs = (thing, hands) => ((thing.type === "weapon") && !((hands === 1) && system.rules?.has("oneHandGrip")) && (weaponHandling(thing.system.size, system.size, sizes) === "twoHanded")) ? 2 : hands;
+    const others = [...this.actor.itemTypes.weapon, ...this.actor.itemTypes.equipment, ...this.actor.itemTypes.armor].filter(other => (other.id !== item.id) && (other.system.carry === "held"));
+    const full = others.reduce((sum, other) => sum + needs(other, other.system.hands ?? 1), 0);
+    const need = needs(item, wanted), max = system.hands?.max ?? SAGA.defaultHands;
+    if ( full + need <= max ) return true;
+    ui.notifications.warn(game.i18n.format("SAGA.Carry.noHands", { item: item.name, need, free: Math.max(0, max - full), held: others.map(other => other.name).join(", ") }));
+    return false;
+  }
+
+  static #toggleGrip(event, target) {
+    const item = this.#item(target);
+    // Taking it in both hands needs the other hand free.
+    if ( item && (item.system.hands !== 2) && (item.system.carry === "held") && !this.#handsFor(item, 2) ) return null;
+    return item?.update({ "system.hands": item.system.hands === 2 ? 1 : 2 });
+  }
+
+  /** Mark a limited-use talent or feat as used, or ready again. */
+  static #toggleUsed(event, target) {
+    const item = this.#item(target);
+    if ( !item ) return;
+    // Used up: make it ready again. Otherwise spend one use.
+    if ( item.system.used ) return item.update({ "system.used": false, "system.usedCount": 0 });
+    return SagaActorSheet.#actThen(this.actor, item, () => spendItemUse(item));
+  }
+
+  /** Switch an activated talent or feat on or off. Its bonuses apply only while it is on. */
+  static async #toggleActive(event, target) {
+    const item = this.#item(target);
+    if ( !item ) return;
+    const on = !item.system.active;
+    // What runs on an energy cell needs something left in it.
+    const dry = on ? noPower(this.actor, item) : "";
+    if ( dry ) return ui.notifications.warn(game.i18n.format("SAGA.Run.noPower", { name: dry }));
+    // A thing that runs on charges (a jet pack) needs one left.
+    const { runsOnCharges, switchOn } = await import("../charges.mjs"), charged = on && runsOnCharges(item);
+    if ( charged && !(item.system.chargesLeft > 0) ) return ui.notifications.warn(game.i18n.format("SAGA.Charge.none", { name: item.name }));
+    // Switching something on takes the action it is marked with.
+    const cost = actionFor(this.actor.system.modifiers?.reminders, "switch", item.system.action, item.system.actionTimes ?? 1, { tags: [item.name, ...(item.system.tags ?? [])].map(t => String(t).trim().toLowerCase()) });
+    if ( on && !(await takeAction(this.actor, cost.kind, { times: cost.times, what: item.name, deed: ["armor", "equipment", "weapon", "droidSystem"].includes(item.type) ? "activate" : "" })) ) return;
+    if ( charged ) return switchOn(this.actor, item);
+    if ( !(item.system.shieldRating > 0) ) return item.update({ "system.active": on });
+    if ( !on ) return item.update({ "system.active": false, "system.shieldCurrent": 0 });
+    // An energy shield: once an encounter, for one charge. It comes up at its full rating.
+    if ( item.system.limit && item.system.used ) return ui.notifications.warn(game.i18n.format("SAGA.Shield.usedUp", { name: item.name }));
+    if ( (item.system.charges > 0) && (item.system.chargesLeft <= 0) ) return ui.notifications.warn(game.i18n.format("SAGA.Shield.noCharges", { name: item.name }));
+    const update = { "system.active": true, "system.shieldCurrent": item.system.shieldRating };
+    if ( item.system.charges > 0 ) update["system.chargesLeft"] = item.system.chargesLeft - 1;
+    await item.update(update);
+    return spendItemUse(item);
+  }
+
+  /** A new encounter or a new day: everything limited to that span is ready again. */
+  static async #resetUses(event, target) {
+    const day = target.dataset.limit === "day";
+    // A new encounter allows another second wind; a new day brings them all back.
+    await this.actor.update(day
+      ? { "system.secondWind.used": 0, "system.secondWind.spent": false }
+      : { "system.secondWind.spent": false });
+    if ( day ) await onNewDay(this.actor);
+    await endSpan(this.actor, day ? "day" : "encounter");
+    return refreshUses(this.actor, day ? "day" : "encounter");
+  }
+
+  static #spendDestinyPoint() {
+    return spendDestinyPoint(this.actor, { rollCrit: (actor, weapon) => rollWeaponDamage(actor, weapon, { crit: true }) });
+  }
+
+  static #destinyBonus() { return grantDestinyBonus(this.actor); }
+
+  static #destinyPenalty() { return applyDestinyPenalty(this.actor); }
+
+  static #destinyFulfil() { return fulfilDestiny(this.actor); }
+
+  static #destinySacrifice() { return nobleSacrifice(this.actor); }
+
+  static #destinyVengeance() { return offerVengeance(this.actor); }
+
+  /** Take the action an item is marked with, then do what using it does. Called off, nothing happens. */
+  static async #actThen(actor, item, then) {
+    if ( !(await takeAction(actor, item.system.action, { times: item.system.actionTimes ?? 1, what: item.name })) ) return;
+    return then();
+  }
+
+  /** A follower's card or an order on the Followers tab. */
+  static #followerDo(event, target) { return followerAct(this.actor, target.dataset, event); }
+
+  static #recover() { return recover(this.actor); }
+
+  static #delay() { return delay(this.actor); }
+
+  static #actNow() { return actNow(this.actor); }
+
+  static #ready() { return ready(this.actor); }
+
+  static #takeReadied() { return takeReadied(this.actor); }
+
+  static #toggleProne() { return toggleProne(this.actor); }
+
+  static #toggleSqueeze() { return toggleSqueeze(this.actor); }
+
+  static #rechargeShield() { return rechargeShield(this.actor); }
+
+  static #repairDroid() { return repairDroid(this.actor); }
+
+  static #toggleShutDown() { return toggleShutDown(this.actor); }
+
+  static #rechargeDroid() { return rechargeDroid(this.actor); }
+  static #fitDroid(event, target) { return fitDroidSystem(this.actor, target.dataset.category, target.dataset.skill); }
+  static #maintainDroid() { return maintenanceCheck(this.actor); }
+
+  /** Do something from the station this character holds aboard a vehicle. */
+  static #crewAct(event, target) {
+    const station = target.closest("[data-station-id]");
+    return crewAct(fromUuidSync(station.dataset.vehicle), station.dataset.stationId, target.dataset.act, { weapon: target.dataset.weapon, item: target.dataset.item });
+  }
+
+  static #shipOrder(event, target) { return shipOrder(fromUuidSync(target.closest("[data-station-id]").dataset.vehicle), target.dataset.act, target.dataset.item); }
+
+  static #openVehicle(event, target) { return fromUuidSync(target.dataset.uuid)?.sheet.render(true); }
+
+  static #performRegimen(event, target) { return performRegimen(this.actor, this.#item(target)); }
+
+  static #useUnleashed(event, target) { return useUnleashed(this.actor, target.dataset.uuid); }
+  static #useSecret(event, target) { return useSecret(this.actor, this.#item(target)); }
+
+  static #usePower(event, target) { return usePower(this.actor, this.#item(target)); }
+  static #maintainPower(event, target) { return usePower(this.actor, this.#item(target), { maintain: true }); }
+
+  /** Strip an item, or make it larger, for another upgrade slot. */
+  static #gainSlot(event, target) { return gainSlot(this.actor, this.#item(target)); }
+
+  static #reloadWeapon(event, target) { const item = this.#item(target); return item ? reload(this.actor, item) : null; }
+
+  static #toggleStock(event, target) { const item = this.#item(target); return item ? toggleStock(this.actor, item) : null; }
+
+  static #tryToWake() { return tryToWake(this.actor); }
+  static async #endPersistent(event, target) { const { persistentEnds } = await import("../recovery.mjs"); return this.actor.update(persistentEnds(this.actor, target.dataset.why)); }
+
+  static #rest() { return restEightHours(this.actor); }
+
+  static #toggleTurnSlot(event, target) { return toggleSlot(this.actor, target.dataset.slot); }
+
+  static #freeAction() { return takeFreeAction(this.actor); }
+
+  /** Spend a Force Point on something other than a roll. */
+  static #useForcePoint() {
+    return useForcePoint(this.actor);
+  }
+
+  static #toggleSpent(event, target) {
+    const item = this.#item(target);
+    if ( !item ) return;
+    // Getting it back takes nothing; using it takes its action.
+    if ( item.system.spent ) return item.update({ "system.spent": false });
+    return SagaActorSheet.#actThen(this.actor, item, () => item.update({ "system.spent": true }));
+  }
+
+  /** Put a suit of armour on or take it off. Putting one on takes any other off. */
+  static #toggleWorn(event, target) {
+    const item = this.#item(target);
+    const wear = !item.system.equipped;
+    const updates = this.actor.itemTypes.armor
+      .filter(other => (other.id === item.id) || (wear && other.system.equipped))
+      .map(other => ({ _id: other.id, "system.carry": ((other.id === item.id) && wear) ? "worn" : "carried" }));
+    return this.actor.updateEmbeddedDocuments("Item", updates);
+  }
+
+  static #regainAll(event, target) {
+    const updates = this.actor.itemTypes[target.dataset.type]
+      .filter(item => item.system.spent)
+      .map(item => ({ _id: item.id, "system.spent": false }));
+    return this.actor.updateEmbeddedDocuments("Item", updates);
+  }
+
+  static #gainLevelAction(event, target) {
+    return this.#gainLevel(target.dataset.classId);
+  }
+
+  static #seedProgressionAction() {
+    return this.#updateProgression(list => {
+      if ( !list.length ) list.push(...seedProgression(this.actor.itemTypes.class));
+    });
+  }
+
+  static #levelIndex(target) {
+    return Number(target.closest("[data-level-index]").dataset.levelIndex);
+  }
+
+  static #removeLevel(event, target) {
+    const index = SagaActorSheet.#levelIndex(target);
+    return this.#updateProgression(list => { list.splice(index, 1); });
+  }
+
+  static #moveLevel(event, target) {
+    const index = SagaActorSheet.#levelIndex(target);
+    const to = index + Number(target.dataset.direction);
+    return this.#updateProgression(list => {
+      if ( (to < 0) || (to >= list.length) ) return;
+      [list[index], list[to]] = [list[to], list[index]];
+    });
+  }
+
+  /** Roll this level's hit die and record the result. The first level is never rolled. */
+  static async #rollLevelHp(event, target) {
+    const index = SagaActorSheet.#levelIndex(target);
+    const cls = this.actor.items.get(this.actor.system.progression[index]?.classId);
+    if ( !cls ) return;
+    const roll = await new foundry.dice.Roll(`1d${cls.system.hitDie}`).evaluate();
+    await roll.toMessage({
+      speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: this.actor }),
+      flavor: game.i18n.format("SAGA.Progress.hpRoll", { level: index + 1, class: cls.name })
+    });
+    return this.#updateProgression(list => { Object.assign(list[index], { hp: roll.total, hpRolled: true }); });
+  }
+
+  /** Search the compendiums for an item of this kind and add it. */
+  static async #browseItems(event, target) {
+    return browseCompendium(this, target.dataset.type);
+  }
+
+  /** Lock this level and every level before it. Only the GM can undo it, so ask first. */
+  static async #lockLevel(event, target) {
+    const index = SagaActorSheet.#levelIndex(target);
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "SAGA.Lock.title" },
+      content: `<p>${game.i18n.format("SAGA.Lock.confirm", { level: index + 1 })}</p>`
+    });
+    if ( !confirmed ) return;
+    // Locking a level is what completes it: the levels newly completed bring their Force Points and Destiny Point.
+    const source = this.actor.system._source;
+    const before = Math.max(source.forcePoints?.grantedLevel ?? 0, source.progression.filter(entry => entry.locked).length);
+    await this.#updateProgression(list => { for ( let i = 0; i <= index; i++ ) list[i].locked = true; });
+    return onLevelsCompleted(this.actor, before, index + 1);
+  }
+
+  static #unlockLevel(event, target) {
+    if ( !game.user.isGM ) return;
+    const index = SagaActorSheet.#levelIndex(target);
+    return this.#updateProgression(list => { list[index].locked = false; });
+  }
+
+  static #createItem(event, target) {
+    const { type, category, tree } = target.dataset;
+    if ( (type === "destiny") && !mayTakeDestiny(this.actor) ) return null;
+    if ( ((type === "destiny") && (SAGA.options?.destinies === false)) || ((type === "background") && (!SAGA.options?.backgrounds || (this.actor.itemTypes.background ?? []).length)) ) return null;
+    const name = game.i18n.format("DOCUMENT.New", { type: game.i18n.localize(`TYPES.Item.${type}`) });
+    const system = {};
+    if ( category ) system.category = category;
+    if ( tree ) system.tree = tree;
+    if ( type === "class" ) system.levels = 0; // levels come from the level history
+    return foundry.documents.Item.implementation.create({ name, type, system }, { parent: this.actor });
+  }
+
+  /** One more or one fewer of a stack. Shift: five at a time. */
+  static #openLedger() { return openLedger(this.actor); }
+
+  static #setMode(event, target) { const item = this.#item(target); return item ? switchMode(this.actor, item, target.dataset.mode) : null; }
+
+  static #stackStep(event, target) {
+    const item = this.#item(target);
+    if ( !item ) return null;
+    return item.update({ "system.quantity": stepCount(item.system.quantity, Number(target.dataset.by) * (event.shiftKey ? 5 : 1)) });
+  }
+
+  /** Open the workshop for a weapon, a suit of armor or a piece of equipment. */
+  static #openWorkshop(event, target) {
+    return openWorkshop(this.actor, this.#item(target));
+  }
+
+  static #editItem(event, target) {
+    return this.#item(target)?.sheet.render(true);
+  }
+
+  static #deleteItem(event, target) {
+    return this.#item(target)?.deleteDialog();
+  }
+}

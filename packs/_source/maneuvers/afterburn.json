@@ -1,0 +1,90 @@
+{
+  "_id": "sagaMv06650d7bce",
+  "name": "Afterburn",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Take the All-Out Movement action at once as a free action; during it, +1 on Pilot checks to resist being drawn into a dogfight."
+      },
+      {
+        "dc": 20,
+        "text": "Take the All-Out Movement action at once as a free action; during it, +2 on Pilot checks to resist being drawn into a dogfight."
+      },
+      {
+        "dc": 25,
+        "text": "Take the All-Out Movement action at once as a free action; during it, +5 on Pilot checks to resist being drawn into a dogfight."
+      },
+      {
+        "dc": 30,
+        "text": "Take the All-Out Movement action at once as a free action; during it, +10 on Pilot checks to resist being drawn into a dogfight."
+      }
+    ],
+    "special": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "skill.pilot",
+        "value": 1,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 15,
+        "onlyFor": [
+          "Resist a dogfight"
+        ]
+      },
+      {
+        "target": "skill.pilot",
+        "value": 2,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 20,
+        "onlyFor": [
+          "Resist a dogfight"
+        ]
+      },
+      {
+        "target": "skill.pilot",
+        "value": 5,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 25,
+        "onlyFor": [
+          "Resist a dogfight"
+        ]
+      },
+      {
+        "target": "skill.pilot",
+        "value": 10,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 30,
+        "onlyFor": [
+          "Resist a dogfight"
+        ]
+      }
+    ],
+    "description": "<p>You make an all-out move at once and are harder to pull into a dogfight while doing it.</p>",
+    "does": "allOut"
+  }
+}

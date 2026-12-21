@@ -1,0 +1,24 @@
+{
+  "_id": "sagaNdbb43291402",
+  "name": "Unleashed Battle Meditation",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Battle Meditation"
+    ],
+    "sensitive": true,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Use it with Battle Meditation: its bonuses go to all allies in the same star system.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 16000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

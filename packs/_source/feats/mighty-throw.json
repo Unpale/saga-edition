@@ -1,0 +1,56 @@
+{
+  "_id": "sagaF718b3b1bf3c",
+  "name": "Mighty Throw",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Strength 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "formula": "@abilities.str.mod",
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "thrownWeapon"
+        ],
+        "condition": "Mighty Throw"
+      },
+      {
+        "target": "weapon.bands",
+        "formula": "max(0, @abilities.str.mod)",
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "thrownWeapon"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Add your Strength modifier, as well as Dexterity, to ranged attacks with thrown weapons, grenades included. Each range category of a thrown weapon grows by squares equal to your Strength modifier.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 244000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

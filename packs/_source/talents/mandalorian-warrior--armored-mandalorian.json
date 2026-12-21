@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT7f79c8703b1",
+  "name": "Armored Mandalorian",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mandalorian Warrior",
+    "prerequisites": [
+      "Mandalorian Glory"
+    ],
+    "requirements": "Dexterity 13, proficient with the armor worn",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "dr.more",
+        "value": 0,
+        "condition": "",
+        "formula": "min(@armor.fortitude, floor(@levels.eliteTrooper / 2))"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Add your armor's Fortitude bonus as an equipment bonus to your Elite Trooper damage reduction, up to your base Elite Trooper DR. Lightsabers that do not ignore your armor's DR do not ignore that DR either.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5441000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

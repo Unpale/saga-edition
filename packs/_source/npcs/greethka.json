@@ -1,0 +1,553 @@
+{
+  "_id": "sagaN5ad828d7ff9",
+  "name": "Greethka",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "level": 16,
+    "size": "huge",
+    "abilities": {
+      "str": {
+        "value": 32
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 28
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 15
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "clManual": 15,
+    "noConstitution": false,
+    "hp": {
+      "value": 216,
+      "max": 216,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [
+      {
+        "mode": "swim",
+        "squares": 12
+      }
+    ],
+    "languages": [],
+    "senses": [
+      {
+        "kind": "heatSense",
+        "range": null
+      },
+      {
+        "kind": "tremorsense",
+        "range": null
+      },
+      {
+        "kind": "sightless",
+        "range": null
+      }
+    ],
+    "immunities": [
+      {
+        "kind": "mindAffecting",
+        "upTo": null,
+        "note": ""
+      },
+      {
+        "kind": "stun",
+        "upTo": null,
+        "note": ""
+      }
+    ],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Huge Aquatic Subterranean Beast 16</p><p>Attack options: Species Traits: Aquatic</p>"
+  },
+  "prototypeToken": {
+    "name": "Greethka",
+    "actorLink": false,
+    "disposition": -1,
+    "width": 3,
+    "height": 3
+  },
+  "items": [
+    {
+      "_id": "84ba74c01d4a1501",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 16,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "1786e4124fdc01ef",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Strength 13, Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "label": "",
+            "trigger": "hit",
+            "triggerWhen": [
+              "melee"
+            ],
+            "triggerUnless": [
+              "targetGrappled"
+            ],
+            "triggerSize": 1,
+            "pushes": 1
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>After hitting a foe no more than one size larger with a melee attack, move it 1 square in any direction as a free action. Not against a grabbed or grappled target, and not into a solid object or another creature's space.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "d2dfa368da8159f2",
+      "name": "Crush",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [
+          "Pin"
+        ],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "crush"
+        ],
+        "description": "<p>When you Pin a foe with a grapple attack, immediately deal bludgeoning damage equal to your unarmed or claw damage, whichever is higher.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "298818790634ddd2",
+      "name": "Pin",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "target",
+            "duration": "round",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Pinned by {source}: cannot move or take actions and loses Dexterity bonus to Reflex Defense.",
+            "modifiers": [],
+            "action": "",
+            "statuses": [
+              "pinned",
+              "flatFooted"
+            ]
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "pin"
+        ],
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "6a67bc0a2efaa68c",
+      "name": "Skill Training (Initiative)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "initiative",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ea899fc6c565da2e",
+      "name": "Skill Training (Stealth)",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "stealth",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 1,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "79f988206537095c",
+      "name": "Trip",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "action": "",
+            "prone": true
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "trip"
+        ],
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "name": "Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d8",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>3 of them. Listed at +23 to hit, 1d8+19.</p>"
+      },
+      "_id": "30a1e3b8d924c5ad",
+      "folder": null,
+      "sort": 8000
+    },
+    {
+      "name": "Slime Burst",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": true,
+        "range": "thrown",
+        "damage": "1d8",
+        "damageType": "",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at +12 to hit, 1d8+19.</p>"
+      },
+      "_id": "ec4cc217d8659981",
+      "folder": null,
+      "sort": 9000
+    },
+    {
+      "_id": "4318e4cdc449168d",
+      "name": "Aquatic",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
+        "modifiers": [
+          {
+            "target": "skill.swim",
+            "value": 0,
+            "formula": "",
+            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 10000
+    },
+    {
+      "_id": "bdda249e39698854",
+      "name": "Envelop",
+      "type": "hazard",
+      "img": "icons/svg/hazard.svg",
+      "system": {
+        "description": "<p>A Large or smaller creature it pinned and crushed last round that has not escaped the grapple is enveloped: it takes 2d8+30 damage and can neither try to break the grapple nor escape on its own afterward.</p>",
+        "defense": "",
+        "damage": "2d8+30",
+        "statuses": [
+          "grappled"
+        ],
+        "trigger": "A Large or smaller creature it pinned and crushed last round is still in the grapple.",
+        "effect": "Enveloped: cannot try to break the grapple or escape on its own."
+      },
+      "folder": null,
+      "sort": 11000
+    },
+    {
+      "_id": "74405da06f49c492",
+      "name": "Subterranean",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>May reroll a Perception check; the second result stands.</p>",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "formula": "",
+            "condition": "may reroll; the second result stands",
+            "group": "",
+            "useSkill": "",
+            "type": "",
+            "kind": "reroll",
+            "keep": "second"
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 12000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 20600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "beast",
+        "cl": 15,
+        "hp": 216,
+        "threshold": 29,
+        "reflex": 8,
+        "fortitude": 19,
+        "will": 12,
+        "bab": 12,
+        "initiative": 13,
+        "skills": {
+          "initiative": 13,
+          "perception": 15,
+          "stealth": 3
+        }
+      }
+    }
+  }
+}

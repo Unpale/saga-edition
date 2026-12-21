@@ -1,0 +1,53 @@
+{
+  "_id": "sagaTaf46e328750",
+  "name": "Curved Throw",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Yuuzhan Vong Biotech",
+    "prerequisites": [
+      "Bugbite"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.cover",
+        "value": 2,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Thud Bug",
+          "Razor Bug"
+        ],
+        "action": "swift",
+        "confirm": true,
+        "condition": "not total cover"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, your next thud bug or razor bug attack this turn ignores cover, though not total cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5577000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

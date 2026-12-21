@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHzc37a8a6dea",
+  "name": "Meteorite Storm",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 10,
+    "keywords": [
+      "Area",
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A creature or droid starts its turn in the storm.",
+    "attack": 12,
+    "defense": "reflex",
+    "damage": "4d6+2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 10,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 24,
+        "requires": "",
+        "text": "As a reaction, gains +2 dodge bonus to Reflex Defense against the storm until the start of its next turn.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 19,
+        "requires": "",
+        "text": "Recognizes the coming storm.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A hail of small burning rocks striking the ground.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

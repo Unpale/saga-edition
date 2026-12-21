@@ -1,0 +1,142 @@
+{
+  "_id": "sagaFf5960720bf6",
+  "name": "Conditioning",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Strength 13, Constitution 13",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.climb",
+        "value": 0,
+        "condition": "if trained: may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.jump",
+        "value": 0,
+        "condition": "if trained: may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.swim",
+        "value": 0,
+        "condition": "if trained: may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "condition": "if trained: may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "You add your Strength modifier to Fortitude Defense.",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "@abilities.str.mod",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Reroll Strength- or Constitution-based skill checks for trained skills, keeping the second result. Once per encounter, as a reaction, add your Strength modifier to Fortitude Defense until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "attacked",
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 309000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

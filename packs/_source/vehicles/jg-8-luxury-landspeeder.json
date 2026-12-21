@@ -1,0 +1,101 @@
+{
+  "_id": "sagaV6d48b7ae64d",
+  "name": "JG-8 Luxury Landspeeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 2,
+    "abilities": {
+      "str": {
+        "value": 21
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 55,
+      "max": 55,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 2,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "450 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 1,
+    "cargo": "50 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "45,000 (12,500 Used)",
+    "stations": [
+      {
+        "id": "d39cd505",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2ff64817",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "JG-8 Luxury Landspeeder",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 20600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 2,
+        "reflex": 14,
+        "flatFooted": 11,
+        "fortitude": 15,
+        "threshold": 20,
+        "hp": 55,
+        "initiative": 8,
+        "perception": 6,
+        "pilot": 8,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 12,
+        "baseAttack": 2,
+        "weapons": {}
+      }
+    }
+  }
+}

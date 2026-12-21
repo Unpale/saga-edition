@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz84abe31d01",
+  "name": "Icy Cave-In",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A loud noise in the area; attacks every creature and object there.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "2d12+1",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it gets clear.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 28,
+        "requires": "",
+        "text": "As a move action, gets +5 circumstance bonus to Reflex Defense against the next falling-ice attack at the start of its next turn.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 23,
+        "requires": "",
+        "text": "Notices the ice roof is unstable and could fall at a loud noise.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>Blocks of ice falling from the roof of a frozen cavern.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

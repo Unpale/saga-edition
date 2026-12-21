@@ -1,0 +1,61 @@
+{
+  "_id": "sagaEc5836e33bdf",
+  "name": "Manual Trigger",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 100,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "licensed"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Manual Trigger: on a successful check, detonate the explosive as a swift action from within 30 squares",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-handle-explosives"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Fits any explosive, including mines, and is set with a Mechanics check. On a success you can detonate the explosive as a swift action from up to 30 squares away.</p><p><em>Size Fine.</em></p>",
+    "stackable": true,
+    "size": "fine",
+    "plural": "Manual Triggers"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 763000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

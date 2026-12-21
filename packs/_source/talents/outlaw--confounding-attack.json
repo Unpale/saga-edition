@@ -1,0 +1,63 @@
+{
+  "_id": "sagaTb0d13aa7711",
+  "name": "Confounding Attack",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outlaw",
+    "prerequisites": [
+      "Tangle Up",
+      "Uncanny Instincts"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "in place of the Uncanny Instincts move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "melee"
+        ],
+        "action": "reaction",
+        "grants": "attack"
+      },
+      {
+        "label": "in place of the Uncanny Instincts move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "action": "reaction",
+        "grants": "attack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, instead of the Uncanny Instincts move, make an immediate attack against the opponent that hit you. If a melee attack damages it, you swap places if both spaces are legal.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5855000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

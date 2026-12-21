@@ -1,0 +1,344 @@
+{
+  "_id": "sagaVa37a3c7bb74",
+  "name": "UT-AT",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 28
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 200,
+      "max": 200,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 10,
+    "condition": 0,
+    "speed": {
+      "character": 4,
+      "starship": 0
+    },
+    "maxVelocity": "45 km/h",
+    "space": {
+      "character": 8,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 6,
+    "quality": "expert",
+    "passengers": 20,
+    "cargo": "26 Tons",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "9cd69265",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "e32cf975",
+        "role": "gunner",
+        "label": "Medium Laser Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2a1247bb",
+        "role": "gunner",
+        "label": "Medium Laser Cannons",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "f38164b7",
+        "role": "gunner",
+        "label": "Heavy Repeating Blasters",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "afd2279c",
+        "role": "gunner",
+        "label": "Heavy Repeating Blasters",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "5d59cf2e",
+        "role": "gunner",
+        "label": "Heavy Repeating Blasters",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "147d7b76",
+        "role": "gunner",
+        "label": "Heavy Repeating Blasters",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Moves also: 2 Squares (Climbing).</p><p>Bomblet Generator: range not given.</p><p>Heavy Repeating Blasters: range not given.</p><p>Heavy Repeating Blasters: 2-square autofire.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "UT-AT",
+    "actorLink": false,
+    "width": 8,
+    "height": 8,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "390d809f475f1b73",
+      "name": "Heavy Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "6000",
+        "costBase": 12000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Military",
+        "station": "9cd69265",
+        "damage": "6d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "splash",
+        "areaRadius": 2,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "366842d2362da8c3",
+      "name": "Bomblet Generator",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "9cd69265",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d6",
+        "multiplier": 1,
+        "ion": true,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "489410fcdfbb3c3e",
+      "name": "Medium Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 2,
+        "cost": "4000",
+        "costBase": 4000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Restricted",
+        "station": "e32cf975",
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "86901694a2f16159",
+      "name": "Heavy Repeating Blasters",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "f38164b7",
+        "quantity": 4,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 42000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 10,
+        "flatFooted": 8,
+        "fortitude": 19,
+        "threshold": 69,
+        "hp": 200,
+        "initiative": -2,
+        "perception": 8,
+        "pilot": -2,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 34,
+        "baseAttack": 5,
+        "weapons": {
+          "Heavy Laser Cannon": {
+            "attack": 8,
+            "damage": "6d10x2, 2-Square Splash"
+          },
+          "Bomblet Generator": {
+            "attack": 6,
+            "damage": "4d6 (Ion)"
+          },
+          "Medium Laser Cannons": {
+            "attack": 6,
+            "damage": "4d10x2"
+          },
+          "Heavy Repeating Blasters": {
+            "attack": 1,
+            "damage": "3d10, 2-Square Autofire"
+          }
+        }
+      }
+    }
+  }
+}

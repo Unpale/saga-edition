@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKb3383b42f33",
+  "name": "Mystical Link",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-mystical-link",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 30,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The GM grants one: a Force power returns to your suite, a temporary Force Point for the encounter, an extra use of a once-per-encounter Force talent or feat, or an extra die on a Use the Force check, keeping the highest.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The GM grants one: a Force power returns to your suite, a temporary Force Point for the encounter, an extra use of a once-per-encounter Force talent or feat, or an extra die on a Use the Force check, keeping the highest.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

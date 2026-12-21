@@ -1,0 +1,70 @@
+{
+  "_id": "sagaZf57fed70adc",
+  "name": "Akk Dog",
+  "type": "species",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": 6,
+      "dex": -2,
+      "con": 2,
+      "int": -8,
+      "wis": 0,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "large",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "description": "<p>A Large beast: Strength 16, Dexterity 8, Constitution 12, Intelligence 2, Wisdom 10, Charisma 8 before its follower template. Speed 6 squares, +2 natural armor bonus to Reflex Defense, and natural weapons for 1d6 slashing damage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [],
+    "followerTrade": false,
+    "followersOnly": true,
+    "naturalWeapons": [
+      "Claws"
+    ],
+    "droidDegree": 0,
+    "droidSystems": [],
+    "hands": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 906000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

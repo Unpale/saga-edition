@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK62e1b77f0e8",
+  "name": "Turn the Tide",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeTactics"
+    ],
+    "key": "knowledge-turn-the-tide",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Enemies within 12 squares whose Will Defense you beat reroll Initiative next round; allies in sight may choose to.",
+    "failure": "No effect.",
+    "tiers": [],
+    "description": "<p>Enemies within 12 squares whose Will Defense you beat reroll Initiative next round; allies in sight may choose to. No effect.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

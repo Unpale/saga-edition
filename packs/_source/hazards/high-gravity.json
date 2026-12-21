@@ -1,0 +1,97 @@
+{
+  "_id": "sagaHza1524b2b7b",
+  "name": "High Gravity",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Climatic",
+    "trigger": "A creature is in gravity above 1.2 of normal.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Carrying capacity is halved. Speed in every mode is three-quarters of normal, rounded down to the square, and at least 1 square.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 20,
+        "requires": "",
+        "text": "Trained only: no penalty on attack rolls from the gravity.",
+        "ends": false
+      }
+    ],
+    "special": "A creature native to high gravity, or with the Spacehound talent, takes no attack penalty. The speed penalty of 2 squares is for a speed of 5 to 8; a speed of 4 loses 1. Falling damage is rolled on d8s.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.climb",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.jump",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.swim",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "ability.str",
+        "value": -2,
+        "type": "",
+        "condition": "to lift or move a heavy unsecured object",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "speed",
+        "value": -2,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>Strong gravity that makes every movement and every load heavier. It stays on the creature until taken off.</p>"
+  }
+}

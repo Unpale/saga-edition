@@ -1,0 +1,93 @@
+{
+  "_id": "sagaUda0077947d5",
+  "name": "Durasteel Bonding",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 2000,
+    "costText": "",
+    "availability": "Common",
+    "only": "Slashing melee weapons (advanced, exotic or simple)",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Durasteel Bonding: +1 die of damage, added after the critical hit multiplication",
+        "group": "",
+        "useSkill": "",
+        "on": "crit"
+      },
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "Durasteel Bonding: on a critical hit add 1 extra die of damage after multiplying; the weapon's own DR is 5 higher",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The weapon's own damage reduction rises by 5, and on a critical hit it deals one extra die of damage, added after the critical multiplication.</p>",
+    "prefix": "Durasteel",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "melee",
+    "onlyGroups": [
+      "Advanced Melee Weapons",
+      "Simple Weapons"
+    ],
+    "onlyExotic": true,
+    "onlyNotGroups": [],
+    "onlyDamage": [
+      "slashing"
+    ],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "damage"
+    ],
+    "alters": [
+      {
+        "field": "objectDr",
+        "how": "add",
+        "value": "5",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 36000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

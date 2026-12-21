@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTpl99b231051",
+  "_key": "!items!sagaTpl99b231051",
+  "name": "Made by Holowan Mechanicals",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Made to kill: once per encounter, one more die of damage on an attack.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Made to kill: once per encounter, one more die of damage on an attack."
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": [
+      {
+        "label": "One more die of damage",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "dice": 1
+          }
+        ],
+        "text": "Its next damage roll has one more die.",
+        "endsOn": "damage",
+        "max": 1,
+        "usesPer": "encounter"
+      }
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

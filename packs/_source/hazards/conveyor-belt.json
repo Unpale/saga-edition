@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHz1877721b12",
+  "name": "Conveyor Belt",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature steps onto the belt, or starts its turn on it, and fails the Acrobatics check.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Flat-footed until the start of its next turn.",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "At the start of each of the creature's turns on the belt, unless it makes the check.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 20,
+        "requires": "",
+        "text": "As a free action, keeps its footing and is not affected.",
+        "ends": false
+      }
+    ],
+    "special": "Moving with the belt is at twice the normal rate, moving against it at half.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [
+      "flatFooted"
+    ],
+    "lasts": 1,
+    "modifiers": [],
+    "description": "<p>A moving belt that carries its riders along and unbalances them.</p>"
+  }
+}

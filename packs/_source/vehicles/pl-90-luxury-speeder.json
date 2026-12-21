@@ -1,0 +1,94 @@
+{
+  "_id": "sagaVb83a8e35d4f",
+  "name": "PL-90 Luxury Speeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 2,
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 70,
+      "max": 70,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "280 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 7,
+    "cargo": "30 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "48,000 (29,000 Used)",
+    "stations": [
+      {
+        "id": "739a3c35",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "PL-90 Luxury Speeder",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 28900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 2,
+        "reflex": 15,
+        "flatFooted": 11,
+        "fortitude": 17,
+        "threshold": 27,
+        "hp": 70,
+        "initiative": 8,
+        "perception": 6,
+        "pilot": 8,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 19,
+        "baseAttack": 2,
+        "weapons": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "sagaAbaff084436e",
+  "name": "Subterranean",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>May reroll a Perception check; the second result stands.</p>",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "formula": "",
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "kind": "reroll",
+        "keep": "second"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Devourer",
+        "Energy Spider",
+        "Greethka",
+        "Nadir Spider",
+        "Shyrack",
+        "Shyrack Swarm",
+        "Sith Wyrm",
+        "Terentatek"
+      ],
+      "plain": "Subterranean",
+      "covers": [
+        "Subterranean"
+      ]
+    }
+  }
+}

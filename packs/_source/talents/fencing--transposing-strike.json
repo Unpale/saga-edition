@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT41cf220497a",
+  "name": "Transposing Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fencing",
+    "prerequisites": [
+      "Noble Fencing Style"
+    ],
+    "requirements": "Base attack bonus +5",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Half damage, change places",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerSize": 1,
+        "cutTimes": 0.5,
+        "swaps": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you hit with a melee attack, you can deal half damage to swap places with the target, if it is no more than one size larger. This movement does not provoke attacks of opportunity.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5412000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

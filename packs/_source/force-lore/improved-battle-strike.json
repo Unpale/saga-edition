@@ -1,0 +1,52 @@
+{
+  "_id": "sagaL12ccbf5fdbf",
+  "name": "Improved Battle Strike",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Battle Strike",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Every attack of a full attack",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "setEndsOn": "attackAction"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use Battle Strike, its bonus to attack and damage applies to every attack you make in a full attack action.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 18000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,56 @@
+<li class="item-row draggable{{#if worn}} is-worn{{/if}}{{#if spent}} is-spent{{/if}}{{#if expanded}} is-open{{/if}}" data-item-id="{{id}}">
+  <div class="item-line">
+    {{#if carryOptions}}
+    <select class="carry{{#if away}} away{{/if}}" data-carry aria-label="{{localize 'SAGA.Item.Carry'}}" data-tooltip="{{localize 'SAGA.Item.Carry'}}">{{selectOptions carryOptions selected=carryValue}}</select>
+    {{/if}}
+    {{#if limit}}
+    <button type="button" class="spend use{{#if used}} is-used{{/if}}" data-action="toggleUsed" aria-pressed="{{used}}"
+            data-tooltip="{{localize (concat 'SAGA.Limit.' limit)}}">{{#if used}}{{localize "SAGA.Limit.used"}}{{else}}{{localize "SAGA.Suite.ready"}}{{#if usesLeft}} {{usesLeft}}{{/if}}{{/if}}</button>
+    {{/if}}
+    {{#if activatable}}
+    <button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleActive" aria-pressed="{{active}}"
+            data-tooltip="{{localize 'SAGA.Limit.switch'}}">{{#if active}}{{localize "SAGA.Limit.on"}}{{else}}{{localize "SAGA.Limit.off"}}{{/if}}</button>
+    {{/if}}
+    {{#if hazard}}
+    <button type="button" class="spend apply" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "SAGA.Hazard.use"}}</button>
+    {{/if}}
+    {{#unless power}}{{#each effects}}
+    <button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}">{{label}}{{#if action}} {{{sagaAction action}}}{{/if}}</button>
+    {{/each}}{{/unless}}
+    {{#if power}}
+    <button type="button" class="spend apply" data-action="usePower" data-tooltip="{{localize 'SAGA.ForcePower.useTip'}}" {{#if spent}}disabled{{/if}}>{{localize "SAGA.ForceLore.use"}}</button>
+    {{#if maintain}}<button type="button" class="spend apply" data-action="maintainPower" data-tooltip="{{localize 'SAGA.ForcePower.maintainTip'}}">{{localize "SAGA.ForcePower.maintainButton"}} {{{sagaAction maintain}}}</button>{{/if}}
+    {{/if}}
+    {{#if perform}}
+    <button type="button" class="spend apply" data-action="performRegimen" data-tooltip="{{localize 'SAGA.ForceLore.performTip'}}">{{localize "SAGA.ForceLore.perform"}}</button>
+    {{/if}}
+    {{#if secret}}
+    <button type="button" class="spend apply" data-action="useSecret" data-tooltip="{{localize 'SAGA.ForceLore.useTip'}}">{{localize "SAGA.ForceLore.use"}}</button>
+    {{/if}}
+    {{#if spendable}}
+    <button type="button" class="spend" data-action="toggleSpent" aria-pressed="{{spent}}"
+            data-tooltip="{{localize 'SAGA.Suite.toggle'}}">{{#if spent}}{{localize "SAGA.Suite.spent"}}{{else}}{{localize "SAGA.Suite.ready"}}{{/if}}</button>
+    {{/if}}
+    <img src="{{img}}" alt="">
+    <a class="item-name" data-action="toggleItem" data-tooltip="{{localize 'SAGA.Item.toggle'}}">{{name}}{{#if aka}} <small class="aka">{{aka}}</small>{{/if}}<i class="fa-solid fa-chevron-down" inert></i></a>
+    {{#if stack}}<span class="stack{{#if stack.none}} none{{/if}}" data-tooltip="{{localize 'SAGA.Stack.tip'}}"><a data-action="stackStep" data-by="-1"><i class="fa-solid fa-minus" inert></i></a><b>{{stack.count}}</b><a data-action="stackStep" data-by="1"><i class="fa-solid fa-plus" inert></i></a></span>{{/if}}
+    {{#if broken}}<span class="tag warn" data-tooltip="{{localize 'SAGA.Upgrade.brokenTip'}}">{{localize "SAGA.Item.Broken"}}</span>{{/if}}
+    <span class="tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</span>
+    {{#if modes}}{{{sagaModes modes true}}}{{/if}}
+    {{#if ammo}}<span class="saga-ammo mini{{#if ammo.empty}} empty{{else}}{{#if ammo.low}} low{{/if}}{{/if}}" data-tooltip="{{ammo.type}}: {{ammo.left}} / {{ammo.capacity}}. {{ammo.spareLabel}}">
+      <i class="fa-solid fa-car-battery" inert></i>{{#if ammo.counted}}<span class="bar"><i style="width:{{ammo.pct}}%"></i></span><span class="num">{{ammo.left}}</span>{{/if}}
+      <a data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Ammo.reloadTip'}}"><i class="fa-solid fa-rotate" inert></i></a></span>{{/if}}
+    {{#if action}}<span class="row-action">{{{sagaAction action actionTimes}}}</span>{{/if}}
+    {{#if classLevels}}<span class="stepper-value" data-tooltip="{{localize 'SAGA.Item.Levels'}}">{{levels}}</span>{{/if}}
+    <span class="item-controls">
+      {{#if workshop}}<a data-action="openWorkshop" data-tooltip="{{localize 'SAGA.Workshop.open'}}"><i class="fa-solid fa-wrench" inert></i></a>{{/if}}
+      <a data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen-to-square" inert></i></a>
+      <a data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </span>
+  </div>
+  {{!-- A power's results are many: they sit under its name, not in front of it. --}}
+  {{#if power}}{{#if effects.length}}<div class="power-effects">{{#each effects}}<button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}">{{label}}{{#if action}} {{{sagaAction action}}}{{/if}}</button>{{/each}}</div>{{/if}}{{/if}}
+  {{#if expanded}}
+  <div class="item-description">{{#if description}}{{{description}}}{{else}}<p class="empty">{{localize "SAGA.Item.noDescription"}}</p>{{/if}}</div>
+  {{/if}}
+</li>

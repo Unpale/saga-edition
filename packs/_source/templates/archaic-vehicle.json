@@ -1,0 +1,30 @@
+{
+  "_id": "sagaTpl0e5568fc0",
+  "_key": "!items!sagaTpl0e5568fc0",
+  "name": "Archaic Vehicle",
+  "type": "trait",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>A ship from a much earlier era: challenge level two-thirds. Against modern craft only: half its damage threshold against their weapons, a 50% chance its shields fail outright whenever their rating is exceeded, no critical hits on them, and −2 on its attacks against them.</p><p>It can be brought up to date with a week of work per cost modifier, a tenth of its cost, and a DC 25 Mechanics check each week.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "vehicle"
+      ],
+      "kind": "vehicle",
+      "summary": "CL ×2/3, weaker against modern craft",
+      "clPercent": 67,
+      "clRoundUp": true
+    },
+    "modifiers": [],
+    "rules": [
+      "archaic"
+    ],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

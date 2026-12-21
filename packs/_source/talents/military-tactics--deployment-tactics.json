@@ -1,0 +1,108 @@
+{
+  "_id": "sagaTcc6a4505d52",
+  "name": "Deployment Tactics",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "knowledge-deployment-tactics"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check. You and allies gain +1 on attacks against flanked opponents or +1 Reflex Defense against attacks of opportunity until your next turn. +2 if you have Born Leader or Battle Analysis.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "Flank attack",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "type": "competence",
+            "condition": "against flanked opponents (+2 if {source} has Born Leader or Battle Analysis)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Dodge",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 1,
+            "type": "dodge",
+            "condition": "against attacks of opportunity (+2 if {source} has Born Leader or Battle Analysis)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1,
+    "grantsUses": [
+      "knowledge-deployment-tactics"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1165000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

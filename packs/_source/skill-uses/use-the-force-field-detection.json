@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK13c8a362245",
+  "name": "Field Detection",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-field-detection",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "You detect energy fields and electronic devices within 12 squares. When damaging a shielded creature or vehicle, its shield rating is 5 lower against your attacks until the end of your turn.",
+    "failure": "You detect nothing.",
+    "tiers": [],
+    "description": "<p>You detect energy fields and electronic devices within 12 squares. When damaging a shielded creature or vehicle, its shield rating is 5 lower against your attacks until the end of your turn. You detect nothing.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "sagaT2f6750a116e",
+  "name": "Power of the Dark Side",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side",
+    "prerequisites": [],
+    "requirements": "Dark Side Score 1 or higher",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 1,
+        "type": "",
+        "condition": "with a Force Point on this attack: one more die, the best kept",
+        "group": "",
+        "useSkill": "",
+        "kind": "forceDie",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "darkSide": 1
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point on an attack roll, you may roll one extra die and take the best. Doing so raises your Dark Side Score by 1.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1096000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

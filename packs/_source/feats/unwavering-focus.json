@@ -1,0 +1,62 @@
+{
+  "_id": "sagaF2031075f431",
+  "name": "Unwavering Focus",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Zabrak",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 2,
+        "condition": "a mind-affecting check against you takes -2",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "versusKinds": [
+          "mindAffecting"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a reaction when a mind-affecting effect makes a skill check against your Will Defense, that check takes -2.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "reaction",
+    "actionTimes": 1,
+    "answers": [
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 212000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

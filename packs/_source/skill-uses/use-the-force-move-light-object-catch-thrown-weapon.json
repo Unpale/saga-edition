@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKe299441b3b8",
+  "name": "Move Light Object: Catch Thrown Weapon",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-move-light-object-catch-thrown-weapon",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "readied action",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat; thrown object of 5 kg or less landing within your reach",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "The attack roll of the thrown weapon",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You catch the object and may immediately move it up to 6 squares away from you; an explosive detonates at the end of that movement.",
+    "failure": "The attack is resolved as normal.",
+    "tiers": [],
+    "description": "<p>Catch a thrown weapon of up to 5 kg, such as a grenade, that lands within your reach. You must have readied an action on your turn, before the object is thrown. The DC equals the attack roll of the thrown weapon. A caught explosive goes off at the end of its movement, and the caught object can be used as a projectile as normal.</p>",
+    "common": true,
+    "granted": false,
+    "shortcut": "combat",
+    "dcFrom": "attack"
+  }
+}

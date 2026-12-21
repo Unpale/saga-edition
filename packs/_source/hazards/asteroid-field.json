@@ -1,0 +1,54 @@
+{
+  "_id": "sagaHz19cc351fab",
+  "name": "Asteroid Field",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 10,
+    "keywords": [
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A starship starts its turn in the field.",
+    "attack": 12,
+    "defense": "reflex",
+    "damage": "(4d6) * 2",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of the starship's turn while it stays in the field.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 19,
+        "requires": "",
+        "text": "Sees incoming asteroids.",
+        "ends": false
+      },
+      {
+        "skill": "pilot",
+        "dc": 28,
+        "requires": "",
+        "text": "Dodges asteroids for 1 round; +5 circumstance bonus to the ship's Reflex Defense against the hazard.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>Drifting rocks that batter starships moving through them.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

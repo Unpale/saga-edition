@@ -1,0 +1,29 @@
+{
+  "_id": "sagaAb135256aab7",
+  "name": "Prehensile Tongue",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Its Prehensile Tongue reaches 2 squares. A creature it hits is grabbed and must win an opposed Grapple check or be pulled to the nearest open square next to it.</p>",
+    "defense": "",
+    "onDamage": [
+      "Prehensile Tongue"
+    ],
+    "statuses": [],
+    "effect": "Opposed Grapple check: if it loses, it is pulled to the nearest open square next to the creature.",
+    "trigger": "Its Prehensile Tongue hits.",
+    "grabs": "grab"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Dark Lizard",
+        "Dark Lizard Alpha"
+      ],
+      "plain": "Prehensile Tongue",
+      "covers": [
+        "Prehensile Tongue"
+      ]
+    }
+  }
+}

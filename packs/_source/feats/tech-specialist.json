@@ -1,0 +1,62 @@
+{
+  "_id": "sagaF594d88aaa57",
+  "name": "Tech Specialist",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Mechanics",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "take10",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "mechanics-tech-specialist"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [
+      "techSpecialist"
+    ],
+    "description": "<p>Give a device, armor, weapon, droid or vehicle one special trait. Pay one-tenth of its cost or 1,000 credits, whichever is more; it takes 1 day per 1,000 credits, then a DC 20 Mechanics check with no taking 10 or 20. Failure loses the credits. Trained helpers cut the time and can aid.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "mechanics-tech-specialist"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 269000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

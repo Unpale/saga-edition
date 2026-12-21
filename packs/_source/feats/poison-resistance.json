@@ -1,0 +1,56 @@
+{
+  "_id": "sagaF633bafd28d8",
+  "name": "Poison Resistance",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Constitution 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 5,
+        "keep": "second",
+        "max": 1,
+        "condition": "against poison",
+        "versusKinds": [
+          "poison"
+        ]
+      },
+      {
+        "target": "taken.half",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "againstTags": [
+          "poison"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Gain +5 to Fortitude Defense against poison attacks; if the poison still succeeds, you take only half damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 321000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

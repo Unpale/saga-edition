@@ -1,0 +1,44 @@
+{
+  "_id": "sagaL313fd25845f",
+  "name": "Improved Cryokinesis",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Cryokinesis",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "An occupied vehicle moves a step down",
+        "onlyKind": "vehicle",
+        "steps": -1,
+        "atResult": 20,
+        "alsoVersus": "fortitude"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Cryokinesis can be used on occupied vehicles in range. The vehicle moves down the condition track only if your Use the Force check also exceeds its Fortitude Defense.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 52000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

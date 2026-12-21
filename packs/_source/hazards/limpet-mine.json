@@ -1,0 +1,57 @@
+{
+  "_id": "sagaHzd476efe4b8",
+  "name": "Limpet Mine",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "One round after the mine is activated; attacks every creature, droid, vehicle and object in a 1-square burst.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "6d6",
+    "damageType": "energy",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Goes off once.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": true,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 25,
+        "requires": "",
+        "text": "Notices the mine where it is well concealed.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 15,
+        "requires": "Security kit",
+        "text": "Disarms the mine (or the higher DC its setter chose for a detonator); failing by 5 or more sets it off.",
+        "ends": false
+      }
+    ],
+    "special": "Only the object or vehicle it is attached to loses its damage reduction; anyone else in the burst keeps theirs.",
+    "description": "<p>A hidden explosive that attacks whoever is near when it goes off.</p>",
+    "kinds": [],
+    "grade": null,
+    "area": "burst",
+    "areaRadius": 1,
+    "explosive": "mine"
+  }
+}

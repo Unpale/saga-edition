@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT1cf4951ea82",
+  "name": "Sense Deception",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Investigator",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Use the Force in place of Will Defense",
+        "trigger": "beaten",
+        "triggerTags": [
+          "deception",
+          "persuasion"
+        ],
+        "triggerVersus": "will",
+        "checkSkill": "useTheForce",
+        "checkDc": "@total + 1",
+        "negates": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When someone makes a Deception or Persuasion check against your Will Defense, make a Use the Force check and use it in place of your Will Defense if higher.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-sense-deception"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5285000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

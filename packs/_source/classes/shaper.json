@@ -1,0 +1,86 @@
+{
+  "_id": "sagaPfa191be41db",
+  "name": "Shaper",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 0,
+    "fortitude": 2,
+    "will": 4,
+    "forcePoints": 0,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Advanced Medicine",
+      "Implant",
+      "Shaper"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "knowledgeLifeSciences",
+      "treatInjury"
+    ],
+    "needFeats": [
+      "Biotech Specialist"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "Yuuzhan Vong",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Shaper Lore",
+        "text": "You gain a bonus equal to half your class level, rounded down, on all Knowledge (Life Sciences) and Treat Injury checks that concern biotech, whatever its size or complexity."
+      },
+      {
+        "level": 6,
+        "name": "Shaper Hand",
+        "text": "You are expected to replace at least one hand with a Shaper Hand, a bioengineered appendage fitted with shaping tools. A Shaper Hand replaces the need for a biotech tool kit. Declining it draws suspicion from other Yuuzhan Vong."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Shaper Lore: checks concerning biotech",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Shaper Lore: checks concerning biotech",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>A Yuuzhan Vong biotech expert who builds, alters and repairs living technology with growing skill, and never gains Force Points.</p>"
+  }
+}

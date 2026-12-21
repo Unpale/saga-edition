@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAb33ccd96b93",
+  "name": "Fast Healing 10",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Regains 10 hit points at the end of each of its turns, up to its maximum, for as long as it lives.</p>",
+    "fastHealing": 10
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Tyrant Rancor"
+      ],
+      "plain": "Fast Healing 10",
+      "covers": [
+        "Fast Healing"
+      ]
+    }
+  }
+}

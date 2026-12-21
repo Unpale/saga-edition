@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHzcfd9d42090",
+  "name": "Sandstone Pillars",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A creature starts its turn on a pillar.",
+    "attack": 8,
+    "defense": "reflex",
+    "damage": "2d12",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Each time the target reaches a new pillar.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 27,
+        "requires": "",
+        "text": "Keeps balance between pillars; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "jump",
+        "dc": 27,
+        "requires": "",
+        "text": "Lands in the middle of the next pillar; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 22,
+        "requires": "",
+        "text": "Spots a weak pillar and avoids it; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "A path across a gap is made of 1d4+2 pillars.",
+    "description": "<p>Worn stone columns that sway and crumble under someone crossing them.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

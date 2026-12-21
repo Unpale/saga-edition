@@ -1,0 +1,26 @@
+{
+  "_id": "sagaTpl9f6ba995d",
+  "_key": "!items!sagaTpl9f6ba995d",
+  "name": "Made by MerenData",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Intimidating: it adds its Wisdom bonus to Persuasion checks to intimidate, and its Charisma bonus as well against droids.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Intimidating: it adds its Wisdom bonus to Persuasion checks to intimidate, and i"
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,24 @@
+{
+  "_id": "sagaAb7c92cccb82",
+  "name": "Tibanna Pouch",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When it is killed, it leaves a 2x2-square area of Tibanna gas. Each time a creature enters the area, the gas attacks its Fortitude Defense (+10).</p>",
+    "attack": 10,
+    "defense": "fortitude",
+    "trigger": "A creature enters the gas area left where it was killed.",
+    "recurrence": "Each time a creature enters the area."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Tibanna Mynock"
+      ],
+      "plain": "Tibanna Pouch",
+      "covers": [
+        "Tibanna Pouch"
+      ]
+    }
+  }
+}

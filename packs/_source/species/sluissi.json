@@ -1,0 +1,143 @@
+{
+  "_id": "sagaS2867e79638a",
+  "name": "Sluissi",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": -2,
+      "con": 0,
+      "int": 2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Tech Specialist",
+        "skill": "mechanics"
+      }
+    ],
+    "languages": "Basic, Sluiussese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 10,
+        "condition": "when taking twice the normal time",
+        "group": "",
+        "useSkill": "",
+        "type": "circumstance",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.jump",
+        "value": 0,
+        "condition": "Serpentine: always counts as having a running start",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "High Jump",
+          "Long Jump"
+        ]
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 5,
+        "condition": "a Grapple check to resist the Trip feat",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "grapple"
+        ],
+        "action": "",
+        "whenAny": [],
+        "stateAny": [],
+        "weaponNames": [],
+        "perAlly": "",
+        "unless": [],
+        "state": [],
+        "confirm": true,
+        "rider": false,
+        "dice": 0,
+        "within": 0,
+        "extraDamage": "",
+        "ability": "",
+        "abilityBelow": 0,
+        "abilityAtLeast": 0,
+        "forItem": "",
+        "allyMin": 0,
+        "allyWithin": 0,
+        "marked": false
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sluiussese.</p><p>Careful Worker: +10 circumstance bonus on a Mechanics check when taking twice the normal time. Conditional Bonus Feat: Tech Specialist if trained in Mechanics. Serpentine: always counts as having a running start for Jump checks, and gains a +5 stability bonus on Grapple checks against the Trip feat.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Sluiussese"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 192000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

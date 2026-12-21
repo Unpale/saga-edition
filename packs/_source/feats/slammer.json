@@ -1,0 +1,70 @@
+{
+  "_id": "sagaF079e204887e",
+  "name": "Slammer",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Droid, Small or larger, 2 or more appendages, Strength 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "standard action, double Strength bonus to damage; with Crush one more die; damage past the threshold leaves a persistent condition (8 hours of rest or a DC 20 Treat Injury check)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "unarmed"
+        ],
+        "action": "standard",
+        "state": [],
+        "confirm": true,
+        "dice": 0
+      },
+      {
+        "target": "damage.melee",
+        "formula": "max(0, @abilities.str.mod)",
+        "rider": true,
+        "when": [
+          "unarmed"
+        ],
+        "condition": "Strength bonus doubled"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a melee attack slamming two appendages together; on a hit deal unarmed damage with double your Strength bonus. If it exceeds the damage threshold, the target gains a persistent condition removed only by 8 hours of rest or a DC 20 Treat Injury check. With Crush, +1 die.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 383000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

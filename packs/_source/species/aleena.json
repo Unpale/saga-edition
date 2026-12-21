@@ -1,0 +1,133 @@
+{
+  "_id": "sagaSaec184a0c03",
+  "name": "Aleena",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 2,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "small",
+    "speed": 4,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Aleena, Basic",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.acrobatics",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Energy Surge",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Lasts Con modifier rounds (min 1); base speed 8. When it ends, -1 persistent step until 10 minutes of rest.",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.acrobatics",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.initiative",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.pilot",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.ride",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.stealth",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Aleena, Basic.</p><p>Energy Surge: once per encounter as a Swift Action, gains +2 on Dexterity-based skill checks and base speed 8 for rounds equal to its Constitution modifier (minimum 1); afterward moves -1 persistent step until it rests 10 minutes. Heightened Agility: may reroll Acrobatics checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Aleena",
+      "Basic"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 211000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

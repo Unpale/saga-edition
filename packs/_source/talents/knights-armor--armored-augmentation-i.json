@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT72d9fafcb25",
+  "name": "Armored Augmentation I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Armor",
+    "prerequisites": [],
+    "requirements": "Armor Proficiency with your armor",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "action": "swift",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "threshold",
+            "formula": "@armor.reflex",
+            "keep": "second",
+            "max": 1
+          }
+        ],
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a swift action, spend a Force Point to add your armor's Reflex Defense bonus to your damage threshold until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5537000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

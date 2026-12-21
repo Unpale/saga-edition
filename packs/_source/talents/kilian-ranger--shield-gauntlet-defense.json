@@ -1,0 +1,66 @@
+{
+  "_id": "sagaTdfd0480cf2b",
+  "name": "Shield Gauntlet Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Kilian Ranger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "defense.reflex",
+        "value": 2,
+        "condition": "once per turn, active shield gauntlet, aware and not flat-footed",
+        "group": "",
+        "useSkill": "",
+        "type": "deflection",
+        "when": [
+          "ranged"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a reaction, gain +2 Reflex Defense against one ranged attack. Requires an active shield gauntlet, awareness of the attack, and not being flat-footed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "answers": [
+      "ranged"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5693000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

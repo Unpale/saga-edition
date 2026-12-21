@@ -1,0 +1,90 @@
+{
+  "_id": "sagaS8eac2f2de50",
+  "name": "Tof",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 2,
+      "dex": -2,
+      "con": 0,
+      "int": 0,
+      "wis": -2,
+      "cha": 2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "large",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Mighty Swing",
+        "skill": "",
+        "needsFeat": "",
+        "ability": "str",
+        "atLeast": 13
+      }
+    ],
+    "languages": "Tof",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 5,
+        "condition": "against fear effects and Intimidate",
+        "group": "",
+        "useSkill": "",
+        "type": "species",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "versusKinds": [
+          "persuasion",
+          "fear"
+        ]
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Cha, -2 Dex, -2 Wis. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Tof.</p><p>Bonus Feat: Rapid Shot or Rapid Strike (its choice) at 1st level. Conditional Bonus Feat: Mighty Swing at 1st level if it meets the prerequisite (Strength 13). Fearless: +5 species bonus to Will Defense against fear effects and against Intimidate.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Tof"
+    ],
+    "featChoices": [
+      "Rapid Shot | Rapid Strike"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 196000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

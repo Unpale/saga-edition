@@ -1,0 +1,87 @@
+{
+  "_id": "sagaTe4c65ab65c3",
+  "name": "Insight of the Force",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Archivist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeBureaucracy",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      },
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      },
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      },
+      {
+        "target": "skill.knowledgePhysicalSciences",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      },
+      {
+        "target": "skill.knowledgeSocialSciences",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "onlyUntrained": true
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>For any Knowledge skill you are not trained in, you may roll Use the Force instead and count as trained. Knowledge rerolls you are entitled to apply to that Use the Force check.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5033000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

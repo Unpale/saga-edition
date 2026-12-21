@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE69067e86802",
+  "name": "Targeting Beacon",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Communications",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 300,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Targeting Beacon: DC 10 to change its light frequency",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Marker that attaches magnetically or spikes into the ground and pulses visible, infrared or ultraviolet light, tunable so only allies who know the setting notice it. Changing the frequency takes a DC 10 Mechanics check. The visible pulse can be seen up to 2 km away in clear weather with line of sight.</p><p><em>Data types N/A.</em></p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

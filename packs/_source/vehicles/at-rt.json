@@ -1,0 +1,131 @@
+{
+  "_id": "sagaVb02193ea2e8",
+  "name": "AT-RT",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "large",
+    "scale": "character",
+    "cl": 5,
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 60,
+      "max": 60,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "70 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "20 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "40,000 (24,000 Used)",
+    "stations": [
+      {
+        "id": "34d71205",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Its crew have a +2 cover bonus.</p><p>Cover not given (left at the default).</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "AT-RT",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "cdb0d072b65b10c8",
+      "name": "Repeating Blaster Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "34d71205",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 2400,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 4600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 5,
+        "reflex": 16,
+        "flatFooted": 13,
+        "fortitude": 16,
+        "threshold": 21,
+        "hp": 60,
+        "initiative": 8,
+        "perception": 6,
+        "pilot": 8,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 13,
+        "baseAttack": 2,
+        "weapons": {
+          "Repeating Blaster Cannon": {
+            "attack": 5,
+            "damage": "3d10x2"
+          }
+        }
+      }
+    }
+  }
+}

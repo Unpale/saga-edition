@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT894feee94c7",
+  "name": "Keep Together",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Espionage",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "End next to an ally",
+        "trigger": "attacked",
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When a melee or ranged attack hits or misses you, move up to your speed as a reaction without provoking, ending adjacent to an ally.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5715000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

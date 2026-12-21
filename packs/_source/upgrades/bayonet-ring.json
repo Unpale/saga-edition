@@ -1,0 +1,88 @@
+{
+  "_id": "sagaU2aec6920597",
+  "name": "Bayonet Ring",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 0,
+    "cost": 0,
+    "costText": "",
+    "availability": "Common",
+    "only": "Melee weapons of Small size or smaller",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.melee",
+        "value": 0,
+        "condition": "Bayonet ring: mounting it on its ranged weapon or taking it off is a move action; mounted, it counts as a bayonet",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Lets the melee weapon be mounted on one type of Medium ranged weapon chosen at installation (not one that needs a bipod or mount). While mounted the combined weapon is Large and two-handed, the melee weapon's damage dice go up one step and it counts as a bayonet; damage type and weapon group do not change. Mounting or removing it is a move action, and both weapons can be used apart.</p>",
+    "prefix": "Bayoneted",
+    "costShare": 100,
+    "onlyTypes": [],
+    "onlyWay": "melee",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "small",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "damage",
+        "how": "stepUp",
+        "value": "",
+        "on": "",
+        "cap": 0,
+        "form": "Mounted"
+      },
+      {
+        "field": "size",
+        "how": "set",
+        "value": "large",
+        "on": "",
+        "cap": 0,
+        "form": "Mounted"
+      }
+    ],
+    "formAction": "move",
+    "mounts": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

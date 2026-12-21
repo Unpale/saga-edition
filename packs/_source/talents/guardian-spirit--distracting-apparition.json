@@ -1,0 +1,71 @@
+{
+  "_id": "sagaTedfaa7ceaab",
+  "name": "Distracting Apparition",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Guardian Spirit",
+    "prerequisites": [
+      "Manifest Guardian Spirit"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Within 3 squares of {source}'s Guardian Spirit.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "against {source}",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Enemies within 3 squares of your manifested Guardian Spirit take -2 Will Defense and -2 on attack rolls against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5318000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,69 @@
+{
+  "_id": "sagaK807e0db81d9",
+  "name": "Jury-Rig",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-jury-rig",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Using a Tool Kit (equipment bonus)",
+        "value": 5,
+        "to": "check",
+        "auto": "hasItem:Tool Kit"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "Usually allowed.",
+    "success": "The device moves +2 steps on the Condition Track and gains 1d8 hit points until the end of the scene or encounter.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Make temporary repairs to a Disabled mechanical or electronic device. It moves +2 steps on the Condition Track and gains 1d8 hit points, but at the end of the scene or encounter it moves -5 steps and is Disabled again.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Jury-rigged",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 2,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "1d8",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "stepsAfter": -5
+      }
+    ]
+  }
+}

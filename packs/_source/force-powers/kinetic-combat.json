@@ -1,0 +1,75 @@
+{
+  "_id": "sagaP84bc131133d",
+  "name": "Kinetic Combat",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "telekinetic"
+    ],
+    "form": "",
+    "target": "One one-handed melee weapon you have drawn",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Move the weapon up to 12 squares away and make one attack with it: base attack bonus + Charisma modifier; normal melee damage with Charisma modifier in place of Strength.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Spend a Force Point for +1 on attack rolls with the weapon while this power wields it. Maintain as a swift action each round; as a standard action each round you may move the weapon up to 6 squares and make one attack against a target adjacent to it. The power ends if the weapon is more than 12 squares from you. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: +1 attack with the weapon",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Force Point spent on Kinetic Combat: +1 on attack rolls with the weapon it wields.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 1,
+            "condition": "with the weapon wielded by Kinetic Combat",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "cost": "forcePoint"
+      }
+    ],
+    "description": "<p>Send a one-handed melee weapon you hold to fight on its own. It still counts as held by you. Its attacks use your base attack bonus plus Charisma modifier, and deal normal melee damage with half your heroic level, using Charisma in place of Strength. Talents and feats that improve weapon use do not apply. It threatens the squares adjacent to it and its attacks of opportunity count as yours.</p>",
+    "maintain": "swift",
+    "maintainHurt": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 22000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

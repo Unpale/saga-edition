@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTpl1f0a83a44",
+  "_key": "!items!sagaTpl1f0a83a44",
+  "name": "Chrysalis Beast",
+  "type": "trait",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>A beast remade by Sith alchemy: challenge level +2, one size larger (already Colossal: Strength and Constitution +8 instead, and damage threshold +50), hit points +25%, damage reduction +4 or 10 whichever is higher, every speed +2, reach +1, an extra die on each natural weapon, and a terrifying presence.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [
+        "abilities:Terrifying Presence"
+      ],
+      "fits": [
+        "beast"
+      ],
+      "kind": "creature",
+      "rename": "Chrysalis {name}",
+      "summary": "CL +2, larger, tougher, vicious, terrifying",
+      "clPlus": 2,
+      "sizeStep": 1,
+      "topStr": 8,
+      "topCon": 8,
+      "hpPercent": 25,
+      "drPlus": 4,
+      "drAtLeast": 10,
+      "speedPlus": 2,
+      "naturalDice": 1
+    },
+    "modifiers": [
+      {
+        "target": "reach",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

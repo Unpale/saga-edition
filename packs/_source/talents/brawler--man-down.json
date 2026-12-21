@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT610e01dc5bd",
+  "name": "Man Down",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brawler",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "an ally within 6 squares dropped to 0 hit points",
+        "action": "reaction",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an ally within 6 squares drops to 0 hit points, you may move up to your speed toward it as a reaction without provoking attacks of opportunity.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "answers": [
+      "allyDrop"
+    ],
+    "answersWithin": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5778000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

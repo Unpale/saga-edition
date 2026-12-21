@@ -1,0 +1,42 @@
+{
+  "_id": "sagaK48b11837b20",
+  "name": "Nimble Charge",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-nimble-charge",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "part of a charge",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Charge through low objects and difficult terrain",
+        "dc": 25
+      },
+      {
+        "label": "Combined with Cross Difficult Terrain",
+        "dc": 35
+      }
+    ],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "You cannot attack at the end of your movement.",
+    "tiers": [],
+    "description": "<p>Charge through low objects and difficult terrain. It can be combined with Cross Difficult Terrain at a higher DC.</p>",
+    "common": false,
+    "shortcut": "combat"
+  }
+}

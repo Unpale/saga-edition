@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK3df1f4ab3ef",
+  "name": "Issue Routine Command",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-issue-routine-command",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Computer must be Friendly or Helpful toward you",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Use Computer of the competing character",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Your command takes effect.",
+    "failure": "The opposing character's command takes effect.",
+    "tiers": [],
+    "description": "<p>Give a routine command to a Friendly or Helpful computer: switch it on or off, view or edit files, print a document, open or close doors it controls and the like. Normally no check is needed. If another character gives a contradictory command, the computer obeys whoever it has the better attitude toward; if the attitude is the same toward both, make an opposed Use Computer check against the competing character.</p>",
+    "common": true,
+    "opposedSkill": "useComputer",
+    "opposedUse": "use-computer-issue-routine-command"
+  }
+}

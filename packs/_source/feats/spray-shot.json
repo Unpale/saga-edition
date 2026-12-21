@@ -1,0 +1,49 @@
+{
+  "_id": "sagaFbcc92b5b6b2",
+  "name": "Spray Shot",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "shape": "single",
+        "when": [
+          "autofire"
+        ],
+        "confirm": true,
+        "condition": "one square"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With a weapon set on autofire, you can reduce the autofire area to 1 square.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 423000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

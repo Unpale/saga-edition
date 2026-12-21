@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTaabd2df9ba3",
+  "name": "Summon Aid",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Anticipation",
+    "prerequisites": [
+      "Get Down"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "An ally charges",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "reaction",
+        "trigger": "foeMoves",
+        "triggerNear": 1,
+        "uses": "1",
+        "usesPer": "round",
+        "grantTo": "ally",
+        "grants": "meleeAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per round, as a reaction when an enemy moves adjacent to you, one ally in sight can immediately Charge it under normal Charge rules.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5963000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

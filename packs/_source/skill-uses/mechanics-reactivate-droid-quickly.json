@@ -1,0 +1,67 @@
+{
+  "_id": "sagaReactDroid02",
+  "name": "Reactivate a Destroyed Droid Quickly",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-reactivate-droid-quickly",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 30,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "As Reactivate a Destroyed Droid, in a full-round action.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>As Reactivate a Destroyed Droid, done as a full-round action at a harder DC.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Reactivated",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Reactivated: still at 0 hit points. It cannot move or attack, and can make only skill checks based on Intelligence, Wisdom or Charisma, until it is repaired.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "onlyKind": "droid",
+        "clearsPersistent": true,
+        "removes": [
+          "dead"
+        ]
+      }
+    ],
+    "bringsQuirk": false,
+    "onlyWithRule": "droidReactivation"
+  }
+}

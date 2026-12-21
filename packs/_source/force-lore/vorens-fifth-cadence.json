@@ -1,0 +1,115 @@
+{
+  "_id": "sagaL89eca341ee7",
+  "name": "Vo'ren's Fifth Cadence",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "3 hours",
+    "needs": "A lightsaber",
+    "tiers": [
+      {
+        "dc": 31,
+        "text": "+1 Force bonus on Use the Force checks made for the Move Light Object application."
+      },
+      {
+        "dc": 37,
+        "text": "+2 Force bonus on Use the Force checks made for the Move Light Object application."
+      },
+      {
+        "dc": 43,
+        "text": "+2 Force bonus on Use the Force checks made for the Move Light Object application. Add the Kinetic Combat Force power to your suite. You may spend a Force Point to reroll a Use the Force check made to activate a [Telekinetic] power, keeping the better result."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 31,
+        "onlyFor": [
+          "Move Light Object"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 37,
+        "onlyFor": [
+          "Move Light Object"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 43,
+        "onlyFor": [
+          "Move Light Object"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "formula": "",
+        "type": "force",
+        "condition": "a Force Point: reroll a [Telekinetic] power's check, keeping the better",
+        "group": "",
+        "useSkill": "",
+        "atResult": 43,
+        "kind": "reroll",
+        "keep": "better",
+        "costsForce": true,
+        "onlyFor": [
+          "telekinetic"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Kinetic Combat",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 43,
+        "addsPower": "Kinetic Combat"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The final cadence, performed by wielding the lightsaber telekinetically without touching it. Make a Use the Force check with a penalty equal to your Dark Side Score; the result sets the benefit.</p>",
+    "darkSidePenalty": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 84000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

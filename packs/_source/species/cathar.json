@@ -1,0 +1,103 @@
+{
+  "_id": "sagaScb1212486d7",
+  "name": "Cathar",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 2,
+      "con": 0,
+      "int": -2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [
+      "climb",
+      "stealth"
+    ],
+    "size": "medium",
+    "speed": 8,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Catharese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "natural weapon: you count as armed",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "natural"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0,
+        "weaponNames": []
+      }
+    ],
+    "effects": [
+      {
+        "label": "Reactive Claw",
+        "action": "swift",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerWhen": [
+          "melee"
+        ],
+        "needsState": "handFree",
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "encounter",
+        "text": "One claw attack against the creature just damaged in melee."
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 8 squares. <strong>Languages:</strong> Basic, Catharese.</p><p>Bonus Class Skills: Climb and Stealth are always class skills. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Reactive Claw: once per encounter, after damaging a foe with a melee attack, may make one claw attack against it as a Swift Action (needs a free hand).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "naturalWeapons": [
+      "Claws"
+    ],
+    "knows": [
+      "Basic",
+      "Catharese"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

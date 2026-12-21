@@ -1,0 +1,71 @@
+{
+  "_id": "sagaTbcac1e89f9c",
+  "name": "Reactive Stealth",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Espionage",
+    "prerequisites": [],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "after the move: hide as a reaction, if still covered or concealed",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "reaction",
+        "skillUse": "stealth-sneak"
+      }
+    ],
+    "effects": [
+      {
+        "label": "If you have cover or concealment from the attacker",
+        "trigger": "missed",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When a ranged attack misses you and you have cover or concealment from the attacker, move up to half speed as a reaction and make a Stealth check to hide, if still covered or concealed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5717000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

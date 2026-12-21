@@ -1,0 +1,60 @@
+{
+  "_id": "sagaFbd422a09012",
+  "name": "Sniper Shot",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "+2 on ranged attacks and -5 to Reflex Defense until the start of your next turn (not with vehicle or heavy weapons).",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 2,
+            "state": [
+              "holdingRanged"
+            ],
+            "unless": [
+              "vehicleWeapon"
+            ]
+          },
+          {
+            "target": "defense.reflex",
+            "value": -5
+          }
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While wielding only proficient ranged weapons, gain +2 on ranged attacks and take -5 to Reflex Defense until the start of your next turn. Not with vehicle weapons or heavy weapons.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "offerOnAttack": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 326000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

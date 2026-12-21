@@ -1,0 +1,72 @@
+{
+  "_id": "sagaL267ffffa1e2",
+  "name": "Holocron Loremaster",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "forcePowers",
+        "value": 0,
+        "condition": "Holocron Loremaster: may hold one borrowed, non-regainable use of an ally's Force power",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Gain one use of an ally's power",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "needs": [],
+        "lendsPower": "fromAlly"
+      },
+      {
+        "label": "Gain one use of an ally's power, kept for the encounter",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "cost": "forcePoint",
+        "alsoDestiny": true,
+        "lendsPower": "fromAlly",
+        "lendKeeps": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you activate a Force power, spend a Force Point to add to your suite one use of any Force power known by an ally within 12 squares, even one you do not know. It cannot be regained once used and is lost if unused by the end of your next turn; spend a Destiny Point to keep it until the end of the encounter. You can also add your knowledge to a holocron you own and create a gatekeeper in your image.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 71000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

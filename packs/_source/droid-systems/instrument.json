@@ -1,0 +1,64 @@
+{
+  "_id": "sagaRa9b3d7258f5",
+  "name": "Instrument",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "appendage",
+    "quantity": 1,
+    "cost": 5,
+    "costFactor": true,
+    "costText": "",
+    "weight": 1,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "instrument",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ability.str",
+        "value": 0,
+        "condition": "Instrument: carrying capacity with a clamping instrument uses one-quarter of the Strength score",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>An appendage built for one specific task; outside that task it can only push objects. An instrument that clamps can hold things, but the droid's carrying capacity with it is figured as if its Strength were a quarter of its real score.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 830000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

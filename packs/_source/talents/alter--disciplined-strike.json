@@ -1,0 +1,42 @@
+{
+  "_id": "sagaT664b5d53a88",
+  "name": "Disciplined Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "power.spares",
+        "formula": "max(1, @abilities.wis.mod)",
+        "keep": "second",
+        "max": 1
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you use a Force power with an area effect, exclude a number of targets equal to your Wisdom modifier, minimum 1.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1089000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

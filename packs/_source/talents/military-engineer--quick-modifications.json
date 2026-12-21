@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT67e2f34fe66",
+  "name": "Quick Modifications",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Engineer",
+    "prerequisites": [
+      "Repairs on the Fly"
+    ],
+    "requirements": "Tech Specialist",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "modifiesBuilt"
+    ],
+    "description": "<p>When you make a field-created weapon, apply one Tech Specialist weapon modification to it at creation.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5054000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

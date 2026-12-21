@@ -1,0 +1,48 @@
+{
+  "_id": "sagaMvf464488486",
+  "name": "Corellian Slip",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "One enemy starfighter or airspeeder within twice your vehicle's speed.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Move up to twice your speed in a straight line through the target's square and make one free attack on entering it. If that attack destroys the target, no collision occurs."
+      },
+      {
+        "dc": 20,
+        "text": "Move up to twice your speed in a straight line through the target's square and make one free attack on entering it, with +1 on the attack roll. If that attack destroys the target, no collision occurs.",
+        "attack": 1
+      },
+      {
+        "dc": 25,
+        "text": "Move up to twice your speed in a straight line through the target's square and make one free attack on entering it, with +1 on the attack roll and +1 die of damage. If that attack destroys the target, no collision occurs.",
+        "attack": 1,
+        "dice": 1
+      },
+      {
+        "dc": 30,
+        "text": "Move up to twice your speed in a straight line through the target's square and make one free attack on entering it, with +2 on the attack roll and +1 die of damage. If that attack destroys the target, no collision occurs.",
+        "attack": 2,
+        "dice": 1
+      },
+      {
+        "dc": 35,
+        "text": "Move up to twice your speed in a straight line through the target's square and make one free attack on entering it, with +2 on the attack roll and +2 dice of damage. If that attack destroys the target, no collision occurs.",
+        "attack": 2,
+        "dice": 2
+      }
+    ],
+    "special": "If anything stops you before you enter the target's square (such as a dogfight), the maneuver fails. If the check fails, you still move through the target's square and collide; you get no attack and cannot try to avoid the collision, though the target can.",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You fly straight at an enemy fighter and attack it as you pass through its square, avoiding a collision if you destroy it.</p>",
+    "does": "attack"
+  }
+}

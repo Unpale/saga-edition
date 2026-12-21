@@ -1,0 +1,114 @@
+{
+  "_id": "sagaT72f74111ac3",
+  "name": "Shadow Striker",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Camouflage",
+    "prerequisites": [
+      "Hidden Movement",
+      "Improved Stealth"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 2,
+        "condition": "Unexpected Attack (+5 instead with total concealment)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "concealedFromTarget"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": true,
+        "dice": 0,
+        "allyMin": 0,
+        "allyWithin": 0,
+        "whenAny": [],
+        "stateAny": [],
+        "weaponNames": [],
+        "perAlly": "",
+        "unless": [],
+        "rider": false,
+        "within": 0,
+        "extraDamage": "",
+        "ability": "",
+        "abilityBelow": 0,
+        "abilityAtLeast": 0,
+        "forItem": "",
+        "marked": false
+      }
+    ],
+    "effects": [
+      {
+        "label": "Blinding Strike",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Total concealment against the target you damaged.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Confusing Strike",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Can take only a swift action on your next turn.",
+        "modifiers": [],
+        "action": "swift",
+        "blocksActions": [
+          "standard",
+          "move"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action, make one attack: on damage gain total concealment from the target until your next turn; or against a Dexterity-denied target or one you have concealment from, it gets only a swift action next turn; or gain +2 (concealment) or +5 (total concealment) on the attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5783000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHzeb6b3a8e18",
+  "name": "Thornbushes",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature starts its turn in the thornbushes.",
+    "attack": 4,
+    "defense": "reflex",
+    "damage": "2d10",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it gets out.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "jump",
+        "dc": 19,
+        "requires": "",
+        "text": "Jumps over the bushes; +5 circumstance bonus to Reflex Defense against them.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 14,
+        "requires": "",
+        "text": "Finds a thinner patch; +2 circumstance bonus to Reflex Defense against them.",
+        "ends": false
+      },
+      {
+        "skill": "stealth",
+        "dc": 19,
+        "requires": "",
+        "text": "Moving at half speed, takes half damage on a hit and none on a miss.",
+        "ends": false
+      }
+    ],
+    "special": "Cutting a path with an edged tool, melee weapon or lightsaber avoids the hazard.",
+    "description": "<p>A dense thicket of sharp thorns.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

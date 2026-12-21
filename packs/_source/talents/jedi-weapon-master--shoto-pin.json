@@ -1,0 +1,89 @@
+{
+  "_id": "sagaT2a6390de476",
+  "name": "Shoto Pin",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Weapon Master",
+    "prerequisites": [
+      "Block"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "with a light lightsaber against a melee attack",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-block"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Blocked with a light lightsaber",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Cannot make melee attacks while adjacent to {source}; ends if {source} moves, attacks or acts.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "condition": "cannot make melee attacks while adjacent to {source}",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "melee",
+          "adjacent"
+        ],
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While wielding a light lightsaber, when you Block a melee attack the attacker cannot make further melee attacks until its next turn or until you are no longer adjacent. Ends early if you move, attack or act.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5291000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

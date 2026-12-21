@@ -1,0 +1,80 @@
+{
+  "_id": "sagaT915b804f7ff",
+  "name": "Weapons Power Surge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "4th-Degree Droid",
+    "prerequisites": [],
+    "requirements": "Equipped with a Weapon Tool",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "+1 die",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "dice": 1,
+            "confirm": true,
+            "condition": "with the weapon mounted as a tool"
+          }
+        ],
+        "action": "free"
+      },
+      {
+        "label": "+2 dice",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -2,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "dice": 2,
+            "confirm": true,
+            "condition": "with the weapon mounted as a tool"
+          }
+        ],
+        "action": "free"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a free action, add 1 or 2 damage dice to a weapon mounted as a tool on your internal power, moving -1 step per die added.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid4",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5766000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

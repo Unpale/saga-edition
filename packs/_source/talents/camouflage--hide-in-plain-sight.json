@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTa16561a571a",
+  "name": "Hide in Plain Sight",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Camouflage",
+    "prerequisites": [
+      "Hidden Movement",
+      "Improved Stealth"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "once per encounter: move to cover or concealment within 2 squares and hide as one move action",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "move",
+        "skillUse": "stealth-sneak"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when within 2 squares of cover or concealment, move to it and make a Stealth check to hide as a single move action.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5781000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

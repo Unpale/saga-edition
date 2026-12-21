@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK08a71ae5259",
+  "name": "Search",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-search",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Quick survey of a 5-square area",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Physically searching a willing, pinned or helpless character",
+        "value": 10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "As a swift action you may try again to see or hear something you failed, or believe you failed, to notice.",
+    "success": "You find what is hidden in the area, or the object concealed on the character.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Carefully examine a 1-square area or 1 cubic meter of goods to find clues, hidden compartments, secret doors, traps and other details; the Gamemaster may raise the DC for well-hidden features. At -10 you can quickly survey a 5-square area or 5 cubic meters instead. Searching a character for concealed weapons or objects is opposed by the target's Stealth result, with +10 if you physically touch a willing, pinned or helpless target as a full-round action.</p>",
+    "common": true
+  }
+}

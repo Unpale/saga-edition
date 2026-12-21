@@ -1,0 +1,113 @@
+{
+  "_id": "sagaT7668836d834",
+  "name": "Dumb Luck",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [
+      "Knack",
+      "Lucky Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Elude Enemy",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "against the target you damaged",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Escape",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "If the target damages you before your next turn, move 2 squares as a reaction without provoking.",
+        "modifiers": [],
+        "action": "reaction"
+      },
+      {
+        "label": "Make your Own Luck",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "next attack roll after the missed attack",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Escape",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "hurt",
+        "needsEffect": "Escape",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action, make one attack: on damage gain +2 Reflex Defense against that target until your next turn; or move 2 squares as a reaction if it damages you before your next turn; or on a miss gain +2 on your next attack roll.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5786000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT17df6e95c83",
+  "name": "Virus",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Slicer",
+    "prerequisites": [
+      "Electronic Sabotage"
+    ],
+    "requirements": "Trained in Use Computer",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-computer-virus"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use Use Computer instead of Mechanics to disable a computerized device; it takes 1 minute against a DC of the computer's Will Defense. Droids or computers accessing it become unfriendly.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-computer-virus"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5820000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

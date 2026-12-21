@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE46f3401f153",
+  "name": "Spy Bug",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Detection and Surveillance",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 1300,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "DC 25 to transmit a Spy Bug's recorded data by electronic connector or comlink",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Diminutive living recorder that captures sights and sounds within 20 squares of where it is placed and works as a holorecorder. On retrieval, the last 24 hours can be extracted; sending the data through electronics or a comlink takes a DC 25 Mechanics check. Sensors read it as a life form, not a device.</p>",
+    "stackable": true,
+    "size": "diminutive",
+    "plural": "Spy Bugs"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 749000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,32 @@
+{
+  "_id": "sagaAb0390c4cc26",
+  "name": "Damage Reduction 5 (lightsabers too)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Damage reduction 5, which lightsabers do not ignore.</p>",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 5,
+        "formula": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "firm": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Bull Rancor"
+      ],
+      "plain": "Damage Reduction 5 (lightsabers too)",
+      "covers": [
+        "Damage Reduction 5 (lightsabers too)"
+      ]
+    }
+  }
+}

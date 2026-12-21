@@ -1,0 +1,56 @@
+{
+  "_id": "sagaTe4148c734cb",
+  "name": "Mask Presence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Iron Knight",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Immune to Sense Force and seems an ordinary droid; ends on any Use the Force check, Force Power or Force Talent.",
+        "modifiers": [],
+        "action": "",
+        "immune": [
+          "senseForce"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, become immune to Sense Force and appear as an ordinary droid. Ends if you make a Use the Force check or use any Force Power or Talent.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5335000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

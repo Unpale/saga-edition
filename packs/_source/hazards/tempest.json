@@ -1,0 +1,63 @@
+{
+  "_id": "sagaHz0d779f7363",
+  "name": "Tempest",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature that has taken a dose flies into a rage: a swift action, once per day.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Rages for 5 rounds + its Constitution modifier. It cannot use skills that need patience or concentration, such as Mechanics, Stealth or Use the Force.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Take the effect off when the rage ends, then use Tempest (Rage Ends). For a second dose within 24 hours, use Tempest (Second Dose).",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [
+      "raging"
+    ],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 2,
+        "type": "rage",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "damage.melee",
+        "value": 2,
+        "type": "rage",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>A spice that lets its user fly into a rage.</p>"
+  }
+}

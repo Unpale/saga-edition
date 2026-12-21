@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT601a6089b48",
+  "name": "Twin Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Pistoleer",
+    "prerequisites": [],
+    "requirements": "Dual Weapon Mastery I, Rapid Shot",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 2,
+        "condition": "",
+        "rider": true,
+        "goesWith": "Rapid Shot",
+        "group": "Pistols",
+        "state": [
+          "holdingTwoWeapons"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Wielding two pistols, +2 on damage rolls when using Rapid Shot.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5874000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

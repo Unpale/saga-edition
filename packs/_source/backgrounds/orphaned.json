@@ -1,0 +1,32 @@
+{
+  "_id": "sagaBgd20dfa3464",
+  "name": "Orphaned",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "gatherInformation",
+      "survival",
+      "treatInjury"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Orphaned: a Force Point on an untrained skill check adds +1d6 more",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>A Force Point spent on a check with a skill you are not trained in adds 1d6 more.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

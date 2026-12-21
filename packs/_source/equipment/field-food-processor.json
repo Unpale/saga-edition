@@ -1,0 +1,58 @@
+{
+  "_id": "sagaE21891f0d053",
+  "name": "Field Food Processor",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": 1500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 10,
+        "condition": "against poison, toxin or radiation from ingredients run through the processor",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Turns up to three pounds of plant, meat or fungus into one day of food for a Medium character in 1 minute. Can be set for up to ten species. The eater gets a +10 equipment bonus to Fortitude Defense against poison, toxin or radiation that was in the ingredients. Needs an energy cell, replaced once a year.</p>",
+    "stackable": false,
+    "size": "tiny"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 822000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaK4ef85958b83",
+  "name": "Ride Mount",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-ride-mount",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Guide with knees",
+        "dc": 10
+      },
+      {
+        "label": "Stay in saddle",
+        "dc": 10
+      },
+      {
+        "label": "Use mount as cover",
+        "dc": 15
+      },
+      {
+        "label": "Soft fall",
+        "dc": 15
+      },
+      {
+        "label": "Leap",
+        "dc": 15
+      },
+      {
+        "label": "Control mount in battle",
+        "dc": 20
+      },
+      {
+        "label": "Fast mount or dismount (armor check penalty applies)",
+        "dc": 20
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Ordinary riding needs no check: you can saddle, mount, ride and dismount without trouble, and mounting or dismounting is a move action. Checks are needed for tasks in combat or other extreme circumstances, for trick riding, and for getting the animal to do something unusual. The armor check penalty applies only to fast mounting or dismounting.</p>",
+    "common": true
+  }
+}

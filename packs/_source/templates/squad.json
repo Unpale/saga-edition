@@ -1,0 +1,58 @@
+{
+  "_id": "sagaTpl85a076613",
+  "_key": "!items!sagaTpl85a076613",
+  "name": "Squad",
+  "type": "trait",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "description": "<p>Three or four of a character working together with one turn's worth of actions: one size larger, twice the hit points, damage threshold +10, +4 on attack rolls (they aid one another), challenge level +2.</p><p>Fights as one creature, in one space. Its melee attacks are area attacks on every square within its reach; its ranged attacks splash 1 square (a splash weapon splashes 1 square more). Area attacks deal 2 more dice of damage to it. It may leave allies, or anyone, out of its attacks. It cannot be grabbed or grappled. Its attacks of opportunity are not area attacks.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "character",
+        "droid"
+      ],
+      "kind": "unit",
+      "unit": "squad",
+      "newActor": true,
+      "rename": "{name} Squad",
+      "summary": "One size larger, double hit points, threshold +10, +4 attacks, CL +2",
+      "sizeStep": 1,
+      "hpTimes": 2,
+      "clPlus": 2
+    },
+    "modifiers": [
+      {
+        "target": "threshold",
+        "value": 10,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "attack.all",
+        "value": 4,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [
+      "unitMelee",
+      "unitMeleeChooses",
+      "unitSplash",
+      "areaHurtsMore",
+      "noGrapple"
+    ],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

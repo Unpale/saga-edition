@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK0c29f9b532a",
+  "name": "Close Scrape",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-close-scrape",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The critical hit on the Colossal or smaller vehicle you pilot becomes a normal hit.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The critical hit on the Colossal or smaller vehicle you pilot becomes a normal hit.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "attack",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [],
+    "answers": [
+      "vehicle"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "sagaTd68aa44f094",
+  "name": "Inspire Loyalty",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Loyal Protector",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Gain a follower of any of the follower templates, with one armor proficiency it qualifies for and training in Perception. Can be taken more than once, to at most three followers.</p><p><em>Followers are recruited on the Followers tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "follower": {
+      "gives": 1,
+      "most": 3,
+      "species": "",
+      "armorFeat": true,
+      "feats": [],
+      "skills": [
+        "perception"
+      ],
+      "allFeats": [],
+      "allBab": 0,
+      "allSpecies": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5040000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

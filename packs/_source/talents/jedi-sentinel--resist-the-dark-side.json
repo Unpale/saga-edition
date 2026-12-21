@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT7c484919ebc",
+  "name": "Resist the Dark Side",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [
+      "Dark Side Sense"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.all",
+        "value": 5,
+        "condition": "",
+        "type": "force",
+        "versusKinds": [
+          "darkSidePower",
+          "darkUser"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>+5 to all defenses against [Dark Side] powers and against powers used by dark Force-users.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "effects": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1053000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

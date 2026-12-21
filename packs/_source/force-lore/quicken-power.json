@@ -1,0 +1,86 @@
+{
+  "_id": "sagaLbbbd41a1de5",
+  "name": "Quicken Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Quicken Power: a power needing a standard or move action can be activated as a swift action for a Force Point or as a reaction for a Destiny Point",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "As a swift action",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "setAction": "swift",
+        "needs": [
+          "standardOrMove"
+        ]
+      },
+      {
+        "label": "As a reaction",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "setAction": "reaction",
+        "needs": [
+          "standardOrMove"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use a Force power that takes a standard or move action to activate, spend a Force Point to activate it as a swift action, or a Destiny Point to activate it as a reaction.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 61000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaMvb96ec0757e",
+  "name": "Tallon Roll",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "dogfight"
+    ],
+    "targets": "One opponent in a dogfight with you.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "If the target fails to disengage, make an attack of opportunity against it."
+      },
+      {
+        "dc": 25,
+        "text": "The target takes -1 on its opposed Pilot check to disengage. If it fails to disengage, make an attack of opportunity against it.",
+        "check": 1
+      },
+      {
+        "dc": 30,
+        "text": "The target takes -2 on its opposed Pilot check to disengage. If it fails to disengage, make an attack of opportunity against it.",
+        "check": 2
+      },
+      {
+        "dc": 35,
+        "text": "The target takes -5 on its opposed Pilot check to disengage. If it fails to disengage, make an attack of opportunity against it.",
+        "check": 5
+      }
+    ],
+    "special": "Use as a reaction to an opponent's attempt to disengage, declared after the attempt is announced and before the opposed Pilot check.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>When a dogfight opponent tries to break away, you hinder the attempt and attack it if it fails.</p>",
+    "does": "hinder",
+    "answers": [
+      "dogfightFoeLeaves"
+    ],
+    "answersWithin": 0
+  }
+}

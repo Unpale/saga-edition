@@ -1,0 +1,68 @@
+{
+  "_id": "sagaTaea5861f0a5",
+  "name": "Unseen Eyes",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [
+      "Clear Mind",
+      "Force Haze"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "Force Haze",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "kind": "reroll",
+            "keep": "better"
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "when": [
+              "targetUnaware"
+            ]
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Allies hidden by your Force Haze may reroll Perception checks and keep the better result, and gain +2 on damage rolls against foes unaware of them.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5013000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

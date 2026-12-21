@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHzb05f335371",
+  "name": "Paralytic Poison",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Artificial",
+      "Contact",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature is injected with the poison.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 16,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "A victim moved to the bottom of the condition track is immobilized but stays conscious.",
+    "description": "<p>An injected poison that leaves the victim unable to move.</p>",
+    "kinds": [
+      "contact",
+      "poison"
+    ],
+    "grade": null
+  }
+}

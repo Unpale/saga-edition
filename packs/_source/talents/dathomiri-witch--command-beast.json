@@ -1,0 +1,58 @@
+{
+  "_id": "sagaTfc652007c61",
+  "name": "Command Beast",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dathomiri Witch",
+    "prerequisites": [
+      "Charm Beast"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 0,
+        "type": "",
+        "condition": "a beast you made indifferent or friendly counts as domesticated for you, and can be ridden if at least one size larger",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>A beast whose attitude you shift to indifferent or friendly counts as domesticated for you, and can be ridden if it is at least one size larger than you.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4007000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

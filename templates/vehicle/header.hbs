@@ -1,0 +1,61 @@
+<header class="saga-header vehicle-header">
+  <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+
+  <div class="identity">
+    <input class="name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'SAGA.Name'}}">
+    <div class="traits">
+      <label>{{localize "SAGA.Vehicle.kind"}}
+        <select name="system.kind">{{selectOptions kinds selected=system.kind localize=true}}</select></label>
+      <label>{{localize "SAGA.Size.label"}}
+        <select name="system.size">{{selectOptions sizes selected=system.size localize=true}}</select></label>
+      {{#if isStarship}}
+      <label data-tooltip="{{localize 'SAGA.Vehicle.scaleTip'}}">{{localize "SAGA.Vehicle.scale"}}
+        <select name="system.scale">{{selectOptions scales selected=system.scale localize=true}}</select></label>
+      {{/if}}
+      <label>{{localize "SAGA.Vehicle.cl"}} <input type="number" name="system.cl" value="{{system.cl}}" min="0"></label>
+    </div>
+    <p class="hint">{{kindRule}}</p>
+  </div>
+
+  <div class="vitals">
+    <div class="hp">
+      <span class="eyebrow">{{localize "SAGA.HP"}}</span>
+      <span class="hp-fields">
+        <input type="number" name="system.hp.value" value="{{system.hp.value}}" aria-label="{{localize 'SAGA.HPCurrent'}}">
+        <span class="slash">/</span>
+        <input type="number" name="system.hp.max" value="{{system.hp.max}}" aria-label="{{localize 'SAGA.HPMax'}}">
+      </span>
+      <span class="hp-bar"><span style="width: {{hpPercent}}%"></span></span>
+      {{#if shield}}
+      <span class="hp-extras">
+        <span class="shield-line{{#if shield.up}} is-up{{/if}}"><i class="fa-solid fa-shield" inert></i> {{localize "SAGA.Vehicle.shieldShort"}} {{shield.current}} / {{shield.max}}
+          <small>{{localize (ifThen shield.up "SAGA.Vehicle.shieldsUp" "SAGA.Vehicle.shieldsDown")}}</small></span>
+      </span>
+      {{/if}}
+    </div>
+    <div class="condition" data-step="{{system.condition}}">
+      <span class="eyebrow">{{localize "SAGA.Condition.label"}}</span>
+      <div class="track" role="group" aria-label="{{localize 'SAGA.Condition.label'}}">
+        {{#each conditionSteps}}
+        <button type="button" class="step{{#if active}} active{{/if}}{{#if passed}} passed{{/if}}" data-action="setCondition"
+                data-step="{{index}}" aria-pressed="{{active}}">{{localize label}}</button>
+        {{/each}}
+      </div>
+      <span class="hint">{{localize "SAGA.Vehicle.conditionAll"}}
+        <label class="inline"><input type="checkbox" name="system.conditionPersistent" {{checked system.conditionPersistent}}> {{localize "SAGA.Vehicle.persistent"}}</label></span>
+    </div>
+  </div>
+
+  <div class="suite-bar vehicle-readouts">
+    {{#each readouts}}
+    <div class="readout" {{#if tip}}data-tooltip="{{tip}}"{{/if}}><span class="value">{{value}}</span><span class="eyebrow">{{localize label}}</span>{{#if note}}<small>{{note}}</small>{{/if}}</div>
+    {{/each}}
+  </div>
+  {{#if effects.length}}
+  <div class="effect-chips">{{#each effects}}<span class="effect-chip" data-effect-id="{{id}}" {{#if tip}}data-tooltip="{{tip}}"{{/if}}>{{name}}{{#unless fixed}} <a data-action="endEffect" aria-label="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a>{{/unless}}</span>{{/each}}</div>
+  {{/if}}
+  {{#if states.length}}
+  <div class="vehicle-states">{{#each states}}<span class="state-chip">{{this}}</span>{{/each}}
+    {{#if held}}<button type="button" class="add" data-action="releaseHold"><i class="fa-solid fa-link-slash" inert></i> {{localize "SAGA.Vehicle.tractor.release"}} ({{held}})</button>{{/if}}</div>
+  {{/if}}
+</header>

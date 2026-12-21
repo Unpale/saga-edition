@@ -1,0 +1,58 @@
+{
+  "_id": "sagaEe84f1709d3a",
+  "name": "Telescopic Eye",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 9,
+    "surgeryCost": 3750,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Telescopic eye: range penalties apply every 20 squares instead of every 10",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A cybernetic replacement eye that zooms in on distant targets. The host takes range penalties on Perception checks every 20 squares instead of every 10.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 887000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

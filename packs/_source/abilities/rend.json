@@ -1,0 +1,22 @@
+{
+  "_id": "sagaAb334e02a19b",
+  "name": "Rend",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When both of its claws hit the same enemy in one turn, that enemy takes 2d6 more damage. For a creature with two claw attacks.</p>",
+    "attack": null,
+    "defense": "",
+    "damage": "2d6",
+    "trigger": "Both of its Claws hit the same enemy in one turn."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Rend",
+      "covers": [
+        "Rend"
+      ]
+    }
+  }
+}

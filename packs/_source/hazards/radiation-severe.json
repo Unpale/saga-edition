@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHz5c696ce2a1",
+  "name": "Radiation (Severe)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 7,
+    "keywords": [],
+    "environment": "Radiation",
+    "trigger": "A creature is exposed to severe radiation.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "6d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "Medical kit",
+        "text": "Treats the radiation.",
+        "ends": true
+      }
+    ],
+    "special": "A creature killed by radiation can be revived, but reviving it does not remove the radiation; that must be treated separately.",
+    "description": "<p>Severe radiation exposure; the attack ignores damage reduction and shield rating.</p>",
+    "kinds": [
+      "radiation"
+    ],
+    "grade": 3
+  }
+}

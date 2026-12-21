@@ -1,0 +1,38 @@
+{
+  "_id": "sagaMvf4018045cf",
+  "name": "Counter",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "dogfight"
+    ],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Take one swift action at once."
+      },
+      {
+        "dc": 25,
+        "text": "Take one move action at once."
+      },
+      {
+        "dc": 30,
+        "text": "Take one standard action at once."
+      }
+    ],
+    "special": "Use only in response to being attacked by a vehicle you are in a dogfight with. The attack is resolved first, then you act; initiative order does not change.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>When a dogfight opponent attacks you, you answer with an immediate extra action.</p>",
+    "answers": [
+      "dogfightAttacked"
+    ],
+    "answersWithin": 0
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT6a9eb8513e8",
+  "name": "Strength of the Empire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Resolve",
+    "prerequisites": [
+      "Knight's Morale"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.melee",
+            "dice": 1,
+            "group": "Lightsabers"
+          }
+        ],
+        "action": "",
+        "endsOn": "attack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an ally within 12 squares and in sight hits with a lightsaber, your next lightsaber attack before the end of your next turn deals +1 die of damage.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5546000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

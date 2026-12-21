@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK8b9862315c2",
+  "name": "Tripwire",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-tripwire",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "You set a snare up to 3 squares wide. A Deception check sets the Perception DC to notice it (-10 if seen being set). A creature that fails can make a DC 10 Acrobatics check to avoid it.",
+    "failure": "The snare is not set.",
+    "tiers": [],
+    "description": "<p>You set a snare up to 3 squares wide. A Deception check sets the Perception DC to notice it (-10 if seen being set). A creature that fails can make a DC 10 Acrobatics check to avoid it. The snare is not set.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

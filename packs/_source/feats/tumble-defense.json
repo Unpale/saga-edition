@@ -1,0 +1,50 @@
+{
+  "_id": "sagaF8ad79dcf802",
+  "name": "Tumble Defense",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "checked",
+        "value": 0,
+        "condition": "",
+        "formula": "0 - @bab",
+        "onlyFor": [
+          "acrobatics-tumble"
+        ],
+        "state": [
+          "holdingMelee",
+          "notFlatFooted"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When an opponent tumbles through a square you threaten with a proficient melee weapon, add your base attack bonus to its Acrobatics DC; if it fails, you get an attack of opportunity as normal. Not while flat-footed.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 327000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

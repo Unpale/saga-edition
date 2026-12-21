@@ -1,0 +1,97 @@
+{
+  "_id": "sagaTc20371fc7ac",
+  "name": "Field Tactics",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [
+      "Deployment Tactics"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "knowledge-field-tactics"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check. You and allies within 10 squares get +10 Reflex Defense from cover instead of +5 until your next turn.</p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "cover.more",
+            "value": 5,
+            "condition": ""
+          }
+        ],
+        "action": "",
+        "within": 10
+      },
+      {
+        "applies": "self",
+        "duration": "round",
+        "alongside": true,
+        "modifiers": [
+          {
+            "target": "cover.more",
+            "value": 5,
+            "condition": ""
+          }
+        ]
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1,
+    "grantsUses": [
+      "knowledge-field-tactics"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1166000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

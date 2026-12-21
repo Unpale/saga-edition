@@ -1,0 +1,43 @@
+{
+  "_id": "sagaF067c537ced3",
+  "name": "Droidcraft",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Mechanics",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.minutes",
+        "value": 10,
+        "condition": "",
+        "skillUse": "mechanics-repair"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You can use the Repair Droid application of Mechanics in 10 minutes instead of 1 hour.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 410000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

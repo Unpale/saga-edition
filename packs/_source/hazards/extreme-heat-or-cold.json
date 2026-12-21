@@ -1,0 +1,38 @@
+{
+  "_id": "sagaHz7cb54b55f1",
+  "name": "Extreme Cold",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A creature is exposed to extreme cold.",
+    "attack": 6,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "hour",
+    "recurrence": "Every hour while exposed.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "A creature damaged by it cannot regain hit points or move up the condition track until it spends at least 1 hour in a normal environment. Heavy clothing or armor gives +5 equipment bonus to Fortitude against cold but -5 against heat. Vehicles: each minute a vehicle runs in such conditions, roll 1d20+10 against its Fortitude Defense; on a hit it moves -1 persistent step, removable only by repairs (this does not apply to creatures or droids).",
+    "description": "<p>Dangerous heat or cold that harms anyone without protection.</p>",
+    "kinds": [
+      "cold"
+    ],
+    "grade": null
+  }
+}

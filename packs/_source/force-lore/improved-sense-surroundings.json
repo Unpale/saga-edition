@@ -1,0 +1,44 @@
+{
+  "_id": "sagaL36b22317c8a",
+  "name": "Improved Sense Surroundings",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Sense Surroundings: Sense Surroundings is a free action",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-the-force-sense-surroundings",
+        "action": "free"
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The Sense Surroundings use of Use the Force takes a free action instead of a swift action. A GM may optionally let a target perceived this way earlier in your turn count as being in your line of sight.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

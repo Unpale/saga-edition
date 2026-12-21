@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz17bcf92530",
+  "name": "Uncharted Dust Cloud (Major)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A starship flies through the cloud on its way.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Use Sensors takes -5 for every square to the target, instead of every 10.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Use it on whoever works the sensors.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "type": "",
+        "condition": "Use Sensors: -5 for every square to the target, instead of every 10",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>Dust that clogs a ship's sensors and communications.</p>"
+  }
+}

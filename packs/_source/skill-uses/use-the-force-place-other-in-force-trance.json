@@ -1,0 +1,64 @@
+{
+  "_id": "sagaKe36361a7261",
+  "name": "Place Other in Force Trance",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-place-other-in-force-trance",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat; adjacent willing ally you touch",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The ally enters a Force trance and is helpless until you bring it out.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Place an adjacent willing ally you touch into a Force trance. The ally rests as though in a deep coma and is helpless, regaining hit points equal to its character level each hour and emerging fully rested after 4 consecutive hours, and can go ten times as long as normal without air, food or water. The ally cannot leave the trance by its own will; you can bring an adjacent ally you touch out of it as a swift action. Unwilling targets cannot be affected.</p>",
+    "common": false,
+    "granted": false,
+    "shortcut": "force",
+    "effects": [
+      {
+        "label": "Force trance",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [
+          "helpless"
+        ],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

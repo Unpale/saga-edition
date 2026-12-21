@@ -1,0 +1,57 @@
+{
+  "_id": "sagaTc8a0bce401e",
+  "name": "Hold the Line",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "It was leaving your threatened area",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Movement stopped and action ended by {source}.",
+        "modifiers": [],
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "opportunity"
+        ],
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A successful attack of opportunity against a target leaving your threatened area stops its movement and ends its action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5264000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

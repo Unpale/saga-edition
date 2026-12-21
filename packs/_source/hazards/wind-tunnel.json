@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHz9d7e435a49",
+  "name": "Wind Tunnel",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial"
+    ],
+    "environment": "Civilized",
+    "trigger": "The fans blow while a creature is in the tunnel, and it fails the Acrobatics check.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": true,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 23,
+        "requires": "",
+        "text": "Keeps its feet and is not affected.",
+        "ends": false
+      }
+    ],
+    "special": "Moving against the wind is at half the normal rate. Touching the fans is a hazard of its own: use Wind Tunnel (Fan). The skill DC is for a station of CL 8 and changes with the CL.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A large air duct or exhaust vent with its fans running.</p>"
+  }
+}

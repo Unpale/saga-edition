@@ -1,0 +1,45 @@
+{
+  "_id": "sagaFcdbc269c1f9",
+  "name": "Rancor Crush",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Crush",
+      "Pin"
+    ],
+    "grantsFeats": [],
+    "requirements": "Strength 15, Base attack bonus +1",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "grapple.crushSteps",
+        "value": 1,
+        "condition": ""
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you succeed with Pin and use Crush at the same time, the enemy also moves -1 step on the condition track.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 364000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

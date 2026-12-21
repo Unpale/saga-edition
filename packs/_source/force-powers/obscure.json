@@ -1,0 +1,73 @@
+{
+  "_id": "sagaPa0910e57596",
+  "name": "Obscure",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "mindAffecting"
+    ],
+    "form": "",
+    "target": "One creature within 12 squares and in line of sight that just made an attack roll",
+    "versus": "will",
+    "tiers": [],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point when activating: the -5 penalty applies to all of the target's attack rolls until the start of its next turn.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: -5 to attacks",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "-5 on all attack rolls until the start of its next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": ""
+          }
+        ],
+        "cost": "forcePoint",
+        "anchor": "recipient"
+      }
+    ],
+    "description": "<p>Used when a creature has just made an attack roll. If your Use the Force check equals or beats its Will Defense, that attack roll takes -5. If the attack then misses, you may force the attacker to reroll it against another creature adjacent to the attacker, also at -5.</p>",
+    "answers": [
+      "attacked",
+      "allyAttacked"
+    ],
+    "range": 12
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 46000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

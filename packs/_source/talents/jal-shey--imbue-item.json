@@ -1,0 +1,47 @@
+{
+  "_id": "sagaTaceeb3c9daf",
+  "name": "Imbue Item",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jal Shey",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Store a Force Point in a worn item",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "freePoint": true,
+        "text": "A Force Point is stored in an item you wear. It is spent in place of your next one."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to attune a crafted item that can store one Force Point, added by its wearer as a full-round action. Spend the stored point as a swift action, even in a round you spend your own; max two per round. One item per 24 hours.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5471000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

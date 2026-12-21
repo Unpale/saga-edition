@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTf108a5faecd",
+  "name": "Force Repair",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Iron Knight",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "temp.more",
+        "value": 0,
+        "condition": "",
+        "formula": "max(1, @abilities.cha.mod)"
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Force Trance gives you back hit points as natural healing does",
+        "skillUse": "use-the-force-force-trance"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "forceRepair"
+    ],
+    "description": "<p>Force Trance lets you recover hit points through natural healing and Vital Transfer can heal you. Whenever you gain bonus hit points, gain extra equal to your Charisma modifier, minimum +1.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5333000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

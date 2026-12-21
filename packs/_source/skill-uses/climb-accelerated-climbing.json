@@ -1,0 +1,38 @@
+{
+  "_id": "sagaK3f4c956e51c",
+  "name": "Accelerated Climbing",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "climb"
+    ],
+    "key": "climb-accelerated-climbing",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "full-round action (full speed) or move action (half speed)",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Accelerated climbing",
+        "value": -5,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Climb faster than normal at -5 on Climb checks: your full speed as a full-round action, or half your speed as a move action. The DC is that of the surface climbed.</p>",
+    "common": true
+  }
+}

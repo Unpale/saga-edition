@@ -1,0 +1,43 @@
+{
+  "_id": "sagaAb70ee4edb29",
+  "name": "Acid Spray (Nadir Spider)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Once a day it sprays acid at one creature up to 5 squares away (attack +6 against Reflex Defense), dealing 2d4 acid damage on a hit. The acid deals another 2d4 acid damage at the start of each of that creature's turns until it is washed off or treated (Treat Injury DC 15 with a Medical Kit).</p>",
+    "action": "standard",
+    "limit": "day",
+    "attack": 6,
+    "defense": "reflex",
+    "damage": "2d4",
+    "kinds": [
+      "acid"
+    ],
+    "keywords": [
+      "Acid"
+    ],
+    "recurs": "other",
+    "recurrence": "2d4 acid damage at the start of each of its turns, with no attack roll, until washed off or treated.",
+    "special": "Range 5 squares, one target.",
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical Kit",
+        "text": "Neutralizes the acid.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Nadir Spider"
+      ],
+      "plain": "Acid Spray",
+      "covers": [
+        "Acid Spray"
+      ]
+    }
+  }
+}

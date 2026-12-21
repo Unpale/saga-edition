@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT6221e5863d0",
+  "name": "Sniping Marksman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Assassin",
+    "prerequisites": [
+      "Sniping Assassin"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.armor",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "ranged",
+          "beyondPointBlank"
+        ],
+        "per": "item",
+        "confirm": true,
+        "condition": "the target's armor does not count"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, on a ranged attack beyond point-blank range, ignore the target's armor bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5833000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

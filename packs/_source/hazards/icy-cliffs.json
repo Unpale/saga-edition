@@ -1,0 +1,60 @@
+{
+  "_id": "sagaHz78a9e0564b",
+  "name": "Icy Cliffs",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 9,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A creature starts its turn on the cliffs.",
+    "attack": 11,
+    "defense": "reflex",
+    "damage": "1d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The target loses its grip and falls.",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays on the cliffs.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 18,
+        "requires": "",
+        "text": "Slows the fall, cutting the distance fallen by 3 meters.",
+        "ends": false
+      },
+      {
+        "skill": "climb",
+        "dc": 32,
+        "requires": "",
+        "text": "Climbs more securely; +5 bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgeTactics",
+        "dc": 23,
+        "requires": "",
+        "text": "Plans a safer route; everyone in the party gets +1 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "The cliffs must be at least 10 meters high to count as this hazard.",
+    "description": "<p>A sheer face of ice and rock that climbers can easily fall from.</p>",
+    "kinds": [],
+    "grade": null,
+    "each": "3 metres fallen",
+    "eachMax": 20
+  }
+}

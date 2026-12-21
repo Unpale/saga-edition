@@ -1,0 +1,60 @@
+{
+  "_id": "sagaEca78c1766e4",
+  "name": "FastFlesh Medpac",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "category": "Medical",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 600,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.treatInjury",
+        "value": 5,
+        "condition": "to perform First Aid with this medpac (single use)",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "treat-injury-first-aid"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Single-use medpac. Gives +5 equipment to the Treat Injury check for First Aid and otherwise works as a standard medpac. A creature helped by any medpac cannot benefit from another for 24 hours.</p>",
+    "stackable": true,
+    "size": "diminutive",
+    "plural": "FastFlesh Medpacs"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 780000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

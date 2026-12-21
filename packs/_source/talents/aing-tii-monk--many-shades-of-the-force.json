@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT2e7bcfc68b0",
+  "name": "Many Shades of the Force",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Aing-Tii Monk",
+    "prerequisites": [],
+    "requirements": "Force Training",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "dropsDescriptor"
+    ],
+    "description": "<p>Choose one [Dark Side] or [Light Side] power in your suite; it loses that descriptor for you.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5325000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

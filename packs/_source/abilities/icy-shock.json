@@ -1,0 +1,24 @@
+{
+  "_id": "sagaAb04531d4856",
+  "name": "Icy Shock",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When it hits in melee with a natural weapon and the damage is more than the target's damage threshold, the target takes 5 more damage and moves -1 step down the condition track. Arctic creatures are immune. For Arctic creatures.</p>",
+    "attack": null,
+    "defense": "",
+    "damage": "5",
+    "steps": -1,
+    "trigger": "Its natural weapon deals damage above the target's damage threshold.",
+    "special": "Arctic creatures are immune."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Icy Shock",
+      "covers": [
+        "Icy Shock"
+      ]
+    }
+  }
+}

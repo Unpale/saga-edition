@@ -1,0 +1,21 @@
+{
+  "_id": "sagaBg6e5c2fcb51",
+  "name": "Politics",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "occupation",
+    "skills": [
+      "deception",
+      "gatherInformation",
+      "persuasion"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 2,
+    "language": "",
+    "modifiers": [],
+    "description": "<p>One of its relevant skills becomes a class skill, and checks with any of them made untrained have a +2 competence bonus.</p>"
+  }
+}

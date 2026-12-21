@@ -1,0 +1,86 @@
+{
+  "_id": "sagaLe20ae5cc5ac",
+  "name": "Remote Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Remote Power: a cone, line or radius power can originate from a square within 6 squares for a Force Point, or from any square in line of sight for a Destiny Point",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Starts from a square within 6 squares",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "needs": [
+          "area"
+        ],
+        "areaFrom": 6
+      },
+      {
+        "label": "Starts from any square in sight",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "needs": [
+          "area"
+        ],
+        "areaFrom": 99
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use a Force power with a cone, line or radius that starts from your square, spend a Force Point to have it start from a square within 6 squares of you, or a Destiny Point to have it start from any square in your line of sight. You pick its direction as if standing in that square.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 67000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

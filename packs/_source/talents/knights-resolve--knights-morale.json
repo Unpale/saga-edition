@@ -1,0 +1,53 @@
+{
+  "_id": "sagaT52388f72623",
+  "name": "Knight's Morale",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Resolve",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "turnEnd",
+        "trigger": "allyDealt",
+        "triggerWhen": [
+          "lightsaber"
+        ],
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "type": "morale"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an ally within 12 squares and in sight hits with a lightsaber, you gain +1 morale bonus to all defenses until the end of your next turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5542000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

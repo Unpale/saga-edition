@@ -1,0 +1,45 @@
+{
+  "_id": "sagaK5df8631b578",
+  "name": "Analysis",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "gatherInformation"
+    ],
+    "key": "gather-information-analysis",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Once per day; needs data from earlier Gather Information checks",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Complete data from a reliable source",
+        "value": 10,
+        "to": "check"
+      },
+      {
+        "label": "Incomplete data from a questionable source (-5 to -10)",
+        "value": -5,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "Add +10 to the final result of each of the original Gather Information checks, revealing whatever further information was available at the higher result.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Once per day, after data has been gathered by earlier Gather Information checks of your own or others, make a further check to analyze it. The base DC is 15 and the check is modified by the reliability of the source: especially complete data from a reliable source may give a +10 competence bonus, incomplete data from a questionable source a -5 to -10 penalty.</p>",
+    "common": false,
+    "retryWait": "day",
+    "retryPer": "use"
+  }
+}

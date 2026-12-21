@@ -1,0 +1,60 @@
+{
+  "_id": "sagaE747d78332ac",
+  "name": "Decoy Glow Rod",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Detection and Surveillance",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": 100,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": true,
+    "capacity": 3,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 10,
+        "condition": "Item hidden inside the Decoy Glow Rod",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "stealth-conceal-item"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A working glow rod with a hidden compartment for up to 3 kg of gear, each piece Diminutive or smaller. +10 equipment bonus on Stealth checks to hide an item placed inside.</p>",
+    "stackable": true,
+    "size": "tiny",
+    "plural": "Decoy Glow Rods"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 745000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

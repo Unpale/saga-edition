@@ -1,0 +1,60 @@
+{
+  "_id": "sagaTcf91f951ae3",
+  "name": "Electronic Trail",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [
+      "Nowhere to Hide"
+    ],
+    "requirements": "Trained in Use Computer",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.gatherInformation",
+        "value": 0,
+        "condition": "once per day: get the electronic trail of a target you have located",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "day",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "gather-information-locate-individual"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per day, given a computer and network access, get a log of a target you have located: spending, public transport routes and HoloNet use under its main identity.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5698000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

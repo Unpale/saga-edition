@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT35ac7cd521b",
+  "name": "Repair Self",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Autonomy",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.healMargin",
+        "value": 1,
+        "condition": "",
+        "when": [
+          "onSelf"
+        ],
+        "skillUse": "mechanics-repair"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When repairing yourself, restore 1 extra hit point per point your Mechanics check beats the DC.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5149000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

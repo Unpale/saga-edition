@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT676177237be",
+  "name": "Outsider's Eye",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outsider",
+    "prerequisites": [],
+    "requirements": "Trained in Perception",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "perception-outsiders-eye"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a standard action, make a DC 20 Perception check. On success learn one defense of a character or vehicle in sight, or who in sight has the lowest or highest hit points or condition track position.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "perception-outsiders-eye"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5926000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

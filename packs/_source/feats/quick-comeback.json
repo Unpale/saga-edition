@@ -1,0 +1,53 @@
+{
+  "_id": "sagaF1d304cdbe9a",
+  "name": "Quick Comeback",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Gamorrean",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "+1 step, until the end of your next turn",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "swift",
+        "trigger": "hurtThreshold"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When damage that meets your damage threshold moves you down the condition track, until the end of your next turn you can move +1 step with a single swift action. Once per such attack.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 179000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

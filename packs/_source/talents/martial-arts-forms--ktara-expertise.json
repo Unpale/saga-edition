@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT7930e3a37d8",
+  "name": "K'tara Expertise",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Martial Arts Forms",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "disarm, no -5 against a weapon held in more than one hand",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "action": "swift",
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, after damaging with an unarmed attack, attempt a Disarm as a swift action. You ignore the -5 for disarming a weapon held in more than one hand.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5970000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

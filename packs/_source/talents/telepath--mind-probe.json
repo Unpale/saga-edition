@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT94a263f8469",
+  "name": "Mind Probe",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Telepath",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-mind-probe"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a full-round action, probe the mind of an adjacent living creature with Intelligence 3 or more, using Use the Force (against Will Defense if unwilling) for Gather Information news, secrets or locating someone. No bribes; failing by 5 is not noticed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-mind-probe"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5301000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

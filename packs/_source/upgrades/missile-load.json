@@ -1,0 +1,87 @@
+{
+  "_id": "sagaU5e29056fd8f",
+  "name": "Missile Load",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 250,
+    "costText": "",
+    "availability": "Military",
+    "only": "Energy balls, ion grenades and stun grenades",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "Missile load: fired from a missile launcher only, cannot be thrown",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Converts the grenade into a warhead fired from a missile launcher; it can no longer be thrown. Its damage dice increase by 50% (an energy ball deals 3d8, a stun grenade 6d6 stun).</p>",
+    "prefix": "Missile-Loaded",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [
+      "Energy Ball",
+      "Ion Grenade",
+      "Stun Grenade"
+    ],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "damage",
+        "how": "diceTimes",
+        "value": "1.5",
+        "on": ""
+      },
+      {
+        "field": "stunDamage",
+        "how": "diceTimes",
+        "value": "1.5",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 24000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

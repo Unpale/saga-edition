@@ -1,0 +1,421 @@
+{
+  "_id": "sagaVd35fd7b6e8b",
+  "name": "Cardan I-Class Space Station",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceStation",
+    "size": "colossalStation",
+    "scale": "character",
+    "cl": 8,
+    "abilities": {
+      "str": {
+        "value": 106
+      },
+      "dex": {
+        "value": 0
+      },
+      "int": {
+        "value": 22
+      }
+    },
+    "hp": {
+      "value": 600,
+      "max": 600,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 11,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "2x2 squares"
+    },
+    "cover": "total",
+    "crew": 1200,
+    "quality": "skilled",
+    "passengers": 300,
+    "cargo": "15,000 Tons",
+    "consumables": "2 Years",
+    "carriedCraft": "12 TIE Fighters, 2 Lambda-Class Shuttles",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "e2823d7d",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b0c25b61",
+        "role": "gunner",
+        "label": "Light Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "d84efdaa",
+        "role": "gunner",
+        "label": "Light Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "603cf239",
+        "role": "gunner",
+        "label": "Light Ion Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "3db47eb1",
+        "role": "gunner",
+        "label": "Light Ion Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "400af496",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "5ca1c361",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "5e0363f2",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2013f312",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (3x3 Squares).</p><p>Special actions: Tactical Fire.</p>",
+    "escapePods": 188
+  },
+  "prototypeToken": {
+    "name": "Cardan I-Class Space Station",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "91edb75f248af084",
+      "name": "Light Turbolaser, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 2,
+        "cost": "5000",
+        "costBase": 10000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 3,
+        "availability": "Military",
+        "station": "b0c25b61",
+        "damage": "4d10",
+        "multiplier": 5,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "turbolaser",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 2,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "dfae5d999d2f6c4f",
+      "name": "Light Ion Cannon, Point-Defense, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 2,
+        "cost": "2000",
+        "costBase": 8000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 2,
+        "availability": "Licensed",
+        "station": "603cf239",
+        "damage": "4d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": true,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "ionCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 2,
+        "pointDefense": true,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. On its own it cannot autofire, but it is the only ion cannon that gains an autofire mode when double, quad or fire-linked. It can be made a point-defense weapon.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "742b10646c4e5c40",
+      "name": "Starship Shields, SR 150",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "30000 (Base)",
+        "costBase": 30000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 7,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 150,
+        "shieldCurrent": 150,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A shield generator that gives the ship a Shield Rating of 150. Only ships of Colossal (Cruiser) size or larger can fit it.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2c4ed295f1fc1db9",
+      "name": "Tactical Fire: Dockside Protection",
+      "type": "vehicleSystem",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "<p>In place of every attack this round, the ship lays its fire over 3 squares around the ship. Friendly ships inside it have 5 more damage reduction and +1 to Fortitude Defense.</p>",
+        "stock": true,
+        "category": "tactic",
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 5,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "defense.fortitude",
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "aura": {
+          "radius": 3,
+          "who": "allies",
+          "self": false,
+          "wholly": false,
+          "creatures": false,
+          "onlyCreatures": false,
+          "starships": true,
+          "kinds": [],
+          "smallest": "",
+          "largest": "",
+          "does": [],
+          "choose": "",
+          "lasts": "turnStart",
+          "steps": 0,
+          "amount": 0,
+          "dc": 0,
+          "damage": "",
+          "times": 1,
+          "atTurn": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 99000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 6900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 8,
+        "reflex": 6,
+        "flatFooted": 6,
+        "fortitude": 58,
+        "threshold": 558,
+        "hp": 600,
+        "initiative": -10,
+        "perception": 6,
+        "pilot": -10,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 85,
+        "baseAttack": 2,
+        "weapons": {
+          "Light Turbolaser, Battery": {
+            "attack": 10,
+            "damage": "4d10x5"
+          },
+          "Light Ion Cannon, Point-Defense, Battery": {
+            "attack": 10,
+            "damage": "4d10x2 (Ion)"
+          }
+        }
+      }
+    }
+  }
+}

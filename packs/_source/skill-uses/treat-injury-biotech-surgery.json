@@ -1,0 +1,50 @@
+{
+  "_id": "sagaK2e0a06e5feb",
+  "name": "Install Bio-Implant",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-biotech-surgery",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "On yourself",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "Try again after another hour.",
+    "success": "The bio-implant is installed.",
+    "failure": "Not installed; try again after another hour.",
+    "tiers": [],
+    "description": "<p>The bio-implant is installed. Not installed; try again after another hour.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

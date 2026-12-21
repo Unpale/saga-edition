@@ -1,0 +1,40 @@
+{
+  "_id": "sagaAb8f792f63b8",
+  "name": "Airborne",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>May reroll an Initiative check; the second result stands.</p>",
+    "modifiers": [
+      {
+        "target": "skill.initiative",
+        "value": 0,
+        "formula": "",
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "kind": "reroll",
+        "keep": "second"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Avka",
+        "Avka Young",
+        "Battle Hydra",
+        "Derriphan",
+        "Kreehawk",
+        "Mykal",
+        "Tibanna Mynock",
+        "Dactillion"
+      ],
+      "plain": "Airborne",
+      "covers": [
+        "Airborne"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaEffa70efb9f2",
+  "name": "Rhen-Orm Biocomputer",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 0,
+    "surgeryCost": 10000,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.2,
+    "cost": 3500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "Rhen-Orm Biocomputer: when tracking, add the quarry's Force Point total as a bonus",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "survival-track"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Skull implant, installed with the Cybernetic Surgery feat, that counts as a cybernetic prosthesis. When you make a Survival check to track someone, add that quarry's current Force Point total as an equipment bonus.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 729000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

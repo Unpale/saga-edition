@@ -1,0 +1,59 @@
+{
+  "_id": "sagaTb1b347c1673",
+  "name": "Watchful Step",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Advance Patrol",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.initiative",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "perception",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [
+      "initiative"
+    ],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use your Perception modifier for Initiative checks, rerolling Perception when allowed an Initiative reroll. You count as trained in Initiative.</p><p><em>Applied automatically. </em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5958000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

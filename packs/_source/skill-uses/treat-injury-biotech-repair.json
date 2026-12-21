@@ -1,0 +1,40 @@
+{
+  "_id": "sagaK83cfad418ad",
+  "name": "Biotech Repair",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-biotech-repair",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "as the Treat Injury use performed",
+    "needs": [
+      "Biotech Tool Kit"
+    ],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Without the Biotech Specialist feat",
+        "value": -5,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Use First Aid, Perform Surgery, Revivify, Treat Disease, Treat Poison or Treat Radiation on a bioengineered creature or living biotech device, with the DC, time and results of that use. You take -5 on the check unless you have the Biotech Specialist feat.</p>",
+    "common": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "sagaKc408025ec51",
+  "name": "Zero-Gravity Environments",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-zero-gravity-environments",
+    "trained": true,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "Your attack roll and skill check penalty in zero gravity is -2 instead of -5.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Maneuver in zero gravity. When crossing wide spaces or congested areas, an Acrobatics check at no penalty lets you arrive on target (no DC is given). As a swift action, a DC 20 check reduces your zero-gravity penalty on attack rolls and skill checks from -5 to -2.</p>",
+    "common": false,
+    "effects": []
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "sagaT7735ccbd241",
+  "name": "Lightsaber Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Combat",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "defense.reflex",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "deflection",
+        "when": [],
+        "action": "",
+        "state": [
+          "holdingLightsaber"
+        ],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a swift action with an ignited lightsaber, gain +1 Reflex Defense until your next turn. Not while flat-footed. Can be taken up to three times. Switch this on when you use it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1062000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

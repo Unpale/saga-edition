@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT4f39571b105",
+  "name": "Take Them Alive",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Piracy",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "As stun damage",
+        "trigger": "drop",
+        "asStun": true
+      },
+      {
+        "duration": "manual",
+        "label": "An ally's drop as stun damage",
+        "trigger": "foeDrop",
+        "asStun": true,
+        "applies": "self"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you or an ally within 6 squares drops a target to 0 hit points, you may treat it as stun damage so the target stays stable.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5869000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

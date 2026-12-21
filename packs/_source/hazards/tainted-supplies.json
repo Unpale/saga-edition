@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHze9fd9fb52c",
+  "name": "Tainted Supplies",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Ingested",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature eats or drinks scavenged supplies without purifying them.",
+    "attack": 6,
+    "defense": "fortitude",
+    "damage": "2d8+3",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "hour",
+    "recurrence": "Every hour until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "survival",
+        "dc": 16,
+        "requires": "",
+        "text": "Recognizes that the supplies are tainted.",
+        "ends": false
+      },
+      {
+        "skill": "treatInjury",
+        "dc": 21,
+        "requires": "",
+        "text": "Treats the poisoning.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>Food or water contaminated with toxic chemicals.</p>",
+    "kinds": [
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

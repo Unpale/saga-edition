@@ -1,0 +1,74 @@
+{
+  "_id": "sagaKc317272ef49",
+  "name": "Temporary Mending",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-temporary-mending",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Without the Biotech Specialist feat",
+        "value": -5,
+        "to": "check",
+        "auto": ""
+      },
+      {
+        "label": "Using a Biotech Tool Kit (equipment bonus)",
+        "value": 5,
+        "to": "check",
+        "auto": "hasItem:Biotech Tool Kit"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The device moves +2 steps on the condition track and heals 1d8 hit points. At the end of the encounter it moves -5 steps on the condition track and is disabled.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Make temporary repairs to a damaged or disabled biotech device or living vehicle: a full-round action followed by the check.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Temporary mending",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 2,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "1d8",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "stepsAfter": -5
+      }
+    ]
+  }
+}

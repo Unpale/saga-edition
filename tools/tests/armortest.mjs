@@ -1,0 +1,34 @@
+import path from "node:path"; import { pathToFileURL } from "node:url";
+const sys = process.argv[2];
+const AR = await import(pathToFileURL(path.join(sys, "module/armor.mjs")));
+const PM = await import(pathToFileURL(path.join(sys, "module/progression.mjs")));
+let fails = 0;
+const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fails++; console.log(ok ? "pass" : "FAIL", name, ok ? "" : `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`); };
+const battle = { type: "medium", reflex: 8, fortitude: 2, maxDex: 2 };
+const heavy = { type: "heavy", reflex: 10, fortitude: 4, maxDex: 1 };
+const light = { type: "light", reflex: 3, fortitude: 1, maxDex: 4 };
+const run = (armor, profs, rules, level = 10, dexMod = 4, speed = 6) => AR.armorEffects({ armor, proficiencies: new Set(profs), rules: new Set(rules), level, dexMod, speed });
+const pickf = (r, ...k) => Object.fromEntries(k.map(x => [x, r[x]]));
+eq("no armor", pickf(run(null, [], []), "reflexBase", "dexToReflex", "fortEquipment", "checkPenalty", "speed"), { reflexBase: 10, dexToReflex: 4, fortEquipment: 0, checkPenalty: 0, speed: 6 });
+eq("battle armor, proficient, no talents: armor replaces level, dex capped, slowed", pickf(run(battle, ["medium"], []), "reflexBase", "reflexUses", "dexToReflex", "fortEquipment", "checkPenalty", "speed"), { reflexBase: 8, reflexUses: "armor", dexToReflex: 2, fortEquipment: 2, checkPenalty: 0, speed: 4 });
+eq("battle armor, NOT proficient: -5, no equipment bonus", pickf(run(battle, ["light"], []), "reflexBase", "fortEquipment", "checkPenalty", "speed"), { reflexBase: 8, fortEquipment: 0, checkPenalty: -5, speed: 4 });
+eq("not proficient ignores talents", pickf(run(battle, [], ["armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin"]), "reflexBase", "dexToReflex", "fortEquipment", "speed"), { reflexBase: 8, dexToReflex: 2, fortEquipment: 0, speed: 4 });
+eq("Armored Defense: level 10 beats armor 8", pickf(run(battle, ["medium"], ["armoredDefense"]), "reflexBase", "reflexUses"), { reflexBase: 10, reflexUses: "level" });
+eq("Armored Defense: armor 8 beats level 5", pickf(run(battle, ["medium"], ["armoredDefense"], 5), "reflexBase", "reflexUses"), { reflexBase: 8, reflexUses: "armor" });
+eq("Improved: level 10 + half of 8 = 14", pickf(run(battle, ["medium"], ["armoredDefense", "improvedArmoredDefense"]), "reflexBase", "reflexUses"), { reflexBase: 14, reflexUses: "levelPlusHalfArmor" });
+eq("Improved at level 1: 1 + 4 = 5, armor 8 wins", pickf(run(battle, ["medium"], ["armoredDefense", "improvedArmoredDefense"], 1), "reflexBase", "reflexUses"), { reflexBase: 8, reflexUses: "armor" });
+eq("Armor Mastery: max dex 2 -> 3", pickf(run(battle, ["medium"], ["armoredDefense", "armorMastery"]), "maxDex", "dexToReflex"), { maxDex: 3, dexToReflex: 3 });
+eq("Juggernaut: heavy armor not slowed", pickf(run(heavy, ["heavy"], ["armoredDefense", "juggernaut"]), "speed", "slowed"), { speed: 6, slowed: false });
+eq("heavy armor at speed 4 -> 3", run(heavy, ["heavy"], [], 10, 4, 4).speed, 3);
+eq("Second Skin: armor 8 -> 9, equipment 2 -> 3", pickf(run(battle, ["medium"], ["armoredDefense", "secondSkin"], 3), "armorBonus", "reflexBase", "fortEquipment"), { armorBonus: 9, reflexBase: 9, fortEquipment: 3 });
+eq("Second Skin + Improved: 10 + floor(9/2) = 14", run(battle, ["medium"], ["armoredDefense", "improvedArmoredDefense", "secondSkin"]).reflexBase, 14);
+eq("light armor never slows", run(light, ["light"], []).speed, 6);
+eq("heavy not proficient: -10", run(heavy, ["light", "medium"], []).checkPenalty, -10);
+// (proficiency by name is now resolved through the feat registry: see regtest)
+// Talent offers in the level history
+const cls = { id: "s", name: "Soldier", system: { hitDie: 10, talents: true, bonusFeats: true, startingFeats: [], talentTrees: ["Armor Specialist", "Commando"] } };
+const catalog = [{ id: "a", name: "Armored Defense", tree: "Armor Specialist", prerequisites: [] }, { id: "b", name: "Juggernaut", tree: "Armor Specialist", prerequisites: ["Armored Defense"] }, { id: "c", name: "Knack", tree: "Fortune", prerequisites: [] }, { id: "d", name: "Shield Expert", tree: "Armor Specialist", prerequisites: ["Armor Proficiency (Light)"] }];
+const view = (talents, known) => PM.progressionView(PM.buildProgression([{ classId: "s", hp: 0, choices: {} }], () => cls), { classes: [cls], talents, feats: [], abilities: {}, loc: (k, d) => d?.names ? "needs " + d.names : k, catalog, known })[0].slots.find(s => s.key === "talent").options.map(o => o.label + (o.disabled ? " [disabled]" : ""));
+eq("offers only this class's trees; prerequisites gate", view([], []), ["Armored Defense (Armor Specialist)", "Juggernaut (Armor Specialist) – needs Armored Defense [disabled]", "Shield Expert (Armor Specialist) – needs Armor Proficiency (Light) [disabled]"]);
+eq("once owned, prerequisite opens and the owned one leaves the offer", view([{ id: "x1", name: "Armored Defense", system: { tree: "Armor Specialist" } }], ["Armored Defense", "Armor Proficiency (Light)"]), ["Armored Defense (Armor Specialist)", "Juggernaut (Armor Specialist)", "Shield Expert (Armor Specialist)"]);
+console.log(fails ? fails + " FAILED" : "all passed");

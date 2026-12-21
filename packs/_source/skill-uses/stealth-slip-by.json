@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKce7396e4fc2",
+  "name": "Slip By",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-slip-by",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "When moving out of a threatened area provokes an attack of opportunity, use the result as your Reflex Defense if higher.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When moving out of a threatened area provokes an attack of opportunity, use the result as your Reflex Defense if higher.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

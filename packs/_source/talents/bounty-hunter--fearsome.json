@@ -1,0 +1,64 @@
+{
+  "_id": "sagaTa34cb183996",
+  "name": "Fearsome",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [
+      "Notorious"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "While within 6 squares of {source} and no higher in level than {source}'s heroic level.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -1,
+            "condition": "against {source}",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Opponents within 6 squares whose level is no higher than your heroic level take -1 on attack rolls against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5120000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "sagaF32fab5bf767",
+  "name": "Hijkata Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Combat Reflexes",
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": -5,
+        "onlyFor": [
+          "Hijkata Training"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Penalty on attack rolls from {source}'s Hijkata technique.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "formula": "-max(1, @abilities.dex.mod)"
+          }
+        ],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "opportunity",
+          "unarmed"
+        ],
+        "asks": true,
+        "uses": "1"
+      },
+      {
+        "label": "unarmed Attack of Opportunity at -5",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerNear": 1,
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "round",
+        "grantUnarmed": true,
+        "grantAs": "opportunity"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per round, when an adjacent enemy damages you in melee, make an unarmed Attack of Opportunity at -5 against it. Once per encounter, when your unarmed Attack of Opportunity damages an enemy, it takes a penalty on attacks equal to your Dexterity modifier (minimum -1) until the end of your next turn. Hijkata Expertise adds a guarded-ally option.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 213000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,62 @@
+{
+  "_id": "sagaTde5c0755acf",
+  "name": "Impose Confusion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Corporate Power",
+    "prerequisites": [
+      "Impose Hesitation"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "keep": "second",
+        "max": 1,
+        "condition": "Impose Hesitation: a 12-square cone",
+        "skillUse": "persuasion-impose-hesitation"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "encounter",
+        "label": "Lose a standard action",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-impose-hesitation"
+        ],
+        "asks": true,
+        "losesAction": "standard",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Impose Hesitation becomes a 12-square cone. Once per encounter, its targets can lose a standard action on their next turn instead of the normal effect.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5404000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

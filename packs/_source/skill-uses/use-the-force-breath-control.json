@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK99f05f3d5c5",
+  "name": "Breath Control",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-breath-control",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You hold your breath for a number of rounds equal to twice your Constitution score before you must make Endurance checks to keep holding it.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Use the Force to hold your breath for an extended period before Endurance checks are needed.</p>",
+    "common": false,
+    "granted": false,
+    "shortcut": "force"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "sagaEe6b5847e6ed",
+  "name": "Celegian Life-Support Chamber",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Life Support",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "The Celegian Life-Support Chamber has DR 10",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "speed",
+        "value": 0,
+        "condition": "Celegian Life-Support Chamber: fly speed +2 squares",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Lets a Celegian survive away from its homeworld. The chamber has damage reduction 10. The Celegian inside gains a +5 equipment bonus to Fortitude Defense and +2 squares of fly speed.</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 771000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

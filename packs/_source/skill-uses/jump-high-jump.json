@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK400445a70dc",
+  "name": "High Jump",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "jump"
+    ],
+    "key": "jump-high-jump",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "part of your movement",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "You clear a height in meters equal to your result divided by 12; a pole halves the DC and the lack of a 4-square running start doubles it.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Make a running jump upward. The DC is the height cleared in meters times 12 (18 for a 1.5 m square). The DC is halved if you vault with a pole of sufficient height and doubled without a running start of at least 4 squares. Distance jumped counts against your movement for the round. Taking 20 is only possible when falling carries no danger.</p>",
+    "common": true
+  }
+}

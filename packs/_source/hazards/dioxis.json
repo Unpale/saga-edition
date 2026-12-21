@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHzcca5e589cd",
+  "name": "Dioxis",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Atmosphere",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature is exposed to the gas.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "4d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 23,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>A poison gas that is breathed in.</p>",
+    "kinds": [
+      "atmosphere",
+      "poison"
+    ],
+    "grade": null
+  }
+}

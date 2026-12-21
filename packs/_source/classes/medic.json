@@ -1,0 +1,70 @@
+{
+  "_id": "sagaP5c084da32c4",
+  "name": "Medic",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 0,
+    "fortitude": 4,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Survivor",
+      "Advanced Medicine"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "knowledgeLifeSciences",
+      "treatInjury"
+    ],
+    "needFeats": [
+      "Surgical Expertise"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Medical Secret",
+        "text": "At every even-numbered class level (2nd, 4th, 6th, 8th, 10th) you gain a medical secret, which gives a bonus when using one specific application of the Treat Injury skill. Each treatment can be chosen only once."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A dedicated healer who learns specialised medical secrets, each improving one particular use of the Treat Injury skill.</p>",
+    "effects": [],
+    "pickLevels": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "pickTree": "Medical Secrets"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTe8735ba70e2",
+  "name": "Battlefield Remedy",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Veteran",
+    "prerequisites": [],
+    "requirements": "Trained in Treat Injury",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "One step better",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "treat-injury-first-aid"
+        ],
+        "steps": 1
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When your Treat Injury check for First Aid succeeds, the patient also moves +1 step on the condition track.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5988000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

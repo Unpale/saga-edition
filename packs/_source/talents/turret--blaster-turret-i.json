@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT2f2955fc5e6",
+  "name": "Blaster Turret I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Turret",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "label": "Set it up",
+        "action": "standard",
+        "text": "A small turret: Initiative +4, Perception +4, Reflex Defense 10, 10 hit points, damage threshold 8. Stay beside it to direct it.",
+        "uses": "1"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "It fires",
+        "action": "free",
+        "needsEffect": "Blaster Turret I",
+        "uses": "1",
+        "usesPer": "round",
+        "strikes": "3d6",
+        "strikeVersus": "reflex",
+        "strikeAttack": "@bab + @abilities.int.mod",
+        "strikeWithin": 60
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter as a standard action, mount a tiny blaster turret that fires once per round at targets you designate while adjacent, using your base attack bonus plus Intelligence bonus for 3d6 energy damage. Expended at the end of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5221000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

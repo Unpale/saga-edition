@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHz41862ef8d5",
+  "name": "Deadly Carnivorous Plants",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 11,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature moves within 3 squares of the plant.",
+    "attack": 13,
+    "defense": "reflex",
+    "damage": "4d6+1",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 10,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 24,
+        "requires": "",
+        "text": "As part of a move action, passes within 3 squares without setting the plant off.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 19,
+        "requires": "",
+        "text": "Identifies the plant.",
+        "ends": false
+      }
+    ],
+    "special": "A creature brought to 0 hit points by the plant takes -10 on Endurance checks while within 3 squares of it.",
+    "description": "<p>A large predatory plant that strikes at anything that comes near.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

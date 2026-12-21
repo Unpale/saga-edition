@@ -1,0 +1,65 @@
+{
+  "_id": "sagaAb39182dab06",
+  "name": "Hardened Exoskeleton (DR 2)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Damage reduction 2 against simple weapons and unarmed attacks. For a Medium or Large creature with natural armor.</p>",
+    "requirements": "Natural armor",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "unarmed"
+        ],
+        "action": ""
+      },
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Hardened Exoskeleton: damage reduction 2 also against simple weapons",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Hardened Exoskeleton",
+      "covers": [
+        "Hardened Exoskeleton"
+      ]
+    }
+  }
+}

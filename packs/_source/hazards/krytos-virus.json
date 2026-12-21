@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHz084cd17ca8",
+  "name": "Krytos Virus",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Artificial",
+      "Atmosphere",
+      "Disease"
+    ],
+    "environment": "Diseases",
+    "trigger": "A creature is exposed to the virus.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "day",
+    "recurrence": "Once a day until treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 21,
+        "requires": "",
+        "text": "Identifies the virus.",
+        "ends": false
+      },
+      {
+        "skill": "treatInjury",
+        "dc": 21,
+        "requires": "Medical kit",
+        "text": "Cures the virus (DC 16 with a bacta tank).",
+        "ends": true
+      }
+    ],
+    "special": "-5 penalty on its attack rolls against Humans. A creature that has been cured of it cannot catch it again.",
+    "description": "<p>An engineered virus aimed at non-Humans.</p>",
+    "kinds": [
+      "atmosphere",
+      "disease"
+    ],
+    "grade": null
+  }
+}

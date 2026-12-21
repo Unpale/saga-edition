@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTc03cbb09359",
+  "name": "Backstabber",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Misfortune",
+    "prerequisites": [
+      "Sneak Attack"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "flanked target",
+        "applies": "target",
+        "duration": "round",
+        "endsOn": "attack",
+        "flatFooted": true,
+        "action": "free",
+        "uses": "1",
+        "usesPer": "turn",
+        "text": "Counts as flat-footed for {source}'s next attack."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when you flank a target, treat it as flat-footed for one of your attacks.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5951000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

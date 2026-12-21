@@ -1,0 +1,47 @@
+{
+  "_id": "sagaHz2617e83b8d",
+  "name": "Sea Monster",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 10,
+    "keywords": [
+      "Contact",
+      "Natural"
+    ],
+    "environment": "Aquatic",
+    "trigger": "A creature enters a square within the creature's reach.",
+    "attack": 12,
+    "defense": "reflex",
+    "damage": "4d6+1",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "A target hit and damaged is grabbed by a tentacle.",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 11,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 19,
+        "requires": "",
+        "text": "Spots signs of a predator and knows the area is dangerous.",
+        "ends": false
+      }
+    ],
+    "special": "A grabbed target can try to escape as normal. A target that is grabbed and either reduced to 0 hit points or knocked unconscious is eaten.",
+    "description": "<p>A large sea creature that seizes swimmers with its tentacles.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

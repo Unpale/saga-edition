@@ -1,0 +1,73 @@
+{
+  "_id": "sagaUab4ec09c03f",
+  "name": "Rapid Recycler",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 500,
+    "costText": "",
+    "availability": "Military",
+    "only": "Single-shot blaster weapons without a burst or splash radius",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A blaster that normally fires only single shots can also fire in autofire mode. Switching between the two modes is a swift action.</p>",
+    "prefix": "Rapid-Cycling",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [
+      "energy"
+    ],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": true,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "autofire"
+    ],
+    "alters": [
+      {
+        "field": "autofire",
+        "how": "set",
+        "value": "yes",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 29000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

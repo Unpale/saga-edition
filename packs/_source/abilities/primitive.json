@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb41519a0835",
+  "name": "Primitive",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Does not gain Weapon Proficiency in heavy weapons, pistols or rifles as a starting feat, whatever its class would give.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Mantellian Savrip (Beast)"
+      ],
+      "plain": "Primitive",
+      "covers": [
+        "Primitive"
+      ]
+    }
+  }
+}

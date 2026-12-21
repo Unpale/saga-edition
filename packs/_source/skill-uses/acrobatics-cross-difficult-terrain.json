@@ -1,0 +1,33 @@
+{
+  "_id": "sagaKe3ec37f0b2c",
+  "name": "Cross Difficult Terrain",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-cross-difficult-terrain",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "part of your movement",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Move through difficult terrain at your normal speed instead of being slowed by it.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

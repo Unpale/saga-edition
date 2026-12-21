@@ -1,0 +1,142 @@
+<header class="saga-header">
+  <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+
+  <div class="identity">
+    <input class="name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'SAGA.Name'}}">
+    <p class="byline">
+      <span class="level">{{localize "SAGA.Level"}} {{system.level}}</span>
+      <span>{{xp.value}}{{#if xp.next}} / {{xp.next}}{{/if}} {{localize "SAGA.XP.short"}}</span>
+      {{#if xp.ready}}<span class="level-up">{{localize "SAGA.XP.ready"}}</span>{{/if}}
+      <span>{{#if system.speciesName}}{{system.speciesName}}{{else}}{{localize "SAGA.Header.noSpecies"}}{{/if}}</span>
+    </p>
+    <p class="classes">{{#if system.classSummary}}{{system.classSummary}}{{else}}{{localize "SAGA.Header.noClass"}}{{/if}}</p>
+    <div class="traits">
+      <label>{{localize "SAGA.Size.label"}}
+        <select name="system.size">{{selectOptions sizes selected=system.size localize=true}}</select></label>
+      <label>{{localize "SAGA.Speed"}}
+        <input type="number" name="system.speed" value="{{speedBase}}"> <span class="unit">{{localize "SAGA.Squares"}}</span><span class="run" data-tooltip="{{localize 'SAGA.RunTip'}}">{{localize "SAGA.RunLabel"}} {{movement.run}}</span>{{#if speedsLine}}<span class="run">{{speedsLine}}</span>{{/if}}{{#if speedNotes}}<i class="fa-solid fa-circle-info note-mark" data-tooltip="{{speedNotes}}"></i>{{/if}}
+        {{#if system.armor.slowed}}<span class="slowed" data-tooltip="{{localize 'SAGA.Armor.slowedTip'}}">{{movement.total}} {{localize "SAGA.Armor.inArmor"}}</span>{{/if}}
+        {{#if movement.laden}}<span class="slowed" data-tooltip="{{localize 'SAGA.Load.slowedTip'}}">{{movement.total}} {{localize "SAGA.Load.laden"}}</span>{{/if}}</label>
+    </div>
+  </div>
+
+  <div class="vitals">
+    <div class="hp">
+      <span class="eyebrow">{{localize "SAGA.HP"}}</span>
+      <span class="hp-fields">
+        <input type="number" name="system.hp.value" value="{{system.hp.value}}" aria-label="{{localize 'SAGA.HPCurrent'}}">
+        <span class="slash">/</span>
+        {{#if system.hasProgression}}
+        <span class="hp-max" data-tooltip="{{localize 'SAGA.Progress.hpFromHistory'}}">{{system.hp.max}}</span>
+        {{else}}
+        <input type="number" name="system.hp.max" value="{{system.hp.max}}" aria-label="{{localize 'SAGA.HPMax'}}">
+        {{/if}}
+      </span>
+      <span class="hp-bar"><span style="width: {{hpPercent}}%"></span></span>
+      <span class="hp-extras">
+        <label data-tooltip="{{localize 'SAGA.TempHP.tip'}}">{{localize "SAGA.TempHP.label"}}
+          <input type="number" name="system.hp.temp" value="{{system.hp.temp}}" min="0"></label>
+        <button type="button" class="regain{{#if secondWind.ready}} is-ready{{/if}}" data-action="secondWind"
+                data-tooltip="{{localize 'SAGA.SecondWind.tip'}}"><i class="fa-solid fa-wind" inert></i> {{localize "SAGA.SecondWind.label"}} {{secondWind.left}}/{{secondWind.max}}</button>
+        {{#if effectShield}}<span class="shield-now" data-tooltip="{{effectShield.name}}"><i class="fa-solid fa-shield-halved" inert></i> {{localize "SAGA.Item.ShieldNow"}} {{effectShield.rating}}</span>{{/if}}
+        {{#if recharge}}<button type="button" class="regain" data-action="rechargeShield" data-tooltip="{{localize 'SAGA.Recovery.rechargeTip'}}"><i class="fa-solid fa-shield-halved" inert></i> {{localize "SAGA.Recovery.recharge"}} {{recharge.current}}/{{recharge.rating}}</button>{{/if}}
+      </span>
+    </div>
+    <div class="condition" data-step="{{system.condition}}">
+      <span class="eyebrow">{{localize "SAGA.Condition.label"}}</span>
+      <div class="track" role="group" aria-label="{{localize 'SAGA.Condition.label'}}">
+        {{#each conditionSteps}}
+        <button type="button" class="step{{#if active}} active{{/if}}{{#if passed}} passed{{/if}}" data-action="setCondition"
+                data-step="{{index}}" aria-pressed="{{active}}">{{localize label}}</button>
+        {{/each}}
+      </div>
+      <span class="effect">{{conditionEffect}}</span>
+      <span class="condition-tools">
+        {{#if droid}}
+        <button type="button" class="regain" data-action="repairDroid" data-tooltip="{{localize 'SAGA.Droid.repairTip'}}" {{#unless droid.damaged}}disabled{{/unless}}><i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "SAGA.Droid.repairTitle"}}</button>
+        {{/if}}
+        {{#if system.helpless}}{{#unless droid}}
+        <button type="button" class="regain" data-action="tryToWake" data-tooltip="{{localize 'SAGA.Recovery.wakeTip'}}"><i class="fa-solid fa-heart-pulse" inert></i> {{localize "SAGA.Recovery.wake"}}</button>
+        {{/unless}}{{else}}
+        <button type="button" class="regain" data-action="recover" data-tooltip="{{localize 'SAGA.Recovery.recoverTip'}}" {{#unless system.condition}}disabled{{/unless}}><i class="fa-solid fa-arrow-up" inert></i> {{localize "SAGA.Recovery.recover"}}</button>
+        {{/if}}
+        <button type="button" class="regain{{#if conditions.prone}} is-ready{{/if}}" data-action="toggleProne" data-tooltip="{{localize (ifThen conditions.prone 'SAGA.Conditions.standUpTip' 'SAGA.Conditions.fallProneTip')}}"><i class="fa-solid fa-person-falling" inert></i> {{localize (ifThen conditions.prone "SAGA.Conditions.standUp" "SAGA.Conditions.fallProne")}}</button>
+        {{#if conditions.canSqueeze}}<button type="button" class="regain{{#if conditions.squeezing}} is-ready{{/if}}" data-action="toggleSqueeze" data-tooltip="{{localize 'SAGA.Conditions.squeezeTip'}}"><i class="fa-solid fa-compress" inert></i> {{localize (ifThen conditions.squeezing "SAGA.Conditions.stopSqueezing" "SAGA.Conditions.squeeze")}}</button>{{/if}}
+        {{#if conditions.immobilized}}<span class="hint">{{localize "SAGA.Conditions.immobilized"}}</span>{{/if}}
+        <label class="persistent" data-tooltip="{{localize 'SAGA.Recovery.persistentTip'}}"><input type="checkbox" name="system.conditionPersistent" {{checked system.conditionPersistent}}> {{localize "SAGA.Recovery.persistentLabel"}}</label>
+        {{#each system.persistentFrom}}<span class="saga-cause">{{this}}<button type="button" data-action="endPersistent" data-why="{{this}}" data-tooltip="{{localize 'SAGA.Recovery.endCause'}}" aria-label="{{localize 'SAGA.Recovery.endCause'}}"><i class="fa-solid fa-xmark" inert></i></button></span>{{/each}}
+      </span>
+    </div>
+  </div>
+
+  {{#if effects.length}}
+  <div class="effects" aria-label="{{localize 'SAGA.Effect.title'}}">
+    <span class="eyebrow">{{localize "SAGA.Effect.title"}}</span>
+    {{#each effects}}
+    <span class="effect-chip" data-effect-id="{{id}}" data-tooltip="{{tooltip}}">
+      <img src="{{img}}" alt="">{{name}}{{#if remaining}} <small>{{remaining}}</small>{{/if}}
+      <a data-action="removeEffect" aria-label="{{localize 'SAGA.Effect.remove'}}"><i class="fa-solid fa-xmark" inert></i></a>
+    </span>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="readouts">
+    {{#each defenses}}
+    <div class="readout"><span class="value">{{total}}</span><span class="eyebrow">{{localize label}}</span></div>
+    {{/each}}
+    <div class="readout threshold"><span class="value">{{system.threshold.total}}</span><span class="eyebrow">{{localize "SAGA.Threshold"}}</span></div>
+    <div class="readout resource"><a class="readout-use" data-action="useForcePoint" data-tooltip="{{localize 'SAGA.Force.useTip'}}"><i class="fa-solid fa-star" inert></i></a><input type="number" name="system.forcePoints.value" value="{{system.forcePoints.value}}"><span class="eyebrow">{{localize "SAGA.ForcePoints"}}{{#if system.forcePoints.max}} <span class="of">/ {{system.forcePoints.max}}</span>{{/if}}{{#if forcePointNotes}}<i class="fa-solid fa-circle-info note-mark" data-tooltip="{{forcePointNotes}}"></i>{{/if}}</span></div>
+    {{#if destiniesOn}}<div class="readout resource"><input type="number" name="system.destinyPoints.value" value="{{system.destinyPoints.value}}"><span class="eyebrow">{{localize "SAGA.DestinyPoints"}}</span></div>{{/if}}
+    {{#each quickRolls}}
+    <button type="button" class="readout roll" data-action="rollSkill" data-skill="{{key}}"><span class="value">{{total}}</span><span class="eyebrow">{{localize label}}</span></button>
+    {{/each}}
+  </div>
+  {{#if turn}}
+  <div class="turn-actions">
+    <span class="eyebrow">{{#if turn.leader}}{{localize "SAGA.Follower.onTurn" leader=turn.leader}}{{else}}{{localize (ifThen turn.surprise "SAGA.Turn.surprise" "SAGA.Turn.yours")}}{{/if}}</span>
+    {{#each turn.slots}}
+    <button type="button" class="turn-slot{{#unless left}} is-used{{/unless}}{{#if why}} is-blocked{{/if}}" data-action="toggleTurnSlot" data-slot="{{slot}}" data-tooltip="{{localize (ifThen left 'SAGA.Turn.leftTip' 'SAGA.Turn.usedTip')}}">{{{sagaAction slot}}} {{label}}{{#if count}} {{count}}{{/if}}{{#if why}} <small>{{why}}</small>{{/if}}</button>
+    {{/each}}
+    {{#if turn.free}}
+    <button type="button" class="turn-slot{{#if turn.free.none}} is-used{{/if}}" data-action="freeAction" data-tooltip="{{localize (ifThen turn.flatFooted 'SAGA.Turn.freeFlat' 'SAGA.Turn.freeTip')}}">{{localize "SAGA.Turn.free"}} {{turn.free.used}} / {{turn.free.limit}}</button>
+    {{else}}{{#if turn.flatFooted}}<span class="hint">{{localize "SAGA.Turn.freeFlat"}}</span>{{/if}}
+    {{/if}}
+    <span class="hint moved">{{localize "SAGA.Turn.moved"}} {{turn.moved}} / {{turn.speed}}</span>
+    <span class="turn-waits">
+      <button type="button" class="turn-slot" data-action="delay" data-tooltip="{{localize 'SAGA.Waiting.delayTip'}}"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "SAGA.Waiting.delay"}}</button>
+      <button type="button" class="turn-slot" data-action="ready" data-tooltip="{{localize 'SAGA.Waiting.readyTip'}}"><i class="fa-solid fa-hourglass-half" inert></i> {{localize "SAGA.Waiting.ready"}}</button>
+    </span>
+  </div>
+  {{/if}}
+  {{#if waiting}}{{#unless turn}}
+  {{#if waiting.delaying}}
+  <div class="turn-actions is-waiting">
+    <span class="eyebrow">{{localize "SAGA.Waiting.delaying"}}</span>
+    <button type="button" class="turn-slot" data-action="actNow" data-tooltip="{{localize 'SAGA.Waiting.actNowTip'}}"><i class="fa-solid fa-play" inert></i> {{localize "SAGA.Waiting.actNow"}}</button>
+  </div>
+  {{/if}}
+  {{#if waiting.readied}}
+  <div class="turn-actions is-waiting">
+    <span class="eyebrow">{{localize "SAGA.Waiting.readied"}}</span>
+    <span class="hint">{{waiting.readiedText}}</span>
+    <button type="button" class="turn-slot" data-action="takeReadied" data-tooltip="{{localize 'SAGA.Waiting.takeTip'}}"><i class="fa-solid fa-bolt" inert></i> {{localize "SAGA.Waiting.take"}}</button>
+  </div>
+  {{/if}}
+  {{/unless}}{{/if}}
+  {{#if aboard}}
+  <div class="aboard">
+    <div class="aboard-head">
+      <img src="{{aboard.img}}" alt="">
+      <a data-action="openVehicle" data-uuid="{{aboard.uuid}}" data-tooltip="{{localize 'SAGA.Vehicle.openSheet'}}"><strong>{{aboard.name}}</strong></a>
+      <span class="hint">{{aboard.line}}{{#if aboard.penalty}} · {{localize "SAGA.Vehicle.aboardPenalty"}} {{aboard.penalty}}{{/if}}</span>
+    </div>
+    {{#each aboard.stations}}
+    <div class="station" data-station-id="{{id}}" data-vehicle="{{vehicle}}">
+      <span class="eyebrow">{{name}}{{#if summary}} · {{summary}}{{/if}} · {{coverLabel}}</span>
+      {{> saga.stationActions this}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+</header>

@@ -1,0 +1,32 @@
+{
+  "_id": "sagaBg668c702611",
+  "name": "Enslaved",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "climb",
+      "endurance",
+      "jump"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "grapple",
+        "value": 2,
+        "formula": "",
+        "type": "competence",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>+2 competence bonus on grapple checks.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

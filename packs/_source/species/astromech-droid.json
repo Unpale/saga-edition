@@ -1,0 +1,79 @@
+{
+  "_id": "sagaS8bd6dca11cf",
+  "name": "Astromech Droid",
+  "type": "species",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 2,
+      "wis": 0,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "small",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [
+      "mechanics"
+    ],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Mechanics)",
+        "skill": "mechanics"
+      },
+      {
+        "feat": "Skill Focus (Use Computer)",
+        "skill": "useComputer"
+      }
+    ],
+    "languages": "Binary (speaks); Basic (understands)",
+    "rules": [],
+    "naturalWeapons": [],
+    "droidDegree": 2,
+    "droidSystems": [
+      "Wheeled",
+      "Walking",
+      "Magnetic Feet",
+      "Heuristic Processor",
+      "Tool x6",
+      "Claw",
+      "Diagnostics Package",
+      "Compartment Space (Per Kilogram) x2",
+      "Astrogation Buffer x5"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Droid chassis, taken in place of a species. A Small 2nd-degree droid on wheels (speed 6; 4 walking). Trained in Mechanics as a bonus trained skill. If trained in Mechanics or Use Computer it may take Skill Focus in one of them as a bonus feat (only one).</p><p><em>Comes with: Wheeled, Walking, Magnetic Feet, Heuristic Processor, Tool x6, Claw, Diagnostics Package, Compartment Space (Per Kilogram) x2, Astrogation Buffer x5.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Binary (speaks)",
+      "Basic (understands)"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

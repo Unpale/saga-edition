@@ -1,0 +1,24 @@
+{
+  "_id": "sagaNde2fd26b3c5",
+  "name": "Unleashed Strafe",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Strafe"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Use it with Strafe and an autofire weapon: the area is 4 squares long and 3 squares wide.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 14000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

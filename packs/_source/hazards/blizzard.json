@@ -1,0 +1,54 @@
+{
+  "_id": "sagaHzccf3819e0e",
+  "name": "Blizzard",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Arctic",
+    "trigger": "A creature starts its turn in the blizzard.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "2d4+2",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "hour",
+    "recurrence": "Every hour until the creature leaves the storm.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "endurance",
+        "dc": 24,
+        "requires": "",
+        "text": "Pushes on through the storm; +5 circumstance bonus to Fortitude Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 14,
+        "requires": "",
+        "text": "Recognizes the blizzard before it arrives.",
+        "ends": false
+      }
+    ],
+    "special": "Everything inside the blizzard has concealment.",
+    "description": "<p>A heavy snowstorm that wears down travelers and hides them from view.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

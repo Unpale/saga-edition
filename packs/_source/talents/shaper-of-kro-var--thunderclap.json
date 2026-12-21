@@ -1,0 +1,49 @@
+{
+  "_id": "sagaTf0ebe3f56fc",
+  "name": "Thunderclap",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shaper of Kro Var",
+    "prerequisites": [],
+    "requirements": "Bantha Rush, Force Training",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Bantha Rush",
+        "trigger": "powerDamage",
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "triggerSize": 1,
+        "pushes": 1
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When a Force Power you use deals damage, you can use Bantha Rush against that target as if you had made a melee attack.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5351000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

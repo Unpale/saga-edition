@@ -1,0 +1,88 @@
+{
+  "_id": "sagaT4f2745d9eb9",
+  "name": "Move Massive Object",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [
+      "Telekinetic Power"
+    ],
+    "requirements": "Move Object Force power",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "An area attack with a Large object (2x2)",
+        "powerFor": [
+          "Move Object"
+        ],
+        "cost": "forcePoint",
+        "setArea": "square",
+        "setAreaRadius": 2,
+        "asAreaAttack": true
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "An area attack with a Huge object (3x3)",
+        "powerFor": [
+          "Move Object"
+        ],
+        "cost": "forcePoint",
+        "setArea": "square",
+        "setAreaRadius": 3,
+        "asAreaAttack": true
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "An area attack with a Gargantuan object (4x4)",
+        "powerFor": [
+          "Move Object"
+        ],
+        "cost": "forcePoint",
+        "setArea": "square",
+        "setAreaRadius": 4,
+        "asAreaAttack": true
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "An area attack with a Colossal object (6x6)",
+        "powerFor": [
+          "Move Object"
+        ],
+        "cost": "forcePoint",
+        "setArea": "square",
+        "setAreaRadius": 6,
+        "asAreaAttack": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you move a Large or bigger object with Move Object, spend a Force Point to make an area attack with it (Large 2x2, Huge 3x3, Gargantuan 4x4, Colossal 6x6). Compare your check to each target's Reflex Defense; a hit takes the power's damage, a miss half.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5580000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

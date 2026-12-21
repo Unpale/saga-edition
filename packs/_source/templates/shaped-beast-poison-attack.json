@@ -1,0 +1,29 @@
+{
+  "_id": "sagaTplfacf55c0f",
+  "_key": "!items!sagaTplfacf55c0f",
+  "name": "Shaped Beast: Poison Attack",
+  "type": "trait",
+  "img": "icons/svg/poison.svg",
+  "system": {
+    "description": "<p>A beast altered by Yuuzhan Vong shapers; each alteration is its own template, and each raises its challenge level by 1. Force-users can still sense it.</p><p>One of its natural attacks is poisonous: a hit whose attack roll also reaches the target's Fortitude Defense deals 2 more dice and moves it 2 persistent steps down the condition track, until treated for poison.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [
+        "abilities:Shaped Venom"
+      ],
+      "fits": [
+        "beast"
+      ],
+      "kind": "creature",
+      "summary": "CL +1, a poisonous natural attack",
+      "clPlus": 1
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

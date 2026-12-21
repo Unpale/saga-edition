@@ -1,0 +1,598 @@
+/**
+ * Modifiers: what talents and feats add to a character's numbers.
+ *
+ * Each item carries a list of modifiers: { target, value, condition, group, useSkill }.
+ *   target     what it touches: "defense.reflex", "defense.all", "skill.stealth", "skill.all",
+ *              "attack.melee", "attack.all", "damage.ranged", "ability.wis", "speed", "threshold" ...
+ *              "damageTaken" and "speed" hold reminders only: the first shows whenever the character
+ *              takes damage, the second beside their speed.
+ *              "forcePoints" adds to the Force Points gained each level; its reminders show beside them.
+ *              "dr" is damage reduction (the highest applies, they never add up), "secondWind" is extra
+ *              second winds per day, and "critRange" is the lowest natural roll that threatens a critical
+ *              hit (19 for a 19-20 range), usually limited to a weapon group.
+ *              "defense.@chosen" reads the item's chosen defence.
+ *   value      the bonus (0 for a pure reminder)
+ *   formula    an amount that scales with the character, added to value: "@classLevel",
+ *              "floor(@classLevel / 2)", "max(1, @abilities.cha.mod)". See module/formula.mjs.
+ *   amountOf   the name of a talent or feat whose effect asks for an amount: the formula's "@amount" is then the
+ *              number chosen for that effect while it lasts on the character, and 0 otherwise.
+ *   onlyFor    names or tags of Force powers and skill uses: the modifier exists only on rolls of those. With no
+ *              condition it then counts by itself; with one it is an option on those rolls and no others.
+ *   targetDegree  it counts only against a droid of the degree chosen on the item.
+ *   goesWith   with rider: the other item whose option it goes with ("no penalty with Rapid Shot").
+ *   targetClasses  names of classes: the modifier counts only against a creature with levels in one of them.
+ *   marked     the modifier applies only against a creature carrying an effect this same talent put
+ *              there (your Hunter's Target, your acquired target). It is then added automatically when
+ *              that creature is targeted.
+ *   markedBy   with marked: the name of another talent whose mark counts instead (a talent that builds
+ *              on Ambush Specialist's Prime Target, say).
+ *   markOf     with marked: the uuid of the creature whose mark it must be, when not the character's own. A bonus
+ *              given to allies "against the target I spotted" is one. (An effect's definition writes "source";
+ *              it becomes the uuid of whoever applied the effect.)
+ *   condition  when it applies, in words. A modifier with a condition is never added to the sheet's
+ *              numbers; it is shown as a reminder on the stat and on its rolls.
+ *   group      a weapon group, or "@chosen" for the group typed on the item. The modifier then applies
+ *              only to weapons of that group, where it is added to the roll automatically.
+ *   useSkill   another skill whose modifier may be used in place of the target skill's.
+ *   versus     the uuid of one creature. The modifier then applies only to rolls made while that creature
+ *              is targeted, where it is added automatically. With no target chosen it shows as a reminder.
+ *              (An effect's definition writes "source"; it becomes the uuid of whoever applied the effect.)
+ *   special    a computed amount instead of a fixed value: "noStrength" removes the roller's Strength bonus.
+ *   on         a trigger: "crit" (a critical hit), "natural20" or "natural1" (that natural roll on the die). The modifier is
+ *              then a reminder that appears on the chat card only when that happens.
+ *   type       the bonus's descriptor: "competence", "insight", "morale", "force", "equipment" ...
+ *              Two bonuses of the same type to the same number do not add up: the larger one is used.
+ *              Bonuses with no type, and circumstance and dodge bonuses, do add up. Penalties always add up.
+ *
+ * An item that must be switched on (activatable) contributes only while it is active.
+ * Nothing here touches Foundry, so it can be tested on its own.
+ */
+import { readyDice } from "./formula.mjs";
+
+const DEFENSES = ["reflex", "fortitude", "will"];
+
+/** Types that only ever work against a penalty: see SAGA.offsetTypes. */
+const OFFSET_TYPES = new Set(["dual weapon", "multiattack", "into melee"]);
+
+/** Bonus types that add up with others of the same type. */
+const STACKING = new Set(["", "circumstance", "dodge"]);
+
+/** The classes a creature has levels in, as circumstances of a roll made on it ("class:jedi"). */
+export const classKeys = them => [...(them?.items?.filter(i => (i.type === "class") && (i.system.levels > 0)) ?? []).map(i => `class:${i.name.trim().toLowerCase()}`),
+  ...((them?.system?.hasDroidSystems && them.system.droid?.degree) ? [`degree:${them.system.droid.degree}`] : [])];
+
+/** Dice so many sizes larger: d6 and 1 is d8. */
+const bigger = (formula, steps) => { const sizes = [2, 3, 4, 6, 8, 10, 12]; return String(formula).replace(/d(\d+)/g, (all, n) => { const at = sizes.indexOf(Number(n)); return (at < 0) ? all : `d${sizes[Math.min(sizes.length - 1, at + steps)]}`; }); };
+
+/** Spread an "all" target over the stats it covers. Skills keep "skill.all" as its own bucket. */
+function expand(target) {
+  if ( target === "defense.all" ) return DEFENSES.map(key => `defense.${key}`);
+  if ( target === "attack.all" ) return ["attack.melee", "attack.ranged"];
+  if ( target === "damage.all" ) return ["damage.melee", "damage.ranged"];
+  return [target];
+}
+
+/**
+ * @param {object[]} items  Owned talents and feats: { name, system }
+ * @param {(item: object, formula: string) => number} [resolve]  Works out a formula for one item
+ * @returns {{totals: Record<string, number>, reminders: object[], substitutions: object[], pending: string[]}}
+ */
+export function collectModifiers(items, resolve = () => 0, { states = null, scores = null, without = [], near = null, robbed = [] } = {}) {
+  // Distance limits raised by another item ("widen"): item name to squares.
+  const widened = new Map(), larger = new Map();
+  const flat = [];
+  const reminders = [];
+  const substitutions = [];
+  const pending = [];
+  const reductions = [];
+  const softened = [];
+  // A type of bonus this creature receives higher (Inspired): type to how much.
+  const boosts = {};
+  for ( const item of items ) {
+    const s = item.system;
+    if ( s.activatable && !s.active ) continue;
+    const itemId = item.id ?? item._id ?? "";
+    for ( const [index, modifier] of (s.modifiers ?? []).entries() ) {
+      // A class's line gained at a later class level does not exist before it.
+      if ( (modifier.fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < modifier.fromLevel) ) continue;
+      // Tied to a state of the character (the armor worn, what is in hand): out of that state it does not exist.
+      const needs = [...(modifier.state ?? [])];
+      if ( needs.length && states && !needs.every(key => states.has(key)) ) continue;
+      // Only for a character whose ability score is under, or at least, some number.
+      if ( modifier.ability && scores && (modifier.ability in scores) ) {
+        const score = scores[modifier.ability];
+        if ( modifier.abilityBelow && !(score < modifier.abilityBelow) ) continue;
+        if ( modifier.abilityAtLeast && !(score >= modifier.abilityAtLeast) ) continue;
+      }
+      if ( modifier.kind === "widen" ) {
+        if ( modifier.forItem ) widened.set(modifier.forItem, Math.max(widened.get(modifier.forItem) ?? 0, modifier.value ?? 0));
+        continue;
+      }
+      if ( modifier.kind === "dieUp" ) { if ( modifier.forItem ) larger.set(modifier.forItem, (larger.get(modifier.forItem) ?? 0) + (modifier.value || 1)); continue; }
+      // Decided by who stands near: with nobody there it does not exist. With no map to count on, its words remain.
+      let count = null;
+      if ( modifier.nearSquares > 0 ) {
+        count = near ? near(modifier, item) : null;
+        if ( (count === 0) && !modifier.nearBase ) continue;
+        if ( (count === null) && !modifier.condition && !modifier.nearBase ) continue;
+      }
+      // Only aboard a vehicle of the kind chosen on the item.
+      const craft = [...(modifier.vehicleKinds ?? [])].map(kind => (kind === "@chosen") ? (s.chosenVehicle ?? "") : kind);
+      const eitherState = [...(modifier.stateAny ?? [])];
+      if ( eitherState.length && states && !eitherState.some(key => states.has(key)) ) continue;
+      // Only with one of these weapons in hand, or one of these suits worn.
+      const holding = [...(modifier.holding ?? [])].map(n => `holds:${String(n).trim().toLowerCase()}`), wearing = [...(modifier.wearing ?? [])].map(n => `wears:${String(n).trim().toLowerCase()}`);
+      if ( holding.length && states && !holding.some(key => states.has(key)) ) continue;
+      if ( wearing.length && states && !wearing.some(key => states.has(key)) ) continue;
+      const whens = [...(modifier.when ?? [])];
+      // Only for one use of a skill. With nothing else to decide it counts by itself on a roll of that use;
+      // with a condition, or as a reroll or the like, it is offered on rolls of that use and no others.
+      const useTag = modifier.skillUse ? `use:${modifier.skillUse}` : "";
+      if ( useTag && !modifier.condition && !modifier.kind ) whens.push(useTag);
+      const either = [...(modifier.whenAny ?? [])];
+      const weapons = [...(modifier.weaponNames ?? [])].map(name => name.trim().toLowerCase()).filter(Boolean);
+      const onlyFor = [...(modifier.onlyFor ?? [])].map(name => name.trim().toLowerCase()).filter(Boolean);
+      const foes = [...(modifier.targetClasses ?? [])].map(name => `class:${name.trim().toLowerCase()}`).filter(key => key !== "class:");
+      if ( modifier.targetDegree ) foes.push(`degree:${s.chosenDegree || 0}`);
+      const stateOnly = ((needs.length > 0) || (eitherState.length > 0) || (holding.length > 0) || (wearing.length > 0) || (count > 0) || !!modifier.nearBase) && !whens.length && !either.length && !weapons.length && !foes.length && !modifier.confirm && !modifier.kind;
+      // Where this modifier lives and how often it may be used. "span" is the period that ends its
+      // uses: its own, or the item's when it shares the item's uses.
+      const link = {
+        item: itemId, index, kind: modifier.kind ?? "", keep: modifier.keep ?? "second", rerollBonus: modifier.rerollBonus ?? 0,
+        dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
+        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
+        costsForce: !!modifier.costsForce, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
+      };
+      let target = modifier.target;
+      // A bonus of a type made higher (received or given): weighed where bonuses of that type are added up.
+      if ( (target === "bonus.more") || (target === "bonus.gives") ) {
+        const amount = (modifier.value ?? 0) + (modifier.formula ? resolve(item, modifier.formula, modifier) : 0);
+        if ( target === "bonus.more" ) boosts[(modifier.type ?? "").toLowerCase()] = (boosts[(modifier.type ?? "").toLowerCase()] ?? 0) + amount;
+        reminders.push({ target, value: amount, condition: "", group: "", type: (modifier.type ?? "").toLowerCase(), source: item.name, versus: "", special: "", ...link });
+        continue;
+      }
+      if ( target === "defense.@chosen" ) target = `defense.${s.chosenDefense || "reflex"}`;
+      if ( target === "skill.@chosen" ) {
+        if ( !s.chosenSkill ) { pending.push(item.name); continue; } // no skill chosen yet
+        target = `skill.${s.chosenSkill}`;
+      }
+      let group = modifier.group ?? "";
+      if ( group === "@chosen" ) {
+        group = (s.weaponGroup ?? "").trim();
+        if ( !group ) { pending.push(item.name); continue; } // nothing chosen yet: cannot apply
+      }
+      if ( modifier.useSkill ) {
+        substitutions.push({ skill: target.replace("skill.", ""), from: modifier.useSkill, source: item.name, use: modifier.skillUse ?? "", asks: !!modifier.confirm, when: [...(modifier.when ?? [])], unless: [...(modifier.unless ?? [])], untrained: !!modifier.onlyUntrained, per: modifier.per ?? "", max: modifier.max ?? 1, item: itemId, index });
+        continue;
+      }
+      // Damage reduction from different sources never adds up: treating it as one bonus type keeps the best.
+      // (A speed of one kind is the best given, not their sum.)
+      const type = /^(dr|moves\.(fly|swim|climb|burrow))$/.test(target) ? target : (modifier.type ?? "").toLowerCase();
+      let amount = (modifier.value ?? 0) + (modifier.formula ? resolve(item, modifier.formula, modifier) : 0);
+      if ( count > 0 ) {
+        if ( modifier.nearEach ) amount *= count;
+        if ( modifier.nearMax ) amount = Math.sign(amount) * Math.min(Math.abs(amount), Math.max(0, resolve(item, modifier.nearMax, modifier)));
+      }
+      if ( modifier.nearSquares > 0 && modifier.nearBase ) amount = modifier.nearBase + ((count > 0) ? amount : 0);
+      // Bonuses of a kind something takes away while it lasts (an enemy that robs those near it of morale).
+      if ( (amount > 0) && without.includes(type) ) continue;
+      for ( const key of expand(target) ) {
+        // (Taken off attack rolls alone.)
+        if ( (amount > 0) && robbed.includes(type) && key.startsWith("attack.") ) continue;
+        // Damage reduction that depends on the hit: only against some damage types, or only when something is
+        // true of the attack (the defender has cover from it). It is weighed when damage is applied.
+        const only = [...(modifier.against ?? []), ...[...(modifier.againstTags ?? [])].map(tag => `tag:${String(tag).trim().toLowerCase()}`)];
+        if ( (key === "dr") && !modifier.on && (whens.length || only.length) ) {
+          reductions.push({ value: amount, bypass: [...(modifier.bypass ?? [])], only, when: whens, firm: !!modifier.firm, source: item.name });
+          reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type, source: item.name, versus: "", special: "", ...link });
+          continue;
+        }
+        // Damage of some kinds is halved: weighed when it lands.
+        if ( key === "taken.half" ) { softened.push({ only, when: whens, source: item.name }); continue; }
+        if ( key.startsWith("action.") ) { reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type, source: item.name, versus: "", special: "", ...link }); continue; }
+        if ( modifier.on || (key === "critRange") ) {
+          reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type,
+            source: item.name, versus: "", special: "", on: modifier.on ?? "", ...((key === "critRange") ? link : {}) });
+        }
+        // Tied only to a state of the character, a bonus is simply in force while the state holds: its
+        // condition text is then just the name of the rule, and it goes on the sheet like any plain bonus.
+        else if ( (modifier.condition && !stateOnly) || group || modifier.versus || modifier.marked || modifier.kind || whens.length || modifier.confirm || modifier.dice
+          || modifier.attacks || onlyFor.length || modifier.rider || modifier.within || modifier.extraDamage || (modifier.unless ?? []).length || either.length || weapons.length || foes.length || craft.length || modifier.perAlly || modifier.allyWithin || modifier.allyMin || (modifier.versusKinds ?? []).length || OFFSET_TYPES.has(type) ) {
+          reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type,
+            source: item.name, versus: modifier.versus ?? "", special: modifier.special ?? "", marked: !!modifier.marked,
+            markSource: modifier.markedBy || item.name, markOwner: modifier.markOf ?? "", ...link });
+        }
+        else {
+          flat.push({ target: key, value: amount, type, source: item.name });
+          if ( key === "dr" ) reductions.push({ value: amount, bypass: [...(modifier.bypass ?? [])], firm: !!modifier.firm, source: item.name });
+        }
+      }
+    }
+  }
+  // A distance limit another item raises.
+  for ( const r of reminders ) if ( r.within && widened.has(r.source) ) r.within = Math.max(r.within, widened.get(r.source));
+  // Dice another item makes larger.
+  for ( const r of reminders ) if ( r.extraDamage && larger.has(r.source) ) r.extraDamage = bigger(r.extraDamage, larger.get(r.source));
+  return {
+    totals: stack(flat, boosts), reminders, substitutions, softened, byType: bestByType(flat),
+    // Dodge and deflection bonuses to Reflex Defense, for what ignores them.
+    dodge: flat.filter(m => (m.target === "defense.reflex") && ["dodge", "deflection"].includes(m.type) && (m.value > 0)).reduce((sum, m) => sum + m.value, 0), pending: [...new Set(pending)],
+    // Each damage reduction with the damage types that get past it: see applicableDR in module/damage.mjs.
+    reductions,
+    // The competence bonuses inside the totals, for options that give them up (Assured Skill).
+    competence: stack(flat.filter(entry => (entry.type === "competence") && (entry.value > 0)))
+  };
+}
+
+/** The best bonus of each named type to each number: what is lost where something leaves that type out. Dodge bonuses add up. */
+function bestByType(flat) {
+  const out = {};
+  for ( const e of flat ) {
+    if ( !(e.value > 0) || !e.type ) continue;
+    const t = out[e.target] ??= {};
+    (t[e.type] ??= {})[e.source] = (t[e.type][e.source] ?? 0) + e.value;
+  }
+  for ( const t of Object.values(out) ) for ( const [type, by] of Object.entries(t) ) t[type] = STACKING.has(type) ? Object.values(by).reduce((a, b) => a + b, 0) : Math.max(...Object.values(by));
+  return out;
+}
+
+/**
+ * Add bonuses up by the stacking rules. Per number: every penalty counts; untyped, circumstance and dodge
+ * bonuses all count; of each other type only the largest counts. Several copies of one talent count as
+ * one source whose bonus is their sum (a talent taken twice says its bonus grows).
+ */
+export function stack(entries, more = {}) {
+  const byTarget = new Map();
+  for ( const e of entries ) {
+    if ( !byTarget.has(e.target) ) byTarget.set(e.target, []);
+    byTarget.get(e.target).push(e);
+  }
+  const totals = {};
+  for ( const [target, list] of byTarget ) {
+    let total = 0;
+    const typed = new Map(); // type -> source -> summed bonus
+    for ( const e of list ) {
+      if ( (e.value < 0) || STACKING.has(e.type) ) { total += e.value; continue; }
+      if ( !typed.has(e.type) ) typed.set(e.type, new Map());
+      const sources = typed.get(e.type);
+      sources.set(e.source, (sources.get(e.source) ?? 0) + e.value);
+    }
+    // (A type this creature receives higher: the bonus that counts is raised.)
+    for ( const [type, sources] of typed ) { const best = Math.max(...sources.values()); total += best + ((best > 0) ? (more[type] ?? 0) : 0); }
+    totals[target] = total;
+  }
+  return totals;
+}
+
+const sameGroup = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/**
+ * A line as it is shown on a roll: whose it is, then what it says. Words that already begin with their item's
+ * name ("Cleave: once per round...") are not given it a second time.
+ */
+export function labelled(r, lead = "") {
+  const source = String(r.source ?? ""), words = String(r.condition ?? "");
+  const own = words.toLowerCase().startsWith(`${source.toLowerCase()}:`) ? words.slice(source.length + 1).trim() : words;
+  return `${source}: ${lead}${own}`;
+}
+
+/**
+ * What applies to one roll.
+ * @param {object[]} reminders       From collectModifiers
+ * @param {string[]} targets         Targets this roll counts as, e.g. ["skill.stealth", "skill.all"]
+ * @param {string} [weaponGroup]     The weapon's group, for weapon rolls
+ * @param {object} [context]        Who the roll is aimed at and who is rolling
+ * @param {string[]} [context.against]  Uuids of the creatures the roller has targeted
+ * @param {object} [context.abilities]  The roller's ability modifiers, for computed amounts
+ * @param {string[]} [context.marks]    Names of the roller's own talents that have an effect on a targeted creature
+ * @param {string[]} [context.triggers] What this roll set off: "crit", "natural20"
+ * @returns {{bonus: number, notes: string[], triggered: string[]}}
+ *   bonus: added to this roll with no one having to remember it; notes: reminders that may apply;
+ *   triggered: what the roll's triggers set off
+ */
+export function rollModifiers(reminders, targets, weaponGroup = "", { against = [], abilities = {}, triggers = [], marks = [], skipPlain = false, when = [], sources = null, riders = null, distance = null, twoWeaponPenalty = 0, weaponNames = [], tags = [], allies = null, kinds = [], craft = "", leaves = [] } = {}) {
+  let bonus = 0;
+  let dice = 0;
+  const extra = [];
+  // A mark is a talent's name when it is the roller's own, and "uuid|name" when it is someone else's.
+  const isMarked = r => marks.includes(r.markOwner ? `${r.markOwner}|${r.markSource ?? r.source}` : (r.markSource ?? r.source));
+  // Penalties for making several attacks, and what works against them. Nothing here can turn into a bonus.
+  let dualOffset = 0, multiPenalty = 0, multiOffset = 0, meleePenalty = 0, meleeOffset = 0;
+  // Bonuses of a named type that come in by circumstance: the best of each type counts, as on the sheet.
+  const typed = new Map();
+  const add = raw => {
+    // Counted once for each ally that stands where the rule says. With no map to count on, once.
+    const times = raw.perAlly ? Math.max(0, allies?.[raw.perAlly] ?? 1) : 1;
+    const r = times === 1 ? raw : { ...raw, value: raw.value * times, dice: (raw.dice ?? 0) * times };
+    if ( r.extraDamage ) for ( let i = 0; i < times; i++ ) extra.push(r.extraDamage);
+    if ( r.type === "dual weapon" ) { dualOffset = Math.max(dualOffset, r.value); dice += r.dice ?? 0; return; }
+    if ( r.type === "into melee" ) { if ( r.value < 0 ) meleePenalty += r.value; else meleeOffset = Math.max(meleeOffset, r.value); return; }
+    if ( r.type === "multiattack" ) { if ( r.value < 0 ) multiPenalty += r.value; else multiOffset += r.value; dice += r.dice ?? 0; return; }
+    const stacks = (r.value < 0) || !r.type || STACKING.has(r.type);
+    if ( stacks ) bonus += r.value;
+    else typed.set(r.type, Math.max(typed.get(r.type) ?? 0, r.value));
+    dice += r.dice ?? 0;
+  };
+  // Bonuses of one named type do not add up: only the best is counted, so only the best is named.
+  const named = new Map();
+  const say = r => {
+    const value = r.value ? `${r.value > 0 ? "+" : ""}${r.value}` : "";
+    const more = [r.dice ? `${r.dice > 0 ? "+" : ""}${r.dice} ${Math.abs(r.dice) === 1 ? "die" : "dice"}` : "", r.extraDamage ? `+${r.extraDamage}` : ""].filter(Boolean).join(" ");
+    const line = [`${r.source}:`, value, more, r.condition].filter(Boolean).join(" ");
+    const alone = (r.value > 0) && r.type && !STACKING.has(r.type) && !OFFSET_TYPES.has(r.type) && !r.dice && !r.extraDamage;
+    if ( !alone ) return notes.push(line);
+    const best = named.get(r.type);
+    if ( best && (best.value >= r.value) ) return;
+    if ( best ) notes[best.at] = line; else notes.push(line);
+    named.set(r.type, { value: r.value, at: best ? best.at : notes.length - 1 });
+  };
+  const notes = [];
+  const triggered = [];
+  for ( const r of reminders ) {
+    if ( !targets.includes(r.target) || (leaves.length && (r.value > 0) && leaves.includes(r.type)) ) continue;
+    // (What it does to a Force Point's dice is no part of the roll itself.)
+    if ( ["forceStep", "forceReroll", "forceInstead", "quicker", "asTwenty", "fixed", "rerollDie", "rerollLowest"].includes(r.kind) ) continue;
+    if ( r.skillUse && !when.includes(r.skillUse) ) continue;
+    if ( r.group && !(weaponGroup && sameGroup(r.group, weaponGroup)) ) continue;
+    // Only for rolls of certain powers or uses: any other roll never sees it.
+    if ( r.onlyFor?.length && !r.onlyFor.some(tag => tags.includes(tag)) ) continue;
+    if ( r.on ) {
+      if ( triggers.includes(r.on) ) triggered.push(labelled(r));
+      continue;
+    }
+    // Ruled out by something that is true of this attack, or by a target too far off for it.
+    if ( (r.unless ?? []).some(key => when.includes(key)) ) continue;
+    if ( r.within && when.includes("ranged") && (distance !== null) && (distance > r.within) ) continue;
+    // Only aboard a vehicle of certain kinds.
+    if ( r.craft?.length && !r.craft.includes(craft) ) continue;
+    // A defense that is only against certain kinds of effect.
+    if ( r.versusKinds?.length && !r.versusKinds.some(kind => kinds.includes(kind)) ) continue;
+    // Only with enough allies next to the target, counted on the map; with no map, one the player ticks is taken at their word.
+    if ( r.allyMin && !(allies ? ((allies.allyNearTarget ?? 0) >= r.allyMin) : r.confirm) ) continue;
+    // Only with an ally near enough. With no map to measure on, one the player ticks is taken at their word.
+    if ( r.allyWithin && !(allies ? ((allies.nearest ?? 9999) <= r.allyWithin) : r.confirm) ) continue;
+    // Only with certain weapons, by name or group; and where it names several circumstances of which one is enough.
+    if ( r.weapons?.length && !r.weapons.some(name => weaponNames.includes(name)) ) continue;
+    if ( r.whenAny?.length && !r.whenAny.some(key => when.includes(key)) ) continue;
+    if ( r.foes?.length && !r.foes.some(key => when.includes(key)) ) continue;
+    // It goes with an option of the same item: it counts when that option was ticked, and only then.
+    if ( r.rider ) {
+      if ( !riders?.has(r.goesWith || r.source) || !(r.when ?? []).every(key => when.includes(key)) ) continue;
+      add(r);
+      say(r);
+      continue;
+    }
+    // Tied to circumstances of the attack: it counts when all of them hold, and not at all otherwise.
+    // One that needs the player's say-so counts only once they have ticked it (its source is then among "sources").
+    if ( r.when?.length || r.whenAny?.length || r.weapons?.length || r.foes?.length || (r.craft?.length && !r.condition && !r.kind) || r.perAlly || r.allyWithin || r.allyMin || r.versusKinds?.length || r.confirm ) {
+      if ( !(r.when ?? []).every(key => when.includes(key)) ) continue;
+      if ( r.perAlly && !when.includes(r.perAlly) ) continue;
+      if ( r.confirm && !sources?.has(r.source) ) continue;
+      // Tied to the creature this item (or another) has marked as well: then it must be that creature.
+      if ( r.marked && !isMarked(r) ) continue;
+      add(r);
+      say(r);
+      continue;
+    }
+    // An option ticked on the attack carries its damage with it: the same item's lines for this roll count too.
+    if ( sources?.has(r.source) && r.condition && !r.kind && !r.marked && !r.versus ) {
+      add(r);
+      say(r);
+      continue;
+    }
+    if ( r.marked ) {
+      const value = r.value ? `${r.value > 0 ? "+" : ""}${r.value} ` : "";
+      if ( isMarked(r) ) {
+        // The target is the one this talent marked: add it (its dice and extra damage too), and say so.
+        add(r);
+        notes.push(r.value ? `${r.source}: ${value}applied against ${r.markOwner ? "the" : "your"} marked target` : labelled(r));
+      }
+      // Nobody targeted: it cannot be told who this is aimed at, so remind. Someone else targeted: silent.
+      else if ( !against.length && r.condition ) notes.push(labelled(r, value));
+      continue;
+    }
+    if ( r.versus ) {
+      if ( against.includes(r.versus) ) {
+        // Aimed at the very creature this applies against: add it, and say so.
+        const amount = (r.value ?? 0) + (r.special === "noStrength" ? -Math.max(0, abilities.str ?? 0) : 0);
+        bonus += amount;
+        if ( amount ) notes.push(`${r.source}: ${amount > 0 ? "+" : ""}${amount} applied against this target`);
+        else if ( r.condition ) notes.push(labelled(r));
+      }
+      else if ( !against.length && r.condition ) {
+        // Nobody targeted, so it cannot be told who this is aimed at: remind, in case.
+        const value = r.value ? `${r.value > 0 ? "+" : ""}${r.value} ` : "";
+        notes.push(labelled(r, value));
+      }
+      // Aimed at somebody else: it does not apply, and nothing is said.
+      continue;
+    }
+    // Tied to this kind of roll and to nothing else: it simply counts, and is named.
+    if ( r.onlyFor?.length && !r.condition && !r.kind ) { add(r); say(r); continue; }
+    if ( r.condition ) {
+      // With skipPlain the player chooses these in the roll dialog (see rollOptions), so nothing is said here.
+      if ( skipPlain ) continue;
+      const value = r.value ? `${r.value > 0 ? "+" : ""}${r.value} ` : "";
+      notes.push(labelled(r, value));
+    }
+    else { bonus += r.value; dice += r.dice ?? 0; if ( r.extraDamage ) extra.push(r.extraDamage); }
+  }
+  // (A type this creature receives higher: what counts of it is raised.)
+  const more = {};
+  for ( const r of reminders ) if ( r.target === "bonus.more" ) more[r.type] = (more[r.type] ?? 0) + (r.value ?? 0);
+  for ( const [type, value] of typed ) bonus += value + ((value > 0) ? (more[type] ?? 0) : 0);
+  // Two weapons: the penalty, less the best mastery, never better than nothing. Then every multiple-attack
+  // penalty together, less whatever reduces them, again never better than nothing.
+  const dual = Math.min(0, twoWeaponPenalty + dualOffset);
+  const several = Math.min(0, dual + multiPenalty + multiOffset);
+  // Shooting into a melee: the penalty, less whatever offsets it. Never a bonus.
+  bonus += Math.min(0, meleePenalty + meleeOffset);
+  bonus += several;
+  return { bonus, dice, extra, several, notes: [...new Set(notes)], triggered: [...new Set(triggered)] };
+}
+
+/**
+ * The lowest natural roll that threatens a critical hit with a weapon of this group. 20 unless a talent
+ * widens it. Only a natural 20 hits automatically; a lower threat is a critical hit only if it hits.
+ */
+/**
+ * The margin by which an attack that beats its target's defense is a critical hit, from whatever says so for
+ * this roll (by its tags). Null: nothing does.
+ */
+export function critMargin(reminders, tags = []) {
+  let least = null;
+  for ( const r of reminders ) {
+    if ( (r.target !== "critMargin") || r.on ) continue;
+    if ( r.onlyFor?.length && !r.onlyFor.some(tag => tags.includes(tag)) ) continue;
+    if ( (least === null) || (r.value < least) ) least = r.value;
+  }
+  return least;
+}
+
+export function critThreshold(reminders, weaponGroup = "", { when = null, sources = null, weaponNames = [] } = {}) {
+  let lowest = 20;
+  for ( const r of reminders ) {
+    if ( (r.target !== "critRange") || r.on ) continue;
+    if ( r.foes?.length && !r.foes.some(key => when?.includes(key)) ) continue;
+    // (Asked about, or tied to circumstances: only where the roll says they hold.)
+    if ( r.confirm ? !sources?.has(r.source) : r.condition ) continue;
+    if ( (r.when?.length || r.unless?.length) && (!when || !(r.when ?? []).every(k => when.includes(k)) || (r.unless ?? []).some(k => when.includes(k))) ) continue;
+    if ( r.weapons?.length && !r.weapons.some(name => weaponNames.includes(name)) ) continue;
+    if ( r.group && !(weaponGroup && sameGroup(r.group, weaponGroup)) ) continue;
+    if ( (r.value >= 2) && (r.value < lowest) ) lowest = r.value;
+  }
+  return lowest;
+}
+
+/** A one-line description of a modifier, for the item sheet. */
+export function describeModifier(modifier, labelFor) {
+  const value = modifier.useSkill ? `= ${labelFor(`skill.${modifier.useSkill}`)}`
+    : modifier.formula ? `${modifier.value ? `${modifier.value} + ` : "+ "}${modifier.formula}${modifier.type ? ` ${modifier.type}` : ""}`
+    : modifier.value ? `${modifier.value > 0 ? "+" : ""}${modifier.value}${modifier.type ? ` ${modifier.type}` : ""}` : "";
+  const group = modifier.group ? ` [${modifier.group === "@chosen" ? "chosen weapon group" : modifier.group}]` : "";
+  const condition = modifier.condition ? `: ${modifier.condition}` : "";
+  return `${labelFor(modifier.target)} ${value}${group}${condition}`.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * A modifier's option and limit as short tags for the item sheet: ["reroll", "keep the better", "2 per encounter"].
+ * @param {object} modifier
+ * @param {(key: string, data?: object) => string} loc   Localizer for keys under SAGA.Edit
+ */
+export function modifierTags(modifier, loc) {
+  const tags = [];
+  if ( modifier.kind ) tags.push(loc(`kinds.${modifier.kind}`));
+  if ( ["reroll", "rollTwice"].includes(modifier.kind) ) tags.push(loc(`keeps.${modifier.keep}`));
+  if ( modifier.kind === "minDie" ) tags.push(loc("dieSays", { from: modifier.dieFrom, to: modifier.dieTo, as: modifier.dieAs }));
+  if ( modifier.per === "item" ) tags.push(loc("periods.item"));
+  else if ( modifier.per ) tags.push(loc("perSays", { max: modifier.max, per: loc(`periodWords.${modifier.per}`) }));
+  return tags;
+}
+
+/* -------------------------------------------- */
+/*  What a check's dialog offers                */
+/* -------------------------------------------- */
+
+/**
+ * Sort the reminders that touch a check into what the roll dialog and the chat card offer, going by each
+ * modifier's "kind". Nothing is read from its wording. Reminders aimed at one creature, at a marked target or waiting for a trigger are left to
+ * rollModifiers, which applies them by itself.
+ * @param {object[]} reminders   From collectModifiers
+ * @param {string[]} targets     Modifier targets this roll counts as
+ * @param {string} [weaponGroup] The group of the weapon in use
+ * @param {object} [o]
+ * @param {string[]} [o.when]       Circumstances of the attack already known
+ * @param {string[]} [o.undecided]  Circumstances the player has yet to choose
+ * @returns {{bonuses: object[], notes: object[], take10: object[], take20: object[], twice: object[], rerolls: object[]}}
+ *   bonuses  a number to add if the player says the condition holds
+ *   notes    special uses and rules in words
+ *   take10 / take20  traits that widen when the character may take 10 or 20
+ *   twice    ways to roll two dice and keep one, chosen before rolling
+ *   rerolls  rerolls decided after seeing the roll; they become buttons on the chat card
+ *   floor    low die results that count as a higher one (Exceptional Skill), applied by the roll
+ */
+export function rollOptions(reminders, targets, weaponGroup = "", { when = [], undecided = [], distance = null, weaponNames = [], tags = [], craft = "", marks = [] } = {}) {
+  const out = { bonuses: [], notes: [], take10: [], take20: [], twice: [], rerolls: [], forceDice: [], fixed: [], dieRerolls: [], quicker: [], floor: null };
+  for ( let r of reminders ) {
+    if ( !targets.includes(r.target) || r.on || r.versus || r.rider ) continue;
+    // Tied to a marked creature: a way of rolling it is offered when that creature is the one aimed at; anything else is rollModifiers'.
+    if ( r.marked && !(r.kind && marks.includes(r.markOwner ? `${r.markOwner}|${r.markSource ?? r.source}` : (r.markSource ?? r.source))) ) continue;
+    // A reroll that waits for a Force Point spent on the roll: offered, and shown on the card once one is.
+    const waitsForce = (r.kind === "reroll") && (r.when ?? []).includes("forceSpent");
+    if ( waitsForce ) r = { ...r, when: r.when.filter(k => k !== "forceSpent") };
+    // One for a single use of a skill belongs only to rolls of that use.
+    if ( r.skillUse && !when.includes(r.skillUse) ) continue;
+    if ( r.onlyFor?.length && !r.onlyFor.some(tag => tags.includes(tag)) ) continue;
+    if ( r.craft?.length && !r.craft.includes(craft) ) continue;
+    if ( (r.unless ?? []).some(key => when.includes(key)) ) continue;
+    if ( r.within && when.includes("ranged") && (distance !== null) && (distance > r.within) ) continue;
+    if ( r.weapons?.length && !r.weapons.some(name => weaponNames.includes(name)) ) continue;
+    if ( r.foes?.length && !r.foes.some(key => when.includes(key)) ) continue;
+    // Tied to circumstances of the attack. Unless it needs the player's say-so it counts by itself, so it
+    // is no option. If it does, it is offered where its circumstances hold, or may yet be chosen.
+    if ( r.when?.length || r.whenAny?.length || r.weapons?.length || r.foes?.length || r.perAlly || r.allyWithin || r.allyMin || r.confirm ) {
+      if ( !r.confirm && !r.kind ) continue;
+      if ( !(r.when ?? []).every(key => when.includes(key) || (!r.kind && undecided.includes(key))) ) continue;
+      if ( r.whenAny?.length && !r.whenAny.some(key => when.includes(key) || undecided.includes(key)) ) continue;
+    }
+    // One for a weapon group belongs only to attacks with that group.
+    if ( r.group && !(weaponGroup && sameGroup(r.group, weaponGroup)) ) continue;
+    if ( !r.kind && !r.condition ) continue;
+    const label = r.condition ? labelled(r) : r.source;
+    // Enough to find the modifier again and count its uses.
+    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.source, costsForce: !!r.costsForce };
+    switch ( r.kind ) {
+      case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: r.rerollBonus, costsForce: !!r.costsForce, needsForce: waitsForce }); break;
+      // One die of a damage roll rolled again.
+      case "rerollDie": case "rerollLowest": out.dieRerolls.push({ ...use, kind: r.kind }); break;
+      // (Tied to this very roll by a tag: it is not a choice, it is how the roll is made.)
+      case "rollTwice": out.twice.push({ ...use, keep: r.keep === "second" ? "better" : r.keep, dropCompetence: r.dropCompetence, tied: !!r.onlyFor?.length, count: Math.max(2, r.dice || 2) }); break;
+      // More dice when a Force Point is spent on the roll, the best one kept.
+      case "forceDie": out.forceDice.push({ ...use, dice: Math.max(1, r.value || 1), darkSide: r.darkSide ?? 0 }); break;
+      // What they do to a Force Point's dice is asked for when one is spent.
+      case "forceStep": case "forceReroll": case "forceInstead": break;
+      // A die that already shows so much counts as a 20; somebody else makes the check, at a number that stands.
+      case "asTwenty": out.rerolls.push({ ...use, keep: "twenty", least: r.value || 20 }); break;
+      case "fixed": out.fixed.push({ ...use, value: r.value }); break;
+      // (Offered where what the use takes is chosen; on an attack, as a choice that makes another option cost less.)
+      case "quicker": if ( targets.some(t => t.startsWith("attack.")) ) out.quicker.push(use); break;
+      case "take10": out.take10.push(use); break;
+      case "take20": out.take20.push(use); break;
+      // Always in force, so the roll applies it by itself.
+      case "minDie": out.floor = { source: r.source, from: r.dieFrom, to: r.dieTo, as: r.dieAs }; break;
+      default:
+        if ( r.value || r.dice || r.attacks ) out.bonuses.push({ ...use, value: r.value, dice: r.dice ?? 0 });
+        else out.notes.push(use);
+    }
+  }
+  return out;
+}
+
+/**
+ * What something of a character's does to the dice of a Force Point spent on a roll: so many sizes larger, and dice that
+ * come up below a number rolled again.
+ */
+export function forceDiceFor(reminders, targets, { group = "", when = [], tags = [], weaponNames = [] } = {}) {
+  let step = 0, atLeast = 0;
+  for ( const r of reminders ) {
+    if ( !["forceStep", "forceReroll"].includes(r.kind) || !targets.includes(r.target) ) continue;
+    if ( r.skillUse && !when.includes(r.skillUse) ) continue;
+    if ( (r.when ?? []).some(k => !when.includes(k)) || (r.unless ?? []).some(k => when.includes(k)) ) continue;
+    if ( r.group && !(group && sameGroup(r.group, group)) ) continue;
+    if ( r.weapons?.length && !r.weapons.some(name => weaponNames.includes(name)) ) continue;
+    if ( r.onlyFor?.length && !r.onlyFor.some(tag => tags.includes(tag)) ) continue;
+    if ( r.kind === "forceStep" ) step += r.value || 1; else atLeast = Math.max(atLeast, r.value || 2);
+  }
+  return { step, atLeast };
+}
+
+/** A fixed number, or the most the dice can show, that may stand in for a Force Point's roll. */
+export function forceInsteadOf(reminders, targets, { group = "", tags = [] } = {}) {
+  return reminders.filter(r => (r.kind === "forceInstead") && targets.includes(r.target) && !(r.group && !(group && sameGroup(r.group, group))) && !(r.onlyFor?.length && !r.onlyFor.some(t => tags.includes(t))));
+}
+
+/** What a thing costs of the turn, after whatever of the character's makes it cost something else. */
+export function actionFor(reminders, deed, kind, times = 1, { when = [], tags = [] } = {}) {
+  const r = (reminders ?? []).find(x => (x.target === `action.${deed}`) && x.action && (x.when ?? []).every(k => when.includes(k)) && (!x.onlyFor?.length || x.onlyFor.some(t => tags.includes(t))));
+  return r ? { kind: r.action, times: r.actionTimes ?? 1, source: r.source } : { kind, times, source: "" };
+}

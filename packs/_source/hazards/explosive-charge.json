@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHz49a325e0ee",
+  "name": "Explosive Charge",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "The timer runs out; attacks every creature, droid and object in a 1-square burst.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "10d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "mechanics",
+        "dc": 16,
+        "requires": "",
+        "text": "Disarms the charge.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A powerful explosive set on a timer.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "energy",
+    "area": "burst",
+    "areaRadius": 1,
+    "explosive": "charge"
+  }
+}

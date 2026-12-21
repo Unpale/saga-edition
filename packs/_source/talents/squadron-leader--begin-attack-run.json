@@ -1,0 +1,66 @@
+{
+  "_id": "sagaTa78585c2de4",
+  "name": "Begin Attack Run",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Squadron Leader",
+    "prerequisites": [],
+    "requirements": "Charisma 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Designated by {source}: squadron vehicles making an Attack Run against it get +5 instead of +2.",
+        "modifiers": [
+          {
+            "target": "against.attack",
+            "value": 3,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "attackRun"
+            ]
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, designate one target; vehicles in your squadron making an Attack Run against it get +5 on attacks instead of +2. One target at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5611000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

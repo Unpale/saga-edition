@@ -1,0 +1,91 @@
+{
+  "_id": "sagaA3cfe565e2fe",
+  "name": "Energy Shield, Medium (SR 15)",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "armorType": "medium",
+    "reflex": 0,
+    "fortitude": 0,
+    "maxDex": 3,
+    "attuned": false,
+    "powered": false,
+    "upgradeSlots": 1,
+    "noSpeedPenalty": true,
+    "layered": true,
+    "shieldRating": 15,
+    "shieldCurrent": 0,
+    "charges": 5,
+    "chargesLeft": 5,
+    "fit": "medium",
+    "weight": 1,
+    "cost": 4500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Energy shield: its Shield Rating stops only Energy damage; other damage types bypass it",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Energy shield",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Your energy shield is active: its Shield Rating protects you against Energy damage until the end of the encounter.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "rules": [],
+    "description": "<p>Personal energy shield. Activate as a Swift Action, once per encounter, spending one of its usual 5 charges; it lasts to the end of the encounter and gives a Shield Rating against Energy damage only. Its Shield Rating sets price and proficiency. Without Armor Proficiency (Medium) while active: -5 Reflex Defense and no Dexterity bonus to Reflex. Armor check penalty and max Dex apply only while active. Does not reduce speed.</p><p><em>Switching it on is a swift action, uses one charge, and can be done once an encounter. The shield lasts until the encounter ends.</em></p>",
+    "shieldAgainst": [
+      "energy"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 633000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

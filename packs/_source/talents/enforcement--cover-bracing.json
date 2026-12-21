@@ -1,0 +1,47 @@
+{
+  "_id": "sagaTecd1fe1dc54",
+  "name": "Cover Bracing",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Enforcement",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "action.brace",
+        "value": 0,
+        "condition": "",
+        "action": "swift",
+        "when": [
+          "meCovered"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Brace an autofire weapon with one swift action instead of two when adjacent to an object giving you cover from all target squares.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5163000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

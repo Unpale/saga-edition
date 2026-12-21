@@ -1,0 +1,37 @@
+{
+  "_id": "sagaT6540aec30a9",
+  "name": "Ataru",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Forms",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "ataru"
+    ],
+    "description": "<p>Add your Dexterity bonus instead of your Strength bonus to lightsaber damage, doubled when you wield it in two hands.</p><p><em>Applied automatically.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1149000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

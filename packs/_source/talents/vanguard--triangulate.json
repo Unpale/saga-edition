@@ -1,0 +1,104 @@
+{
+  "_id": "sagaT0b574c1fe83",
+  "name": "Triangulate",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Vanguard",
+    "prerequisites": [
+      "Enhanced Vision"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "marked": true
+      }
+    ],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "marked": true,
+            "markedBy": "Triangulate",
+            "markOf": "source",
+            "kind": "reroll",
+            "keep": "second"
+          }
+        ],
+        "action": "",
+        "within": 99,
+        "endsWhenChosen": true
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Triangulated by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, if you and an ally both see and are aware of a target, you and allies who can hear you may each reroll one ranged attack against it, keeping the second result.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5095000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "sagaAb10b4d25cea",
+  "name": "Fear Toxin",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A contact poison: attack +10 against Will Defense. On a hit the creature is gripped by paralysing fear and can take no actions until treated (Treat Injury DC 15).</p>",
+    "attack": 10,
+    "defense": "will",
+    "livingOnly": true,
+    "kinds": [
+      "poison",
+      "contact",
+      "fear"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "trigger": "Its surface touches a creature's bare skin.",
+    "effect": "Paralysed by fear: can take no actions.",
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "",
+        "text": "Ends the paralysing fear.",
+        "ends": true
+      }
+    ],
+    "blocksActions": [
+      "standard",
+      "move",
+      "swift"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gray Fear Moss"
+      ],
+      "plain": "Fear Toxin",
+      "covers": [
+        "Fear Toxin"
+      ]
+    }
+  }
+}

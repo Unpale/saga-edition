@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTe575e866211",
+  "name": "Drain Force",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [
+      "Affliction"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Regain a Force power; the target loses a Force Point",
+        "trigger": "damage",
+        "triggerWhen": [
+          "targetForce"
+        ],
+        "regains": "power",
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction when you damage a Force-sensitive opponent, regain one spent Force power and the target loses a Force Point.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5398000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

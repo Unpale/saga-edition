@@ -1,0 +1,56 @@
+{
+  "_id": "sagaT1b2a79de4fd",
+  "name": "Combat Trance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Weapon Master",
+    "prerequisites": [],
+    "requirements": "Battle Strike",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Battle Strike"
+        ],
+        "eachRound": true,
+        "text": "The first melee attack of each round has the bonus of Battle Strike. It ends after a round without one.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 1,
+            "condition": "",
+            "type": "force"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After you use Battle Strike, its attack bonus applies to your first melee attack each round until the encounter ends. Ends if you go a round without attacking.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5287000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

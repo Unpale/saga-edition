@@ -1,0 +1,45 @@
+{
+  "_id": "sagaL953b65a7cc4",
+  "name": "Improved Telepathy",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-the-force-telepathy",
+        "kind": "reroll",
+        "keep": "better"
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Whenever you use the Telepathy application of Use the Force, you may roll the check again and keep the better of the two results.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

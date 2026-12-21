@@ -1,0 +1,40 @@
+{
+  "_id": "sagaT863cc59cb63",
+  "name": "Educated",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lineage",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You can make any Knowledge check untrained.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "knowledge-expert-knowledge",
+      "knowledge-anticipate-enemy-strategy",
+      "knowledge-battlefield-tactics"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1067000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

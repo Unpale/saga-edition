@@ -1,0 +1,45 @@
+{
+  "_id": "sagaL22a335a5dbb",
+  "name": "Improved Kinetic Combat",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Kinetic Combat",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Kinetic Combat: Kinetic Combat can wield up to three weapons; moving and attacking with one is still a standard action",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Kinetic Combat"
+        ]
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Kinetic Combat lets you wield up to three weapons at once. Moving and attacking with any one of them still takes a standard action.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 13000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

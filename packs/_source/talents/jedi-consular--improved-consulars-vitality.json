@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT36843d7b540",
+  "name": "Improved Consular's Vitality",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Consular",
+    "prerequisites": [
+      "Consular's Vitality"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "trigger": "damage",
+        "triggerWhen": [
+          "lightsaber"
+        ],
+        "modifiers": [
+          {
+            "target": "action.effect",
+            "value": 0,
+            "condition": "",
+            "action": "free",
+            "onlyFor": [
+              "Consular's Vitality"
+            ]
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>After you damage a target with a lightsaber attack, you can use Consular's Vitality as a free action instead of a swift action until the start of your next turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5009000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

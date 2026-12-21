@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKc02b2ef590e",
+  "name": "Outmaneuver",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeTactics"
+    ],
+    "key": "knowledge-outmaneuver",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "an enemy officer may oppose with Knowledge (Tactics)",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Until your next turn, opponents in sight lose competence, insight and morale bonuses on attacks and dodge bonuses to Reflex Defense.",
+    "failure": "No effect.",
+    "tiers": [],
+    "description": "<p>Until your next turn, opponents in sight lose competence, insight and morale bonuses on attacks and dodge bonuses to Reflex Defense. No effect.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

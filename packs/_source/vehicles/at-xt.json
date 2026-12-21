@@ -1,0 +1,223 @@
+{
+  "_id": "sagaV500d6cf28b9",
+  "name": "AT-XT",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "large",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 26
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 80,
+      "max": 80,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 4,
+      "starship": 0
+    },
+    "maxVelocity": "25 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 0,
+    "cargo": "12 Kilograms",
+    "consumables": "2 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "14,700 (2,200 Used)",
+    "stations": [
+      {
+        "id": "d442a536",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Proton Grenade Launchers, Twin: expends 2 proton grenades.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "AT-XT",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "518e18dec25085e8",
+      "name": "Laser Cannon, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "d442a536",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 4500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "c7dfc65575f75cda",
+      "name": "Proton Grenade Launchers, Twin",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "",
+        "costBase": 0,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 0,
+        "availability": "Military",
+        "station": "d442a536",
+        "damage": "8d6",
+        "multiplier": 1,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "burst",
+        "areaRadius": 4,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "Proton Grenades",
+        "ammoCapacity": 18,
+        "ammoLeft": 18,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Launches proton grenades, which detonate on impact. The shot is an area attack: one attack roll compared to the Reflex Defense of every target in a 3-square burst. Targets hit take full damage, targets missed take half.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "1a85013015de0a1d",
+      "name": "Starship Shields, SR 5",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "shield",
+        "shieldRating": 5,
+        "shieldCurrent": 5,
+        "active": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 4900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 14,
+        "flatFooted": 13,
+        "fortitude": 18,
+        "threshold": 21,
+        "hp": 80,
+        "initiative": 8,
+        "perception": 8,
+        "pilot": 8,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 12,
+        "baseAttack": 5,
+        "weapons": {
+          "Laser Cannon, Double": {
+            "attack": 8,
+            "damage": "4d10x2"
+          },
+          "Proton Grenade Launchers, Twin": {
+            "attack": 8,
+            "damage": "8d6 (Expends 2 Proton Grenades), 4-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

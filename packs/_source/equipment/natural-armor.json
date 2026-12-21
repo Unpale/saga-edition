@@ -1,0 +1,56 @@
+{
+  "_id": "sagaE4e6045f1052",
+  "name": "Natural Armor",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Bio-Implants",
+    "implant": "bioImplant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 7000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Bio-implant that grows a chitin layer on the skin. The recipient's natural armor bonus goes up by 1, or becomes +1 if it had none. A natural armor bonus stacks with an armor bonus.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 892000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

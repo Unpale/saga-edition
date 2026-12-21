@@ -1,0 +1,68 @@
+{
+  "_id": "sagaTf67f6d5954e",
+  "name": "Retreating Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "Retreating Fire"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "While running or moving twice away from a pursuer",
+        "action": "free",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "rangedAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When moving away from a pursuer and you Run or take two move actions, make one ranged attack at -5 as part of a move action. Spend a Force Point to avoid the penalty.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "move",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5893000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

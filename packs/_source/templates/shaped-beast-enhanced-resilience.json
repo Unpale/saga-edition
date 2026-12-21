@@ -1,0 +1,30 @@
+{
+  "_id": "sagaTpl5d3b81315",
+  "_key": "!items!sagaTpl5d3b81315",
+  "name": "Shaped Beast: Enhanced Resilience",
+  "type": "trait",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>A beast altered by Yuuzhan Vong shapers; each alteration is its own template, and each raises its challenge level by 1. Force-users can still sense it.</p><p>Improved Damage Threshold as a bonus feat, and 2 more hit points per level.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [
+        "feats:Improved Damage Threshold"
+      ],
+      "fits": [
+        "beast"
+      ],
+      "kind": "creature",
+      "summary": "CL +1, Improved Damage Threshold, +2 hp per level",
+      "clPlus": 1,
+      "hpPerLevel": 2
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

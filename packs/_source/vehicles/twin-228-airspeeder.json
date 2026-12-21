@@ -1,0 +1,101 @@
+{
+  "_id": "sagaV838f5627d58",
+  "name": "Twin-228 Airspeeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 2,
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 20
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 60,
+      "max": 60,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "800 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 1,
+    "cargo": "60 Kilograms (460 kg with Cargo Pod)",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "22,000 (13,500 Used)",
+    "stations": [
+      {
+        "id": "c904f78f",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "16900c8f",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p>Also has: Cargo Pod.</p>"
+  },
+  "prototypeToken": {
+    "name": "Twin-228 Airspeeder",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 41300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 2,
+        "reflex": 16,
+        "flatFooted": 11,
+        "fortitude": 16,
+        "threshold": 26,
+        "hp": 60,
+        "initiative": 9,
+        "perception": 6,
+        "pilot": 9,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 18,
+        "baseAttack": 2,
+        "weapons": {}
+      }
+    }
+  }
+}

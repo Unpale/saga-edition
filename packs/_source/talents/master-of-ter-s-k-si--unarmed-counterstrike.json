@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTd381e5b08eb",
+  "name": "Unarmed Counterstrike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Master of Teräs Käsi",
+    "prerequisites": [
+      "Teräs Käsi Basics",
+      "Unarmed Parry"
+    ],
+    "requirements": "Martial Arts I, Martial Arts II",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "after an Unarmed Parry, unarmed",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "melee"
+        ],
+        "action": "reaction",
+        "grants": "meleeAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you parry a melee attack with Unarmed Parry, make an unarmed attack against the attacker as a reaction.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5626000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

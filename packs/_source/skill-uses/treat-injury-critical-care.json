@@ -1,0 +1,105 @@
+{
+  "_id": "sagaKfeeddeba1f6",
+  "name": "Critical Care",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-critical-care",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute",
+    "needs": [
+      "Medpac",
+      "Surgery Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Each previous Critical Care attempt in the last 24 hours",
+        "value": -5,
+        "to": "check",
+        "auto": ""
+      },
+      {
+        "label": "Treating yourself",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The creature regains hit points equal to its character level, +1 per point by which the check exceeds the DC.",
+    "failure": "The creature overdoses and takes damage equal to its damage threshold; if that would reduce it to 0 hit points it dies unless it can spend a Force Point to save itself.",
+    "tiers": [],
+    "description": "<p>Use a further Medpac on a creature within the same 24-hour period, expending the Medpac's contents. Each earlier Critical Care attempt on it in the last 24 hours, successful or not, gives -5 on the check. You can treat yourself at -5.</p>",
+    "common": false,
+    "consumes": [
+      "Medpac"
+    ],
+    "effects": [
+      {
+        "label": "Hit points regained",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "@target.level + @margin",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      },
+      {
+        "label": "Overdose",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "@target.threshold",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

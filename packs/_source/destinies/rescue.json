@@ -1,0 +1,75 @@
+{
+  "_id": "sagaDe43b6796944",
+  "name": "Rescue",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>You are destined to save a person from death or an object from destruction. Often you do not know whom or what, or when: you must be in the right place at the right time.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "Two ability scores of your choice rise by 1 each.",
+    "modifiers": [
+      {
+        "target": "score.str",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "score.dex",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "allies",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 2,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ]
+  }
+}

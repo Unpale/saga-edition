@@ -1,0 +1,57 @@
+{
+  "_id": "sagaTd4ed038c1dd",
+  "name": "Greater Dark Side Talisman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side Devotee",
+    "prerequisites": [
+      "Dark Side Talisman"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Talisman",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 2,
+            "type": "force",
+            "versusKinds": [
+              "lightSidePower"
+            ]
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it, gain +2 Force bonus to all defenses against [Light Side] powers. Only one dark side talisman of either kind at a time; if destroyed, wait 24 hours.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5258000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

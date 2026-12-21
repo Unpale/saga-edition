@@ -1,0 +1,36 @@
+{
+  "_id": "sagaK8aca6a2e17a",
+  "name": "Stay in Saddle",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-stay-in-saddle",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You stay in the saddle.",
+    "failure": "You fall from the mount.",
+    "tiers": [],
+    "description": "<p>React instantly to avoid falling when your mount rears or bolts unexpectedly, or when you take damage.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "answers": [
+      "ridingHurt"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_id": "sagaHze8879f6bac",
+  "name": "Power Diffusion Tunnel (Damaged Buffer)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A buffer in the tunnel is damaged; everyone within 6 squares of it is caught.",
+    "attack": null,
+    "defense": "",
+    "damage": "3d8",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "No attack roll is made; the damage is dealt automatically.",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Once more, for twice the damage, when the next burst passes through the tunnel.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Damaging a tunnel sets off an alarm and brings technicians. Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A broken energy buffer discharging into its surroundings.</p>"
+  }
+}

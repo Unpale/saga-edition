@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT0faf2f36f4b",
+  "name": "Master Defender",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "masterDefender"
+    ],
+    "description": "<p>When fighting defensively, your vehicle gets +5 Reflex Defense if you and your gunners take -2 on attacks, or +10 if you take -5.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5708000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

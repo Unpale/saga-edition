@@ -1,0 +1,117 @@
+{
+  "_id": "sagaWd4c7a3b965a",
+  "name": "Variable Blaster",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "group": "Rifles",
+    "damage": "3d4",
+    "damageType": "energy",
+    "ranged": true,
+    "ignoresDR": false,
+    "light": false,
+    "size": "medium",
+    "cost": 1300,
+    "weight": 5,
+    "availability": [
+      "military"
+    ],
+    "range": "rifle",
+    "ranges": "",
+    "accuracy": "",
+    "single": true,
+    "autofire": true,
+    "stun": "setting",
+    "stunDamage": "",
+    "stunRange": 6,
+    "ion": false,
+    "area": "",
+    "areaRadius": 1,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "with this weapon: base 3d4; 3d6 uses x5 shots, 3d8 uses x10 shots (swift action to change)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>As a swift action you set its damage: 3d4 (normal shot use), 3d6 (five times the shots per attack) or 3d8 (ten times the shots). Its power pack lasts 500 shots.</p><p><em>Damage in full: Special.</em></p>",
+    "arc": false,
+    "damageTypeAlt": "",
+    "damageTypeMode": "",
+    "oneHandPenalty": true,
+    "damage2": "",
+    "thrown": false,
+    "reach": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "lightsaber": false,
+    "exotic": false,
+    "forms": [
+      {
+        "label": "3d4",
+        "damage": "3d4"
+      },
+      {
+        "label": "3d6",
+        "damage": "3d6",
+        "shots": 5
+      },
+      {
+        "label": "3d8",
+        "damage": "3d8",
+        "shots": 10
+      }
+    ],
+    "form": "",
+    "ammoType": "Power Pack",
+    "ammoCapacity": 500,
+    "ammoLeft": 500,
+    "reloadAction": "move",
+    "generator": "",
+    "onGenerator": false,
+    "stackable": false,
+    "quantity": 1,
+    "tags": [
+      "blaster"
+    ],
+    "formAction": "swift"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 224000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

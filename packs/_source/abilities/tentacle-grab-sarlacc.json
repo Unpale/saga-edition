@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAbcc6405a83e",
+  "name": "Tentacle Grab (Sarlacc)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When a Tentacle Grab hits a Huge or smaller opponent, it may at once make a Grapple check at its full bonus, even after a full-round action. If that succeeds, each round it may make an opposed Grapple check to pull the creature 1 square closer, until it reaches its maw.</p>",
+    "defense": "",
+    "onDamage": [
+      "Tentacle"
+    ],
+    "grabs": "grapple",
+    "trigger": "A tentacle hits a Huge or smaller creature.",
+    "special": "Each round after, an opposed grapple check moves the creature 1 square closer to its maw."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Sarlacc"
+      ],
+      "plain": "Tentacle Grab",
+      "covers": [
+        "Tentacle Grab"
+      ]
+    }
+  }
+}

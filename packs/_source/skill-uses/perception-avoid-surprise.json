@@ -1,0 +1,33 @@
+{
+  "_id": "sagaK764246622f8",
+  "name": "Avoid Surprise",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-avoid-surprise",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>A Perception check made at the start of a battle decides whether you are surprised. The text gives no difficulty for it.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

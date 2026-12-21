@@ -1,0 +1,101 @@
+{
+  "_id": "sagaLf791090538c",
+  "name": "Vo'ren's Fourth Cadence",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "3 hours",
+    "needs": "A lightsaber and 360 wax cylinders",
+    "tiers": [
+      {
+        "dc": 26,
+        "text": "+1 Force bonus on Use the Force checks made to keep maintaining a Force power when you take damage."
+      },
+      {
+        "dc": 32,
+        "text": "+2 Force bonus on Use the Force checks made to keep maintaining a Force power when you take damage."
+      },
+      {
+        "dc": 38,
+        "text": "+2 Force bonus on Use the Force checks made to keep maintaining a Force power when you take damage. When damaged while maintaining a power, you may spend a Force Point as a reaction to skip the new check."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 26,
+        "onlyFor": [
+          "maintaining"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 32,
+        "onlyFor": [
+          "maintaining"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 38,
+        "onlyFor": [
+          "maintaining"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Hold on with the Force",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "When hurt while keeping a power going, a Force Point may stand in for the check.",
+        "atResult": 38,
+        "rules": [
+          "holdOnWithForce"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A lightsaber drill in keeping composure that helps you maintain Force powers when hurt. Make a Use the Force check with a penalty equal to your Dark Side Score; the result sets the benefit.</p>",
+    "darkSidePenalty": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 83000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

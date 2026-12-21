@@ -1,0 +1,173 @@
+{
+  "_id": "sagaVc555e2a4cfe",
+  "name": "Rapid Deployment Airspeeder",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 9,
+    "abilities": {
+      "str": {
+        "value": 34
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 130,
+      "max": 130,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 13,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "620 km/h",
+    "space": {
+      "character": 6,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 2,
+    "quality": "expert",
+    "passengers": 6,
+    "cargo": "1 Ton",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "50,000 (30,200 Used)",
+    "stations": [
+      {
+        "id": "87221ea7",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "0d251b31",
+        "role": "gunner",
+        "label": "Blaster Cannon, Double",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Rapid Deployment Airspeeder",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "2c21c2551387de27",
+      "name": "Laser Cannon, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "87221ea7",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 12000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "b7016ec4e33b92e8",
+      "name": "Blaster Cannon, Double",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "0d251b31",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 3600,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 30800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 9,
+        "reflex": 15,
+        "flatFooted": 13,
+        "fortitude": 22,
+        "threshold": 72,
+        "hp": 130,
+        "initiative": 0,
+        "perception": 8,
+        "pilot": 0,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 37,
+        "baseAttack": 5,
+        "weapons": {
+          "Laser Cannon, Double": {
+            "attack": 7,
+            "damage": "5d10"
+          },
+          "Blaster Cannon, Double": {
+            "attack": 7,
+            "damage": "4d10"
+          }
+        }
+      }
+    }
+  }
+}

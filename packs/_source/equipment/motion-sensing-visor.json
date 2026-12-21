@@ -1,0 +1,65 @@
+{
+  "_id": "sagaE147884b23e0",
+  "name": "Motion Sensing Visor",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Detection and Surveillance",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 2500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 5,
+        "condition": "against a target that moved at least 1 square since your last turn",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "condition": "Motion Sensing Visor: the Recover action costs two additional swift actions while worn",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>+5 equipment bonus on Perception checks against targets that moved at least 1 square since your last turn. While worn, the Recover action costs two extra swift actions. Cannot be combined with a helmeted armor or any other head-worn device.</p>",
+    "stackable": false,
+    "size": "diminutive"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 742000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

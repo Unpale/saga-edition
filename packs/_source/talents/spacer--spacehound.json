@@ -1,0 +1,38 @@
+{
+  "_id": "sagaTba50ef4d704",
+  "name": "Spacehound",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Spacer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "starshipWeapons",
+      "gravityAdapted"
+    ],
+    "description": "<p>No attack penalty in low or zero gravity, no space sickness, and you are proficient with all starship weapons.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1079000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaTf0cbe1df135",
+  "name": "Visions",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sense",
+    "prerequisites": [
+      "Force Perception"
+    ],
+    "requirements": "Farseeing Force power",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "type": "",
+        "condition": "Farseeing: spend a Force Point as a swift action to see the target's past or future, up to 1 year per character level",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you use Farseeing, spend a Force Point as a swift action to look into the target's past or future, up to 1 year per character level.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1104000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

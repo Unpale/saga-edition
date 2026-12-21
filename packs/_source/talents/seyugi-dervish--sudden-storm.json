@@ -1,0 +1,53 @@
+{
+  "_id": "sagaTdd9a1293a56",
+  "name": "Sudden Storm",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Seyugi Dervish",
+    "prerequisites": [
+      "Seyugi Cyclone"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "keep": "second",
+        "max": 1,
+        "shape": "reach",
+        "when": [
+          "unarmed",
+          "charge"
+        ],
+        "costsForce": true,
+        "confirm": true,
+        "condition": "everyone in reach at the end of the charge, for a Force Point"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While wielding no weapons other than combat gloves, a stunning gauntlet or shockboxing gloves, spend a Force Point to make a Whirlwind Attack at the end of a charge.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5346000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

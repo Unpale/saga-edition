@@ -1,0 +1,70 @@
+{
+  "_id": "sagaU6686881eff5",
+  "name": "Computerized Interface Scope",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 0,
+    "cost": 2000,
+    "costText": "",
+    "availability": "Common",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Computerized Interface Scope: when aiming, treat the target as one range category closer (minimum point-blank); does not stack with a targeting scope",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Works as a standard targeting scope: when the wielder aims, the target counts as one range category closer (never closer than point-blank). Does not stack with a targeting scope or anything that does not stack with one. Its picture can also be shown on a datapad or sent by comlink.</p>",
+    "prefix": "Smart-Scoped",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [
+      "range"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 41000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

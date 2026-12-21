@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTb87537b53b0",
+  "name": "Sith Alchemy Specialist",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith Alchemy",
+    "prerequisites": [
+      "Sith Alchemy"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and 1 hour to give an object one trait from the Sith Alchemy table (armor, weapon or abomination traits), raising your Dark Side Score by 1. One modification at a time, one benefit per object.</p><p><em>Not automated.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

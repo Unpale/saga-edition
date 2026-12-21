@@ -1,0 +1,43 @@
+{
+  "_id": "sagaLa6575bb460c",
+  "name": "Language Absorption",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Language Absorption: learn a language from a creature by telepathy for 24 hours; if unwilling, check against its Will Defense",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-the-force-telepathy"
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Using telepathy, you can take a language from another creature's mind. An unwilling target requires a Use the Force check against its Will Defense, as for Telepathy. You can speak and understand the language for 24 hours.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

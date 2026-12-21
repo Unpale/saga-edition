@@ -1,0 +1,135 @@
+{
+  "_id": "sagaVed0167cd679",
+  "name": "Octuptarra Magna Tri-Droid",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 9,
+    "abilities": {
+      "str": {
+        "value": 34
+      },
+      "dex": {
+        "value": 12
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 160,
+      "max": 160,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 8,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "50 km/h",
+    "space": {
+      "character": 4,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "100,000",
+    "stations": [
+      {
+        "id": "7c20179f",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Moves also: 4 Squares (Climbing).</p><p>Heavy Ordnance Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Octuptarra Magna Tri-Droid",
+    "actorLink": false,
+    "width": 4,
+    "height": 4,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "91a4f9ab5b82c89f",
+      "name": "Heavy Ordnance Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "7c20179f",
+        "quantity": 3,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 5,
+        "area": "burst",
+        "areaRadius": 4,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "ammoType": "Heavy Ordnance Shells",
+        "ammoCapacity": 48,
+        "ammoLeft": 48,
+        "emplacementPoints": 0,
+        "costBase": 0,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 27800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 9,
+        "reflex": 14,
+        "flatFooted": 13,
+        "fortitude": 22,
+        "threshold": 32,
+        "hp": 160,
+        "initiative": 2,
+        "perception": 6,
+        "pilot": 2,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 29,
+        "baseAttack": 2,
+        "weapons": {
+          "Heavy Ordnance Launcher": {
+            "attack": 4,
+            "damage": "5d10x5, 4-Square Burst"
+          }
+        }
+      }
+    }
+  }
+}

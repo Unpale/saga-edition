@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAb8ea9c9376d",
+  "name": "Induce Raging Madness",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature it damages with a melee attack is attacked at +11 against its Will Defense at the start of its next turn. On a hit, that creature must include its nearest ally in an attack during that turn.</p>",
+    "attack": 11,
+    "defense": "will",
+    "onDamage": [
+      "Tendril"
+    ],
+    "effect": "Must include its nearest ally in an attack this turn.",
+    "trigger": "It damages a creature with a melee attack."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "T'salak"
+      ],
+      "plain": "Induce Raging Madness",
+      "covers": [
+        "Induce Raging Madness"
+      ]
+    }
+  }
+}

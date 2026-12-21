@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT1c44188806a",
+  "name": "Precision",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Combat",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Speed reduced to 2 squares by {source}.",
+        "modifiers": [],
+        "action": "",
+        "trigger": "hit",
+        "triggerGroup": "Lightsabers",
+        "triggerWhen": [
+          "melee",
+          "adjacent"
+        ],
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity",
+          "charge"
+        ],
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a lightsaber melee attack against an adjacent opponent. On a hit it takes normal damage and its speed drops to 2 squares until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5498000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

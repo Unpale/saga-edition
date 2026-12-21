@@ -1,0 +1,60 @@
+{
+  "_id": "sagaAba453eb1a8e",
+  "name": "Bony Plates",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Once a round, as a reaction, it applies damage reduction 5 to one hit. For a creature with natural armor.</p>",
+    "requirements": "Natural armor",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Bony Plates",
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "trigger": "hurt",
+        "cutBy": "5",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "plates"
+      },
+      {
+        "label": "Bony Plates",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "trigger": "hurtDrop",
+        "cutBy": "5",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "plates"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Bony Plates",
+      "covers": [
+        "Bony Plates"
+      ]
+    }
+  }
+}

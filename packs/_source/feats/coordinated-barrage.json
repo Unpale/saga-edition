@@ -1,0 +1,44 @@
+{
+  "_id": "sagaFd9df1cf8bc4",
+  "name": "Coordinated Barrage",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Coordinated Attack"
+    ],
+    "grantsFeats": [],
+    "requirements": "Base attack bonus +5",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "aid.barrage",
+        "value": 1,
+        "condition": ""
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you Aid Another on an ally's attack, it deals +1 die of damage for every 3 points by which it beats Reflex Defense, up to the number of aiding allies with this feat or 5 dice, whichever is lower.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 409000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

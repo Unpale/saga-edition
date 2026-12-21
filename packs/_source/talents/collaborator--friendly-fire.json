@@ -1,0 +1,50 @@
+{
+  "_id": "sagaTcdc8ca48081",
+  "name": "Friendly Fire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Collaborator",
+    "prerequisites": [
+      "Enemy Tactics"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Onto an enemy beside you",
+        "trigger": "missed",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "redirects": "enemy"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While in melee with an adjacent enemy, when a ranged attack misses you, compare it to the Reflex Defense of one adjacent enemy; if it hits, that enemy becomes the target.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5021000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

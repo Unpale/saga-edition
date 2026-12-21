@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT124da38d004",
+  "name": "Uncanny Dodge II",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Awareness",
+    "prerequisites": [
+      "Acute Senses",
+      "Improved Initiative",
+      "Uncanny Dodge I"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "noFlank"
+    ],
+    "description": "<p>You cannot be flanked. Applies to a vehicle you pilot.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1006000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

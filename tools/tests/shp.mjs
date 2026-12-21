@@ -1,0 +1,27 @@
+// Shops: prices, what a pack holds, and that every pack finds what it names.
+import { pathToFileURL } from "node:url"; import path from "node:path"; import fs from "node:fs";
+const sys = process.argv[2];
+globalThis.foundry ??= { utils: {}, data: { fields: {} }, abstract: {} };
+const S = await import(pathToFileURL(path.join(sys, "module/shop.mjs")));
+const { PACKS, SERVICES } = await import(pathToFileURL(path.join(sys, "module/shop-data.mjs")));
+let bad = 0, n = 0; const eq = (name, got, want) => { n++; if ( JSON.stringify(got) !== JSON.stringify(want) ) { bad++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
+const P = S.priceFor;
+eq("plain", P({ list: 500 }), { was: 500, full: 500, price: 500, fee: 0 });
+eq("discount, then haggled", P({ list: 500, discount: 10, won: true }), { was: 500, full: 450, price: 225, fee: 0 });
+eq("a permit is on the list price, whatever is paid", P({ list: 1000, price: 800, licence: "restricted", law: "fee", won: true }), { was: 800, full: 800, price: 400, fee: 100 });
+eq("black market", P({ list: 1000, licence: "military", law: "black" }), { was: 4000, full: 4000, price: 4000, fee: 0 });
+eq("no licence needed: nothing is added", [P({ list: 100, law: "black" }).price, P({ list: 100, law: "fee" }).fee], [100, 0]);
+eq("a discount stays within reason", [P({ list: 100, discount: 150 }).price, P({ list: 100, discount: -5 }).price], [0, 100]);
+eq("the hardest licence", [S.licenceOf(["licensed", "illegal", "rare"]), S.licenceOf(["rare"]), S.licenceOf([])], ["illegal", "", ""]);
+eq("stock keeps its price and comes back on sale", S.withStock([{ k: "a", on: false, price: 5 }], [{ k: "a" }, { k: "b", price: 2 }]), [{ k: "a", on: true, price: 5 }, { k: "b", price: 2, on: true }]);
+const list = [{ key: "1", name: "Blaster", shelf: "Pistols", av: ["military"], price: 500, hay: "blaster pistols", from: "weapons" }, { key: "2", name: "Knife", shelf: "Melee weapons", av: [], price: 25, hay: "knife melee weapons", from: "weapons" }];
+eq("filters", [S.filtered(list, { hide: new Set(["military"]) }).length, S.filtered(list, { max: 100 })[0].key, S.filtered(list, { find: "pis bla" })[0].key, S.filtered(list, {}).length], [1, "2", "1", 2]);
+eq("any of several shelves", S.filtered(list, { shelves: new Set(["Pistols", "Melee weapons"]) }).length, 2);
+eq("a random draw takes none twice, and all when there are too few", [new Set(S.drawn([1, 2, 3, 4, 5], 3)).size, S.drawn([1, 2], 9).sort(), S.drawn([1, 2, 3], 2, () => 0)], [3, [1, 2], [1, 2]]);
+eq("a pack's lines", [S.answers(list[0], { from: "weapons", no: ["military"] }), S.answers(list[1], { from: "weapons", av: [""], max: 30 }), S.answers({ ...list[1], used: true }, { from: "weapons" })], [false, true, false]);
+eq("a pack kept as a list", S.packStock({ stock: [{ k: "x", on: true }] }, new Map()), [{ k: "x", on: true }]);
+eq("each pack has its own id", new Set(PACKS.map(p => p.id)).size, PACKS.length);
+const names = {}; for ( const from of new Set(PACKS.flatMap(p => p.pick.map(l => l.from))) ) names[from] = (from === "services") ? new Set(Object.values(SERVICES).map(s => s[0])) : new Set(fs.readdirSync(path.join(sys, "packs/_source", from)).map(f => JSON.parse(fs.readFileSync(path.join(sys, "packs/_source", from, f))).name));
+eq("every name in a pack is a product", PACKS.flatMap(p => p.pick.flatMap(l => (l.names ?? []).filter(x => !names[l.from].has(x)))), []);
+console.log(bad ? `${bad} of ${n} FAILED` : `all ${n} pass`);
+process.exitCode = bad ? 1 : 0;

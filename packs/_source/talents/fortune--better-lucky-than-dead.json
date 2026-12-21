@@ -1,0 +1,114 @@
+{
+  "_id": "sagaT7a2de8592bf",
+  "name": "Better Lucky than Dead",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [
+      "Fool's Luck"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Reflex",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "luck"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Fortitude",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "luck"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Will",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "luck"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, gain a +5 luck bonus to one defense of your choice until the start of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "attacked",
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5785000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

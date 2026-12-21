@@ -1,0 +1,17 @@
+import fs from "node:fs"; import { collectModifiers as C } from new URL("../../module/", import.meta.url).href + "modifiers.mjs";
+import { applicableDR as D } from new URL("../../module/", import.meta.url).href + "damage.mjs";
+const g = f => JSON.parse(fs.readFileSync(`packs/_source/${f}.json`, "utf8"));
+const t = (n, got, want) => console.log(got === want ? "pass" : "FAIL", n, got, want);
+let c = C([g("armor/microbe-armor")], () => 0, { states: new Set() });
+t("microbe not flat", c.totals.dr, undefined);
+t("microbe energy", D(c.reductions, ["energy"]), 2);
+t("microbe fire", D(c.reductions, ["fire"]), 2);
+t("microbe slashing", D(c.reductions, ["slashing"]), 0);
+t("microbe unknown", D(c.reductions, []), 0);
+c = C([g("armor/republic-heavy-armor")], () => 0, { states: new Set() });
+t("republic energy", D(c.reductions, ["energy"]), 2);
+t("republic fire", D(c.reductions, ["fire"]), 0);
+c = C([g("talents/vanguard--impenetrable-cover")], () => 7, { states: new Set() });
+t("cover yes", D(c.reductions, ["energy"], ["ranged", "cover"]), 7);
+t("cover no", D(c.reductions, ["energy"], ["ranged"]), 0);
+t("plain still", D([{ value: 1, bypass: [] }, ...c.reductions], ["energy"], []), 1);

@@ -1,0 +1,55 @@
+{
+  "_id": "sagaK73cd947e6d4",
+  "name": "Haggle",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-haggle",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Target is not Hostile and has Intelligence above 2; full-round action when haggling over an item's price",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Unfriendly",
+        "dc": 30,
+        "auto": "attitude:unfriendly"
+      },
+      {
+        "label": "Indifferent",
+        "dc": 25,
+        "auto": "attitude:indifferent"
+      },
+      {
+        "label": "Friendly",
+        "dc": 20,
+        "auto": "attitude:friendly"
+      },
+      {
+        "label": "Helpful",
+        "dc": 15,
+        "auto": "attitude:helpful"
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "After a failed check you cannot make another Persuasion check against that creature for 24 hours.",
+    "success": "The cost of the information is halved, or the item's sell price rises or falls by 50%.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When you use Gather Information, a check as a swift action halves what you must pay for the information. As a full-round action you can instead raise or lower the sell price of an item by 50%. The DC depends on the attitude of those you deal with. You cannot haggle with Hostile creatures or creatures of Intelligence 2 or lower, and nobody pays more for an item easily obtained elsewhere at the standard listed price.</p>",
+    "common": true,
+    "retryWait": "day",
+    "retryPer": "target"
+  }
+}

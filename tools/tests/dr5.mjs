@@ -1,0 +1,16 @@
+import { pathToFileURL } from "node:url"; import path from "node:path";
+const sys = process.argv[2];
+const { droidCost, runningHours } = await import(pathToFileURL(path.join(sys, "module/droid.mjs")));
+let bad = 0; const eq = (name, got, want) => { if ( JSON.stringify(got) !== JSON.stringify(want) ) { bad++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
+const walk = { name: "Walking", category: "locomotion", cost: 10, costFactor: true, costBasis: "speed", speeds: { small: 4, medium: 6, large: 8 }, quantity: 1 };
+eq("walking, medium", droidCost([walk], "medium").total, 360);
+eq("walking, small (factor 2, speed 4)", droidCost([walk], "small").total, 320);
+eq("walking, large (factor 2, speed 8)", droidCost([walk], "large").total, 1280);
+eq("magnetic feet = locomotion x2", droidCost([walk, { name: "Magnetic Feet", category: "locomotion", cost: 2, costBasis: "locomotion", quantity: 1 }], "medium").total, 360 + 720);
+eq("hands x2 with factor", droidCost([{ name: "Hand", category: "appendage", cost: 50, costFactor: true, quantity: 2 }], "small").total, 200);
+eq("words are named", droidCost([{ name: "Concealed Item", category: "accessory", cost: 0, costText: "Special", quantity: 1 }], "medium"), { total: 0, uncounted: ["Concealed Item"] });
+eq("quirks cost nothing", droidCost([{ name: "Rude", category: "quirk", cost: 0, costText: "x", quantity: 1 }], "medium"), { total: 0, uncounted: [] });
+eq("not counted", runningHours(null, 5000), null);
+eq("99 hours", runningHours(0, 99 * 3600 + 3599), { hours: 99, overdue: false });
+eq("100 hours", runningHours(0, 100 * 3600), { hours: 100, overdue: true });
+console.log(bad ? `${bad} failed` : "droid cost and running hours: 10 pass");

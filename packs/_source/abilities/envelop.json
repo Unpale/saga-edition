@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAb9c2e8a1ba3",
+  "name": "Envelop",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A Large or smaller creature it pinned and crushed last round that has not escaped the grapple is enveloped: it takes 2d8+30 damage and can neither try to break the grapple nor escape on its own afterward.</p>",
+    "defense": "",
+    "damage": "2d8+30",
+    "statuses": [
+      "grappled"
+    ],
+    "trigger": "A Large or smaller creature it pinned and crushed last round is still in the grapple.",
+    "effect": "Enveloped: cannot try to break the grapple or escape on its own."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Greethka"
+      ],
+      "plain": "Envelop",
+      "covers": [
+        "Envelop"
+      ]
+    }
+  }
+}

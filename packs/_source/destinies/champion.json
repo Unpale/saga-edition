@@ -1,0 +1,66 @@
+{
+  "_id": "sagaD7289f5f1e8c",
+  "name": "Champion",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>You are destined to become the leader of a large or important group and to lead it through an extremely threatening event. The GM may split this into two destinies: gaining the leadership, and leading through the crisis.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "Your Charisma score rises by 2.",
+    "modifiers": [
+      {
+        "target": "score.cha",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "allies",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ]
+  }
+}

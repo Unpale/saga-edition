@@ -1,0 +1,34 @@
+{
+  "_id": "sagaTplcb4c5d8b5",
+  "_key": "!items!sagaTplcb4c5d8b5",
+  "name": "Junker Vehicle",
+  "type": "trait",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>Badly put together, or made of two ships: challenge level −20%, Initiative −5, Strength −4, Dexterity and Intelligence −2 (none below 10). Each step down its condition track a system fails (d%: 1–30 hyperdrive, 31–60 engines, 61–85 a weapon system, 86–95 computer core, 96–100 shields) until it moves back up. Mechanics checks on it are 2 easier.</p>",
+    "template": {
+      "abilities": {
+        "str": -4,
+        "dex": -2,
+        "int": -2
+      },
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "vehicle"
+      ],
+      "kind": "vehicle",
+      "summary": "CL ×0.8, weaker, systems fail",
+      "clPercent": 80,
+      "abilityFloor": 10
+    },
+    "modifiers": [],
+    "rules": [
+      "junker"
+    ],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

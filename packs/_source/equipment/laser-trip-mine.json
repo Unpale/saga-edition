@@ -1,0 +1,53 @@
+{
+  "_id": "sagaEead9eb91bc7",
+  "name": "Laser Trip Mine",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 700,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Placed on the ground in an adjacent square or against a solid surface; its setter then picks a solid surface within 6 squares where the beam ends. It deals 6d6 energy damage in a 2-square burst, half to those it misses. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
+    "stackable": true,
+    "size": "tiny",
+    "hazard": "Laser Trip Mine",
+    "plural": "Laser Trip Mines"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 902000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

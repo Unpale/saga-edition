@@ -1,0 +1,33 @@
+{
+  "_id": "sagaAb0f47c4c991",
+  "name": "Overwhelm (Shyrack)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+2 on melee attack rolls for each allied creature of its kind next to both it and its target.</p>",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 2,
+        "formula": "",
+        "condition": "Overwhelm: for each allied Shyrack next to both it and the target",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "perAlly": "allyNearTarget"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Shyrack",
+        "Shyrack Swarm"
+      ],
+      "plain": "Overwhelm",
+      "covers": [
+        "Overwhelm"
+      ]
+    }
+  }
+}

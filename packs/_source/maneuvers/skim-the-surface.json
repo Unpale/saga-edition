@@ -1,0 +1,42 @@
+{
+  "_id": "sagaMv6ac6473650",
+  "name": "Skim the Surface",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "One starship of Colossal (frigate) size or larger whose fighting space you fly through.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Move up to twice your speed through the target's fighting space, ending in an unoccupied square, and make one vehicle weapon attack against it that ignores its Shield Rating, at -10.",
+        "attack": -10
+      },
+      {
+        "dc": 25,
+        "text": "Move up to twice your speed through the target's fighting space, ending in an unoccupied square, and make one vehicle weapon attack against it that ignores its Shield Rating, at -5.",
+        "attack": -5
+      },
+      {
+        "dc": 30,
+        "text": "Move up to twice your speed through the target's fighting space, ending in an unoccupied square, and make one vehicle weapon attack against it that ignores its Shield Rating, at -2.",
+        "attack": -2
+      },
+      {
+        "dc": 35,
+        "text": "Move up to twice your speed through the target's fighting space, ending in an unoccupied square, and make one vehicle weapon attack against it that ignores its Shield Rating, at -1.",
+        "attack": -1
+      }
+    ],
+    "special": "On a check of 19 or lower you collide with the target; you cannot try to avoid the collision, but the target can. Gunners aboard with a readied attack may attack when the pilot does, also ignoring SR and taking the same penalty; they move in initiative to just before the pilot.",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>You dive under a large ship's shields and make one attack that ignores its Shield Rating, at a penalty set by your check.</p>",
+    "does": "attack",
+    "ignoresShield": true
+  }
+}

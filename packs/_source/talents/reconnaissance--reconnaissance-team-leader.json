@@ -1,0 +1,66 @@
+{
+  "_id": "sagaT95a295ebeef",
+  "name": "Reconnaissance Team Leader",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Reconnaissance",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Gain a follower of any of the follower templates, trained in Perception and Stealth by feats. Whenever you use Stealth, your followers can make their own Stealth checks as part of the same action. Can be taken up to three times.</p><p><em>Followers are recruited on the Followers tab. The Stealth checks are an order there.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "follower": {
+      "gives": 1,
+      "most": 0,
+      "species": "",
+      "armorFeat": false,
+      "feats": [
+        "Skill Training (Perception)",
+        "Skill Training (Stealth)"
+      ],
+      "skills": [],
+      "allFeats": [],
+      "allBab": 0,
+      "allSpecies": ""
+    },
+    "orders": [
+      {
+        "label": "Stealth with you",
+        "action": "free",
+        "does": "check",
+        "who": "all",
+        "squares": 0,
+        "attack": 0,
+        "ranged": false,
+        "moves": false,
+        "leaderToo": false,
+        "skill": "stealth",
+        "chain": false
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5064000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaT7929a57b40f",
+  "name": "Shoto Master",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.light",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "group": "Lightsabers",
+        "state": [
+          "holdingTwoLightsabers",
+          "holdingLightLightsaber"
+        ]
+      },
+      {
+        "target": "defense.reflex",
+        "keep": "second",
+        "max": 1,
+        "condition": "both lightsabers: Lightsaber Defense is a free action",
+        "state": [
+          "holdingTwoLightsabers"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While wielding a one-handed and a light lightsaber, treat the one-handed one as a light weapon, and you may activate Lightsaber Defense as a free action on your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5260000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

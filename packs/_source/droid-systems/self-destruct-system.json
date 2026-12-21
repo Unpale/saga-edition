@@ -1,0 +1,73 @@
+{
+  "_id": "sagaRe203e9a3d6a",
+  "name": "Self-Destruct System",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "Maximum Damage x 20",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "(Maximum Damage x 0.1) kg",
+    "availability": [
+      "restricted"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Self-destruct",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source} self-destructs: area attack at +5 against your Reflex Defense, with damage and burst radius set by the droid's size.",
+        "modifiers": []
+      }
+    ],
+    "rules": [],
+    "description": "<p>The droid blows itself up (no attack roll against itself) and cannot be repaired or salvaged afterwards. The blast is an area attack at +5 against everything in a burst of 2 squares per 4d6 damage (minimum 2). Damage by droid size: Small 4d6, Medium 6d6, Large 8d6, Huge 10d6, Gargantuan or larger 20d6. Tiny or smaller droids deal no damage to others.</p>",
+    "builtInWeapons": [
+      "Self-Destruct System"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 889000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

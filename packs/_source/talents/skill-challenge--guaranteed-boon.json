@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT9541e2be712",
+  "name": "Guaranteed Boon",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Skill Challenge",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "challengeBoon"
+    ],
+    "description": "<p>If you spend a Force Point on a skill check in a skill challenge and still fail it, you get the Force Point back.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5729000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

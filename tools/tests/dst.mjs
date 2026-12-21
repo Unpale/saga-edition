@@ -1,0 +1,20 @@
+import fs from "node:fs";
+const B = new URL("../../module/", import.meta.url).href + "";
+const D = await import(B + "destiny.mjs"); const M = await import(B + "modifiers.mjs"); const F = await import(B + "forcepoints.mjs");
+const t = (n, got, want) => console.log(JSON.stringify(got) === JSON.stringify(want) ? "pass" : "FAIL", n, JSON.stringify(got), JSON.stringify(want));
+const g = n => JSON.parse(fs.readFileSync(`packs/_source/destinies/${n}.json`, "utf8"));
+t("gain with destiny", D.destinyGain({ levels: 1, has: true, points: 2, level: 4 }), 1);
+t("gain without", D.destinyGain({ levels: 1, has: false, points: 0, level: 4 }), 0);
+t("gain capped", D.destinyGain({ levels: 3, has: true, points: 3, level: 4 }), 1);
+t("gain at cap", D.destinyGain({ levels: 1, has: true, points: 4, level: 4 }), 0);
+const a = g("destruction"), b = { ...g("discovery"), system: { ...g("discovery").system, status: "fulfilled" } };
+const s = D.sortDestinies([b, a]); t("active", s.active.name, "Destruction"); t("fulfilled", s.fulfilled.map(x => x.name), ["Discovery"]);
+t("role bonus", D.roleEffect(a.system, "destinyBonus").def.modifiers[0].value, 2); t("role penalty", D.roleEffect(a.system, "destinyPenalty").def.modifiers[0].value, -2);
+// fulfilled modifiers count as plain bonuses; destiny bonuses of the same type do not stack
+const tot = M.collectModifiers([b, { name: "Destiny Bonus", system: { modifiers: g("champion").system.effects[0].modifiers } }], () => 0, { states: new Set() }).totals;
+t("destiny type does not stack", [tot["defense.reflex"], tot["defense.will"]], [1, 1]);
+const pen = M.collectModifiers([{ name: "P", system: { modifiers: g("champion").system.effects[1].modifiers } }, b], () => 0, { states: new Set() }).totals;
+t("penalty adds to fulfilled bonus", pen["defense.reflex"], -1);
+const leg = M.collectModifiers([{ name: "L", system: { modifiers: g("legacy-embraced").system.effects[0].modifiers } }], () => 0, { states: new Set() });
+t("legacy is a tick, not automatic", [leg.totals["attack.melee"], leg.reminders.length > 0], [undefined, true]);
+t("files", fs.readdirSync("packs/_source/destinies").length, 12);

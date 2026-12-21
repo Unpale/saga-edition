@@ -1,0 +1,90 @@
+{
+  "_id": "sagaL9676733cbc4",
+  "name": "Oxygen Bottle",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "A glass bottle with a vac-seal stopper",
+    "tiers": [
+      {
+        "dc": 26,
+        "text": "+2 Force bonus to Fortitude Defense against inhaled poisons and non-corrosive atmospheric hazards."
+      },
+      {
+        "dc": 32,
+        "text": "+5 Force bonus to Fortitude Defense against inhaled poisons and non-corrosive atmospheric hazards."
+      },
+      {
+        "dc": 38,
+        "text": "You are immune to inhaled poisons and non-corrosive atmospheric hazards."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 26,
+        "versusKinds": [
+          "inhaled",
+          "atmosphere"
+        ]
+      },
+      {
+        "target": "defense.fortitude",
+        "value": 5,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 32,
+        "versusKinds": [
+          "inhaled",
+          "atmosphere"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Clean air",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "Immune to inhaled poisons and non-corrosive atmospheric hazards.",
+        "atResult": 38,
+        "immune": [
+          "inhaledPoison",
+          "atmosphereNoncorrosive"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A demanding exercise in fine environmental control that hardens you against bad air. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 75000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,39 @@
+<section class="tab saga-tab npc-tab {{tab.cssClass}}" data-group="primary" data-tab="more">
+  <div class="npc-abilities">
+    {{#each abilities}}
+    <div class="ability{{#if absent}} absent{{/if}}">
+      <button type="button" class="roll" data-action="rollAbility" data-ability="{{key}}" {{#if absent}}disabled{{/if}} data-tooltip="{{localize label}}">{{localize abbr}} {{#unless absent}}{{mod}}{{/unless}}</button>
+      {{#unless absent}}<input type="number" name="system.abilities.{{key}}.value" value="{{value}}" aria-label="{{localize label}}">{{/unless}}
+    </div>
+    {{/each}}
+  </div>
+
+  {{> saga.senses}}
+
+  {{> saga.immunities}}
+
+  <div class="block-head"><h3>{{localize "SAGA.Skills"}}</h3><span class="inline">{{localize "SAGA.Npc.skillColumns"}}</span></div>
+  <div class="npc-skills">
+    {{#each npcSkills}}
+    <div class="skill{{#if trained}} trained{{/if}}">
+      <button type="button" class="roll skill" data-action="rollSkill" data-skill="{{key}}">{{localize label}}</button>
+      <a class="skill-uses" data-action="skillUses" data-skill="{{key}}" data-tooltip="{{localize 'SAGA.Npc.usesTip'}}"><i class="fa-solid fa-list-ul" inert></i></a>
+      <b>{{total}}</b>
+      <input type="checkbox" name="system.skills.{{key}}.trained" {{checked own}} {{#if granted}}disabled checked{{/if}} aria-label="{{localize 'SAGA.Trained'}}" data-tooltip="{{localize (ifThen granted 'SAGA.Npc.trainedGranted' 'SAGA.Trained')}}">
+      <input type="checkbox" name="system.skills.{{key}}.focus" {{checked focus}} aria-label="{{localize 'SAGA.SkillFocus'}}" data-tooltip="{{localize 'SAGA.SkillFocus'}}">
+      <input type="number" name="system.skills.{{key}}.misc" value="{{misc}}" aria-label="{{localize 'SAGA.Misc'}}" data-tooltip="{{localize 'SAGA.Misc'}}">
+    </div>
+    {{/each}}
+  </div>
+
+  {{#each known}}
+  <div class="block-head"><h3>{{localize label}}</h3>
+    <button type="button" class="add" data-action="createItem" data-type="{{type}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Npc.add"}}</button>
+    <button type="button" class="add browse" data-action="browseItems" data-type="{{type}}"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+  </div>
+  <div class="npc-known">{{#each rows}}<span class="chip" data-item-id="{{id}}"><a data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}">{{name}}</a>{{#if hasLevels}}<input type="number" min="0" max="20" step="1" value="{{levels}}" data-class-levels {{#if locked}}disabled data-tooltip="{{localize 'SAGA.Npc.levelsLocked'}}"{{else}}data-tooltip="{{localize 'SAGA.Npc.levels'}}"{{/if}} aria-label="{{localize 'SAGA.Npc.levels'}}">{{/if}}<a class="remove" data-action="deleteItem" aria-label="{{localize 'COMMON.Delete'}} {{name}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a></span>{{/each}}{{#unless rows.length}}<span class="empty">{{localize "SAGA.Npc.none"}}</span>{{/unless}}</div>
+  {{/each}}
+
+  <div class="block-head"><h3>{{localize "SAGA.Notes.title"}}</h3></div>
+  <div class="editor-well">{{formInput notes.field name="system.notes" value=notes.value enriched=notes.enriched toggled=true}}</div>
+</section>

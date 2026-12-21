@@ -1,0 +1,42 @@
+{
+  "_id": "sagaAbc1b6b4c569",
+  "name": "Metallic Scales",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Takes a quarter of the damage from a hit that deals more than its damage threshold, but still moves down the condition track for it. For a creature with natural armor.</p>",
+    "requirements": "Natural armor",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Metallic Scales: damage above its damage threshold is quartered; it still moves down the condition track",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Metallic Scales",
+      "covers": [
+        "Metallic Scales"
+      ]
+    }
+  }
+}

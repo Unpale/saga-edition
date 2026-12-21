@@ -1,0 +1,433 @@
+## feats/cleave
+Name: Cleave
+Rule: Once per round, when you reduce a foe to 0 hit points, make an immediate extra melee attack against another foe in reach with the same weapon and attack bonus.
+  [0] attack.melee | value 0 | per: round | condition: Cleave: once per round, after dropping a foe to 0 hp, extra attack against another foe in reach at the same bonus
+
+## feats/close-combat-escape
+Name: Close Combat Escape
+Rule: After escaping a grapple with Acrobatics, spend a swift action to make one melee or unarmed attack against the creature that grappled you. On a hit it deals normal damage and the target is flat-footed until the start of its next turn.
+  [0] attack.melee | value 0 | condition: after escaping a grapple with Acrobatics: swift action, one melee or unarmed attack against the grappler; on a hit it is flat-footed until the start of its next turn
+
+## feats/collateral-damage
+Name: Collateral Damage
+Rule: Once per turn on your turn, when a single non-area Rapid Shot attack deals damage, make a second attack at -2 against another target within 2 squares of the first. On a hit it takes half the original attack's damage.
+  [0] attack.ranged | value 0 | per: turn | condition: Collateral Damage: once per turn after a damaging Rapid Shot, attack a second target within 2 squares at -2 for half the original damage
+
+## feats/combat-reflexes
+Name: Combat Reflexes
+Rule: You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.
+  [0] attack.all | value 0 | condition: Combat Reflexes: extra Attacks of Opportunity per round equal to Dexterity modifier; allowed while flat-footed
+
+## feats/controlled-rage
+Name: Controlled Rage
+Rule: Enter a rage as a free action instead of a swift action. Your rage ends 1 round after you declare it over. Does not extend the rounds of rage available.
+  [0] attack.all | value 0 | condition: Rage: enter as a free action; it ends 1 round after you declare it over
+
+## feats/coordinated-attack
+Name: Coordinated Attack
+Rule: Aid Another to aid an ally's attack or suppress an enemy succeeds automatically when the target is adjacent or within Point-Blank Range.
+  [0] attack.all | value 0 | condition: Aid Another (aid attack or suppress) succeeds automatically against a target adjacent or within Point-Blank Range
+
+## feats/coordinated-barrage
+Name: Coordinated Barrage
+Rule: When you Aid Another on an ally's attack, it deals +1 die of damage for every 3 points by which it beats Reflex Defense, up to the number of aiding allies with this feat or 5 dice, whichever is lower.
+  [0] attack.all | value 0 | condition: Aid Another on an ally's attack: +1 die of damage per 3 points over Reflex Defense, max aiding allies with this feat or 5
+
+## feats/cornered
+Name: Cornered
+Rule: While you are threatened and unable to take the Withdraw action, gain +2 on attack rolls against opponents that threaten you.
+  [0] attack.all | value 2 | condition: against opponents threatening you while you cannot Withdraw
+
+## feats/critical-strike
+Name: Critical Strike
+Rule: While wielding a weapon you have Weapon Focus with, take two consecutive swift actions to widen the critical threat range of your next melee attack by 1. A natural 19 is still not an automatic hit. Lost if you lose line of sight or take another action first.
+  [0] attack.melee | value 0 | weapon group: @chosen | condition: Critical Strike: two swift actions; next melee attack threatens a critical on one lower natural roll (19-20)
+
+## feats/crossfire
+Name: Crossfire
+Rule: Once per round, when a ranged attack misses a target with soft cover, make an attack roll with the same weapon and bonus against the creature or droid providing that cover.
+  [0] attack.ranged | value 0 | per: round | condition: once per round, on a miss against a target with soft cover: attack the creature providing the cover at the same bonus
+
+## feats/crush
+Name: Crush
+Rule: When you Pin a foe with a grapple attack, immediately deal bludgeoning damage equal to your unarmed or claw damage, whichever is higher.
+  [0] attack.melee | value 0 | condition: Crush: after a successful Pin, deal your unarmed or claw damage (higher) as bludgeoning damage
+
+## feats/damage-conversion
+Name: Damage Conversion
+Rule: When damage from an attack (not area, ion or Force) reaches your damage threshold, take 10 extra damage instead of moving down the condition track. Each further use in the encounter adds 5 more.
+  [0] damageTaken | value 0 | condition: damage reaches your threshold: take +10 damage (+5 per earlier use this encounter) instead of moving down the condition track
+
+## feats/desperate-gambit
+Name: Desperate Gambit
+Rule: Once per turn, when you miss with an attack, reroll it and keep the second result. You take -2 to Reflex Defense until the end of your next turn, or -5 if the miss was a natural 1.
+  [0] attack.all | value 0 | kind: reroll | per: turn | condition: once per turn on a miss: may reroll; the second result stands; -2 Reflex Defense until the end of your next turn (-5 after a natural 1)
+
+## feats/destructive-force
+Name: Destructive Force
+Rule: When your damage to an object or vehicle meets its damage threshold and drops it to 0 hit points, every creature adjacent to it, allies included, takes 1 die of damage of the same type.
+  [0] damage.all | value 0 | condition: object or vehicle reduced to 0 HP by damage meeting its threshold: 1 die of the same damage type to everything adjacent, allies too
+
+## feats/devastating-bellow
+Name: Devastating Bellow
+Rule: Your Bellow species attack deals 4d6 damage on a hit and half damage on a miss, instead of 3d6.
+  [0] attack.all | value 0 | condition: Bellow: 4d6 damage on a hit, half damage on a miss
+
+## feats/disturbing-presence
+Name: Disturbing Presence
+Rule: With a DC 15 Deception check, move through enemies' threatened areas or fighting spaces as part of a move action without provoking attacks of opportunity. Each such square costs 2 squares of movement.
+  [1] speed | value 0 | condition: Disturbing Presence: threatened or enemy-occupied squares cost 2 squares
+
+## feats/dodge
+Name: Dodge
+Rule: On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.
+  [0] defense.reflex | value 1 (dodge) | condition: against attacks from the opponent designated with Dodge
+
+## feats/droid-focus
+Name: Droid Focus
+Rule: Choose a droid degree. Gain +1 on Deception, Mechanics, Perception, Persuasion and Use Computer checks on or against droids of that degree, and +1 to all Defenses against their attacks and skill checks. Can be taken more than once for a different degree; does not stack.
+  [5] defense.all | value 1 | condition: against droids of the chosen degree
+
+## feats/echani-training
+Name: Echani Training | limited per encounter
+Rule: If you make only one unarmed attack this turn, double your Strength bonus to its damage (minimum +1). Once per encounter, after dealing unarmed damage, make a free unarmed attack against its Fortitude Defense to knock it prone if it is at most one size larger. Size bonuses: Large +5, Huge +10, Gargantuan +20, Colossal +50; stable creatures +5.
+  [0] damage.melee | value 0 + max(1, @abilities.str.mod) | weapon group: Unarmed | condition: only one unarmed attack this turn (Strength bonus doubled)
+  [1] attack.melee | value 0 | weapon group: Unarmed | per: encounter | condition: once per encounter after unarmed damage: free unarmed attack vs Fortitude Defense to knock prone (+5 Large, +10 Huge, +20 Gargantuan, +50 Colossal, +5 stable)
+
+## feats/extra-rage
+Name: Extra Rage
+Rule: You can Rage one more time per day. Can be taken more than once; each time adds one more Rage per day.
+  [0] attack.melee | value 0 | condition: Extra Rage: may Rage one additional time per day for each time this feat is taken
+
+## feats/fast-swimmer
+Name: Fast Swimmer
+Rule: Your swim speed increases by 2 squares.
+  [0] speed | value 0 | condition: swim speed +2 squares
+
+## feats/fatal-hit
+Name: Fatal Hit
+Rule: When your attack drops a target to 0 hit points, you may kill it even if the damage did not exceed its damage threshold. Coup de grace is a standard action for you.
+  [0] damage.all | value 0 | condition: a target you drop to 0 hit points may be killed outright; coup de grace is a standard action
+
+## feats/fight-through-pain
+Name: Fight Through Pain
+Rule: You may use your Will Defense instead of your Fortitude Defense to determine your damage threshold.
+  [0] threshold | value 0 | condition: may use Will Defense instead of Fortitude Defense
+
+## feats/fleet-footed
+Name: Fleet-Footed
+Rule: If you move both before and after an attack made with Running Attack, your speed rises by 2 squares until the end of your turn.
+  [0] speed | value 2 | condition: until the end of your turn, when moving both before and after a Running Attack
+
+## feats/flurry
+Name: Flurry | SWITCH (its bonuses count only while switched on)
+Rule: While wielding only light weapons or lightsabers, make a flurry of attacks: +2 on melee attack rolls and -5 to Reflex Defense until the start of your next turn. Switch this on while it lasts.
+  [1] defense.reflex | value -5 | condition: (none)
+
+## feats/follow-through
+Name: Follow Through
+Rule: Once per turn, when your melee attack reduces an opponent to 0 hit points, immediately move up to your speed. With Cleave, you can move before the extra Cleave attack.
+  [0] damage.melee | value 0 | per: turn | condition: once per turn, target reduced to 0 HP: move up to your speed immediately (before a Cleave attack if you have it)
+
+## feats/frightening-cleave
+Name: Frightening Cleave
+Rule: Right after you use Cleave, each enemy within 6 squares and in line of sight takes -1 to Reflex Defense, attack rolls and skill checks against you until the end of the encounter. Stacks with itself to a maximum of -5. Mind-affecting.
+  [0] attack.melee | value 0 | condition: after using Cleave: enemies within 6 squares in sight take -1 (stacking to -5) against you for the encounter
+
+## feats/galactic-alliance-military-training
+Name: Galactic Alliance Military Training | limited per encounter
+Rule: The first time in an encounter that an attack exceeds your damage threshold, you do not move down the condition track.
+  [0] damageTaken | value 0 | per: item | condition: first time this encounter an attack exceeds your damage threshold: no condition track move
+
+## feats/grab-back
+Name: Grab Back
+Rule: Gain +2 Reflex Defense against Grab and Grapple attacks. When an enemy misses you with a Grab or Grapple attack, make a Grab attack against it as a reaction, or a Grapple attack if a feat lets you.
+  [1] attack.melee | value 0 | condition: Grab Back: reaction Grab (or Grapple) attack against an enemy whose Grab or Grapple missed you
+
+## feats/grand-army-of-the-republic-training
+Name: Grand Army of the Republic Training
+Rule: While wearing proficient armor that gives an equipment bonus to Fortitude Defense, add that equipment bonus to your Will Defense as well.
+  [0] defense.will | value 0 | condition: add your armor's equipment bonus to Fortitude Defense here too (proficient armor)
+
+## feats/grazing-shot
+Name: Grazing Shot
+Rule: After hitting a single target with a ranged attack, roll a second attack against another target in line of sight within 6 squares of the first. If it hits, roll damage once and split it evenly; if it misses, neither target takes damage.
+  [0] attack.ranged | value 0 | condition: Grazing Shot: second attack roll vs a target within 6 squares of the first; hit splits one damage roll, miss deals none
+
+## feats/great-cleave
+Name: Great Cleave
+Rule: Works as Cleave, but with no limit on how many times per round you can use it.
+  [0] attack.melee | value 0 | condition: Great Cleave: Cleave extra attacks have no per-round limit
+
+## feats/gunnery-specialist
+Name: Gunnery Specialist | limited per encounter
+Rule: As a vehicle's gunner you are proficient with vehicle weapons. Once per encounter, after seeing the result but before damage, reroll an attack with a vehicle weapon and keep the second roll. Counts toward Starship Tactics prerequisites (Gunner maneuvers only, unless trained in Pilot with Vehicular Combat).
+  [0] attack.ranged | value 0 | kind: reroll | per: encounter | condition: as gunner: proficient with vehicle weapons; once per encounter with a vehicle weapon, before damage: may reroll; the second result stands
+
+## feats/heavy-hitter
+Name: Heavy Hitter
+Rule: With a weapon emplacement or weapon system, deal +1 damage for every 5 points your attack roll exceeds the target's Reflex Defense. If you exceed its damage threshold, on its next turn it cannot attack and its speed drops by 2 squares (1 at starship scale).
+  [0] damage.ranged | value 0 | condition: weapon emplacement or weapon system: +1 damage per 5 points above Reflex Defense
+
+## feats/hijkata-training
+Name: Hijkata Training | limited per encounter
+Rule: Once per round, when an adjacent enemy damages you in melee, make an unarmed Attack of Opportunity at -5 against it. Once per encounter, when your unarmed Attack of Opportunity damages an enemy, it takes a penalty on attacks equal to your Dexterity modifier (minimum -1) until the end of your next turn. Hijkata Expertise adds a guarded-ally option.
+  [0] damageTaken | value 0 | per: round | condition: once per round, damaged in melee by an adjacent enemy: unarmed Attack of Opportunity at -5 against it
+
+## feats/hobbling-strike
+Name: Hobbling Strike
+Rule: Whenever you would deal extra damage from Sneak Attack, Rapid Shot or Rapid Strike, you may instead reduce the target's speed by 1 square until the end of the encounter.
+  [0] damage.all | value 0 | condition: instead of extra damage from Sneak Attack, Rapid Shot or Rapid Strike: target -1 square speed for the encounter
+
+## feats/imperial-military-training
+Name: Imperial Military Training | limited per encounter
+Rule: Once per encounter, as a free action on your turn, negate one mind-affecting effect targeting or affecting you.
+  [0] defense.will | value 0 | per: encounter | condition: once per encounter, free action on your turn: negate one mind-affecting effect on you
+
+## feats/implant-training
+Name: Implant Training
+Rule: Your implants no longer move you an extra step down the condition track or impose the -2 penalty to Will Defense.
+  [0] damageTaken | value 0 | condition: implants do not move you an extra step down the condition track
+  [1] defense.will | value 0 | condition: no -2 implant penalty
+
+## feats/improved-bantha-rush
+Name: Improved Bantha Rush
+Rule: A Bantha Rush pushes the target extra squares equal to half your Strength modifier, rounded down, for a minimum of 2 squares in total.
+  [0] attack.melee | value 0 | condition: Bantha Rush: push extra squares equal to half your Strength modifier (minimum 2 squares total)
+
+## feats/improved-charge
+Name: Improved Charge
+Rule: You can Charge without moving in a straight line and change direction to go around obstacles. Other Charge rules still apply.
+  [1] speed | value 0 | condition: Improved Charge: may change direction during a Charge to avoid obstacles
+
+## feats/improved-disarm
+Name: Improved Disarm
+Rule: Gain +5 on melee attack rolls to Disarm. If your Disarm fails, the opponent gets no free attack against you.
+  [1] attack.melee | value 0 | condition: failed Disarm: the opponent gets no free attack against you
+
+## feats/improved-opportunistic-trickery
+Name: Improved Opportunistic Trickery
+Rule: Once per turn, when an opponent provokes an attack of opportunity from you, give up the attack to reduce its Reflex Defense by 5 until the end of its next turn.
+  [0] attack.all | value 0 | per: turn | condition: once per turn, instead of an attack of opportunity: target -5 Reflex Defense
+
+## feats/impulsive-flight
+Name: Impulsive Flight
+Rule: The Withdraw action lets you move one extra square.
+  [0] speed | value 0 | condition: Withdraw action: move 1 extra square
+
+## feats/inborn-resilience
+Name: Inborn Resilience
+Rule: Permanently reduce your species bonus to one Defense to +0 and raise your species bonus to another Defense to +2.
+  [0] defense.all | value 0 | condition: Inborn Resilience: species bonus to one Defense becomes +0 and to another becomes +2 (permanent)
+
+## feats/increased-agility
+Name: Increased Agility
+Rule: Your climb speed, swim speed and jump distance increase by 2 squares, and you keep your Dexterity bonus to Reflex Defense while climbing.
+  [0] speed | value 0 | condition: +2 squares climb speed and swim speed
+
+## feats/increased-resistance
+Name: Increased Resistance
+Rule: Whenever an attack or skill check against your Fortitude Defense fails, you gain a +2 circumstance bonus to Fortitude Defense until the start of your next turn.
+  [0] defense.fortitude | value 0 | condition: an attack or skill check against your Fortitude Defense fails: +2 circumstance bonus to Fortitude Defense until the start of your next turn
+
+## feats/instinctive-attack
+Name: Instinctive Attack
+Rule: When you spend a Force Point on an attack with a proficient weapon, reroll the attack and keep the better result, then add the Force Point die.
+  [0] attack.all | value 0 | kind: reroll | condition: spending a Force Point on the attack: may reroll and keep the better result, then add the Force Point die
+
+## feats/ion-shielding
+Name: Ion Shielding
+Rule: When ion damage (before halving) reaches your damage threshold, you move only -1 step on the condition track instead of -2.
+  [0] damageTaken | value 0 | condition: ion damage reaching your threshold: move only -1 step instead of -2
+
+## feats/justice-seeker
+Name: Justice Seeker
+Rule: +2 on damage rolls against targets that have damaged one of your allies since the end of your last turn.
+  [0] damage.all | value 2 | condition: against a target that damaged one of your allies since the end of your last turn
+
+## feats/knife-trick
+Name: Knife Trick
+Rule: With a concealed weapon you threaten squares as if armed with a melee weapon. When you can make an attack of opportunity, you may draw a successfully concealed weapon and make one attack with it.
+  [0] attack.melee | value 0 | condition: Knife Trick: with a concealed weapon you threaten squares; on an attack of opportunity, draw it and make one attack
+
+## feats/knock-heads
+Name: Knock Heads
+Rule: After a successful Multi-Grab on two targets adjacent to you and each other, knock their heads together: each takes 1d6 plus your Strength modifier bludgeoning damage, compared to a damage threshold 5 lower. Both remain grabbed.
+  [0] attack.melee | value 0 | condition: Knock Heads after a Multi-Grab: each target takes 1d6 + Strength modifier, damage threshold treated as 5 lower; both stay grabbed
+
+## feats/lightning-draw
+Name: Lightning Draw | limited per encounter
+Rule: Once per encounter, draw a holstered weapon and attack with it as a single standard action.
+  [0] attack.all | value 0 | per: encounter | condition: once per encounter: draw a holstered weapon and attack as a single standard action
+
+## feats/martial-arts-i
+Name: Martial Arts I
+Rule: Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.
+  [1] damage.melee | value 0 | weapon group: Unarmed | condition: Martial Arts I: unarmed damage +1 die step
+  [2] attack.melee | value 0 | weapon group: Unarmed | condition: unarmed attacks do not provoke Attacks of Opportunity
+
+## feats/martial-arts-ii
+Name: Martial Arts II
+Rule: Your unarmed damage rises by another die step and you gain another +1 dodge bonus to Reflex Defense, stacking with Martial Arts I.
+  [1] damage.melee | value 0 | weapon group: Unarmed | condition: Martial Arts II: unarmed damage +1 more die step
+
+## feats/martial-arts-iii
+Name: Martial Arts III
+Rule: Your unarmed damage rises by another die step and you gain another +1 dodge bonus to Reflex Defense, stacking with Martial Arts I and II.
+  [1] damage.melee | value 0 | weapon group: Unarmed | condition: Martial Arts III: unarmed damage +1 more die step
+
+## feats/meat-shield
+Name: Meat Shield
+Rule: When an opponent that has cover from another character, creature or droid attacks you, you have cover against its attacks too.
+  [0] defense.reflex | value 0 | condition: attacker in cover provided by another creature or droid: you have cover against it too
+
+## feats/melee-defense
+Name: Melee Defense
+Rule: When you make a melee attack as a standard action, take a penalty of up to -5 (no more than your base attack bonus) on the attack and gain the same amount as a dodge bonus to Reflex Defense until the start of your next turn.
+  [0] attack.melee | value 0 | condition: Melee Defense: take up to -5 (max your base attack bonus) on a standard-action melee attack for the same dodge bonus to Reflex Defense until your next turn
+
+## feats/mounted-defense
+Name: Mounted Defense | limited per encounter
+Rule: Riding a mount or a speeder bike, once per encounter you can redirect an attack on you to the mount or vehicle, after the attack roll but before damage.
+  [0] defense.reflex | value 0 | per: encounter | condition: once per encounter, mounted or on a speeder bike: after the attack roll, redirect the attack to your mount or vehicle
+
+## feats/multi-grab
+Name: Multi-Grab
+Rule: As a standard action with two empty hands, make a Grab attack against two adjacent targets, rolling separately for each.
+  [0] attack.melee | value 0 | condition: Multi-Grab: standard action, two empty hands, Grab two adjacent targets (separate rolls)
+
+## feats/multi-targeting
+Name: Multi-Targeting
+Rule: Spread the swift actions of an Aim with a proficient weapon over more than one round, and attack other targets meanwhile. If the aimed target leaves line of sight, the Aim is lost.
+  [0] attack.ranged | value 0 | condition: Aim may span several rounds of swift actions; lost if the target leaves line of sight
+
+## feats/never-surrender
+Name: Never Surrender | limited per encounter
+Rule: The first time in an encounter you would drop to 0 hit points, make an Endurance check as a reaction, DC equal to the damage dealt. On a success you drop to 1 hit point instead.
+  [0] damageTaken | value 0 | per: item | condition: first drop to 0 HP this encounter: reaction Endurance check, DC = damage dealt; success leaves you at 1 HP
+
+## feats/opportunistic-retreat
+Name: Opportunistic Retreat
+Rule: Once per turn, when an opponent provokes an attack of opportunity from you, you may give up the attack to move up to half your speed without provoking attacks of opportunity.
+  [0] speed | value 0 | per: turn | condition: once per turn, instead of an attack of opportunity: move up to half your speed without provoking
+
+## feats/opportunistic-trickery
+Name: Opportunistic Trickery
+Rule: Once per turn, when an opponent provokes an attack of opportunity from you, give up the attack to reduce its Reflex Defense by 2 for the following round.
+  [0] attack.all | value 0 | per: turn | condition: once per turn, instead of an attack of opportunity: target -2 Reflex Defense
+
+## feats/overwhelming-attack
+Name: Overwhelming Attack
+Rule: Spend two swift actions in a round. Until the end of the round, if the target of your next attack uses a talent, feat or ability to negate it (such as Block, Deflect or Vehicular Combat), it takes -5 on the attack roll or skill check to do so.
+  [0] attack.all | value 0 | condition: two swift actions: target takes -5 on rolls to negate your next attack this round
+
+## feats/pin
+Name: Pin
+Rule: When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.
+  [0] attack.melee | value 0 | condition: Pin: winning grapple pins the foe until your next turn; not in the same round as Trip
+
+## feats/pincer
+Name: Pincer
+Rule: After a successful Pin, maintain it beyond 1 round and make further Grapple checks against the pinned enemy as a swift action, applying Crush on each success. Needs a claw or hand appendage.
+  [0] attack.melee | value 0 | condition: Pincer: keep a Pin, further Grapple checks as swift actions with Crush
+
+## feats/pitiless-warrior
+Name: Pitiless Warrior
+Rule: When you reduce a target to 0 hit points, gain bonus hit points equal to 5 + half your character level, lost at the end of the encounter. Bonus hit points do not stack.
+  [0] damage.all | value 0 | condition: reduce a target to 0 hit points: gain 5 + half your level bonus hit points
+
+## feats/poison-resistance
+Name: Poison Resistance
+Rule: Gain +5 to Fortitude Defense against poison attacks; if the poison still succeeds, you take only half damage.
+  [0] defense.fortitude | value 5 | condition: against poison
+  [1] damageTaken | value 0 | condition: successful poison attack: take half damage
+
+## feats/power-attack
+Name: Power Attack
+Rule: Before attacking on your turn, subtract up to your base attack bonus from all melee attack rolls and add it to melee damage (twice the amount with a two-handed weapon or one held in two hands) until your next turn. No bonus against objects or vehicles.
+  [0] attack.melee | value 0 | condition: Power Attack: -X on melee attacks (X up to base attack bonus) until your next turn
+  [1] damage.melee | value 0 | condition: Power Attack: +X damage, or +2X two-handed; not against objects or vehicles
+
+## feats/power-blast
+Name: Power Blast
+Rule: As a swift action before an attack roll, take a penalty up to your base attack bonus on ranged attacks and add the same to ranged damage until the start of your next turn. No damage bonus with area attacks or against objects or vehicles. Without Strength 13, also -5 on attacks with non-vehicle weapons.
+  [0] attack.ranged | value 0 | condition: Power Blast: swift action, take -X (up to base attack bonus) for +X damage; extra -5 without Strength 13 (non-vehicle weapons)
+  [1] damage.ranged | value 0 | condition: Power Blast: +X equal to the chosen attack penalty; not for area attacks, objects or vehicles
+
+## feats/quick-comeback
+Name: Quick Comeback
+Rule: When damage that meets your damage threshold moves you down the condition track, until the end of your next turn you can move +1 step with a single swift action. Once per such attack.
+  [0] damageTaken | value 0 | condition: moved down the condition track by damage at or above your threshold: until the end of your next turn, one swift action moves you +1 step
+
+## feats/quick-draw
+Name: Quick Draw
+Rule: Draw or holster a weapon as a swift action instead of a move action.
+  [0] attack.all | value 0 | condition: Quick Draw: draw or holster a weapon as a swift action
+
+## feats/rancor-crush
+Name: Rancor Crush
+Rule: When you succeed with Pin and use Crush at the same time, the enemy also moves -1 step on the condition track.
+  [0] attack.melee | value 0 | condition: Pin with Crush: target also moves -1 step on the condition track
+
+## feats/rapid-assault
+Name: Rapid Assault
+Rule: Wielding two weapons or a weapon you can use Double Attack with, spend a Force Point to make two attacks as a standard action. The usual penalties apply, and you never make more than two attacks this way.
+  [0] attack.all | value 0 | condition: spend a Force Point: two attacks as a standard action (two weapons or Double Attack weapon), normal penalties
+
+## feats/rapid-reaction
+Name: Rapid Reaction | limited per encounter
+Rule: Once per encounter, use two different reactions in response to the same trigger.
+  [0] defense.all | value 0 | per: encounter | condition: once per encounter: use two different reactions to the same trigger
+
+## feats/rapport
+Name: Rapport
+Rule: When you Aid Another, the character you assist gains an extra +2 insight bonus on that skill check or attack roll. Does not stack with the Noble's Coordinate talent.
+  [1] attack.all | value 0 | condition: Aid Another: the aided character gains an extra +2 insight bonus
+
+## feats/relentless-attack
+Name: Relentless Attack
+Rule: Choose a weapon group or exotic weapon you have Double Attack with. When you miss a target with it, gain +2 competence on your next attack against that target before the end of your next turn. Can be taken more than once, for a different weapon each time.
+  [0] attack.all | value 2 (competence) | weapon group: @chosen | condition: next attack before the end of your next turn against a target you missed
+
+## feats/republic-military-training
+Name: Republic Military Training | limited per encounter
+Rule: Once per encounter, as a reaction, gain damage reduction 10 against one incoming attack if you have cover from the attacker, even if it uses Aim to ignore your cover.
+  [0] damageTaken | value 0 | per: encounter | condition: once per encounter, with cover from the attacker: DR 10 against this attack as a reaction
+
+## feats/resolute-stance
+Name: Resolute Stance | SWITCH (its bonuses count only while switched on)
+Rule: When you Fight Defensively, gain a +2 morale bonus to Will Defense. If you make no attacks until your next turn, it becomes +5 until the start of your next turn. Switch this on while it lasts.
+  [0] defense.will | value 2 (morale) | condition: (none)
+  [1] defense.will | value 5 (morale) | condition: instead of +2 if you make no attacks until your next turn
+
+## feats/return-fire
+Name: Return Fire | limited per encounter
+Rule: Choose an exotic weapon or weapon group you have Weapon Focus with (not heavy or vehicle weapons). Once per encounter, as a reaction, make one ranged attack with it, in hand, against an enemy in sight that misses you with a ranged attack. With Combat Reflexes, uses per encounter equal your Dexterity bonus, once per enemy turn. Can be taken more than once.
+  [0] attack.ranged | value 0 | weapon group: @chosen | per: item | condition: Return Fire: reaction attack against an enemy whose ranged attack missed you (Combat Reflexes: Dexterity bonus uses)
+
+## feats/running-attack
+Name: Running Attack
+Rule: When attacking with a melee or ranged weapon you may move both before and after the attack, as long as the total distance does not exceed your speed.
+  [0] speed | value 0 | condition: Running Attack: split your move before and after an attack, total up to your speed
+
+## feats/scion-of-dorin
+Name: Scion of Dorin
+Rule: +5 species bonus to Fortitude Defense against all natural hazards.
+  [0] defense.fortitude | value 5 (species) | condition: against natural hazards
+
+## feats/slippery-maneuver
+Name: Slippery Maneuver
+Rule: Dodge applies against two opponents. When you Withdraw from a target you are dodging, you may move your full speed, though you still provoke if you leave a threatened area by more than 1 square.
+  [0] defense.reflex | value 0 | condition: Dodge applies against two opponents
+  [1] speed | value 0 | condition: Withdraw from a dodged target: move your full speed
+
+## feats/sniper-shot
+Name: Sniper Shot | SWITCH (its bonuses count only while switched on)
+Rule: While wielding only proficient ranged weapons, gain +2 on ranged attacks and take -5 to Reflex Defense until the start of your next turn. Not with vehicle weapons or heavy weapons. Switch this on while it lasts.
+  [0] attack.ranged | value 2 | condition: (none)
+  [1] defense.reflex | value -5 | condition: (none)
+
+## feats/staggering-attack-galaxy-at-war
+Name: Staggering Attack (Galaxy at War)
+Rule: With a proficient melee weapon, take -2 on the attack: if it deals damage the target takes -2 on skill checks until the end of your next turn. Or take -5 for a -5 skill penalty instead.
+  [0] attack.melee | value 0 | condition: Staggering Attack: -2 on the attack (target -2 on skill checks) or -5 (target -5)

@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAb0ae6bea734",
+  "name": "Hazard Resistance",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+5 to all defenses against natural hazards. A rider trained in Ride has the same bonus while mounted.</p>",
+    "modifiers": [
+      {
+        "target": "defense.all",
+        "value": 5,
+        "formula": "",
+        "type": "",
+        "condition": "against natural hazards",
+        "group": "",
+        "useSkill": "",
+        "versusKinds": [
+          "hazard"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gelagrub"
+      ],
+      "plain": "Hazard Resistance",
+      "covers": [
+        "Hazard Resistance"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "sagaTbaa2ca5ad6b",
+  "name": "Dark Deception",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Shadow",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 0,
+        "condition": "when sensed through the Force, you may appear to have a Dark Side Score equal to your Wisdom score",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When someone senses you through the Force, you can appear to have a Dark Side Score equal to your Wisdom score. Deception becomes a class skill for you.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "addsClassSkills": [
+      "deception"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5431000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

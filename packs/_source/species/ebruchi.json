@@ -1,0 +1,112 @@
+{
+  "_id": "sagaS08ff4270d37",
+  "name": "Ebruchi",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 2,
+      "dex": 0,
+      "con": 2,
+      "int": 0,
+      "wis": -2,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Ebruchese",
+    "rules": [],
+    "grantsFeats": [
+      "Improved Damage Threshold"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "species",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "Unsettling: on a successful Intimidate within 6 squares, may move the target -1 step on the condition track instead",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-intimidate"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Unsettling",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Unsettled by {source}: -1 step on the condition track until the end of the encounter (mind-affecting).",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Ebruchese.</p><p>Bonus Feat: Improved Damage Threshold. Iron Will: +2 species bonus to Will Defense. Unsettling: once per encounter, after a successful Intimidate against a target within 6 squares, may move it -1 step on the condition track until the end of the encounter instead of a normal Intimidate result (mind-affecting).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Ebruchese"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 184000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

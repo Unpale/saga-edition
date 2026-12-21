@@ -1,0 +1,52 @@
+{
+  "_id": "sagaTbeda985a24d",
+  "name": "Unarmed Parry",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Master of Teräs Käsi",
+    "prerequisites": [
+      "Teräs Käsi Basics"
+    ],
+    "requirements": "Martial Arts I, Martial Arts II",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Parry",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "melee"
+        ],
+        "action": "reaction",
+        "parries": true,
+        "negates": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>While fighting defensively, as a reaction negate a melee attack if your unarmed attack roll equals or beats its roll. You must be aware and not flat-footed, and take a cumulative -2 on attack rolls per roll since your last turn began.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5627000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

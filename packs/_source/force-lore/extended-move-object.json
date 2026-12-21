@@ -1,0 +1,52 @@
+{
+  "_id": "sagaL530a10dae90",
+  "name": "Extended Move Object",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Move Object",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "18 squares",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "",
+        "saysTarget": "One character or object within 18 squares and in line of sight"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The base range of Move Object becomes 18 squares instead of 12.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 49000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

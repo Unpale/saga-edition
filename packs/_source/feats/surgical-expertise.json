@@ -1,0 +1,55 @@
+{
+  "_id": "sagaFb26d52a63a3",
+  "name": "Surgical Expertise",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Treat Injury",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.minutes",
+        "value": 10,
+        "condition": "",
+        "skillUse": "treat-injury-perform-surgery"
+      },
+      {
+        "target": "use.minutes",
+        "value": 10,
+        "condition": "",
+        "skillUse": "treat-injury-biotech-surgery"
+      },
+      {
+        "target": "use.minutes",
+        "value": 10,
+        "condition": "",
+        "skillUse": "treat-injury-cybernetic-surgery"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You can perform surgery in 10 minutes instead of 1 hour.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 154000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

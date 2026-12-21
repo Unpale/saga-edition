@@ -1,0 +1,59 @@
+{
+  "_id": "sagaE63f67b0dc88",
+  "name": "Skeletal Reinforcement",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 12,
+    "surgeryCost": 50000,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 10000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "threshold",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Cybernetic strengthening of the skeleton. The host gains a +2 equipment bonus to damage threshold.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 884000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

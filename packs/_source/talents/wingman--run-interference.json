@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT79dd4e42764",
+  "name": "Run Interference",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Wingman",
+    "prerequisites": [
+      "Escort Pilot"
+    ],
+    "requirements": "Vehicular Combat",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "runInterference"
+    ],
+    "description": "<p>As a reaction, use Vehicular Combat to negate an attack on an adjacent ally-piloted vehicle of Colossal size or smaller. Counts against your Vehicular Combat uses.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5690000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

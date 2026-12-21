@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT172fab3b16f",
+  "name": "Instrument of the Force",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Adept",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "a success gives a temporary Force Point (Use on the Talents tab); unfavorable use raises Dark Side Score by 1, a dark side action by 2",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-search-your-feelings"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Search Your Feelings succeeded",
+        "applies": "self",
+        "duration": "manual",
+        "regains": "forcePoint"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you succeed with Search Your Feelings, gain a temporary Force Point usable until the encounter ends. Spending it toward an unfavorable outcome raises your Dark Side Score by 1; on a dark side action it rises by 2 instead.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5887000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

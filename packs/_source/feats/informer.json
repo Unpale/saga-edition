@@ -1,0 +1,66 @@
+{
+  "_id": "sagaF570ee22d380",
+  "name": "Informer",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Perception",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.gatherInformation",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "perception",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.gatherInformation",
+        "condition": "half the time under favorable conditions; a Gather Information reroll rerolls this check"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [
+      "gatherInformation"
+    ],
+    "rules": [],
+    "description": "<p>You count as trained in Gather Information and may use your Perception modifier for it, rerolling Perception where a Gather Information reroll applies. Under favorable conditions, Gather Information takes half the time.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "gather-information-analysis",
+      "gather-information-find-a-good-score"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 243000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

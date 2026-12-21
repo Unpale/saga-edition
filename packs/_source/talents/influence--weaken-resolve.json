@@ -1,0 +1,82 @@
+{
+  "_id": "sagaTec5d96e36c0",
+  "name": "Weaken Resolve",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Influence",
+    "prerequisites": [
+      "Presence"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-weaken-resolve"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees for 1 minute. No effect on targets of your level or higher.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "minute",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Fleeing from {source} at top speed. Cannot take standard, swift or full-round actions. Ends if wounded.",
+        "modifiers": [],
+        "action": "fullRound",
+        "blocksActions": [
+          "standard",
+          "swift"
+        ]
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-weaken-resolve"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1034000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

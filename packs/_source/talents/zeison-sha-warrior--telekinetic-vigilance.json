@@ -1,0 +1,46 @@
+{
+  "_id": "sagaT960ca939758",
+  "name": "Telekinetic Vigilance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Zeison Sha Warrior",
+    "prerequisites": [],
+    "requirements": "Intercept",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Intercept comes back",
+        "action": "swift",
+        "regains": "power",
+        "regainsOnly": "Intercept"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Return Intercept to your suite as a swift action without spending a Force Point.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5372000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

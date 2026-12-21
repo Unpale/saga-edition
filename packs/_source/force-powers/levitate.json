@@ -1,0 +1,63 @@
+{
+  "_id": "sagaPab4f2cf1129",
+  "name": "Levitate",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "telekinetic"
+    ],
+    "form": "",
+    "target": "Self",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Fly speed 2 squares, vertical movement only, until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "Fly speed 4 squares, vertical movement only, until the start of your next turn.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Fly speed 6 squares, vertical movement only, until the start of your next turn.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: activate as a reaction while falling to cut the fall distance by the fly speed in squares; at 0 squares you land on your feet. Maintain as a move action each round, moving vertically up to the fly speed each time. If you take damage while maintaining it, a Use the Force check (DC 15 + damage taken) is needed to keep it going.",
+    "action": "move",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Lets you float straight up or down. You may move up to the fly speed as part of activating it, then step 1 square onto an adjacent horizontal surface as a free action. If you are not standing on or holding a solid surface at the start of your next turn, you fall.</p>",
+    "maintain": "move",
+    "maintainHurt": true,
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 33000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHz1ce7835a70",
+  "name": "Rising Water",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Subterranean",
+    "trigger": "Water starts pouring into the cavern; attacks everyone in it.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "minute",
+    "recurrence": "Every minute once the water is at least 1 square deep, until the creature gets out.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "endurance",
+        "dc": 19,
+        "requires": "",
+        "text": "Resists breathing underwater; +2 circumstance bonus to Fortitude Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 24,
+        "requires": "",
+        "text": "Spots where air is escaping, showing a way out.",
+        "ends": false
+      },
+      {
+        "skill": "swim",
+        "dc": 14,
+        "requires": "",
+        "text": "Moves through the water; +1 circumstance bonus to Fortitude Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "The water rises 1 square per minute (10 rounds) until the cavern is full; then creatures must hold their breath or drown.",
+    "description": "<p>A cavern filling with water.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

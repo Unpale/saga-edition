@@ -1,0 +1,35 @@
+{
+  "_id": "sagaAbe10a911959",
+  "name": "Damage Reduction 10 (energy and fire)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Damage reduction 10, against energy and fire damage only.</p>",
+    "modifiers": [
+      {
+        "target": "dr",
+        "value": 10,
+        "formula": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "against": [
+          "energy",
+          "fire"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Nighthunter"
+      ],
+      "plain": "Damage Reduction 10 (energy and fire)",
+      "covers": [
+        "Damage Reduction 10 (energy and fire)"
+      ]
+    }
+  }
+}

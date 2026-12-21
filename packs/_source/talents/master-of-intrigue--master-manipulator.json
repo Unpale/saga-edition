@@ -1,0 +1,73 @@
+{
+  "_id": "sagaTe62b077ea62",
+  "name": "Master Manipulator",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Master of Intrigue",
+    "prerequisites": [
+      "Advanced Planning",
+      "Get Into Position"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Demand Recovery",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 5,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Lasts until the end of {source}'s next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          },
+          {
+            "target": "skill.all",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a swift action: an ally moves +5 steps and gets +2 on attacks and skills; roll a d20 to later replace anyone's d20 roll; or later swap an ally's targeted defense for yours.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5723000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

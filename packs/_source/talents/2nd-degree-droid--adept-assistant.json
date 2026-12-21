@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT2734bc6107c",
+  "name": "Adept Assistant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "2nd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "aid.given",
+        "value": 3,
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "mechanics",
+          "pilot",
+          "useComputer"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "adeptAssistant"
+    ],
+    "description": "<p>When you aid another on a Mechanics, Pilot or Use Computer check, you add +5 instead of +2.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid2",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5245000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

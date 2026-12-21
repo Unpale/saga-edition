@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHz685062f43d",
+  "name": "Rock Slide",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 9,
+    "keywords": [
+      "Artificial",
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A loud noise in the area; attacks every creature and object there.",
+    "attack": 11,
+    "defense": "reflex",
+    "damage": "2d12+1",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the area.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 23,
+        "requires": "",
+        "text": "Sees that the slope is unstable and could be set off by a tremor, blaster shot or explosion.",
+        "ends": false
+      },
+      {
+        "skill": "survival",
+        "dc": 28,
+        "requires": "",
+        "text": "Finds places to shelter; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A mass of rock tumbling down a slope.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

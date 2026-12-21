@@ -1,0 +1,62 @@
+{
+  "_id": "sagaS5bbecf08a93",
+  "name": "Phindian",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 2,
+      "wis": 0,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Mechanics)",
+        "skill": "mechanics"
+      }
+    ],
+    "languages": "Basic, Phindian",
+    "rules": [],
+    "grantsFeats": [
+      "Skill Training (Knowledge (Technology))"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Phindian.</p><p>Bonus Feat: gains Skill Training (Knowledge (Technology)). Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Phindian"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 163000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

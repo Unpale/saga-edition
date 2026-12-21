@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT1701e0ab7dc",
+  "name": "Murderous Arts II",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Assassin",
+    "prerequisites": [
+      "Murderous Arts I"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "condition": "against the creature you have marked",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "extraDamage": "1d6",
+        "confirm": false,
+        "state": [],
+        "dice": 0,
+        "marked": true,
+        "markedBy": "Assassin"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you hit an opponent you have marked, your melee and ranged attacks deal an extra 1d6 damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5829000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

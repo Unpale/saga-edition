@@ -1,0 +1,50 @@
+{
+  "_id": "sagaTeeedac95be0",
+  "name": "Sniping Master",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Assassin",
+    "prerequisites": [
+      "Sniping Assassin",
+      "Sniping Marksman"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "action.aim",
+        "keep": "second",
+        "max": 1,
+        "action": "swift",
+        "when": [
+          "beyondPointBlank"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>You can aim at a target beyond point-blank range with a single swift action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5834000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

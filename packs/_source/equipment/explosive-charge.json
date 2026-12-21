@@ -1,0 +1,62 @@
+{
+  "_id": "sagaE78698bf85c7",
+  "name": "Explosive Charge",
+  "type": "equipment",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "category": "Explosives",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.5,
+    "cost": 1500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Explosive Charge: 10d6 energy, 1-square burst; placing it requires a Mechanics check",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-handle-explosives"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Set explosive: 10d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Placed with a Mechanics check rather than thrown.</p><p><em>Damage 10d6*; Type Energy; Size Diminutive.</em></p>",
+    "stackable": true,
+    "size": "diminutive",
+    "hazard": "Explosive Charge",
+    "plural": "Explosive Charges"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 760000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

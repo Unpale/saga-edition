@@ -1,0 +1,127 @@
+{
+  "_id": "sagaVad6d96cef1d",
+  "name": "AV-7 Antivehicle Cannon",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "emplacement",
+    "size": "huge",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 26
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 18
+      }
+    },
+    "hp": {
+      "value": 80,
+      "max": 80,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 4,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "14,000 (8,000 Used)",
+    "stations": [
+      {
+        "id": "68e3ff0f",
+        "role": "gunner",
+        "label": "Antivehicle Cannon",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Moves also: Immobile (Firing Mode).</p><p>Antivehicle Cannon: range not given.</p>"
+  },
+  "prototypeToken": {
+    "name": "AV-7 Antivehicle Cannon",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "ee9aa6e7174100bd",
+      "name": "Antivehicle Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "68e3ff0f",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 2,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 5100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 11,
+        "flatFooted": 11,
+        "fortitude": 18,
+        "threshold": 28,
+        "hp": 80,
+        "initiative": 4,
+        "perception": 6,
+        "pilot": null,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 6,
+        "baseAttack": 2,
+        "weapons": {
+          "Antivehicle Cannon": {
+            "attack": 6,
+            "damage": "5d10x2"
+          }
+        }
+      }
+    }
+  }
+}

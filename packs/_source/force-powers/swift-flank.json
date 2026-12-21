@@ -1,0 +1,80 @@
+{
+  "_id": "sagaP9ad15cc5b35",
+  "name": "Swift Flank",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "Vaapad",
+    "target": "Yourself and one adjacent enemy",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Move up to half your speed without provoking attacks of opportunity, then make one lightsaber melee attack against an adjacent target. It counts as flanked if your starting and ending spaces flank it.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Move up to your speed without provoking attacks of opportunity, then make one lightsaber melee attack against an adjacent target. It counts as flanked if your starting and ending spaces flank it.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Move up to your speed +2 squares without provoking attacks of opportunity, then make one lightsaber melee attack against an adjacent target. It counts as flanked if your starting and ending spaces flank it.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Move up to your speed +4 squares without provoking attacks of opportunity, then make one lightsaber melee attack against an adjacent target. It counts as flanked if your starting and ending spaces flank it.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Vaapad talent: the target counts as flat-footed against you until the end of your turn. Force Point: increase the movement by 2 squares.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Vaapad talent: flat-footed",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Flat-footed against {source} until the end of the turn of {source}.",
+        "modifiers": [],
+        "flatFooted": true,
+        "endsOn": "attack"
+      }
+    ],
+    "description": "<p>Lightsaber form power. You move a distance set by the check without provoking attacks of opportunity, then make one lightsaber melee attack against an adjacent enemy. If the space you started in and the space you end in would flank that enemy, it counts as flanked for the attack.</p>",
+    "attacks": 1,
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 83000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

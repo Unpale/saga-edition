@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHz32f462aa1f",
+  "name": "Meteor Shower",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 15,
+    "keywords": [
+      "Area",
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A vehicle or starship starts its turn in the shower.",
+    "attack": 17,
+    "defense": "reflex",
+    "damage": "(3d10+2) * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "initiative",
+    "recurrence": "Every round on its own initiative count.",
+    "initiative": 12,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 24,
+        "requires": "",
+        "text": "As a reaction, gains +2 dodge bonus to Reflex Defense against the shower until the start of the pilot's next turn.",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 19,
+        "requires": "",
+        "text": "Detects the incoming shower on sensors.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>Falling rocks high in an atmosphere that strike vehicles flying through.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "_id": "sagaV78b185bc8a5",
+  "name": "Droid Tri-Fighter",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 9,
+    "abilities": {
+      "str": {
+        "value": 38
+      },
+      "dex": {
+        "value": 18
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 100,
+      "max": 100,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 4
+    },
+    "maxVelocity": "1,050 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "expert",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "40,000",
+    "stations": [
+      {
+        "id": "683b9b97",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Cover not given (left at the default).</p>"
+  },
+  "prototypeToken": {
+    "name": "Droid Tri-Fighter",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "58e09022d65e7a3e",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "683b9b97",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 4500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "e702e1effeee4b18",
+      "name": "Light Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 3,
+        "cost": "1500",
+        "costBase": 1500,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Licensed",
+        "station": "683b9b97",
+        "damage": "3d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "91c2a71ac608eb8f",
+      "name": "Concussion Missiles",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "683b9b97",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "8d10",
+        "multiplier": 2,
+        "area": "splash",
+        "areaRadius": 4,
+        "range": "missile",
+        "tractor": false,
+        "guided": true,
+        "damageType": "energy",
+        "ammoType": "Concussion Missiles",
+        "ammoCapacity": 6,
+        "ammoLeft": 6,
+        "emplacementPoints": 3,
+        "costBase": 4000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 13400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 9,
+        "reflex": 16,
+        "flatFooted": 12,
+        "fortitude": 24,
+        "threshold": 34,
+        "hp": 100,
+        "initiative": 10,
+        "perception": 8,
+        "pilot": 10,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 29,
+        "baseAttack": 5,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 7,
+            "damage": "4d10x2"
+          },
+          "Light Laser Cannons": {
+            "attack": 7,
+            "damage": "3d10x2"
+          },
+          "Concussion Missiles": {
+            "attack": 7,
+            "damage": "8d10x2, 4-Square Splash"
+          }
+        }
+      }
+    }
+  }
+}

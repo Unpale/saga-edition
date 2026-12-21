@@ -1,0 +1,45 @@
+{
+  "_id": "sagaTc05112073e2",
+  "name": "Attune Armor",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jensaarai Defender",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a full-round action, spend a Force Point to attune a suit of armor. Its armor bonus rises by 2 and its maximum Dexterity bonus by 1, permanently, for you only.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Attune a suit of armor",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "attunesArmor": true
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4001000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

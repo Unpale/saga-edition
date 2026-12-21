@@ -1,0 +1,51 @@
+{
+  "_id": "sagaHzfc6a7ca252",
+  "name": "Whirlpool",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Aquatic",
+    "trigger": "A creature or vessel starts its turn in the whirlpool.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "2d10+3",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Moves the target 2 squares.",
+    "missEffect": "Moves the target 1 square.",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it leaves the whirlpool.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "pilot",
+        "dc": 18,
+        "requires": "",
+        "text": "As a reaction, steers a water vehicle clear.",
+        "ends": false
+      },
+      {
+        "skill": "swim",
+        "dc": 18,
+        "requires": "",
+        "text": "As a reaction, avoids the effects.",
+        "ends": false
+      }
+    ],
+    "special": "Every square in the whirlpool is difficult terrain. The GM picks the direction the water flows; targets are moved that way.",
+    "description": "<p>Spinning water that drags and batters anything caught in it.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

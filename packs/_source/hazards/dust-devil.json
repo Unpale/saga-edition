@@ -1,0 +1,52 @@
+{
+  "_id": "sagaHz6e6e1deb6a",
+  "name": "Dust Devil",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Area",
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A creature starts its turn within 3 squares of the dust devil.",
+    "attack": 7,
+    "defense": "reflex",
+    "damage": "2d10+1",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays within 3 squares.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 26,
+        "requires": "",
+        "text": "Lessens a throw by the whirlwind: half damage on a hit, one-quarter on a miss.",
+        "ends": false
+      },
+      {
+        "skill": "perception",
+        "dc": 16,
+        "requires": "",
+        "text": "Sees the dust devil before it arrives.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, at the end of the round the target is pulled in and thrown 12 squares, taking an extra 3d8 damage on landing.",
+    "description": "<p>A whirlwind of sand and dust that hurls those it catches.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

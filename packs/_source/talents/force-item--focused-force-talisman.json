@@ -1,0 +1,53 @@
+{
+  "_id": "sagaTb9c937d8a60",
+  "name": "Focused Force Talisman",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Force Item",
+    "prerequisites": [
+      "Force Talisman"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Its spent uses come back",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "@chosenPower"
+        ],
+        "cost": "forcePoint",
+        "regains": "allPowers",
+        "regainsOnly": "@chosenPower",
+        "uncountedWith": "Greater Focused Force Talisman"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you make a Force Talisman, tie it to one Force power you know. While wearing it, after activating that power you may spend a Force Point to regain all spent uses of it.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5005000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

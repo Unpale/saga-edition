@@ -1,0 +1,58 @@
+{
+  "_id": "sagaR684566decac",
+  "name": "Droid Battle Station",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "50000 per 100 Droids",
+    "weight": 5000,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [
+      "military"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Does everything a droid command station does and can direct droids in combat. When it is installed, two talents from the Droid Commander prestige class are chosen; whoever operates the station can use them as if they had them. Uses are counted for the station, not per operator, and a droid commander who already has the same talent gains no extra uses.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 926000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

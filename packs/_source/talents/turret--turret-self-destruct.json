@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT6bfda5d310a",
+  "name": "Turret Self-Destruct",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Turret",
+    "prerequisites": [
+      "Blaster Turret I"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "Blaster Turret I",
+        "text": "At 0 hit points the turret explodes in a 2-square radius for its normal damage; you may disable this as a reaction if adjacent.",
+        "modifiers": [],
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your turret explodes at 0 hit points, dealing its normal damage in a 2-square radius. If adjacent you can disable this as a reaction.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5226000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

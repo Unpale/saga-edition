@@ -1,0 +1,296 @@
+{
+  "_id": "sagaVf74173fd366",
+  "name": "XQ2 Space Platform",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "spaceStation",
+    "size": "colossalStation",
+    "scale": "character",
+    "cl": 16,
+    "abilities": {
+      "str": {
+        "value": 131
+      },
+      "dex": {
+        "value": 0
+      },
+      "int": {
+        "value": 18
+      }
+    },
+    "hp": {
+      "value": 2500,
+      "max": 2500,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 15,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "2x2 squares"
+    },
+    "cover": "total",
+    "crew": 1598,
+    "quality": "normal",
+    "passengers": 10000,
+    "cargo": "100,000 Tons",
+    "consumables": "5 Years",
+    "carriedCraft": "36 Starfighters (Any Type), 20 Colossal size or smaller Starships",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "30 million (18 million Used)",
+    "stations": [
+      {
+        "id": "b84e196c",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "3f5e1f1c",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "a5597af1",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2596a540",
+        "role": "gunner",
+        "label": "Turbolaser, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "80fa8c41",
+        "role": "gunner",
+        "label": "Laser Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "329dc042",
+        "role": "gunner",
+        "label": "Laser Cannon, Point-Defense, Battery",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "40d0dd33",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "0d915eb2",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "4e3d0fd6",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "d53a9285",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (3x3 Squares).</p>",
+    "escapePods": 1450
+  },
+  "prototypeToken": {
+    "name": "XQ2 Space Platform",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "d565d6fd024e39ac",
+      "name": "Turbolaser, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "3f5e1f1c",
+        "quantity": 3,
+        "battery": 5,
+        "damage": "4d10",
+        "multiplier": 5,
+        "range": "turbolaser",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 3,
+        "costBase": 10000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5d65faf70a47c5b4",
+      "name": "Laser Cannon, Point-Defense, Battery",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "80fa8c41",
+        "quantity": 2,
+        "battery": 3,
+        "damage": "3d10",
+        "multiplier": 2,
+        "pointDefense": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 5500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ab3928968e9f678a",
+      "name": "Starship Shields, SR 200",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "shield",
+        "quantity": 1,
+        "cost": "50000 (Base)",
+        "costBase": 50000,
+        "costBySize": true,
+        "stock": true,
+        "emplacementPoints": 10,
+        "availability": "Common",
+        "station": "",
+        "damage": "",
+        "multiplier": 1,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 200,
+        "shieldCurrent": 200,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": true,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A shield generator that gives the ship a Shield Rating of 200. Only ships of Colossal (Cruiser) size or larger can fit it.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 44300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 16,
+        "reflex": 10,
+        "flatFooted": 10,
+        "fortitude": 70,
+        "threshold": 570,
+        "hp": 2500,
+        "initiative": -10,
+        "perception": 5,
+        "pilot": -10,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 80,
+        "baseAttack": 0,
+        "weapons": {
+          "Turbolaser, Battery": {
+            "attack": 2,
+            "damage": "4d10x5"
+          },
+          "Laser Cannon, Point-Defense, Battery": {
+            "attack": 2,
+            "damage": "3d10x2"
+          }
+        }
+      }
+    }
+  }
+}

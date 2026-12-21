@@ -1,0 +1,173 @@
+{
+  "_id": "sagaSa30ca7cb6df",
+  "name": "Killik",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 2,
+      "int": -2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Killik, Sy Bisti",
+    "rules": [
+      "lowLightVision"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 0,
+        "condition": "Multiple Limbs: reduce the penalty for making multiple attacks by 2",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "whenAny": [
+          "fullAttack",
+          "twoWeapons"
+        ],
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "target": "defense.reflex",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "natural weapon: you count as armed",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "natural"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0,
+        "weaponNames": []
+      }
+    ],
+    "effects": [
+      {
+        "label": "Joiner",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "You are a Joiner: Friendly to {source} and allies. DC 20 Intelligence check once per day to break free (mind-affecting).",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 10,
+            "condition": "against Persuasion to alter your view of the Killiks",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Killik, Sy Bisti.</p><p>Hive Mind: telepathic contact with any Killik within 1 kilometer. Joiners: after reducing a helpless living creature (Int 3+) to 0 hit points or unconsciousness, may spend 1 minute to make it a Joiner: Friendly to the Killiks and their allies, with +10 Will Defense against Persuasion to change that view; it may try a DC 20 Intelligence check once per day to break free (mind-affecting). Low-Light Vision. Multiple Limbs: reduces multiple-attack penalties by 2. Natural armor +1 to Reflex Defense. Natural Weapons: claws, 1d6 slashing in place of unarmed damage; always armed. Size may vary by individual.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "naturalWeapons": [
+      "Claws"
+    ],
+    "knows": [
+      "Killik",
+      "Sy Bisti"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 186000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

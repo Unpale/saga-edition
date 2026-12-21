@@ -1,0 +1,86 @@
+{
+  "_id": "sagaAbaded2d1786",
+  "name": "Diving Attack",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>When it charges a lower target from the air, it gains a circumstance bonus on the attack roll of +1 for every square it descends, up to +5, besides what the charge gives. It may use a move action after the charge. The charge's -2 to Reflex Defense lasts until the end of its next turn. For Airborne creatures.</p>",
+    "requirements": "Airborne",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Diving Attack: may use a move action after this charge; the -2 to Reflex Defense lasts until the end of its next turn",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "charge"
+        ],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "squares descended",
+        "action": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Diving on a lower target: +1 on the charge for each square descended.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 0,
+            "formula": "@amount",
+            "type": "circumstance",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [
+              "charge"
+            ],
+            "action": ""
+          }
+        ],
+        "amountMax": "5",
+        "endsOn": "attack"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Diving Attack",
+      "covers": [
+        "Diving Attack"
+      ]
+    }
+  }
+}

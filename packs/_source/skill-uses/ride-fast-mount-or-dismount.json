@@ -1,0 +1,33 @@
+{
+  "_id": "sagaKe29a5e7dbf3",
+  "name": "Fast Mount or Dismount",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-fast-mount-or-dismount",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "A move action must still be available this round in case of failure",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You mount or dismount as a swift action.",
+    "failure": "Mounting or dismounting takes a move action.",
+    "tiers": [],
+    "description": "<p>Mount or dismount as a swift action instead of a move action. You can only attempt it if you could still mount or dismount as a move action this round should the check fail. The armor check penalty applies to this check.</p>",
+    "common": true,
+    "shortcut": "combat"
+  }
+}

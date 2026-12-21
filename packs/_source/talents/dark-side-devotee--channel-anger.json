@@ -1,0 +1,107 @@
+{
+  "_id": "sagaT04cccd485c7",
+  "name": "Channel Anger",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Dark Side Devotee",
+    "prerequisites": [
+      "Channel Aggression"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 2,
+        "condition": "Channel Anger",
+        "group": "",
+        "useSkill": "",
+        "type": "rage",
+        "when": [],
+        "action": "",
+        "state": [
+          "raging"
+        ],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 2,
+        "condition": "Channel Anger",
+        "group": "",
+        "useSkill": "",
+        "type": "rage",
+        "when": [],
+        "action": "",
+        "state": [
+          "raging"
+        ],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a swift action, spend a Force Point to rage: +2 on melee attack and melee damage rolls for 5 + Constitution modifier rounds. When it ends you move 1 step down the condition track. While raging you cannot use skills that need patience, such as Mechanics, Stealth or Use the Force. Switch this on while raging.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Rage",
+        "applies": "self",
+        "duration": "manual",
+        "action": "swift",
+        "statuses": [
+          "raging"
+        ],
+        "text": "Lasts 5 + Constitution modifier rounds. No skills that need patience, such as Mechanics, Stealth or Use the Force."
+      },
+      {
+        "label": "Rage ends",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "steps": -1
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1112000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

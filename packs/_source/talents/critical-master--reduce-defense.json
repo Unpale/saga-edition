@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT6aaff73e55f",
+  "name": "Reduce Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Critical Master",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "crit",
+        "rollTarget": "attack.all",
+        "group": "",
+        "addTo": "",
+        "text": "Lasts until fully healed.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you score a critical hit with a melee or ranged attack, the target takes -2 to Reflex Defense until fully healed.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5161000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

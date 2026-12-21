@@ -1,0 +1,45 @@
+{
+  "_id": "sagaK894a9687341",
+  "name": "Copy or Reprogram Code Cylinder or Access Card",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-copy-or-reprogram-code-cylinder-or-access-card",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "10 minutes",
+    "needs": [],
+    "only": "Device connected to an Indifferent, Friendly or Helpful computer",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Administrative (civilian) security",
+        "dc": 20
+      },
+      {
+        "label": "Encrypted military security",
+        "dc": 30
+      },
+      {
+        "label": "Encrypted Imperial military security",
+        "dc": 35
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Reprogram a code cylinder or access card to accept new codes, or copy its existing codes onto another cylinder or card. The device must be physically connected to an Indifferent, Friendly or Helpful computer first. The DC depends on the level of security.</p>",
+    "common": false
+  }
+}

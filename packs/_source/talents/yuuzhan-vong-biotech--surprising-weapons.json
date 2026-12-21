@@ -1,0 +1,70 @@
+{
+  "_id": "sagaT418df6b3923",
+  "name": "Surprising Weapons",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Yuuzhan Vong Biotech",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Flat-footed against {source}.",
+        "modifiers": [],
+        "action": "",
+        "flatFooted": true,
+        "trigger": "hit",
+        "triggerDefense": "will",
+        "triggerGroup": "Amphistaff"
+      },
+      {
+        "label": "Thud bug or razor bug",
+        "applies": "target",
+        "duration": "turnEnd",
+        "text": "Flat-footed against {source}.",
+        "flatFooted": true,
+        "trigger": "hit",
+        "triggerDefense": "will",
+        "triggerGroup": "Simple Weapons",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you hit with an amphistaff, thud bug or razor bug and the roll also beats the target's Will Defense, it is flat-footed against you until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5578000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

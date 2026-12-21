@@ -1,0 +1,71 @@
+{
+  "_id": "sagaK14df0b7eb3f",
+  "name": "Long-Range Spotter",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-long-range-spotter",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [
+      "Electrobinoculars"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The ally gains the Aid Another benefit on the attack roll.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Aid Another on an attack roll made by an ally or allied vehicle with a Perception check in place of an attack roll. You must see the target through the electrobinoculars, the target must be at least 50 squares (character scale) from both you and the ally, and the ally must be able to hear and understand you.</p>",
+    "common": false,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Spotted for",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "formula": "",
+            "condition": "",
+            "type": ""
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "attack",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

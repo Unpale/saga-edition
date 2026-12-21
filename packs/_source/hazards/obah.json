@@ -1,0 +1,40 @@
+{
+  "_id": "sagaHz1a486bf0b6",
+  "name": "Obah",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [
+      "Atmosphere",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature is exposed to the gas.",
+    "attack": 8,
+    "defense": "fortitude",
+    "damage": "2d12",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays exposed.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [],
+    "special": "",
+    "description": "<p>A paralyzing nerve gas.</p>",
+    "kinds": [
+      "atmosphere",
+      "poison"
+    ],
+    "grade": null
+  }
+}

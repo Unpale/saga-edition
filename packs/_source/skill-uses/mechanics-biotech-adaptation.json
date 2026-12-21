@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK91c7ba75826",
+  "name": "Biotech Adaptation",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-biotech-adaptation",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Graft Technology",
+        "dc": 25
+      },
+      {
+        "label": "Mechanical Enhancements (grafted device only)",
+        "dc": 30
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed.",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Create mechanical connections to a Biotech device. Graft Technology (DC 25): the device counts as a normal device of its type for Mechanics and Use Computer. Mechanical Enhancements (DC 30): a grafted Biotech device or vehicle also gains the traits of one attached device of its size or smaller; only one enhancement per device, and weapons or armor cannot be attached. The Tech Specialist feat still cannot be used on it.</p>",
+    "common": false
+  }
+}

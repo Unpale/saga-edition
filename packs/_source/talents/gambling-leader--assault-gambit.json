@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT91713443feb",
+  "name": "Assault Gambit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gambling Leader",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Pit an ally against an enemy",
+        "action": "standard",
+        "duel": true,
+        "uses": "1",
+        "usesPer": "turn"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "One attack",
+        "grants": "attack",
+        "alongside": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a standard action, pick an ally and an enemy with line of effect to each other. They make opposed Initiative checks and the winner gets one immediate attack on the loser. Nobody benefits more than once per round.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5647000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

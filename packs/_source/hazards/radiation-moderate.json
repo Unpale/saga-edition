@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHz2ad260ea61",
+  "name": "Radiation (Moderate)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [],
+    "environment": "Radiation",
+    "trigger": "A creature is exposed to moderate radiation.",
+    "attack": 2,
+    "defense": "fortitude",
+    "damage": "4d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 20,
+        "requires": "Medical kit",
+        "text": "Treats the radiation.",
+        "ends": true
+      }
+    ],
+    "special": "A creature killed by radiation can be revived, but reviving it does not remove the radiation; that must be treated separately.",
+    "description": "<p>Moderate radiation exposure; the attack ignores damage reduction and shield rating.</p>",
+    "kinds": [
+      "radiation"
+    ],
+    "grade": 2
+  }
+}

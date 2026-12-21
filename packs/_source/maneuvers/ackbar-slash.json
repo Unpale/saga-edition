@@ -1,0 +1,44 @@
+{
+  "_id": "sagaMv3c06d5bfed",
+  "name": "Ackbar Slash",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "One adjacent opponent whose attack against you just missed.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Redirect the missed attack to another adjacent opponent of your choice. It hits if the original attack roll exceeds the new target's Reflex Defense; damage is resolved normally."
+      },
+      {
+        "dc": 25,
+        "text": "Redirect the missed attack to another adjacent opponent of your choice. It hits if the original attack roll +1 exceeds the new target's Reflex Defense; damage is resolved normally.",
+        "attack": 1
+      },
+      {
+        "dc": 30,
+        "text": "Redirect the missed attack to another adjacent opponent of your choice. It hits if the original attack roll +2 exceeds the new target's Reflex Defense; damage is resolved normally.",
+        "attack": 2
+      },
+      {
+        "dc": 35,
+        "text": "Redirect the missed attack to another adjacent opponent of your choice. It hits if the original attack roll +5 exceeds the new target's Reflex Defense; damage is resolved normally.",
+        "attack": 5
+      }
+    ],
+    "special": "The new target cannot use Ackbar Slash to redirect the same attack again.",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>When an adjacent opponent's attack misses you, you turn it onto another adjacent opponent.</p>",
+    "does": "redirect",
+    "answers": [
+      "vehicleMissed"
+    ],
+    "answersWithin": 0
+  }
+}

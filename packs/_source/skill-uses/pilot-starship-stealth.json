@@ -1,0 +1,60 @@
+{
+  "_id": "sagaKe2088ddabbd",
+  "name": "Starship Stealth",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "pilot-starship-stealth",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Pilot of a starship with concealment or cover",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Use Computer (sensors) or Perception",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Not trained in Pilot",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Large",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Huge",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Gargantuan",
+        "value": -15,
+        "to": "check"
+      },
+      {
+        "label": "Vehicle size: Colossal",
+        "value": -20,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>As pilot, use Stealth to sneak in a starship. Add the vehicle's size modifier and Dexterity modifier, and take -5 if untrained in Pilot. The result is the DC of Use Computer checks to find you with sensors and of Perception checks to notice you. You normally need concealment or cover. You may hide against the hull of an enemy starship at least two sizes larger if you first create a diversion to hide and can reach it with a single move action.</p>",
+    "common": false,
+    "opposedSkill": "perception",
+    "opposedAlt": "useComputer"
+  }
+}

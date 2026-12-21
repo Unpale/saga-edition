@@ -1,0 +1,37 @@
+{
+  "_id": "sagaK8e2c164fb99",
+  "name": "Sense Force: Sense Force-Users",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-sense-force-sense-force-users",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You know how many Force-users are within range, their approximate distance and direction, and whether you have met them before.",
+    "failure": "You sense nothing; a Force-user whose opposed Use the Force check equals or beats yours stays hidden even on a success.",
+    "tiers": [],
+    "description": "<p>Actively sense other Force-users out to 100 km. You may choose to sense only those with a Dark Side Score of 1 or higher. A Force-user in range can try to hide by making an opposed Use the Force check; if it equals or exceeds your result you do not sense that one at all.</p>",
+    "common": true,
+    "effectKinds": [
+      "senseForce"
+    ],
+    "granted": false,
+    "shortcut": "force"
+  }
+}

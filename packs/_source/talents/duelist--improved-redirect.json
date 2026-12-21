@@ -1,0 +1,52 @@
+{
+  "_id": "sagaT4009098e90d",
+  "name": "Improved Redirect",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [
+      "Deflect",
+      "Redirect Shot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Redirect Shot"
+        ],
+        "forgetsRepeat": "block-deflect",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when a Deflect leads to a successful Redirect Shot, that Deflect does not count toward your cumulative Use the Force penalty. Later Deflects before your next turn count normally.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5378000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

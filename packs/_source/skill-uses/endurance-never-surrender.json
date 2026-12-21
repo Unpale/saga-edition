@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK5546e7936ff",
+  "name": "Never Surrender",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-never-surrender",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The DC is the damage that would drop you to 0 hit points; on a success you drop to 1 hit point instead.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The DC is the damage that would drop you to 0 hit points; on a success you drop to 1 hit point instead.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

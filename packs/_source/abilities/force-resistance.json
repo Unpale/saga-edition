@@ -1,0 +1,30 @@
+{
+  "_id": "sagaAb631bc0af1b",
+  "name": "Force Resistance",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+5 to its defenses against Use the Force checks.</p>",
+    "modifiers": [
+      {
+        "target": "defense.all",
+        "value": 5,
+        "versusKinds": [
+          "useTheForce"
+        ],
+        "condition": "against Use the Force checks"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Terentatek"
+      ],
+      "plain": "Force Resistance",
+      "covers": [
+        "Force Resistance"
+      ]
+    }
+  }
+}

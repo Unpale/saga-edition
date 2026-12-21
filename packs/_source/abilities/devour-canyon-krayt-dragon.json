@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAb62c4ffe839",
+  "name": "Devour (Canyon Krayt Dragon)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its bite hits a Huge or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature.</p>",
+    "defense": "",
+    "onDamage": [
+      "Bite"
+    ],
+    "grabs": "grapple",
+    "trigger": "Its bite hits a creature small enough to swallow.",
+    "special": "With the grapple won, it begins to devour the creature."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Canyon Krayt Dragon"
+      ],
+      "plain": "Devour",
+      "covers": [
+        "Devour"
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "_id": "sagaS7d58f64b199",
+  "name": "Gran",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": -2,
+      "wis": 0,
+      "cha": 2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Precise Shot",
+        "skill": "",
+        "needsFeat": "Point-Blank Shot",
+        "ability": "",
+        "atLeast": 0
+      }
+    ],
+    "languages": "Basic, Gran",
+    "rules": [
+      "darkvision"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Darkvision: ignores concealment and total concealment from darkness; no colours in total darkness",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Target Awareness: no distance penalty to Notice Targets for the first 50 squares",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "perception-notice-targets"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Innate Accuracy",
+        "applies": "self",
+        "duration": "turnEnd",
+        "endsOn": "attack",
+        "text": "Aiming takes a single swift action.",
+        "modifiers": [
+          {
+            "target": "action.aim",
+            "value": 0,
+            "action": "swift",
+            "actionTimes": 1
+          }
+        ]
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Gran.</p><p>Conditional Bonus Feat: Precise Shot if it has Point-Blank Shot. Darkvision. Innate Accuracy: once per encounter, may Aim with one Swift Action instead of two. Target Awareness: no distance penalty on Perception checks to notice targets within 50 squares.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Gran"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 214000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

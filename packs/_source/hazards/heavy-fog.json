@@ -1,0 +1,61 @@
+{
+  "_id": "sagaHz7b1c1c7547",
+  "name": "Heavy Fog",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 12,
+    "keywords": [
+      "Atmosphere",
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A starship's pilot ends a turn in a square of fog.",
+    "attack": 14,
+    "defense": "reflex",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Deals damage as a collision with a Colossal (cruiser) object.",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time it is triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 31,
+        "requires": "",
+        "text": "A copilot warns the pilot of rock formations; +2 dodge bonus to the ship's Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "pilot",
+        "dc": 26,
+        "requires": "",
+        "text": "As a reaction, avoids collision; the ship takes half damage.",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 21,
+        "requires": "",
+        "text": "As a standard action, finds a safe route on sensors; +5 circumstance bonus to the ship's Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>Thick fog that hides tall rock formations from low-flying ships.</p>",
+    "kinds": [
+      "atmosphere"
+    ],
+    "grade": null
+  }
+}

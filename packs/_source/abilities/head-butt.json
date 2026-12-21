@@ -1,0 +1,40 @@
+{
+  "_id": "sagaAbebee817550",
+  "name": "Head Butt",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>A melee hit on an adjacent target is followed at once by an opposed grapple check: winning it moves the target back 1 square for every 5 points it lost by, without provoking. The check has +5 after a charge.</p>",
+    "modifiers": [
+      {
+        "target": "grapple",
+        "value": 5,
+        "formula": "",
+        "type": "circumstance",
+        "condition": "Head Butt: after a charge",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Head Butt: a hit on an adjacent target is followed by an opposed grapple check; the target moves back 1 square per 5 points it loses by",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Bergruutfa"
+      ],
+      "plain": "Head Butt",
+      "covers": [
+        "Head Butt"
+      ]
+    }
+  }
+}

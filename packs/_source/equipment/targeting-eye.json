@@ -1,0 +1,61 @@
+{
+  "_id": "sagaEa5f1b66e74f",
+  "name": "Targeting Eye",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 16,
+    "surgeryCost": 3750,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [
+      "lowLightVision"
+    ],
+    "description": "<p>A cybernetic replacement eye with a targeting display. The host counts as having a helmet package: +2 equipment bonus on Perception checks, low-light vision and a hands-free comlink.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 886000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

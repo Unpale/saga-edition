@@ -1,0 +1,48 @@
+{
+  "_id": "sagaNf539ec0fc5a",
+  "name": "Unleashed Whirlwind Attack",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Whirlwind Attack"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "+5 on the attack roll; whoever is damaged is knocked prone.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.melee",
+            "value": 0,
+            "condition": "Unleashed Whirlwind Attack: the target is knocked prone",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "endsOn": "attackAction"
+      }
+    ],
+    "description": "<p>Use it with Whirlwind Attack: you have +5 on the attack roll, and everyone you damage is knocked prone.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 15000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

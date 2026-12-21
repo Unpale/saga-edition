@@ -1,0 +1,30 @@
+{
+  "_id": "sagaTpl5be6d4e3f",
+  "_key": "!items!sagaTpl5be6d4e3f",
+  "name": "Force Spirit",
+  "type": "trait",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>A Force-sensitive character who died fulfilling their destiny, lingering as a spirit. It keeps its mind (Intelligence, Wisdom and Charisma) but has no body: it can appear and vanish at will, pass through walls, exist in vacuum, and go anywhere in the galaxy with a thought, but it cannot touch creatures or objects. From now on the GM runs it, as a guide who advises and shares what it knew.</p>",
+    "template": {
+      "kind": "spirit",
+      "unit": "force",
+      "fits": [
+        "character"
+      ],
+      "summary": "Incorporeal, run by the GM",
+      "gmOnly": true,
+      "abilities": {},
+      "bySize": [],
+      "brings": []
+    },
+    "modifiers": [],
+    "rules": [
+      "incorporeal"
+    ],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

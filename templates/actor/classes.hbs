@@ -1,0 +1,138 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="classes">
+  <div class="suite-bar">
+    <div class="readout{{#unless system.hasClasses}} resource{{/unless}}">
+      {{#if system.hasClasses}}<span class="value">{{system.level}}</span>
+      {{else}}<input type="number" name="system.level" value="{{system.level}}">{{/if}}
+      <span class="eyebrow">{{localize "SAGA.Class.heroicLevel"}}</span>
+    </div>
+    <div class="readout{{#if xp.canEdit}} resource wide{{/if}}{{#if xp.ready}} is-ready{{/if}}">
+      {{#if xp.canEdit}}<input type="number" name="system.xp" value="{{system.xp}}" min="0" step="100">
+      {{else}}<span class="value">{{xp.value}}</span>{{/if}}
+      <span class="eyebrow">{{localize "SAGA.XP.label"}}{{#if xp.next}} <span class="of">/ {{xp.next}}</span>{{/if}}</span>
+    </div>
+    {{#if system.hasProgression}}
+    <div class="readout"><span class="value">{{system.hp.max}}</span><span class="eyebrow">{{localize "SAGA.HPMax"}}</span></div>
+    <div class="readout resource"><input type="number" name="system.hp.bonus" value="{{system.hp.bonus}}"><span class="eyebrow">{{localize "SAGA.Progress.hpBonus"}}</span></div>
+    <p class="hint">{{hpBreakdown}}</p>
+    {{else}}
+    <p class="hint">{{localize "SAGA.Class.levelTyped"}}</p>
+    {{/if}}
+  </div>
+
+  <div class="block-head"><h3>{{localize "SAGA.Progress.title"}}</h3></div>
+  {{#if levels.length}}
+  <ol class="level-history">
+    {{#each levels}}
+    <li class="level-row{{#if locked}} is-locked{{/if}}{{#if first}} is-first{{/if}}{{#if missing}} is-missing{{/if}}{{#if newClass}} is-new-class{{/if}}" data-level-index="{{index}}">
+      <span class="level-number">{{characterLevel}}</span>
+
+      <div class="level-class">
+        <select data-level-field="classId" {{#if classDisabled}}disabled{{/if}} aria-label="{{localize 'SAGA.Progress.classAt'}} {{characterLevel}}">
+          {{#if missing}}<option value="" selected>{{localize "SAGA.Progress.missingClass"}}</option>{{/if}}
+          {{#each classOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <span class="eyebrow">{{#if missing}}{{localize "SAGA.Progress.missingHint"}}{{else}}{{#if first}}{{localize "SAGA.Progress.firstLevel"}}{{else}}{{#if newClass}}{{localize "SAGA.Progress.multiclass"}}{{else}}{{localize "SAGA.Progress.classLevel"}} {{classLevel}}{{/if}}{{/if}}{{/if}}</span>
+      </div>
+
+      <div class="level-hp">
+        {{#unless missing}}
+        {{#if hpFixed}}
+        <span class="derived">{{hp}}</span>
+        <span class="eyebrow">{{hpLabel}}</span>
+        {{else}}
+        <span class="hp-entry">
+          <input type="number" data-level-field="hp" value="{{hp}}" min="0" {{#if hpDisabled}}disabled{{/if}} aria-label="{{localize 'SAGA.Progress.hpAt'}} {{characterLevel}}">
+          <button type="button" class="roll" data-action="rollLevelHp" {{#if hpDisabled}}disabled{{/if}} data-tooltip="{{localize 'SAGA.Progress.rollHp'}}">d{{hitDie}}</button>
+        </span>
+        <span class="eyebrow">{{localize "SAGA.HP"}}</span>
+        {{/if}}
+        {{/unless}}
+      </div>
+
+      <div class="level-gains">
+        {{#each slots}}
+        <label class="slot{{#if empty}} is-empty{{/if}}">
+          <span class="eyebrow">{{label}}</span>
+          <select data-level-field="{{key}}" {{#if disabled}}disabled{{/if}}>
+            <option value="">{{localize "SAGA.Progress.choose"}}</option>
+            {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+        {{/each}}
+        {{#each notes}}<p class="level-note">{{this}}</p>{{/each}}
+      </div>
+
+      <span class="item-controls">
+        <a data-action="moveLevel" data-direction="-1" {{#unless canUp}}class="disabled"{{/unless}} data-tooltip="{{localize 'SAGA.Progress.moveUp'}}"><i class="fa-solid fa-arrow-up" inert></i></a>
+        <a data-action="moveLevel" data-direction="1" {{#unless canDown}}class="disabled"{{/unless}} data-tooltip="{{localize 'SAGA.Progress.moveDown'}}"><i class="fa-solid fa-arrow-down" inert></i></a>
+        <a data-action="removeLevel" {{#unless canRemove}}class="disabled"{{/unless}} data-tooltip="{{localize 'SAGA.Progress.remove'}}"><i class="fa-solid fa-trash" inert></i></a>
+        {{#if locked}}
+          {{#if canUnlock}}<a class="lock is-on" data-action="unlockLevel" data-tooltip="{{localize 'SAGA.Lock.unlock'}}"><i class="fa-solid fa-lock" inert></i></a>
+          {{else}}<span class="lock is-on" data-tooltip="{{localize 'SAGA.Lock.locked'}}"><i class="fa-solid fa-lock" inert></i></span>{{/if}}
+        {{else}}
+          <a class="lock{{#unless canLock}} disabled{{/unless}}" data-action="lockLevel" data-tooltip="{{localize 'SAGA.Lock.lock'}}"><i class="fa-solid fa-lock-open" inert></i></a>
+        {{/if}}
+      </span>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="empty">{{#if needsHistory}}{{localize "SAGA.Progress.needsHistory"}} <button type="button" class="add" data-action="seedProgression">{{localize "SAGA.Progress.build"}}</button>{{else}}{{localize "SAGA.Progress.empty"}}{{/if}}</p>
+  {{/if}}
+
+  {{#if levelClasses.length}}
+  <div class="gain-level">
+    <span class="eyebrow">{{localize "SAGA.Progress.gain"}}</span>
+    {{#each levelClasses}}
+    <button type="button" class="add" data-action="gainLevel" data-class-id="{{id}}" {{#unless @root.xp.canGain}}disabled{{/unless}}><i class="fa-solid fa-plus" inert></i> {{name}}</button>
+    {{/each}}
+    <span class="hint">{{#if xp.canGain}}{{localize "SAGA.Progress.gainHint"}}{{else}}{{xp.needed}}{{/if}}</span>
+  </div>
+  {{/if}}
+
+  <div class="block-head">
+      <h3>{{localize "SAGA.Class.title"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="class"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Class.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="class"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if items.class.length}}
+    <ol class="item-list">
+      {{#each items.class}}{{> saga.itemRow this classLevels=true}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.classes"}}</p>
+    {{/if}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Species.title"}}</h3>
+      <button type="button" class="add" data-action="createItem" data-type="species"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Species.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="species"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+    </div>
+  {{#if items.species.length}}
+    <ol class="item-list">
+      {{#each items.species}}{{> saga.itemRow this}}{{/each}}
+    </ol>
+    {{else}}
+    <p class="empty">{{localize "SAGA.Empty.species"}}</p>
+    {{/if}}
+  {{#if backgroundsOn}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Background.title"}}</h3>
+      {{#unless backgrounds.length}}<button type="button" class="add" data-action="createItem" data-type="background"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Background.add"}}</button>
+      <button type="button" class="add browse" data-action="browseItems" data-type="background"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>{{/unless}}
+    </div>
+  {{#each backgrounds}}
+    <ol class="item-list">
+      <li class="item-row" data-item-id="{{id}}">
+        <div class="item-line">
+          <a class="item-name" data-action="editItem">{{name}}</a> <span class="hint">{{category}}{{#if language}} · {{localize "SAGA.Background.languageShort"}}: {{language}}{{/if}}{{#if untrainedBonus}} · +{{untrainedBonus}} {{localize "SAGA.Background.untrainedShort"}}{{/if}}</span>
+          <a data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}" aria-label="{{localize 'COMMON.Delete'}} {{name}}"><i class="fa-solid fa-trash" inert></i></a>
+        </div>
+        <div class="item-line club-line"><span class="item-name plain">{{localize "SAGA.Background.classSkills"}}{{#if left}} <small class="hint">{{localize "SAGA.Background.left"}} {{left}}</small>{{/if}}</span>
+          {{#each skills}}<button type="button" class="turn-slot{{#if on}} is-on{{/if}}" data-action="pickBackgroundSkill" data-skill="{{key}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
+      </li>
+    </ol>
+  {{else}}
+    <p class="empty">{{localize "SAGA.Background.none"}}</p>
+  {{/each}}
+  {{/if}}
+</section>

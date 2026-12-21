@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKa8d314aa9f4",
+  "name": "Lightsaber Throw",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-lightsaber-throw",
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Your thrown lightsaber returns to your hand (target within 6 squares).",
+    "failure": "The lightsaber stays where it landed.",
+    "tiers": [],
+    "description": "<p>Your thrown lightsaber returns to your hand (target within 6 squares). The lightsaber stays where it landed.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

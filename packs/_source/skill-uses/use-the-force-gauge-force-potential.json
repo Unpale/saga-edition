@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK60d322a3c02",
+  "name": "Gauge Force Potential",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-gauge-force-potential",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Learn whether the creature has Force Sensitivity, how many Force powers it knows and how many Force Points it has.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Learn whether the creature has Force Sensitivity, how many Force powers it knows and how many Force Points it has.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

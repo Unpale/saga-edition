@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT3cb80b63c5b",
+  "name": "Reactionary Attack",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Leadership",
+    "prerequisites": [
+      "Born Leader"
+    ],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May make an immediate attack as a reaction against the enemy that just attacked, at {source}'s direction.",
+        "modifiers": [],
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction to an attack on you or an ally, an ally within 6 squares makes an immediate attack against the attacker.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "attacked",
+      "allyAttacked"
+    ],
+    "answersWithin": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5394000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

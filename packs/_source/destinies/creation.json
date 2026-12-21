@@ -1,0 +1,164 @@
+{
+  "_id": "sagaD17825983bd1",
+  "name": "Creation",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>You are destined to create an object, machine or other item of great power or use, which must then serve another character's destiny or a later one of your own. Others may help, as long as you lead and contribute greatly.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "You, or any ally in your line of sight, may spend 2 Force Points in one round on an action that uses the created object.",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "allies",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.str",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.dex",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.con",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.int",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.wis",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.cha",
+            "value": 1,
+            "formula": "",
+            "type": "destiny",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "day",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.str",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.dex",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.con",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.int",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.wis",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "ability.cha",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ]
+  }
+}

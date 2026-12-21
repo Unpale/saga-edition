@@ -1,0 +1,67 @@
+{
+  "_id": "sagaTc2ad7134b01",
+  "name": "Warrior's Determination",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Warrior",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Ignore it",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "beaten",
+        "triggerVersus": "will",
+        "triggerNotTags": [
+          "force power",
+          "useTheForce"
+        ],
+        "negates": true
+      },
+      {
+        "label": "Ignore it (Force Point)",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "beaten",
+        "triggerVersus": "will",
+        "triggerTags": [
+          "mindAffecting"
+        ],
+        "cost": "forcePoint",
+        "negates": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, ignore one non-Force effect, talent, skill or ability that beats your Will Defense. Spend a Force Point to ignore a mind-affecting effect even from a Force power, technique or secret.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "answers": [
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5933000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

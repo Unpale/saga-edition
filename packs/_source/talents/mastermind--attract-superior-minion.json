@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT0799e2fdbb0",
+  "name": "Attract Superior Minion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mastermind",
+    "prerequisites": [
+      "Attract Minion",
+      "Impel Ally I",
+      "Impel Ally II"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Bring a minion",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "bringsMinion": "@level"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As Attract Minion, but the minion is a nonheroic character with class level equal to your character level.</p><p><em> Its Use button on the Talents tab picks the minion.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5712000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

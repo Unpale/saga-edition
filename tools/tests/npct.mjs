@@ -1,0 +1,10 @@
+import { pathToFileURL } from "node:url"; import path from "node:path";
+const n = await import(pathToFileURL(path.join(process.argv[2], "module/npc.mjs")));
+let bad = 0, c = 0; const eq = (name, got, want) => { c++; if ( JSON.stringify(got) !== JSON.stringify(want) ) { bad++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
+const cls = (levels, o = {}) => ({ levels, nonheroic: false, beast: false, ...o });
+eq("heroic", n.challengeLevel([cls(5), cls(3)]), 8);
+eq("nonheroic: a third, rounded down", [n.challengeLevel([cls(6, { nonheroic: true })]), n.challengeLevel([cls(8, { nonheroic: true })]), n.challengeLevel([cls(2, { nonheroic: true })])], [2, 2, 0]);
+eq("nonheroic with heroic levels", n.challengeLevel([cls(6, { nonheroic: true }), cls(3)]), 5);
+eq("a beast: one less than its level", [n.challengeLevel([cls(7, { nonheroic: true, beast: true })]), n.challengeLevel([cls(1, { beast: true })])], [6, 0]);
+eq("typed", [n.challengeLevel([cls(5)], 9), n.challengeLevel([], 3), n.challengeLevel([], null), n.challengeLevel([cls(5)], 0)], [9, 3, null, 0]);
+console.log(bad ? `${bad} of ${c} failed` : `${c} passed`); process.exit(bad ? 1 : 0);

@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK9dbc81cbd1d",
+  "name": "Sleight of Hand",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-sleight-of-hand",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception of each observer",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "Any observer who beats your Stealth result notices the action and knows how you did it.",
+    "tiers": [],
+    "description": "<p>Palm a hand-sized object, perform minor legerdemain, or carry out a minor action unnoticed, such as flipping a switch or drawing a pistol under cover of a table. Observers oppose with Perception.</p>",
+    "common": true,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-notice-targets"
+  }
+}

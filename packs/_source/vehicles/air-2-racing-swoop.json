@@ -1,0 +1,101 @@
+{
+  "_id": "sagaV9f66bda9c49",
+  "name": "Air-2 Racing Swoop",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "airspeeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 2,
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 12
+      }
+    },
+    "hp": {
+      "value": 50,
+      "max": 50,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 2,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 0
+    },
+    "maxVelocity": "600 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 1,
+    "cargo": "30 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "8,000 (2,500 Used)",
+    "stations": [
+      {
+        "id": "0570f66c",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "388c3eee",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Air-2 Racing Swoop",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 2,
+        "reflex": 16,
+        "flatFooted": 11,
+        "fortitude": 16,
+        "threshold": 21,
+        "hp": 50,
+        "initiative": 9,
+        "perception": 5,
+        "pilot": 7,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 9,
+        "baseAttack": 0,
+        "weapons": {}
+      }
+    }
+  }
+}

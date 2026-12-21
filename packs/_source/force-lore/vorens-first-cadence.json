@@ -1,0 +1,90 @@
+{
+  "_id": "sagaL800200474a0",
+  "name": "Vo'ren's First Cadence",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "A lightsaber, 19 wax cylinders and 190 ball bearings",
+    "tiers": [
+      {
+        "dc": 13,
+        "text": "+1 Force bonus to Will Defense."
+      },
+      {
+        "dc": 18,
+        "text": "+2 Force bonus to Will Defense."
+      },
+      {
+        "dc": 23,
+        "text": "+2 Force bonus to Will Defense, and you gain the benefit of the Severing Strike talent if you do not have it."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 13
+      },
+      {
+        "target": "defense.will",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 18
+      },
+      {
+        "target": "defense.will",
+        "value": 2,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 23
+      }
+    ],
+    "effects": [
+      {
+        "label": "Severing Strike",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 23,
+        "lendsTalent": "Severing Strike"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A lightsaber precision drill that strengthens your will. Make a Use the Force check with a penalty equal to your Dark Side Score; the result sets the benefit.</p>",
+    "darkSidePenalty": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 80000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

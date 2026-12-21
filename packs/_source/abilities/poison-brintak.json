@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAba9cf7a8dda",
+  "name": "Poison (Brintak)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Tentacle damages a living creature, the poison attacks at +10 against Fortitude Defense: 1d12 damage on a hit, half on a miss.</p>",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "1d12",
+    "halfOnMiss": true,
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Tentacle"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Brintak"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

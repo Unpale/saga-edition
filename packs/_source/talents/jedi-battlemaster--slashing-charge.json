@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT5fd71a25b29",
+  "name": "Slashing Charge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Battlemaster",
+    "prerequisites": [
+      "Block",
+      "Riposte"
+    ],
+    "requirements": "Weapon Focus (Lightsabers)",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "For this charge",
+        "text": "Blocks cost the next one nothing; Riposte has the bonus of the charge.",
+        "modifiers": [
+          {
+            "target": "use.repeat",
+            "value": 5,
+            "condition": "",
+            "skillUse": "use-the-force-block"
+          },
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "",
+            "onlyFor": [
+              "Riposte"
+            ]
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter during a charge, your Blocks add no cumulative Use the Force penalty, and the charge attack bonus applies to your Riposte attacks. Declare it before your first Riposte.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5429000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

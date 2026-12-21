@@ -1,0 +1,66 @@
+{
+  "_id": "sagaTd2026050822",
+  "name": "Total Concealment",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Camouflage",
+    "prerequisites": [
+      "Hidden Movement",
+      "Improved Stealth"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "defense.reflex",
+        "value": 0,
+        "type": "",
+        "condition": "Total Concealment: your concealment counts as total",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "state": [
+          "concealed"
+        ],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [
+      "totalConcealment"
+    ],
+    "description": "<p>Anything that would give you concealment gives you total concealment instead.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1014000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

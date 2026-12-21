@@ -1,0 +1,20 @@
+{
+  "_id": "sagaD13bae112f0b",
+  "name": "Starship-Linked",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>Your destiny is bound to one starship (rarely, a planetary vehicle) and not to a goal. The ship is never wholly destroyed: a recognizable part always survives to be rebuilt or fitted to a similar ship. While you are a crew member aboard it, a Destiny Point may also be spent to: make an attack against the ship miss, even after it is resolved (commander, copilot or pilot); succeed at a Pilot check with the best outcome (pilot or copilot); let the ship act out of turn (pilot, commander or system operator); turn damage rolled against the ship onto another ship within 3 squares (pilot, commander or system operator); move the ship to the top of its condition track (engineer); repair hit points equal to its damage threshold (engineer); restore its shields to full (engineer or system operator); regain every use of your starship maneuvers (pilot or gunner).</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 0,
+    "penaltyForcePoints": 0,
+    "fulfilledForcePoints": 0,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "",
+    "modifiers": [],
+    "effects": [],
+    "shipUses": true
+  }
+}

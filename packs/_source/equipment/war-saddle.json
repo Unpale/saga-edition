@@ -1,0 +1,63 @@
+{
+  "_id": "sagaE9de7c587e3d",
+  "name": "War Saddle",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 6,
+    "cost": 250,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "onlyFor": [
+          "Control Mount in Battle",
+          "Guide with Knees",
+          "Stay in Saddle"
+        ]
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A sturdier saddle for mounted combat. The rider gets a +2 equipment bonus on Ride checks to control the mount in battle, to guide it with the knees, and to stay in the saddle.</p>",
+    "stackable": false,
+    "size": "small"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 831000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

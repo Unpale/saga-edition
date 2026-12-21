@@ -1,0 +1,73 @@
+{
+  "_id": "sagaT6e5d4918b88",
+  "name": "Link",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Linked with {source}: may aid each other on Use the Force checks as a reaction within 12 squares.",
+        "modifiers": [],
+        "action": "standard"
+      },
+      {
+        "label": "Aided your partner",
+        "applies": "self",
+        "duration": "turnEnd",
+        "action": "reaction",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": -5
+          }
+        ],
+        "trigger": "allyCheck",
+        "triggerTags": [
+          "useTheForce"
+        ],
+        "triggerNear": 12,
+        "checkSkill": "useTheForce",
+        "checkDc": "10",
+        "addsToRoll": "2"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, link with a willing ally trained in Use the Force within 12 squares in sight for the encounter. While within 12 squares, you can aid each other on Use the Force checks as a reaction; the aider takes -5 on Use the Force until the end of its next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5308000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

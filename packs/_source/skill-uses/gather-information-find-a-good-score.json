@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK55b731b3414",
+  "name": "Find a Good Score",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "gatherInformation"
+    ],
+    "key": "gather-information-find-a-good-score",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You find a job and the party gains an additional 10% of its normal credit payout.",
+    "failure": "Fail by 5 or less: a job at the normal pay rate. Fail by 6 to 10: a job paying only 90% of the normal payout. Fail by 10 or more: no job is found.",
+    "tiers": [],
+    "description": "<p>Look for profitable work. The DC is 10 + your character level. Success finds a job that pays an extra 10% over the normal payout. Failure does not always mean no work: the margin of failure decides whether a job turns up and what it pays.</p>",
+    "common": false,
+    "dcFrom": "formula",
+    "dcFormula": "10 + @level"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "_id": "sagaTfb655ca0d38",
+  "name": "Debilitating Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>If you aim before a ranged attack with a pistol or rifle and it deals damage, the target moves 1 step down the condition track. Characters only.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "Pistol",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Pistols"
+      },
+      {
+        "label": "Rifle",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Rifles",
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1137000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "sagaBgb26fb14058",
+  "name": "Widowed",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "gatherInformation",
+      "knowledgeGalacticLore",
+      "useComputer"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.gatherInformation",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "takes 20 times as long",
+        "group": "",
+        "useSkill": "",
+        "kind": "take20"
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>You can take 20 on Gather Information checks; it takes 20 times as long.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

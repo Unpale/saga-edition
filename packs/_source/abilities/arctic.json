@@ -1,0 +1,35 @@
+{
+  "_id": "sagaAbfcb3ccc25d",
+  "name": "Arctic",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>May reroll a Survival check made to endure extreme cold and keep the better result.</p>",
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "formula": "",
+        "condition": "enduring extreme cold: may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "kind": "reroll",
+        "keep": "better",
+        "skillUse": "survival-endure-extreme-temperatures"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Wampa",
+        "Tauntaun"
+      ],
+      "plain": "Arctic",
+      "covers": [
+        "Arctic"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "sagaLbe7d3ece7bb",
+  "name": "Improved Force Stun",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Force Stun",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Immobilized",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Immobilized by {source}'s Force Stun for one round.",
+        "modifiers": [],
+        "atMargin": 0,
+        "statuses": [
+          "immobilized"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A target you successfully affect with Force Stun is also immobilized for one round.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

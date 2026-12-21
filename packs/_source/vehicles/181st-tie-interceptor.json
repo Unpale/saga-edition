@@ -1,0 +1,131 @@
+{
+  "_id": "sagaV1ca464d40ca",
+  "name": "181st TIE Interceptor",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "huge",
+    "scale": "character",
+    "cl": 16,
+    "abilities": {
+      "str": {
+        "value": 38
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 90,
+      "max": 90,
+      "temp": 0
+    },
+    "damageReduction": 10,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 16,
+      "starship": 5
+    },
+    "maxVelocity": "1,250 km/h",
+    "space": {
+      "character": 3,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 0,
+    "cargo": "75 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "9b26e901",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons with Rapid Shot: listed at +13, (7d10+9)x2.</p><p>Laser Cannons with Double Attack: listed at +10, (6d10+9)x2 and (6d10+9)x2.</p><p>Laser Cannons with Double Attack and Rapid Shot: listed at +8, (7d10+9)x2 and (7d10+9)x2.</p><p>Attack options: Devastating Attack, Dogfight Gunner, Double Attack, Penetrating Attack, Point-Blank Shot, Precise Shot, Rapid Shot.</p><p>Crew: 1 (181st Imperial Pilot).</p><p>Defenses: Vehicle Dodge (+2).</p><p>Special actions: Battle Analysis.</p>"
+  },
+  "prototypeToken": {
+    "name": "181st TIE Interceptor",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "9ded0b2a9135d525",
+      "name": "Laser Cannons",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "9b26e901",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "6d10",
+        "multiplier": 2,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 3,
+        "costBase": 12000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 16,
+        "reflex": 29,
+        "flatFooted": 22,
+        "fortitude": 24,
+        "threshold": 34,
+        "hp": 90,
+        "initiative": 24,
+        "perception": 9,
+        "pilot": 24,
+        "mechanics": 12,
+        "useComputer": 12,
+        "grapple": 31,
+        "baseAttack": 10,
+        "weapons": {
+          "Laser Cannons": {
+            "attack": 15,
+            "damage": "(6d10+9)x2"
+          }
+        }
+      }
+    }
+  }
+}

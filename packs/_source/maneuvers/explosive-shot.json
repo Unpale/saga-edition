@@ -1,0 +1,42 @@
+{
+  "_id": "sagaMv862745b147",
+  "name": "Explosive Shot",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "gunner",
+    "descriptors": [
+      "gunner"
+    ],
+    "targets": "Every target adjacent to a vehicle you just destroyed.",
+    "check": "attack",
+    "tiers": [
+      {
+        "dc": 0,
+        "text": "Each target whose Reflex Defense your attack roll exceeds takes 3d10 x2 damage from the explosion.",
+        "damage": "3d10x2"
+      },
+      {
+        "dc": 5,
+        "text": "Each target whose Reflex Defense your attack roll exceeds by 5 or more takes 4d10 x2 damage from the explosion.",
+        "damage": "4d10x2"
+      },
+      {
+        "dc": 10,
+        "text": "Each target whose Reflex Defense your attack roll exceeds by 10 or more takes 5d10 x2 damage from the explosion.",
+        "damage": "5d10x2"
+      }
+    ],
+    "special": "Use as a reaction to an attack that destroys a vehicle (reduces it to 0 hit points with damage equal to or above its damage threshold).",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>When you destroy a vehicle, its explosion damages everything adjacent to it.</p>",
+    "does": "explode",
+    "answers": [
+      "vehicleDestroys"
+    ],
+    "answersWithin": 0
+  }
+}

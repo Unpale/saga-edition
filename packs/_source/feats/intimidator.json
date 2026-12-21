@@ -1,0 +1,62 @@
+{
+  "_id": "sagaFf9d9e424b39",
+  "name": "Intimidator",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "turnEnd",
+        "label": "Instead of the usual result",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-intimidate"
+        ],
+        "asks": true,
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": -5,
+            "keep": "second",
+            "max": 1
+          },
+          {
+            "target": "attack.all",
+            "value": -2,
+            "keep": "second",
+            "max": 1
+          }
+        ],
+        "text": "While {source} is in line of sight."
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you succeed at intimidating a creature with Persuasion, instead of the normal result it takes -5 on all skill checks (including Use the Force) and -2 on all attacks while you are in its line of sight, until the end of your next turn. Against vehicles, it must see or detect yours. Not with Maniacal Charge.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 343000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

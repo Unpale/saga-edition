@@ -1,0 +1,60 @@
+{
+  "_id": "sagaHz119d91cc08",
+  "name": "Lava Flow",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 15,
+    "keywords": [
+      "Fire",
+      "Natural"
+    ],
+    "environment": "Subterranean",
+    "trigger": "A creature starts its turn next to the lava.",
+    "attack": 17,
+    "defense": "reflex",
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "steps": -2,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays next to the lava.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 27,
+        "requires": "",
+        "text": "Tumbles away; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "jump",
+        "dc": 27,
+        "requires": "",
+        "text": "Jumps over or away; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgePhysicalSciences",
+        "dc": 22,
+        "requires": "",
+        "text": "Predicts where the lava will go; the character and allies get +1 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "Anything the lava touches catches fire and takes another 1d6 fire damage each round until put out.",
+    "description": "<p>Molten rock that burns anything that comes near.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "fire"
+  }
+}

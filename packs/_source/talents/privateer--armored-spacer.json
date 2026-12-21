@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTe7966d423c4",
+  "name": "Armored Spacer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Privateer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [
+      "Armor Proficiency (Armored Space Suit)"
+    ],
+    "rules": [],
+    "description": "<p>You can use armored space suits as if you had Armor Proficiency (Heavy).</p><p><em>Applied automatically.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5189000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

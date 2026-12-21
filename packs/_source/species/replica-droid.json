@@ -1,0 +1,100 @@
+{
+  "_id": "sagaS13ea6e8031b",
+  "name": "Replica Droid",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 2,
+      "dex": 2,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": -2
+    },
+    "variants": [
+      {
+        "label": "Medium",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "size": "medium",
+        "speed": 6
+      },
+      {
+        "label": "Small",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "size": "small",
+        "speed": 4
+      }
+    ],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Deception)",
+        "skill": "deception"
+      }
+    ],
+    "languages": "Binary, plus the native language of the imitated species (usually Basic)",
+    "rules": [
+      "darkvision"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Binary, plus the native language of the imitated species (usually Basic).</p><p>Variable Size: Small (speed 4) or Medium (speed 6), matching the species it imitates. Bonus Equipment: built with two of internal comlink, darkvision, diagnostics package, improved sensor package, internal storage, translator unit (DC 15). Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Droid Traits: functions as a 4th-degree droid with all droid immunities and traits, but needs no maintenance. Has no Constitution score.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "immune": [
+      "poison",
+      "disease",
+      "radiation",
+      "atmosphereNoncorrosive",
+      "vacuum",
+      "mindAffecting",
+      "fear",
+      "stun"
+    ],
+    "knows": [
+      "Binary",
+      "plus the native language of the imitated species (usually Basic)"
+    ],
+    "droidDegree": 4
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 153000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,59 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="followers">
+  {{#if followers}}
+  <div class="block-head"><h3>{{localize "SAGA.Follower.title"}}</h3><span class="count">{{followers.count}}</span></div>
+  <ul class="saga-roster">
+    {{#each followers.rows}}
+    {{#if vacant}}
+    <li class="vacant">
+      <span class="face"><i class="fa-solid fa-user" inert></i></span>
+      <div class="open-place"><strong>{{localize "SAGA.Follower.vacant"}}</strong><small>{{name}}</small></div>
+      <button type="button" class="spend apply" data-action="followerDo" data-do="recruit" data-talent="{{talent}}">{{localize "SAGA.Follower.recruit"}}</button>
+    </li>
+    {{else}}
+    <li class="{{#if dead}}dead{{/if}}{{#if down}} down{{/if}}" data-follower="{{id}}">
+      <a class="face" data-action="followerDo" data-do="open" data-follower="{{id}}" data-tooltip="{{localize 'SAGA.Follower.sheet' name=name}}"><img src="{{img}}" alt=""></a>
+      <div class="who">
+        <a class="name" data-action="followerDo" data-do="open" data-follower="{{id}}">{{name}}</a>
+        <small>{{line}}</small>
+        {{#if stateLabel}}<span class="state {{state}}">{{stateLabel}}</span>{{/if}}
+      </div>
+      <div class="life"><span class="bar"><i style="width: {{pct}}%"></i></span><b>{{hp}}</b> / {{hpMax}}{{#if penalty}}<span class="worse" data-tooltip="{{localize 'SAGA.Condition.label'}}">{{penalty}}</span>{{/if}}</div>
+      <div class="figures">{{#each figures}}<span><b>{{value}}</b>{{localize label}}</span>{{/each}}</div>
+      {{#if canAct}}
+      <div class="arms">
+        {{#each weapons}}
+        <div><span>{{name}}</span>
+          <button type="button" class="roll" data-action="followerDo" data-do="attack" data-follower="{{../id}}" data-weapon="{{id}}">{{localize "SAGA.Follower.attack"}} {{attack}}</button><button type="button" class="roll dmg" data-action="followerDo" data-do="damage" data-follower="{{../id}}" data-weapon="{{id}}">{{damage}}</button></div>
+        {{/each}}
+      </div>
+      <div class="keys">
+        <button type="button" class="regain" data-action="followerDo" data-do="defend" data-follower="{{id}}">{{{sagaAction "standard"}}} {{localize "SAGA.Follower.defend"}}</button>
+        <button type="button" class="regain" data-action="followerDo" data-do="total" data-follower="{{id}}" data-tooltip="{{localize 'SAGA.Follower.totalDefenseText'}}">{{{sagaAction "standard"}}} {{localize "SAGA.Follower.total"}}</button>
+        <button type="button" class="regain" data-action="followerDo" data-do="prone" data-follower="{{id}}">{{{sagaAction (ifThen prone "move" "swift")}}} {{localize (ifThen prone "SAGA.Follower.stand" "SAGA.Follower.prone")}}</button>
+        {{#if hurt}}<button type="button" class="regain" data-action="followerDo" data-do="recover" data-follower="{{id}}">{{{sagaAction "swift" 3}}} {{localize "SAGA.Follower.recover"}}</button>{{/if}}
+      </div>
+      {{/if}}
+      <div class="foot">
+        {{#if stray}}<span class="hint">{{localize "SAGA.Follower.noTalent"}}</span>{{/if}}
+        {{#if dead}}{{#unless stray}}<button type="button" class="spend apply" data-action="followerDo" data-do="recruit" data-talent="{{talent}}" data-follower="{{id}}" data-tooltip="{{localize 'SAGA.Follower.replaceTip'}}">{{localize "SAGA.Follower.replace"}}</button>{{/unless}}
+        {{else}}
+        {{#if canPlace}}<button type="button" class="regain" data-action="followerDo" data-do="place" data-follower="{{id}}" data-tooltip="{{localize 'SAGA.Follower.placeTip' name=name}}"><i class="fa-solid fa-location-dot" inert></i> {{localize "SAGA.Follower.place"}}</button>{{/if}}
+        <button type="button" class="regain" data-action="followerDo" data-do="dark" data-follower="{{id}}" data-tooltip="{{localize 'SAGA.Follower.darkDeedTip' name=name}}">{{localize "SAGA.Follower.darkDeed"}}{{#if darkSide}} ({{darkLabel}}){{/if}}</button>
+        {{/if}}
+        <button type="button" class="regain" data-action="followerDo" data-do="release" data-follower="{{id}}">{{localize "SAGA.Follower.release"}}</button>
+      </div>
+    </li>
+    {{/if}}
+    {{/each}}
+  </ul>
+  {{#if followers.any}}
+  <div class="block-head"><h3>{{localize "SAGA.Follower.orders"}}</h3></div>
+  <div class="saga-orders">
+    <button type="button" class="spend apply" data-action="followerDo" data-do="run" data-tooltip="{{localize 'SAGA.Follower.runTip'}}">{{{sagaAction "fullRound"}}} {{localize "SAGA.Follower.run"}}</button>
+    {{#each followers.orders}}
+    <button type="button" class="spend apply" data-action="followerDo" data-do="order" data-talent="{{id}}" data-index="{{index}}" data-tooltip="{{tip}}" {{#if off}}disabled{{/if}}>{{{sagaAction action}}} {{label}}</button>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{/if}}
+</section>

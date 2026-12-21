@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT556a9ba5e2a",
+  "name": "Overcharged Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunner",
+    "prerequisites": [
+      "Expert Gunner"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "overcharge"
+    ],
+    "description": "<p>As a swift action, overcharge a vehicle energy weapon for +1 die of damage on its next attack this turn. Afterward it deals 1 fewer die and cannot be overcharged until a full round passes without it firing.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5891000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

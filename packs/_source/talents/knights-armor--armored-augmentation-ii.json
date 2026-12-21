@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT843f7f51765",
+  "name": "Armored Augmentation II",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Armor",
+    "prerequisites": [
+      "Armored Augmentation I"
+    ],
+    "requirements": "Armor Proficiency with your armor",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damage reduction equal to 2 x your armor's equipment bonus to Fortitude Defense.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you use Armored Augmentation I you also gain damage reduction equal to 2 x your armor's equipment bonus to Fortitude Defense.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5538000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

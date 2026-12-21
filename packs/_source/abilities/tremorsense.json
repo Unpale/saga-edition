@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAb3bac539dce",
+  "name": "Tremorsense",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Knows without a check where anything touching the ground within 100 squares is.</p>",
+    "rules": [
+      "tremorsense"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Tremorsense",
+      "covers": [
+        "Tremorsense"
+      ]
+    }
+  }
+}

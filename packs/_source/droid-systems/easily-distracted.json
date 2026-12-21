@@ -1,0 +1,67 @@
+{
+  "_id": "sagaRc539b30217d",
+  "name": "Easily Distracted",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "quirk",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Easily Distracted: attacked at +5 on any task longer than a full-round action",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>On any task longer than a full-round action it is attacked at 1d20+5 against its Will Defense. On a hit it wanders off to something else.</p><p><em>A software quirk: a memory wipe removes it.</em></p>",
+    "builtInWeapons": [],
+    "costBasis": "",
+    "origin": "software"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3027000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

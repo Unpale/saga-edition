@@ -1,0 +1,131 @@
+{
+  "_id": "sagaT090b03d210d",
+  "name": "Reconnaissance Actions",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Reconnaissance",
+    "prerequisites": [
+      "Reconnaissance Team Leader"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Forward Scouting",
+        "applies": "allies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "One ally for each follower of {source} with a ranged weapon who sees the target.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "against the target {source} attacked",
+            "group": "",
+            "useSkill": "",
+            "type": "insight",
+            "marked": true,
+            "markedBy": "Reconnaissance Actions",
+            "markOf": "source"
+          }
+        ],
+        "action": "free"
+      },
+      {
+        "label": "Forward Scouting: target",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Attacked by {source}.",
+        "modifiers": [],
+        "action": "free"
+      },
+      {
+        "label": "Group Sniping",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "formula": "@followersArmed",
+            "type": "circumstance",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "free",
+        "followersToo": true
+      },
+      {
+        "label": "Sweep the Area",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "formula": "@followersArmed",
+            "type": "circumstance",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "free",
+        "followersToo": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you attack as a standard action, choose one, counting your followers with a ranged weapon who see the target: Forward Scouting (as many allies have +2 insight on attacks against it), Group Sniping (you and your followers have +1 on Stealth for each) or Sweep the Area (the same on Perception), until the end of your next turn.</p><p><em>A button for each, pressed with the target still targeted. Followers are counted on the map.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5067000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "sagaAb39c1e0593d",
+  "name": "Consume Force",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>When it is targeted by a Force power that lacks the [Light Side] descriptor, it regains one spent Force power as a reaction.</p>",
+    "action": "reaction",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Regain a spent Force power",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "powered",
+        "triggerTags": [
+          "force power"
+        ],
+        "triggerNotTags": [
+          "lightSide"
+        ],
+        "regains": "power"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Derriphan"
+      ],
+      "plain": "Consume Force",
+      "covers": [
+        "Consume Force"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "sagaT7427c47b77c",
+  "name": "Armored Guard",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Protection",
+    "prerequisites": [
+      "Ward"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "allies",
+        "duration": "manual",
+        "addTo": "Ward",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 0,
+            "condition": "",
+            "formula": "floor((@armor.reflex + @naturalArmor) / 2)",
+            "type": "cover",
+            "nearSquares": 1,
+            "nearWho": "ally"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you use Ward, your ally's cover bonus to Reflex Defense rises by half the armor bonus of your natural armor and worn armor.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5547000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

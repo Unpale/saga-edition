@@ -1,0 +1,100 @@
+{
+  "_id": "sagaS883354f4031",
+  "name": "Hutt",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 2,
+      "dex": -6,
+      "con": 2,
+      "int": 2,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "large",
+    "speed": 2,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Huttese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 5,
+        "condition": "against Use the Force",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "versusKinds": [
+          "useTheForce"
+        ]
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, +2 Int, -6 Dex. <strong>Size:</strong> Large. <strong>Speed:</strong> 2 squares. <strong>Languages:</strong> Basic, Huttese.</p><p>Force Resistance: +5 to Will Defense against any use of the Use the Force skill. Supreme Stability: cannot be knocked prone. Silver Tongued: may reroll Persuasion checks, keeping the better result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Huttese"
+    ],
+    "immune": [
+      "prone"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 140000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

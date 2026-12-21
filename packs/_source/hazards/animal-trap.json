@@ -1,0 +1,61 @@
+{
+  "_id": "sagaHzbee6a57c0e",
+  "name": "Animal Trap",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 3,
+    "keywords": [
+      "Artificial",
+      "Contact"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature moves into the trap's square.",
+    "attack": 5,
+    "defense": "reflex",
+    "damage": "2d4+1",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time the trap is triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 14,
+        "requires": "",
+        "text": "Notices the trap in advance; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 24,
+        "requires": "",
+        "text": "Disarms the trap.",
+        "ends": true
+      },
+      {
+        "skill": "survival",
+        "dc": 19,
+        "requires": "",
+        "text": "Works out what creature the trap is meant for; +1 bonus to spot that creature for 1 hour.",
+        "ends": false
+      }
+    ],
+    "special": "The persistent condition cannot be recovered until the victim rests for at least 1 hour in a normal environment.",
+    "description": "<p>A hidden snare that clamps onto whoever steps into it.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

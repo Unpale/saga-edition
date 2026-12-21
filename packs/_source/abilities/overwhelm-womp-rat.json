@@ -1,0 +1,33 @@
+{
+  "_id": "sagaAb733d8a86ab",
+  "name": "Overwhelm (Womp Rat)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>+2 on melee attack rolls for each allied creature of its kind next to it.</p>",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 2,
+        "formula": "",
+        "condition": "Overwhelm: for each allied Womp Rat next to it",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "perAlly": "allyAdjacent"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Womp Rat",
+        "Womp Rat Pack"
+      ],
+      "plain": "Overwhelm",
+      "covers": [
+        "Overwhelm"
+      ]
+    }
+  }
+}

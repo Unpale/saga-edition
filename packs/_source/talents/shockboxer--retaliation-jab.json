@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT429fd3bfdd9",
+  "name": "Retaliation Jab",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Shockboxer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Attacker within your reach",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "missed",
+        "triggerWhen": [
+          "melee"
+        ],
+        "damage": "max(1, @abilities.str.mod)",
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an enemy within your reach misses you with a melee attack, deal damage equal to your Strength modifier (minimum 1) to it as a reaction.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5982000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

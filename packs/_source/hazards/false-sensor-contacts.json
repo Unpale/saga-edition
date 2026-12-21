@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHzbd15d3b6ce",
+  "name": "False Sensor Contacts",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Space",
+    "trigger": "A starship enters an area of high radiation and drops out of hyperspace.",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "A new course must be plotted, at -5 on the Use Computer check.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "Use it on the navigator.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": -5,
+        "type": "",
+        "condition": "to plot a course out of the radiation",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "description": "<p>Radiation that makes the sensors report what is not there.</p>"
+  }
+}

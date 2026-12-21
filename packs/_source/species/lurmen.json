@@ -1,0 +1,122 @@
+{
+  "_id": "sagaS1be281eef33",
+  "name": "Lurmen",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": -2,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "small",
+    "speed": 4,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Lurmese",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.climb",
+        "value": 0,
+        "condition": "Expert Climber: may take 10 even when distracted or threatened",
+        "group": "",
+        "useSkill": "",
+        "kind": "take10",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "condition": "Mender: if trained, the DC of every Treat Injury use is lowered by your Wisdom modifier",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Roller",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Swift action: rolling form, +4 speed; only Move, Withdraw, Catch a Second Wind, Drop an Item, Recover and Run. Swift action to uncurl.",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": 4,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "swift"
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Lurmese.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Mender: if trained in Treat Injury, lowers the DC of every Treat Injury use by its Wisdom modifier. Primitive: no Pistol, Rifle or Heavy Weapon proficiency as starting feats. Roller: as a swift action, curls up and gains +4 squares of speed, but may then only Move, Withdraw, Catch a Second Wind, Drop an Item, Recover and Run; uncurling is another swift action.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Lurmese"
+    ],
+    "withholdsFeats": [
+      "Weapon Proficiency (Pistols)",
+      "Weapon Proficiency (Rifles)",
+      "Weapon Proficiency (Heavy Weapons)"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 125000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

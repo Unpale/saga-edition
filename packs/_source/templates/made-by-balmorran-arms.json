@@ -1,0 +1,27 @@
+{
+  "_id": "sagaTpla8b69afa2",
+  "_key": "!items!sagaTpla8b69afa2",
+  "name": "Made by Balmorran Arms",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Each year's model is revised: one ability score +1, chosen as it is made.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Each year's model is revised: one ability score +1, chosen as it is made.",
+      "choosesAbility": 1
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

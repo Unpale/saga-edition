@@ -1,0 +1,35 @@
+{
+  "_id": "sagaL48616df10c7",
+  "name": "The Disciples of Twilight",
+  "type": "forceTradition",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "tree": "Disciple of Twilight",
+    "species": "",
+    "darkSide": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A Force-sensitive member may take talents from the Disciple of Twilight talent tree when they would gain a talent. It sets no conditions for joining.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

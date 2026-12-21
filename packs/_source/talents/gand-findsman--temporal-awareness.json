@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTa1ed6b25b59",
+  "name": "Temporal Awareness",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gand Findsman",
+    "prerequisites": [
+      "Findsman Ceremonies"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "trigger": "attacked",
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "@speed"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction to an enemy's attack, move up to your speed.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5850000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "sagaK550cace240b",
+  "name": "Create a Diversion to Hide",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-create-a-diversion-to-hide",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires a successful Deception check to create the diversion first",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>After a successful Deception check gives you a momentary diversion, you may make a normal Stealth check with no penalty even though people are aware of you, provided you can reach a hiding place with a move action.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "opposedSkill": "perception",
+    "opposedUse": "perception-notice-targets"
+  }
+}

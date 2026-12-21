@@ -1,0 +1,101 @@
+{
+  "_id": "sagaT4959cd2236c",
+  "name": "Quickseeing",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Luka Sene",
+    "prerequisites": [],
+    "requirements": "Trained in Use the Force, Farseeing Force power",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "use-the-force-quickseeing"
+      },
+      {
+        "target": "attack.all",
+        "value": 2,
+        "condition": "against your Quickseeing target until the end of your turn",
+        "group": "",
+        "useSkill": "",
+        "type": "insight",
+        "marked": true,
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Marked by {source} (Quickseeing).",
+        "modifiers": [],
+        "action": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-quickseeing"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a free action on your turn, spend a Farseeing use and make a Use the Force check against a living creature within 12 squares. If it meets its Will Defense, gain +2 insight on attacks against it until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-quickseeing"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5484000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

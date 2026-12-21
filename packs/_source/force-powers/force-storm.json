@@ -1,0 +1,82 @@
+{
+  "_id": "sagaP4b357878041",
+  "name": "Force Storm",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "darkSide",
+      "telekinetic"
+    ],
+    "form": "",
+    "target": "Self",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Lasts 2 rounds: 2d6 damage to all adjacent targets at the end of your turn.",
+        "damage": "2d6",
+        "rounds": 2
+      },
+      {
+        "dc": 25,
+        "text": "Lasts 4 rounds: 2d6 damage to all adjacent targets at the end of your turn.",
+        "damage": "2d6",
+        "rounds": 4
+      },
+      {
+        "dc": 30,
+        "text": "Lasts 6 rounds: 2d6 damage to all adjacent targets at the end of your turn.",
+        "damage": "2d6",
+        "rounds": 6
+      },
+      {
+        "dc": 35,
+        "text": "Lasts 8 rounds: 2d6 damage to all adjacent targets at the end of your turn.",
+        "damage": "2d6",
+        "rounds": 8
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: the storm deals an extra 2d6 damage.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Force Point: +2d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "addsDamage": "2d6"
+      }
+    ],
+    "description": "<p>Raises a vortex of debris and dark energy around you that moves with you and damages everything adjacent to you at the end of each of your turns. The check sets how long it lasts.</p>",
+    "selfOnly": true,
+    "area": "adjacent",
+    "areaRadius": 1,
+    "damageWhen": "userTurnEnd",
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 30000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

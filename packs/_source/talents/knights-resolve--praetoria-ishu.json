@@ -1,0 +1,42 @@
+{
+  "_id": "sagaT2975088628c",
+  "name": "Praetoria Ishu",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Resolve",
+    "prerequisites": [
+      "Block",
+      "Deflect"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "shieldsAllies"
+    ],
+    "description": "<p>You can use Block to negate a melee attack, and Deflect to negate a ranged attack, made against an adjacent ally.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5544000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

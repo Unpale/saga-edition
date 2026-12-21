@@ -1,0 +1,66 @@
+{
+  "_id": "sagaP6433631b896",
+  "name": "Draw Closer",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "telekinetic"
+    ],
+    "form": "Niman",
+    "target": "One enemy within 6 squares and in line of sight",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "A target of Medium size or smaller is pulled into the nearest unoccupied space adjacent to you; you may then make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "A target of Large size or smaller is pulled into the nearest unoccupied space adjacent to you; you may then make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "A target of Huge size or smaller is pulled into the nearest unoccupied space adjacent to you; you may then make one lightsaber melee attack against it.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "A target of Gargantuan size or smaller is pulled into the nearest unoccupied space adjacent to you; you may then make one lightsaber melee attack against it.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Niman talent: the range is 12 squares, not 6. Force Point: you choose which adjacent space the target is pulled into.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Lightsaber form power. You pull an enemy that is neither grabbed nor grappled into the nearest free space adjacent to you, then may make one lightsaber melee attack against it. The check sets the largest size you can pull. The power fails if no adjacent space can legally hold the target.</p>",
+    "attacks": 1,
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 71000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

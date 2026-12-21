@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHzGenBlast01",
+  "name": "Power Generator Explosion",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A running power generator is destroyed.",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "8d6",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "description": "<p>A running generator destroyed: an area attack against everything within 4 squares, half damage on a miss.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "energy",
+    "area": "burst",
+    "areaRadius": 4,
+    "explosive": "charge"
+  }
+}

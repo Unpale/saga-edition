@@ -1,0 +1,31 @@
+{
+  "_id": "sagaTalArmMaster",
+  "name": "Armor Mastery",
+  "type": "talent",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "tree": "Armor Specialist",
+    "prerequisites": [
+      "Armored Defense"
+    ],
+    "grantedSkills": [],
+    "rules": [
+      "armorMastery"
+    ],
+    "description": "<p>The maximum Dexterity bonus of armor you are proficient with improves by 1.</p><p><em>Applied automatically.</em></p>",
+    "modifiers": [],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

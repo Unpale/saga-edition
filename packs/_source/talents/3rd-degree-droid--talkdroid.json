@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTed7dcc89f12",
+  "name": "Talkdroid",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "3rd-Degree Droid",
+    "prerequisites": [],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.persuasion",
+            "value": 2,
+            "condition": "to change the attitude of a creature that does not understand you, while {source} translates",
+            "group": "",
+            "useSkill": "",
+            "skillUse": "persuasion-change-attitude"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you translate for an ally using Persuasion to change the attitude of a creature that does not understand the ally, the ally gets +2.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid3",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5762000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

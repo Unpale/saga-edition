@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb74645edda2",
+  "name": "Body Swap",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>When its host body is destroyed, it moves at once into another animated corpse within 10 squares, which becomes the parasite and keeps that body's damage and conditions. With no body in range it is destroyed.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Force Parasite"
+      ],
+      "plain": "Body Swap",
+      "covers": [
+        "Body Swap"
+      ]
+    }
+  }
+}

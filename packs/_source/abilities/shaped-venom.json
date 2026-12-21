@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAbShapVen001",
+  "name": "Shaped Venom",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Its natural attack is poisonous: a hit whose attack roll also reaches the target's Fortitude Defense deals 2 more dice of the weapon's damage and moves the target 2 persistent steps down the condition track, until Treat Injury treats the poison.</p>",
+    "defense": "",
+    "steps": -2,
+    "persistent": true,
+    "livingOnly": true,
+    "onDamage": [
+      "*"
+    ],
+    "special": "Reduced to 0 hit points by the Sting: killed, unless it spends a Force Point to be unconscious instead.",
+    "versusAttackRoll": "fortitude",
+    "weaponDice": 2,
+    "kinds": [
+      "poison"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Energy Spider"
+      ],
+      "plain": "Life Drain",
+      "covers": [
+        "Life Drain"
+      ]
+    }
+  },
+  "_key": "!items!sagaAbShapVen001"
+}

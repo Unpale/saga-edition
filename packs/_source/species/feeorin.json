@@ -1,0 +1,135 @@
+{
+  "_id": "sagaSc6967c10ede",
+  "name": "Feeorin",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 2,
+      "dex": -2,
+      "con": 2,
+      "int": 0,
+      "wis": -2,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Feeorin",
+    "rules": [
+      "lowLightVision"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "species",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "secondWind",
+        "value": 0,
+        "condition": "Inborn Resilience: may catch a Second Wind while unconscious (no action, on its turn); doing so also moves +3 steps on the condition track",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Low-light vision: ignores concealment (not total concealment) from darkness",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Brutal",
+        "applies": "self",
+        "duration": "round",
+        "trigger": "landed",
+        "triggerWhen": [
+          "melee"
+        ],
+        "asks": true,
+        "endsOn": "damage",
+        "text": "This hit treats the target's damage threshold as 5 lower.",
+        "modifiers": [
+          {
+            "target": "ignore.threshold",
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Feeorin.</p><p>Brutal: once per encounter, after a successful melee attack, treats the target's damage threshold as 5 lower for that attack. Great Fortitude: +2 species bonus to Fortitude Defense. Inborn Resilience: may catch a Second Wind while unconscious (no action, on its turn), which also moves it +3 steps on the condition track. Low-Light Vision. Stronger by Age: +1 species bonus to Strength and Constitution at Middle Age, +2 at Old; its Int, Wis and Cha do not rise and its Str, Dex and Con do not fall with age.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Feeorin"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

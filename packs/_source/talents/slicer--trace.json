@@ -1,0 +1,43 @@
+{
+  "_id": "sagaTc347c52b9da",
+  "name": "Trace",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Slicer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.gatherInformation",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useComputer",
+        "confirm": true
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With access to a computer network, use Use Computer in place of Gather Information.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1077000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,68 @@
+{
+  "_id": "sagaP7c15e0aa931",
+  "name": "Force Storm (Acid Rain)",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "descriptors": [
+      "darkSide"
+    ],
+    "target": "An area within 12 squares and in line of sight",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "The rain fills 3x3 squares until the end of your next turn: 2d6 acid damage to a creature that comes in or starts its turn inside.",
+        "damage": "2d6",
+        "size": 3
+      },
+      {
+        "dc": 25,
+        "text": "The rain fills 4x4 squares until the end of your next turn: 2d6 acid damage to a creature that comes in or starts its turn inside.",
+        "damage": "2d6",
+        "size": 4
+      },
+      {
+        "dc": 30,
+        "text": "The rain fills 5x5 squares until the end of your next turn: 2d6 acid damage to a creature that comes in or starts its turn inside.",
+        "damage": "2d6",
+        "size": 5
+      },
+      {
+        "dc": 35,
+        "text": "The rain fills 6x6 squares until the end of your next turn: 2d6 acid damage to a creature that comes in or starts its turn inside.",
+        "damage": "2d6",
+        "size": 6
+      }
+    ],
+    "damageType": "acid",
+    "area": "square",
+    "areaRadius": 3,
+    "stays": true,
+    "conceals": true,
+    "damageWhen": "turnStart",
+    "maintain": "standard",
+    "maintainHurt": true,
+    "action": "standard",
+    "actionTimes": 1,
+    "special": "Inside, creatures have concealment, and Perception checks to listen take a -5 penalty. Force Point: the rain deals an extra 2d6 acid damage.",
+    "effects": [
+      {
+        "label": "Force Point: +2d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "addsDamage": "2d6"
+      }
+    ],
+    "modifiers": [],
+    "description": "<p>Calls up a howling storm of acid rain over a square area. It conceals whoever is inside and burns whoever comes in or starts a turn there. The check sets how large it is.</p>",
+    "range": 12
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 30500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

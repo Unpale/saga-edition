@@ -1,0 +1,79 @@
+{
+  "_id": "sagaK0e12b39fe94",
+  "name": "Feint",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-feint",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Initiative",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Non-humanoid target or Intelligence lower than 3",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Each target beyond the first (trained, full-round action)",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Piloting a vehicle, untrained in Pilot",
+        "value": -5,
+        "to": "check"
+      }
+    ],
+    "take10": false,
+    "take20": false,
+    "retry": "You may retry freely.",
+    "success": "The target is flat-footed against the first attack you make against it in the next round.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Your Deception check sets the DC of the opponent's Initiative check. If you beat it, the target is flat-footed against the first attack you make against it in the next round. If trained in Deception you can feint any number of clearly visible opponents within 6 squares as a full-round action, rolling once, at -5 for each target beyond the first. A pilot can feint with a vehicle, adding its size and Dexterity modifiers and taking -5 if untrained in Pilot; the target is then flat-footed only against the pilot's first attack, not the gunners'.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "opposedSkill": "initiative",
+    "opposedUse": "initiative-avoid-feint",
+    "effects": [
+      {
+        "label": "Flat-footed against your next attack",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "attack",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": true,
+        "blocksUse": false
+      }
+    ]
+  }
+}

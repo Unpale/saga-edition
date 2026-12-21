@@ -1,0 +1,60 @@
+{
+  "_id": "sagaT1f50af4af23",
+  "name": "Telekinetic Power",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Alter",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "type": "",
+        "condition": "you may use that power again at once as a free action",
+        "group": "",
+        "useSkill": "",
+        "on": "natural20",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "telekinetic"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you roll a natural 20 to activate a [Telekinetic] power, you may use it again at once as a free action.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1090000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

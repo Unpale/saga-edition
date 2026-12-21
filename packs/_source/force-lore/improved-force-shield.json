@@ -1,0 +1,60 @@
+{
+  "_id": "sagaLd9b77e43872",
+  "name": "Improved Force Shield",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Force Shield",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "for a Destiny Point it protects a vehicle you occupy instead",
+        "onlyFor": [
+          "Force Shield"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "For adjacent allies too",
+        "cost": "forcePoint",
+        "sharesWithin": 1
+      },
+      {
+        "label": "On a vehicle you are aboard",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "cost": "destinyPoint",
+        "onVehicle": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use Force Shield, you may spend a Force Point to widen it so it protects you and all adjacent allies. Or spend a Destiny Point to have it protect a vehicle you occupy, whatever its size; the vehicle's own shield rating and the one from this power do not stack.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 42000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

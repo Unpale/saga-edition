@@ -1,0 +1,34 @@
+{
+  "_id": "sagaAb568fb7b3c0",
+  "name": "Poison (Dinko)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Bite damages a living creature, the poison attacks at +8 against Fortitude Defense: -1 step on a hit.</p>",
+    "attack": 8,
+    "defense": "fortitude",
+    "steps": -1,
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Bite"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Dinko",
+        "Dinko Pack"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

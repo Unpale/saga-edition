@@ -1,0 +1,89 @@
+{
+  "_id": "sagaKb0e9669db4e",
+  "name": "The Will to Resist",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-the-will-to-resist",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Use the result as your Will Defense against the attack. You then take -5 on Use the Force checks until the end of your next turn.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Use the result as your Will Defense against the attack. You then take -5 on Use the Force checks until the end of your next turn.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "-5 Use the Force",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "type": "",
+            "target": "skill.useTheForce",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [],
+            "formula": "",
+            "dice": 0,
+            "extraDamage": "",
+            "kind": "",
+            "skillUse": ""
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ],
+    "answers": [
+      "power"
+    ]
+  }
+}

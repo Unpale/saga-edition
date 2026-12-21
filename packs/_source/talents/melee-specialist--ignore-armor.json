@@ -1,0 +1,50 @@
+{
+  "_id": "sagaTe2e6078dbaa",
+  "name": "Ignore Armor",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Melee Specialist",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.armor",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "melee"
+        ],
+        "per": "item",
+        "confirm": true,
+        "condition": "the target's armor does not count"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, when you make a melee attack, ignore the armor and equipment bonuses from the target's armor.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5046000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

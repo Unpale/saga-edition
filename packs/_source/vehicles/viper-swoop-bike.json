@@ -1,0 +1,94 @@
+{
+  "_id": "sagaV60a40ef6e0c",
+  "name": "Viper Swoop Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 2,
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 10
+      }
+    },
+    "hp": {
+      "value": 20,
+      "max": 20,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 0,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "600 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 0,
+    "cargo": "2 Kilograms",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "5,500 (1,050 Used)",
+    "stations": [
+      {
+        "id": "6a46d3dc",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Not given in the statistics: armor bonus, crew quality (left at the default).</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Melee: Vibroblade +5 (2d6+3).</p><p>Crew: 1 (Viper Swoop Gang Member).</p>"
+  },
+  "prototypeToken": {
+    "name": "Viper Swoop Bike",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 43200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 2,
+        "reflex": 17,
+        "flatFooted": 10,
+        "fortitude": 13,
+        "threshold": 18,
+        "hp": 20,
+        "initiative": 15,
+        "perception": 1,
+        "pilot": 15,
+        "mechanics": 2,
+        "useComputer": 2,
+        "grapple": 14,
+        "baseAttack": 2,
+        "weapons": {}
+      }
+    }
+  }
+}

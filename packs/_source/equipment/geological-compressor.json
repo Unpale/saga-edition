@@ -1,0 +1,51 @@
+{
+  "_id": "sagaEe4db8c40bcf",
+  "name": "Geological Compressor",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 2000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "licensed"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Makes a synthetic lightsaber crystal from carbon-rich raw material. After 24 hours in the machine a DC 20 Use the Force check decides it: a success gives a usable crystal, a failure one that cannot be used to build a lightsaber.</p>",
+    "stackable": false,
+    "size": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 990000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

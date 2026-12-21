@@ -1,0 +1,67 @@
+{
+  "_id": "sagaE731f7c23e08",
+  "name": "Antisecurity Blades",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "mechanics-disable-device"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Antisecurity Blades count as a security kit",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-disable-device"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Devices that get past force fields and jam security hardware. They count as a security kit and give a +2 equipment bonus on Mechanics checks to disable devices.</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 843000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,65 @@
+{
+  "_id": "sagaK50e7fcc1ea4",
+  "name": "Deceive: Deceptive Information",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-deceive-deceptive-information",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "standard action (simple), full-round action (moderate), 1 minute or more (harder)",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Simple deception",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Moderate deception",
+        "value": 0,
+        "to": "check"
+      },
+      {
+        "label": "Difficult deception",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Incredible deception",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Outrageous deception",
+        "value": -20,
+        "to": "check"
+      },
+      {
+        "label": "Rushed (time of one step easier)",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "A failed check generally leaves the target too suspicious for another Deception in the same circumstances.",
+    "success": "The target believes what you tell it is true.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Tell a lie or distort facts, in speech, writing or gesture, to a target that can understand you. Takes a standard action for a simple deception, a full-round action for moderate, and 1 minute or more for difficult, incredible or outrageous. You may rush it, taking the time of the next easier step (minimum simple) for a -10 penalty. A written or recorded deception keeps its original check result against the Will Defense of everyone who later reads or observes it.</p>",
+    "common": true,
+    "retryWait": "never",
+    "retryPer": "target"
+  }
+}

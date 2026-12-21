@@ -1,0 +1,65 @@
+{
+  "_id": "sagaFef40599d3fe",
+  "name": "Dual Weapon Mastery III",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Dual Weapon Mastery I",
+      "Dual Weapon Mastery II"
+    ],
+    "grantsFeats": [],
+    "requirements": "Dexterity 17, Base attack bonus +11",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 10,
+        "condition": "Dual Weapon Mastery III",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "twoWeapons"
+        ],
+        "action": "",
+        "type": "dual weapon",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, you take no penalty on your attack rolls. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 120000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

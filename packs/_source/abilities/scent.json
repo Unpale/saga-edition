@@ -1,0 +1,45 @@
+{
+  "_id": "sagaAb0d60b7b942",
+  "name": "Scent",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Within 10 squares it ignores concealment and cover on Perception checks to notice targets, and poor visibility costs it nothing when it tracks.</p>",
+    "rules": [
+      "scent"
+    ],
+    "modifiers": [
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Scent: no penalty from poor visibility",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-track"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Scent",
+      "covers": [
+        "Scent"
+      ]
+    }
+  }
+}

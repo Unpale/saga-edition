@@ -1,0 +1,59 @@
+{
+  "_id": "sagaTc9c8df35804",
+  "name": "Lightsaber Throw",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Combat",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "use-the-force-lightsaber-throw"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Throw a lightsaber as a standard action, treating it as a thrown weapon you are proficient with. If the target is within 6 squares, a DC 20 Use the Force check as a swift action pulls it back to your hand.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-lightsaber-throw"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1064000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

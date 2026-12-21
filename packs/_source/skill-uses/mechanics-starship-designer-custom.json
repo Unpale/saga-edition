@@ -1,0 +1,59 @@
+{
+  "_id": "sagaK540ce0588ca",
+  "name": "Custom Modification",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-starship-designer-custom",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "No earlier customization of that system",
+        "dc": 25,
+        "auto": ""
+      },
+      {
+        "label": "One earlier customization",
+        "dc": 30,
+        "auto": ""
+      },
+      {
+        "label": "Two earlier customizations",
+        "dc": 35,
+        "auto": ""
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The custom modification is installed (at most three per system).",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The custom modification is installed (at most three per system).</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

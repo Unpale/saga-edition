@@ -1,0 +1,54 @@
+{
+  "_id": "sagaTfc76b99f926",
+  "name": "Tactical Edge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Tactics",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.knowledgeTactics",
+        "skillUse": "knowledge-assault-tactics",
+        "action": "swift",
+        "condition": "a swift action instead of a move action"
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "skillUse": "knowledge-deployment-tactics",
+        "action": "swift",
+        "condition": "a swift action instead of a move action"
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "skillUse": "knowledge-field-tactics",
+        "action": "swift",
+        "condition": "a swift action instead of a move action"
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Use Assault Tactics, Deployment Tactics or Field Tactics as a swift action instead of a move action.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1172000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

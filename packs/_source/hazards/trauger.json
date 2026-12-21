@@ -1,0 +1,41 @@
+{
+  "_id": "sagaHzc7eef155db",
+  "name": "Trauger",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 14,
+    "keywords": [
+      "Atmosphere",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature is exposed to the gas.",
+    "attack": 16,
+    "defense": "fortitude",
+    "damage": "5d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "Moves the target -1 persistent step on the condition track.",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays exposed.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [],
+    "special": "",
+    "description": "<p>A toxic volcanic gas.</p>",
+    "kinds": [
+      "atmosphere",
+      "poison"
+    ],
+    "grade": null
+  }
+}

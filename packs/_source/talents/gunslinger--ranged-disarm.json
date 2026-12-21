@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT9e4b1ff6815",
+  "name": "Ranged Disarm",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "keep": "second",
+        "max": 1,
+        "condition": "a failed disarm gives the target no free attack",
+        "when": [
+          "disarm"
+        ],
+        "confirm": false
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [
+      "rangedDisarm"
+    ],
+    "description": "<p>You can disarm with a ranged attack, and a failed attempt gives your opponent no free attack.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1142000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

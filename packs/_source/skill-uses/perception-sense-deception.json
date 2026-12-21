@@ -1,0 +1,37 @@
+{
+  "_id": "sagaK7b03ff61b10",
+  "name": "Sense Deception",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-sense-deception",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "the Deception check result",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "As a swift action you may try again to see or hear something you failed, or believe you failed, to notice.",
+    "success": "You realise you are being deceived.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>See through a deceptive appearance made with the Deception skill. If your check meets or exceeds the Deception check result, you realise you are being deceived.</p>",
+    "common": true,
+    "opposedSkill": "deception",
+    "opposedUse": "deception-deceive-deceptive-appearance",
+    "answers": [
+      "foeDeceives"
+    ]
+  }
+}

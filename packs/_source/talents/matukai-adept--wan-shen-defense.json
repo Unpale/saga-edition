@@ -1,0 +1,62 @@
+{
+  "_id": "sagaTc8cb47217e4",
+  "name": "Wan-Shen Defense",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Matukai Adept",
+    "prerequisites": [],
+    "requirements": "Weapon Proficiency (Simple Weapons)",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 1,
+            "condition": "against melee attacks, +1 per time this talent is taken (max +3); not when flat-footed",
+            "group": "",
+            "useSkill": "",
+            "type": "deflection"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action with a wan-shen in hand, gain +1 deflection bonus to Reflex Defense against melee attacks until your next turn. Not while flat-footed or unaware. Can be taken up to three times.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5340000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

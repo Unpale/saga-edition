@@ -1,0 +1,64 @@
+{
+  "_id": "sagaFfa61d3a88b7",
+  "name": "Mounted Combat",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Ride",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "round",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "Spur Mount",
+          "Mounted Defense"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a swift action, DC 20 Ride check (no Take 10): your living mount gets +2 squares of speed until the start of your next turn, or moves -1 step on the condition track on a failure; later uses this encounter need a DC 20 Endurance check by the mount first. Once per round, as a reaction, negate a weapon hit on you or your mount with a Ride check against the attack roll.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "ride-mounted-combat-spur",
+      "ride-mounted-combat"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 345000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

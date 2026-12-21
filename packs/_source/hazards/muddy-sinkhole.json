@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHzdbf83f0ae9",
+  "name": "Muddy Sinkhole",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 1,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature moves into the sinkhole's square.",
+    "attack": 3,
+    "defense": "reflex",
+    "damage": "1d6",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "The target falls into the 3-square-deep hole; the damage is falling damage.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 10,
+        "requires": "",
+        "text": "Spots the sinkhole.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A hidden hole in soft ground with a layer of sludge at the bottom.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

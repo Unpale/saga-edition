@@ -1,0 +1,60 @@
+{
+  "_id": "sagaK4588789727b",
+  "name": "Droid Maintenance",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "endurance"
+    ],
+    "key": "endurance-droid-maintenance",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "each hour past 100 without a recharge",
+    "needs": [],
+    "only": "A droid that has run 100 hours without shutting down to recharge. The DC is 10 for the first hour and 1 higher for each hour after.",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "The droid moves -1 persistent step on the condition track. Only an hour's recharge removes it.",
+    "tiers": [],
+    "description": "<p>A droid that keeps going past its running hours makes this check every hour.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Overdue for a recharge",
+        "applies": "self",
+        "duration": "manual",
+        "steps": -1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "A persistent condition that only an hour's recharge takes off.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 0,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": true,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

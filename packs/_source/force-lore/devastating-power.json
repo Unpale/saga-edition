@@ -1,0 +1,86 @@
+{
+  "_id": "sagaLa3849564eb9",
+  "name": "Devastating Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Devastating Power: on a damaging Force power, spend a Force Point for +50% damage dice or a Destiny Point for double damage dice",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Half again as many damage dice",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "damageTimes": 1.5,
+        "needs": [
+          "damaging"
+        ]
+      },
+      {
+        "label": "Twice as many damage dice",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "damageTimes": 2,
+        "needs": [
+          "damaging"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use a Force power that deals damage, spend a Force Point to roll half again as many damage dice, or a Destiny Point to roll twice as many.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 58000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

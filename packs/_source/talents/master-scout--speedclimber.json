@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT7a57d48d38b",
+  "name": "Speedclimber",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Master Scout",
+    "prerequisites": [
+      "Long Stride",
+      "Surefooted"
+    ],
+    "requirements": "Trained in Climb",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.noAdjust",
+        "value": 1,
+        "condition": "",
+        "skillUse": "climb-accelerated-climbing"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>No penalties when using accelerated climbing.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5918000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

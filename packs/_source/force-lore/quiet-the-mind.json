@@ -1,0 +1,86 @@
+{
+  "_id": "sagaLd7e97b5bdf3",
+  "name": "Quiet the Mind",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "",
+    "tiers": [
+      {
+        "dc": 13,
+        "text": "Add one use of the Farseeing Force power to your suite; once used it cannot be regained by any means."
+      },
+      {
+        "dc": 18,
+        "text": "Add one use of the Farseeing Force power to your suite."
+      },
+      {
+        "dc": 23,
+        "text": "Add one use of the Farseeing Force power to your suite, and gain the benefit of the Visions talent if you do not have it."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "A use of Farseeing",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 13,
+        "addsPower": "Farseeing",
+        "oneUse": true
+      },
+      {
+        "label": "A use of Farseeing",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 18,
+        "addsPower": "Farseeing"
+      },
+      {
+        "label": "A use of Farseeing",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 23,
+        "addsPower": "Farseeing"
+      },
+      {
+        "label": "Visions",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "",
+        "atResult": 23,
+        "lendsTalent": "Visions"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>A meditation that clears the mind so you can see distant places and events. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 76000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

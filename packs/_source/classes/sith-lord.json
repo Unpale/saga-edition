@@ -1,0 +1,84 @@
+{
+  "_id": "sagaP0537c0432f9",
+  "name": "Sith Lord",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 3,
+    "fortitude": 3,
+    "will": 3,
+    "forcePoints": 7,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Sith"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 12,
+    "minBab": 0,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needFeats": [
+      "Force Sensitivity",
+      "Weapon Proficiency (Lightsabers)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "The Sith",
+    "needTechniques": 1,
+    "needPowers": [],
+    "needDarkSideWis": true,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+    "features": [
+      {
+        "level": 1,
+        "name": "Fearless",
+        "text": "You are immune to fear effects."
+      },
+      {
+        "level": 1,
+        "name": "Temptation",
+        "text": "As a standard action, make a Persuasion check against the Will Defense of one opponent in line of sight. On a success, if the target spends a Force Point before your next turn it must either add 1 to its Dark Side Score or move -1 step on the condition track. If it spends a Destiny Point instead, it must add 2 to its Dark Side Score or move -2 steps on the condition track."
+      },
+      {
+        "level": 1,
+        "name": "Force Talent Access",
+        "text": "Talents gained from this class may be chosen from this class's talent trees or from any Force talent tree, including Force tradition talent trees."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "modifiers": [],
+    "description": "<p>A five-level class for a dark side master: immune to fear, gaining Force secrets and extra Force Points, and able to make enemies pay for spending Force or Destiny Points.</p>",
+    "immune": [
+      "fear"
+    ],
+    "effects": [],
+    "grantsUses": [
+      "persuasion-temptation"
+    ],
+    "anyForceTree": true,
+    "keepDarkness": true
+  }
+}

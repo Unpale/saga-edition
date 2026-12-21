@@ -1,0 +1,64 @@
+{
+  "_id": "sagaFa0399c5bece",
+  "name": "Cut the Red Tape",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Knowledge (Bureaucracy)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.gatherInformation",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "knowledgeBureaucracy",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.gatherInformation",
+        "condition": "your Gather Information rerolls apply to this check too"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Use your Knowledge (Bureaucracy) modifier for Gather Information checks, counting as trained. Any Gather Information reroll you are entitled to applies to that check instead.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "gather-information-analysis",
+      "gather-information-find-a-good-score"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 432000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

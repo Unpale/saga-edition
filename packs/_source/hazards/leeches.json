@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHz1aad0cac10",
+  "name": "Leeches",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature starts its turn in an area with leeches.",
+    "attack": 4,
+    "defense": "reflex",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until the leeches are removed.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 19,
+        "requires": "",
+        "text": "Removes the leeches safely.",
+        "ends": true
+      }
+    ],
+    "special": "Leeches ignore armor unless it is natural armor or airtight.",
+    "description": "<p>Parasites in the water that latch on and drain their host.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

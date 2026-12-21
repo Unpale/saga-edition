@@ -1,0 +1,143 @@
+{
+  "_id": "sagaS3f23367c497",
+  "name": "Jawa",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": -2,
+      "dex": 2,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [
+      "mechanics"
+    ],
+    "size": "small",
+    "speed": 4,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Jawaese, Jawa Trade Language",
+    "rules": [
+      "darkvision"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Darkvision: ignores concealment and total concealment from darkness; no colours in total darkness",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "condition": "Extreme heat: may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "survival-endure-extreme-temperatures"
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "formula": "@halfLevel",
+        "condition": "Scavenger: against a droid or vehicle",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "ion"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "may reroll; the second result stands",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Jawaese, Jawa Trade Language.</p><p>Darkvision. Desert Dweller: may reroll Survival checks to resist extreme heat, keeping the better result. Scavenger: when it damages a droid or vehicle with an ion weapon, adds half its character level in ion damage. Tinkerer: may reroll Mechanics checks, keeping the second result; Mechanics is always a class skill.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Jawaese",
+      "Jawa Trade Language"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 228000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

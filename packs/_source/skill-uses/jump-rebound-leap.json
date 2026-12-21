@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKa59c2715b22",
+  "name": "Rebound Leap",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "jump"
+    ],
+    "key": "jump-rebound-leap",
+    "trained": false,
+    "action": "free",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "After reducing an opponent to 0 hit points with an unarmed attack, move as far as your Jump result allows.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>After reducing an opponent to 0 hit points with an unarmed attack, move as far as your Jump result allows.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

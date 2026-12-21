@@ -1,0 +1,67 @@
+{
+  "_id": "sagaT4eed7e76f57",
+  "name": "Stay in the Fight",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Rebel Recruiter",
+    "prerequisites": [
+      "Recruit Enemy"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "Recruit Enemy",
+        "text": "May catch a second wind immediately as a reaction.",
+        "modifiers": [],
+        "action": "reaction"
+      },
+      {
+        "label": "The recruit catches a second wind",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "Recruit Enemy"
+        ],
+        "grantTo": "other",
+        "grants": "secondWind"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A target you recruit can immediately catch a second wind as a reaction, if able.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5675000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

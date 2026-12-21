@@ -1,0 +1,102 @@
+{
+  "_id": "sagaPeb82731c4b3",
+  "name": "Melee Duelist",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "full",
+    "reflex": 4,
+    "fortitude": 0,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Brawler",
+      "Weapon Specialist",
+      "Melee Duelist"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 7,
+    "needSkills": [],
+    "needFeats": [
+      "Melee Defense",
+      "Rapid Strike",
+      "Weapon Focus (Melee Weapon)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Master of Movement",
+        "text": "A number of times per encounter equal to one-half your class level (1 at 2nd level, up to 5 at 10th), you can either ignore the movement penalty for difficult terrain or low objects on a single move action, or reroll a single Jump or Acrobatics check and keep the better result."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A mobile melee combatant with a full attack progression who can ignore awkward terrain or reroll Jump and Acrobatics checks several times per encounter.</p>",
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "action": "free",
+        "uses": "floor(@classLevel / 2)",
+        "usesKey": "movement",
+        "fromLevel": 2,
+        "label": "Master of Movement: over difficult ground",
+        "rules": [
+          "surefooted"
+        ],
+        "text": "One move this turn is not slowed by difficult terrain or low objects."
+      },
+      {
+        "applies": "self",
+        "duration": "round",
+        "action": "free",
+        "uses": "floor(@classLevel / 2)",
+        "usesKey": "movement",
+        "fromLevel": 2,
+        "label": "Master of Movement: a better Jump or Acrobatics check",
+        "endsOn": "check",
+        "modifiers": [
+          {
+            "target": "skill.jump",
+            "value": 0,
+            "condition": "",
+            "kind": "reroll",
+            "keep": "better"
+          },
+          {
+            "target": "skill.acrobatics",
+            "value": 0,
+            "condition": "",
+            "kind": "reroll",
+            "keep": "better"
+          }
+        ]
+      }
+    ]
+  }
+}

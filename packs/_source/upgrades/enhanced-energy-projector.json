@@ -1,0 +1,70 @@
+{
+  "_id": "sagaU4a08b246028",
+  "name": "Enhanced Energy Projector",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 3000,
+    "costText": "",
+    "availability": "Common",
+    "only": "Powered advanced or exotic melee weapons (power pack)",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "Enhanced Energy Projector: once per encounter, reroll a natural 1; the second result stands",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Once per encounter, when an attack roll with this weapon comes up a natural 1, the wielder may reroll it and must keep the second result.</p>",
+    "prefix": "Overcharged",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "melee",
+    "onlyGroups": [
+      "Advanced Melee Weapons"
+    ],
+    "onlyExotic": true,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 37000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

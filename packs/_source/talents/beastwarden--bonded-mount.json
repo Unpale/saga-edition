@@ -1,0 +1,69 @@
+{
+  "_id": "sagaT5f4fe2195cd",
+  "name": "Bonded Mount",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Beastwarden",
+    "prerequisites": [
+      "Charm Beast"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.ride",
+        "value": 0,
+        "condition": "you share its special senses while you ride it"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Bond",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "text": "Bonded mount of {source}: it has {source}'s Reflex and Will Defense while ridden.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 0,
+            "condition": "",
+            "formula": "@defenses.reflex - @recipient.defenses.reflex"
+          },
+          {
+            "target": "defense.will",
+            "value": 0,
+            "condition": "",
+            "formula": "@defenses.will - @recipient.defenses.will"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to bond a friendly or helpful domesticated beast as a mount. While you ride it, it uses your Reflex and Will Defense and you share its special senses.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5268000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

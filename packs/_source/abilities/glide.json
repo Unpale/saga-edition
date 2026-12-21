@@ -1,0 +1,41 @@
+{
+  "_id": "sagaAb1deda9b265",
+  "name": "Glide",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>As a move action it can glide: a Jump check made as if it had a running start. It has a +10 species bonus on Jump checks to find the distance it clears.</p>",
+    "modifiers": [
+      {
+        "target": "skill.jump",
+        "value": 10,
+        "formula": "",
+        "condition": "Glide: for the distance cleared",
+        "group": "",
+        "useSkill": "",
+        "type": "species"
+      },
+      {
+        "target": "skill.jump",
+        "value": 0,
+        "formula": "",
+        "condition": "Glide: as a move action, jumps as if with a running start",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "action": "move"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Strill"
+      ],
+      "plain": "Glide",
+      "covers": [
+        "Glide"
+      ]
+    }
+  }
+}

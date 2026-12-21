@@ -1,0 +1,67 @@
+{
+  "_id": "sagaR15808a53322",
+  "name": "Faulty Wiring",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "quirk",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damageTaken",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Faulty Wiring: a step down the track from damage over its threshold is persistent until repaired",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>When damage over its damage threshold moves it down the condition track, the condition is persistent until it is repaired.</p><p><em>A hardware quirk: it goes when the faulty part is replaced or repaired.</em></p>",
+    "builtInWeapons": [],
+    "costBasis": "",
+    "origin": "hardware"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3033000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

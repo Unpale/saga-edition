@@ -1,0 +1,24 @@
+{
+  "_id": "sagaAbf6abff347a",
+  "name": "Possession",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>As a standard action it attacks an adjacent creature at +9 against Reflex Defense; on a hit it enters and possesses that creature's body.</p>",
+    "action": "standard",
+    "attack": 9,
+    "defense": "reflex",
+    "effect": "The Derriphan enters its body."
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Derriphan"
+      ],
+      "plain": "Possession",
+      "covers": [
+        "Possession"
+      ]
+    }
+  }
+}

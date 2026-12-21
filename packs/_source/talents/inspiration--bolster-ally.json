@@ -1,0 +1,66 @@
+{
+  "_id": "sagaTfd0057e81da",
+  "name": "Bolster Ally",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Inspiration",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, move an ally in sight 1 step up the condition track. If it is at half hit points or less it also gains bonus hit points equal to its level. Once per ally per encounter; not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "Step only",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 1,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "At half hit points or less",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 1,
+        "tempHp": "@target.level",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Bolstered by {source}: bonus hit points equal to your character level.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1035000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

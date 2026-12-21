@@ -1,0 +1,75 @@
+{
+  "_id": "sagaFcb3a979abcb",
+  "name": "Resolute Stance",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Base attack bonus +1",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "morale",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "state": [
+          "fightingDefensively"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "No attacks until your next turn",
+        "applies": "self",
+        "duration": "round",
+        "action": "free",
+        "text": "+5 morale to Will Defense in place of +2, until the start of your next turn.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "type": "morale"
+          }
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you Fight Defensively, gain a +2 morale bonus to Will Defense. If you make no attacks until your next turn, it becomes +5 until the start of your next turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 446000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

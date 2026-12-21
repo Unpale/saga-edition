@@ -1,0 +1,49 @@
+{
+  "_id": "sagaTa2f2f7e1950",
+  "name": "Avert Disaster",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [
+      "Fool's Luck"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "A critical hit becomes a normal hit",
+        "trigger": "attacked",
+        "asks": true,
+        "applies": "self",
+        "duration": "round",
+        "nextDamage": "half"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, turn a critical hit against you into a normal hit.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5784000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

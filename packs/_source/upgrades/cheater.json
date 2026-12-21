@@ -1,0 +1,83 @@
+{
+  "_id": "sagaU5db7a47f7f9",
+  "name": "Cheater",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "universal",
+    "slots": 1,
+    "cost": 500,
+    "costText": "",
+    "availability": "Illegal",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ability.wis",
+        "value": 2,
+        "condition": "on the gambling check while using the cheater",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      },
+      {
+        "target": "ability.wis",
+        "value": 0,
+        "condition": "Cheater: anyone who beats this gambling check by 6 or more realises you are cheating",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "Cheater: opposed by observers' Perception to hide its use; add the size bonus of the item it is built into (+10 for a Fine item)",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>While used, gives a +2 equipment bonus on the Wisdom check that decides a gambling game. Hiding its use takes a Stealth check against observers' Perception, with a size bonus for the item it is built into (+10 for a Fine item). Anyone who beats your Wisdom check in the game by 6 or more knows you are cheating, though not how.</p>",
+    "prefix": "Rigged",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

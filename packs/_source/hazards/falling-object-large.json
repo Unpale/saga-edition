@@ -1,0 +1,55 @@
+{
+  "_id": "sagaHz51a5f35195",
+  "name": "Falling Object (Large)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [],
+    "environment": "Civilized",
+    "trigger": "The object lands wholly or partly in a creature's space.",
+    "attack": 2,
+    "defense": "reflex",
+    "damage": "4d6",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 15,
+        "requires": "",
+        "text": "Trained only: halves the damage of the object.",
+        "ends": false
+      },
+      {
+        "skill": "acrobatics",
+        "dc": 15,
+        "requires": "",
+        "text": "Crawls out from under the object.",
+        "ends": false
+      }
+    ],
+    "special": "An area attack. An object forced downward (a piston, a closing door) counts as two sizes larger. A target at least three sizes smaller than the object cannot move until it crawls out or lifts the object off with a DC 10 Strength check.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A Large object dropping onto whoever is below it.</p>"
+  }
+}

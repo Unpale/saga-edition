@@ -1,0 +1,73 @@
+{
+  "_id": "sagaF724f43d0f17",
+  "name": "Riflemaster",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Weapon Proficiency (Rifles)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.brace",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Blaster Carbine"
+        ]
+      },
+      {
+        "target": "weapon.accurate",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Blaster Rifle"
+        ]
+      },
+      {
+        "target": "weapon.dieStep",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "weaponNames": [
+          "Heavy Blaster Rifle"
+        ]
+      },
+      {
+        "target": "attack.ranged",
+        "keep": "second",
+        "max": 1,
+        "condition": "a Light Repeating Blaster counts as Medium",
+        "weaponNames": [
+          "Light Repeating Blaster"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With proficient rifles: you can Brace a Blaster Carbine on autofire, the Blaster Rifle counts as Accurate, Heavy Blaster Rifle damage dice become d12 instead of d10, and a Light Repeating Blaster counts as Medium instead of Large.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 402000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

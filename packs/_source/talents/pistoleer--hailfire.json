@@ -1,0 +1,47 @@
+{
+  "_id": "sagaTc31a8f6d17d",
+  "name": "Hailfire",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Pistoleer",
+    "prerequisites": [],
+    "requirements": "Dual Weapon Mastery I",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.canAutofire",
+        "value": 1,
+        "condition": "",
+        "group": "Pistols",
+        "state": [
+          "holdingTwoWeapons"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Wielding two pistols, as a standard action make an autofire attack with one even if it cannot autofire. Normal autofire penalties; shots may be split between the pistols.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5873000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "sagaHzff07fb8083",
+  "name": "Cardooine Chills",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Atmosphere",
+      "Disease",
+      "Natural"
+    ],
+    "environment": "Diseases",
+    "trigger": "A creature is exposed to the disease.",
+    "attack": 4,
+    "defense": "fortitude",
+    "damage": "1d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "day",
+    "recurrence": "Once a day until treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 14,
+        "requires": "",
+        "text": "Identifies the disease.",
+        "ends": false
+      },
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "Medical kit",
+        "text": "Cures the disease.",
+        "ends": true
+      }
+    ],
+    "special": "A creature that has been cured of it cannot catch it again.",
+    "description": "<p>A common, mostly mild airborne disease.</p>",
+    "kinds": [
+      "atmosphere",
+      "disease"
+    ],
+    "grade": null
+  }
+}

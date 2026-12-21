@@ -1,0 +1,80 @@
+{
+  "_id": "sagaS4e15d0118ca",
+  "name": "Mechanic Droid",
+  "type": "species",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 2,
+      "wis": 0,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [
+      "mechanics"
+    ],
+    "conditionalFeats": [],
+    "languages": "Basic, Binary",
+    "rules": [],
+    "naturalWeapons": [],
+    "droidDegree": 2,
+    "droidSystems": [
+      "Walking | Tracked | Wheeled",
+      "Basic Processor",
+      "Hand x2",
+      "Tool x4",
+      "Diagnostics Package",
+      "Compartment Space (Per Kilogram) x2",
+      "Vocabulator"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Mechanically Minded",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "second"
+      }
+    ],
+    "effects": [],
+    "description": "<p>Droid chassis, taken in place of a species. A Medium 2nd-degree droid, built with walking, tracked or wheeled locomotion (chosen when the chassis is taken). Trained in Mechanics as a bonus trained skill. Mechanically Minded: it may reroll any Mechanics check but must keep the second result.</p><p><em>Comes with: Walking, Tracked or Wheeled, Basic Processor, Hand x2, Tool x4, Diagnostics Package, Compartment Space (Per Kilogram) x2, Vocabulator.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Binary"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 903000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

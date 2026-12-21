@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE89f60b26bed",
+  "name": "Redirection Crystal",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Tools",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 500,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Redirection Crystal: hit the crystal (Reflex Defense 15 plus range) with a blaster, then roll again against the real target at -10 plus range-increment penalties",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Lets a blaster shot be banked so it seems to come from elsewhere. The crystal is Fine (Reflex Defense 15, plus range penalties). If a blaster attack hits it, make a second attack roll against the real target at -10 plus range-increment penalties. The crystal is destroyed; its fragments take DC 30 Perception to notice and DC 30 Knowledge (Technology) to identify.</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 855000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

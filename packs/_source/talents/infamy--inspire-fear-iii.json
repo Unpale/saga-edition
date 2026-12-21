@@ -1,0 +1,75 @@
+{
+  "_id": "sagaT144816304b3",
+  "name": "Inspire Fear III",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infamy",
+    "prerequisites": [
+      "Inspire Fear I",
+      "Inspire Fear II"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>The Inspire Fear penalty becomes -5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "label": "",
+        "applies": "enemies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -5,
+            "type": "",
+            "condition": "against {source}",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          },
+          {
+            "target": "skill.all",
+            "value": -5,
+            "type": "",
+            "condition": "opposed checks and Use the Force checks against {source}",
+            "group": "",
+            "useSkill": "",
+            "versus": "source",
+            "special": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1146000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

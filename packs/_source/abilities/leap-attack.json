@@ -1,0 +1,36 @@
+{
+  "_id": "sagaAbf9fa92985a",
+  "name": "Leap Attack",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>As a full-round action at the end of a charge of at least 2 squares, it makes six Claw attacks against one opponent.</p>",
+    "action": "fullRound",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "",
+        "condition": "Leap Attack: after a charge of 2+ squares, six Claw attacks against one opponent",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "action": "fullRound",
+        "weaponNames": [
+          "Claw"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Nashtah"
+      ],
+      "plain": "Leap Attack",
+      "covers": [
+        "Leap Attack"
+      ]
+    }
+  }
+}

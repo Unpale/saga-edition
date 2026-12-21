@@ -1,0 +1,24 @@
+{
+  "_id": "sagaNe60186a7312",
+  "name": "Unleashed Cleave",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Cleave"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>Use it when you bring an opponent to 0 hit points: make one more melee attack at once against every opponent within your reach. It works as Cleave does in all else.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

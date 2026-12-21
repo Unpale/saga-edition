@@ -1,0 +1,76 @@
+{
+  "_id": "sagaFee1caa42bd3",
+  "name": "Acrobatic Ally",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Strength 13, Dexterity 13, Trained in Acrobatics",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.acrobatics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "standard",
+        "skillUse": "acrobatics-acrobatic-ally"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Tossed",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "{source} tosses you up to 2 squares to a square of their choice; this is a free action for you.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a DC 20 Acrobatics check to hoist or toss an adjacent ally of your size or smaller who acts on your Initiative count up to 2 squares; this ends your turn and is a free action for the ally. On a failure both of you fall prone. Can provoke attacks of opportunity against either of you.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsUses": [
+      "acrobatics-acrobatic-ally"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 329000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

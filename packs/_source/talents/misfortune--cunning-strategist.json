@@ -1,0 +1,132 @@
+{
+  "_id": "sagaTe6302205569",
+  "name": "Cunning Strategist",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Misfortune",
+    "prerequisites": [
+      "Disruptive",
+      "Walk the Line"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "Vicious Attack: two foes within 2 squares of each other",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "shape": "each",
+        "action": "standard",
+        "per": "encounter",
+        "confirm": true
+      },
+      {
+        "target": "attack.all",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1,
+        "rider": true
+      }
+    ],
+    "effects": [
+      {
+        "label": "Create Opening",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": -5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity",
+          "area"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "label": "Crippling Attack",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "",
+        "trigger": "hit",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity",
+          "area"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action: an attack that on damage gives the target -5 Reflex Defense until your next turn; an attack that gives the target -2 base speed until your next turn; or attacks at -5 against two foes within 2 squares of each other, rolling damage once.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5814000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

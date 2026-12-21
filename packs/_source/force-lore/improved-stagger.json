@@ -1,0 +1,46 @@
+{
+  "_id": "sagaLc0f3608ce9f",
+  "name": "Improved Stagger",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Stagger",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Push 2 squares",
+        "trigger": "powerHit",
+        "triggerTags": [
+          "Stagger"
+        ],
+        "cost": "forcePoint",
+        "pushes": 2
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use Stagger, you may spend a Force Point to push the target 2 squares away from you instead of 1.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 43000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

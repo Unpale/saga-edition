@@ -1,0 +1,26 @@
+{
+  "_id": "sagaTplc6e7927e7",
+  "_key": "!items!sagaTplc6e7927e7",
+  "name": "Made by Baktoid Combat Automata",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Its processors are poor: a Persuasion check against its Perception confuses it, and it takes no actions for a round; failing, it calls out the ruse and takes a swift action at once.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Its processors are poor: a Persuasion check against its Perception confuses it, "
+    },
+    "modifiers": [],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,119 @@
+{
+  "_id": "sagaK535cec7159e",
+  "name": "Change Attitude",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-change-attitude",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Target has Intelligence 2 or higher and can see you; once per encounter per creature",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is Hostile",
+        "value": -10,
+        "to": "check",
+        "auto": "attitude:hostile"
+      },
+      {
+        "label": "Target is Unfriendly",
+        "value": -5,
+        "to": "check",
+        "auto": "attitude:unfriendly"
+      },
+      {
+        "label": "Target is Indifferent",
+        "value": -2,
+        "to": "check",
+        "auto": "attitude:indifferent"
+      },
+      {
+        "label": "Target is Friendly",
+        "value": 0,
+        "to": "check",
+        "auto": "attitude:friendly"
+      },
+      {
+        "label": "Target cannot understand your speech",
+        "value": -5,
+        "to": "check",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "After a failed check you cannot make another Persuasion check against that creature for 24 hours.",
+    "success": "The target's attitude shifts one step in your favor.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Shift the attitude of a creature of Intelligence 2 or higher with words, body language or both. The target must be able to see you. The check takes a modifier for the target's current attitude toward you and is set against its Will Defense. You may try to change a given creature's attitude only once per encounter.</p>",
+    "common": true,
+    "retryWait": "day",
+    "retryPer": "target",
+    "effects": [
+      {
+        "label": "Attitude +1",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 1,
+        "flatFooted": false,
+        "blocksUse": false
+      },
+      {
+        "label": "Attitude already changed this encounter",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": true
+      }
+    ]
+  }
+}

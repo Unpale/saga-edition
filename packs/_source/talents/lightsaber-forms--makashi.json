@@ -1,0 +1,62 @@
+{
+  "_id": "sagaT62ad76ccdc8",
+  "name": "Makashi",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Forms",
+    "prerequisites": [
+      "Lightsaber Defense"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": true,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "defense.reflex",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "state": [
+          "holdingLightsaber"
+        ],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While wielding one lightsaber in one hand, your Lightsaber Defense bonus is 2 higher, to a maximum of +5. Switch this on along with Lightsaber Defense.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1153000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "sagaFdb71e11028a",
+  "name": "Turn and Burn",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Droid with Hovering, Flying, Wheeled or Tracked locomotion, Dexterity 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "withdraw.full",
+        "value": 1,
+        "condition": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Withdraw",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "foeMoves",
+        "triggerNear": 1,
+        "cost": "forcePoint",
+        "grants": "move",
+        "grantSquares": "@speed"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With the Withdraw action, move up to 2 squares out of threatened squares without provoking and move up to your full speed. Spend a Force Point as a reaction to an enemy ending its move adjacent to you to Withdraw. Needs hovering, flying, wheeled or tracked locomotion.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 385000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

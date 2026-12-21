@@ -1,0 +1,64 @@
+{
+  "_id": "sagaR35b3afeba70",
+  "name": "Magnetic Feet",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "locomotion",
+    "quantity": 1,
+    "cost": 2,
+    "costFactor": false,
+    "costText": "",
+    "weight": 0,
+    "weightFactor": false,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "speed",
+        "value": 0,
+        "condition": "Magnetic Feet: can cling to a ship's hull, even at high speed",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Requires Walking, Wheeled or Tracked locomotion. Magnetic grippers let the droid hold on to a ship's hull, even while the ship moves at high speed.</p>",
+    "costBasis": "locomotion",
+    "builtInWeapons": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 808000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

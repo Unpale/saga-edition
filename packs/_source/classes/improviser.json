@@ -1,0 +1,100 @@
+{
+  "_id": "sagaPf2eea483354",
+  "name": "Improviser",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 0,
+    "will": 4,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Slicer",
+      "Outlaw Tech",
+      "Improviser",
+      "Procurement"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "mechanics",
+      "useComputer"
+    ],
+    "needFeats": [
+      "Skill Focus (Mechanics)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 1,
+        "name": "No Tools Required",
+        "text": "You are always treated as using a tool kit or security kit, even without one, for Mechanics and Use Computer checks that normally need such a tool."
+      },
+      {
+        "level": 2,
+        "name": "Contraband",
+        "text": "With one hour of work in a civilized or semi-civilized area you can obtain items of Rare or Illegal availability at base value, with no black market multiplier. The total is 2,000 credits x one-half your class level, rounded down (2,000 at 2nd level, 10,000 at 10th). You may take the goods at once or over the level; any unused amount is lost when you gain a level, and the budget resets."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "use.noNeeds",
+        "value": 1,
+        "condition": "",
+        "onlyFor": [
+          "mechanics-biotech-adaptation",
+          "mechanics-booby-trap",
+          "mechanics-build-object",
+          "mechanics-disable-device",
+          "mechanics-environmental-adaptation",
+          "mechanics-hot-shot",
+          "mechanics-improvised-connection",
+          "mechanics-refit-antiquated-vehicle-or-weapon",
+          "mechanics-repair"
+        ]
+      }
+    ],
+    "description": "<p>A resourceful technician who needs no tool kit for Mechanics or Use Computer work and can get hold of rare and illegal gear at base price.</p>",
+    "effects": [],
+    "goods": [
+      {
+        "name": "Contraband",
+        "each": "2000 * floor(@classLevel / 2)",
+        "availability": [
+          "rare",
+          "illegal"
+        ],
+        "fromLevel": 2,
+        "pays": true,
+        "adds": false,
+        "craft": false
+      }
+    ]
+  }
+}

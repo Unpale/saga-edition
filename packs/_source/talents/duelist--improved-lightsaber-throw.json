@@ -1,0 +1,75 @@
+{
+  "_id": "sagaTfbe9e8a5727",
+  "name": "Improved Lightsaber Throw",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Duelist",
+    "prerequisites": [
+      "Lightsaber Throw"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "value": 6,
+        "condition": "every target in a 6-square line, half damage on a miss",
+        "shape": "line",
+        "costsForce": true,
+        "confirm": true,
+        "when": [
+          "thrown",
+          "lightsaber"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "swift",
+        "skillUse": "use-the-force-improved-lightsaber-throw"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, spend a Force Point to throw your lightsaber as an area attack: one ranged attack roll against the Reflex Defense of every target in a 6-square line, full damage on a hit and half on a miss. A DC 20 Use the Force check as a swift action recalls it.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-improved-lightsaber-throw"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5123000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

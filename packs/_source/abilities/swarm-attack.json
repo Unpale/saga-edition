@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAbc7ea6e6f20",
+  "name": "Swarm Attack",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>While at least one other Avka Young is adjacent to the target, its successful attacks deal +2d6 damage to that target.</p>",
+    "modifiers": [
+      {
+        "target": "damage.all",
+        "value": 0,
+        "extraDamage": "2d6",
+        "when": [
+          "allyNearTarget"
+        ],
+        "condition": "another Avka Young is adjacent to the target"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Avka Young"
+      ],
+      "plain": "Swarm Attack",
+      "covers": [
+        "Swarm Attack"
+      ]
+    }
+  }
+}

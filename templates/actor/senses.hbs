@@ -1,0 +1,39 @@
+<div class="block-head"><h3>{{localize "SAGA.Sense.title"}}</h3>
+  <button type="button" class="roll" data-action="addSense"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Sense.add"}}</button></div>
+<div class="saga-senses">
+  {{#each senses.given}}<span class="sense" data-tooltip="{{tip}}">{{text}}</span>{{/each}}
+  {{#each senses.own}}
+  <span class="sense own" data-tooltip="{{tip}}">
+    <select data-sense="kind" data-index="{{index}}" aria-label="{{localize 'SAGA.Sense.kindLabel'}}">{{selectOptions ../senses.kinds selected=kind}}</select>
+    {{#if ranged}}<input type="number" data-sense="range" data-index="{{index}}" value="{{range}}" placeholder="{{usual}}" min="0" aria-label="{{localize 'SAGA.Sense.range'}}" data-tooltip="{{localize 'SAGA.Sense.range'}}"><span class="unit">{{localize "SAGA.Sense.squares"}}</span>{{/if}}
+    <a data-action="removeSense" data-index="{{index}}" data-tooltip="{{localize 'SAGA.Sense.remove'}}" aria-label="{{localize 'SAGA.Sense.remove'}}"><i class="fa-solid fa-xmark" inert></i></a>
+  </span>
+  {{/each}}
+  {{#unless senses.any}}<span class="hint">{{localize "SAGA.Sense.none"}}</span>{{/unless}}
+</div>
+<div class="block-head sub"><h3>{{localize "SAGA.SpeedMode.title"}}</h3>
+  <button type="button" class="roll" data-action="addSpeed"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.SpeedMode.add"}}</button></div>
+{{#if system.speeds.length}}
+<div class="saga-senses">
+  {{#each system.speeds}}
+  <span class="sense own">
+    <select data-speed="mode" data-index="{{@index}}" aria-label="{{localize 'SAGA.SpeedMode.title'}}">{{selectOptions ../speedModes selected=mode}}</select>
+    <input type="number" data-speed="squares" data-index="{{@index}}" value="{{squares}}" min="0" aria-label="{{localize 'SAGA.Speed'}}"><span class="unit">{{localize "SAGA.Sense.squares"}}</span>
+    <a data-action="removeSpeed" data-index="{{@index}}" data-tooltip="{{localize 'COMMON.Delete'}}" aria-label="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a>
+  </span>
+  {{/each}}
+</div>
+{{/if}}
+<div class="block-head sub"><h3>{{localize "SAGA.Language.title"}}</h3>
+  {{#if tongues.allowed}}<span class="hint{{#if tongues.over}} overdue{{/if}}">{{localize "SAGA.Language.count" chosen=tongues.chosen allowed=tongues.allowed}}</span>{{/if}}
+  <button type="button" class="roll" data-action="addLanguage"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Language.add"}}</button></div>
+<div class="saga-senses">
+  {{#each tongues.given}}<span class="sense" data-tooltip="{{localize 'SAGA.Language.from' source=from}}">{{name}}</span>{{/each}}
+  {{#each tongues.own}}
+  <span class="sense own">
+    <input type="text" list="saga-languages-{{@root.actor.id}}" data-language data-index="{{index}}" value="{{name}}" aria-label="{{localize 'SAGA.Language.name'}}">
+    <a data-action="removeLanguage" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}" aria-label="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a>
+  </span>
+  {{/each}}
+  <datalist id="saga-languages-{{actor.id}}">{{#each tongues.common}}<option value="{{this}}"></option>{{/each}}</datalist>
+</div>

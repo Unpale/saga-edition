@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT6f5812c8ece",
+  "name": "Punishing Strike",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Unarmed Mastery",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Unarmed, in light or no armor",
+        "trigger": "crit",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you score a critical hit with an unarmed attack, make an immediate unarmed attack against a target within reach. Once per turn, light or no armor only.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5987000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

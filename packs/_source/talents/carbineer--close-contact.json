@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT44c5500fd5d",
+  "name": "Close Contact",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Carbineer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "weapon.pointBlank",
+        "value": 5,
+        "keep": "second",
+        "max": 1,
+        "group": "Rifles"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Point-blank range of rifles and carbines you use extends 5 squares further; short range starts later but ends at the same distance. Can be taken twice, for up to 10 squares.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5509000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

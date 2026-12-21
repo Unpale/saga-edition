@@ -1,0 +1,49 @@
+{
+  "_id": "sagaMv8b03792203",
+  "name": "Attack Formation Zeta Nine",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [
+      "attackPattern"
+    ],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "+20 to your vehicle's Shield Rating; all its vehicle weapon damage rolls lose one die."
+      }
+    ],
+    "special": "Requires a vehicle with SR 5 or more. You can end the pattern as a swift action; the maneuver stays spent.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "shieldRating",
+        "value": 20,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 20
+      },
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "dice": -1,
+        "atResult": 20
+      }
+    ],
+    "description": "<p>You trade firepower for shields: one fewer die of weapon damage in exchange for +20 Shield Rating.</p>",
+    "does": ""
+  }
+}

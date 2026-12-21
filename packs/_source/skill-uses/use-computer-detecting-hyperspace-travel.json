@@ -1,0 +1,41 @@
+{
+  "_id": "sagaK727d4358cef",
+  "name": "Detecting Hyperspace Travel",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-detecting-hyperspace-travel",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Operating the sensors of a starship, space station or sensor array in the same star system",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Tracking: each hour since the jump",
+        "value": 5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "You detect the ship entering or leaving hyperspace and know its point of arrival or departure.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>A ship entering or leaving hyperspace gives off a burst of radiation that any starship, space station or sensor array in the same star system can detect with a check made as a reaction. Success shows the ship's point of arrival or departure. A further check as a full-round action measures the residual radiation and the angle of departure to show the most likely destination; the radiation lingers for several hours, with the DC rising by 5 for each hour since the jump.</p>",
+    "common": false,
+    "answers": [
+      "jump"
+    ]
+  }
+}

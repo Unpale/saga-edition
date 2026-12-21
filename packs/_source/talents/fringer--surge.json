@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTd8603277e47",
+  "name": "Surge",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fringer",
+    "prerequisites": [
+      "Long Stride"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Move up to your speed",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "@speed"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, move up to your speed as a swift action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5794000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

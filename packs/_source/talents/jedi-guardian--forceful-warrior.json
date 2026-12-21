@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT50839b6266e",
+  "name": "Forceful Warrior",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Guardian",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Temporary Force Point",
+        "trigger": "crit",
+        "triggerWhen": [
+          "lightsaber"
+        ],
+        "applies": "self",
+        "duration": "manual",
+        "regains": "forcePoint"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you score a critical hit with a lightsaber you gain a temporary Force Point that is lost at the end of the encounter.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5128000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

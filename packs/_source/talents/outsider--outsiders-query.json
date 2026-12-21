@@ -1,0 +1,44 @@
+{
+  "_id": "sagaT9b4909c66ac",
+  "name": "Outsider's Query",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Outsider",
+    "prerequisites": [],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.again",
+        "value": 1,
+        "condition": "",
+        "skillUse": "persuasion-change-attitude"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A failed Persuasion check to change attitude does not change the target's attitude. You can try to change a target's attitude one extra time per encounter.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5927000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

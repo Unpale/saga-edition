@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT14fcefe87e2",
+  "name": "Engineer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lineage",
+    "prerequisites": [
+      "Educated"
+    ],
+    "requirements": "Trained in Knowledge (Technology)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [
+      "mechanics"
+    ],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>You are trained in Mechanics. Installing new systems in a vehicle takes you 25% less time.</p><p><em>Applied automatically.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5601000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

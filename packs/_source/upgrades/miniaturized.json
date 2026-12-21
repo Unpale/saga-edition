@@ -1,0 +1,87 @@
+{
+  "_id": "sagaU8b091c51424",
+  "name": "Miniaturized",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "universal",
+    "slots": 1,
+    "cost": 500,
+    "costText": "",
+    "availability": "Common",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The item weighs half as much and is one size smaller. A miniaturized melee weapon has its damage dice reduced by one step (d6 to d4, d4 to d3 and so on).</p>",
+    "prefix": "Miniaturized",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "weight",
+        "how": "times",
+        "value": "0.5",
+        "on": ""
+      },
+      {
+        "field": "size",
+        "how": "stepDown",
+        "value": "",
+        "on": ""
+      },
+      {
+        "field": "damage",
+        "how": "stepDown",
+        "value": "",
+        "on": "melee"
+      },
+      {
+        "field": "damage2",
+        "how": "stepDown",
+        "value": "",
+        "on": "melee"
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 10000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

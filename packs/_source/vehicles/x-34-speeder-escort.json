@@ -1,0 +1,138 @@
+{
+  "_id": "sagaV3f1ed37a843",
+  "name": "X-34 Speeder Escort",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 3,
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 40,
+      "max": 40,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "330 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 1,
+    "cargo": "30 Kilograms",
+    "consumables": "1 Day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "13,550 (3,500 Used)",
+    "stations": [
+      {
+        "id": "e3d3346f",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2c860b11",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "X-34 Speeder Escort",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "28d066861be3c4a2",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "e3d3346f",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "4d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 4500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 43900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 3,
+        "reflex": 14,
+        "flatFooted": 10,
+        "fortitude": 14,
+        "threshold": 24,
+        "hp": 40,
+        "initiative": 14,
+        "perception": 8,
+        "pilot": 14,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 17,
+        "baseAttack": 5,
+        "weapons": {
+          "Laser Cannon": {
+            "attack": 7,
+            "damage": "4d10"
+          }
+        }
+      }
+    }
+  }
+}

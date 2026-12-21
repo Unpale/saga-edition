@@ -1,0 +1,78 @@
+{
+  "_id": "sagaA110e1d6bf84",
+  "name": "Republic Combat Armor",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "armorType": "medium",
+    "reflex": 6,
+    "fortitude": 2,
+    "maxDex": 2,
+    "attuned": false,
+    "powered": false,
+    "upgradeSlots": 1,
+    "noSpeedPenalty": false,
+    "layered": false,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "charges": 0,
+    "chargesLeft": 0,
+    "fit": "medium",
+    "weight": 14,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military"
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Low-light vision (with Armor Proficiency (Medium))",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [
+      "lowLightVision"
+    ],
+    "description": "<p>Helmet gives an internal comlink and low-light vision to a wearer with Armor Proficiency (Medium). Can be upgraded for air supply and vacuum protection.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 636000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

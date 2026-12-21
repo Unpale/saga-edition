@@ -1,0 +1,91 @@
+{
+  "_id": "sagaTe9b59818209",
+  "name": "Lead From the Front",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gambling Leader",
+    "prerequisites": [
+      "Face the Foe"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "against the target {source} damaged",
+            "group": "",
+            "useSkill": "",
+            "type": "morale",
+            "marked": true,
+            "markedBy": "Lead From the Front",
+            "markOf": "source"
+          },
+          {
+            "target": "skill.initiative",
+            "value": 5,
+            "condition": "opposed checks against the target {source} damaged",
+            "group": "",
+            "useSkill": "",
+            "type": "circumstance",
+            "marked": true,
+            "markedBy": "Lead From the Front",
+            "markOf": "source"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damaged by {source}.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you damage a target with a ranged attack while lacking cover from it, allies get +2 on attacks and +5 on opposed Initiative checks against it until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5650000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

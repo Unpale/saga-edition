@@ -1,0 +1,50 @@
+{
+  "_id": "sagaTd78893b0633",
+  "name": "Djem So",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Lightsaber Forms",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per round, when an opponent hits you in melee, spend a Force Point as a reaction to attack it immediately.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "melee"
+        ],
+        "cost": "forcePoint",
+        "action": "reaction",
+        "grants": "attack",
+        "uses": "1",
+        "usesPer": "round"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1150000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

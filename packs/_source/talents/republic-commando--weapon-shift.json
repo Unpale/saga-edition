@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTd105fb03d86",
+  "name": "Weapon Shift",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Republic Commando",
+    "prerequisites": [
+      "Gun Club"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 2,
+        "condition": "",
+        "when": [
+          "asClub"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>+2 on melee attack rolls when using a ranged weapon as a melee weapon.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5073000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "sagaTplcf7efc970",
+  "_key": "!items!sagaTplcf7efc970",
+  "name": "Shaped Beast: Increased Aggression",
+  "type": "trait",
+  "img": "icons/svg/claw.svg",
+  "system": {
+    "description": "<p>A beast altered by Yuuzhan Vong shapers; each alteration is its own template, and each raises its challenge level by 1. Force-users can still sense it.</p><p>A +2 rage bonus on melee attack rolls.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "beast"
+      ],
+      "kind": "creature",
+      "summary": "CL +1, +2 on melee attacks",
+      "clPlus": 1
+    },
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 2,
+        "formula": "",
+        "type": "rage",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

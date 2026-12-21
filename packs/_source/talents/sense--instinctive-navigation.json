@@ -1,0 +1,41 @@
+{
+  "_id": "sagaT901c7aa83b6",
+  "name": "Instinctive Navigation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sense",
+    "prerequisites": [
+      "Force Pilot"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "hyperspaceForce"
+    ],
+    "description": "<p>While piloting a vehicle, use Use the Force in place of Use Computer to astrogate or use sensors.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5315000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

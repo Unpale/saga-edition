@@ -1,0 +1,66 @@
+{
+  "_id": "sagaT123f8cdde6e",
+  "name": "Problem Solver",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Engineer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Vehicle ignores difficult terrain.",
+        "modifiers": [
+          {
+            "target": "skill.pilot",
+            "value": 5,
+            "formula": "",
+            "type": "insight",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "onlyFor": [
+              "Avoid collision"
+            ]
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a swift action, pick a vehicle in sight whose pilot can hear you. Until your next turn it ignores difficult terrain and its pilot gains +5 insight on Pilot checks to avoid hazards and collisions.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5053000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

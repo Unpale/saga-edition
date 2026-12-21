@@ -1,0 +1,57 @@
+{
+  "_id": "sagaE7939d957bbd",
+  "name": "Camouflage Netting",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Survival",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 40,
+    "cost": 6000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.stealth",
+        "value": 5,
+        "condition": "while under the netting (another +5 if the netting is powered); also partial concealment",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Draped over objects in a 6-by-6-square area, it gives +5 on Stealth checks and partial concealment to anything under it. The powered version gives a further +5 on Stealth checks. Deploying it takes two people and a full-round action.</p>",
+    "stackable": false,
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 818000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

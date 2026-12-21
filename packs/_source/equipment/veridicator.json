@@ -1,0 +1,64 @@
+{
+  "_id": "sagaE2450403a756",
+  "name": "Veridicator",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Detection and Surveillance",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0.1,
+    "cost": 4000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 5,
+        "condition": "to sense deception or influence, or when gambling, against a target the Veridicator has scanned for a full round",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "DC 10 to set the Veridicator to a different species",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Bracelet that reads one target within 6 squares after a full round of scanning, then gives +5 on Perception checks to sense deception or influence, or to gamble against other players. Set for one species at a time; changing it takes a DC 10 Use Computer check.</p>",
+    "stackable": false,
+    "size": "fine"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 756000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,113 @@
+{
+  "_id": "sagaL4d98315053f",
+  "name": "Sparring Practice",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "2 hours",
+    "needs": "A lightsaber or training lightsaber and a sparring partner",
+    "tiers": [
+      {
+        "dc": 18,
+        "text": "You may spend a Force Point to add to a Use the Force check made to activate the Block talent; this does not count toward the one Force Point per round limit."
+      },
+      {
+        "dc": 23,
+        "text": "You may spend a Force Point to add to a Use the Force check made to activate the Block talent, outside the one Force Point per round limit. You also gain 1 temporary Force Point usable only on such a check."
+      },
+      {
+        "dc": 28,
+        "text": "You may spend a Force Point to add to a Use the Force check made to activate the Block talent, outside the one Force Point per round limit. You also gain 2 temporary Force Points usable only on such checks."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 18,
+        "onlyFor": [
+          "block"
+        ]
+      },
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 23,
+        "onlyFor": [
+          "block"
+        ]
+      },
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 28,
+        "onlyFor": [
+          "block"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Force Points for Block",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "1 temporary Force Point, only on Use the Force checks for Block.",
+        "atResult": 23,
+        "reserveForce": 1,
+        "reserveFor": [
+          "block"
+        ]
+      },
+      {
+        "label": "Force Points for Block",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "2 temporary Force Points, only on Use the Force checks for Block.",
+        "atResult": 28,
+        "reserveForce": 2,
+        "reserveFor": [
+          "block"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Lightsaber practice against a living partner that improves your use of the Block talent. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 78000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

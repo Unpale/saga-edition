@@ -1,0 +1,56 @@
+{
+  "_id": "sagaE8b3a4798df0",
+  "name": "Combat Implant",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Implants",
+    "implant": "implant",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 5000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 0,
+        "condition": "Combat implant: no attack penalty for using a weapon you are not proficient with",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Implant that removes the attack roll penalty for using weapons the user is not proficient with.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 895000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "sagaP378729bfbcd",
+  "name": "Stagger",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [
+      "telekinetic"
+    ],
+    "form": "",
+    "target": "One adjacent creature",
+    "versus": "fortitude",
+    "tiers": [],
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "special": "Force Point when activating: affect every enemy adjacent to you, comparing the one check with each target's Fortitude Defense.",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Push 1 square",
+        "trigger": "powerHit",
+        "triggerTags": [
+          "Stagger"
+        ],
+        "pushes": 1
+      }
+    ],
+    "description": "<p>A telekinetic shove against a creature next to you. If your Use the Force check equals or beats its Fortitude Defense, it takes Force damage and is pushed 1 square away from you. The push does not provoke attacks of opportunity.</p>",
+    "range": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 48000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

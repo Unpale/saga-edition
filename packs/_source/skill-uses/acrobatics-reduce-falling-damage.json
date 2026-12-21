@@ -1,0 +1,58 @@
+{
+  "_id": "sagaK9a4998540e4",
+  "name": "Reduce Falling Damage",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-reduce-falling-damage",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Shorten a fall by 3 m",
+        "dc": 15
+      },
+      {
+        "label": "Halve damage from a falling object",
+        "dc": 15
+      },
+      {
+        "label": "Guide your descent on a long fall",
+        "dc": 20
+      }
+    ],
+    "adjust": [],
+    "take10": false,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "The fall counts as 3 meters (2 squares) shorter."
+      },
+      {
+        "dc": 25,
+        "text": "The fall counts as 6 meters shorter."
+      },
+      {
+        "dc": 35,
+        "text": "The fall counts as 9 meters shorter, and so on for each further 10 points."
+      }
+    ],
+    "description": "<p>Treat a fall as 3 meters (2 squares) shorter when working out falling damage, and a further 3 meters shorter for every 10 points by which you beat the DC; if you then take no damage you land on your feet. A DC 15 check also halves damage from a falling object that strikes you. On a long fall, a DC 20 check lets you steer your landing by 1 square for every 60 meters (40 squares) fallen, with GM circumstance adjustments.</p>",
+    "common": true
+  }
+}

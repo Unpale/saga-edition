@@ -1,0 +1,63 @@
+{
+  "_id": "sagaF7960ee5d3c0",
+  "name": "Gungan Weapon Master",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Gungan",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "forceStep",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "weaponNames": [
+          "Atlatl",
+          "Cesta"
+        ],
+        "confirm": false,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point on an attack roll with an atlatl or cesta, the Force Point die rises one step (d6 to d8, d8 to d10).</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 180000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

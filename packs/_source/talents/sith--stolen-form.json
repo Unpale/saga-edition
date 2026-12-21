@@ -1,0 +1,37 @@
+{
+  "_id": "sagaT73cf6e41b2d",
+  "name": "Stolen Form",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sith",
+    "prerequisites": [],
+    "requirements": "Any one Force Technique, Weapon Focus (Lightsabers)",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a Lightsaber Forms talent whose prerequisites you meet; you gain it and count as having it for prerequisites. Can be taken more than once, choosing a different talent each time.</p><p><em>Not automated.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5617000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,74 @@
+{
+  "_id": "sagaP9bf66ac52c5",
+  "name": "Pathfinder",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 4,
+    "will": 0,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Awareness",
+      "Survivor",
+      "Pathfinder"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "perception",
+      "survival"
+    ],
+    "needFeats": [],
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Awareness",
+      "Camouflage",
+      "Survivor"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Create Cover",
+        "text": "As a standard action, designate squares within 6 squares of you, at least one of them adjacent to you. They count as filled with low objects, giving anyone adjacent to them cover against distant attacks. You can use this several times per encounter, but the total squares designated across all uses cannot exceed half your class level (1 at 2nd level, 5 at 10th)."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A wilderness guide who turns the surrounding terrain into cover for allies, on top of scouting and survival talents.</p>",
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Create Cover",
+        "action": "standard",
+        "placesCover": "floor(@classLevel / 2)",
+        "fromLevel": 2
+      }
+    ]
+  }
+}

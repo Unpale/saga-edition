@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHz6b47cc9039",
+  "name": "Sarlacc Pit",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 12,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Desert",
+    "trigger": "A creature starts its turn in the pit.",
+    "attack": 14,
+    "defense": "reflex",
+    "damage": "4d6+2",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in the pit.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 26,
+        "requires": "",
+        "text": "Avoids the tentacles but still takes the damage.",
+        "ends": false
+      },
+      {
+        "skill": "climb",
+        "dc": 31,
+        "requires": "",
+        "text": "Climbs 1 square closer to the rim.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 21,
+        "requires": "",
+        "text": "Recognizes the pit in advance; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the target is grabbed and dragged 2 squares per round toward the bottom; a target that reaches the bottom is swallowed.",
+    "description": "<p>A pit holding a huge buried creature that grabs and swallows prey.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

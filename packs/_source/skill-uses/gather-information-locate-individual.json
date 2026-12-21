@@ -1,0 +1,47 @@
+{
+  "_id": "sagaK25415941b5d",
+  "name": "Locate Individual",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "gatherInformation"
+    ],
+    "key": "gather-information-locate-individual",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1d6 hours",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Target is relatively easy to locate",
+        "dc": 15
+      },
+      {
+        "label": "Target is obscure or hiding (500 credits in bribes)",
+        "dc": 25
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Quick Intel: halve the time (trained only, declared before rolling)",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You learn where the individual can be found.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Find a specific individual, either someone known by name or someone who has the skill, item or information you need. The DC is 15 for a target who is fairly easy to find; for one who is not well known or has taken steps to hide, the DC is 25 and the information costs 500 credits in bribes. Each check represents 1d6 hours; a trained character may halve that by raising the DC by 10, declared before rolling.</p>",
+    "common": true
+  }
+}

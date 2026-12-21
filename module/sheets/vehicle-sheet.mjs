@@ -1,0 +1,262 @@
+import { SAGA } from "../config.mjs";
+import { browseCompendium } from "../browse.mjs";
+import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
+const part = name => `systems/saga-edition/templates/vehicle/${name}.hbs`;
+const signed = n => (n >= 0 ? `+${n}` : `${n}`);
+const V = key => game.i18n.localize(`SAGA.Vehicle.${key}`);
+
+/**
+ * The vehicle sheet. The header holds what everyone aboard checks every round: hit points, shields, the
+ * condition track, the defenses as the present crew makes them, and how it is being flown. The Crew tab is
+ * the stations: who sits where, what each can do, and the weapons fired from there.
+ */
+export class SagaVehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["saga", "sheet", "actor", "vehicle", "themed", "theme-dark"],
+    position: { width: 860, height: 820 },
+    window: { resizable: true },
+    form: { submitOnChange: true },
+    actions: {
+      setCondition: SagaVehicleSheet.#setCondition,
+      crewAct: SagaVehicleSheet.#crewAct,
+      shipOrder: SagaVehicleSheet.#shipOrder,
+      endEffect: SagaVehicleSheet.#endEffect,
+      mendSystem: SagaVehicleSheet.#mendSystem,
+      addStation: SagaVehicleSheet.#addStation,
+      removeStation: SagaVehicleSheet.#removeStation,
+      unseat: SagaVehicleSheet.#unseat,
+      openOccupant: SagaVehicleSheet.#openOccupant,
+      createItem: SagaVehicleSheet.#createItem,
+      browseItems: SagaVehicleSheet.#browseItems,
+      editItem: SagaVehicleSheet.#editItem,
+      deleteItem: SagaVehicleSheet.#deleteItem,
+      toggleShield: SagaVehicleSheet.#toggleShield,
+      reloadWeapon: SagaVehicleSheet.#reloadWeapon,
+      removeMember: SagaVehicleSheet.#removeMember,
+      releaseHold: SagaVehicleSheet.#releaseHold
+    }
+  };
+
+  static PARTS = {
+    header: { template: part("header") },
+    tabs: { template: "templates/generic/tab-navigation.hbs" },
+    crew: { template: part("crew"), scrollable: [""] },
+    systems: { template: part("systems"), scrollable: [""] },
+    details: { template: part("details"), scrollable: [""] },
+    notes: { template: part("notes"), scrollable: [""] }
+  };
+
+  static TABS = {
+    primary: {
+      initial: "crew",
+      labelPrefix: "SAGA.Vehicle.tab",
+      tabs: [
+        { id: "crew", icon: "fa-solid fa-users" },
+        { id: "systems", icon: "fa-solid fa-gears" },
+        { id: "details", icon: "fa-solid fa-clipboard-list" },
+        { id: "notes", icon: "fa-solid fa-book-open" }
+      ]
+    }
+  };
+
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const vehicle = this.actor, system = vehicle.system;
+    const view = vehicleView(vehicle);
+    const choices = (keys, prefix) => Object.fromEntries(keys.map(key => [key, `${prefix}.${key || "none"}`]));
+    Object.assign(context, { actor: vehicle, system, view, editable: this.isEditable });
+    context.kinds = choices(Object.keys(SAGA.vehicleKinds), "SAGA.Vehicle.kinds");
+    context.sizes = choices(Object.keys(SAGA.vehicleSizes), "SAGA.Vehicle.sizes");
+    context.scales = choices(["character", "starship"], "SAGA.Vehicle.scales");
+    context.covers = choices(Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers");
+    context.stationCovers = { "": V("covers.same"), ...choices(Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers") };
+    context.qualities = choices(Object.keys(SAGA.crewQuality), "SAGA.Vehicle.qualities");
+    context.roles = choices(SAGA.crewRoles, "SAGA.Vehicle.roles");
+    context.isStarship = !!SAGA.vehicleKinds[system.kind]?.starship;
+    context.hpPercent = system.hp.max ? Math.round(Math.max(0, Math.min(1, system.hp.value / system.hp.max)) * 100) : 0;
+    context.conditionSteps = SAGA.conditionTrack.map((step, index) => ({ index, label: step.label, active: index === system.condition, passed: index < system.condition }));
+    context.readouts = [
+      { label: "SAGA.Defense.reflex", value: view.reflex, note: `${V("flatFooted")} ${view.flatFooted}`, tip: V(view.usesLevel ? "reflexLevel" : "reflexArmor") },
+      { label: "SAGA.Defense.fortitude", value: view.fortitude },
+      { label: "SAGA.Threshold", value: view.threshold },
+      { label: "SAGA.DR.label", value: view.dr },
+      { label: "SAGA.Speed", value: view.speed, note: V(`scales.${system.scale}`) },
+      { label: "SAGA.Vehicle.grapple", value: signed(view.grapple) },
+      { label: "SAGA.Vehicle.initiative", value: signed(view.pilot.initiative) }
+    ];
+    context.shield = view.shieldInfo;
+    context.abilities = ["str", "dex", "int"].map(key => ({ key, label: `SAGA.AbilityAbbr.${key}`, value: system.abilities[key].value, mod: signed(view[key]) }));
+    // How it is being flown: what the pilot has set, said in a word each.
+    const st = system.state;
+    context.states = [
+      !st.powered && "unpowered", view.disabled && "disabled", st.fullStop && "fullStop", st.allOut && "allOut", st.attackRun && "attackRun",
+      st.defensive && `defensive.${st.defensive}`, st.dogfight && "dogfight", st.gunnersHindered && "gunnersHindered", (st.speedBoost > 0) && "speedBoost",
+      view.held && "held", system.group.leader && "inGroup", view.group.length && "leadsGroup", system.conditionPersistent && "persistent"
+    ].filter(Boolean).map(key => V(`state.${key}`));
+    context.held = view.held ? view.holder.name : "";
+    // The fighter group this craft leads: only craft that can dogfight form one.
+    context.group = SAGA.vehicleKinds[system.kind]?.dogfight ? {
+      members: view.group.map(member => ({ uuid: member.uuid, name: member.name })),
+      benefits: choices(["battery", "checks"], "SAGA.Vehicle.group.benefits"),
+      leader: (() => { try { return system.group.leader ? fromUuidSync(system.group.leader)?.name ?? "" : ""; } catch { return ""; } })()
+    } : null;
+    context.hyperdriveClass = view.hyperdrive;
+    // What the bridge can order, and what is on the craft now: an attack pattern, a hit's after-effects, an enemy ship's tactic.
+    context.orders = shipOrders(vehicle, view);
+    context.effects = [...vehicle.effects].filter(e => e.active && e.flags?.["saga-edition"]).map(e => ({ id: e.id, name: e.name, tip: e.description, fixed: !!(e.flags["saga-edition"].tactic || e.flags["saga-edition"].tacticTurn) }));
+    for ( const m of (vehicle.flags?.["saga-edition"]?.maneuvers ?? []) ) context.effects.push({ id: "", name: m.targetName && ["angle", "focus"].includes(m.does) ? `${m.name}: ${m.targetName}` : m.name, tip: "", fixed: true });
+    context.stations = system.stations.map(station => stationView(vehicle, station, view));
+    const stationChoices = { "": V("pilotStation"), ...Object.fromEntries(system.stations.filter(s => s.role !== "passenger").map(s => [s.id, s.label?.trim() || V(`roles.${s.role}`)])) };
+    context.systems = SAGA.vehicleSystemCategories.map(category => ({
+      category, label: `SAGA.VehicleSystem.categories.${category}`,
+      rows: systemsOf(vehicle).filter(item => item.system.category === category).map(item => {
+        const s = item.system, w = (category === "weapon") ? weaponView(vehicle, item, view) : null;
+        return { id: item.id, name: item.name, img: item.img, quantity: s.quantity > 1 ? s.quantity : 0, isWeapon: !!w, station: s.station, stationChoices,
+          facts: [w ? `${signed(w.attack.total)}` : "", w ? w.damageText : "", s.shieldRating ? `${V("shieldShort")} ${s.shieldCurrent} / ${s.shieldRating}` : "",
+            s.armorBonus ? `${V("armorShort")} +${s.armorBonus}` : "", s.battery > 1 ? `${V("batteryShort")} ${s.battery}` : "", s.emplacementPoints ? `${s.emplacementPoints} EP` : ""].filter(Boolean).join(" · "),
+          ammo: (s.ammoCapacity > 0) ? { left: s.ammoLeft, capacity: s.ammoCapacity, type: s.ammoType } : null,
+          isShield: s.shieldRating > 0, active: s.active, stock: s.stock, out: !!item.flags?.["saga-edition"]?.out };
+      })
+    }));
+    // What has been added to the stock design: the emplacement points it takes against those the design leaves spare, and what it cost.
+    const added = systemsOf(vehicle).filter(item => !item.system.stock);
+    const used = added.reduce((sum, item) => sum + (item.system.emplacementPoints ?? 0) * Math.max(1, item.system.quantity), 0);
+    const short = Math.max(0, used - system.emplacement), rule = SAGA.emplacementShort, bySize = SAGA.vehicleCostModifier[system.size] ?? 1;
+    context.emplacement = { used, spare: system.emplacement, short, costModifier: bySize,
+      shortText: short ? game.i18n.format("SAGA.Vehicle.emplacementShort", { short, days: short * rule.days, dc: short * rule.dc, cost: short * rule.cost }) : "",
+      cost: added.reduce((sum, item) => sum + (item.system.costBase ?? 0) * (item.system.costBySize ? bySize : 1) * Math.max(1, item.system.quantity), 0).toLocaleString() };
+    context.notes = { field: system.schema.fields.notes, value: system.notes,
+      enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.notes ?? "", { relativeTo: vehicle }) };
+    context.kindRule = V(`kindRule.${system.kind}`);
+    return context;
+  }
+
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    context.tab = context.tabs?.[partId];
+    return context;
+  }
+
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    // A station's own fields, and the station a weapon is fired from: saved field by field.
+    for ( const input of this.element.querySelectorAll("[data-station-field]") ) {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        editStation(this.actor, input.closest("[data-station-id]").dataset.stationId, { [input.dataset.stationField]: input.value });
+      });
+    }
+    for ( const input of this.element.querySelectorAll("[data-item-field]") ) {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        const value = (input.type === "number") ? Number(input.value) : input.value;
+        this.actor.items.get(input.closest("[data-item-id]").dataset.itemId)?.update({ [`system.${input.dataset.itemField}`]: value });
+      });
+    }
+  }
+
+  /** A character dropped on a station takes that seat. @override */
+  async _onDropActor(event, actor) {
+    // Another craft dropped here joins the fighter group this one leads.
+    if ( isVehicle(actor) ) return (actor === this.actor) ? null : editGroup(this.actor, actor);
+    if ( !this.actor.isOwner ) return;
+    const card = event.target.closest?.("[data-station-id]");
+    const id = card?.dataset.stationId ?? this.actor.system.stations.find(st => !st.actor)?.id;
+    if ( !id ) return ui.notifications.warn(V("noFreeStation"));
+    return seat(this.actor, id, actor);
+  }
+
+  /** Only vehicle systems are fitted to a vehicle. @override */
+  async _onDropItem(event, item) {
+    // A ship's part bought in a shop becomes the system it is.
+    const { partOf, usePart } = await import("../shop.mjs"), part = await partOf(item, "vehicleSystem");
+    if ( part ) { const made = await super._onDropItem(event, part); if ( made ) await usePart(item); return made; }
+    if ( item.type !== "vehicleSystem" ) { ui.notifications.warn(V("onlySystems")); return null; }
+    return super._onDropItem(event, item);
+  }
+
+  #item(target) {
+    return this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+  }
+
+  static #setCondition(event, target) {
+    return this.actor.update({ "system.condition": Number(target.dataset.step) });
+  }
+
+  static #crewAct(event, target) {
+    return crewAct(this.actor, target.closest("[data-station-id]").dataset.stationId, target.dataset.act, { weapon: target.dataset.weapon, item: target.dataset.item });
+  }
+
+  static #shipOrder(event, target) { return shipOrder(this.actor, target.dataset.act, target.dataset.item); }
+
+  static #endEffect(event, target) { return this.actor.effects.get(target.closest("[data-effect-id]").dataset.effectId)?.delete(); }
+
+  static #mendSystem(event, target) { return this.#item(target)?.unsetFlag("saga-edition", "out"); }
+
+  static async #addStation() {
+    const role = await foundry.applications.api.DialogV2.prompt({ window: { title: V("addStation") }, rejectClose: false,
+      content: `<div class="form-group"><label>${V("role")}</label><div class="form-fields"><select name="role">${SAGA.crewRoles.map(key => `<option value="${key}"${key === "gunner" ? " selected" : ""}>${V(`roles.${key}`)}</option>`).join("")}</select></div></div>`,
+      ok: { callback: (ev, button) => button.form.elements.role.value } });
+    return role ? addStation(this.actor, role) : null;
+  }
+
+  static #removeStation(event, target) {
+    return editStation(this.actor, target.closest("[data-station-id]").dataset.stationId, null);
+  }
+
+  static #unseat(event, target) {
+    return seat(this.actor, target.closest("[data-station-id]").dataset.stationId, null);
+  }
+
+  static #openOccupant(event, target) {
+    return fromUuidSync(target.dataset.uuid)?.sheet.render(true);
+  }
+
+  static async #createItem(event, target) {
+    const category = target.dataset.category ?? "other";
+    const [item] = await this.actor.createEmbeddedDocuments("Item", [{ type: "vehicleSystem", img: "icons/svg/item-bag.svg",
+      name: game.i18n.localize(`SAGA.VehicleSystem.new.${category}`), system: { category } }]);
+    return item?.sheet.render(true);
+  }
+
+  static #browseItems() {
+    return browseCompendium(this, "vehicleSystem");
+  }
+
+  static #editItem(event, target) {
+    return this.#item(target)?.sheet.render(true);
+  }
+
+  static #deleteItem(event, target) {
+    return this.#item(target)?.deleteDialog();
+  }
+
+  /** Raise or lower a shield generator by hand, outside of a crew action. */
+  static #toggleShield(event, target) {
+    const item = this.#item(target);
+    const up = !item.system.active;
+    return item.update({ "system.active": up, ...((up && !item.system.shieldCurrent) ? { "system.shieldCurrent": item.system.shieldRating } : {}) });
+  }
+
+  static #removeMember(event, target) {
+    const member = fromUuidSync(target.dataset.uuid);
+    return member ? editGroup(this.actor, member, { remove: true }) : this.actor.update({ "system.group.members": this.actor.system.group.members.filter(uuid => uuid !== target.dataset.uuid) });
+  }
+
+  /** Let go of a tractor beam's hold by hand. */
+  static #releaseHold() {
+    return this.actor.update({ "system.state.heldBy": "" });
+  }
+
+  /** Restock a weapon's payload. */
+  static #reloadWeapon(event, target) {
+    const item = this.#item(target);
+    return item?.update({ "system.ammoLeft": item.system.ammoCapacity });
+  }
+}

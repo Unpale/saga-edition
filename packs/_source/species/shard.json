@@ -1,0 +1,67 @@
+{
+  "_id": "sagaS712da99c9c7",
+  "name": "Shard",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": -2,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [
+      "useComputer"
+    ],
+    "conditionalFeats": [],
+    "languages": "Basic, Binary; communicates only through a computer or vocabulator",
+    "rules": [
+      "repairedOnly",
+      "ionAsCybernetic"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Binary; communicates only through a computer or vocabulator.</p><p>Bonus Trained Skill: Use Computer, regardless of class. Droid Shell: inhabits a droid body; needs maintenance like a droid; immune to poison, radiation, noncorrosive atmospheric hazards and vacuum; heals only through the Repair Droid use of Mechanics and gets no natural healing unless it has Force Repair; counts as cybernetic for ion damage; may install appendages, droid armor, communications, compartment space, sensor systems and translator units at x1 cost. Keeps its Constitution score.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "immune": [
+      "poison",
+      "radiation",
+      "atmosphereNoncorrosive",
+      "vacuum"
+    ],
+    "knows": [
+      "Basic",
+      "Binary",
+      "communicates only through a computer or vocabulator"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 156000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

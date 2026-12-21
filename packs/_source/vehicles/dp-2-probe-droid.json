@@ -1,0 +1,192 @@
+{
+  "_id": "sagaV9a4f140783a",
+  "name": "DP-2 Probe Droid",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "starfighter",
+    "size": "large",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 40,
+      "max": 40,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 3
+    },
+    "maxVelocity": "575 km/h",
+    "space": {
+      "character": 2,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 0,
+    "quality": "normal",
+    "passengers": 0,
+    "cargo": "15 Kilograms",
+    "consumables": "2 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "36,500 credits",
+    "stations": [
+      {
+        "id": "7229585f",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Cover not given (left at the default).</p><p>Claw: range not given.</p><p>Space-Beacon Launcher: range not given.</p><p>Melee: Claw +4 (See Below).</p>"
+  },
+  "prototypeToken": {
+    "name": "DP-2 Probe Droid",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "73754f9925a68c51",
+      "name": "Claw",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "7229585f",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "1d6",
+        "multiplier": 1,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "a26e610972b04ce7",
+      "name": "Blaster Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "7229585f",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "3d12",
+        "multiplier": 1,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "f46f2f0a45c9645c",
+      "name": "Space-Beacon Launcher",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "7229585f",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "",
+        "multiplier": 1,
+        "range": "",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "ammoType": "Space-Beacons",
+        "ammoCapacity": 16,
+        "ammoLeft": 16
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 12900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 12,
+        "flatFooted": 10,
+        "fortitude": 14,
+        "threshold": 19,
+        "hp": 40,
+        "initiative": 6,
+        "perception": 7,
+        "pilot": 6,
+        "mechanics": 7,
+        "useComputer": 7,
+        "grapple": 9,
+        "baseAttack": 0,
+        "weapons": {
+          "Claw": {
+            "attack": 4,
+            "damage": "1d6+4"
+          },
+          "Blaster Cannon": {
+            "attack": 2,
+            "damage": "3d12"
+          },
+          "Space-Beacon Launcher": {
+            "attack": 2,
+            "damage": "-"
+          }
+        }
+      }
+    }
+  }
+}

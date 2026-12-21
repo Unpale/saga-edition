@@ -1,0 +1,87 @@
+{
+  "_id": "sagaF7e908e6cca3",
+  "name": "Dreadful Rage",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Rage species trait, Base attack bonus +1",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 5,
+        "condition": "Dreadful Rage",
+        "group": "",
+        "useSkill": "",
+        "type": "rage",
+        "when": [],
+        "action": "",
+        "state": [
+          "raging"
+        ],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.melee",
+        "value": 5,
+        "condition": "Dreadful Rage",
+        "group": "",
+        "useSkill": "",
+        "type": "rage",
+        "when": [],
+        "action": "",
+        "state": [
+          "raging"
+        ],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While raging, your rage bonus on melee attack and melee damage rolls is +5 instead of +2. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 117000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

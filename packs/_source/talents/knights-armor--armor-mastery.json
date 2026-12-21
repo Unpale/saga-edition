@@ -1,0 +1,40 @@
+{
+  "_id": "sagaTa027a9ef1b1",
+  "name": "Armor Mastery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Knight's Armor",
+    "prerequisites": [],
+    "requirements": "Armor Proficiency with your armor",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "armoredDefense",
+      "improvedArmoredDefense"
+    ],
+    "description": "<p>For Reflex Defense you may use your heroic level plus half your armor bonus (rounded down), or your armor bonus alone, whichever is higher. Counts as Armored Defense and Improved Armored Defense for prerequisites.</p><p><em>Applied automatically.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5539000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

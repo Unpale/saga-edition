@@ -1,0 +1,100 @@
+{
+  "_id": "sagaKf1d98b7e9c0",
+  "name": "Repair",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-repair",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Droid repairing itself",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed.",
+    "success": "A droid regains hit points equal to its character level; an object or vehicle regains 1d8 hit points. Either way all Persistent Conditions on it are removed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Work for at least 1 hour on a damaged or Disabled droid or object (device or vehicle), then make the check. Only one character may repair a given object at a time, though others may Aid Another. When repairing a vehicle you are aboard, the vehicle's Condition Track penalties apply to your check.</p>",
+    "common": true,
+    "effects": [
+      {
+        "label": "Hit points regained",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "@target.level",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "onlyKind": "droid",
+        "clearsPersistent": true
+      },
+      {
+        "label": "Hit points regained (vehicle)",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "1d8",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "onlyKind": "vehicle",
+        "clearsPersistent": true
+      }
+    ],
+    "bringsQuirk": true
+  }
+}

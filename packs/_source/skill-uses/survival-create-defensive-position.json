@@ -1,0 +1,76 @@
+{
+  "_id": "sagaKaff9531b340",
+  "name": "Create Defensive Position",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "survival"
+    ],
+    "key": "survival-create-defensive-position",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "10 minutes",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "While sleeping in the area you and your allies take no penalty on Perception checks to notice targets; all creatures take -5 on Stealth checks made in the area; you and your allies gain a +2 circumstance bonus to Reflex Defense while within it.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When you stop to rest, even in civilized surroundings, spend 10 minutes preparing an area up to 20x20 squares as a defensive position. The effect ends if you and your allies abandon it.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Defensive position",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Ends when you leave the position.",
+        "modifiers": [
+          {
+            "type": "circumstance",
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [],
+            "onlyFor": [],
+            "formula": "",
+            "dice": 0,
+            "extraDamage": "",
+            "kind": "",
+            "skillUse": ""
+          }
+        ],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
+  }
+}

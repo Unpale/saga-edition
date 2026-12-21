@@ -1,0 +1,46 @@
+{
+  "_id": "sagaF3856b0e3fa1",
+  "name": "Trench Warrior",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 1,
+        "condition": "",
+        "type": "circumstance",
+        "when": [
+          "meCovered"
+        ]
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While adjacent to a wall or object that gives you cover from a target's ranged attacks, gain a +1 circumstance bonus on attack rolls against that target.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 424000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

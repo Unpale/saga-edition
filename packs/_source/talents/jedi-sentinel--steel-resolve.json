@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT756f866f10c",
+  "name": "Steel Resolve",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "amountMax": "5",
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "formula": "-@amount"
+          }
+        ]
+      },
+      {
+        "label": "Will Defense",
+        "applies": "self",
+        "duration": "round",
+        "alongside": true,
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "formula": "min(2 * @amount, @bab)",
+            "type": "insight"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you make a melee attack as a standard action, take -1 to -5 on the attack and gain twice that as an insight bonus to Will Defense, no more than your base attack bonus, until your next turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5131000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

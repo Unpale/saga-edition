@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKfcb832c5857",
+  "name": "Hasty Modification",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-hasty-modification",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Swap a Tech Specialist trait on the equipment or droid for another until the end of the encounter; afterwards it loses all Tech Specialist traits.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Swap a Tech Specialist trait on the equipment or droid for another until the end of the encounter; afterwards it loses all Tech Specialist traits.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

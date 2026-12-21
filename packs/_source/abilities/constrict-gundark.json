@@ -1,0 +1,27 @@
+{
+  "_id": "sagaAbf2aff2a2c6",
+  "name": "Constrict (Gundark)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Having grappled a foe it can use Pin and Crush as normal; its Crush deals 2d6+13 damage.</p>",
+    "defense": "",
+    "damage": "2d6+13",
+    "trigger": "It crushes a creature it has grappled (Crush feat).",
+    "keywords": [
+      "Crush"
+    ],
+    "crushDamage": "2d6+13"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gundark"
+      ],
+      "plain": "Constrict",
+      "covers": [
+        "Constrict"
+      ]
+    }
+  }
+}

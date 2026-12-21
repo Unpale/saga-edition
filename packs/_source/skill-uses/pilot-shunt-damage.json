@@ -1,0 +1,43 @@
+{
+  "_id": "sagaKa4469be81ae",
+  "name": "Shunt Damage",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-shunt-damage",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "reflex",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Once per encounter.",
+    "success": "An adjacent allied vehicle takes the damage your vehicle would have taken.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>An adjacent allied vehicle takes the damage your vehicle would have taken.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

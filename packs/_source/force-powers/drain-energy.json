@@ -1,0 +1,63 @@
+{
+  "_id": "sagaPda6a27f9dad",
+  "name": "Drain Energy",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "One powered weapon or object within 6 squares and in line of sight",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 20,
+        "text": "Drain a Small or smaller powered weapon or object; it cannot be used until its energy cells are replaced.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Drain a Medium or smaller powered weapon or object; it cannot be used until its energy cells are replaced.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Drain a Large or smaller powered weapon or object; it cannot be used until its energy cells are replaced.",
+        "damage": ""
+      },
+      {
+        "dc": 35,
+        "text": "Drain a Huge or smaller powered weapon or object; it cannot be used until its energy cells are replaced. If it runs off a power generator, you drain all the generator's power instead.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: the size of object you can drain is one category larger, up to Gargantuan.",
+    "action": "standard",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>You empty the energy cells of a powered weapon or object. It is completely drained and cannot be used until its energy cells are replaced. The check sets the largest size of object you can drain.</p>",
+    "range": 6
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 53000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

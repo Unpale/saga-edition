@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT0491918fa5f",
+  "name": "Siang Lance Mastery",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Kilian Ranger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 1,
+        "condition": "does not stack with Weapon Focus (Rifles)",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "weaponNames": [
+          "Siang Lance"
+        ],
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [
+      "Weapon Focus (Siang Lance)"
+    ],
+    "rules": [],
+    "description": "<p>A siang lance counts as a rifle for you, and you get +1 on attacks with it (does not stack with Weapon Focus (Rifles)). Counts as Weapon Focus (Siang Lance) for prerequisites.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5696000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

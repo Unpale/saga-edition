@@ -1,0 +1,56 @@
+{
+  "_id": "sagaK3151ce83b7d",
+  "name": "Learn News and Rumors",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "gatherInformation"
+    ],
+    "key": "gather-information-learn-news-and-rumors",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1d6 hours",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Major news and popular rumors",
+        "dc": 10
+      },
+      {
+        "label": "Detailed facts or truth of a rumor (50 credits in bribes)",
+        "dc": 20
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Quick Intel: halve the time (trained only, declared before rolling)",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [
+      {
+        "dc": 10,
+        "text": "You learn the major news stories and popular local rumors."
+      },
+      {
+        "dc": 20,
+        "text": "With 50 credits in bribes, you learn the detailed unclassified facts of a news story or whether a rumor is true."
+      }
+    ],
+    "description": "<p>Unearth major news stories and popular local rumors. A higher result, together with 50 credits in bribes, gives the detailed unclassified facts of a story or tells whether a rumor is true. Each check represents 1d6 hours of asking around; a trained character may halve that time by raising the DC by 10, declared before rolling. A successful Haggle can cut the cost.</p>",
+    "common": true
+  }
+}

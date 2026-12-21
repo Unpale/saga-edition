@@ -1,0 +1,22 @@
+{
+  "_id": "sagaBg31bd446615",
+  "name": "Imprisoned",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "acrobatics",
+      "gatherInformation",
+      "stealth"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [],
+    "grantsFeats": [],
+    "description": "<p>Black market goods are obtained in half the usual time (at least 1 day).</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

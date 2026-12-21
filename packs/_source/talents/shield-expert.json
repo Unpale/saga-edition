@@ -1,0 +1,29 @@
+{
+  "_id": "sagaTalShieldExp",
+  "name": "Shield Expert",
+  "type": "talent",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "tree": "Armor Specialist",
+    "prerequisites": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a swift action, an active energy shield you are using regains 10 points of shield rating, up to its maximum.</p><p><em>Uses are tracked on the Talents tab. Energy shields are not modelled.</em></p>",
+    "requirements": "Armor Proficiency (Light)",
+    "limit": "encounter",
+    "modifiers": [],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT4d9da53b033",
+  "name": "Small Target",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blockade Runner",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "smallTarget"
+    ],
+    "description": "<p>Piloting a Colossal or smaller vehicle, capital ship weapons with a -20 penalty against it score a critical on a natural 20 only if the total would hit; otherwise normal damage.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5838000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

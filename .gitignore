@@ -1,0 +1,13 @@
+# Compendium packs as Foundry reads them (LevelDB): made from packs/_source by packs/build.mjs, shipped only in release zips.
+/packs/*/
+!/packs/_source/
+!/packs/_built/
+
+# Release output: tools/release.mjs
+/dist/
+
+# Test helpers copied in while testing in a world
+/zz*
+
+# Authoring workshop: raw wiki data with source-book names and working briefs; kept on this computer only.
+/tools/authoring/

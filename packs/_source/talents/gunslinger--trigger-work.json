@@ -1,0 +1,55 @@
+{
+  "_id": "sagaT0813af58c02",
+  "name": "Trigger Work",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 2,
+        "condition": "",
+        "rider": true,
+        "goesWith": "Rapid Shot"
+      },
+      {
+        "target": "attack.ranged",
+        "value": 3,
+        "condition": "",
+        "rider": true,
+        "goesWith": "Rapid Shot",
+        "ability": "str",
+        "abilityBelow": 13,
+        "unless": [
+          "vehicleWeapon"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>No attack penalty when using the Rapid Shot feat.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1143000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

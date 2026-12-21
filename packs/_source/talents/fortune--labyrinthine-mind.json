@@ -1,0 +1,59 @@
+{
+  "_id": "sagaT497a7e8c544",
+  "name": "Labyrinthine Mind",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Immune to mind-affecting effects until the end of your next turn.",
+        "modifiers": [],
+        "action": "",
+        "immune": [
+          "mindAffecting"
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, become immune to mind-affecting effects until the end of your next turn and end those affecting you. You may keep beneficial ones.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "power"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5787000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

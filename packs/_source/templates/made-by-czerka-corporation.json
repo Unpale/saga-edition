@@ -1,0 +1,36 @@
+{
+  "_id": "sagaTplfb3d52d3f",
+  "_key": "!items!sagaTplfb3d52d3f",
+  "name": "Made by Czerka Corporation",
+  "type": "trait",
+  "img": "icons/svg/cog.svg",
+  "system": {
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Personable: it may use its Intelligence or Wisdom modifier for Persuasion instead of Charisma.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "droid"
+      ],
+      "kind": "droid",
+      "summary": "Personable: it may use its Intelligence or Wisdom modifier for Persuasion instea"
+    },
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "formula": "max(0, max(@abilities.int.mod, @abilities.wis.mod) - @abilities.cha.mod)",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [],
+    "immune": [],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

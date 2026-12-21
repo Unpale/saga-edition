@@ -1,0 +1,888 @@
+/**
+ * Static rules tables for Saga Edition.
+ * Everything here is game-mechanical structure (names of abilities, skills, steps), not book text.
+ */
+export const SAGA = {};
+
+SAGA.abilities = {
+  str: "SAGA.Ability.str",
+  dex: "SAGA.Ability.dex",
+  con: "SAGA.Ability.con",
+  int: "SAGA.Ability.int",
+  wis: "SAGA.Ability.wis",
+  cha: "SAGA.Ability.cha"
+};
+
+/** Skill key -> governing ability. Labels live in lang/en.json under SAGA.Skill.<key>. */
+SAGA.skills = {
+  acrobatics: "dex",
+  climb: "str",
+  deception: "cha",
+  endurance: "con",
+  gatherInformation: "cha",
+  initiative: "dex",
+  jump: "str",
+  knowledgeBureaucracy: "int",
+  knowledgeGalacticLore: "int",
+  knowledgeLifeSciences: "int",
+  knowledgePhysicalSciences: "int",
+  knowledgeSocialSciences: "int",
+  knowledgeTactics: "int",
+  knowledgeTechnology: "int",
+  mechanics: "int",
+  perception: "wis",
+  persuasion: "cha",
+  pilot: "dex",
+  ride: "dex",
+  stealth: "dex",
+  survival: "wis",
+  swim: "str",
+  treatInjury: "wis",
+  useComputer: "int",
+  useTheForce: "cha"
+};
+
+SAGA.trainedBonus = 5;
+SAGA.skillFocusBonus = 5;
+
+/**
+ * The condition track, from normal (step 0) to helpless (step 5).
+ * The penalty applies to attack rolls, defences, ability checks and skill checks.
+ */
+SAGA.conditionTrack = [
+  { penalty: 0, label: "SAGA.Condition.0" },
+  { penalty: -1, label: "SAGA.Condition.1" },
+  { penalty: -2, label: "SAGA.Condition.2" },
+  { penalty: -5, label: "SAGA.Condition.3" },
+  { penalty: -10, label: "SAGA.Condition.4", halfSpeed: true },
+  { penalty: -10, label: "SAGA.Condition.5", helpless: true }
+];
+
+/** Size -> modifier to Reflex Defence, and bonus to damage threshold. */
+SAGA.sizes = {
+  fine: { label: "SAGA.Size.fine", reflex: 10, threshold: 0, stealth: 20 },
+  diminutive: { label: "SAGA.Size.diminutive", reflex: 5, threshold: 0, stealth: 15 },
+  tiny: { label: "SAGA.Size.tiny", reflex: 2, threshold: 0, stealth: 10 },
+  small: { label: "SAGA.Size.small", reflex: 1, threshold: 0, stealth: 5 },
+  medium: { label: "SAGA.Size.medium", reflex: 0, threshold: 0, stealth: 0 },
+  large: { label: "SAGA.Size.large", reflex: -1, threshold: 5, stealth: -5 },
+  huge: { label: "SAGA.Size.huge", reflex: -2, threshold: 10, stealth: -10 },
+  gargantuan: { label: "SAGA.Size.gargantuan", reflex: -5, threshold: 20, stealth: -15 },
+  colossal: { label: "SAGA.Size.colossal", reflex: -10, threshold: 50, stealth: -20 }
+};
+
+/** How hit points for levels after the first are decided: the GM's choice in the game settings. */
+SAGA.hpModes = ["rolled", "average", "maximum"];
+
+/** The current world's choice. Falls back to rolling if settings are not ready yet. */
+export function hpMode() {
+  try { return game.settings.get("saga-edition", "hpMode"); }
+  catch { return "rolled"; }
+}
+
+SAGA.armorTypes = ["light", "medium", "heavy"];
+
+/**
+ * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
+ * The flag is the hook; what it does lives in the code that checks for it.
+ */
+SAGA.rules = ["gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+  "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
+  "armorProficiency", "forceSensitivity", "evasion",
+  // Senses, and having one's concealment count as total.
+  "lowLightVision", "darkvision", "thermalVision", "sonar", "totalConcealment",
+  // More senses (see senses.mjs), and being invisible to the Force, which hides a creature from Force Sight.
+  "sightless", "forceSight", "limitedVision", "scent", "heatSense", "tremorsense", "motionVision", "forceInvisible",
+  // Concealment costs its Perception checks nothing (Sense Surroundings, while it lasts).
+  "perceiveConcealed",
+  // On the map, while it lasts: creatures behind walls are perceived; so are those invisible to the Force.
+  "perceiveThrough", "perceiveForceInvisible", "perceiveForceInvisibleThrough",
+  // Combat: drawing and holstering as a swift action; threatening and attacking unarmed; more attacks of opportunity.
+  "quickDraw", "martialArts", "combatReflexes", "sprint",
+  // Keeping the Dexterity bonus when flat-footed or struck by the unseen; not flanked by anyone; whoever one flanks, or stands by with two
+  // allies, is flat-footed to one; cover that keeps all of an area's damage off; a second wind at any hit points, or more than one in a fight;
+  // the damage threshold from Will Defense when that is the better; difficult ground at no cost; a swift action more in a surprise round.
+  "uncannyDodge", "noFlank", "flankersFlat", "crowdFlat", "areaCover", "secondWindAnytime", "secondWindRepeat", "willThreshold", "surefooted", "surprisingQuick", "rangedDisarm",
+  // Grappling feats: what a grapple won may be turned into.
+  "pin", "crush", "trip", "throw",
+  // Starship Tactics: each time it is taken, 1 + Wisdom modifier starship maneuvers.
+  "starshipTactics",
+  // Implants and surgery: no drawbacks from a brain implant; able to install cybernetics or bio-implants; twice the natural healing.
+  "implantTraining", "cyberneticSurgery", "biotechSurgery", "doubleNaturalHealing",
+  // A droid's processor that lets it use skills untrained.
+  "heuristicProcessor", "restrainingBolt",
+  // Vehicular Combat: proficient with the weapons a pilot fires, and able to dodge a hit with a Pilot check.
+  "vehicularCombat",
+  // Aboard a vehicle. Firing: at one range category closer; with no penalty from a dogfight; proficient as a gunner, or with every
+  // starship weapon; +1 aboard a starship; overcharged shots; a full attack as a standard action; what a hit does beyond its damage.
+  "greatShot", "dogfightGunner", "gunneryTraining", "starshipWeapons", "starshipRaider", "overcharge", "fastAttack", "systemHit", "cripplingHit", "preservingShot", "heavyHitter", "tripleCrit", "tacticalGenius",
+  // Flying: see the talents and feats of these names.
+  "fullThrottle", "juke", "runInterference", "vehicularEvasion", "elusiveDogfighter", "keepItTogether", "masterDefender", "rollOut", "shuntDamage", "closeScrape", "clip", "intentionalCrash", "punchThrough", "smallTarget",
+  "escortPilot", "concentrateFire", "flawlessPilot", "unifiedSquadron", "missilesMiss", "vehicularSurge", "hyperspacePilot", "hyperspaceForce",
+  // The rest of the crew: a better aid, quicker and surer work on power and shields, damage traded for shields, a commander's hand on a capital ship.
+  "adeptAssistant", "quickSystems", "surePower", "shieldSurge", "legendaryCommander", "combinedFire",
+  // Force Point Recovery: at the end of an encounter, one Force Point spent during it comes back.
+  "forcePointRecovery",
+  // A readied action leaves the initiative count alone; a whole side first in the order has a surprise round; the bonus of one's species to one
+  // defense given up for another's; a trained skill given up for another while it is on; the chosen power is neither dark nor light.
+  "keepsCount", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
+  // Movement before and after an attack is one move; an attacker's cover from a creature is one's own as well; Block and Deflect for an ally
+  // beside one, at no Force Point; two creatures grabbed at once; talents for one exotic weapon count for all.
+  "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "exoticAlike",
+  // A weapon for two hands held in one; those next to it cannot withdraw.
+  "oneHandGrip", "stopsWithdrawal",
+  // Skill challenges: see challenge.mjs.
+  "challengeLead", "challengeLearn", "challengeLuck", "challengeBoon", "challengeSafe", "challengeRecover", "challengeRetry",
+  // Implants put in with half the risk; improvised things thrown with
+  // proficiency; withdrawing at full speed from one it dodges.
+  "gentleImplants", "improvisedProficient", "slipsAway",
+  // Aboard a craft: its damage put off to the end of the round; an answer to a wingman being hit, and to a craft that leaves its side.
+  "openMind", "noBolt", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "quickTrigger"];
+
+/** Skill challenges: successes for each complexity, the failures that end one, and the DCs by challenge level. */
+SAGA.challenge = { successes: [5, 8, 11], failures: 3, difficulties: ["easy", "medium", "moderate", "hard", "heroic"],
+  dcs: [[1, 13, 18, 23, 26, 31], [2, 14, 19, 24, 27, 32], [4, 16, 21, 26, 29, 34], [6, 17, 22, 27, 30, 35], [8, 18, 23, 28, 32, 37], [10, 19, 24, 29, 33, 38], [12, 21, 26, 31, 35, 40], [14, 22, 27, 32, 36, 41],
+    [15, 22, 27, 32, 37, 42], [16, 23, 28, 33, 38, 43], [18, 24, 29, 34, 39, 44], [20, 26, 31, 36, 41, 46]].map(([from, ...dc]) => ({ from, dc })) };
+
+/** Senses a creature can have. A concealing area lists the ones that see through it. */
+SAGA.senses = ["lowLightVision", "darkvision", "thermalVision", "sonar"];
+/** Every sense a creature can have: see senses.mjs for what each does. */
+SAGA.creatureSenses = ["lowLightVision", "darkvision", "sightless", "forceSight", "limitedVision", "scent", "heatSense", "tremorsense", "motionVision", "thermalVision", "sonar"];
+/** How far the senses that have a reach usually go, in squares. A creature's own entry may say otherwise. */
+SAGA.senseRanges = { scent: 10, heatSense: 15, tremorsense: 100, limitedVision: 12 };
+/** Motion Vision: the attack penalty against a target that has not moved in the last round. */
+// The Reflex Defense an attack made only to help is set against.
+SAGA.aidDefense = 10;
+SAGA.motionVisionPenalty = -5;
+/**
+ * Kinds of concealment, and the senses that usually see through each. A region's own list replaces
+ * its kind's. Darkness and poor light also come from the scene's lighting.
+ */
+SAGA.concealmentKinds = {
+  fog: { ignoredBy: [] }, smoke: { ignoredBy: [] }, foliage: { ignoredBy: [] }, tallGrass: { ignoredBy: [] },
+  poorLight: { ignoredBy: ["lowLightVision", "darkvision", "sightless", "forceSight"] }, darkness: { ignoredBy: ["darkvision", "sightless", "forceSight"] }, other: { ignoredBy: [] }
+};
+/** The attack penalty against a target with concealment, and with total concealment. */
+SAGA.concealment = { concealment: -2, total: -5 };
+/** The penalty on a Perception check to notice a target with concealment, and with total concealment. */
+SAGA.concealmentNotice = { concealment: -5, total: -10 };
+
+/** What a modifier can be, beyond a plain bonus or note: options offered when a check is rolled. */
+/** What a creature larger than Medium adds to its defense against a power that says so. */
+SAGA.powerSizeBonus = { large: 5, huge: 10, gargantuan: 20, colossal: 50 };
+/**
+ * What a craft's Tactical Fire or Battlefield Effect does to whoever it reaches, besides its modifiers:
+ *   destroysAtZero   reduced to 0 hit points, it is destroyed
+ *   noDogfight       nobody draws it into a dogfight as it moves by
+ *   halfShield, halfReduction   its Shield Rating, its damage reduction, is halved
+ *   critMore         a critical hit on it multiplies the damage once more
+ *   extraStep        a hit that meets its damage threshold moves it one step more down the condition track
+ *   drawsFire        attacks on it are made on the craft with the tactic instead
+ *   stopsEntry       entering, its pilot beats the DC or it stops; shootsEntry: or it is hit for the damage given; halts: it simply stops
+ *   bonusHpOnHit     its hits with weapon systems give it bonus hit points ("amount"), once a turn
+ *   missileSteady    its missiles come round again at no penalty
+ *   quickPower       regulating power takes its engineer one swift action
+ *   biggerDice       its weapons' damage dice are a size larger
+ *   noMorale         it has no morale or insight bonuses
+ *   ignoresReduction its attacks ignore the damage reduction of vehicles
+ */
+SAGA.auraDoes = ["destroysAtZero", "noDogfight", "halfShield", "halfReduction", "critMore", "extraStep", "drawsFire", "stopsEntry", "shootsEntry", "halts", "bonusHpOnHit", "missileSteady", "quickPower", "biggerDice", "noMorale", "ignoresReduction"];
+/** How a creature stands toward the party, from worst to best. */
+SAGA.attitudes = ["hostile", "unfriendly", "indifferent", "friendly", "helpful"];
+SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "widen", "forceDie", "forceStep", "forceReroll", "forceInstead", "dieUp", "asTwenty", "fixed", "quicker",
+  // On damage: one die of the roll rolled again (chosen, or the lowest), the new result standing.
+  "rerollDie", "rerollLowest"];
+/** What sets an effect off by itself: see triggers.mjs. */
+// (useSuccess, useFailure: a skill use. power…: a Force power of its owner's; powered: one aimed at its owner. resisted: an attack or a
+// check that failed against a defense of its owner's. ally…: one on its side, near enough.)
+SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "powerHit", "powerDamage", "powerDrop", "powered", "resisted", "hurtDrop", "allyHurt", "allyThreshold", "allyDrop", "foeDrop", "turnStart", "turnEnd", "foeTurnStart", "foeWithdraws", "foeProvokesAlly", "pushed", "initiative", "attack", "landed", "hit", "miss", "crit", "natural20", "damage", "threshold", "drop", "destroyed", "attacked", "fumbled", "missed", "hurt", "hurtThreshold", "secondWind",
+  // Near its owner: an enemy moves; an ally or an enemy makes a check (an ally fails one); an enemy's check set against the owner's fails;
+  // an ally is attacked, misses, damages an enemy, is pushed. Aboard: the vehicle is attacked, critically hit, damaged. Riding: the mount is attacked.
+  "foeMoves", "allyCheck", "allyFails", "foeCheck", "foiled", "allyAttacked", "allyMiss", "allyDealt", "allyPushed",
+  "vehicleAttacked", "vehicleCrit", "vehicleHurt", "vehicleThreshold", "mountAttacked", "hurtCrit",
+  // The owner is moved down the condition track by something other than damage; a hit of the owner's was negated.
+  "conditionStep", "negated"];
+SAGA.effectGrants = ["", "attack", "meleeAttack", "rangedAttack", "move", "power", "use", "askAid", "groupCheck", "mountAttack", "thrownAttack", "secondWind"];
+SAGA.effectRegains = ["", "power", "allPowers", "forcePoint", "lastingPoint", "secondWind"];
+/** How freely a piece of gear can be bought and owned. Any of these may apply together ("restricted, rare"). */
+SAGA.availabilities = ["licensed", "restricted", "military", "illegal", "rare"];
+/** Shops: the DC to haggle by how the vendor feels (none: they will not), what a won haggle leaves of a price, and for
+ *  each licence its fee (a share of the list price) and what the black market multiplies the price by. */
+SAGA.shop = {
+  haggleDc: { unfriendly: 30, indifferent: 25, friendly: 20, helpful: 15 },
+  haggled: 0.5,
+  licences: { licensed: { fee: 0.05, black: 2 }, restricted: { fee: 0.1, black: 3 }, military: { fee: 0.2, black: 4 }, illegal: { fee: 0.5, black: 5 } }
+};
+/** The types of damage. Damage reduction can be bypassed by some of them. */
+// ("force" is what a Force power's damage is: nothing deals it but a power.)
+SAGA.damageTypes = ["energy", "bludgeoning", "piercing", "slashing", "fire", "sonic", "ion", "stun", "acid", "cold", "electricity", "force"];
+/** Where a piece of gear is: in hand, worn, carried on the body, stowed in a container, or dropped. */
+SAGA.carryModes = ["held", "worn", "carried", "stowed", "dropped"];
+/** What armor made for a wearer of another size costs and weighs, against the listed figures. */
+SAGA.armorFit = { small: 0.5, medium: 1, large: 2 };
+/** How many times its speed a creature covers when running, and in heavy armor. */
+SAGA.runMultiplier = { normal: 4, heavy: 3 };
+
+/**
+ * Carrying. A heavy load starts at the square of heavyHalf x Strength; a creature lifts lift x Strength
+ * squared and strains to lift strain x Strength squared, all times its size's multiplier.
+ * A heavy load: skillPenalty on the skills named, speed x speed (rounded down), and running as in heavy armor.
+ * Overloaded (more than it can lift): no Dexterity bonus to Reflex Defense and overloadedSpeed squares a round.
+ */
+SAGA.carry = {
+  heavyHalf: 0.5, lift: 0.5, strain: 1,
+  skills: ["acrobatics", "climb", "endurance", "initiative", "jump", "stealth", "swim"], skillPenalty: -10,
+  speed: 0.75, overloadedSpeed: 1,
+  size: { fine: 0.01, diminutive: 0.25, tiny: 0.5, small: 0.75, medium: 1, large: 2, huge: 5, gargantuan: 10, colossal: 20 }
+};
+/** The Reflex Defense penalty for an energy shield switched on without proficiency in its type. */
+SAGA.shieldUnskilled = -5;
+/** How far a creature reaches in melee unless its species says otherwise, in squares. */
+SAGA.defaultReach = 1;
+/** How many hands a creature has unless its species says otherwise. */
+SAGA.defaultHands = 2;
+/** The attack penalty for firing in one hand a weapon made for two. */
+SAGA.oneHandPenalty = -5;
+/** The kinds of action something can take to use. Each has an icon in icons/actions. */
+SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"];
+/**
+ * Circumstances of an attack a modifier can be tied to. It then counts only when all of its
+ * circumstances hold, and counts by itself, with no tick box (unless it is marked as needing the
+ * player's say-so).
+ *
+ * How the attack is made:
+ *   aim, autofire, stun, area (an area attack), thrown, twoWeapons (attacking with two weapons or with
+ *   both ends of a double weapon)
+ * Where the target is:
+ *   pointBlank, beyondPointBlank (ranged attacks), adjacent, cover (the target has cover that counts)
+ * What kind of attack it is (the player says, in the attack dialog):
+ *   charge, fullAttack (one attack of a full attack), opportunity (an attack of opportunity)
+ * The target:
+ *   flanking (the attacker flanks it with an ally), targetFlatFooted (flat-footed or denied its Dexterity
+ *   bonus), targetProne, targetHelpless, targetDroid, targetForce (it has Force Sensitivity),
+ *   targetNotActed (it has not yet had a turn in this combat), targetUnaware (it does not know the
+ *   attacker is there)
+ * Allies (creatures on the attacker's side that can act):
+ *   allyAdjacent (one is next to the attacker), allyNearTarget (one is next to the target)
+ * Aboard a vehicle (see craftWhen in fleet.mjs):
+ *   vehicleWeapon, missile (a guided one), asPilot, asGunner, inDogfight, allOut, attackRun, flyingDefensively, craftMoving,
+ *   aboardStarship, capitalCraft and smallCraft (Colossal (Frigate) or larger; Colossal or smaller), targetCapital, targetSmallCraft
+ *   (Gargantuan or smaller), besideFighter (a friendly starfighter or airspeeder), besideAlly (a friendly craft, capital ships
+ *   aside), besideSamePattern (one flying the same attack pattern), sharingSpace (with a larger craft)
+ * The weapon in use:
+ *   melee, ranged, unarmed, lightsaber, exotic, light, oneHanded, twoHanded (held in two hands),
+ *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
+ */
+SAGA.modifierWhen = ["natural1", "damagedByMe", "notProficient", "selfBuilt", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
+  "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
+  "allyAdjacent", "allyNearTarget", "followerArmed", "noAllyCloser", "shortOrCloser",
+  "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
+  "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
+  "thrownWeapon", "improvised",
+  // Haggling at a vendor's, and over goods that need no more than a licence.
+  "atVendor", "openGoods",
+  // A Force Point was spent on the roll; the creature a check is made on: no cleverer than a beast; the skill is not trained.
+  "forceSpent", "targetAnimal", "untrainedSkill", "onSelf", "meCovered", "asClub", "stockExtended", "aidAlly", "hinder", "beatBy5",
+  "vehicleWeapon", "missile", "asPilot", "asGunner", "inDogfight", "allOut", "attackRun", "flyingDefensively", "craftMoving", "aboardStarship", "capitalCraft", "smallCraft", "targetCapital", "targetSmallCraft", "besideFighter", "besideAlly", "besideSamePattern", "sharingSpace",
+  "melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
+  "energy", "bludgeoning", "piercing", "slashing"];
+/** Those of them the player settles in the attack dialog, so they are not known when it opens. */
+SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "stun", "area", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm", "flanking", "targetFlatFooted", "targetProne", "targetUnaware", "noAllyCloser", "targetConcealed", "targetTotalConcealment", "targetNotMoved"];
+/**
+ * Circumstances that describe the attack itself. A defender's modifiers tied to these count against
+ * such an attack ("+2 Reflex Defense against attacks of opportunity").
+ */
+SAGA.attackKeys = ["melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
+  "energy", "bludgeoning", "piercing", "slashing", "aim", "autofire", "stun", "area", "thrown", "thrownWeapon", "improvised", "twoWeapons",
+  "charge", "fullAttack", "opportunity", "grapple", "disarm", "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "flanking", "cover", "intoMelee"];
+/**
+ * Kinds of effect a defense can be better or worse against. A defense modifier that lists some counts
+ * only against a check or attack of one of those kinds.
+ */
+SAGA.effectKinds = ["useTheForce", "forcePower", "darkUser", "darkSidePower", "lightSidePower", "deception", "persuasion", "mindAffecting", "fear",
+  "poison", "disease", "radiation", "cold", "heat", "hazard", "stun", "reprogram",
+  "atmosphere", "inhaled", "contact", "ingested", "acid", "vacuum", "senseForce", "senseSurroundings", "telepathy", "pheromone"];
+/**
+ * The immunities a creature can have, and the kinds of effect each turns away: all of "all", one of "any"
+ * where that is given, none of "not". A check set against a defense is also of the kind "<defense>Defense".
+ * See module/immunity.mjs.
+ */
+SAGA.immunities = {
+  fear: { all: ["fear"] },
+  telekinetic: { all: ["forcePower", "telekinetic"] },
+  prone: { all: ["prone"] },
+  mindAffecting: { all: ["mindAffecting"] },
+  mindAffectingPower: { all: ["forcePower", "mindAffecting"] },
+  forceWill: { any: ["useTheForce", "forcePower"], all: ["willDefense"] },
+  senseForce: { all: ["senseForce"] },
+  senseSurroundings: { all: ["senseSurroundings"] },
+  telepathy: { all: ["telepathy"] },
+  poison: { all: ["poison"] },
+  inhaledPoison: { all: ["poison", "inhaled"] },
+  disease: { all: ["disease"] },
+  catchingDisease: { all: ["disease"], any: ["inhaled", "contact"] },
+  radiation: { all: ["radiation"] },
+  atmosphere: { all: ["atmosphere"] },
+  atmosphereNoncorrosive: { all: ["atmosphere"], not: ["acid"] },
+  inhaled: { all: ["inhaled"] },
+  vacuum: { all: ["vacuum"] },
+  cold: { all: ["cold"] },
+  heat: { all: ["heat"] },
+  stun: { all: ["stun"] }
+};
+/** What a droid, not being alive, is immune to. */
+SAGA.droidImmunities = ["poison", "disease", "radiation", "atmosphereNoncorrosive", "vacuum", "mindAffecting", "fear", "stun"];
+/** The defense a skill is usually set against when it is used on a creature. */
+SAGA.skillVersus = { useTheForce: "will", deception: "will", persuasion: "will" };
+/** Statuses the game needs that Foundry does not bring. States and circumstances look for them. */
+SAGA.statuses = [
+  { id: "flatFooted", img: "icons/svg/daze.svg" }, { id: "grabbed", img: "icons/svg/net.svg" }, { id: "grappled", img: "icons/svg/net.svg" },
+  { id: "raging", img: "icons/svg/terror.svg" }, { id: "concealed", img: "icons/svg/mystery-man.svg" }, { id: "totalConcealment", img: "icons/svg/invisible.svg" },
+  { id: "squeezing", img: "icons/svg/thrust.svg" }, { id: "immobilized", img: "icons/svg/padlock.svg" },
+  // Bound, asleep, or otherwise at an attacker's mercy. A creature at the bottom of the condition track is helpless too.
+  { id: "helpless", img: "icons/svg/paralysis.svg" },
+  // Held fast in a grapple: it cannot move or act, and has no Dexterity bonus to Reflex Defense.
+  { id: "pinned", img: "icons/svg/padlock.svg" },
+  // A droid that is shut down takes no actions and is helpless.
+  { id: "shutDown", img: "icons/svg/sleep.svg" }
+];
+
+/**
+ * What a reaction answers, for an item whose use is itself the answer (a Force power, a skill use, a talent used by hand).
+ * Done to its owner: an attack of a kind, one that hit, an area attack, a power or check against a defense of theirs,
+ * damage, a hit on the vehicle they are aboard. Done near them: the same to an ally, an ally's melee hit on somebody
+ * next to the owner, an enemy brought down. More: an attack on its owner that missed; its owner brought to 0 hit points; an attack on its
+ * owner's mount, on its owner while riding, damage while riding, the mount brought down; aboard a vehicle: damage to it, an attack on it that
+ * missed, an attack by the craft it is dogfighting, that craft failing to get a shot or breaking away, the vehicle's own hit that went past the
+ * other's threshold, or destroyed it; an enemy ending its move near (within "answersWithin" squares, 1 if none); its owner's turn ending;
+ * an enemy's Stealth or Deception check; a ship jumping to hyperspace nearby.
+ */
+SAGA.answers = ["attacked", "melee", "ranged", "area", "hit", "power", "hurt", "vehicle", "allyAttacked", "allyRanged", "allyHurt", "allyDrop", "allyHits", "foeDrop",
+  "missed", "down", "mount", "riding", "ridingHurt", "mountDown", "vehicleHurt", "vehicleMissed", "dogfightAttacked", "dogfightFoeFailed", "dogfightFoeLeaves",
+  "vehicleHit", "vehicleDestroys", "foeNear", "turnEnd", "foeStealth", "foeDeceives", "jump"];
+
+/** Conditions under which a creature takes no actions: its actions are shown as blocked. */
+SAGA.noActions = ["dead", "unconscious", "shutDown", "pinned", "helpless", "paralysis", "sleep"];
+
+/** Ability modifiers of a droid's degree. */
+SAGA.droidDegrees = {
+  1: { int: 2, wis: 2, str: -2 }, 2: { int: 2, cha: -2 }, 3: { wis: 2, cha: 2, str: -2 },
+  4: { dex: 2, int: -2, cha: -2 }, 5: { str: 4, int: -4, cha: -4 }
+};
+/**
+ * What a droid's size gives it beyond what size gives any creature: ability modifiers, extra hit points,
+ * its cost factor (the multiplier on the cost of its body and of many systems), and how much it carries
+ * against a Medium creature.
+ */
+SAGA.droidSizes = {
+  fine: { abilities: { str: -8, dex: 8 }, hp: 0, cost: 20, carry: 0.01 },
+  diminutive: { abilities: { str: -6, dex: 6 }, hp: 0, cost: 10, carry: 0.25 },
+  tiny: { abilities: { str: -4, dex: 4 }, hp: 0, cost: 5, carry: 0.5 },
+  small: { abilities: { str: -2, dex: 2 }, hp: 0, cost: 2, carry: 0.75 },
+  medium: { abilities: {}, hp: 0, cost: 1, carry: 1 },
+  large: { abilities: { str: 8, dex: -2 }, hp: 10, cost: 2, carry: 2 },
+  huge: { abilities: { str: 16, dex: -4 }, hp: 20, cost: 5, carry: 5 },
+  gargantuan: { abilities: { str: 24, dex: -4 }, hp: 50, cost: 10, carry: 10 },
+  colossal: { abilities: { str: 32, dex: -4 }, hp: 100, cost: 20, carry: 20 }
+};
+/** Skills a droid may use untrained without a heuristic processor. */
+SAGA.droidUntrained = ["acrobatics", "climb", "jump", "perception"];
+/** Kinds of effect a droid, not being alive, is immune to. */
+SAGA.droidImmune = ["poison", "disease", "radiation", "mindAffecting", "fear", "stun"];
+/** Repairing a droid: the Mechanics DC, and what a droid takes on the check when repairing itself. */
+SAGA.droidRepair = { dc: 20, self: -5 };
+/** Languages offered when one is typed in: the common ones. Any other may be typed. */
+SAGA.commonLanguages = ["Basic", "Binary", "Bocce", "Bothese", "Cerean", "Dosh", "Durese", "Ewokese", "Gamorrean", "Gunganese", "High Galactic", "Huttese", "Ithorese", "Jawa Trade Language",
+  "Kel Dor", "Mon Calamarian", "Quarrenese", "Rodese", "Ryl", "Shyriiwook", "Sullustese", "Zabrak", "Arkanian", "Snivvian", "Old Corellian", "Socorran", "Sy Bisti"];
+/** Grabbing and grappling: the size modifier of a grapple check, the penalty on a grab, and an unarmed strike's damage by size. */
+SAGA.grappleSize = { fine: -20, diminutive: -15, tiny: -10, small: -5, medium: 0, large: 5, huge: 10, gargantuan: 15, colossal: 20 };
+SAGA.grabPenalty = -5;
+SAGA.unarmedDamage = { small: "1d3", medium: "1d4", large: "1d6" };
+/** The dice an unarmed strike's damage climbs, a step at a time (modifiers aimed at "unarmed.step"). */
+SAGA.unarmedSteps = ["1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "1d12"];
+/** Ways of moving besides walking. */
+SAGA.speedModes = ["fly", "swim", "climb", "burrow"];
+// Fitting or replacing a droid's system: the checks it takes, by the kind of system; and the uses that roll them.
+SAGA.droidFit = {
+  locomotion: [{ skill: "mechanics", dc: 25 }], processor: [{ skill: "useComputer", dc: 20 }, { skill: "mechanics", dc: 20 }],
+  appendage: [{ skill: "mechanics", dc: 20 }], accessory: [{ skill: "mechanics", dc: 15 }]
+};
+SAGA.droidUses = { mechanics: "mechanics-modify-droid", useComputer: "usecomputer-install-droid-processor", maintenance: "endurance-droid-maintenance" };
+/** The kinds of appendage, and the unarmed damage of each on a droid of each size ("-": it cannot strike). */
+SAGA.appendages = ["probe", "instrument", "tool", "claw", "hand"];
+SAGA.appendageDamage = {
+  fine: { probe: "-", instrument: "-", tool: "-", claw: "-", hand: "-" },
+  diminutive: { probe: "-", instrument: "-", tool: "-", claw: "1", hand: "-" },
+  tiny: { probe: "-", instrument: "-", tool: "1", claw: "1d2", hand: "1" },
+  small: { probe: "-", instrument: "1", tool: "1d2", claw: "1d3", hand: "1d2" },
+  medium: { probe: "1", instrument: "1d2", tool: "1d3", claw: "1d4", hand: "1d3" },
+  large: { probe: "1d2", instrument: "1d3", tool: "1d4", claw: "1d6", hand: "1d4" },
+  huge: { probe: "1d3", instrument: "1d4", tool: "1d6", claw: "1d8", hand: "1d6" },
+  gargantuan: { probe: "1d4", instrument: "1d6", tool: "1d8", claw: "2d6", hand: "1d8" },
+  colossal: { probe: "1d6", instrument: "1d8", tool: "2d6", claw: "2d8", hand: "2d6" }
+};
+
+/** Shots an autofire attack uses. */
+SAGA.autofireShots = 10;
+
+/**
+ * A retractable stock. Folding or extending it takes "action". Folded, the weapon counts as the first
+ * group for proficiency and range, can make attacks of opportunity and cannot be braced; extended, as
+ * the second, and it is clumsy in one hand.
+ */
+SAGA.stock = { action: "move", folded: { group: "Pistols", range: "pistol" }, extended: { group: "Rifles", range: "rifle" } };
+
+/** Skills of movement: an immobilized creature cannot make checks with them. */
+SAGA.movementSkills = ["acrobatics", "climb", "jump", "swim"];
+
+/** The attack penalty for autofire from a braced autofire-only weapon, in place of the usual one. */
+SAGA.bracedPenalty = -2;
+
+/** Optional rule, maiming: the attack penalty for trying to cripple and not kill. The damage is halved. */
+SAGA.maimPenalty = -5;
+
+/**
+ * What it takes to change where a thing is. "quickDraw" is what drawing or holstering a weapon takes
+ * for a character with the quickDraw rule.
+ */
+SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "move", pickUp: "move", handle: "move", drop: "swift", quickDraw: "swift" };
+
+/**
+ * Rules of combat that are bonuses and penalties like any other: they are read by the same engine as a
+ * talent's modifiers, so they stack, are named on the card, and can be offset the same way.
+ *   Flanking                 +2 on melee attacks.
+ *   A prone target           +5 on melee attacks against it, -5 on ranged attacks.
+ *   A helpless target        +5 on melee attacks, as against a prone one (the two do not add up).
+ *   Prone yourself           -5 on melee attacks.
+ *   Shooting into a melee    -5 on a ranged attack at a target next to an ally. What removes it
+ *                            (Precise Shot) is a bonus of the "into melee" type, which only ever offsets it.
+ */
+SAGA.coreRules = [
+  { name: "SAGA.Core.flanking", modifiers: [{ target: "attack.melee", value: 2, type: "flanking", when: ["flanking"] }] },
+  { name: "SAGA.Core.proneTarget", modifiers: [{ target: "attack.melee", value: 5, type: "position", when: ["targetProne"] }, { target: "attack.ranged", value: -5, when: ["targetProne"] }] },
+  { name: "SAGA.Core.helplessTarget", modifiers: [{ target: "attack.melee", value: 5, type: "position", when: ["targetHelpless"] }] },
+  { name: "SAGA.Core.prone", modifiers: [{ target: "attack.melee", value: -5, state: ["prone"] }] },
+  { name: "SAGA.Core.intoMelee", modifiers: [{ target: "attack.ranged", value: -5, type: "into melee", when: ["intoMelee"] }] }
+];
+/** A charge: the bonus on the attack, and what it costs the charger's Reflex Defense until their next turn. */
+SAGA.charge = { attack: 2, reflex: -2 };
+/** Fighting defensively: the dodge bonus to Reflex Defense, what it is for someone trained in Acrobatics, and the penalty on attacks; and with no attacks made at all. */
+SAGA.fightDefensively = { attacks: { reflex: 2, trained: 5, attack: -5 }, noAttacks: { reflex: 5, trained: 10, attack: 0 } };
+
+/**
+ * States of the character a modifier can be tied to. While all of its states hold, the modifier is in
+ * force (added to the sheet if it is a plain bonus); otherwise it is as if the character did not have it.
+ *   armorNone, armorLight, armorMedium, armorHeavy   the suit worn
+ *   armorAny, armorLightOrNone                        some suit; light armor or none
+ *   shieldUp                                          an energy shield switched on
+ *   holdingLightsaber, holdingMelee, holdingRanged    a weapon of that kind in hand
+ *   holdingTwoWeapons                                 two weapons in hand
+ *   handFree                                          at least one hand holding nothing
+ */
+/**
+ * Gravity, set on a scene. "penalties" are waived for a creature with the rule gravityAdapted; "others" are not. Speed and carrying
+ * capacity are multiplied; in zero gravity a creature flies at its speed.
+ */
+SAGA.gravity = {
+  low: { penalties: [{ target: "attack.all", value: -2 }], others: ["climb", "jump", "swim"].map(k => ({ target: `skill.${k}`, value: 2, type: "circumstance" })), speed: 1.25, carry: 2, lift: 2, die: "d4" },
+  high: { penalties: [{ target: "attack.all", value: -2 }], others: ["climb", "jump", "swim"].map(k => ({ target: `skill.${k}`, value: -2 })), speed: 0.75, carry: 0.5, lift: -2, die: "d8" },
+  zero: { penalties: [{ target: "attack.all", value: -5 }, { target: "skill.all", value: -5 }], others: [], note: "SAGA.Gravity.exposure", speed: 1, carry: 10, lift: 10, fly: true }
+};
+
+SAGA.wielderStates = ["fightingDefensively", "armorNone", "armorLight", "armorMedium", "armorHeavy", "armorAny", "armorLightOrNone", "shieldUp",
+  "holdingLightsaber", "holdingTwoLightsabers", "holdingLightLightsaber", "holdingMelee", "holdingRanged", "holdingTwoWeapons", "handFree",
+  // From the character's statuses and condition: raging, grabbed or grappled, prone, has concealment, down the condition track.
+  "raging", "grappling", "prone", "concealed", "conditionDown", "flatFooted", "notFlatFooted",
+  // Next to a wall or a barrier on the map.
+  "besideWall",
+  // Carrying a heavy load (or more), or not.
+  "heavyLoad", "notHeavyLoad"];
+
+/**
+ * Two bonus types that are not bonuses at all but work against a penalty, and can never do more than cancel it:
+ *   "dual weapon"   offsets the penalty for attacking with two weapons (the best one counts)
+ *   "multiattack"   a penalty for making extra attacks in a full attack when negative, and what reduces
+ *                   such penalties (the two-weapon one included) when positive (these add up)
+ */
+SAGA.offsetTypes = ["dual weapon", "multiattack", "into melee"];
+
+/** The attack penalty for attacking with two weapons, or with both ends of a double weapon. */
+SAGA.twoWeaponPenalty = -10;
+
+/** The areas a weapon can attack, besides a single target. Autofire is a setting of its own. */
+SAGA.areaKinds = ["", "burst", "splash", "cone"];
+
+/**
+ * How far each kind of ranged weapon reaches, in squares: the far end of point-blank, short, medium and
+ * long range. A weapon may also carry numbers of its own.
+ */
+SAGA.weaponRanges = {
+  pistol: [20, 40, 60, 80],
+  rifle: [30, 60, 150, 300],
+  heavy: [50, 100, 250, 500],
+  simple: [20, 40, 60, 80],
+  thrown: [6, 8, 10, 12]
+};
+/** The range bands, nearest first, and the attack penalty of each. */
+SAGA.rangeBands = ["pointBlank", "short", "medium", "long"];
+SAGA.rangePenalties = { pointBlank: 0, short: -2, medium: -5, long: -10 };
+/** How a weapon's accuracy changes that: an accurate one takes no penalty at short range, an inaccurate one cannot reach long range. */
+SAGA.accuracies = ["", "accurate", "inaccurate"];
+/** Whether a weapon can be set to stun. */
+SAGA.stunSettings = ["", "setting", "only"];
+/** The furthest a stun setting reaches unless the weapon says otherwise, in squares. */
+SAGA.stunRange = 6;
+/** What a wall can be for cover, besides an ordinary wall. */
+SAGA.wallCover = ["", "low", "improved"];
+/** Which result stands after a reroll or a roll of two dice. */
+/** Weapon groups by what the weapons in them are, in lower case: read from the weapons there are once the world is up (module/registry.mjs). */
+SAGA.groupsOf = { exotic: new Set(), lightsaber: new Set() };
+SAGA.keepChoices = ["second", "better", "either"];
+/** How often a modifier's option may be used. "item" shares the uses counted on the item itself. */
+SAGA.usePeriods = ["", "item", "encounter", "day", "round", "turn"];
+/** Named bonus types. Two bonuses of the same type do not add up. */
+SAGA.bonusTypes = ["competence", "insight", "morale", "force", "equipment", "deflection", "dodge", "circumstance", "rage",
+  "species", "luck", "enhancement", "cover"];
+/** Targets whose words go by another key: Foundry reads a dotted key as a group, and a group cannot also be words. */
+SAGA.targetWords = { grapple: "grappleAll", "dr.more": "drMore", "threshold.half": "thresholdHalf", "threshold.killTimes": "thresholdKillTimes" };
+/** Numbers and rolls a modifier can apply to, besides one per skill, defense and ability. */
+SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.melee", "attack.ranged", "damage.all", "damage.melee",
+  "damage.ranged", "skill.all", "skill.@chosen", "speed", "reach", "armor.maxDex", "run.times",
+  // What a penalty for lacking proficiency is lessened by (weapons), and how many steps lighter armor's check penalty is taken as.
+  "nonProficient.less", "armorCheck.step",
+  // How many more creatures may carry a mark of the item named in onlyFor; how many rounds an effect named in onlyFor goes on once ended by hand.
+  "mark.more", "effect.lingers",
+  // Damage: the target's threshold counts as half; this hit may be added to an ally's earlier one on the same creature.
+  "threshold.half", "damage.joins",
+  // In an area: a miss deals nothing (against the damage types in against).
+  "area.missNone",
+  // A bonus of a type ("type": morale, insight) received is so much higher; one this creature gives (its effects) is so much higher.
+  "bonus.more", "bonus.gives",
+  // Only whether a hit kills: the threshold counts so many times over.
+  "threshold.killTimes", "threshold", "hp", "dr", "hands", "secondWind", "languages", "grapple", "forcePoints", "forcePointsDaily", "forcePowers", "critRange", "critMargin", "damageTaken", "concealment", "speedStarship", "shieldRating", "vehicleReflex",
+  // On one attacked, for whoever attacks it: see fleet.mjs.
+  "against.attack", "against.damage", "against.critRange",
+  // The DC to haggle in a shop.
+  "haggle.dc",
+  // How much of a target's damage reduction and damage threshold an attack's damage ignores.
+  "ignore.dr", "ignore.threshold",
+  // What an attack leaves out of its target's defense: steps of cover, the cover creatures give, the armor worn, dodge and
+  // deflection bonuses; and what is added for one denied its Dexterity bonus.
+  "ignore.cover", "ignore.softCover", "ignore.armor", "ignore.dodge", "ignore.dex", "defense.denied",
+  // What a weapon is in these hands: see traits.mjs.
+  "weapon.accurate", "weapon.steady", "weapon.closer", "weapon.pointBlank", "weapon.bands", "weapon.asPistol", "weapon.autofire", "weapon.brace", "weapon.opportunity", "weapon.dieStep", "weapon.light", "weapon.canAutofire", "weapon.double", "weapon.clubEnd", "weapon.throwRange",
+  // A critical hit: so many more times the damage, and a wider threat range (added to whatever it is).
+  "crit.times", "crit.wider",
+  // The damage is stun damage; what a Force Point added to the attack goes on the damage too (so many times over).
+  "damage.stun", "force.toDamage",
+  // Damage taken: halved (by type or by what it is), and the threshold when it is taken in another's place.
+  "taken.half", "taken.forAlly",
+  // Force powers: added to their damage, to the hit points they give back; how many may be left out of their area.
+  "power.damage", "power.heal", "power.spares",
+  // The radius of the areas one's weapons and charges make.
+  "area.radius", "area.sparesAllies",
+  // Explosives and mines one sets: a wider burst, more dice of damage, and a burst turned into a line or a cone.
+  "charge.radius", "charge.dice", "charge.shape", "charge.ground",
+  // An effect that strikes: so much further, and half on a miss. A thrown weapon back in hand on a miss. Withdrawing at full speed; recovering for less.
+  "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less",
+  // Offered on an attack: the area it is made over (the modifier's own "shape").
+  "attack.shape",
+  // A Force Point of one's own for an ally's roll, within so many squares (the value).
+  "force.lend",
+  // Skill uses: hit points added, the minutes it takes; what Aid Another gives from one, and to one; and that it cannot fail.
+  "use.heal", "use.healMargin", "aid.given", "aid.sure", "aid.toMe",
+  // Grabbing: how much of its penalty is taken off; creatures held at once beyond the first.
+  "grab.ease", "grab.more",
+  // A check made on one: so much better or worse for whoever makes it, or rolled twice and the worse kept. The DC of an answer to one's attack.
+  "checked", "checkedWorst", "answer.dc",
+  // Speeds of other kinds, and what adds to one a creature has.
+  "moves.fly", "moves.swim", "moves.climb", "moves.burrow", "moves.flyMore", "moves.swimMore", "moves.climbMore", "moves.burrowMore",
+  // Cover one has counts for so much more; concealment and cover cost a Perception check nothing within so many squares.
+  "cover.more", "notice.within",
+  // The reach one threatens with a ranged weapon; aiming provokes nothing; a weapon not in hand drawn as part of the attack.
+  "threat.ranged", "aim.safe", "attack.draws",
+  // A damage roll at its most; a die more after stun damage is halved; bonuses of a type left out of the defense a check is set against.
+  "damage.max", "damage.afterStun", "ignore.insight", "ignore.morale",
+  // A grapple won: the other's Strength modifier as damage; steps for a pin that crushes.
+  "grapple.theirStr", "grapple.crushSteps",
+  // Bonus hit points one is given come to so much more. Being moved by the Force: only half as far.
+  "temp.more", "push.half",
+  // What the black market multiplies a price by, less so much. Force regimens one may know.
+  "market.less", "forceRegimens",
+  // Dice of a blast of one's own; a hazard one sets on somebody: its attack; steps down an effect of one's own costs, fewer.
+  "blast.dice", "hazard.attack", "effect.steps",
+  // A skill use made on everyone in a cone of so many squares; squares added to an area; dice for each ally whose help lets them count by margin.
+  "use.cone", "area.squares", "aid.barrage",
+  // A Force Point of its own each day, for certain rolls alone.
+  "force.reserve",
+  // A Force Point spent on a roll of these kinds (onlyFor) is not counted toward the one a round.
+  "force.uncounted",
+  // The whole of an attack's damage, so many times over (2, or 0.5).
+  "damage.times",
+  // Steps an unarmed strike's die is larger.
+  "unarmed.step", "power.regain",
+  // Added to damage reduction from anywhere, where the best alone would count.
+  "dr.more",
+  // One use of a skill: its DC; by how much more it may fail before something goes wrong; what it needs is not needed; repeating it.
+  "use.dc", "use.failBy", "use.noNeeds", "use.repeat",
+  // ... the minutes it takes, or half its time; it cannot fail; its penalties left out; more tries on one creature; steps on the track it gives,
+  // and those it takes when it ends; bonus hit points of its total; rounds since the creature died.
+  "use.minutes", "use.halfTime", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.temp", "use.deadWithin",
+  // What something costs of the turn (the modifier's action, so many times).
+  "action.secondWind", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch",
+  // The reach of a sense, in squares: the widest counts.
+  "sense.scent", "sense.heatSense", "sense.tremorsense", "sense.limitedVision"];
+
+/** The attack penalty for firing on autofire. */
+SAGA.autofirePenalty = -5;
+
+/** The attack penalty for using a weapon without proficiency in its group. */
+SAGA.nonProficientPenalty = -5;
+
+/** The attack penalty for holding a weapon made for two hands in one, for those strong enough to. */
+SAGA.looseGrip = -2;
+
+/** What a ranged weapon is when swung with Gun Club: a club. */
+SAGA.club = { damage: "1d6", group: "Simple Weapons" };
+
+/** Who a talent's tree is open to, besides the classes that list it. */
+SAGA.treeAccess = ["", "forceSensitive", "droid1", "droid2", "droid3", "droid4", "droid5"];
+
+/** Feat rules by name, for feats a character holds without an item: filled in by module/registry.mjs. */
+SAGA.featRules = new Map();
+
+SAGA.droidSystemCategories = ["locomotion", "processor", "appendage", "accessory", "quirk"];
+/** A droid runs this many hours before it must recharge. */
+SAGA.droidMaintenance = { hours: 100, recharge: 1 };
+/** Optional rule, droid quirks: a droid brought to 0 hit points is attacked with this bonus against its Fortitude Defense. */
+SAGA.droidQuirkAttack = 10;
+
+SAGA.itemTypes = ["class", "species", "feat", "talent", "forcePower", "maneuver", "weapon", "armor", "equipment",
+  "droidSystem", "forceTechnique", "forceSecret", "forceRegimen", "forceTradition", "upgrade"];
+
+/* -------------------------------------------- */
+/*  Vehicles                                    */
+/* -------------------------------------------- */
+
+/**
+ * Vehicle sizes: the modifier to Reflex Defense, Initiative and Pilot checks; what is added to damage
+ * threshold and to grapple; the dice of a collision; the modifier to a feint; the side of its space in squares.
+ */
+SAGA.vehicleSizes = {
+  // (No table lists a Medium vehicle: its modifiers are a Medium creature's, and a collision deals its Strength modifier alone.)
+  medium: { reflex: 0, threshold: 0, grapple: 0, collision: "0", feint: 0, hazard: 0, space: 1 },
+  large: { reflex: -1, threshold: 5, grapple: 5, collision: "2d6", feint: -5, hazard: 1, space: 2 },
+  huge: { reflex: -2, threshold: 10, grapple: 10, collision: "4d6", feint: -10, hazard: 2, space: 3 },
+  gargantuan: { reflex: -5, threshold: 20, grapple: 15, collision: "6d6", feint: -15, hazard: 5, space: 4 },
+  colossal: { reflex: -10, threshold: 50, grapple: 20, collision: "8d6", feint: -20, hazard: 10, space: 6 },
+  colossalFrigate: { reflex: -10, threshold: 100, grapple: 25, collision: "10d6", feint: -20, hazard: 10, space: 6, capital: true },
+  colossalCruiser: { reflex: -10, threshold: 200, grapple: 30, collision: "15d6", feint: -20, hazard: 10, space: 6, capital: true },
+  colossalStation: { reflex: -10, threshold: 500, grapple: 35, collision: "20d6", feint: -20, hazard: 10, space: 6, capital: true }
+};
+/** Kinds of vehicle. starship: it has a starship scale. dogfight: it can dogfight and strafe. pilotless: gunners run it. */
+SAGA.vehicleKinds = {
+  speeder: {}, tracked: {}, walker: {}, wheeled: {}, emplacement: { pilotless: true }, airspeeder: { starship: true, dogfight: true, flies: true },
+  starfighter: { starship: true, dogfight: true, flies: true }, spaceTransport: { starship: true, flies: true }, capitalShip: { starship: true }, spaceStation: { starship: true }
+};
+/** Vehicle weapon ranges: the far end of point-blank, short, medium and long range, in squares at each scale. */
+SAGA.vehicleRanges = {
+  blasterCannon: { character: [120, 240, 600, 1200], starship: [1, 2, 4, 8] },
+  ionCannon: { character: [300, 600, 1500, 3000], starship: [2, 4, 10, 20] },
+  laserCannon: { character: [150, 300, 750, 1500], starship: [1, 2, 5, 10] },
+  missile: { character: [450, 900, 2250, 4500], starship: [3, 6, 15, 30] },
+  pointDefense: { character: [150, 300, 750, 1500], starship: [1, 2, 5, 10] },
+  tractorBeam: { character: [150, 300, 750, 1500], starship: [1, 2, 5, 10] },
+  turbolaser: { character: [600, 1200, 3000, 6000], starship: [4, 8, 20, 40] }
+};
+SAGA.vehicleRangePenalties = [0, -2, -5, -10];
+/** A generic crew: what it attacks with in place of a base attack bonus, and what it adds to checks made to run the vehicle. */
+SAGA.crewQuality = {
+  untrained: { attack: -5, check: 0 }, normal: { attack: 0, check: 5 }, skilled: { attack: 2, check: 6, vehicularCombat: true }, expert: { attack: 5, check: 8, vehicularCombat: true }, ace: { attack: 10, check: 12, vehicularCombat: true }
+};
+SAGA.crewRoles = ["pilot", "copilot", "gunner", "commander", "systemOperator", "engineer", "passenger"];
+/** Roles a vehicle has one of. */
+SAGA.crewSingleRoles = ["pilot", "copilot", "commander", "systemOperator", "engineer"];
+/** The cover a vehicle gives those aboard: the bonus to Reflex Defense. Null: they cannot be attacked. */
+SAGA.crewCover = { none: 0, cover: 5, improved: 10, total: null };
+// (A "tactic" is nothing fitted: it is what the craft can do to everyone near it. See fleet.mjs.)
+SAGA.vehicleSystemCategories = ["weapon", "shield", "armor", "engine", "hyperdrive", "sensor", "other", "tactic"];
+/** What a system's base cost is multiplied by on a vehicle of each size. Sizes not listed: 1. */
+SAGA.vehicleCostModifier = { gargantuan: 2, colossal: 5, colossalFrigate: 50, colossalCruiser: 500, colossalStation: 5000 };
+/** Fitting a system without the emplacement points for it: for each point short, more days, a harder Mechanics check, and a dearer system. */
+SAGA.emplacementShort = { days: 2, dc: 5, cost: 20 };
+/**
+ * Equipment upgrades. diceSteps: the sizes of die a weapon stripped of damage steps down through.
+ * rangeSteps: what each kind of range becomes when a step is stripped (none: it becomes a melee weapon).
+ * install: the Mechanics DC and time to fit an upgrade, by the slots it takes (2: two or more), bought or
+ * scratch-built. removeDc: what removing one adds to that DC. strip: what stripping an item takes.
+ */
+SAGA.upgrades = {
+  diceSteps: [12, 10, 8, 6, 4, 3, 2],
+  rangeSteps: { heavy: "rifle", rifle: "pistol", pistol: "thrown", simple: "thrown" },
+  install: [
+    { bought: { dc: 10, time: "10 minutes" }, scratch: { dc: 15, time: "1 hour" } },
+    { bought: { dc: 20, time: "1 hour" }, scratch: { dc: 25, time: "1 day (8 hours)" } },
+    { bought: { dc: 30, time: "1 day (8 hours)" }, scratch: { dc: 35, time: "1 week (5 days)" } }
+  ],
+  removeDc: -5, scratchCost: 2,
+  // Stripping costs this many per cent of the item's cost; made a size larger, the item costs this many times as much.
+  strip: { dc: 20, hours: 8, cost: 50 }, enlargeCost: 2,
+  kinds: ["universal", "weapon", "armor"],
+  weaponStrips: ["damage", "range", "design", "stun", "autofire"], armorStrips: ["material", "joints"],
+  /**
+   * What a fitted upgrade can change on its item: a list of lines on the upgrade, each naming a field of the item,
+   * how it is changed and by what. The item as stored is never touched: the change is worked out while the upgrade
+   * is fitted and switched on, and is gone when it comes off.
+   *   fields   the fields of each kind of item that can be changed
+   *   hows     add: a number more (dice: that many more dice); times: multiplied; percent: so many per cent of the
+   *            item's own figure more; set: becomes this (yes / no for a tick box); stepUp, stepDown: a step along
+   *            the field's own ladder (dice sizes, weapon sizes, range kinds, accuracy, armor weight);
+   *            perDie: so much damage for each die; diceTimes: the number of dice multiplied
+   *   resets   settings of the item put back when an upgrade that gave them comes off
+   */
+  alter: {
+    fields: {
+      weapon: ["damage", "damage2", "stunDamage", "ammoCapacity", "ranges", "range", "accuracy", "stun", "autofire", "single", "ion", "stock", "critRange", "rangeBandsLost", "shortNoPenalty", "reach", "areaRadius", "size", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak"],
+      armor: ["reflex", "fortitude", "maxDex", "armorType", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak"],
+      equipment: ["weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak"]
+    },
+    hows: ["add", "times", "percent", "set", "stepUp", "stepDown", "perDie", "diceTimes"],
+    dice: ["damage", "damage2", "stunDamage"], yesNo: ["autofire", "single", "ion", "shortNoPenalty"], whenEmpty: ["stun", "stock"],
+    ladders: { range: ["thrown", "pistol", "rifle", "heavy"], accuracy: ["inaccurate", "", "accurate"] },
+    resets: { stock: { stock: "" }, autofire: { autofireOn: false }, stun: { stunOn: false } },
+    // A line may belong to a form the upgrade gives the weapon ("Mounted"): the weapon can then be switched
+    // between that form and this one, and the line counts only in its form.
+    plainForm: "Normal"
+  }
+};
+/**
+ * Downtime: the working hours of a day, what aiding another's check takes and gives, and the days a hyperspace
+ * jump lasts (times the ship's hyperdrive multiplier).
+ */
+SAGA.downtime = { hours: 8, aid: { dc: 10, bonus: 2 }, jump: "1d6" };
+/** The times the rules give for work, as working hours. */
+SAGA.upgrades.timeHours = { "10 minutes": 0.25, "1 hour": 1, "1 day (8 hours)": 8, "1 week (5 days)": 40 };
+/**
+ * What a thing is as an object, to be attacked or broken: damage reduction, hit points, damage threshold,
+ * Strength and the DC to break it. Manufactured objects go by size; weapons have figures of their own.
+ */
+SAGA.objects = {
+  manufactured: {
+    fine: { dr: 0, hp: 1, threshold: 5, strength: 1, breakDc: 10 }, diminutive: { dr: 0, hp: 1, threshold: 5, strength: 1, breakDc: 10 },
+    tiny: { dr: 0, hp: 2, threshold: 5, strength: 1, breakDc: 10 }, small: { dr: 2, hp: 3, threshold: 6, strength: 4, breakDc: 12 },
+    medium: { dr: 5, hp: 5, threshold: 10, strength: 10, breakDc: 15 }, large: { dr: 5, hp: 10, threshold: 20, strength: 10, breakDc: 15 },
+    huge: { dr: 10, hp: 10, threshold: 35, strength: 20, breakDc: 20 }, gargantuan: { dr: 10, hp: 20, threshold: 55, strength: 40, breakDc: 30 },
+    colossal: { dr: 10, hp: 20, threshold: 85, strength: 80, breakDc: 50 }
+  },
+  weapon: {
+    tiny: { dr: 5, hp: 2, threshold: 10, strength: 10, breakDc: 15 }, small: { dr: 5, hp: 5, threshold: 12, strength: 15, breakDc: 17 },
+    medium: { dr: 5, hp: 10, threshold: 15, strength: 20, breakDc: 20 }, large: { dr: 10, hp: 10, threshold: 17, strength: 25, breakDc: 25 },
+    huge: { dr: 10, hp: 20, threshold: 30, strength: 30, breakDc: 30 }
+  }
+};
+/**
+ * Building an object from scratch. An hour's work is a Mechanics check against the object's complexity, less or
+ * more for the circumstances; a success builds a die of the hit points it needs, which are an object's own for
+ * its size, times a number for sizes that take longer. Scavenged materials are worth so many credits for each
+ * point of the Perception check.
+ */
+SAGA.build = {
+  dc: { simple: 10, moderate: 25, complex: 40 },
+  mods: { wellKnown: -5, detailed: -10, schematics: -10, poor: 10 },
+  hp: { fine: 1, diminutive: 1, tiny: 2, small: 3, medium: 5, large: 10, huge: 10, gargantuan: 20, colossal: 20 },
+  times: { medium: 2, large: 5, huge: 10, gargantuan: 20, colossal: 50 },
+  die: "1d8", scavenge: 30
+};
+/** The shared workstation: the kinds of work that cannot be done there without a tool kit. */
+SAGA.station = { kit: ["build"], perDay: 8, buildAverage: 4.5 };
+/**
+ * Droids and vehicles at the workstation.
+ * install: a vehicle system is DC 20 and one more for each emplacement point; a miss by less than `total` is tried
+ *   again for `retry` of the time and money with `bonus` on the check; taking one off takes `remove` of the time.
+ * nonstandard: what a system the design has nothing like takes, in points and in cost.
+ * custom: a Starship Designer customization. `retry` is what a second try costs of the first: the rule says "half
+ *   again as much", read here as one and a half times.
+ * frames: the stock ships a new design starts from.
+ */
+SAGA.yard = {
+  install: { dc: 20, retry: 0.5, total: 10, bonus: 5, remove: 0.5 },
+  nonstandard: { points: 2, cost: 5 },
+  resale: 0.25,
+  // Escape pods taken out of a Colossal or larger craft: a point for each such share of them, up to all of them.
+  // A craft of these kinds comes with pods enough for its crew and passengers, so many to a pod.
+  pods: { share: 10, max: 10, holds: 8, kinds: ["spaceTransport", "capitalShip", "spaceStation"] },
+  // A stock frame made worse in one way by so much gives so much of its emplacement points again.
+  worsen: { 25: 0.1, 50: 0.2 },
+  workForce: { colossal: 5, colossalFrigate: 10, colossalCruiser: 20, colossalStation: 50 }, workForceMax: 10,
+  droid: { locomotion: { dc: 25, hours: 8 }, processor: { dc: 20, hours: 8, skills: ["useComputer", "mechanics"] }, appendage: { dc: 20, hours: 1 }, accessory: { dc: 15, hours: 1 },
+    tool: { dc: 15, hours: 0.25 }, weapon: 5, weaponDegrees: [1, 2, 3, 5], self: 5 },
+  trait: { dc: 20, min: 1000, share: 10, per: 1000, ability: 2, shields: 5, speed: 0.25 },
+  custom: { cost: 5000, costEach: 10000, dc: 25, dcEach: 5, per: 5000, max: 3, retry: 1.5, bonus: 2, shields: 5, attack: 1 },
+  design: { days: 30, dc: 25, first: 100000, each: 100000 },
+  hyperdrives: [15, 10, 8, 6, 5, 4, 3, 2, 1.5, 1, 0.75],
+  frames: {
+    battlecruiser: { size: "colossalCruiser", kind: "capitalShip", str: 100, dex: 12, int: 18, speed: [0, 2], hp: 2000, dr: 20, armor: 16, cost: 20000000, crew: 20000, passengers: 5000, cargo: "20,000 tons", consumables: "2 years", points: 200 },
+    cruiser: { size: "colossalCruiser", kind: "capitalShip", str: 94, dex: 14, int: 16, speed: [0, 2], hp: 1500, dr: 20, armor: 14, cost: 10000000, crew: 5000, passengers: 1000, cargo: "10,000 tons", consumables: "2 years", points: 100 },
+    frigate: { size: "colossalFrigate", kind: "capitalShip", str: 60, dex: 16, int: 16, speed: [0, 2], hp: 800, dr: 15, armor: 12, cost: 2000000, crew: 1000, passengers: 200, cargo: "5,000 tons", consumables: "1 year", points: 50 },
+    corvette: { size: "colossalFrigate", kind: "capitalShip", str: 58, dex: 18, int: 16, speed: [0, 3], hp: 600, dr: 15, armor: 12, cost: 1000000, crew: 50, passengers: 200, cargo: "2,000 tons", consumables: "1 year", points: 20 },
+    heavyFreighter: { size: "colossalFrigate", kind: "capitalShip", str: 56, dex: 10, int: 12, speed: [0, 1], hp: 400, dr: 15, armor: 12, cost: 500000, crew: 10, passengers: 10, cargo: "100,000 tons", consumables: "6 months", points: 5 },
+    gunship: { size: "colossal", kind: "spaceTransport", str: 50, dex: 14, int: 16, speed: [12, 3], hp: 150, dr: 15, armor: 12, cost: 200000, crew: 4, passengers: 4, cargo: "5 tons", consumables: "1 month", points: 20 },
+    shuttle: { size: "colossal", kind: "spaceTransport", str: 46, dex: 14, int: 14, speed: [12, 3], hp: 120, dr: 15, armor: 12, cost: 50000, crew: 4, passengers: 8, cargo: "20 tons", consumables: "1 month", points: 5 },
+    lightFreighter: { size: "colossal", kind: "spaceTransport", str: 42, dex: 10, int: 12, speed: [12, 2], hp: 120, dr: 15, armor: 12, cost: 20000, crew: 2, passengers: 6, cargo: "100 tons", consumables: "2 months", points: 5 },
+    bomber: { size: "gargantuan", kind: "starfighter", str: 46, dex: 18, int: 14, speed: [16, 3], hp: 150, dr: 10, armor: 8, cost: 50000, crew: 2, passengers: 0, cargo: "50 kg", consumables: "2 days", points: 10 },
+    superiorityFighter: { size: "gargantuan", kind: "starfighter", str: 42, dex: 22, int: 14, speed: [16, 4], hp: 120, dr: 10, armor: 7, cost: 50000, crew: 1, passengers: 0, cargo: "50 kg", consumables: "2 days", points: 5 },
+    interceptor: { size: "huge", kind: "starfighter", str: 38, dex: 24, int: 14, speed: [16, 6], hp: 90, dr: 10, armor: 3, cost: 100000, crew: 1, passengers: 0, cargo: "50 kg", consumables: "2 days", points: 5 },
+    lightFighter: { size: "huge", kind: "starfighter", str: 34, dex: 20, int: 14, speed: [16, 5], hp: 60, dr: 10, armor: 3, cost: 30000, crew: 1, passengers: 0, cargo: "50 kg", consumables: "2 days", points: 2 }
+  }
+};
+/** What a Force power may be marked as: each has rules of its own when the power is used. */
+SAGA.forceDescriptors = ["darkSide", "lightSide", "mindAffecting", "telekinetic"];
+/** Using a power of the dark side raises the user's Dark Side Score by this much. */
+SAGA.darkSidePowerCost = 1;
+/** Numbers of the vehicle rules that are not tied to a size. */
+SAGA.vehicleRules = {
+  pilotWeaponBonus: 2, attackRun: { attack: 2, reflex: -2 }, capitalPenalty: -20, autofire: -5, battery: { perGun: 2, hitEvery: 3 },
+  defensive: { attacks: { reflex: 2, trained: 5, gunners: -5 }, noAttacks: { reflex: 5, trained: 10, gunners: -10 } },
+  gunnersHindered: -5, dogfight: -5, ram: -10, allOutSpeed: 4, stoppedDex: -5, lockedAgain: -5,
+  increaseSpeed: { dc: 20, every: 5 }, avoidCollision: 15, recharge: { dc: 20, amount: 5 }, regulate: { dc: 20 }, aid: { dc: 10, bonus: 2 },
+  feintUntrained: -5, sensors: { perSquares: 10, penalty: -5 },
+  notProficient: -5, strafe: { min: 5, max: 10 }, tractor: { pull: 10, pullStarship: 1 }, group: { bonus: 2, max: 6 },
+
+  // Aboard: what talents change of the numbers above.
+  masterDefensive: { attacks: { reflex: 5, gunners: -2 }, noAttacks: { reflex: 10, gunners: -5 } }, aidAdept: 5, fullThrottle: 5, punchThrough: -10, elusive: -10, evades: 1, escort: 10,
+  quickRecharge: 30, unified: { within: 12, max: 4 }, heavyHitter: 5, missileMiss: 5, surge: 4, combinedFire: 2, spread: -5, focus: { defense: 10, colossalFrigate: 1, colossalCruiser: 2, colossalStation: 3 },
+  // A fall: the attack against Fortitude Defense, the most a fall can deal, and how far a disabled flyer drops at once and then each round (squares).
+  falling: { attack: 20, dice: "20d6", first: 100, then: 200 },
+  astrogation: { current: 10, none: 30, navicomputer: 5, noNavicomputer: -10, noHolonet: -5, rushed: -10, days: "1d6", damagePerPoint: 0.05 }
+};
+/**
+ * What each station can do. kind: the action it takes ("reaction" and "free" take none). times: how many of them.
+ * How each works is in module/vehicle.mjs, by its id.
+ */
+SAGA.crewActions = {
+  pilot: [
+    { id: "initiative", kind: "free", icon: "fa-dice-d20" }, { id: "pilotCheck", kind: "free", icon: "fa-dice-d20" },
+    { id: "move", kind: "move", icon: "fa-arrows-up-down-left-right" }, { id: "allOut", kind: "fullRound", icon: "fa-forward-fast" },
+    { id: "fullStop", kind: "swift", icon: "fa-hand" }, { id: "increaseSpeed", kind: "swift", icon: "fa-gauge-high" },
+    { id: "attackRun", kind: "standard", icon: "fa-plane-up" }, { id: "flyDefensively", kind: "standard", icon: "fa-shield-halved" },
+    { id: "dogfight", kind: "standard", icon: "fa-jet-fighter", only: "dogfight" }, { id: "disengage", kind: "move", icon: "fa-right-from-bracket", only: "dogfight" },
+    { id: "feint", kind: "standard", icon: "fa-masks-theater" }, { id: "ram", kind: "fullRound", icon: "fa-car-burst" },
+    { id: "avoidCollision", kind: "reaction", icon: "fa-triangle-exclamation" }, { id: "evade", kind: "reaction", icon: "fa-person-running", needs: "vehicularCombat" }, { id: "closeScrape", kind: "reaction", icon: "fa-wind", needs: "closeScrape" }, { id: "surge", kind: "swift", icon: "fa-heart-pulse", needs: "vehicularSurge" }, { id: "power", kind: "move", icon: "fa-power-off" }
+  ],
+  copilot: [{ id: "aidPilot", kind: "standard", icon: "fa-handshake-angle" }],
+  gunner: [{ id: "aidGunner", kind: "standard", icon: "fa-handshake-angle" }],
+  commander: [{ id: "aidAttack", kind: "standard", icon: "fa-chess-knight" }, { id: "aidComputer", kind: "standard", icon: "fa-handshake-angle" }],
+  systemOperator: [
+    { id: "shields", kind: "swift", icon: "fa-shield" }, { id: "rechargeShields", kind: "swift", times: 3, icon: "fa-battery-half" },
+    { id: "useSensors", kind: "standard", icon: "fa-satellite-dish" }, { id: "searchShip", kind: "move", icon: "fa-magnifying-glass" },
+    { id: "communications", kind: "swift", icon: "fa-tower-broadcast" }, { id: "intercept", kind: "standard", icon: "fa-ear-listen" },
+    { id: "aidAttackSensors", kind: "standard", icon: "fa-handshake-angle" }, { id: "astrogate", kind: "free", icon: "fa-route", only: "starship" }
+  ],
+  engineer: [{ id: "regulatePower", kind: "swift", times: 3, icon: "fa-bolt" }, { id: "repairHit", kind: "fullRound", icon: "fa-screwdriver-wrench", when: "hurtSystems" }],
+  passenger: []
+};
+
+/** The credit sign, a character of the system's own font (fonts/saga-credit.ttf, shown by every font the game uses). */
+export const CREDIT = "\uE1C0";
+/** An amount of credits as written: the sign before the number, after any + or − in front of it. */
+export const creditText = value => { const s = String(value ?? ""); return /^[+\u2212-]/.test(s) ? `${s[0]}${CREDIT}${s.slice(1)}` : `${CREDIT}${s}`; };

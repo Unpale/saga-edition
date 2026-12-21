@@ -1,0 +1,41 @@
+{
+  "_id": "sagaK1d4949c5d0c",
+  "name": "Snipe",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-snipe",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "At least 2 squares from the target and already hidden from it",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Sniping",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You remain hidden.",
+    "failure": "Your location is revealed.",
+    "tiers": [],
+    "description": "<p>After making a ranged attack from hiding, try to hide again. You must be at least 2 squares from the target and must already have hidden from it with Stealth. The new Stealth check takes a -10 penalty.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "opposedSkill": "perception",
+    "opposedUse": "perception-notice-targets"
+  }
+}

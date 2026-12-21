@@ -1,0 +1,431 @@
+## talents/order-of-shasa--waveform
+Name: Waveform [Order of Shasa]
+Rule: As a swift action when you use a [Telekinetic] power, add your Charisma modifier (minimum +1) to its damage.
+  [0] damage.all | value 0 + max(1, @abilities.cha.mod) | condition: [Telekinetic] power, swift action
+
+## talents/outlaw--confounding-attack
+Name: Confounding Attack [Outlaw] | limited per encounter
+Rule: Once per encounter, instead of the Uncanny Instincts move, make an immediate attack against the opponent that hit you. If a melee attack damages it, you swap places if both spaces are legal.
+  [0] attack.all | value 0 | per: item | condition: Confounding Attack: in place of the Uncanny Instincts move
+
+## talents/outlaw--double-up
+Name: Double Up [Outlaw] | limited per encounter
+Rule: Once per encounter, instead of the Seize the Moment swift action, attack the damaged foe. If a ranged attack damages it, add your damage to your ally's as one attack for damage reduction, shields and damage threshold.
+  [0] damage.ranged | value 0 | per: item | condition: Double Up: combine with your ally's damage as one attack
+
+## talents/outlaw--find-an-opening
+Name: Find an Opening [Outlaw]
+Rule: When you could use Seize the Moment, you may give up the swift action to be able to aim as a single swift action on your turn.
+  [0] attack.ranged | value 0 | condition: after forgoing Seize the Moment: aim as one swift action
+
+## talents/outlaw--uncanny-instincts
+Name: Uncanny Instincts [Outlaw]
+Rule: Once per round, when an opponent damages you, move 1 square as a reaction without provoking.
+  [0] damageTaken | value 0 | per: round | condition: once per round when an opponent damages you: move 1 square as a reaction without provoking
+
+## talents/outlaw-tech--personalized-modifications
+Name: Personalized Modifications [Outlaw Tech] | SWITCH (its bonuses count only while switched on)
+Rule: As a standard action, tune a powered weapon you wield: +1 equipment bonus on attack rolls and +2 on damage rolls with it for the rest of the encounter. Switch this on while it lasts.
+  [0] attack.all | value 1 (equipment) | condition: (none)
+  [1] damage.all | value 2 (equipment) | condition: (none)
+
+## talents/pathfinder--bunker-buster
+Name: Bunker Buster [Pathfinder]
+Rule: When adjacent to an object that could give you cover from a target, you can aim at that target as a move action.
+  [0] attack.all | value 0 | condition: adjacent to an object that gives cover from the target: aim at it as a move action
+
+## talents/piracy--keep-them-reeling
+Name: Keep Them Reeling [Piracy]
+Rule: As a standard action, make a melee attack. On a hit it deals no damage, but the target must move or withdraw away from you on its next turn.
+  [0] attack.melee | value 0 | condition: Keep Them Reeling: deals no damage on a hit
+
+## talents/piracy--take-them-alive
+Name: Take Them Alive [Piracy]
+Rule: When you or an ally within 6 squares drops a target to 0 hit points, you may treat it as stun damage so the target stays stable.
+  [0] damage.all | value 0 | condition: you or an ally within 6 squares drops a target to 0 hit points: may treat it as stun damage so it stays stable
+
+## talents/privateer--preserving-shot
+Name: Preserving Shot [Privateer]
+Rule: When vehicle weapon damage would destroy a vehicle, you may deal half damage, move it -1 step on the condition track, and disable its engines and hyperdrive until repaired.
+  [0] damage.ranged | value 0 | condition: vehicle weapons: on damage that would destroy a vehicle, may deal half damage, move it -1 step, and disable its engines and hyperdrive
+
+## talents/protection--bodyguards-sacrifice
+Name: Bodyguard's Sacrifice [Protection]
+Rule: As a reaction, take any or all of the damage from a successful attack against an adjacent ally; it takes the rest. Not again until the end of your next turn.
+  [0] damageTaken | value 0 | condition: reaction: take any or all of a hit's damage meant for an adjacent ally; not again until the end of your next turn
+
+## talents/protection--lifesaver
+Name: Lifesaver [Protection] | limited per encounter
+Rule: Once per encounter, as a reaction when an ally takes damage that meets its damage threshold or drops it to 0 hit points, move up to your speed to end adjacent to it (provoking normally). You take all that damage instead.
+  [0] speed | value 0 | per: item | condition: Lifesaver (reaction): move your speed to an ally hit at its threshold or to 0 hit points; you take all that damage
+
+## talents/protection--take-the-hit
+Name: Take the Hit [Protection]
+Rule: When you take damage for an ally through a talent, including Harm's Way, your damage threshold is 5 higher.
+  [0] threshold | value 5 | condition: when taking damage for an ally through a talent
+
+## talents/rebel-recruiter--bolstered-numbers
+Name: Bolstered Numbers [Rebel Recruiter] | SWITCH (its bonuses count only while switched on)
+Rule: After a successful Recruit Enemy, you and allies in sight gain +2 on attack rolls for the rest of the encounter. Switch this on while it lasts.
+  [0] attack.all | value 2 (morale) | condition: (none)
+
+## talents/recklessness--risk-for-reward
+Name: Risk for Reward [Recklessness]
+Rule: Once per turn, when an enemy damages you with an attack of opportunity, you can make one melee or ranged attack as a reaction.
+  [0] damageTaken | value 0 | per: turn | condition: damaged by an attack of opportunity: once per turn, make one melee or ranged attack as a reaction
+
+## talents/republic-commando--rapid-reload
+Name: Rapid Reload [Republic Commando]
+Rule: Retrieve a stored energy cell or power pack and reload your weapon as one swift action.
+  [0] attack.ranged | value 0 | condition: retrieve a stored energy cell or power pack and reload as one swift action
+
+## talents/republic-commando--strength-in-numbers
+Name: Strength in Numbers [Republic Commando]
+Rule: While within 10 squares of an ally, your damage reduction is 2 higher.
+  [0] damageTaken | value 0 | condition: within 10 squares of an ally: your damage reduction is 2 higher
+
+## talents/revolutionary--for-the-cause
+Name: For the Cause [Revolutionary] | SWITCH (its bonuses count only while switched on)
+Rule: When you or an ally within 6 squares takes damage over its threshold, you and allies within 6 squares get +2 on attack and damage rolls until the end of your next turn. Switch this on while it lasts.
+  [0] attack.all | value 2 | condition: (none)
+  [1] damage.all | value 2 | condition: (none)
+
+## talents/revolutionary--make-an-example
+Name: Make an Example [Revolutionary]
+Rule: When your attack deals damage over a target's threshold, it takes -5 on attacks against you until the end of your next turn. Mind-affecting.
+  [0] damage.all | value 0 | condition: over the threshold: target takes -5 on attacks against you
+
+## talents/rocket-jumper--burning-assault
+Name: Burning Assault [Rocket Jumper]
+Rule: As a standard action, spend a jet pack charge to attack with it as a flamethrower you are proficient with. Not while flying.
+  [0] attack.ranged | value 0 | condition: Burning Assault: jet pack charge used as a flamethrower, not while flying
+
+## talents/rocket-jumper--improved-trajectory
+Name: Improved Trajectory [Rocket Jumper]
+Rule: Your fly speed with a jet pack increases by 2 squares.
+  [0] speed | value 2 | condition: fly speed when using a jet pack
+
+## talents/rocket-jumper--jet-pack-withdraw
+Name: Jet Pack Withdraw [Rocket Jumper] | limited per encounter
+Rule: Once per encounter, as a reaction when an opponent moves adjacent, spend a jet pack charge to fly your speed or withdraw.
+  [0] speed | value 0 | per: encounter | condition: once per encounter, reaction when an opponent moves adjacent: spend a jet pack charge to fly your speed or withdraw
+
+## talents/run-and-gun--strike-and-run
+Name: Strike and Run [Run and Gun] | limited per encounter
+Rule: Once per encounter, as a reaction after damaging an opponent with a melee or ranged attack, move your speed.
+  [0] speed | value 0 | per: encounter | condition: once per encounter, reaction after damaging an opponent: move your speed
+
+## talents/seyugi-dervish--mobile-whirlwind
+Name: Mobile Whirlwind [Seyugi Dervish]
+Rule: After resolving a Whirlwind Attack, you can move up to your speed.
+  [0] speed | value 0 | condition: after a Whirlwind Attack: move up to your speed
+
+## talents/seyugi-dervish--seyugi-cyclone
+Name: Seyugi Cyclone [Seyugi Dervish]
+Rule: While wielding no weapons other than combat gloves, a stunning gauntlet or shockboxing gloves, spend a Force Point to use Whirlwind Attack as a standard action without the feat. Counts as a prerequisite for Whirlwind Attack.
+  [0] attack.melee | value 0 | condition: unarmed: spend a Force Point to make a Whirlwind Attack as a standard action
+
+## talents/shaper-of-kro-var--combustion
+Name: Combustion [Shaper of Kro Var]
+Rule: Spend a Force Point as a swift action to add 1d6 fire damage to a single-target damaging Force Power; the target catches fire.
+  [0] damage.all | value 0 | condition: single-target force power: spend a Force Point for +1d6 fire damage
+
+## talents/shaper-of-kro-var--earth-buckle
+Name: Earth Buckle [Shaper of Kro Var]
+Rule: Spend a Force Point as a swift action to make a 3x3 area of difficult terrain centered on you. You ignore its penalties.
+  [0] speed | value 0 | condition: you ignore difficult terrain you create with Earth Buckle
+
+## talents/shaper-of-kro-var--thunderclap
+Name: Thunderclap [Shaper of Kro Var]
+Rule: When a Force Power you use deals damage, you can use Bantha Rush against that target as if you had made a melee attack.
+  [0] damage.all | value 0 | condition: force power damage: may use Bantha Rush on that target as if after a melee attack
+
+## talents/sharpshooter--draw-a-bead
+Name: Draw a Bead [Sharpshooter]
+Rule: Once per round, as a swift action, designate one enemy beyond point-blank range. Your ranged hits that damage it add your Dexterity bonus (minimum +1) to damage, until it is unconscious, dead or out of sight. One target at a time.
+  [0] damage.ranged | value 0 + max(1, @abilities.dex.mod) | marked | condition: against your Draw a Bead target, when the hit deals damage
+
+## talents/shockboxer--nimble-dodge
+Name: Nimble Dodge [Shockboxer]
+Rule: When an enemy misses you with a melee attack, move up to 2 squares as a reaction, ending adjacent to the attacker.
+  [0] speed | value 0 | condition: missed by a melee attack: move up to 2 squares as a reaction, ending adjacent to the attacker
+
+## talents/sith--affliction
+Name: Affliction [Sith]
+Rule: When one of your Force powers damages a single opponent, it takes 2d6 Force damage at the start of its next turn.
+  [0] damage.all | value 0 | condition: Force power damaging a single target: +2d6 Force damage at the start of its next turn
+
+## talents/sith--dark-healing
+Name: Dark Healing [Sith]
+Rule: As a standard action, spend a Force Point and make a ranged attack against the Fortitude Defense of a creature within 6 squares. On a hit it takes 1d6 damage per class level and you heal the same amount.
+  [0] attack.ranged | value 0 | condition: Dark Healing: vs Fortitude Defense within 6 squares; deal 1d6 per class level and heal that much
+
+## talents/sith--dark-scourge
+Name: Dark Scourge [Sith]
+Rule: +1 on attack rolls against Jedi.
+  [0] attack.all | value 1 | condition: against Jedi
+
+## talents/sith--improved-dark-healing
+Name: Improved Dark Healing [Sith]
+Rule: Dark Healing reaches 12 squares, and on a miss the target still takes half damage and you heal that much.
+  [0] attack.ranged | value 0 | condition: Dark Healing: range 12 squares; half damage and healing on a miss
+
+## talents/sith--sith-alchemy
+Name: Sith Alchemy [Sith]
+Rule: Spend a Force Point and a full-round action to make a Sith Talisman: while carried, +1d6 on Force power damage; your Dark Side Score rises by 1 when first carried; one at a time. You can also spend a Force Point and an hour to apply the Sith Alchemical Weapon template.
+  [0] damage.all | value 0 | condition: while carrying your Sith Talisman: +1d6 on Force power damage
+
+## talents/sith-alchemy--rapid-alchemy
+Name: Rapid Alchemy [Sith Alchemy] | SWITCH (its bonuses count only while switched on)
+Rule: As a standard action, alter a melee weapon you wield: +2 equipment bonus on attack rolls with it for the encounter. Once, you may give up the bonus as a free action for +5 on one damage roll with it. Switch this on while it lasts.
+  [0] attack.melee | value 2 (equipment) | condition: (none)
+  [1] damage.melee | value 5 (equipment) | condition: once, giving up the rapid alchemy attack bonus
+
+## talents/sith-alchemy--sith-alchemy
+Name: Sith Alchemy [Sith Alchemy]
+Rule: Perform alchemical transformations, each raising your Dark Side Score by 1: create a Sith amulet, Sith armor, a Sith talisman (+1d6 Force power damage) or a Sith weapon. Each needs time, materials and a Force Point.
+  [0] damage.all | value 0 | condition: with a sith talisman: +1d6 on force power damage
+
+## talents/spacer--cramped-quarters-fighting
+Name: Cramped Quarters Fighting [Spacer]
+Rule: When adjacent to an obstacle or barrier, gain a +2 cover bonus to Reflex Defense.
+  [0] defense.reflex | value 2 (cover) | condition: adjacent to an obstacle or barrier
+
+## talents/spacer--make-a-break-for-it
+Name: Make a Break for It [Spacer] | limited per encounter
+Rule: Once per encounter, on or in a vehicle, move half your speed, or move the vehicle half its speed if you pilot it, as a swift action without provoking.
+  [1] speed | value 0 | per: encounter | condition: once per encounter, on or in a vehicle: move half your speed as a swift action without provoking
+
+## talents/spacer--spacehound
+Name: Spacehound [Spacer]
+Rule: No attack penalty in low or zero gravity, no space sickness, and you are proficient with all starship weapons.
+  [0] attack.all | value 0 | condition: no penalty in low or zero gravity; proficient with every starship weapon
+
+## talents/spacer--starship-raider
+Name: Starship Raider [Spacer] | SWITCH (its bonuses count only while switched on)
+Rule: +1 on attack rolls made aboard a starship, with starship or personal weapons. Switch this on while aboard.
+  [0] attack.all | value 1 | condition: (none)
+
+## talents/specialized-droid--hotwired-processor
+Name: Hotwired Processor [Specialized Droid] | SWITCH (its bonuses count only while switched on)
+Rule: As a swift action, gain +5 circumstance bonus on Intelligence and Wisdom based skill checks and +1 on ranged attacks for half your heroic level in rounds; afterwards move -1 persistent step until repaired. Switch this on while it lasts.
+  [0] attack.ranged | value 1 (circumstance) | condition: (none)
+
+## talents/specialized-droid--power-surge
+Name: Power Surge [Specialized Droid] | SWITCH (its bonuses count only while switched on)
+Rule: As a swift action, gain +1 on melee attacks, +1 die of melee damage and +2 squares of speed for half your heroic level in rounds; afterwards move -1 persistent step until repaired. Switch this on while it lasts.
+  [0] attack.melee | value 1 (circumstance) | condition: (none)
+  [1] speed | value 2 (circumstance) | condition: (none)
+
+## talents/spy--improved-surveillance
+Name: Improved Surveillance [Spy]
+Rule: A successful Surveillance also gives you and allies +1 insight bonus to all defenses against the target.
+  [0] defense.all | value 1 (insight) | condition: against your Surveillance target
+
+## talents/spy--surveillance
+Name: Surveillance [Spy]
+Rule: As a full-round action, make a Perception check against DC 15 or the target's Stealth result, whichever is higher. On success you and allies in sight who can hear you gain +2 insight on attacks against it until the end of your next turn.
+  [1] attack.all | value 2 (insight) | marked | condition: Surveillance target
+
+## talents/squad-leader--squad-actions
+Name: Squad Actions [Squad Leader]
+Rule: As a standard action, choose: Autofire Barrage (one extra adjacent square per follower on autofire with sight), Open Fire (ranged attack, +2 damage per ranged-armed follower with sight) or Painted Target (ranged attack, +1 competence per such follower).
+  [0] attack.ranged | value 0 | condition: Painted Target: +1 competence per ranged-armed follower with sight of the target
+  [1] damage.ranged | value 0 | condition: Open Fire: +2 per ranged-armed follower with sight of the target
+
+## talents/surveillance--spotter
+Name: Spotter [Surveillance]
+Rule: As a move action, make a Perception check at DC 10 + the CL of an enemy in sight. On a success, you and allies who can hear you gain +1 insight on attacks against it until the end of your next turn.
+  [1] attack.all | value 1 (insight) | marked | condition: against your Spotter target
+
+## talents/survivor--evasion
+Name: Evasion [Survivor]
+Rule: You take half damage from an area attack that hits you and none from one that misses. Applies to a vehicle you pilot.
+  [0] damageTaken | value 0 | condition: area attack: half damage if it hit you, none if it missed
+
+## talents/survivor--sprint
+Name: Sprint [Survivor]
+Rule: When you run you move up to five times your speed instead of four.
+  [0] speed | value 0 | condition: running: up to five times your speed instead of four
+
+## talents/survivor--surefooted
+Name: Surefooted [Survivor]
+Rule: Difficult terrain does not reduce your speed.
+  [0] speed | value 0 | condition: difficult terrain does not reduce your speed
+
+## talents/telepath--psychic-defenses
+Name: Psychic Defenses [Telepath]
+Rule: A creature that targets you with a [Mind-Affecting] power takes Force damage equal to 1d6 x your Wisdom modifier, minimum x1.
+  [0] defense.will | value 0 | condition: a creature targeting you with a mind-affecting power takes 1d6 x your Wisdom modifier damage
+
+## talents/trickery--improved-soft-cover
+Name: Improved Soft Cover [Trickery] | SWITCH (its bonuses count only while switched on)
+Rule: While adjacent to another creature, as a swift action gain a +2 cover bonus to Reflex Defense until your next turn or until no longer adjacent. Switch this on while it lasts.
+  [0] defense.reflex | value 2 (cover) | condition: (none)
+
+## talents/trickery--treacherous
+Name: Treacherous [Trickery]
+Rule: When attacked while adjacent to a creature other than the attacker, move 1 square as a reaction and the attack targets that creature instead. Moving away from a threatening foe still provokes.
+  [0] defense.reflex | value 0 | condition: attacked while adjacent to another creature: move 1 square as a reaction and the attack targets that creature; leaving a threatened square still provokes
+
+## talents/trooper--comrades-in-arms
+Name: Comrades in Arms [Trooper]
+Rule: +1 circumstance bonus on melee and ranged attack rolls while within 3 squares of an ally.
+  [0] attack.all | value 1 (circumstance) | condition: Comrades in Arms
+
+## talents/tyia-adept--stifle-conflict
+Name: Stifle Conflict [Tyia Adept]
+Rule: Any Force Power you activate may deal stun damage instead of normal damage.
+  [0] damage.all | value 0 | condition: force powers may deal stun damage instead
+
+## talents/unpredictable--blast-back
+Name: Blast Back [Unpredictable]
+Rule: Once per round, when an enemy's area attack damages you, make an immediate melee or ranged attack against its source as a reaction if it is in sight and reach.
+  [0] damageTaken | value 0 | per: round | condition: damaged by an enemy area attack: once per round, attack its source as a reaction if in sight and reach
+
+## talents/unpredictable--fade-away
+Name: Fade Away [Unpredictable]
+Rule: Once per turn, when an enemy attack damages you, move up to half your speed as a reaction without provoking.
+  [0] damageTaken | value 0 | per: turn | condition: damaged by an enemy attack: once per turn, move up to half speed as a reaction without provoking
+
+## talents/unpredictable--second-strike
+Name: Second Strike [Unpredictable] | limited per encounter
+Rule: Once per encounter, when you miss with a single attack, move up to half speed as a free action without provoking and attack a different target the same way. With Combat Reflexes, uses equal your Dexterity bonus (min 1), once per round.
+  [0] attack.all | value 0 | per: item | condition: after a miss: move half speed and attack a different target
+
+## talents/vanguard--impenetrable-cover
+Name: Impenetrable Cover [Vanguard]
+Rule: While you have cover against a target, you gain damage reduction equal to your class level against it, as long as you still have cover when it attacks.
+  [0] dr | value 0 + @classLevel | condition: while you have cover from the attacker
+
+## talents/vanguard--triangulate
+Name: Triangulate [Vanguard] | limited per encounter
+Rule: Once per encounter, if you and an ally both see and are aware of a target, you and allies who can hear you may each reroll one ranged attack against it, keeping the second result.
+  [0] attack.ranged | value 0 | kind: reroll | condition: Triangulate: may reroll; the second result stands
+
+## talents/versatility--quick-on-your-feet
+Name: Quick on Your Feet [Versatility] | limited per encounter
+Rule: Once per encounter, move up to your speed as a reaction.
+  [0] speed | value 0 | per: item | condition: Quick on Your Feet: move up to your speed as a reaction
+
+## talents/veteran--seen-it-all
+Name: Seen It All [Veteran]
+Rule: Anyone using a fear effect on you rolls skill checks and attack rolls twice and keeps the lower.
+  [0] defense.will | value 0 | kind: rollTwice | condition: fear effects against you: the attacker rolls twice and keeps the lower
+
+## talents/warden-of-the-sky--telekinetic-throw
+Name: Telekinetic Throw [Warden of the Sky]
+Rule: When you successfully use the Throw feat, the opponent lands prone in any space up to 3 squares beyond your reach.
+  [0] attack.melee | value 0 | condition: successful Throw
+
+## talents/warrior--warriors-awareness
+Name: Warrior's Awareness [Warrior]
+Rule: When an enemy makes its second or later melee attack on you in an encounter, make a Perception check as a reaction. On success gain +1 Reflex and Fortitude Defense against it for the encounter. One enemy at a time.
+  [1] defense.reflex | value 1 | condition: against your Warrior's Awareness target
+  [2] defense.fortitude | value 1 | condition: against your Warrior's Awareness target
+
+## talents/warrior--warriors-determination
+Name: Warrior's Determination [Warrior] | limited per encounter
+Rule: Once per encounter, as a reaction, ignore one non-Force effect, talent, skill or ability that beats your Will Defense. Spend a Force Point to ignore a mind-affecting effect even from a Force power, technique or secret.
+  [0] defense.will | value 0 | per: item | condition: reaction: ignore one non-Force effect that beats your Will Defense (Force Point: any mind-affecting effect)
+
+## talents/weapon-master--exotic-weapon-mastery
+Name: Exotic Weapon Mastery [Weapon Master]
+Rule: You are proficient with every exotic weapon.
+  [0] attack.all | value 0 | condition: proficient with every exotic weapon
+
+## talents/weapon-master--extended-threat
+Name: Extended Threat [Weapon Master]
+Rule: With a ranged weapon that can make attacks of opportunity, you threaten all squares within 2 squares.
+  [0] attack.ranged | value 0 | condition: a ranged weapon able to make attacks of opportunity threatens all squares within 2 squares
+
+## talents/weapon-master--greater-devastating-attack
+Name: Greater Devastating Attack [Weapon Master]
+Rule: With the chosen weapon or group, treat the target's damage threshold as 10 lower. Replaces Devastating Attack.
+  [0] damage.all | value 0 | weapon group: @chosen | condition: treat the target's damage threshold as 10 lower
+
+## talents/weapon-master--greater-penetrating-attack
+Name: Greater Penetrating Attack [Weapon Master]
+Rule: With the chosen weapon or group, treat the target's damage reduction as 10 lower. Replaces Penetrating Attack.
+  [0] damage.all | value 0 | weapon group: @chosen | condition: treat the target's damage reduction as 10 lower
+
+## talents/weapon-specialist--crushing-assault
+Name: Crushing Assault [Weapon Specialist]
+Rule: When you damage a foe with a bludgeoning weapon you have Weapon Specialization for, your next attack against it this encounter gains +2 attack and +2 damage. Does not stack.
+  [0] attack.all | value 2 | marked | condition: next attack against the target of your Crushing Assault
+  [1] damage.all | value 2 | marked | condition: next attack against the target of your Crushing Assault
+
+## talents/weapon-specialist--devastating-attack
+Name: Devastating Attack [Weapon Specialist]
+Rule: Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.
+  [0] damage.all | value 0 | weapon group: @chosen | condition: treat the target's damage threshold as 5 lower
+
+## talents/weapon-specialist--disarming-attack
+Name: Disarming Attack [Weapon Specialist] | limited per encounter
+Rule: Choose an exotic weapon or weapon group you are proficient with. When disarming with it, ignore the target's armor bonus to Reflex Defense. Once per encounter, as a free action, gain +10 on the disarm attack.
+  [0] attack.all | value 0 | weapon group: @chosen | per: item | condition: disarming: ignore the target's armor bonus to Reflex Defense
+
+## talents/weapon-specialist--penetrating-attack
+Name: Penetrating Attack [Weapon Specialist]
+Rule: Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage reduction as 5 lower. Can be taken more than once for different groups.
+  [0] damage.all | value 0 | weapon group: @chosen | condition: treat the target's damage reduction as 5 lower
+
+## talents/wingman--concentrate-all-fire
+Name: Concentrate All Fire [Wingman]
+Rule: When you aid another on an ally's vehicle weapon attack and it hits, it deals +1 die of damage. Once per attack.
+  [0] attack.ranged | value 0 | condition: aiding an ally's vehicle weapon attack: if it hits, it deals +1 die
+
+## talents/yuuzhan-vong-biotech--veiled-biotech
+Name: Veiled Biotech [Yuuzhan Vong Biotech]
+Rule: +10 competence bonus on Deception and Stealth checks to conceal biotech or bio-implants. Draw a concealed biotech item as a swift action; if you attack with it this turn, the target loses its Dexterity bonus against that first attack.
+  [2] attack.all | value 0 | condition: concealed biotech weapon drawn this turn: target loses its Dexterity bonus against the first attack
+
+## feats/accelerated-strike
+Name: Accelerated Strike | limited per encounter
+Rule: Once per encounter, when using only weapons you are proficient with, take a full attack action as a standard action.
+  [0] attack.all | value 0 | per: encounter | condition: once per encounter: full attack as a standard action, with proficient weapons only
+
+## feats/acrobatic-strike
+Name: Acrobatic Strike
+Rule: After you Tumble to avoid a foe's Attack of Opportunity, your next attack roll against that foe before the end of this turn gets a +2 competence bonus.
+  [0] attack.all | value 2 (competence) | condition: next attack this turn against a foe whose Attack of Opportunity you avoided by Tumbling
+
+## feats/aquatic-specialists
+Name: Aquatic Specialists
+Rule: +3 competence bonus on Swim checks, +1 more per ally within 12 squares who also has this feat (max +7). You swim at half speed as a move action or full speed as a full-round action.
+  [2] speed | value 0 | condition: swim at half speed as a move action, or full speed as a full-round action
+
+## feats/ascension-specialists
+Name: Ascension Specialists
+Rule: +3 competence bonus on Climb checks, +1 more per ally within 12 squares who also has this feat (max +7). You climb at half speed as a move action or full speed as a full-round action.
+  [2] speed | value 0 | condition: climb at half speed as a move action, or full speed as a full-round action
+
+## feats/assured-attack
+Name: Assured Attack
+Rule: When an attack deals damage with several damage dice, you may reroll the lowest die, but must keep the new result.
+  [0] damage.all | value 0 | kind: reroll | condition: several damage dice: reroll the lowest die; the second result stands
+
+## feats/binary-mind
+Name: Binary Mind
+Rule: An enemy using a mind-affecting effect against you rolls twice and keeps the lower result.
+  [0] defense.will | value 0 | kind: rollTwice | condition: an enemy using a mind-affecting effect on you rolls twice and keeps the lower result
+
+## feats/bothan-will
+Name: Bothan Will
+Rule: Whenever an attack or skill check against your Will Defense fails, you gain a +2 circumstance bonus to Will Defense until the start of your next turn.
+  [0] defense.will | value 0 | condition: an attack or skill check against your Will Defense fails: +2 circumstance bonus to Will Defense until the start of your next turn
+
+## feats/brink-of-death
+Name: Brink of Death
+Rule: When your attack deals enough damage to kill a target, you may reduce it to 0 hit points instead, leaving it unconscious but alive.
+  [0] damage.all | value 0 | condition: may leave a target you would kill at 0 hit points, unconscious
+
+## feats/burst-of-speed
+Name: Burst of Speed
+Rule: As a move action, move up to twice your speed. At the end of the movement you move -1 step on the condition track.
+  [0] speed | value 0 | condition: Burst of Speed: move action to move up to twice your speed, then -1 step on the condition track
+
+## feats/clawed-subspecies
+Name: Clawed Subspecies
+Rule: You have claws as natural weapons: your unarmed attacks can deal 1d6 slashing damage instead of normal unarmed damage. You are always considered armed.
+  [0] damage.melee | value 0 | weapon group: Unarmed | condition: claws: 1d6 slashing instead of normal unarmed damage; always considered armed

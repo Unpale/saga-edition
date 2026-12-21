@@ -1,0 +1,83 @@
+{
+  "_id": "sagaEe0370d66d57",
+  "name": "Anti-Rad Dose",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "category": "Medical",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 50,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.treatInjury",
+        "value": 5,
+        "condition": "The creature was given an anti-rad dose",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "skillUse": "treat-injury-treat-radiation"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Anti-Rad Dose",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "+10 equipment bonus to Fortitude Defense against radiation.",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 10,
+            "condition": "against radiation",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "description": "<p>Injected dose. The recipient gains +10 equipment to Fortitude Defense against radiation, and Treat Injury checks to cure radiation damage on them gain +5 equipment.</p>",
+    "stackable": true,
+    "size": "fine",
+    "plural": "Anti-Rad Doses"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 785000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

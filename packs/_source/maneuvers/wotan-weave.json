@@ -1,0 +1,64 @@
+{
+  "_id": "sagaMv117fc9b490",
+  "name": "Wotan Weave",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "Self.",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Your vehicle's speed is halved (rounded down), and it gains a further +1 to Reflex Defense until the start of your next turn."
+      },
+      {
+        "dc": 20,
+        "text": "Your vehicle's speed is halved (rounded down), and it gains a further +2 to Reflex Defense until the start of your next turn."
+      },
+      {
+        "dc": 25,
+        "text": "Your vehicle's speed is halved (rounded down), and it gains a further +5 to Reflex Defense until the start of your next turn."
+      }
+    ],
+    "special": "Use only in a turn in which you fly defensively. If it would reduce your speed to 0 squares, the maneuver automatically fails.",
+    "action": "swift",
+    "actionTimes": 1,
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 1,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 15
+      },
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 20
+      },
+      {
+        "target": "defense.reflex",
+        "value": 5,
+        "formula": "",
+        "type": "maneuver",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 25
+      }
+    ],
+    "description": "<p>While flying defensively, you corkscrew to gain extra Reflex Defense at the cost of half your speed.</p>",
+    "does": "weave"
+  }
+}

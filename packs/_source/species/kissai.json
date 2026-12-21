@@ -1,0 +1,100 @@
+{
+  "_id": "sagaS1d39d085ad6",
+  "name": "Kissai",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": -2,
+      "cha": 2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, Sith",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "bonus.more",
+        "value": 1,
+        "formula": "",
+        "type": "morale",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1
+      },
+      {
+        "target": "bonus.more",
+        "value": 1,
+        "formula": "",
+        "type": "insight",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1
+      }
+    ],
+    "effects": [
+      {
+        "label": "Warrior's Awareness",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Gains the benefits of Uncanny Dodge I and Uncanny Dodge II until the start of your next turn.",
+        "modifiers": [],
+        "action": "reaction",
+        "rules": [
+          "uncannyDodge",
+          "noFlank"
+        ]
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sith.</p><p>Inspired: any morale or insight bonus it receives is increased by +1. Warrior's Awareness: once per encounter as a Reaction, gains Uncanny Dodge I and II until the start of its next turn. Weapon Familiarity: treats the Massassi lanvarok as a simple ranged weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "Sith"
+    ],
+    "familiarWeapons": [
+      "massassi lanvarok"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 205000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

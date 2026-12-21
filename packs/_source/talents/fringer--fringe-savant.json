@@ -1,0 +1,45 @@
+{
+  "_id": "sagaTe33d830ecee",
+  "name": "Fringe Savant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fringer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you roll a natural 20 on a skill check during an encounter, gain a temporary Force Point that lasts until the encounter ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Temporary Force Point, in an encounter",
+        "on": "natural20",
+        "rollTarget": "skill.all",
+        "applies": "self",
+        "duration": "manual",
+        "regains": "forcePoint"
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1028000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,74 @@
+<header class="npc-block">
+  <div class="npc-id">
+    <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="who">
+      <input class="name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'SAGA.Name'}}">
+      <p class="kind">
+        <select name="system.size" aria-label="{{localize 'SAGA.Size.label'}}">{{selectOptions sizes selected=system.size localize=true}}</select>
+        <span>{{#if kind}}{{kind}}{{else}}{{localize "SAGA.Npc.noKind"}}{{/if}}</span>
+      </p>
+    </div>
+    {{#if leader}}<a class="follows" data-action="openLeader"><img src="{{leader.img}}" alt=""> {{localize "SAGA.Follower.follows" leader=leader.name}}</a>{{/if}}
+    <label class="cl" data-tooltip="{{localize (ifThen hasClasses 'SAGA.Npc.clTip' 'SAGA.Npc.clTypeTip')}}">
+      <span>{{localize "SAGA.Npc.cl"}}</span>
+      <input type="number" name="system.clManual" value="{{clTyped}}" placeholder="{{cl}}" min="0">
+    </label>
+    <button type="button" class="build" data-action="openBuild" data-tooltip="{{localize 'SAGA.Npc.buildTip'}}"><i class="fa-solid fa-wrench" inert></i></button>
+  </div>
+
+  <div class="npc-life">
+    <div class="hp" data-tooltip="{{localize 'SAGA.HP'}}">
+      <input class="now" type="number" name="system.hp.value" value="{{system.hp.value}}" aria-label="{{localize 'SAGA.HPCurrent'}}">
+      <span class="of">/</span>
+      {{#if fixedHp}}<span class="max">{{system.hp.max}}</span>
+      {{else}}<input class="max" type="number" name="system.hp.max" value="{{system.hp.max}}" aria-label="{{localize 'SAGA.HPMax'}}">{{/if}}
+      <span class="bar"><i style="width: {{hpPercent}}%"></i></span>
+    </div>
+    {{#if effectShield}}<span class="shield-now" data-tooltip="{{effectShield.name}}"><i class="fa-solid fa-shield-halved" inert></i> {{localize "SAGA.Item.ShieldNow"}} {{effectShield.rating}}</span>{{/if}}
+    <select class="attitude" name="system.attitude" data-tooltip="{{localize 'SAGA.Attitude.label'}}" aria-label="{{localize 'SAGA.Attitude.label'}}">{{selectOptions attitudes selected=system.attitude}}</select>
+    <input class="change" type="number" data-hp-change placeholder="{{localize 'SAGA.Npc.hpChange'}}" data-tooltip="{{localize 'SAGA.Npc.hpChangeTip'}}" aria-label="{{localize 'SAGA.Npc.hpChangeTip'}}">
+    <div class="track pc" role="group" aria-label="{{localize 'SAGA.Condition.label'}}" data-step="{{system.condition}}">
+      {{#each conditionSteps}}
+      <button type="button" class="step{{#if active}} active{{/if}}{{#if passed}} passed{{/if}}" data-action="setCondition" data-step="{{index}}" aria-pressed="{{active}}">{{localize label}}</button>
+      {{/each}}
+    </div>
+    {{#unless system.isFollower}}<button type="button" class="tool{{#if secondWind.ready}} ready{{/if}}" data-action="secondWind" data-tooltip="{{localize 'SAGA.SecondWind.tip'}}"><i class="fa-solid fa-wind" inert></i> {{secondWind.left}}/{{secondWind.max}}</button>{{/unless}}
+    <button type="button" class="tool{{#if conditions.prone}} ready{{/if}}" data-action="toggleProne" data-tooltip="{{localize (ifThen conditions.prone 'SAGA.Conditions.standUpTip' 'SAGA.Conditions.fallProneTip')}}"><i class="fa-solid fa-person-falling" inert></i></button>
+  </div>
+
+  <div class="npc-stats">
+    {{#each defenseLine}}
+    <div class="stat" data-tooltip="{{localize label}}"><b>{{total}}</b><span>{{localize short}}</span></div>
+    {{/each}}
+    <div class="stat" data-tooltip="{{localize 'SAGA.Threshold'}}"><b>{{system.threshold.total}}</b><span>{{localize "SAGA.Npc.threshold"}}</span></div>
+    {{#if system.dr}}<div class="stat"><b>{{system.dr}}</b><span>{{localize "SAGA.DR.label"}}</span></div>{{/if}}
+    <div class="stat"{{#if speedsLine}} data-tooltip="{{speedsLine}}"{{/if}}><b>{{movement.total}}</b><span>{{localize "SAGA.Speed"}}{{#if speedsLine}} +{{/if}}</span></div>
+    {{#each quickRolls}}
+    <button type="button" class="stat roll" data-action="rollSkill" data-skill="{{key}}" data-tooltip="{{localize label}}"><b>{{total}}</b><span>{{localize (concat 'SAGA.Npc.short.' key)}}</span></button>
+    {{/each}}
+    {{#unless system.isFollower}}<div class="stat points"><a data-action="useForcePoint" data-tooltip="{{localize 'SAGA.Force.useTip'}}"><i class="fa-solid fa-star" inert></i></a><input type="number" name="system.forcePoints.value" value="{{system.forcePoints.value}}"><span>{{localize "SAGA.Npc.forcePoints"}}</span></div>{{/unless}}
+  </div>
+
+  {{#if effects.length}}
+  <div class="npc-effects">
+    {{#each effects}}
+    <span class="effect-chip" data-effect-id="{{id}}" data-tooltip="{{tooltip}}"><img src="{{img}}" alt="">{{name}}{{#if remaining}} <small>{{remaining}}</small>{{/if}}
+      <a data-action="removeEffect" aria-label="{{localize 'SAGA.Effect.remove'}}"><i class="fa-solid fa-xmark" inert></i></a></span>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if turn}}
+  <div class="turn-actions">
+    <span class="eyebrow">{{#if turn.leader}}{{localize "SAGA.Follower.onTurn" leader=turn.leader}}{{else}}{{localize (ifThen turn.surprise "SAGA.Turn.surprise" "SAGA.Turn.yours")}}{{/if}}</span>
+    {{#each turn.slots}}
+    <button type="button" class="turn-slot{{#unless left}} is-used{{/unless}}{{#if why}} is-blocked{{/if}}" data-action="toggleTurnSlot" data-slot="{{slot}}" data-tooltip="{{localize (ifThen left 'SAGA.Turn.leftTip' 'SAGA.Turn.usedTip')}}">{{localize label}}{{#if count}} {{count}}{{/if}}{{#if why}} <small>{{why}}</small>{{/if}}</button>
+    {{/each}}
+    <span class="hint moved">{{localize "SAGA.Turn.moved"}} {{turn.moved}} / {{turn.speed}}</span>
+    {{#unless turn.leader}}<span class="turn-waits">
+      <button type="button" class="turn-slot" data-action="delay" data-tooltip="{{localize 'SAGA.Waiting.delayTip'}}"><i class="fa-solid fa-hourglass-start" inert></i></button>
+      <button type="button" class="turn-slot" data-action="ready" data-tooltip="{{localize 'SAGA.Waiting.readyTip'}}"><i class="fa-solid fa-hourglass-half" inert></i></button>
+    </span>{{/unless}}
+  </div>
+  {{/if}}
+</header>

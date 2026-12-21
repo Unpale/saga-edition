@@ -1,0 +1,84 @@
+{
+  "_id": "sagaLec15c12807d",
+  "name": "Improved Thought Bomb",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Thought Bomb",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Thought Bomb: spend a Force Point to target all enemies within 5 squares, or a Destiny Point to target all enemies in line of sight",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Thought Bomb"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "All enemies within 5 squares",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "setArea": "around",
+        "setAreaRadius": 5,
+        "setAreaWho": "enemies"
+      },
+      {
+        "label": "All enemies in line of sight",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "setArea": "around",
+        "setAreaRadius": 200,
+        "setAreaWho": "enemies"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>You may spend a Force Point to have Thought Bomb target all enemies within 5 squares of you, or a Destiny Point to target all enemies within your line of sight.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 57000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

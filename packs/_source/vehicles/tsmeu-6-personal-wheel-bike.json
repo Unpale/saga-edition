@@ -1,0 +1,101 @@
+{
+  "_id": "sagaV9556d5c2838",
+  "name": "Tsmeu-6 Personal Wheel Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "large",
+    "scale": "character",
+    "cl": 3,
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 16
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 50,
+      "max": 50,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 4,
+    "condition": 0,
+    "speed": {
+      "character": 10,
+      "starship": 0
+    },
+    "maxVelocity": "330 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "cover",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 1,
+    "cargo": "10 Kilograms",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "15,000",
+    "stations": [
+      {
+        "id": "b632e412",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "14d2967e",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Also counts as a wheeled.</p><p>Moves also: 6 Squares (Walking).</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "Tsmeu-6 Personal Wheel Bike",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 41100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 3,
+        "reflex": 16,
+        "flatFooted": 13,
+        "fortitude": 15,
+        "threshold": 20,
+        "hp": 50,
+        "initiative": 10,
+        "perception": 8,
+        "pilot": 10,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 15,
+        "baseAttack": 5,
+        "weapons": {}
+      }
+    }
+  }
+}

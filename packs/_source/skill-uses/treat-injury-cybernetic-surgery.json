@@ -1,0 +1,50 @@
+{
+  "_id": "sagaKcd45cbdc7c4",
+  "name": "Install Cybernetics",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-cybernetic-surgery",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "On yourself (prostheses only)",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "Try again after another hour.",
+    "success": "The cybernetic device is installed.",
+    "failure": "Not installed; try again after another hour.",
+    "tiers": [],
+    "description": "<p>The cybernetic device is installed. Not installed; try again after another hour.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

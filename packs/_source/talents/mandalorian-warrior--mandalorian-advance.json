@@ -1,0 +1,46 @@
+{
+  "_id": "sagaTcd7cb3fe234",
+  "name": "Mandalorian Advance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mandalorian Warrior",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "before any other action",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "move",
+        "grantSquares": "@speed"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, on your turn before any other action, move up to your speed as a free action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5442000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

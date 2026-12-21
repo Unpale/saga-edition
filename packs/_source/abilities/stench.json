@@ -1,0 +1,31 @@
+{
+  "_id": "sagaAb33d55b1702",
+  "name": "Stench",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>Each round a creature is within 2 squares, the stench attacks its Fortitude Defense (+5). On a hit the target is nauseated for 1 round and can take only a single move action that round.</p>",
+    "attack": 5,
+    "defense": "fortitude",
+    "aura": 2,
+    "lasts": 1,
+    "effect": "Nauseated: only a single move action this round.",
+    "who": "unlike",
+    "blocksActions": [
+      "standard",
+      "swift"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Dinko",
+        "Dinko Pack"
+      ],
+      "plain": "Stench",
+      "covers": [
+        "Stench"
+      ]
+    }
+  }
+}

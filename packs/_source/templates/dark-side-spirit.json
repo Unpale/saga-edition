@@ -1,0 +1,44 @@
+{
+  "_id": "sagaTpl5d61134b3",
+  "_key": "!items!sagaTpl5d61134b3",
+  "name": "Dark Side Spirit",
+  "type": "trait",
+  "img": "icons/svg/ice-aura.svg",
+  "system": {
+    "description": "<p>A dark side Force-user lingering after death, anchored to a place or an object. Melee and ranged attacks pass through it, and telekinetic powers do not touch it. It has no Constitution (Endurance uses Charisma), +4 Charisma, and loses the talents and feats that need Constitution. Its Dark Side Score never goes down.</p><p>As a standard action it can travel to any place it knows that holds dark side energy, or possess a willing adjacent creature with a Dark Side Score: it then uses that body's Strength, Dexterity and Constitution, can be attacked and can attack, and loses this template's other benefits until it leaves.</p><p>It can be destroyed by destroying its anchor (unless it spends Force Points equal to its Dark Side Score), or by Use the Force checks against its Will Defense: with the light side (a penalty equal to its Dark Side Score) or with a Sith amulet, 2d6 Force damage each.</p>",
+    "template": {
+      "abilities": {
+        "cha": 4
+      },
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "character"
+      ],
+      "kind": "spirit",
+      "summary": "Incorporeal, no Constitution, Charisma +4",
+      "noConstitution": true,
+      "unit": "dark"
+    },
+    "modifiers": [
+      {
+        "target": "skill.endurance",
+        "value": 0,
+        "formula": "@abilities.cha.mod",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "rules": [
+      "incorporeal"
+    ],
+    "immune": [
+      "telekinetic"
+    ],
+    "effects": []
+  },
+  "effects": [],
+  "flags": {}
+}

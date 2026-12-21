@@ -1,0 +1,50 @@
+{
+  "_id": "sagaLb19bb8723be",
+  "name": "Improved Move Light Object",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Move Light Object as a swift action",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "use-the-force-move-light-object",
+        "action": "swift"
+      },
+      {
+        "target": "skill.useTheForce",
+        "condition": "Move Light Object as a projectile: a move action",
+        "skillUse": "use-the-force-move-light-object-projectile",
+        "action": "move"
+      }
+    ],
+    "effects": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Move Light Object takes a swift action instead of a move action. Hurling the light object as a projectile takes a move action instead of a standard action.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "sagaT7be0e7402c3",
+  "name": "Omens",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gand Findsman",
+    "prerequisites": [
+      "Findsman Ceremonies"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Attack",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "next attack roll before the end of your next turn",
+            "group": "",
+            "useSkill": "",
+            "type": "insight"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Reflex",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Until the end of your next turn.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "insight"
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an ally within 10 squares in sight rolls a natural 1 or 20 on an attack, gain +2 insight on your next attack before the end of your next turn or +2 Reflex Defense until then.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5848000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

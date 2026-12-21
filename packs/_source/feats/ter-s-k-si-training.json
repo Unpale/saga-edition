@@ -1,0 +1,48 @@
+{
+  "_id": "sagaF7c1284e1b24",
+  "name": "Teräs Käsi Training",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Martial Arts I"
+    ],
+    "grantsFeats": [],
+    "requirements": "Strength 13",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "ignore.threshold",
+        "value": 5,
+        "confirm": true,
+        "group": "Unarmed",
+        "per": "round",
+        "max": 1,
+        "used": 0
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per round, when your unarmed attack hits, the target's damage threshold counts as 5 lower for that attack. Teras Kasi Basics: your unarmed damage is that of one size larger.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 218000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

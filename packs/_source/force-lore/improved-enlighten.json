@@ -1,0 +1,64 @@
+{
+  "_id": "sagaLe314a806dce",
+  "name": "Improved Enlighten",
+  "type": "forceTechnique",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "power": "Enlighten",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Improved Enlighten: spend a Force Point to have Enlighten affect one additional ally",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "Enlighten"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "One more ally",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "needs": [],
+        "moreTargets": "1"
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use Enlighten, you may spend a Force Point to affect one more ally.</p>",
+    "rules": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 39000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

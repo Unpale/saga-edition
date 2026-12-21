@@ -1,0 +1,50 @@
+{
+  "_id": "sagaT6af55db0217",
+  "name": "Damaging Disarm",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [
+      "Ranged Disarm"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.times",
+        "value": 0.5,
+        "keep": "second",
+        "max": 1,
+        "when": [
+          "ranged",
+          "disarm"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>A successful ranged disarm also deals half damage to the target.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5710000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

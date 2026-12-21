@@ -1,0 +1,71 @@
+{
+  "_id": "sagaF78a81c2aa02",
+  "name": "Autofire Assault",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Weapon Focus with the chosen weapon",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "same area as last turn: penalty -2 instead of -5 (-1 braced or Controlled Burst); not with Autofire Sweep or Burst Fire",
+        "group": "@chosen",
+        "useSkill": "",
+        "when": [
+          "autofire"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      },
+      {
+        "target": "damage.ranged",
+        "condition": "same area as last turn",
+        "group": "@chosen",
+        "when": [
+          "autofire"
+        ],
+        "confirm": true,
+        "dice": 1
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>With your Weapon Focus weapon, an autofire attack at the same area you autofired last turn takes only -2 (-1 with a braced autofire-only weapon or Controlled Burst) and deals +1 die of damage. Not with Autofire Sweep or Burst Fire.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 353000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

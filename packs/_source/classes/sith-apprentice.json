@@ -1,0 +1,76 @@
+{
+  "_id": "sagaPba767d2d551",
+  "name": "Sith Apprentice",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 2,
+    "fortitude": 2,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Armor Specialist",
+      "Duelist",
+      "Lightsaber Combat",
+      "Sith",
+      "Sith Commander",
+      "Sith Alchemy"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needFeats": [
+      "Force Sensitivity",
+      "Weapon Proficiency (Lightsabers)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "The Sith",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": true,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+    "features": [
+      {
+        "level": 1,
+        "name": "Fallen Jedi",
+        "text": "A Jedi who turns to the dark side and takes this class keeps all Jedi class features, including talents, Force powers, bonus feats and other abilities. The only exception is Force powers with the Light Side descriptor, which the character can no longer use."
+      }
+    ],
+    "techniqueLevels": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A dark side lightsaber wielder with a full attack progression and a Force technique at every even level, whose class features depend on staying fully dark.</p>",
+    "effects": [],
+    "keepDarkness": true,
+    "rules": [
+      "noLightSide"
+    ]
+  }
+}

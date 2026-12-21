@@ -1,0 +1,65 @@
+{
+  "_id": "sagaTbb797243757",
+  "name": "Skill Confidence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Superior Skills",
+    "prerequisites": [
+      "Critical Skill Success"
+    ],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Bonus hit points",
+        "on": "natural19",
+        "rollTarget": "skill.@chosen",
+        "tempHp": "@abilities.cha.mod"
+      },
+      {
+        "applies": "self",
+        "duration": "turnEnd",
+        "label": "+5 on another skill",
+        "on": "natural19",
+        "rollTarget": "skill.@chosen",
+        "endsOn": "check",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 5,
+            "condition": "once, on another skill",
+            "type": "competence",
+            "confirm": true
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Choose a trained skill. A natural 19 or 20 on it grants Critical Skill Success plus bonus hit points equal to your Charisma modifier. Can be taken again for a different skill.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5738000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

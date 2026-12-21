@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHz399033f75f",
+  "name": "Undertow",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 4,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Aquatic",
+    "trigger": "A creature starts its turn in the undertow.",
+    "attack": 6,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Pulls the target 6 squares underwater and immobilizes it.",
+    "missEffect": "Pulls the target 3 squares underwater.",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until it leaves the undertow.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "swim",
+        "dc": 16,
+        "requires": "",
+        "text": "As a reaction, is not affected.",
+        "ends": false
+      }
+    ],
+    "special": "A creature pulled underwater starts to drown (see Endurance for holding breath and drowning).",
+    "description": "<p>A current that drags swimmers under.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

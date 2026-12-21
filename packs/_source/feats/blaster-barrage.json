@@ -1,0 +1,108 @@
+{
+  "_id": "sagaF38a179bbc74",
+  "name": "Blaster Barrage",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Coordinated Attack"
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "if it damages a target: allies gain +2 circumstance on autofire against it until your next turn",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "autofire"
+        ],
+        "action": "",
+        "confirm": true,
+        "state": [],
+        "dice": 0
+      }
+    ],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Autofire attacks against the target {source} just damaged gain +2.",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 2,
+            "type": "circumstance",
+            "marked": true,
+            "markedBy": "Blaster Barrage",
+            "markOf": "source",
+            "when": [
+              "autofire"
+            ]
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Target",
+        "applies": "target",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Damaged by {source}.",
+        "modifiers": [],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "autofire"
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When your autofire attack damages at least one target in the area, your allies gain +2 circumstance on their autofire attacks against that target until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 237000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

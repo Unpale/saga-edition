@@ -1,0 +1,63 @@
+{
+  "_id": "sagaT7605ea93411",
+  "name": "Prudent Escape",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Espionage",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Two allies within 6 squares",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May move up to your speed now as a reaction without provoking.",
+        "modifiers": [],
+        "action": "reaction"
+      },
+      {
+        "label": "You",
+        "trigger": "drop",
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you drop a target to 0 hit points or knock it out, you and two allies in sight within 6 squares may move up to speed as a reaction without provoking.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5716000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

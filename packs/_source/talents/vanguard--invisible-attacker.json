@@ -1,0 +1,64 @@
+{
+  "_id": "sagaT9bcf9347d77",
+  "name": "Invisible Attacker",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Vanguard",
+    "prerequisites": [
+      "Maximize Cover"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetUnaware"
+        ],
+        "action": "",
+        "confirm": false,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your ranged attacks deal +1 die of damage against a target unaware of you.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5090000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,181 @@
+{
+  "_id": "sagaYbfa031b69c4",
+  "name": "Jamming Array",
+  "type": "vehicleSystem",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "sensor",
+    "quantity": 1,
+    "cost": "20000 (Base)",
+    "costBase": 20000,
+    "costBySize": true,
+    "stock": false,
+    "emplacementPoints": 5,
+    "availability": "Common",
+    "station": "",
+    "damage": "",
+    "multiplier": 1,
+    "damageType": "",
+    "ion": false,
+    "attackBonus": 0,
+    "damageBonus": 0,
+    "range": "",
+    "rangesCharacter": "",
+    "rangesStarship": "",
+    "autofire": false,
+    "autofireOnly": false,
+    "area": "",
+    "areaRadius": 1,
+    "battery": 1,
+    "pointDefense": false,
+    "guided": false,
+    "group": "",
+    "tractor": false,
+    "hyperdriveClass": 0,
+    "driveSpeed": 0,
+    "ammoType": "",
+    "ammoCapacity": 0,
+    "ammoLeft": 0,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "armorBonus": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Jamming array: jams every enemy starship within 6 squares (starship scale); your Use Computer check opposes attempts to overcome the jamming",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Jam starfighters",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Jammed by {source}: -6 on Use Computer checks to use communications or sensors, and on fire control.",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": -6,
+            "condition": "to use communications or sensors while jammed by {source} (starfighter)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "attack.ranged",
+            "value": -6,
+            "condition": "fire control jammed by {source}; cannot lower the ship's Intelligence modifier on attacks below +0",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Jammed: as a swift action, a Use Computer check (with the jamming penalty) opposed by {source}'s Use Computer check removes the penalties until the start of the system operator's next turn",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Jam space transports",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Jammed by {source}: -4 on Use Computer checks to use communications or sensors, and on fire control.",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": -4,
+            "condition": "to use communications or sensors while jammed by {source} (space transport)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "attack.ranged",
+            "value": -4,
+            "condition": "fire control jammed by {source}; cannot lower the ship's Intelligence modifier on attacks below +0",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Jammed: as a swift action, a Use Computer check (with the jamming penalty) opposed by {source}'s Use Computer check removes the penalties until the start of the system operator's next turn",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Jam capital ships",
+        "applies": "enemies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Jammed by {source}: -2 on Use Computer checks to use communications or sensors, and on fire control.",
+        "modifiers": [
+          {
+            "target": "skill.useComputer",
+            "value": -2,
+            "condition": "to use communications or sensors while jammed by {source} (capital ship)",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "attack.ranged",
+            "value": -2,
+            "condition": "fire control jammed by {source}; cannot lower the ship's Intelligence modifier on attacks below +0",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Jammed: as a swift action, a Use Computer check (with the jamming penalty) opposed by {source}'s Use Computer check removes the penalties until the start of the system operator's next turn",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Blinds the sensors and fire control of every enemy starship within 6 squares (starship scale), whatever its size: -6 for starfighters, -4 for space transports, -2 for capital ships on Use Computer checks to use communications or sensors and on fire control, which cannot drop Intelligence modifier on attacks below +0. A system operator can spend a swift action on an opposed Use Computer check to ignore this until their next turn. Colossal or larger ships only.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 96000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

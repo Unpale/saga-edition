@@ -1,0 +1,32 @@
+{
+  "_id": "sagaAbe15b56c87d",
+  "name": "Undertow",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>As an attack, it strikes at a target's Fortitude Defense. On a hit the target is dragged under the ground and moves -1 step down the condition track. It can do nothing until it makes a DC 15 Climb check as a standard action. For Subterranean creatures.</p>",
+    "attack": null,
+    "defense": "",
+    "steps": -1,
+    "trigger": "Its attack roll equals or beats the target's Fortitude Defense.",
+    "effect": "Underground: can take no actions but the check to climb out.",
+    "skills": [
+      {
+        "skill": "climb",
+        "dc": 15,
+        "requires": "",
+        "text": "A standard action. Climbs out of the ground.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Undertow",
+      "covers": [
+        "Undertow"
+      ]
+    }
+  }
+}

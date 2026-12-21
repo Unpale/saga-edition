@@ -1,0 +1,280 @@
+{
+  "_id": "sagaV51e9ca43be5",
+  "name": "AT-TE",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "walker",
+    "size": "gargantuan",
+    "scale": "character",
+    "cl": 12,
+    "abilities": {
+      "str": {
+        "value": 42
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 240,
+      "max": 240,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 9,
+    "condition": 0,
+    "speed": {
+      "character": 4,
+      "starship": 0
+    },
+    "maxVelocity": "60 km/h",
+    "space": {
+      "character": 6,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 7,
+    "quality": "expert",
+    "passengers": 38,
+    "cargo": "10 Tons",
+    "consumables": "15 Days",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "Not available for sale",
+    "stations": [
+      {
+        "id": "e13606e3",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "2369daf4",
+        "role": "gunner",
+        "label": "Rail Cannon",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "fa808ec9",
+        "role": "gunner",
+        "label": "Medium Laser Cannon",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "a3602c7b",
+        "role": "gunner",
+        "label": "Medium Laser Cannon",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "e43b1c3d",
+        "role": "gunner",
+        "label": "Medium Laser Cannon",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "186c8061",
+        "role": "gunner",
+        "label": "Medium Laser Cannon",
+        "actor": "",
+        "cover": "cover"
+      },
+      {
+        "id": "62424eba",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Moves also: 2 Squares (Climbing).</p><p>Payload: 48 Heavy Concussion Warheads.</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "AT-TE",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "04be905ffcf3ec15",
+      "name": "Rail Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 1,
+        "cost": "",
+        "costBase": 0,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 0,
+        "availability": "Military",
+        "station": "2369daf4",
+        "damage": "5d10",
+        "multiplier": 5,
+        "damageType": "",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": false,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A projectile cannon that throws explosive warheads at very high velocity. Like a mass-driver cannon, its recoil means it can only be mounted on a vehicle of Gargantuan size or larger.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ec7d057327c2ccca",
+      "name": "Medium Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "weapon",
+        "quantity": 6,
+        "cost": "4000",
+        "costBase": 4000,
+        "costBySize": false,
+        "stock": true,
+        "emplacementPoints": 1,
+        "availability": "Restricted",
+        "station": "fa808ec9",
+        "damage": "2d10",
+        "multiplier": 2,
+        "damageType": "energy",
+        "ion": false,
+        "attackBonus": 0,
+        "damageBonus": 0,
+        "range": "laserCannon",
+        "rangesCharacter": "",
+        "rangesStarship": "",
+        "autofire": true,
+        "autofireOnly": false,
+        "area": "",
+        "areaRadius": 1,
+        "battery": 1,
+        "pointDefense": false,
+        "guided": false,
+        "group": "Heavy Weapons",
+        "tractor": false,
+        "hyperdriveClass": 0,
+        "driveSpeed": 0,
+        "ammoType": "",
+        "ammoCapacity": 0,
+        "ammoLeft": 0,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "armorBonus": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 4800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 12,
+        "reflex": 14,
+        "flatFooted": 14,
+        "fortitude": 26,
+        "threshold": 46,
+        "hp": 240,
+        "initiative": 3,
+        "perception": 8,
+        "pilot": 3,
+        "mechanics": 8,
+        "useComputer": 8,
+        "grapple": 41,
+        "baseAttack": 5,
+        "weapons": {
+          "Rail Cannon": {
+            "attack": 7,
+            "damage": "5d10x5"
+          },
+          "Medium Laser Cannon": {
+            "attack": 7,
+            "damage": "2d10x2"
+          }
+        }
+      }
+    }
+  }
+}

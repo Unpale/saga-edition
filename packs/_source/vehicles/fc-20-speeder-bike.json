@@ -1,0 +1,94 @@
+{
+  "_id": "sagaV19031a36738",
+  "name": "FC-20 Speeder Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "medium",
+    "scale": "character",
+    "cl": 1,
+    "abilities": {
+      "str": {
+        "value": 17
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 36,
+      "max": 36,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 0,
+    "condition": 0,
+    "speed": {
+      "character": 8,
+      "starship": 0
+    },
+    "maxVelocity": "180 km/h",
+    "space": {
+      "character": 1,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "normal",
+    "passengers": 0,
+    "cargo": "2 Kilograms",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Licensed",
+    "cost": "4,000 (1,000 Used)",
+    "stations": [
+      {
+        "id": "b79719ad",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Crew: 1 (Darth Maul).</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "FC-20 Speeder Bike",
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "disposition": 0
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 14700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 1,
+        "reflex": 32,
+        "flatFooted": 25,
+        "fortitude": 13,
+        "threshold": 13,
+        "hp": 36,
+        "initiative": 23,
+        "perception": 9,
+        "pilot": 18,
+        "mechanics": 15,
+        "useComputer": 10,
+        "grapple": 18,
+        "baseAttack": 15,
+        "weapons": {}
+      }
+    }
+  }
+}

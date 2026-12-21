@@ -1,0 +1,52 @@
+{
+  "_id": "sagaK72d0e71d5cc",
+  "name": "Use Mount as Cover",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-use-mount-as-cover",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The mount gives you one-half cover against the attack.",
+    "failure": "You do not get the cover benefit.",
+    "tiers": [],
+    "description": "<p>In reaction to an attack against you, drop down and hang alongside your mount, using it as one-half cover.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "The mount covers you",
+        "atMargin": 0,
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "type": "cover"
+          }
+        ]
+      }
+    ],
+    "answers": [
+      "riding"
+    ]
+  }
+}

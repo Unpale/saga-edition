@@ -1,0 +1,37 @@
+{
+  "_id": "sagaT59f2e11d815",
+  "name": "Keep it Together",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Expert Pilot",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [
+      "keepItTogether"
+    ],
+    "description": "<p>Once per encounter, when a vehicle you pilot takes damage at or above its damage threshold, it does not move down the condition track.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1123000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

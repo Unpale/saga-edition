@@ -1,0 +1,37 @@
+{
+  "_id": "sagaAbb556cc52fb",
+  "name": "Pack Resistant",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Once a round, when an attack hits or misses it, it may make a Tail Slam attack as a reaction against one creature within its reach.</p>",
+    "action": "reaction",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Tail Slam",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "attacked",
+        "grants": "meleeAttack",
+        "uses": "1",
+        "usesPer": "round"
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Roggwart",
+        "Weakened Roggwart"
+      ],
+      "plain": "Pack Resistant",
+      "covers": [
+        "Pack Resistant"
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_id": "sagaS81d917fd5b8",
+  "name": "Sorcerer of Rhand",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": -2,
+      "dex": -2,
+      "con": 0,
+      "int": 4,
+      "wis": 2,
+      "cha": -2
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [],
+    "languages": "Basic, plus three bonus languages chosen at 1st level",
+    "rules": [],
+    "grantsFeats": [
+      "Force Sensitivity",
+      "Force Training"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "forcePowers",
+        "value": 0,
+        "condition": "Dark-Infused: of the powers from the bonus Force Training, half must be [Dark Side] and none [Light Side]",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "Intimidate: may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-intimidate"
+      },
+      {
+        "target": "defense.will",
+        "value": 5,
+        "condition": "against Persuasion",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "versusKinds": [
+          "persuasion"
+        ]
+      }
+    ],
+    "effects": [],
+    "description": "<p><strong>Ability modifiers:</strong> +4 Int, +2 Wis, -2 Str, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, plus three bonus languages chosen at 1st level.</p><p>May hover instead of walking. Beastly Traits: two traits tied to the dark side, created with GM approval or chosen from the Creature Generator. Bonus Feat: Force Sensitivity. Dark-Infused: bonus Force Training feat; half its powers must have the [Dark Side] descriptor and none the [Light Side] descriptor. Repulsive Appearance: may reroll Persuasion checks to Intimidate, keeping the better result, and has +5 Will Defense against Persuasion.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Basic",
+      "plus three bonus languages chosen at 1st level"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 193000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

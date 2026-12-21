@@ -1,0 +1,49 @@
+{
+  "_id": "sagaHz67bc8ed44a",
+  "name": "Falsin's Rot",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 7,
+    "keywords": [
+      "Contact",
+      "Natural",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature touches the fungus.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "1d8",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "day",
+    "recurrence": "Once a day until treated.",
+    "initiative": null,
+    "endsOnMiss": true,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 20,
+        "requires": "Medical kit",
+        "text": "Treats the infection.",
+        "ends": true
+      }
+    ],
+    "special": "A victim that stays at -3 steps on the condition track for two days from this hazard loses the use of an affected limb for good.",
+    "description": "<p>A parasitic fungus that spreads across the skin and eats away at the body.</p>",
+    "kinds": [
+      "contact",
+      "poison"
+    ],
+    "grade": null
+  }
+}

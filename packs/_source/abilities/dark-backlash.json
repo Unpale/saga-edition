@@ -1,0 +1,26 @@
+{
+  "_id": "sagaAb92ca250f11",
+  "name": "Dark Backlash",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>A creature that targets it with a [Mind-Affecting] Force power takes 3d8 Force damage at once.</p>",
+    "defense": "",
+    "damage": "3d8",
+    "trigger": "It is targeted by a [Mind-Affecting] Force power: set against the power's user.",
+    "keywords": [
+      "Force"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Derriphan"
+      ],
+      "plain": "Dark Backlash",
+      "covers": [
+        "Dark Backlash"
+      ]
+    }
+  }
+}

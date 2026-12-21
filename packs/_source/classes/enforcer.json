@@ -1,0 +1,158 @@
+{
+  "_id": "sagaPacfb785accd",
+  "name": "Enforcer",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 4,
+    "fortitude": 0,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Survivor",
+      "Enforcement"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "gatherInformation",
+      "perception"
+    ],
+    "needFeats": [],
+    "needTalents": 1,
+    "needTalentTrees": [
+      "Survivor"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "Must belong to a law enforcement or similar security organisation.",
+    "features": [
+      {
+        "level": 1,
+        "name": "Resources",
+        "text": "Each time you gain a level in this class you receive restricted or military equipment (including weapons or vehicles) worth your heroic level x 2,000 credits, delivered to a civilized, accessible location of your choice. You may decline it and add its value to the resources you receive at your next level."
+      },
+      {
+        "level": 2,
+        "name": "Targeted Suspect",
+        "text": "Spend a full-round action observing an opponent in combat, after that opponent has acted in the fight. For the rest of the encounter you gain a bonus on attack rolls and on Deception, Perception and Persuasion checks equal to one-half your class level, rounded down (+1 at 2nd level, up to +5 at 10th)."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Targeted Suspect: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      },
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Targeted Suspect: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      },
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Targeted Suspect: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      },
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Targeted Suspect: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "Targeted Suspect: against the opponent observed",
+        "group": "",
+        "useSkill": "",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      }
+    ],
+    "description": "<p>A law enforcement agent who receives restricted equipment from their organisation at each level and gains attack and social bonuses against a suspect they have studied.</p>",
+    "effects": [
+      {
+        "label": "Targeted Suspect",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Observed by {source}: {source} has a bonus on attacks and on Deception, Perception and Persuasion checks against it.",
+        "modifiers": [],
+        "action": "fullRound",
+        "fromLevel": 2
+      }
+    ],
+    "goods": [
+      {
+        "name": "Resources",
+        "each": "2000 * @heroicLevel",
+        "availability": [
+          "restricted",
+          "military"
+        ],
+        "fromLevel": 1,
+        "pays": false,
+        "adds": true,
+        "craft": true
+      }
+    ]
+  }
+}

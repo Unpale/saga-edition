@@ -1,0 +1,99 @@
+{
+  "_id": "sagaP9a727d0e876",
+  "name": "Vanguard",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 10,
+    "bab": "full",
+    "reflex": 2,
+    "fortitude": 4,
+    "will": 0,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Awareness",
+      "Survivor",
+      "Vanguard"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "perception",
+      "stealth"
+    ],
+    "needFeats": [],
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Camouflage",
+      "Commando"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Surprise Attack",
+        "text": "When you attack a target that is unaware of you or is otherwise denied its Dexterity bonus to Reflex Defense, you gain a bonus on your first attack roll in a round against that target equal to half your class level (+1 at 2nd level, +5 at 10th)."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "attack.melee",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "whenAny": [
+          "targetUnaware",
+          "targetFlatFooted"
+        ],
+        "fromLevel": 2,
+        "when": [
+          "firstOnTarget"
+        ]
+      },
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "whenAny": [
+          "targetUnaware",
+          "targetFlatFooted"
+        ],
+        "fromLevel": 2,
+        "when": [
+          "firstOnTarget"
+        ]
+      }
+    ],
+    "description": "<p>A scout who strikes first, attacking more accurately against enemies that are unaware of them or caught without their Dexterity bonus.</p>",
+    "effects": []
+  }
+}

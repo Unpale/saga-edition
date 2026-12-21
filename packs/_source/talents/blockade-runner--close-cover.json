@@ -1,0 +1,64 @@
+{
+  "_id": "sagaTce2c6f69bc3",
+  "name": "Close Cover",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blockade Runner",
+    "prerequisites": [
+      "Watch This"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "vehicleReflex",
+        "value": 5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "sharingSpace"
+        ],
+        "action": "",
+        "formula": "",
+        "type": "cover",
+        "vehicleKinds": []
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When sharing a space with a larger vehicle than the one you pilot, your vehicle gains a +5 cover bonus.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5835000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

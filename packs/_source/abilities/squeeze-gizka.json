@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb8395845081",
+  "name": "Squeeze (Gizka)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>It moves through spaces as if it were Diminutive.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Gizka"
+      ],
+      "plain": "Squeeze",
+      "covers": [
+        "Squeeze"
+      ]
+    }
+  }
+}

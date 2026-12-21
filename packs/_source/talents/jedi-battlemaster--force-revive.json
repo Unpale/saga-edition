@@ -1,0 +1,59 @@
+{
+  "_id": "sagaTe97f65ac0df",
+  "name": "Force Revive",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Battlemaster",
+    "prerequisites": [
+      "Battle Meditation",
+      "Jedi Battle Commander"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May catch its second wind at once as a reaction, though it still falls unconscious first.",
+        "modifiers": [],
+        "action": "reaction"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When an ally under your Battle Meditation drops to 0 hit points, spend a Force Point as a reaction to let it catch its second wind immediately.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "allyDrop"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5427000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

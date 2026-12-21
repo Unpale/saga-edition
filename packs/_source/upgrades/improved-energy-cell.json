@@ -1,0 +1,81 @@
+{
+  "_id": "sagaUab60df5ba75",
+  "name": "Improved Energy Cell",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 1,
+    "cost": 4000,
+    "costText": "",
+    "availability": "Common",
+    "only": "Pistols, rifles, heavy weapons and exotic ranged weapons that use a power pack",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "condition": "Improved Energy Cell: the Tech Specialist damage modification, if fitted, is a +3 equipment bonus",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The weapon gets twice as many shots from one power pack. If it also carries the Increased Weapon Damage modification from Tech Specialist, that equipment bonus on damage becomes +3.</p>",
+    "prefix": "High-Capacity",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "ranged",
+    "onlyGroups": [
+      "Pistols",
+      "Rifles",
+      "Heavy Weapons"
+    ],
+    "onlyExotic": true,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": true,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "ammoCapacity",
+        "how": "times",
+        "value": "2",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 39000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,44 @@
+{
+  "_id": "sagaT86fc04387e3",
+  "name": "Extra First Aid",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Advanced Medicine",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.again",
+        "value": 1,
+        "condition": "",
+        "skillUse": "treat-injury-first-aid"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use First Aid one extra time per day on a target that already received First Aid that day.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5140000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

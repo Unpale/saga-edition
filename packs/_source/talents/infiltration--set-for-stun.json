@@ -1,0 +1,76 @@
+{
+  "_id": "sagaT3866d60fa89",
+  "name": "Set for Stun",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infiltration",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "stun damage beyond the threshold moves the target -3 steps",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "stun"
+        ],
+        "action": "swift",
+        "confirm": true,
+        "state": [],
+        "dice": 0,
+        "actionTimes": 2
+      }
+    ],
+    "effects": [
+      {
+        "label": "Set for Stun was used: 1 step more",
+        "trigger": "threshold",
+        "triggerWhen": [
+          "ranged",
+          "stun"
+        ],
+        "asks": true,
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>With a ranged weapon dealing stun damage, spend two swift actions in one round: if your next attack's stun damage exceeds the target's threshold, it moves -3 steps instead of -2.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 2
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5182000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

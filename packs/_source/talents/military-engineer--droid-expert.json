@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT9629ad1171d",
+  "name": "Droid Expert",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Military Engineer",
+    "prerequisites": [
+      "Repairs on the Fly"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "use.healMargin",
+        "value": 1,
+        "keep": "second",
+        "max": 1,
+        "onlyFor": [
+          "mechanics-repair"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you repair a droid, restore 1 extra hit point for each point your Mechanics check beats DC 20.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5051000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

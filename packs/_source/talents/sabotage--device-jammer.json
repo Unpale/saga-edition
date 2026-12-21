@@ -1,0 +1,61 @@
+{
+  "_id": "sagaTdc40a14f88a",
+  "name": "Device Jammer",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sabotage",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "fullRound",
+        "skillUse": "mechanics-device-jammer"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a full-round action, pick a type of personal electronic equipment and make a DC 20 Mechanics check to build a jammer; such devices within 12 squares stop working for the encounter. Only one jammer active at a time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1,
+    "grantsUses": [
+      "mechanics-device-jammer"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5198000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

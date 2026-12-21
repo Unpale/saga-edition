@@ -1,0 +1,61 @@
+{
+  "_id": "sagaK4729e9edf3d",
+  "name": "Treat Space Sickness",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "key": "treat-injury-treat-space-sickness",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The persistent condition from space sickness is removed.",
+    "failure": "",
+    "tiers": [],
+    "common": false,
+    "skills": [
+      "treatInjury"
+    ],
+    "effects": [
+      {
+        "label": "Space sickness treated",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "clearsPersistent": true
+      }
+    ],
+    "description": "<p>Settle a creature made ill by weightlessness, so that it can recover as normal. Without treatment the persistent condition lasts until 8 hours of rest.</p>"
+  }
+}

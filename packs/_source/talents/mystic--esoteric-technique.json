@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTd15d8155ce5",
+  "name": "Esoteric Technique",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mystic",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "10 + @classLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "Bonus hit points from Esoteric Technique.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you spend a Force Point to activate a Force Technique or Force Secret, gain bonus hit points equal to 10 + your class level until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5294000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

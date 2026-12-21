@@ -1,0 +1,90 @@
+{
+  "_id": "sagaTe9b0f57beae",
+  "name": "Mobile Combatant",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Advance Patrol",
+    "prerequisites": [
+      "Forward Patrol",
+      "Watchful Step"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Evasive Assault",
+        "applies": "self",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "dodge"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Yielding Assault",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "first attack next turn against the enemy that damaged you",
+            "group": "",
+            "useSkill": "",
+            "type": "circumstance"
+          }
+        ],
+        "action": "reaction",
+        "trigger": "hurt",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: Evasive Assault (standard action attack; on damage gain +5 dodge to Reflex until your next turn ends), Expeditious Attack (standard action attack, then move half speed without provoking), Yielding Assault (when damaged, move half speed as a reaction; +2 on your next attack against that enemy).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5956000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

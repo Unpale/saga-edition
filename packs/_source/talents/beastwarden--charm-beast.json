@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT5f3e91585ba",
+  "name": "Charm Beast",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Beastwarden",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "useTheForce",
+        "skillUse": "persuasion-change-attitude",
+        "when": [
+          "targetAnimal"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use Use the Force in place of Persuasion to change the attitude of an undomesticated creature with Intelligence 2 or less, with no -5 penalty for a language barrier. Counts as the Dathomiri Witch talent of the same name.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5267000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

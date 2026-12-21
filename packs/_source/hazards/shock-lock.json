@@ -1,0 +1,61 @@
+{
+  "_id": "sagaHz219ed53161",
+  "name": "Shock Lock",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 8,
+    "keywords": [
+      "Artificial",
+      "Contact",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature tries a Mechanics check on a door or panel fitted with the lock.",
+    "attack": null,
+    "defense": "",
+    "damage": "1d6",
+    "damageType": "electricity",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "No attack roll is made; the damage is dealt automatically.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 28,
+        "requires": "",
+        "text": "Notices the lock.",
+        "ends": false
+      },
+      {
+        "skill": "mechanics",
+        "dc": 28,
+        "requires": "",
+        "text": "Disconnects the lock once it has been noticed.",
+        "ends": false
+      }
+    ],
+    "special": "One built into a control panel cannot be noticed and is switched off only with the right code; it may also disable the panel. The skill DCs are for a station of CL 8; the damage is the same at any.",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>A device that shocks anyone who tampers with what it guards.</p>"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_id": "sagaPde1721169d9",
+  "name": "Force Adept",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 2,
+    "will": 4,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Dark Side Devotee",
+      "Force Adept",
+      "Force Item",
+      "Imperial Inquisitor",
+      "Beastwarden",
+      "Mystic",
+      "Telepath"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needFeats": [
+      "Force Sensitivity"
+    ],
+    "needTalents": 3,
+    "needTalentTrees": [],
+    "needForceTalents": true,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [],
+    "techniqueLevels": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A Force user outside the lightsaber traditions who gains Force techniques at even levels and talents for Force-imbued items, beasts and the mind.</p>"
+  }
+}

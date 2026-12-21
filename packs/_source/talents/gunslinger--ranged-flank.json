@@ -1,0 +1,47 @@
+{
+  "_id": "sagaT6b2e58f65e0",
+  "name": "Ranged Flank",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Gunslinger",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Flank it from here",
+        "action": "swift",
+        "flanksFrom": true,
+        "text": "Flanked at range by {source}."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Armed with a pistol or rifle within 6 squares of a target, spend a swift action to count as occupying the nearest square adjacent to it for flanking. Only one target at a time.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5796000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "sagaRa9e31c9fcbe",
+  "name": "Duravlex Shell",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "accessory",
+    "quantity": 1,
+    "cost": 1000,
+    "costFactor": true,
+    "costText": "",
+    "weight": 10,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [
+      "licensed"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "light",
+    "armorBonus": 4,
+    "maxDex": 3,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 10,
+        "condition": "to resist fire and extreme heat",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Built-in light droid armor that also gives a +10 equipment bonus to Fortitude Defense to resist fire and extreme heat.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 847000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT0d3f3c49eaf",
+  "name": "Jet Pack Training",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Rocket Jumper",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "action.switch",
+        "value": 0,
+        "condition": "",
+        "action": "free",
+        "onlyFor": [
+          "Jet Pack",
+          "Mandalorian Jet Pack",
+          "Hush-About Personal Jet Pack"
+        ]
+      },
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "no check needed to land with a jet pack"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Activate a jet pack as a free action on your turn. No Pilot checks are needed to land safely with one.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5454000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

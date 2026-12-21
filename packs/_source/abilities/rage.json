@@ -1,0 +1,47 @@
+{
+  "_id": "sagaAb513564b713",
+  "name": "Rage",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>The first time a single attack deals it more damage than its Will Defense, it rages for 15 rounds: +2 rage bonus on melee attack and melee damage rolls. When the rage ends it moves -1 persistent step down the condition track, which lasts until it rests 10 minutes. Making it Friendly ends the rage.</p>",
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Rage",
+        "applies": "self",
+        "duration": "round",
+        "rounds": 15,
+        "statuses": [
+          "raging"
+        ],
+        "text": "Raging for 15 rounds. At the end: -1 persistent step until 10 minutes of rest. Made Friendly, the rage ends.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 2,
+            "condition": "",
+            "type": "rage"
+          }
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Reek"
+      ],
+      "plain": "Rage",
+      "covers": [
+        "Rage"
+      ]
+    }
+  }
+}

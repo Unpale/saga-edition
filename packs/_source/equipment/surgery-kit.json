@@ -1,0 +1,58 @@
+{
+  "_id": "sagaEd4cc47b8dde",
+  "name": "Surgery Kit",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "category": "Medical",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 10,
+    "cost": 1000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "condition": "A Surgery Kit is required to perform surgery; trained only",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "treat-injury-perform-surgery"
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>The instruments needed to perform surgery with Treat Injury. You must be trained in Treat Injury to use it.</p>",
+    "stackable": false,
+    "size": "small"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 779000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

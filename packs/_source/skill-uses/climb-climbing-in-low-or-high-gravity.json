@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK24dd5cd5e41",
+  "name": "Climbing in Low or High Gravity",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "climb"
+    ],
+    "key": "climb-climbing-in-low-or-high-gravity",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>In low gravity Climb DCs are halved and climbing movement is doubled. In high gravity Climb DCs are doubled and climb speed is halved (minimum 1 square).</p>",
+    "common": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "_id": "sagaAbf60d63e6a9",
+  "name": "Poison (Knobby White Spider)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its Sting damages a living creature, the poison attacks at +10 against Fortitude Defense: -1 step on a hit. A creature it moves to the bottom of the condition track is immobilized, not unconscious. It attacks again each round until a DC 15 Treat Injury check cures it.</p>",
+    "attack": 10,
+    "defense": "fortitude",
+    "steps": -1,
+    "recurs": "turnStart",
+    "livingOnly": true,
+    "kinds": [
+      "poison"
+    ],
+    "keywords": [
+      "Poison"
+    ],
+    "onDamage": [
+      "Sting"
+    ],
+    "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious.",
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 15,
+        "requires": "",
+        "text": "Ends the poison.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Knobby White Spider"
+      ],
+      "plain": "Poison",
+      "covers": [
+        "Poison"
+      ]
+    }
+  }
+}

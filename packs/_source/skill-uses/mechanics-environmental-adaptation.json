@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK2349b3e8a44",
+  "name": "Environmental Adaptation",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-environmental-adaptation",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "10 minutes (object) or 1 hour (vehicle)",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "fortitude",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed.",
+    "success": "Your check result is used in place of the object's or vehicle's Fortitude Defense against Extreme Temperatures and Atmospheric Hazards in that environment.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Spend 10 minutes on an object, or 1 hour on a vehicle, adapting it to an extreme environment, then make the check. If the result exceeds its Fortitude Defense, the result replaces that defense against Extreme Temperatures and Atmospheric Hazards of that environment. A different environment needs the process repeated. Taking 20 is allowed but takes 20 times as long.</p>",
+    "common": false
+  }
+}

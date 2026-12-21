@@ -1,0 +1,82 @@
+{
+  "_id": "sagaU5e4dc2876f6",
+  "name": "Componentization (Deluxe)",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "universal",
+    "slots": 2,
+    "cost": 0,
+    "costText": "",
+    "availability": "Common",
+    "only": "",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "condition": "Componentization: DC 30 to identify a disguised part (or Knowledge (Technology) DC 25)",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "value": 0,
+        "condition": "Componentization: DC 25 to identify a disguised part (or Perception DC 30)",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "attack.all",
+        "value": 0,
+        "condition": "Componentization: two full-round actions to assemble the item from its four parts",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>The item breaks down into four parts, each two sizes smaller than the item and disguised as some other piece of equipment. Putting it together takes two full-round actions. Recognising a part for what it is takes a DC 30 Perception check or a DC 25 Knowledge (Technology) check.</p>",
+    "prefix": "Modular",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": []
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 19000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

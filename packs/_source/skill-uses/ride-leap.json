@@ -1,0 +1,32 @@
+{
+  "_id": "sagaK8d1b75ee22c",
+  "name": "Leap",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "ride"
+    ],
+    "key": "ride-leap",
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "part of the mount's movement",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You stay on the mount as it leaps.",
+    "failure": "You do not stay on the mount.",
+    "tiers": [],
+    "description": "<p>Have your mount leap an obstacle as part of its movement. The distance jumped is worked out with your Ride modifier or the mount's Jump modifier, whichever is lower. A DC 15 Ride check is needed to stay on the mount when it leaps.</p>",
+    "common": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHzb1f9bdcf37",
+  "name": "The Madness of Knowledge",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [],
+    "environment": "Civilized",
+    "trigger": "A creature reads an ancient Sith text.",
+    "attack": 8,
+    "defense": "will",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -2,
+    "persistent": true,
+    "prone": false,
+    "effect": "-5 penalty to Will Defense.",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "Does not recur.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "8 hours of rest; cannot be done by the victim",
+        "text": "Treats the madness.",
+        "ends": true
+      }
+    ],
+    "special": "Until treated, whenever the victim rolls a natural 1 on an attack roll, its next attack roll before the end of the encounter must target an ally.",
+    "description": "<p>Reading ancient Sith writings can unhinge the mind of an unprepared reader.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

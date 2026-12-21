@@ -1,0 +1,50 @@
+{
+  "_id": "sagaE77d30fdb785",
+  "name": "Subcutaneous Comlink",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Advanced Cybernetics",
+    "implant": "cybernetic",
+    "rejection": 3,
+    "surgeryCost": 3000,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": 4000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "restricted"
+    ],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>A comlink implanted at the host's ears and throat. The host hears transmissions directly and can send by barely vocalising, so can use the comlink without making any sound others can hear.</p>",
+    "stackable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 885000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

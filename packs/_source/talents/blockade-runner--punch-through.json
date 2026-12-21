@@ -1,0 +1,39 @@
+{
+  "_id": "sagaTc5dc08193b7",
+  "name": "Punch Through",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Blockade Runner",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "punchThrough"
+    ],
+    "description": "<p>While you pilot a vehicle, smaller vehicles trying to dogfight you take -10 on their Pilot checks instead of -5.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5837000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

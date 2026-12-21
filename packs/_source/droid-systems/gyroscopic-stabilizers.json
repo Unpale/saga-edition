@@ -1,0 +1,71 @@
+{
+  "_id": "sagaR6b73cac0f61",
+  "name": "Gyroscopic Stabilizers",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "locomotion",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "",
+    "weight": 4,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 5,
+        "condition": "stability bonus on checks to resist being knocked prone (stacks with Extra Legs)",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "defense.all",
+        "value": 5,
+        "condition": "stability bonus against attempts to knock it prone (stacks with Extra Legs)",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>The droid gains a +5 stability bonus on checks and defenses to resist being knocked prone. This stacks with the bonus from Extra Legs.</p>",
+    "builtInWeapons": [],
+    "costBasis": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 810000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

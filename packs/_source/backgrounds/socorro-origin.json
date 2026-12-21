@@ -1,0 +1,21 @@
+{
+  "_id": "sagaBg52353e40c2",
+  "name": "Socorro Origin",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "planet",
+    "skills": [
+      "deception",
+      "stealth",
+      "survival"
+    ],
+    "anyKnowledge": false,
+    "picks": 2,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "Socorran",
+    "modifiers": [],
+    "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know its language.</p>"
+  }
+}

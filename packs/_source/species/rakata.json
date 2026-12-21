@@ -1,0 +1,248 @@
+{
+  "_id": "sagaSf41140d5cd4",
+  "name": "Rakata",
+  "type": "species",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "abilities": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 2,
+      "wis": -2,
+      "cha": 0
+    },
+    "variants": [],
+    "variant": "",
+    "classSkills": [],
+    "size": "medium",
+    "speed": 6,
+    "bonusFeats": 0,
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "conditionalFeats": [
+      {
+        "feat": "Weapon Focus (Simple Weapons)",
+        "skill": "",
+        "needsFeat": "Weapon Proficiency (Simple Weapons)",
+        "ability": "",
+        "atLeast": 0,
+        "bab": 0
+      }
+    ],
+    "languages": "Rakata",
+    "rules": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "nonProficient.less",
+        "value": 3,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1
+      },
+      {
+        "target": "armorCheck.step",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "keep": "second",
+        "max": 1
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "Ancient Knowledge: once per encounter, may use a trained-only application untrained",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "condition": "Ancient Knowledge: once per encounter, may use a trained-only application untrained",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "condition": "Ancient Knowledge: once per encounter, may use a trained-only application untrained",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "condition": "Ancient Knowledge: once per encounter, may use a trained-only application untrained",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "encounter",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "attack.all",
+        "value": 0,
+        "condition": "Conditional Bonus Feat: or Weapon Focus with a chosen exotic melee weapon it is proficient with, in place of Simple Weapons (add by hand)",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Force Blind: cannot take Force Sensitivity",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Rage",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "No Mechanics, Stealth, Use the Force or other patient skills. The condition it leaves lasts until 10 minutes of rest.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ],
+        "action": "swift",
+        "statuses": [
+          "raging"
+        ],
+        "roundsFormula": "5 + @abilities.con.mod",
+        "uses": "1 + @owned.extraRage",
+        "usesPer": "day",
+        "stepsAfter": -1,
+        "persistent": true
+      }
+    ],
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Rakata.</p><p>Ancient Knowledge: non-proficiency penalty with weapons is -2 instead of -5, and armor check penalty for unproficient armor drops a step (Heavy -5, Medium -2, Light none); once per encounter may use a trained-only use of Mechanics, Pilot, Treat Injury or Use Computer untrained. Conditional Bonus Feat: Weapon Focus (Simple Weapons) if proficient, or with a chosen proficient exotic melee weapon. Force Blind: cannot take Force Sensitivity. Primitive. Rage: once per day, Swift Action, +2 rage bonus on melee attack and damage for 5 + Con modifier rounds, no patience skills; then -1 persistent step until 10 minutes rest. Weapon Familiarity: Rakatan weapons count as their base type.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "knows": [
+      "Rakata"
+    ],
+    "withholdsFeats": [
+      "Weapon Proficiency (Pistols)",
+      "Weapon Proficiency (Rifles)",
+      "Weapon Proficiency (Heavy Weapons)"
+    ],
+    "familiarWeapons": [
+      "rakatan"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 208000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

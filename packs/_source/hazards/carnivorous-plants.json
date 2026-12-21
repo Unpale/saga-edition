@@ -1,0 +1,58 @@
+{
+  "_id": "sagaHzf3d51c34c8",
+  "name": "Carnivorous Plants",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 6,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature moves within 3 squares of the plant.",
+    "attack": 8,
+    "defense": "reflex",
+    "damage": "2d12",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "At the end of each of the target's turns while it stays within 3 squares.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 22,
+        "requires": "",
+        "text": "As a reaction, is not grabbed by the plant but still takes the damage.",
+        "ends": false
+      },
+      {
+        "skill": "knowledgeLifeSciences",
+        "dc": 22,
+        "requires": "",
+        "text": "Identifies the plant; +2 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "stealth",
+        "dc": 27,
+        "requires": "",
+        "text": "When starting a turn within 3 squares, goes unnoticed by the plant for 1 round.",
+        "ends": false
+      }
+    ],
+    "special": "If the attack beats Reflex Defense by 5 or more, the target is grabbed and dragged 1 square per round toward the plant. A target that reaches it is swallowed and can only be freed by destroying the plant (Reflex Defense 8, Fortitude Defense 14).",
+    "description": "<p>A large plant that lashes out with tendrils and drags prey in to eat it.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

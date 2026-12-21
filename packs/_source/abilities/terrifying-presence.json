@@ -1,0 +1,35 @@
+{
+  "_id": "sagaAb10eaa3c1fb",
+  "name": "Terrifying Presence",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>An enemy that starts its turn within 6 squares of it takes a -2 penalty on attack rolls. Mind-affecting fear effect.</p>",
+    "defense": "",
+    "aura": 6,
+    "who": "enemies",
+    "kinds": [
+      "mindAffecting",
+      "fear"
+    ],
+    "lasts": 1,
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": -2,
+        "condition": ""
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Chrysalis Rancor"
+      ],
+      "plain": "Terrifying Presence",
+      "covers": [
+        "Terrifying Presence"
+      ]
+    }
+  }
+}

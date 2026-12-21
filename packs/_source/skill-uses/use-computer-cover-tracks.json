@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK915b21c70d2",
+  "name": "Cover Tracks",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-cover-tracks",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "All your Use Computer checks on this computer",
+        "value": 5,
+        "to": "dc"
+      },
+      {
+        "label": "Others' Backtrail checks against you",
+        "value": -5,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>While accessing a computer, conceal your presence and what you did with it. You choose to raise the DC of all your Use Computer checks on that computer by 5; in return, anyone who later tries to Backtrail the computer to learn your identity and actions takes a -5 penalty on their Use Computer check. No separate check is rolled.</p>",
+    "common": false
+  }
+}

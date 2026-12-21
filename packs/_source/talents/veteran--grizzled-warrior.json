@@ -1,0 +1,115 @@
+{
+  "_id": "sagaTf2975aee4e1",
+  "name": "Grizzled Warrior",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Veteran",
+    "prerequisites": [
+      "Seen It All",
+      "Tested in Battle"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Guarded Assault",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "dodge"
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Double the Pain",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "formula": "@halfLevel",
+            "condition": "the attack {source} aided hits",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Defy the Odds",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "@abilities.con.value",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Bonus hit points from Defy the Odds.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Defy the Odds",
+        "applies": "self",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "@abilities.con.value",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "Bonus hit points from Defy the Odds.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5989000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

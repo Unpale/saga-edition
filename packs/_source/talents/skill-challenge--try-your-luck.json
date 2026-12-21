@@ -1,0 +1,39 @@
+{
+  "_id": "sagaT273a119835a",
+  "name": "Try Your Luck",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Skill Challenge",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "challengeLuck"
+    ],
+    "description": "<p>When you fail in a skill challenge, choose an ally. Its next check with that same skill in the challenge rolls twice and keeps the better.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5732000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

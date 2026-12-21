@@ -1,0 +1,153 @@
+{
+  "_id": "sagaP8e13c3962c5",
+  "name": "Independent Droid",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 12,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 0,
+    "will": 4,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Autonomy",
+      "Specialized Droid",
+      "Elite Droid"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 3,
+    "minBab": 0,
+    "needSkills": [
+      "useComputer"
+    ],
+    "needFeats": [],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [
+      "Heuristic Processor"
+    ],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": true,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 1,
+        "name": "Sapience",
+        "text": "You may choose for your droid immunities not to apply to mind-affecting effects, so that you can benefit from helpful ones. Your behavioral inhibitor is permanently disabled, letting you take any action you wish, and you are immune to restraining bolts."
+      },
+      {
+        "level": 2,
+        "name": "Independent Spirit",
+        "text": "Once per encounter, as a reaction, you gain a morale bonus to one defense of your choice against a single attack roll or skill check. The bonus equals half your class level, rounded down (+1 at 2nd level, +5 at 10th)."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A droid free of its behavioral limits that can act as it wishes, accept helpful mind-affecting effects, and briefly shore up a defense of its choice.</p>",
+    "effects": [
+      {
+        "label": "Independent Spirit: Reflex",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Against a single attack roll or skill check.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "reaction",
+        "uses": "1",
+        "usesKey": "independent-spirit",
+        "fromLevel": 2
+      },
+      {
+        "label": "Independent Spirit: Fortitude",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Against a single attack roll or skill check.",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "reaction",
+        "uses": "1",
+        "usesKey": "independent-spirit",
+        "fromLevel": 2
+      },
+      {
+        "label": "Independent Spirit: Will",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Against a single attack roll or skill check.",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "reaction",
+        "uses": "1",
+        "usesKey": "independent-spirit",
+        "fromLevel": 2
+      }
+    ],
+    "rules": [
+      "openMind",
+      "noBolt"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaD78bb59a6fe7",
+  "name": "Redemption",
+  "type": "destiny",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "description": "<p>You are destined to redeem someone who has been corrupted or has turned to evil. It takes far more than persuasion, and you may be your own target.</p>",
+    "status": "active",
+    "secret": false,
+    "goal": "",
+    "bonusForcePoints": 1,
+    "penaltyForcePoints": 1,
+    "fulfilledForcePoints": 3,
+    "fulfilledDarkSide": false,
+    "fulfilledText": "The redeemed character's Dark Side Score drops to 1 and they lose their remaining Force Points. You gain 3 Force Points plus as many as they lost.",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Destiny Bonus",
+        "role": "destinyBonus",
+        "applies": "self",
+        "duration": "day",
+        "text": "",
+        "modifiers": []
+      },
+      {
+        "label": "Destiny Penalty",
+        "role": "destinyPenalty",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Only with no Force Point to lose: lasts until you gain a level.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ]
+  }
+}

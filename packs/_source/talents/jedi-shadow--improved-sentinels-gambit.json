@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTa466e13e7f1",
+  "name": "Improved Sentinel's Gambit",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Shadow",
+    "prerequisites": [
+      "Sentinel's Gambit"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Extra use",
+        "applies": "target",
+        "duration": "turnEnd",
+        "action": "swift",
+        "flatFooted": true,
+        "uses": "max(1, floor(@classLevel / 2))",
+        "usesPer": "encounter",
+        "text": "Denied its Dexterity bonus to Reflex Defense against {source}."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Use Sentinel's Gambit an extra number of times per encounter equal to half your class level (minimum 1).</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5433000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

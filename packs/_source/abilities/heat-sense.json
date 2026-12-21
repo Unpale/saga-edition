@@ -1,0 +1,21 @@
+{
+  "_id": "sagaAbcfafa04a0e",
+  "name": "Heat Sense",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Detects sources of heat within 15 squares with an ordinary Perception check.</p>",
+    "rules": [
+      "heatSense"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Heat Sense",
+      "covers": [
+        "Heat Sense"
+      ]
+    }
+  }
+}

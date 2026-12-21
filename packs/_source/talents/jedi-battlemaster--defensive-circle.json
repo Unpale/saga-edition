@@ -1,0 +1,91 @@
+{
+  "_id": "sagaTe0f59cc2945",
+  "name": "Defensive Circle",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Battlemaster",
+    "prerequisites": [
+      "Battle Meditation",
+      "Jedi Battle Commander"
+    ],
+    "requirements": "Block or Deflect",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Under {source}'s Battle Meditation.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "insight"
+          }
+        ],
+        "action": "",
+        "needsEffect": "Battle Meditation"
+      },
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "alongside": true,
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "type": "insight"
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 1,
+            "condition": "",
+            "onlyFor": [
+              "Block",
+              "Deflect"
+            ],
+            "nearSquares": 1,
+            "nearWho": "ally",
+            "nearEach": true,
+            "nearOnly": "lightsaber"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a swift action, you and allies under your Battle Meditation gain +2 insight to Reflex Defense while it lasts. You also gain +1 on Use the Force checks to Block and Deflect per adjacent ally wielding a lightsaber.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5426000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

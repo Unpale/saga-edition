@@ -1,0 +1,77 @@
+{
+  "_id": "sagaP5c0a345b883",
+  "name": "Gunslinger",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "full",
+    "reflex": 4,
+    "fortitude": 0,
+    "will": 2,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Awareness",
+      "Fortune",
+      "Gunslinger",
+      "Pistoleer",
+      "Carbineer",
+      "Sharpshooter"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [],
+    "needFeats": [
+      "Point-Blank Shot",
+      "Precise Shot",
+      "Quick Draw",
+      "Weapon Proficiency (Pistols)"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Trusty Sidearm",
+        "text": "While wielding a pistol you gain a bonus on damage rolls equal to one-half your class level, rounded down (+1 at 2nd level, up to +5 at 10th). It is added on top of your usual level bonus to damage and is doubled on a critical hit as normal."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "damage.ranged",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "",
+        "group": "Pistols",
+        "useSkill": "",
+        "fromLevel": 2
+      }
+    ],
+    "description": "<p>A pistol expert with a full attack progression who deals extra damage with pistols as the class level rises.</p>",
+    "effects": []
+  }
+}

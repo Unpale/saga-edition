@@ -1,0 +1,94 @@
+{
+  "_id": "sagaFe1af39092f4",
+  "name": "Distracting Droid",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Droid",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-distracting-droid"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Distracted",
+        "applies": "enemies",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Distracted by {source}: lose one move action on your next turn.",
+        "modifiers": [],
+        "action": "move",
+        "losesAction": "move"
+      },
+      {
+        "label": "Distracted (by 10)",
+        "applies": "enemies",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Distracted by {source}: lose one move action on your next turn and flat-footed until the start of {source}'s next turn.",
+        "modifiers": [],
+        "action": "move",
+        "blocksActions": [
+          "move"
+        ]
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a standard action, make a Persuasion check against the Will Defense of every enemy within 6 squares that can see or hear you. Each beaten enemy loses a move action on its next turn; beaten by 10 or more, it is also flat-footed until the start of your next turn. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-distracting-droid"
+    ],
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 371000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

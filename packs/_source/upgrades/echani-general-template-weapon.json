@@ -1,0 +1,109 @@
+{
+  "_id": "sagaUd670538f697",
+  "name": "Echani General Template (Weapon)",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "shelf": "template",
+    "slots": 0,
+    "cost": 0,
+    "costText": "",
+    "costShare": 10,
+    "costMin": 1000,
+    "availability": "Rare",
+    "only": "Slashing or piercing weapons, not lightsabers",
+    "scratchBuilt": false,
+    "prefix": "Echani",
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [
+      "slashing",
+      "piercing"
+    ],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": true,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "addMaxDex": 0,
+    "addReflex": 0,
+    "addFortitude": 0,
+    "addSlots": 0,
+    "ammoTimes": 0,
+    "selectiveFire": false,
+    "once": false,
+    "needsRule": "",
+    "fitDc": 0,
+    "fitDaysPer": 0,
+    "failLoses": false,
+    "worthTimes": 1,
+    "alone": "template",
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 0,
+        "condition": "once per encounter, after the roll and before it is resolved, widen this weapon's critical range by 1 for that attack",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "Wider critical range",
+        "action": "",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "text": "The attack just rolled with the Echani weapon is a critical hit on a natural roll 1 lower than usual (19 or 20 for most weapons).",
+        "modifiers": [],
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "improves": [],
+    "alters": [
+      {
+        "field": "objectHp",
+        "how": "times",
+        "value": "0.5",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
+    "shortcut": "combat",
+    "description": "<p>Once per encounter the wielder can widen the weapon's critical range by 1 for one attack, so that most weapons score a critical hit on a natural 19 or 20. This can be declared after the roll but before the attack is resolved. The weapon has half the usual hit points.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 311000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

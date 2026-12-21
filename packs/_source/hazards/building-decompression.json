@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHzc86d07ccb7",
+  "name": "Building Decompression",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 14,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Climatic",
+    "trigger": "A window or wall takes 20 or more damage; attacks every creature in that room or corridor.",
+    "attack": 16,
+    "defense": "reflex",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Pulls the target 20 squares toward the breach.",
+    "missEffect": "Pulls the target 10 squares toward the breach.",
+    "recurs": "once",
+    "recurrence": "Resolves when triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "climb",
+        "dc": 27,
+        "requires": "",
+        "text": "As a reaction, grabs something solid and is not moved; a character already secured can instead hold an adjacent creature in place.",
+        "ends": false
+      }
+    ],
+    "special": "A creature pulled into the breached square is blown out into vacuum and faces the Vacuum hazard.",
+    "description": "<p>A breach in a pressurized building that sucks everyone nearby toward the hole.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

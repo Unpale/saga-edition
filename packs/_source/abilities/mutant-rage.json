@@ -1,0 +1,54 @@
+{
+  "_id": "sagaAb286f934d3d",
+  "name": "Mutant Rage",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Once per encounter, as a swift action, it gains a +4 rage bonus on melee attack and melee damage rolls until the end of its turn.</p>",
+    "action": "swift",
+    "limit": "encounter",
+    "shortcut": "combat",
+    "effects": [
+      {
+        "label": "Mutant Rage",
+        "action": "swift",
+        "applies": "self",
+        "duration": "round",
+        "statuses": [
+          "raging"
+        ],
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 4,
+            "formula": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          },
+          {
+            "target": "damage.melee",
+            "value": 4,
+            "formula": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "rage"
+          }
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Devourer"
+      ],
+      "plain": "Mutant Rage",
+      "covers": [
+        "Mutant Rage"
+      ]
+    }
+  }
+}

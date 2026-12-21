@@ -1,0 +1,109 @@
+{
+  "_id": "sagaVbade9be3159",
+  "name": "74-Z Speeder Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "large",
+    "scale": "character",
+    "cl": 4,
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 24
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 40,
+      "max": 40,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 1,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "500 km/h",
+    "space": {
+      "character": 2,
+      "starship": ""
+    },
+    "cover": "none",
+    "crew": 1,
+    "quality": "expert",
+    "passengers": 1,
+    "cargo": "3 kg",
+    "consumables": "1 day",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "6,750 (1,200 used)",
+    "stations": [
+      {
+        "id": "f6ba5dfd",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "b33c5c6a",
+        "role": "passenger",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": ""
+  },
+  "prototypeToken": {
+    "name": "74-Z Speeder Bike",
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "b5cc8cbf8fc34b58",
+      "name": "Laser Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "f6ba5dfd",
+        "damageType": "energy",
+        "damage": "4d10",
+        "range": "laserCannon",
+        "autofire": true,
+        "emplacementPoints": 1,
+        "costBase": 4500,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

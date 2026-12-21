@@ -1,0 +1,51 @@
+{
+  "_id": "sagaTad988baf4cb",
+  "name": "Bodyguard I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Mastermind",
+    "prerequisites": [
+      "Attract Minion"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "An ally beside you takes it",
+        "trigger": "attacked",
+        "action": "reaction",
+        "redirects": "ally",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when attacked while adjacent to a minion from Attract Minion, redirect the attack to that minion as a reaction; resolve it against the minion's defenses.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5803000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

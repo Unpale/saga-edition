@@ -1,0 +1,83 @@
+{
+  "_id": "sagaTa972b6f97b3",
+  "name": "Supervising Droid",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "3rd-Degree Droid",
+    "prerequisites": [
+      "Observant"
+    ],
+    "requirements": "Any talent from the Influence, Inspiration, or Leadership talent tree",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Combat Support",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Aided by {source} on this attack (+3 instead of +2 if {source} has Weapon Focus).",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Director",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Aided by {source} on this skill check (+5 instead of +2 if {source} has Skill Focus in it).",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Instant Action",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May take a swift action now as a free action.",
+        "modifiers": [],
+        "action": "swift"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: aid another on an allied droid's attack as a standard action (+3 with Weapon Focus); aid a droid with a trained skill as a standard action (+5 with Skill Focus); or as a swift action give an ally an immediate swift action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "droid3",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5761000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

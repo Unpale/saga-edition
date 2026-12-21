@@ -1,0 +1,59 @@
+{
+  "_id": "sagaRddd6aa8430f",
+  "name": "Projectile Appendage",
+  "type": "droidSystem",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "category": "appendage",
+    "quantity": 1,
+    "cost": 0,
+    "costFactor": false,
+    "costText": "Appendage Cost x 2",
+    "weight": 2,
+    "weightFactor": true,
+    "weightText": "",
+    "availability": [
+      "licensed"
+    ],
+    "speeds": {
+      "small": 0,
+      "medium": 0,
+      "large": 0
+    },
+    "appendage": "",
+    "armorType": "",
+    "armorBonus": 0,
+    "maxDex": null,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "hardened": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>The appendage can be launched at a target. It counts as a ranged simple weapon dealing 2d8 damage, and it can make a ranged disarm attempt against a target within 6 squares.</p>",
+    "builtInWeapons": [
+      "Projectile Appendage"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 838000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

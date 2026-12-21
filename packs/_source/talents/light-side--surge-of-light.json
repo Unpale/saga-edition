@@ -1,0 +1,45 @@
+{
+  "_id": "sagaTbead20a4b63",
+  "name": "Surge of Light",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Light Side",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": true,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "a [Light Side] power",
+        "applies": "self",
+        "duration": "manual",
+        "action": "swift",
+        "regains": "power"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a swift action, return a [Light Side] Force power to your suite without spending a Force Point. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "forceSensitive",
+    "action": "swift",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5105000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

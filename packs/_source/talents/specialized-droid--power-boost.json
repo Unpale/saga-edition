@@ -1,0 +1,49 @@
+{
+  "_id": "sagaT31c0af18d10",
+  "name": "Power Boost",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Specialized Droid",
+    "prerequisites": [
+      "Power Surge"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "label": "Boost",
+        "roundsFormula": "max(1, floor(@level / 2))",
+        "stepsAfter": -1,
+        "persistent": true,
+        "text": "Jumps 4 squares further (walking or wheeled), or hovers 4 squares higher."
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When you start a Power Surge, gain +4 squares of jump (walking or wheeled) or +4 squares of hover height for half your character level in rounds. Afterward move -1 persistent step until repaired (-2 if combined with Power Surge).</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5742000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

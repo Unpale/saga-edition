@@ -1,0 +1,50 @@
+{
+  "_id": "sagaKe05719fb332",
+  "name": "Vehicular Boost",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-vehicular-boost",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "A vehicle you occupy gains bonus hit points equal to 5 x your class level until the encounter ends. Does not stack with other bonus hit points.",
+    "failure": "No bonus hit points.",
+    "tiers": [],
+    "description": "<p>A vehicle you occupy gains bonus hit points equal to 5 x your class level until the encounter ends. Does not stack with other bonus hit points. No bonus hit points.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Bonus hit points",
+        "applies": "target",
+        "duration": "encounter",
+        "tempHp": "5 * @classLevel"
+      }
+    ]
+  }
+}

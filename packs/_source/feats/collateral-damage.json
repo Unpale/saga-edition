@@ -1,0 +1,77 @@
+{
+  "_id": "sagaF43b45adab98",
+  "name": "Collateral Damage",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Rapid Shot"
+    ],
+    "grantsFeats": [],
+    "requirements": "Base attack bonus +6",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "Collateral Damage"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "after Rapid Shot, another target within 2 squares of the first; a hit deals half the first attack's damage",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "area"
+        ],
+        "grants": "rangedAttack",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>Once per turn on your turn, when a single non-area Rapid Shot attack deals damage, make a second attack at -2 against another target within 2 squares of the first. On a hit it takes half the original attack's damage.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 283000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

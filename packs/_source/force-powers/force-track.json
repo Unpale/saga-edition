@@ -1,0 +1,64 @@
+{
+  "_id": "sagaP1a0c4eed4b1",
+  "name": "Force Track",
+  "type": "forcePower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "spent": false,
+    "descriptors": [],
+    "form": "",
+    "target": "Self",
+    "versus": "",
+    "tiers": [
+      {
+        "dc": 15,
+        "text": "Track without Survival checks for up to 1 hour a creature that passed through the area within the last minute.",
+        "damage": ""
+      },
+      {
+        "dc": 20,
+        "text": "Track without Survival checks for up to 1 hour a creature that passed through the area within the last 10 minutes.",
+        "damage": ""
+      },
+      {
+        "dc": 25,
+        "text": "Track without Survival checks for up to 1 hour a creature that passed through the area within the last hour.",
+        "damage": ""
+      },
+      {
+        "dc": 30,
+        "text": "Track without Survival checks for up to 1 hour a creature that passed through the area within the last day.",
+        "damage": ""
+      }
+    ],
+    "damage": "",
+    "halfOnMiss": false,
+    "special": "Force Point: track up to two creatures at the same time.",
+    "action": "swift",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "description": "<p>You pick up the trail of one creature you name, provided its trail is in your line of sight. For up to 1 hour you can track it without making Survival checks. The check sets how long ago the creature may have passed through the area.</p>",
+    "selfOnly": true,
+    "range": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 56000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

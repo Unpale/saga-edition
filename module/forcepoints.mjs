@@ -1,0 +1,268 @@
+/**
+ * Force Points: how many a character has, what spending one adds to a roll, and what else one buys.
+ *
+ * The pure parts (the tables) touch nothing of Foundry and can be tested on their own.
+ */
+import { SAGA } from "./config.mjs";
+import { destinyGain, sortDestinies } from "./destiny.mjs";
+import { takeAction } from "./turn.mjs";
+
+const ID = "saga-edition";
+
+/** Dice rolled for a Force Point spent on a roll; only the best one counts. */
+export function forceDice(level) {
+  return level >= 15 ? 3 : level >= 8 ? 2 : 1;
+}
+
+/** Force Points each day, under the optional daily rule. */
+export function dailyForcePoints(level) {
+  return level >= 16 ? 4 : level >= 11 ? 3 : level >= 6 ? 2 : 1;
+}
+
+/** Whether a character may call on the dark side (optional rule): Dark Side Score at most half their Wisdom score. */
+export function mayCallDarkSide(darkSide, wisdom) {
+  return darkSide <= Math.floor(wisdom / 2);
+}
+
+/**
+ * What completing levels gives. "before" is how many levels were complete already.
+ * @returns {{levels: number, destiny: number}}
+ */
+export function levelGain(before, after) {
+  const levels = Math.max(0, after - before);
+  return { levels, destiny: levels };
+}
+
+/* -------------------------------------------- */
+
+/** The GM's options. Kept on SAGA.options so the data model can read them without asking Foundry. */
+/** Note what each combatant's Force Points stand at when the fight starts, and give one back at its end to those who recover them. */
+function registerRecoveryAtEnd() {
+  const gm = () => game.users.activeGM === game.user;
+  Hooks.on("combatStart", combat => {
+    if ( !gm() ) return;
+    for ( const c of combat.combatants ) if ( c.actor?.system?.forcePoints ) c.setFlag(ID, "forceAtStart", c.actor.system.forcePoints.value ?? 0);
+  });
+  Hooks.on("deleteCombat", async combat => {
+    if ( !gm() ) return;
+    for ( const c of combat.combatants ) {
+      const actor = c.actor, before = c.getFlag(ID, "forceAtStart");
+      if ( !actor?.system?.rules?.has("forcePointRecovery") || (before === undefined) ) continue;
+      const now = actor.system.forcePoints.value ?? 0;
+      if ( now >= before ) continue;
+      await actor.update({ "system.forcePoints.value": now + 1 });
+      foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+        content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Force.recovered", { name: actor.name, points: now + 1 }))}</p>` });
+    }
+  });
+}
+
+export function registerForcePoints() {
+  registerRecoveryAtEnd();
+  SAGA.options ??= {};
+  const refresh = () => {
+    for ( const key of ["dailyForcePoints", "darkSideTemptation"] ) SAGA.options[key] = !!game.settings.get(ID, key);
+    for ( const actor of (game.actors ?? []) ) { actor.reset(); actor.sheet?.rendered && actor.sheet.render(); }
+  };
+  for ( const key of ["dailyForcePoints", "darkSideTemptation"] ) {
+    game.settings.register(ID, key, {
+      name: `SAGA.Settings.${key}.name`, hint: `SAGA.Settings.${key}.hint`,
+      scope: "world", config: true, type: Boolean, default: false, onChange: refresh
+    });
+    SAGA.options[key] = !!game.settings.get(ID, key);
+  }
+  // Two ways of giving a character a past or a future. Each is in use or not: a world may have one, both or neither.
+  for ( const [key, usual] of [["destinies", true], ["backgrounds", false]] ) {
+    game.settings.register(ID, key, { name: `SAGA.Settings.${key}.name`, hint: `SAGA.Settings.${key}.hint`, scope: "world", config: true, type: Boolean, default: usual,
+      onChange: value => { SAGA.options[key] = !!value; for ( const actor of (game.actors ?? []) ) { actor.reset(); actor.sheet?.rendered && actor.sheet.render(); } } });
+    SAGA.options[key] = !!game.settings.get(ID, key);
+  }
+  Hooks.on("updateWorldTime", onWorldTime);
+}
+
+/**
+ * The world's clock passed into a new day: under the daily rule every character's Force Points come
+ * back by themselves. One GM does it for everyone, and says so.
+ */
+async function onWorldTime(time, delta) {
+  if ( !SAGA.options?.dailyForcePoints || !game.users.activeGM?.isSelf ) return;
+  const day = seconds => Math.floor(seconds / 86400);
+  if ( day(time) === day(time - delta) ) return;
+  const names = [];
+  for ( const actor of game.actors ) {
+    const fp = actor.system.forcePoints;
+    if ( (actor.type !== "character") || (fp?.max == null) || (fp.value === fp.max) ) continue;
+    await actor.update({ "system.forcePoints.value": fp.max });
+    names.push(`${actor.name} (${fp.max})`);
+  }
+  if ( !names.length ) return;
+  const text = game.i18n.format("SAGA.Force.newDay", { names: names.join(", ") });
+  ui.notifications.info(text);
+  return foundry.documents.ChatMessage.implementation.create({ content: `<p>${foundry.utils.escapeHTML(text)}</p>` });
+}
+
+const say = (actor, text) => foundry.documents.ChatMessage.implementation.create({
+  speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+  content: `<p>${foundry.utils.escapeHTML(text)}</p>`
+});
+
+/** The actor's place in the running combat, if any. */
+function combatantOf(actor) {
+  const combat = game.combat?.started ? game.combat : null;
+  return combat?.combatants.find(c => c.actor === actor) ?? null;
+}
+
+/** Whether this character has already spent a Force Point this round of the combat. */
+export function spentThisRound(actor) {
+  const mine = combatantOf(actor);
+  return !!mine && (mine.getFlag(ID, "fpRound") === mine.parent.round);
+}
+
+/**
+ * Take one Force Point from the character. Only one may be spent in a round unless something says
+ * otherwise, so a second one in the same round is asked about first.
+ * @returns {Promise<boolean>} whether it was spent
+ */
+export async function spendForcePoint(actor, { ask = true, uncounted = false, tags = [] } = {}) {
+  const have = actor.system.forcePoints?.value ?? 0;
+  // One that is for this alone, and gone with the day: spent before any other.
+  const kept = (actor.items ?? []).find(i => !i.system.used && (i.system.modifiers ?? []).some(m => (m.target === "force.reserve") && (m.value > 0) && [...(m.onlyFor ?? [])].some(t => tags.includes(String(t).toLowerCase()))));
+  if ( kept ) {
+    await kept.update({ "system.usedCount": (kept.system.usedCount ?? 0) + 1, "system.used": (kept.system.usedCount ?? 0) + 1 >= (kept.system.maxUses ?? 1) });
+    ui.notifications.info(game.i18n.format("SAGA.Force.freePoint", { name: kept.name }));
+    return true;
+  }
+  // One kept by an effect for rolls of a kind (a regimen's): used up first.
+  const lowered = tags.map(t => String(t).toLowerCase());
+  const reserve = actor.effects?.find(e => e.active && (e.flags?.[ID]?.reserve?.left > 0) && (!(e.flags[ID].reserve.onlyFor ?? []).length || e.flags[ID].reserve.onlyFor.some(t => lowered.includes(t))));
+  if ( reserve ) {
+    const left = reserve.flags[ID].reserve.left - 1;
+    if ( left > 0 ) await reserve.setFlag(ID, "reserve.left", left); else await reserve.delete();
+    ui.notifications.info(game.i18n.format("SAGA.Force.freePoint", { name: reserve.name }));
+    return true;
+  }
+  // Spent on a roll that something keeps out of the count of one a round.
+  if ( !uncounted && (actor.system.modifiers?.reminders ?? []).some(m => (m.target === "force.uncounted") && [...(m.onlyFor ?? [])].some(t => lowered.includes(String(t).toLowerCase()))) ) uncounted = true;
+  // One that something stands in for: that is used up, and the point kept.
+  const free = actor.effects?.find(e => e.active && e.flags?.[ID]?.freePoint);
+  if ( free ) { ui.notifications.info(game.i18n.format("SAGA.Force.freePoint", { name: free.name })); await free.delete(); return true; }
+  if ( have < 1 ) { ui.notifications.warn("SAGA.Force.none", { localize: true }); return false; }
+  if ( ask && !uncounted && spentThisRound(actor) ) {
+    const sure = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "SAGA.Force.title" },
+      content: `<p>${game.i18n.localize("SAGA.Force.again")}</p>`
+    });
+    if ( !sure ) return false;
+  }
+  await actor.update({ "system.forcePoints.value": have - 1 });
+  const mine = combatantOf(actor);
+  if ( mine?.isOwner && !uncounted ) await mine.setFlag(ID, "fpRound", mine.parent.round);
+  return true;
+}
+
+/**
+ * Roll what a Force Point adds to a roll: the best of the dice for the character's level, and one more
+ * die when they call on the dark side.
+ * @returns {Promise<{bonus: number, line: string}>}
+ */
+export async function rollForceBonus(actor, { dark = false, more = 0, darkSide = 0, source = "", step = 0, atLeast = 0, fixed = null } = {}) {
+  const count = forceDice(actor.system.level ?? 1) + Math.max(0, more);
+  // (Larger dice, or low ones rolled again, where something of theirs says so.)
+  const size = Math.min(12, 6 + (2 * Math.max(0, step)));
+  const roll = await new foundry.dice.Roll(`${count}d${size}${atLeast > 1 ? `rr<${atLeast}` : ""}kh`).evaluate();
+  // (A number that stands in for the roll, or the most the die can show.)
+  if ( fixed ) { const bonus = fixed.value || size; return { bonus, line: game.i18n.format("SAGA.Force.cardFixed", { bonus, source: fixed.source }) }; }
+  const faces = roll.dice[0].results.filter(r => !r.rerolled).map(r => r.result);
+  let bonus = roll.total;
+  let line = game.i18n.format(count > 1 ? "SAGA.Force.cardBest" : "SAGA.Force.card", { bonus: roll.total, rolled: faces.join(", ") });
+  if ( dark ) {
+    const more = await new foundry.dice.Roll("1d6").evaluate();
+    bonus += more.total;
+    line += ` ${game.i18n.format("SAGA.Force.cardDark", { bonus: more.total })}`;
+    await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + 1 });
+  }
+  // More dice from something of theirs, and what calling on it costs.
+  if ( more && source ) line += ` (${source})`;
+  if ( darkSide ) await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + darkSide });
+  return { bonus, line };
+}
+
+/**
+ * Levels were completed (locked): the unspent Force Points of the level before are lost and the new
+ * level's are gained, and each level brings a Destiny Point. Under the daily rule Force Points do not
+ * come with levels.
+ * @param {Actor} actor     After its levels were locked
+ * @param {number} before   How many levels were complete before
+ * @param {number} after    How many are now
+ */
+export async function onLevelsCompleted(actor, before, after) {
+  const gain = levelGain(before, after);
+  if ( !gain.levels ) return;
+  const s = actor.system;
+  // A Destiny Point for each level, but only for a character with a destiny, and never more of them than their level.
+  const destiny = destinyGain({ levels: gain.levels + (s._source.progression ?? []).slice(before, after).reduce((n, e) => n + (actor.items.get(e.classId)?.system.moreDestiny ?? 0), 0), has: (SAGA.options?.destinies !== false) && !!sortDestinies(actor.itemTypes?.destiny ?? []).active, points: s.destinyPoints?.value ?? 0, level: after });
+  const changes = { "system.destinyPoints.value": (s.destinyPoints?.value ?? 0) + destiny, "system.forcePoints.grantedLevel": after };
+  const daily = !!SAGA.options?.dailyForcePoints;
+  // The points of the level just completed: the base of the class taken at that level plus half that level,
+  // whatever levels have been added after it and not yet completed.
+  const cls = actor.items.get(s._source.progression[after - 1]?.classId);
+  const points = s.rules?.has("noForcePoints") ? 0 : cls ? (cls.system.forcePoints ?? 0) + Math.floor(after / 2) + (s.modifiers?.totals?.forcePoints ?? 0) : null;
+  if ( !daily && (points !== null) ) changes["system.forcePoints.value"] = points;
+  await actor.update(changes);
+  const parts = [game.i18n.format("SAGA.Force.levelDone", { level: after }),
+    ...((daily || (points === null)) ? [] : [game.i18n.format("SAGA.Force.levelPoints", { points })]),
+    ...(destiny ? [game.i18n.format("SAGA.Force.levelDestiny", { destiny })] : [])];
+  ui.notifications.info(`${actor.name}: ${parts.join(" ")}`);
+  return say(actor, parts.join(" "));
+}
+
+/** A new day under the daily rule: the day's Force Points, with nothing carried over. */
+export async function onNewDay(actor) {
+  if ( !SAGA.options?.dailyForcePoints || (actor.system.forcePoints?.max == null) ) return;
+  await actor.update({ "system.forcePoints.value": actor.system.forcePoints.max });
+  const text = game.i18n.format("SAGA.Force.newDay", { names: `${actor.name} (${actor.system.forcePoints.max})` });
+  ui.notifications.info(text);
+  return say(actor, text);
+}
+
+/**
+ * The other things a Force Point buys, from the sheet: lower the Dark Side Score, avoid death, or
+ * bring back a spent Force power.
+ */
+export async function useForcePoint(actor) {
+  const s = actor.system;
+  if ( (s.forcePoints?.value ?? 0) < 1 ) return ui.notifications.warn("SAGA.Force.none", { localize: true });
+  const F = key => game.i18n.localize(`SAGA.Force.${key}`);
+  const escape = foundry.utils.escapeHTML;
+  const powers = (actor.itemTypes.forcePower ?? []).filter(item => item.system.spent);
+  const option = (value, label, hint, off = false) => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${label}<small>${hint}</small></span></label>`;
+  const content = `<div class="saga-roll-dialog">
+    <p class="hint">${F("useHint")}</p>
+    ${option("darkSide", F("lower"), F("lowerHint"), !(s.darkSide > 0))}
+    ${option("death", F("death"), F("deathHint"))}
+    ${option("power", F("power"), F("powerHint"), !powers.length)}
+    ${powers.length ? `<div class="form-group"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
+    ${((powers.length > 1) && (s.modifiers?.totals?.["power.regain"] > 0)) ? `<div class="form-group"><label>${F("whichToo")}</label><div class="form-fields"><select name="power2">${powers.map((p, i) => `<option value="${p.id}"${(i === 1) ? " selected" : ""}>${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
+    ${spentThisRound(actor) ? `<p class="hint">${F("already")}</p>` : ""}
+  </div>`;
+  const picked = await foundry.applications.api.DialogV2.prompt({
+    window: { title: "SAGA.Force.title", icon: "fa-solid fa-star" },
+    classes: ["saga", "saga-roll-window"], position: { width: 420 }, content,
+    ok: { label: F("spendButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
+    rejectClose: false
+  });
+  if ( !picked?.use ) return;
+  // Lowering the Dark Side Score is a swift action; the other two are reactions.
+  if ( (picked.use === "darkSide") && !(await takeAction(actor, "swift", { what: F("lower") })) ) return;
+  if ( !(await spendForcePoint(actor, { ask: false })) ) return;
+  if ( picked.use === "darkSide" ) {
+    await actor.update({ "system.darkSide": Math.max(0, (s.darkSide ?? 0) - 1) });
+    return say(actor, game.i18n.format("SAGA.Force.didLower", { name: actor.name, score: Math.max(0, (s.darkSide ?? 0) - 1) }));
+  }
+  if ( picked.use === "death" ) return say(actor, game.i18n.format("SAGA.Force.didDeath", { name: actor.name }));
+  const power = actor.items.get(picked.power);
+  // (Some have two back for it.)
+  const back = [...new Set([power, (s.modifiers?.totals?.["power.regain"] > 0) ? actor.items.get(picked.power2) : null].filter(Boolean))];
+  if ( back.length ) await actor.updateEmbeddedDocuments("Item", back.map(p => ({ _id: p.id, "system.spent": false })));
+  return say(actor, game.i18n.format("SAGA.Force.didPower", { name: actor.name, power: back.map(p => p.name).join(", ") }));
+}

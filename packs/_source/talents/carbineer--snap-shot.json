@@ -1,0 +1,48 @@
+{
+  "_id": "sagaTb2be1dad18d",
+  "name": "Snap Shot",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Carbineer",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "aim.safe",
+        "value": 1,
+        "condition": "",
+        "group": "Rifles",
+        "when": [
+          "aim",
+          "stockExtended"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Aiming with a rifle or carbine whose retractable stock is extended does not provoke attacks of opportunity.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5515000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

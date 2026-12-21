@@ -1,0 +1,45 @@
+{
+  "_id": "sagaTf47cfcfd4e4",
+  "name": "Out of Nowhere",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Melee Duelist",
+    "prerequisites": [],
+    "requirements": "Trained in Deception, Weapon Finesse",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "after a successful feint, with a light melee weapon or lightsaber",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "meleeAttack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a free action on your turn after a successful feint, attack with a light melee weapon or lightsaber.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5451000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

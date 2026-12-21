@@ -1,0 +1,36 @@
+{
+  "_id": "sagaMvd5dcef2266",
+  "name": "Darklighter Spin",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "",
+    "descriptors": [],
+    "targets": "Self (an area attack with one of your vehicle weapons).",
+    "check": "pilot",
+    "tiers": [
+      {
+        "dc": 25,
+        "text": "Make a starship-scale autofire area attack with an autofire-capable vehicle weapon, at the normal -5 penalty."
+      },
+      {
+        "dc": 30,
+        "text": "Make a starship-scale autofire area attack with an autofire-capable vehicle weapon, at -2 instead of the normal -5.",
+        "attack": 3
+      },
+      {
+        "dc": 35,
+        "text": "Make a starship-scale autofire area attack with an autofire-capable vehicle weapon, with no penalty.",
+        "attack": 5
+      }
+    ],
+    "special": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>Lets an autofire-capable vehicle weapon make a starship-scale area attack even if it normally cannot.</p>",
+    "does": "attack",
+    "spreads": true
+  }
+}

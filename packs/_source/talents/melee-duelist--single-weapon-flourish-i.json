@@ -1,0 +1,48 @@
+{
+  "_id": "sagaT02a32792e46",
+  "name": "Single Weapon Flourish I",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Melee Duelist",
+    "prerequisites": [],
+    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers), Weapon Finesse",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "full attack with only one light melee weapon or lightsaber",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Wielding only one light melee weapon or lightsaber and making a full attack, once per turn move up to your speed as a free action at any time on your turn.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5452000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

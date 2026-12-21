@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK3533b332198",
+  "name": "Mind Probe",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-mind-probe",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Learn news, secret information or someone's location from an adjacent living creature (Intelligence 3 or more), as with Gather Information. No bribes needed.",
+    "failure": "Failing by 5 or more is not noticed.",
+    "tiers": [],
+    "description": "<p>Learn news, secret information or someone's location from an adjacent living creature (Intelligence 3 or more), as with Gather Information. No bribes needed. Failing by 5 or more is not noticed.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "force",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

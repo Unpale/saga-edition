@@ -1,0 +1,76 @@
+{
+  "_id": "sagaT49fed8a126f",
+  "name": "Immerse Another",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "White Current Adept",
+    "prerequisites": [
+      "White Current Adept"
+    ],
+    "requirements": "Trained in Stealth",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "your result stands for theirs against Sense Force too"
+      }
+    ],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "encounter",
+        "label": "Your stealth for an ally beside you",
+        "endsOn": "check",
+        "modifiers": [
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "condition": "",
+            "formula": "max(0, @skills.stealth - @recipient.skills.stealth)"
+          }
+        ]
+      },
+      {
+        "applies": "allies",
+        "duration": "encounter",
+        "label": "For every ally beside you",
+        "within": 1,
+        "cost": "forcePoint",
+        "endsOn": "check",
+        "modifiers": [
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "condition": "",
+            "formula": "max(0, @skills.stealth - @recipient.skills.stealth)"
+          }
+        ]
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Your Sneak result can replace one adjacent ally's, and your Use the Force result can replace theirs against Sense Force. Spend a Force Point to cover all adjacent allies.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5365000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

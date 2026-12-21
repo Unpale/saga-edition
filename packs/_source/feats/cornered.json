@@ -1,0 +1,48 @@
+{
+  "_id": "sagaF858cb9ca1b8",
+  "name": "Cornered",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 2,
+        "keep": "second",
+        "max": 1,
+        "confirm": true,
+        "when": [
+          "adjacent"
+        ],
+        "condition": "it threatens you and you cannot withdraw"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>While you are threatened and unable to take the Withdraw action, gain +2 on attack rolls against opponents that threaten you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 284000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

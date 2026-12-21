@@ -1,0 +1,49 @@
+{
+  "_id": "sagaTdb4ca2f0655",
+  "name": "Krath Intuition",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Krath",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "damage.max",
+        "value": 1,
+        "condition": "the most its dice can show",
+        "confirm": true,
+        "costsForce": true,
+        "per": "item",
+        "weaponNames": [
+          "Sith Alchemical Weapon Template"
+        ]
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, spend a Force Point to treat damage from a Sith alchemical weapon as the maximum roll.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5479000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

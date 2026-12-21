@@ -1,0 +1,53 @@
+{
+  "_id": "sagaTc7c6992098d",
+  "name": "Ignite Fervor",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Inspiration",
+    "prerequisites": [
+      "Bolster Ally",
+      "Inspire Confidence"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>When you hit an opponent, give one ally in sight a damage bonus equal to its level on its next attack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "effects": [
+      {
+        "applies": "allies",
+        "duration": "encounter",
+        "endsOn": "damage",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "condition": "",
+            "formula": "@recipient.level"
+          }
+        ]
+      }
+    ],
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1036000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

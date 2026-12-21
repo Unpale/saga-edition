@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHz53c5a8b4cc",
+  "name": "Sith Poison",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 10,
+    "keywords": [
+      "Contact",
+      "Ingested",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A creature takes damage from a weapon coated with it, or takes in something tainted with it.",
+    "attack": 12,
+    "defense": "fortitude",
+    "damage": "4d6",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "other",
+    "recurrence": "Each time the target spends a Force Point, until it is neutralized: +12 against Will Defense, and a hit raises the target's Dark Side Score by 1 (no damage).",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "useTheForce",
+        "dc": 25,
+        "requires": "One of its attacks has just failed",
+        "text": "Neutralizes the poison.",
+        "ends": true
+      }
+    ],
+    "special": "Five failed attacks in a row neutralize it by themselves. Its later attacks are made by hand: set the attack against Will Defense when it comes back.",
+    "description": "<p>A poison for Force-users: after its first hit it strikes at the will whenever a Force Point is spent.</p>",
+    "kinds": [
+      "contact",
+      "ingested",
+      "poison"
+    ],
+    "grade": null
+  }
+}

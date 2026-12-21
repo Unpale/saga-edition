@@ -1,0 +1,32 @@
+{
+  "_id": "sagaAb47bc94aa1e",
+  "name": "Lightsaber Diffusion",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When a lightsaber hits it, it makes an attack at +10 against the attacker as a reaction; a hit deals 2d8 energy damage.</p>",
+    "action": "reaction",
+    "attack": 10,
+    "defense": "reflex",
+    "damage": "2d8",
+    "effect": "The damage is energy damage.",
+    "trigger": "It is hit by a lightsaber.",
+    "answers": [
+      "hit"
+    ],
+    "answersOnly": [
+      "Lightsabers"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Taozin"
+      ],
+      "plain": "Lightsaber Diffusion",
+      "covers": [
+        "Lightsaber Diffusion"
+      ]
+    }
+  }
+}

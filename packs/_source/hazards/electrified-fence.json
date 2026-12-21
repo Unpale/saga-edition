@@ -1,0 +1,55 @@
+{
+  "_id": "sagaHzf711ad86df",
+  "name": "Electrified Fence",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 5,
+    "keywords": [
+      "Artificial",
+      "Contact",
+      "Energy"
+    ],
+    "environment": "Civilized",
+    "trigger": "A creature touches the fence.",
+    "attack": 7,
+    "defense": "reflex",
+    "damage": "2d6",
+    "halfOnMiss": true,
+    "steps": -1,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns while it stays in contact.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 21,
+        "requires": "",
+        "text": "Tumbles away; +5 circumstance bonus to Reflex Defense against it.",
+        "ends": false
+      },
+      {
+        "skill": "jump",
+        "dc": 26,
+        "requires": "",
+        "text": "Jumps the fence without taking damage.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>A charged barrier that shocks anyone who touches it.</p>",
+    "kinds": [
+      "contact"
+    ],
+    "grade": null
+  }
+}

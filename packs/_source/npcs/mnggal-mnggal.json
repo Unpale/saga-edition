@@ -1,0 +1,335 @@
+{
+  "_id": "sagaN978420220f5",
+  "name": "Mnggal-Mnggal",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 8,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 15
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "clManual": 7,
+    "noConstitution": false,
+    "hp": {
+      "value": 52,
+      "max": 52,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [
+      "Mnggal-Mnggal"
+    ],
+    "senses": [
+      {
+        "kind": "darkvision",
+        "range": null
+      }
+    ],
+    "immunities": [],
+    "damageReduction": 5,
+    "credits": 0,
+    "forcePoints": {
+      "value": 0
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 3
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium* Beast 8</p>"
+  },
+  "prototypeToken": {
+    "name": "Mnggal-Mnggal",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1
+  },
+  "items": [
+    {
+      "_id": "d552b068e0b02954",
+      "name": "Beast",
+      "type": "class",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "levels": 8,
+        "nonheroic": true,
+        "beast": true,
+        "noDroids": true,
+        "hitDie": 8,
+        "bab": "threeQuarters",
+        "reflex": 0,
+        "fortitude": 0,
+        "will": 0,
+        "forcePoints": 0,
+        "talents": false,
+        "bonusFeats": false,
+        "trainedSkills": 1,
+        "classSkills": [
+          "acrobatics",
+          "climb",
+          "endurance",
+          "initiative",
+          "jump",
+          "perception",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "startingFeats": [],
+        "talentTrees": [],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "description": "<p>The class of animals and other creatures that do not reason: its Intelligence is 1 or 2. Its levels are not heroic levels: they add nothing to defenses. It gains no talents, no starting feats, no Force Points and no Destiny Points; feats are gained as usual by level. Hit points are 1d8 + Constitution modifier at every level. Only one ability score goes up by 1 at every fourth level. At 1st level it is trained in 1 + its Intelligence modifier skills (at least one) from its list. A beast whose Intelligence reaches 3 may take levels in a heroic class.</p><p>Its Challenge Level is its level less one.</p>"
+      },
+      "folder": null,
+      "sort": 1000
+    },
+    {
+      "_id": "d4c1a0cad8e4506a",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Cannot be a Droid",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "forceSensitivity"
+        ],
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "5fc0b6b004971d70",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Dexterity 13",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "splitMove"
+        ],
+        "description": "<p>When attacking with a melee or ranged weapon you may move both before and after the attack, as long as the total distance does not exceed your speed.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "0cc8c04173a20085",
+      "name": "Trip",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Base attack bonus +1",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "",
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "action": "",
+            "prone": true
+          }
+        ],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "trip"
+        ],
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7bb9217be9ab333a",
+      "name": "Amorphous",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It can reshape itself freely within its current size, forming pseudopods to strike or tendrils to grab and trip. It cannot copy other creatures' shapes or change its colour.</p>"
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "839389a317969e44",
+      "name": "Flying Fragment",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a swift action it can launch fragments of itself as a ranged attack; they stay airborne for the encounter before rejoining it. As a move action it can split into two forms each one size smaller, or two forms can merge into one a size larger.</p>",
+        "shortcut": "combat",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 0,
+            "action": "swift",
+            "condition": "Flying Fragment: fragments of itself as a ranged attack"
+          }
+        ],
+        "effects": [
+          {
+            "label": "Divide or Merge",
+            "applies": "self",
+            "action": "move",
+            "duration": "manual",
+            "text": "Splits into two forms one size smaller, or two forms merge into one a size larger."
+          }
+        ]
+      },
+      "folder": null,
+      "sort": 6000
+    },
+    {
+      "_id": "5a04852db5daa289",
+      "name": "Mnggal-Mnggal Seed",
+      "type": "hazard",
+      "img": "icons/svg/hazard.svg",
+      "system": {
+        "description": "<p>A creature that swallows a seed is attacked at +6 against its Fortitude Defense every 4 hours (+10 after 12 hours) until the seed is removed. Once it hits, the creature takes 1d12 damage and -1 step each hour; at 0 hit points or the bottom of the condition track it becomes a Mnggal-Mnggal Zombie.</p>",
+        "attack": 6,
+        "defense": "fortitude",
+        "trigger": "A creature swallows a seed.",
+        "effect": "From now on: 1d12 damage and -1 step each hour; at 0 hit points or the bottom of the track it becomes a Mnggal-Mnggal Zombie.",
+        "missEffect": "It attacks again in 4 hours.",
+        "recurrence": "Every 4 hours until it hits; +10 instead of +6 after 12 hours.",
+        "special": "Ends only when the seed is physically removed."
+      },
+      "folder": null,
+      "sort": 7000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 31600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 7,
+        "hp": 52,
+        "threshold": 12,
+        "reflex": 15,
+        "fortitude": 12,
+        "will": 12,
+        "bab": 6,
+        "initiative": 6,
+        "skills": {
+          "perception": 11
+        }
+      }
+    }
+  }
+}

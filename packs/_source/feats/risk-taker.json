@@ -1,0 +1,61 @@
+{
+  "_id": "sagaF7a625520e1a",
+  "name": "Risk Taker",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [],
+    "grantsFeats": [],
+    "requirements": "Trained in Climb or Jump",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.jump",
+        "value": 0,
+        "condition": "falling short of a safe surface: spend a Force Point (free action) and add its roll to the distance; land in the first safe square",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "use.failBy",
+        "value": 5,
+        "skillUse": "climb-climb-surface"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>You fall only if you fail a Climb check by 10 or more. If a Jump leaves you short of a safe surface, spend a Force Point as a free action to add its roll to the distance; you land in the first safe square.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

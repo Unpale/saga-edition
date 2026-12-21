@@ -1,0 +1,45 @@
+{
+  "_id": "sagaT8121437578a",
+  "name": "Shaped Explosion",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Sabotage",
+    "prerequisites": [
+      "Skilled Demolitionist"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "charge.shape",
+        "value": 1,
+        "condition": ""
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Shape explosives or mines you set into a line twice the burst radius long or a cone three times the radius long, starting from where they are placed.</p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5202000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

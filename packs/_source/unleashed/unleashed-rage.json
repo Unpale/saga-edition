@@ -1,0 +1,54 @@
+{
+  "_id": "sagaN59d482113ce",
+  "name": "Unleashed Rage",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Rage"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Take this off when the rage ends, then move 2 persistent steps down the condition track (20 minutes of rest to recover).",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 10,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.melee",
+            "value": 10,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "defense.fortitude",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      }
+    ],
+    "description": "<p>Use it as you begin to rage: while the rage lasts you have a further +10 on melee attack and damage rolls and +5 to Fortitude Defense. When it ends you move 2 persistent steps down the condition track, which take at least 20 minutes of rest to recover from.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "sagaTc4260565636",
+  "name": "Friend or Foe",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Provocateur",
+    "prerequisites": [
+      "Cast Suspicion"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "A ranged attack that missed {source}'s ally is redirected at you; it hits if the roll beats your Reflex Defense.",
+        "modifiers": [],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a reaction when a ranged attack misses an ally in sight, pick an enemy adjacent to that ally. If the attack roll beats that enemy's Reflex Defense, the attack hits it instead.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "allyRanged"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5557000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

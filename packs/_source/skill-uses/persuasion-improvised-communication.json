@@ -1,0 +1,45 @@
+{
+  "_id": "sagaKed93c02be6e",
+  "name": "Improvised Communication",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-improvised-communication",
+    "trained": false,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Target must be able to see you",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target's Intelligence modifier (subtract from the DC)",
+        "value": -1,
+        "to": "dc"
+      },
+      {
+        "label": "Signals agreed upon in advance",
+        "value": -5,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "After a failed check you cannot make another Persuasion check against that creature for 24 hours.",
+    "success": "The target understands the simple concept you conveyed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Get a simple concept across to someone who does not understand your language, or convey an idea without speaking. The target must be able to see you. The DC is 20 minus the target's Intelligence modifier, 5 lower if signals for the concepts were agreed in advance. Only simple concepts that are easy to show nonverbally can be conveyed, as the Gamemaster allows.</p>",
+    "common": false,
+    "retryWait": "day",
+    "retryPer": "target"
+  }
+}

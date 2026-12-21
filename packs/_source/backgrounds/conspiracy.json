@@ -1,0 +1,47 @@
+{
+  "_id": "sagaBgf8b4f0ab78",
+  "name": "Conspiracy",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "event",
+    "skills": [
+      "deception",
+      "stealth",
+      "useComputer"
+    ],
+    "anyKnowledge": false,
+    "picks": 1,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "skillUse": "perception-sense-deception"
+      },
+      {
+        "target": "skill.perception",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "skillUse": "perception-sense-influence"
+      }
+    ],
+    "grantsFeats": [],
+    "description": "<p>A Perception check made to sense deception or to sense influence may be rerolled, keeping the better result.</p><p>One of its relevant skills becomes a class skill.</p>"
+  }
+}

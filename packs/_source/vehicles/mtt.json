@@ -1,0 +1,148 @@
+{
+  "_id": "sagaV582e96daad4",
+  "name": "MTT",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "colossal",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 42
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 14
+      }
+    },
+    "hp": {
+      "value": 240,
+      "max": 240,
+      "temp": 0
+    },
+    "damageReduction": 20,
+    "armor": 10,
+    "condition": 0,
+    "speed": {
+      "character": 6,
+      "starship": 0
+    },
+    "maxVelocity": "35 km/h",
+    "space": {
+      "character": 6,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 4,
+    "quality": "normal",
+    "passengers": 112,
+    "cargo": "12 Tons",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Restricted",
+    "cost": "138,000 (80,000 Used)",
+    "stations": [
+      {
+        "id": "eb169358",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "717f805d",
+        "role": "gunner",
+        "label": "Blaster Cannons, Twin",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "d6cc6b6e",
+        "role": "gunner",
+        "label": "Blaster Cannons, Twin",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "e42a9393",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Crew: 4 OOM-Series Battle Droids (Normal Crew Quality).</p><p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "MTT",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "ef247813493b4977",
+      "name": "Blaster Cannons, Twin",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "717f805d",
+        "quantity": 2,
+        "battery": 1,
+        "damage": "3d10",
+        "multiplier": 2,
+        "range": "blasterCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 26200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 10,
+        "flatFooted": 10,
+        "fortitude": 26,
+        "threshold": 76,
+        "hp": 240,
+        "initiative": -5,
+        "perception": 5,
+        "pilot": -5,
+        "mechanics": 5,
+        "useComputer": 5,
+        "grapple": 36,
+        "baseAttack": 0,
+        "weapons": {
+          "Blaster Cannons, Twin": {
+            "attack": 2,
+            "damage": "3d10x2"
+          }
+        }
+      }
+    }
+  }
+}

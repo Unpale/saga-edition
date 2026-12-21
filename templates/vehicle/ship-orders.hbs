@@ -1,0 +1,8 @@
+{{#if orders.length}}
+<div class="station-actions ship-orders">
+  {{#each orders}}
+  <button type="button" class="turn-slot{{#if on}} is-on{{/if}}" data-action="shipOrder" data-act="{{act}}" data-item="{{item}}" data-tooltip="{{tip}}" aria-pressed="{{on}}">
+    <i class="fa-solid {{icon}}" inert></i> {{label}}{{#if action}} {{{sagaAction action}}}{{/if}}</button>
+  {{/each}}
+</div>
+{{/if}}

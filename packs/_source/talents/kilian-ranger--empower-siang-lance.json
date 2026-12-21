@@ -1,0 +1,65 @@
+{
+  "_id": "sagaT307d16abffa",
+  "name": "Empower Siang Lance",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Kilian Ranger",
+    "prerequisites": [
+      "Siang Lance Mastery"
+    ],
+    "requirements": "base attack bonus +7",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "condition": "your empowered siang lance",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "weaponNames": [
+          "Siang Lance"
+        ],
+        "confirm": true,
+        "dice": 1,
+        "state": []
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Spend a Force Point and a full-round action to empower a siang lance. It then deals +1 die of damage when you wield it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5692000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

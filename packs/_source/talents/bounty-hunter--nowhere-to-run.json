@@ -1,0 +1,68 @@
+{
+  "_id": "sagaTdb948e758f4",
+  "name": "Nowhere to Run",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Bounty Hunter",
+    "prerequisites": [
+      "Hunter's Mark",
+      "Hunter's Target",
+      "Nowhere to Hide"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "turn",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 0,
+        "condition": "your Hunter's Target withdraws (once per turn)",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "opportunity"
+        ],
+        "action": "",
+        "markedBy": "Hunter's Target",
+        "state": [],
+        "confirm": false,
+        "dice": 0,
+        "marked": true
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, when your Hunter's Target tries to withdraw, you may make an attack of opportunity against it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5772000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

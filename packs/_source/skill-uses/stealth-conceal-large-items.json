@@ -1,0 +1,45 @@
+{
+  "_id": "sagaKd43640bcf16",
+  "name": "Conceal Large Items",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "stealth"
+    ],
+    "key": "stealth-conceal-large-items",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Purpose-built hiding place (equipment bonus, minimum)",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Top-quality smuggling compartment (equipment bonus, maximum)",
+        "value": 20,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Hide an item of your own size category or larger in a room, behind furniture, in a hidden compartment or a similar place. Others find it, or if it has total concealment find a telltale sign of it, with Perception against your Stealth result; a searcher in the item's square or adjacent to it gets +10 on Perception. Purpose-built rooms or containers give you a +5 to +20 equipment bonus. You may take 10 but not take 20.</p>",
+    "common": false,
+    "opposedSkill": "perception",
+    "opposedUse": "perception-search"
+  }
+}

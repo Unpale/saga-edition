@@ -1,0 +1,54 @@
+{
+  "_id": "sagaT82b07117e89",
+  "name": "Dark Retaliation",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Jedi Sentinel",
+    "prerequisites": [
+      "Sentinel Strike"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Activate a power",
+        "trigger": "powered",
+        "triggerTags": [
+          "darkSide"
+        ],
+        "cost": "forcePoint",
+        "action": "reaction",
+        "grants": "power",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, spend a Force Point to activate a Force power as a reaction when targeted by a [Dark Side] power.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5391000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

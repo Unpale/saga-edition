@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKd3c4a98be49",
+  "name": "Anticipate Enemy Strategy",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeTactics"
+    ],
+    "key": "knowledge-anticipate-enemy-strategy",
+    "trained": true,
+    "action": "move",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Target in line of sight",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "No retry; the roll represents what you know.",
+    "success": "You learn what actions the target is likely to take on its next turn under the current circumstances.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Designate a target in your line of sight and anticipate its next move. The check is set against the target's Will Defense, or 10 + the target's CL if it has no Will Defense, as with vehicles without unique pilots. The Gamemaster decides how much is learned; it normally covers whether and whom the target will attack, where it might move and any special strategy, but not its use of talents or feats. If circumstances change, the target's actions may change too.</p>",
+    "common": false,
+    "shortcut": "combat",
+    "retryWait": "",
+    "retryPer": "target"
+  }
+}

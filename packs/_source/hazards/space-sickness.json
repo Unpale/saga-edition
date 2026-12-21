@@ -1,0 +1,50 @@
+{
+  "_id": "sagaHzb5e7c39c5d",
+  "name": "Space Sickness",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 1,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Space",
+    "trigger": "A creature starts its turn in zero gravity.",
+    "attack": 0,
+    "defense": "fortitude",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Once more, after 8 hours in zero gravity.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 20,
+        "requires": "",
+        "text": "Removes the persistent condition.",
+        "ends": true
+      }
+    ],
+    "special": "8 hours of rest also remove the persistent condition. The Spacehound talent prevents it.",
+    "kinds": [],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>Nausea and lost balance in weightlessness.</p>"
+  }
+}

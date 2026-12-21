@@ -1,0 +1,51 @@
+{
+  "_id": "sagaFf84df799558",
+  "name": "Whirlwind Attack",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "prerequisites": [
+      "Melee Defense"
+    ],
+    "grantsFeats": [],
+    "requirements": "Dexterity 13, Intelligence 13, Base attack bonus +4",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.shape",
+        "keep": "second",
+        "max": 1,
+        "shape": "reach",
+        "when": [
+          "melee"
+        ],
+        "action": "fullRound",
+        "confirm": true,
+        "condition": "everyone in reach"
+      }
+    ],
+    "effects": [],
+    "bonusTrainedSkills": 0,
+    "grantedSkills": [],
+    "rules": [],
+    "description": "<p>As a full-round action, make an area attack with your melee weapon: one attack roll applied to every target within your reach.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "action": "fullRound",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 164000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

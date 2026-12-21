@@ -1,0 +1,101 @@
+{
+  "_id": "sagaK7fb87bce1f8",
+  "name": "Notice Targets",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-notice-targets",
+    "trained": false,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Stealth, when the target is trying to stay undetected or conceals an object",
+    "dcs": [
+      {
+        "label": "Colossal target",
+        "dc": -15
+      },
+      {
+        "label": "Gargantuan target",
+        "dc": -10
+      },
+      {
+        "label": "Huge target",
+        "dc": -5
+      },
+      {
+        "label": "Large target",
+        "dc": 0
+      },
+      {
+        "label": "Medium target",
+        "dc": 5
+      },
+      {
+        "label": "Small target",
+        "dc": 10
+      },
+      {
+        "label": "Tiny target",
+        "dc": 15
+      },
+      {
+        "label": "Diminutive target",
+        "dc": 20
+      },
+      {
+        "label": "Fine target",
+        "dc": 25
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Per 10 squares of distance",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Per square of range at starship scale",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Target has concealment or cover",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Target has total concealment or total cover",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "You are asleep or unconscious",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "As a swift action you may try again to see or hear something you failed, or believe you failed, to notice.",
+    "success": "You notice the target or the concealed object; winning the opposed check by 5 or more identifies the kind of object concealed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Hear or see other targets, or something sneaking up on you. Against a target trying to stay undetected the check is opposed by its Stealth; otherwise the DC is set by the target's size. Noticing a target entering your line of sight is a reaction; actively looking or listening for hidden enemies is a standard action. The same opposed check notices concealed weapons or objects on a character; winning by 5 or more tells you what kind of object it is.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "opposedSkill": "stealth",
+    "opposedUse": "stealth-sneak",
+    "answers": [
+      "foeStealth"
+    ]
+  }
+}

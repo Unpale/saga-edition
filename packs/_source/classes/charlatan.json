@@ -1,0 +1,131 @@
+{
+  "_id": "sagaP1935fd88a91",
+  "name": "Charlatan",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 0,
+    "will": 4,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Fortune",
+      "Disgrace",
+      "Trickery",
+      "Provocateur"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "deception",
+      "persuasion"
+    ],
+    "needFeats": [],
+    "needTalents": 1,
+    "needTalentTrees": [
+      "Disgrace",
+      "Influence",
+      "Lineage"
+    ],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "",
+    "features": [
+      {
+        "level": 2,
+        "name": "Score",
+        "text": "If you spend a full-round action watching a single target, until the end of the encounter you can reroll every Deception check you make against that target, keeping the better result."
+      },
+      {
+        "level": 4,
+        "name": "Swindle",
+        "text": "You can use Deception in place of Stealth for checks to pick a pocket. On a success the target hands you the object of its own free will, and generally realises what it did at the end of the encounter. You gain a bonus on these checks of +1 at 6th level, +2 at 8th level and +5 at 10th level."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "Score: against the target watched; may reroll and keep the better result",
+        "group": "",
+        "useSkill": "",
+        "kind": "reroll",
+        "keep": "better",
+        "marked": true,
+        "markedBy": "",
+        "fromLevel": 2
+      },
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "condition": "",
+        "useSkill": "deception",
+        "skillUse": "stealth-pick-pocket",
+        "fromLevel": 4
+      },
+      {
+        "target": "skill.deception",
+        "value": 1,
+        "condition": "",
+        "skillUse": "stealth-pick-pocket",
+        "fromLevel": 6
+      },
+      {
+        "target": "skill.deception",
+        "value": 1,
+        "condition": "",
+        "skillUse": "stealth-pick-pocket",
+        "fromLevel": 8
+      },
+      {
+        "target": "skill.deception",
+        "value": 3,
+        "condition": "",
+        "skillUse": "stealth-pick-pocket",
+        "fromLevel": 10
+      }
+    ],
+    "description": "<p>A con artist who studies a victim to make deceptions against them more reliable, and can talk a target into simply handing over an item.</p>",
+    "effects": [
+      {
+        "label": "Score",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Watched by {source}: {source} may reroll Deception checks against it and keep the better result.",
+        "modifiers": [],
+        "action": "fullRound",
+        "fromLevel": 2
+      }
+    ]
+  }
+}

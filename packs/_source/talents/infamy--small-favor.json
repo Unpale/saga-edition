@@ -1,0 +1,132 @@
+{
+  "_id": "sagaTf5d8a863edc",
+  "name": "Small Favor",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Infamy",
+    "prerequisites": [
+      "Notorious"
+    ],
+    "requirements": "Trained in Persuasion",
+    "repeatable": false,
+    "limit": "day",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "skillUse": "persuasion-small-favor"
+      },
+      {
+        "target": "skill.gatherInformation",
+        "value": 10,
+        "condition": "from Small Favor, one check within 24 hours",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "type": "competence"
+      },
+      {
+        "target": "skill.knowledgeBureaucracy",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgePhysicalSciences",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeSocialSciences",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "value": 10,
+        "type": "competence",
+        "condition": "from Small Favor, one check within 24 hours",
+        "per": "item"
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per day, make a DC 25 Persuasion check. On success you gain +10 competence on one Gather Information or Knowledge check within 24 hours.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "grantsUses": [
+      "persuasion-small-favor"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5897000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

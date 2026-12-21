@@ -1,0 +1,43 @@
+{
+  "_id": "sagaAbf6d3ac1a56",
+  "name": "Burrow",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "description": "<p>When its bite hits, it makes a free attack against the target's Fortitude Defense; on a success it burrows into the flesh and infects the target with the Death Seed Plague. A DC 25 Treat Injury check removes it.</p>",
+    "attack": 1,
+    "defense": "fortitude",
+    "onDamage": [
+      "Bite"
+    ],
+    "livingOnly": true,
+    "kinds": [
+      "disease"
+    ],
+    "keywords": [
+      "Disease"
+    ],
+    "effect": "Burrowed in: infected with the Death Seed Plague.",
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "",
+        "text": "Removes the burrowed droch.",
+        "ends": true
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Droch",
+        "Droch Swarm"
+      ],
+      "plain": "Burrow",
+      "covers": [
+        "Burrow"
+      ]
+    }
+  }
+}

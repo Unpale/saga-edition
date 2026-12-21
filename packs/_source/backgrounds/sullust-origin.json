@@ -1,0 +1,21 @@
+{
+  "_id": "sagaBgd3149827c8",
+  "name": "Sullust Origin",
+  "type": "background",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "planet",
+    "skills": [
+      "climb",
+      "mechanics",
+      "stealth"
+    ],
+    "anyKnowledge": false,
+    "picks": 2,
+    "chosen": [],
+    "untrainedBonus": 0,
+    "language": "Sullustese",
+    "modifiers": [],
+    "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know its language.</p>"
+  }
+}

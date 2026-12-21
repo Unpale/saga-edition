@@ -1,0 +1,49 @@
+{
+  "_id": "sagaTe22745083a8",
+  "name": "Lucky Stop",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Fortune",
+    "prerequisites": [
+      "Knack"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Negate damage that would bring you to 0 hit points",
+        "trigger": "attacked",
+        "action": "reaction",
+        "applies": "self",
+        "duration": "round",
+        "nextDamage": "none"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction, negate the damage of one attack that would reduce you to 0 hit points.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5381000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

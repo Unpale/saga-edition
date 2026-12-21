@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHz1e356b684d",
+  "name": "Low-Hanging Branches",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 2,
+    "keywords": [
+      "Natural"
+    ],
+    "environment": "Jungle",
+    "trigger": "A creature enters a square with the branches.",
+    "attack": 4,
+    "defense": "reflex",
+    "damage": "2d10",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Resolves each time it is triggered.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 14,
+        "requires": "",
+        "text": "Sees the branches coming; +5 bonus to Reflex Defense against them.",
+        "ends": false
+      }
+    ],
+    "special": "Against a target riding a mount or in a vehicle without total cover, the damage is 2d10 x2.",
+    "description": "<p>Thorny branches hanging across a path that strike those moving past.</p>",
+    "kinds": [],
+    "grade": null
+  }
+}

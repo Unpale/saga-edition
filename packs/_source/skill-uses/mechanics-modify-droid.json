@@ -1,0 +1,72 @@
+{
+  "_id": "sagaKf96c6cdb99e",
+  "name": "Modify Droid",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-modify-droid",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "10 minutes to 1 day",
+    "needs": [],
+    "only": "A droid cannot fit or replace its own processor.",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Locomotion system (1 day)",
+        "dc": 25,
+        "auto": ""
+      },
+      {
+        "label": "Processor (1 day, with a DC 20 Use Computer check)",
+        "dc": 20,
+        "auto": ""
+      },
+      {
+        "label": "Appendage (1 hour)",
+        "dc": 20,
+        "auto": ""
+      },
+      {
+        "label": "Accessory (1 hour)",
+        "dc": 15,
+        "auto": ""
+      },
+      {
+        "label": "Tool or instrument on an appendage (10 minutes)",
+        "dc": 15,
+        "auto": ""
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Droid modifying itself",
+        "value": -5,
+        "to": "check",
+        "auto": "self"
+      },
+      {
+        "label": "Weapon on a 1st-, 2nd-, 3rd- or 5th-degree droid",
+        "value": -5,
+        "to": "check",
+        "auto": "askIfDegree:1,2,3,5"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The system is fitted, removed or replaced.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Add, remove or replace one of a droid's systems. The difficulty and the time depend on the kind of system.</p>",
+    "common": false,
+    "effects": []
+  }
+}

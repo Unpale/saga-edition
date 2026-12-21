@@ -1,0 +1,80 @@
+{
+  "_id": "sagaUa1e348762cc",
+  "name": "Bipod",
+  "type": "upgrade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "kind": "weapon",
+    "slots": 0,
+    "cost": 100,
+    "costText": "",
+    "availability": "Common",
+    "only": "Rifles and heavy weapons",
+    "scratchBuilt": false,
+    "fittedTo": "",
+    "shieldRating": 0,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "attack.ranged",
+        "value": 0,
+        "condition": "Bipod (move action to set; prone or behind low cover; lost if you move): after aiming at or attacking a target, further aims at it are a swift action",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Setting the bipod is a move action, possible only while prone or next to low cover between you and the target; moving ends it. It counts as the mount for weapons that need one. For other weapons, once you have aimed at or attacked a target, each further aim at that target is only a swift action (a free action once per round with Sniping Master). Lost if you aim at or attack another target. Adds 20% to weapon weight (minimum 1 kg).</p>",
+    "prefix": "Bipod-Mounted",
+    "costShare": 0,
+    "onlyTypes": [],
+    "onlyWay": "",
+    "onlyGroups": [
+      "Rifles",
+      "Heavy Weapons"
+    ],
+    "onlyExotic": false,
+    "onlyNotGroups": [],
+    "onlyDamage": [],
+    "onlySizeMin": "",
+    "onlySizeMax": "",
+    "onlyArmor": [],
+    "onlyLoaded": false,
+    "onlyAutofireOnly": false,
+    "onlySingleShot": false,
+    "onlyNotLightsaber": false,
+    "onlyNames": [],
+    "onlyCategories": [],
+    "improves": [],
+    "alters": [
+      {
+        "field": "weight",
+        "how": "percent",
+        "value": "20",
+        "on": ""
+      }
+    ],
+    "altersSet": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 21000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

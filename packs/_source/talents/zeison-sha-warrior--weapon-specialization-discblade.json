@@ -1,0 +1,65 @@
+{
+  "_id": "sagaTa511e75cdfd",
+  "name": "Weapon Specialization (Discblade)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Zeison Sha Warrior",
+    "prerequisites": [],
+    "requirements": "Weapon Focus (Discblade)",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "Discblade",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 2,
+        "condition": "Weapon Specialization (Discblade)",
+        "group": "",
+        "useSkill": "",
+        "when": [],
+        "action": "",
+        "weaponNames": [
+          "Discblade"
+        ],
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [
+      "weaponSpecialization"
+    ],
+    "description": "<p>+2 on damage rolls with your discblade.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5373000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

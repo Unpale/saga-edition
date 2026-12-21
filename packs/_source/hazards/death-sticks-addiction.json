@@ -1,0 +1,44 @@
+{
+  "_id": "sagaHz8a1b6fa784",
+  "name": "Death Sticks (Addiction)",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Ingested"
+    ],
+    "environment": "Civilized",
+    "trigger": "The euphoria of a death stick ends.",
+    "attack": 10,
+    "defense": "fortitude",
+    "damage": "",
+    "damageType": "",
+    "each": "",
+    "eachMax": 0,
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "Addicted to death sticks.",
+    "missEffect": "",
+    "recurs": "day",
+    "recurrence": "Each day without a dose, use Death Sticks (Withdrawal).",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "The attack bonus goes up by 1 for each use after the first.",
+    "kinds": [
+      "ingested"
+    ],
+    "grade": null,
+    "statuses": [],
+    "lasts": 0,
+    "modifiers": [],
+    "description": "<p>The hold the drug takes on its user.</p>"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "sagaE4732f0a8961",
+  "name": "Breath Mask",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "category": "Life Support",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": 200,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": 0,
+        "condition": "Breath Mask: 1 hour of air",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "condition": "DC 10 to replace a Breath Mask's filter or atmosphere canister",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Gives 1 hour of breathable atmosphere before its filter and canister need replacing (DC 10 Mechanics check). While working it makes the wearer immune to inhaled poisons and poisonous atmospheres. No protection against extreme temperatures or vacuum. Can be built into armor.</p>",
+    "stackable": false,
+    "size": "tiny",
+    "immune": [
+      "inhaledPoison"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 767000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

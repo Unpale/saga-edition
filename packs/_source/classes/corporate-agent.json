@@ -1,0 +1,148 @@
+{
+  "_id": "sagaPaa2f147085b",
+  "name": "Corporate Agent",
+  "type": "class",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "levels": 1,
+    "hitDie": 8,
+    "bab": "threeQuarters",
+    "reflex": 2,
+    "fortitude": 0,
+    "will": 4,
+    "forcePoints": 6,
+    "talents": true,
+    "talentEvery": false,
+    "bonusFeats": false,
+    "trainedSkills": 0,
+    "classSkills": [],
+    "startingFeats": [],
+    "startingFeatPicks": 0,
+    "talentTrees": [
+      "Leadership",
+      "Lineage",
+      "Corporate Power"
+    ],
+    "bonusFeatList": [],
+    "startingCredits": "",
+    "prestige": true,
+    "minLevel": 7,
+    "minBab": 0,
+    "needSkills": [
+      "gatherInformation",
+      "knowledgeBureaucracy"
+    ],
+    "needFeats": [
+      "Skill Focus (Knowledge (Bureaucracy))"
+    ],
+    "needTalents": 0,
+    "needTalentTrees": [],
+    "needForceTalents": false,
+    "needTalentNames": [],
+    "needSystems": [],
+    "needTradition": "",
+    "needTechniques": 0,
+    "needPowers": [],
+    "needDarkSideWis": false,
+    "needDroid": false,
+    "needSpecies": "",
+    "needSpecial": "Must be employed by a major interstellar corporation.",
+    "features": [
+      {
+        "level": 2,
+        "name": "Executive Leadership",
+        "text": "As a swift action, a number of times per encounter equal to one-half your class level (1 at 2nd level, up to 5 at 10th), choose an ally in line of sight. Until the end of that ally's turn it gains one of: +2 squares of base speed, a +2 morale bonus on attack rolls, or a +2 morale bonus to all defenses."
+      }
+    ],
+    "techniqueLevels": [],
+    "secretLevels": [],
+    "modifiers": [],
+    "description": "<p>A corporate operative who supports allies, handing out short boosts to an ally's speed, attacks or defenses several times per encounter.</p>",
+    "effects": [
+      {
+        "label": "Executive Leadership: speed",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": 2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "swift",
+        "anchor": "recipient",
+        "uses": "floor(@classLevel / 2)",
+        "usesKey": "executive-leadership",
+        "fromLevel": 2
+      },
+      {
+        "label": "Executive Leadership: attacks",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "formula": "",
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "swift",
+        "anchor": "recipient",
+        "uses": "floor(@classLevel / 2)",
+        "usesKey": "executive-leadership",
+        "fromLevel": 2
+      },
+      {
+        "label": "Executive Leadership: defenses",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 2,
+            "formula": "",
+            "type": "morale",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": "swift",
+        "anchor": "recipient",
+        "uses": "floor(@classLevel / 2)",
+        "usesKey": "executive-leadership",
+        "fromLevel": 2
+      }
+    ]
+  }
+}

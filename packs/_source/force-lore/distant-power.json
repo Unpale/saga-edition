@@ -1,0 +1,86 @@
+{
+  "_id": "sagaL5c1a7ab75bd",
+  "name": "Distant Power",
+  "type": "forceSecret",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "cost": "either",
+    "power": "",
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "condition": "Distant Power: on a power with a numeric range, spend a Force Point for range x10 or a Destiny Point for anywhere in the star system; line of sight still needed",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "force power"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Range x10",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "forcePoint",
+        "needs": [
+          "ranged"
+        ],
+        "rangeTimes": 10
+      },
+      {
+        "label": "Anywhere in the star system",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "cost": "destinyPoint",
+        "needs": [
+          "ranged"
+        ],
+        "rangeAny": true
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>When you use a Force power whose range is a number, spend a Force Point to multiply that range by 10, or a Destiny Point to reach anywhere in the same star system. Line of sight is still required.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 59000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

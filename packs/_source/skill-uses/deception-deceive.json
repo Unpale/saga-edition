@@ -1,0 +1,65 @@
+{
+  "_id": "sagaK66f6ae39e16",
+  "name": "Deceive",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-deceive",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "at least a standard action; elaborate deceptions take much longer",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception for a deceptive appearance, or the target's Will Defense for deceptive information",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Simple deception",
+        "value": 5,
+        "to": "check"
+      },
+      {
+        "label": "Moderate deception",
+        "value": 0,
+        "to": "check"
+      },
+      {
+        "label": "Difficult deception",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Incredible deception",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Outrageous deception",
+        "value": -20,
+        "to": "check"
+      },
+      {
+        "label": "Rushed (time of one step easier)",
+        "value": -10,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "A failed check generally leaves the target too suspicious for another Deception in the same circumstances.",
+    "success": "The target reacts as you wish for a short time, or believes what you want until it meets contradicting information.",
+    "failure": "If the deception asked something risky of the target: failing by 10 or less means the target is merely reluctant to go along; failing by 11 or more means it has seen through the deception.",
+    "tiers": [],
+    "description": "<p>Make another character believe something untrue, either by a deceptive appearance (disguise, forgery; opposed by Perception) or by deceptive information (a lie; against Will Defense). How believable the deception is and how much it asks of the target modify the check. On a success the target reacts as you wish for a short time or believes it until contradicted. When something is both an appearance and information, one check is compared to both the Perception check and the Will Defense.</p>",
+    "common": true,
+    "retryWait": "never",
+    "retryPer": "target"
+  }
+}

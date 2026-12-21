@@ -1,0 +1,51 @@
+{
+  "_id": "sagaT92f8e733811",
+  "name": "Jet Pack Withdraw",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Rocket Jumper",
+    "prerequisites": [
+      "Jet Pack Training"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "An opponent moved adjacent",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "trigger": "foeMoves",
+        "triggerNear": 1,
+        "action": "reaction",
+        "spendsCharge": "jet pack"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter, as a reaction when an opponent moves adjacent, spend a jet pack charge to fly your speed or withdraw.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5457000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

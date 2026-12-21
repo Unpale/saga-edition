@@ -1,0 +1,86 @@
+{
+  "_id": "sagaT918f1085a4e",
+  "name": "Inquisition",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Imperial Inquisitor",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.all",
+        "value": 1,
+        "condition": "Inquisition",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetForce"
+        ],
+        "action": "",
+        "state": [],
+        "confirm": false,
+        "dice": 0
+      },
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "damage.all",
+        "value": 0,
+        "condition": "Inquisition",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "targetForce"
+        ],
+        "action": "",
+        "dice": 1,
+        "state": [],
+        "confirm": false
+      }
+    ],
+    "effects": [],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>+1 on attack rolls and +1 die of damage against targets with the Force Sensitivity feat.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5177000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

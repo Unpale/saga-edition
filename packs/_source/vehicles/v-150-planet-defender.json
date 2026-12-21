@@ -1,0 +1,156 @@
+{
+  "_id": "sagaVb6f5b5be67e",
+  "name": "V-150 Planet Defender",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "emplacement",
+    "size": "colossalFrigate",
+    "scale": "character",
+    "cl": 12,
+    "abilities": {
+      "str": {
+        "value": 57
+      },
+      "dex": {
+        "value": 10
+      },
+      "int": {
+        "value": 20
+      }
+    },
+    "hp": {
+      "value": 550,
+      "max": 550,
+      "temp": 0
+    },
+    "damageReduction": 15,
+    "armor": 11,
+    "condition": 0,
+    "speed": {
+      "character": 0,
+      "starship": 0
+    },
+    "maxVelocity": "",
+    "space": {
+      "character": 6,
+      "starship": "1 square"
+    },
+    "cover": "total",
+    "crew": 150,
+    "quality": "expert",
+    "passengers": 0,
+    "cargo": "",
+    "consumables": "",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "1.5 million (1 million Used)",
+    "stations": [
+      {
+        "id": "0eddd472",
+        "role": "gunner",
+        "label": "Surface-to-Orbit Ion Cannon",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "da24e91e",
+        "role": "copilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "06b79ad7",
+        "role": "engineer",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "d9962228",
+        "role": "systemOperator",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      },
+      {
+        "id": "ed267b4b",
+        "role": "commander",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Double Attack (Heavy Weapons).</p>"
+  },
+  "prototypeToken": {
+    "name": "V-150 Planet Defender",
+    "actorLink": false,
+    "width": 6,
+    "height": 6,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "bdf2da3bedf31db8",
+      "name": "Surface-to-Orbit Ion Cannon",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "0eddd472",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "9d10",
+        "multiplier": 10,
+        "ion": true,
+        "range": "ionCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 42100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 12,
+        "reflex": 11,
+        "flatFooted": 11,
+        "fortitude": 33,
+        "threshold": 133,
+        "hp": 550,
+        "initiative": -2,
+        "perception": 8,
+        "pilot": null,
+        "mechanics": 8,
+        "useComputer": null,
+        "grapple": 48,
+        "baseAttack": 5,
+        "weapons": {
+          "Surface-to-Orbit Ion Cannon": {
+            "attack": 10,
+            "damage": "9d10x10 (Ion)"
+          }
+        }
+      }
+    }
+  }
+}

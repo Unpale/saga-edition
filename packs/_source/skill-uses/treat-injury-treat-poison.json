@@ -1,0 +1,66 @@
+{
+  "_id": "sagaK207fd358bfc",
+  "name": "Treat Poison",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-treat-poison",
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [
+      "Medical Kit"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The poison is detoxified and the patient suffers no further ill effects, including persistent conditions caused by the poison.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Treat a poisoned character with a check against the poison's own DC.</p>",
+    "common": true,
+    "dcFrom": "hazard",
+    "effects": [
+      {
+        "label": "Poison treated",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "endsHazards": [
+          "poison"
+        ]
+      }
+    ]
+  }
+}

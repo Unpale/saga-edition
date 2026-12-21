@@ -1,0 +1,73 @@
+{
+  "_id": "sagaTb7d341c3e6b",
+  "name": "Buried Presence",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Agent of Ossus",
+    "prerequisites": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Undetectable by Sense Force and Farseeing for 1 hour. Ends on making a Use the Force check.",
+        "modifiers": [],
+        "action": ""
+      },
+      {
+        "label": "Hide from Sense Force",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "Undetectable by Sense Force and Farseeing for 1 hour. Ends on making a Use the Force check.",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "action": "reaction",
+        "trigger": "foeCheck",
+        "triggerTags": [
+          "use-the-force-sense-force",
+          "Sense Force"
+        ],
+        "cost": "forcePoint",
+        "asks": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>As a standard action, or as a reaction to someone using Sense Force on you, spend a Force Point to be undetectable by Sense Force and Farseeing for 1 hour. Ends if you make a Use the Force check.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": true,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5232000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

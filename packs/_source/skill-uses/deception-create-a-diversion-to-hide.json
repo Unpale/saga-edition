@@ -1,0 +1,41 @@
+{
+  "_id": "sagaK1030c17122b",
+  "name": "Create a Diversion to Hide",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-create-a-diversion-to-hide",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Piloting a vehicle, untrained in Pilot",
+        "value": -5,
+        "to": "check"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "A failed check generally leaves the target too suspicious for another Deception in the same circumstances.",
+    "success": "You gain a momentary diversion and may attempt a Stealth check while the target is aware of you.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Distract a target that is aware of you so that you can attempt a Stealth check to hide. The pilot of a vehicle can do the same, adding the vehicle's size modifier and Dexterity modifier to the check and taking -5 if not trained in Pilot.</p>",
+    "common": true,
+    "shortcut": "combat",
+    "retryWait": "never",
+    "retryPer": "target"
+  }
+}

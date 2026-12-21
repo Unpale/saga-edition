@@ -1,0 +1,62 @@
+{
+  "_id": "sagaT038cd30f12c",
+  "name": "Easy Prey",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Brigand",
+    "prerequisites": [
+      "Cheap Trick"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "halve the damage to deny it its Dexterity bonus",
+        "applies": "target",
+        "duration": "turnEnd",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Denied Dexterity bonus to Reflex Defense against {source}'s attacks.",
+        "modifiers": [],
+        "action": "free",
+        "trigger": "hit",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "flatFooted": true
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>When a standard action attack hits, you can halve its damage; the target is then denied its Dexterity bonus to Reflex against your attacks until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "standard",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5965000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

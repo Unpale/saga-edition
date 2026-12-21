@@ -1,0 +1,13 @@
+const C = await import(new URL("../../module/", import.meta.url).href + "combat.mjs");
+const t = (n, got, want) => console.log(JSON.stringify(got) === JSON.stringify(want) ? "pass" : "FAIL", n, JSON.stringify(got), JSON.stringify(want));
+t("all aware: no surprise", C.hasSurpriseRound([true, true]), false);
+t("none aware: no surprise", C.hasSurpriseRound([false, false]), false);
+t("mixed: surprise", C.hasSurpriseRound([true, false, true]), true);
+const order = list => [...list].sort(C.compareInitiative).map(x => x.id);
+t("higher check first", order([{ id: "a", initiative: 12, modifier: 9 }, { id: "b", initiative: 15, modifier: 1 }]), ["b", "a"]);
+t("tie: higher modifier", order([{ id: "a", initiative: 15, modifier: 3 }, { id: "b", initiative: 15, modifier: 7 }]), ["b", "a"]);
+t("tie twice: roll-off", order([{ id: "a", initiative: 15, modifier: 7, tie: 0.2 }, { id: "b", initiative: 15, modifier: 7, tie: 0.9 }]), ["b", "a"]);
+t("no check comes last", order([{ id: "a", initiative: null, modifier: 20 }, { id: "b", initiative: 2, modifier: 0 }]), ["b", "a"]);
+t("next aware", C.nextAwareTurn([true, false, true, false], 0), 2);
+t("first aware", C.nextAwareTurn([false, true], -1), 1);
+t("none left", C.nextAwareTurn([true, false, true, false], 2), null);

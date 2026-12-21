@@ -1,0 +1,68 @@
+{
+  "_id": "sagaK67fabb2dee6",
+  "name": "Build Object",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-build-object",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour per check",
+    "needs": [
+      "Tool Kit"
+    ],
+    "only": "Requires raw materials and possibly an electronics or machine shop",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Simple object",
+        "dc": 10
+      },
+      {
+        "label": "Moderate object",
+        "dc": 25
+      },
+      {
+        "label": "Complex object",
+        "dc": 40
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Based on a well-known item",
+        "value": -5,
+        "to": "dc"
+      },
+      {
+        "label": "Detailed knowledge of the specific item",
+        "value": -10,
+        "to": "dc"
+      },
+      {
+        "label": "Detailed schematics available",
+        "value": -10,
+        "to": "dc"
+      },
+      {
+        "label": "Poor quality materials",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "Usually allowed; each hour of work is a new check.",
+    "success": "You build 1d8 hit points of the object's total.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Construct an object other than a droid from raw materials costing as much as the finished object (more in remote places or for rare parts). The object starts at 0 hit points; each hour of work, make a check against the DC for its complexity, and success builds 1d8 hit points of it. It is finished at full hit points. For build time only, multiply its hit points by size: Medium x2, Large x5, Huge x10, Gargantuan x20, Colossal x50, Frigate x100, Cruiser x200, Station x500. DC modifiers are cumulative.</p>",
+    "common": false
+  }
+}

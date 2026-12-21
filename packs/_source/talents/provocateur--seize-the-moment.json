@@ -1,0 +1,67 @@
+{
+  "_id": "sagaT5e7089b8787",
+  "name": "Seize the Moment",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Provocateur",
+    "prerequisites": [
+      "Distress to Discord"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "allies",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "May catch a second wind at once as a free action.",
+        "modifiers": [
+          {
+            "target": "secondWind",
+            "value": 0,
+            "formula": "@classLevel",
+            "condition": "extra hit points regained (Seize the Moment)",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per turn, as a reaction when an enemy drops to 0 hit points or moves down the condition track, one ally in sight may catch a second wind as a free action. Its second winds also restore extra hit points equal to your class level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "shortcut": "combat",
+    "answers": [
+      "foeDrop"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5558000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

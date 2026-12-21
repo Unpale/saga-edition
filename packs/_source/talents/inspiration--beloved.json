@@ -1,0 +1,119 @@
+{
+  "_id": "sagaTfe7b0fb4dc3",
+  "name": "Beloved",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "tree": "Inspiration",
+    "prerequisites": [
+      "Bolster Ally",
+      "Inspire Confidence"
+    ],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "encounter",
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "Guardian",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Applies only while within 6 squares of the chosen ally.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "action": ""
+      },
+      {
+        "label": "Reprisal",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "If you attack {source} before the end of their next turn, one of their allies within 6 squares may attack you as a reaction.",
+        "modifiers": [],
+        "action": "reaction"
+      },
+      {
+        "label": "To Me!",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "If you take damage before your next turn, allies within 6 squares may move 2 squares without provoking.",
+        "modifiers": [],
+        "action": "reaction"
+      },
+      {
+        "label": "Reprisal",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerOtherHas": "Reprisal",
+        "grantTo": "ally",
+        "grants": "attack"
+      },
+      {
+        "label": "To Me!",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "",
+        "action": "reaction",
+        "trigger": "hurt",
+        "grantTo": "allies",
+        "within": 6,
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true,
+        "needsEffect": "To Me!"
+      }
+    ],
+    "grantedSkills": [],
+    "grantsFeats": [],
+    "rules": [],
+    "description": "<p>Once per encounter each: as a swift action choose an ally and gain +2 Reflex Defense until your next turn while within 6 squares of it; make an attack as a standard action so that an ally may attack the target if it attacks you; or as a swift action let allies move 2 squares as a reaction when you take damage.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "maxUses": 1,
+    "usedCount": 0,
+    "forceTalent": false,
+    "openTo": "",
+    "action": "",
+    "actionTimes": 1,
+    "shortcut": "combat"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5801000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

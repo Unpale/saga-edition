@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK5f69924aa9f",
+  "name": "Sense Force: Detect Yuuzhan Vong",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-sense-force-detect-yuuzhan-vong",
+    "trained": true,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You sense how many Yuuzhan Vong are within 1 kilometer of your location.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Detect the hole in the Force created by one or more Yuuzhan Vong near you.</p>",
+    "common": true,
+    "granted": false,
+    "shortcut": "force"
+  }
+}

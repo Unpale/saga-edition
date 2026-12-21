@@ -1,0 +1,55 @@
+{
+  "_id": "sagaNf5e4e23ae27",
+  "name": "Unleashed Mighty Swing",
+  "type": "unleashed",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "needs": [
+      "Mighty Swing"
+    ],
+    "sensitive": false,
+    "power": "",
+    "action": "",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "text": "+5 on the Mighty Swing's attack and damage, and a trip attack with +5 on the grapple check.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "damage.melee",
+            "value": 5,
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "grapple",
+            "value": 5,
+            "condition": "the trip attack of Unleashed Mighty Swing",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "endsOn": "attack"
+      }
+    ],
+    "description": "<p>Use it with Mighty Swing: you have +5 on the attack and damage rolls, and make an automatic trip attack against the target, as with the Trip feat, with +5 on its grapple check.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 9000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

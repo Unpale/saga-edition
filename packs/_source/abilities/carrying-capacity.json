@@ -1,0 +1,20 @@
+{
+  "_id": "sagaAb55eddf6832",
+  "name": "Carrying Capacity",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "description": "<p>Counts as Medium when working out how much it can carry.</p>"
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [
+        "Strill"
+      ],
+      "plain": "Carrying Capacity",
+      "covers": [
+        "Carrying Capacity"
+      ]
+    }
+  }
+}

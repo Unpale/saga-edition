@@ -1,0 +1,113 @@
+{
+  "_id": "sagaL7cd7a12d9f9",
+  "name": "Training Remote",
+  "type": "forceRegimen",
+  "img": "icons/svg/meditation.svg",
+  "system": {
+    "time": "1 hour",
+    "needs": "A lightsaber, a training remote and a helmet with a blast shield",
+    "tiers": [
+      {
+        "dc": 18,
+        "text": "You may spend a Force Point to add to a Use the Force check made to activate the Deflect talent; this does not count toward the one Force Point per round limit."
+      },
+      {
+        "dc": 23,
+        "text": "You may spend a Force Point to add to a Use the Force check made to activate the Deflect talent, outside the one Force Point per round limit. You also gain 1 temporary Force Point usable only on such a check."
+      },
+      {
+        "dc": 28,
+        "text": "You may spend a Force Point to add to a Use the Force check made to activate the Deflect talent, outside the one Force Point per round limit. You also gain 2 temporary Force Points usable only on such checks."
+      }
+    ],
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 18,
+        "onlyFor": [
+          "deflect"
+        ]
+      },
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 23,
+        "onlyFor": [
+          "deflect"
+        ]
+      },
+      {
+        "target": "force.uncounted",
+        "value": 1,
+        "formula": "",
+        "type": "force",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "atResult": 28,
+        "onlyFor": [
+          "deflect"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "label": "Force Points for Deflect",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "1 temporary Force Point, only on Use the Force checks for Deflect.",
+        "atResult": 23,
+        "reserveForce": 1,
+        "reserveFor": [
+          "deflect"
+        ]
+      },
+      {
+        "label": "Force Points for Deflect",
+        "applies": "self",
+        "duration": "day",
+        "modifiers": [],
+        "text": "2 temporary Force Points, only on Use the Force checks for Deflect.",
+        "atResult": 28,
+        "reserveForce": 2,
+        "reserveFor": [
+          "deflect"
+        ]
+      }
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "description": "<p>Blind lightsaber practice against a training remote that improves your use of the Deflect talent. Make a Use the Force check; the result sets the benefit.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 79000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

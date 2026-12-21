@@ -1,0 +1,42 @@
+{
+  "_id": "sagaMv37b6bc5047",
+  "name": "Thruster Hit",
+  "type": "maneuver",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "spent": false,
+    "crew": "gunner",
+    "descriptors": [
+      "gunner"
+    ],
+    "targets": "One vehicle you just damaged with a critical hit or for at least its damage threshold.",
+    "check": "attack",
+    "tiers": [
+      {
+        "dc": 0,
+        "text": "For the rest of the encounter the target takes -1 to Reflex Defense, Initiative checks and Pilot checks.",
+        "handling": 1
+      },
+      {
+        "dc": 5,
+        "text": "For the rest of the encounter the target takes -2 to Reflex Defense, Initiative checks and Pilot checks.",
+        "handling": 2
+      },
+      {
+        "dc": 10,
+        "text": "For the rest of the encounter the target takes -5 to Reflex Defense, Initiative checks and Pilot checks, and can only move in a straight line.",
+        "handling": 5
+      }
+    ],
+    "special": "",
+    "action": "reaction",
+    "actionTimes": 1,
+    "modifiers": [],
+    "description": "<p>After a critical hit or a hit at or above the damage threshold, you damage the target's thrusters, hampering its defense and handling for the encounter.</p>",
+    "does": "cripple",
+    "answers": [
+      "vehicleHit"
+    ],
+    "answersWithin": 0
+  }
+}

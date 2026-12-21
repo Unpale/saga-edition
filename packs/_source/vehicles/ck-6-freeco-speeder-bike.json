@@ -1,0 +1,131 @@
+{
+  "_id": "sagaV364635d8ecd",
+  "name": "CK-6 Freeco Speeder Bike",
+  "type": "vehicle",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "kind": "speeder",
+    "size": "huge",
+    "scale": "character",
+    "cl": 6,
+    "abilities": {
+      "str": {
+        "value": 33
+      },
+      "dex": {
+        "value": 22
+      },
+      "int": {
+        "value": 16
+      }
+    },
+    "hp": {
+      "value": 55,
+      "max": 55,
+      "temp": 0
+    },
+    "damageReduction": 5,
+    "armor": 3,
+    "condition": 0,
+    "speed": {
+      "character": 12,
+      "starship": 0
+    },
+    "maxVelocity": "550 km/h",
+    "space": {
+      "character": 3,
+      "starship": ""
+    },
+    "cover": "total",
+    "crew": 1,
+    "quality": "skilled",
+    "passengers": 0,
+    "cargo": "30 Kilograms",
+    "consumables": "1 Week",
+    "carriedCraft": "",
+    "hyperdrive": "",
+    "availability": "Military",
+    "cost": "14,700 (7,400 Used)",
+    "stations": [
+      {
+        "id": "85de9907",
+        "role": "pilot",
+        "label": "",
+        "actor": "",
+        "cover": ""
+      }
+    ],
+    "notes": "<p>Special actions: Battlefield Effects.</p>"
+  },
+  "prototypeToken": {
+    "name": "CK-6 Freeco Speeder Bike",
+    "actorLink": false,
+    "width": 3,
+    "height": 3,
+    "disposition": 0
+  },
+  "items": [
+    {
+      "_id": "6088b3baabd8432c",
+      "name": "Laser Cannons, Dual",
+      "type": "vehicleSystem",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "stock": true,
+        "category": "weapon",
+        "station": "85de9907",
+        "quantity": 1,
+        "battery": 1,
+        "damage": "5d10",
+        "multiplier": 1,
+        "autofire": true,
+        "range": "laserCannon",
+        "tractor": false,
+        "guided": false,
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 12000,
+        "costBySize": false
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 7800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "cl": 6,
+        "reflex": 17,
+        "flatFooted": 11,
+        "fortitude": 21,
+        "threshold": 31,
+        "hp": 55,
+        "initiative": 10,
+        "perception": 6,
+        "pilot": 10,
+        "mechanics": 6,
+        "useComputer": 6,
+        "grapple": 23,
+        "baseAttack": 2,
+        "weapons": {
+          "Laser Cannons, Dual": {
+            "attack": 7,
+            "damage": "5d10"
+          }
+        }
+      }
+    }
+  }
+}
