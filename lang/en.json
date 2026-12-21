@@ -5483,6 +5483,8 @@
       "targetKinds": { "any": "any creature", "beast": "a beast", "droid": "a droid", "living": "a living creature" },
       "attitudeAtLeast": "Its attitude at least",
       "oncePerTurn": "Once a turn",
+      "inSight": "Only on a creature in line of sight",
+      "outOfSight": "{name} is out of line of sight.",
       "asksTarget": "The creature it is made on then rolls",
       "noTarget": "Target the creature it is made on.",
       "beyondReach": "{n} squares away; it reaches {reach}.",

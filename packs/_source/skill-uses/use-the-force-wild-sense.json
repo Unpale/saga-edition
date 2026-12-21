@@ -67,7 +67,8 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "dcFrom": "",
-    "dcFormula": ""
+    "dcFormula": "",
+    "inSight": true
   },
   "effects": [],
   "folder": null,

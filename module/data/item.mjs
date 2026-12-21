@@ -1477,6 +1477,7 @@ export class SkillUseData extends BaseItemData {
       attitudeAtLeast: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.attitudeAtLeast",
         choices: { "": "SAGA.Versus.none", ...Object.fromEntries(SAGA.attitudes.map(a => [a, `SAGA.Attitude.${a}`])) } }),
       oncePerTurn: new f.BooleanField({ label: "SAGA.SkillUse.oncePerTurn" }),
+      inSight: new f.BooleanField({ label: "SAGA.SkillUse.inSight" }),
       asksTarget: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.asksTarget", choices: { "": "SAGA.Versus.none", ...skills } }),
       // For one that brings back the dead: rounds since it died (0: it does not ask).
       deadWithin: int("SAGA.SkillUse.deadWithin", 0, { min: 0 }),
