@@ -1039,16 +1039,31 @@
           {
             "label": "",
             "applies": "allies",
-            "duration": "manual",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "The first square of difficult terrain each time you move counts as normal terrain.",
-            "modifiers": [],
-            "action": ""
+            "duration": "round",
+            "text": "",
+            "modifiers": [
+              {
+                "target": "rough.first",
+                "value": 1,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": ""
+              }
+            ],
+            "action": "swift",
+            "within": 6
           }
         ],
         "grantedSkills": [],

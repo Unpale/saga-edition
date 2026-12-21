@@ -610,7 +610,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // Bonus hit points one is given come to so much more. Being moved by the Force: only half as far.
   "temp.more", "push.half",
   // What the black market multiplies a price by, less so much. Force regimens one may know.
-  "market.less", "credits.perLevel", "forceRegimens",
+  "market.less", "market.feeFree", "credits.perLevel", "halfSpeed", "rough.first", "forceRegimens",
   // Dice of a blast of one's own; a hazard one sets on somebody: its attack; steps down an effect of one's own costs, fewer.
   "blast.dice", "hazard.attack", "effect.steps",
   // A skill use made on everyone in a cone of so many squares; squares added to an area; dice for each ally whose help lets them count by margin.

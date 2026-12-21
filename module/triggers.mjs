@@ -23,7 +23,7 @@ import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
-import { turnOf } from "./turn.mjs";
+import { turnOf, giveExtra, owe } from "./turn.mjs";
 import { largerDice } from "./traits.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { isDeed, doDeed, followersBeside } from "./deeds.mjs";
@@ -389,7 +389,7 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
     return;
   }
   if ( note && answersDamage(def) ) await answerDamage(actor, item, def, note, vars);
-  if ( def.givesAction ) await relay("giveAction", { actor: actor.uuid, kind: def.givesAction });
+  if ( def.givesAction ) await relay("giveAction", { actor: actor.uuid, kind: def.givesAction.replace(/Next$/, ""), later: def.givesAction.endsWith("Next") });
   if ( def.restoresShield ) {
     const shield = (actor.itemTypes.armor ?? []).find(a => (a.system.shieldRating > 0) && a.system.active);
     if ( shield ) await shield.update({ "system.shieldCurrent": Math.min(shield.system.shieldRating, (shield.system.shieldCurrent ?? 0) + def.restoresShield) });
@@ -818,7 +818,9 @@ export function registerTriggers() {
     if ( due.length ) combat.updateEmbeddedDocuments("Combatant", due.map(c => ({ _id: c.id, initiative: c.getFlag(ID, "countBack").count, [`flags.${ID}.countBack`]: new foundry.data.operators.ForcedDeletion() })));
   });
   onRelay("reworkDamage", ({ note, change }) => reworkDamage(note, change));
-  onRelay("giveAction", async ({ actor, kind }) => { const entry = turnOf(fromUuidSync(actor)), pool = entry?.getFlag(ID, "actions"); if ( pool ) await entry.setFlag(ID, "actions", { ...pool, [kind]: (pool[kind] ?? 0) + 1, extra: { ...pool.extra, [kind]: (pool.extra?.[kind] ?? 0) + 1 } }); });
+  // Given now: on their own turn it is added to what they have left; on another's it is lent, and the order shows them
+  // acting beside whoever is (Impel Ally). Given for their next turn: kept until it begins (Trust).
+  onRelay("giveAction", async ({ actor, kind, later = false }) => { const who = fromUuidSync(actor), entry = turnOf(who) ?? game.combat?.getCombatantsByActor?.(who)?.[0]; if ( !entry ) return; if ( later && (entry.parent?.combatant !== entry) ) return owe(entry, kind); return giveExtra(entry, kind); });
   onRelay("tellCheck", async ({ actor, others, keys, about }) => { const a = fromUuidSync(actor); for ( const u of (others?.length ? others : [null]) ) await tell(a, u ? fromUuidSync(u) : null, keys, about); });
   // Each turn: what it begins or ends for whoever's it is, for their enemies near, and what runs on from turn to turn.
   Hooks.on("preUpdateCombatant", (entry, changed, options) => { if ( ("initiative" in changed) && (entry.initiative === null) && (changed.initiative !== null) ) options.sagaFirst = true; });

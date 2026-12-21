@@ -985,7 +985,7 @@
             "modifiers": [],
             "action": "standard",
             "grantTo": "ally",
-            "givesAction": "standard"
+            "givesAction": "standardNext"
           }
         ],
         "maxUses": 1,

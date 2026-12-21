@@ -342,7 +342,7 @@
           <label><span>{{localize "SAGA.Edit.turnWhen"}}</span><select data-path="{{path}}.turnWhen">{{selectOptions @root.choices.turnWhen selected=e.turnWhen}}</select></label>
           <label><span>{{localize "SAGA.Edit.losesAction"}}</span><select data-path="{{path}}.losesAction">{{selectOptions @root.choices.someAction selected=e.losesAction}}</select></label>
           <div class="blocks-actions"><span>{{localize "SAGA.Edit.blocksActions"}}</span>{{#each blockable}}<label class="check"><input type="checkbox" data-path="{{../path}}.blocksActions" data-dtype="Member" data-member="{{key}}" {{checked on}}><span>{{label}}</span></label>{{/each}}</div>
-          <label><span>{{localize "SAGA.Edit.givesAction"}}</span><select data-path="{{path}}.givesAction">{{selectOptions @root.choices.someAction selected=e.givesAction}}</select></label>
+          <label><span>{{localize "SAGA.Edit.givesAction"}}</span><select data-path="{{path}}.givesAction">{{selectOptions @root.choices.givenAction selected=e.givesAction}}</select></label>
           <label><span>{{localize "SAGA.Edit.restoresShield"}}</span><input type="number" min="0" step="1" data-path="{{path}}.restoresShield" data-dtype="Number" value="{{e.restoresShield}}"></label>
           <label><span>{{localize "SAGA.Edit.makesRough"}}</span><input type="number" min="0" step="1" data-path="{{path}}.makesRough" data-dtype="Number" value="{{e.makesRough}}"></label>
           <label class="check"><input type="checkbox" data-path="{{path}}.swaps" data-dtype="Boolean" {{checked e.swaps}}><span>{{localize "SAGA.Edit.swaps"}}</span></label>

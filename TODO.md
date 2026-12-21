@@ -480,11 +480,8 @@ compendium. A number in brackets is how many of them have it. On each actor thes
   Stealth Field Generator (2); Abominable Presence; Amphistaff Poison; Cooperative; Cover; Dark Baklash;
   Meditative Trace. (Mechanical Savant, Amorphous Nature and Illusionary Form are now traits of the Ugnaught, Ugor and
   Croke species; Tracless Tampering was Traceless Tampering misspelt.)
-- **Abilities of the ready-made NPCs still partly in words.** Of the 227 feats and talents the blocks name, all but these act
-  by themselves or are offered where they apply: Inspire Haste (the ally's quicker skill check is a note on it), Trailblazer
-  (difficult terrain is not counted square by square), Slowing Stun (the target is marked, its speed is not halved),
-  Connections (the black-market multiplier is lower; the licence fees up to level x 1,000 credits are waived by hand), and
-  the Farseeing extras of Visions and Wild Sense.
+- **Abilities of the ready-made NPCs still partly in words.** Of the 227 feats and talents the blocks name, all act by
+  themselves or are offered where they apply, but for the Farseeing extras of Visions and Wild Sense.
 - **Senses (1).** Named in the notes; nothing is applied to what the creature can see or notice:
   Poor Vision
 - **Other ways of moving (5).** Only the first speed of a block is on the actor; these are in the notes:

@@ -873,6 +873,26 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "market.feeFree",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "formula": "@level * 1000"
           }
         ],
         "grantedSkills": [],

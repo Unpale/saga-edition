@@ -594,10 +594,11 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // creature staggers a square a round.
     const before = (droidBase ?? this.speed) + bonus("speed") + longStride;
     const laden = load.overloaded ? SAGA.carry.overloadedSpeed : (load.heavy && !armor.slowed) ? Math.floor(before * SAGA.carry.speed) : armor.speed;
-    const paced = load.overloaded ? laden : step.halfSpeed ? Math.max(1, Math.floor(laden / 2)) : laden;
+    const halved = !!step.halfSpeed || ((this.modifiers?.totals?.["halfSpeed"] ?? 0) > 0);
+    const paced = load.overloaded ? laden : halved ? Math.max(1, Math.floor(laden / 2)) : laden;
     // (Gravity makes every speed faster or slower: a quarter more, a quarter less, never under 1.)
     const pulled = gravity ? Math.max(1, Math.floor(paced * gravity.speed)) : paced;
-    this.movement = { base: this.speed, total: pulled, halved: !!step.halfSpeed, laden: load.heavy && (paced < armor.speed),
+    this.movement = { base: this.speed, total: pulled, halved, laden: load.heavy && (paced < armor.speed),
       run: (load.overloaded ? pulled : pulled * ((armor.type === "heavy") || load.heavy ? SAGA.runMultiplier.heavy : SAGA.runMultiplier.normal + (this.rules?.has("sprint") ? 1 : 0))) * Math.max(1, this.modifiers?.totals?.["run.times"] || 1) };
     // Speeds of other kinds: the best it has of each, and whatever adds to one it has.
     this.movement.modes = Object.fromEntries(SAGA.speedModes.map(mode => { const best = Math.max(0, bonus(`moves.${mode}`), ...(this.speeds ?? []).filter(s => s.mode === mode).map(s => s.squares)); return [mode, best ? Math.max(1, Math.floor((best + bonus(`moves.${mode}More`)) * (gravity?.speed ?? 1))) : 0]; }).filter(([, n]) => n > 0));

@@ -1694,7 +1694,10 @@
       "area.missNone": "An area attack that misses deals nothing (1)",
       "thresholdHalf": "The target’s threshold counts as half (1)",
       "thresholdKillTimes": "Threshold times over, for being killed only",
-      "credits.perLevel": "Credits for each level gained"
+      "credits.perLevel": "Credits for each level gained",
+      "market.feeFree": "Licence fees waived, up to so many credits in all",
+      "halfSpeed": "Speed halved",
+      "rough.first": "First square of difficult ground each move as plain"
     },
     "SkillVia": "via",
     "Effect": {
@@ -2353,7 +2356,8 @@
       "grantDamage": "The attack it grants deals this damage (a formula)",
       "nearAny": "Anybody",
       "grantCostThreatened": "On the move it grants, threatened or enemy squares cost",
-      "ownRough": "The difficult ground it makes is plain ground to its maker"
+      "ownRough": "The difficult ground it makes is plain ground to its maker",
+      "onTheirTurn": "{action}, on their next turn"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",

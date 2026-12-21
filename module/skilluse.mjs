@@ -306,7 +306,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const about = factsAbout(actor, them, { trained });
   const others = use ? (actor.system.modifiers?.reminders ?? []).filter(r => (r.skillUse === `use:${use.key}`) && r.action && !r.kind && (r.action !== use.action) && (r.when ?? []).every(k => (k === r.skillUse) || about.includes(k))) : [];
   // One step quicker, for anything done with the skill; what takes no action of the turn, in half its time at a penalty.
-  if ( use ) for ( const r of (actor.system.modifiers?.reminders ?? []).filter(x => (x.kind === "quicker") && (x.target === `skill.${skill}`)) ) {
+  if ( use ) for ( const r of (actor.system.modifiers?.reminders ?? []).filter(x => (x.kind === "quicker") && ((x.target === `skill.${skill}`) || (x.target === "skill.all"))) ) {
     const n = use.actionTimes ?? 1, step = (use.action === "swift") ? ((n > 1) ? { action: "swift", actionTimes: n - 1 } : null) : { fullRound: { action: "standard" }, standard: { action: "move" }, move: { action: "swift" } }[use.action] ?? null;
     if ( step ) others.push({ ...r, actionTimes: 1, ...step }); else if ( !use.action && use.time ) others.push({ ...r, action: "", hurried: r.value || -10 });
   }

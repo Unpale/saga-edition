@@ -268,6 +268,21 @@ export async function haggle(actor, v, product, { calm = false } = {}) {
 /*  Buying                                      */
 /* -------------------------------------------- */
 
+/**
+ * Licence fees waived (Connections), line by line, while the price of what has been bought that way stays within the
+ * character's allowance. Changes the lines; returns what of the allowance they use.
+ */
+export function waiveFees(actor, lines) {
+  const allowance = actor?.system?.modifiers?.totals?.["market.feeFree"] ?? 0;
+  let left = Math.max(0, allowance - (actor?.getFlag?.(ID, "feeFreeUsed") ?? 0)), used = 0;
+  for ( const l of lines ) {
+    const cost = l.price * l.n;
+    if ( !l.fee || (cost > left) ) continue;
+    l.fee = 0; l.waived = true; left -= cost; used += cost;
+  }
+  return used;
+}
+
 /** The price of a product for a character at a vendor. */
 export function costTo(actor, v, product, size = "") {
   const s = v.stock.find(x => x.k === product.key);
@@ -304,7 +319,7 @@ async function takeOnly(v, keys, actor) {
  */
 export async function checkout(actor, v, cart) {
   if ( !mayDeal(v) ) { ui.notifications.warn(T("closed")); return false; }
-  const lines = cart.map(c => ({ ...c, ...costTo(actor, v, c.product, c.size) })), total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0);
+  const lines = cart.map(c => ({ ...c, ...costTo(actor, v, c.product, c.size) })), waived = waiveFees(actor, lines), total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0);
   const have = actor.system.credits ?? 0;
   if ( total > have ) { ui.notifications.warn(T("tooDear", { total: cr(total), have: cr(have) })); return false; }
   // A droid or a ship is a sheet of its own, which a player may need the GM's client for.
@@ -335,6 +350,7 @@ export async function checkout(actor, v, cart) {
   if ( only.length && !(await takeOnly(v, only, actor)) ) return false;
   const say = l => `${(l.n > 1) ? (l.product.plural ? `${l.n} ${l.product.plural}` : `${l.n} × ${l.product.name}`) : l.product.name}${l.product.sizes ? ` (${sizeName(l.size || l.product.size)})` : ""}`;
   const slip = lines.flatMap(l => [{ text: say(l), amount: l.price * l.n }, ...(l.fee ? [{ text: T("feeFor", { name: l.product.name }), amount: l.fee * l.n }] : [])]);
+  if ( waived ) await actor.setFlag(ID, "feeFreeUsed", (actor.getFlag(ID, "feeFreeUsed") ?? 0) + waived);
   await actor.update({ "system.credits": have - total }, { sagaWhy: T("boughtAt", { name: v.name }), sagaPartyName: v.keeper || v.name, sagaLines: slip });
   if ( items.length ) await actor.createEmbeddedDocuments("Item", items);
   if ( whole.length ) await actor.createEmbeddedDocuments("Item", whole, { keepId: true, sagaNoStack: true });

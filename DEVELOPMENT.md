@@ -820,6 +820,13 @@ carries the bomb, and when it runs out (or the making fails badly) the GM's card
 of the moment and places it. The total-replacement cyborg is a template (Templates compendium) with rule `cyborgHybrid`: its
 droid systems count, all but processors; the surgery that makes one is six Install Cybernetics uses, done by hand.
 
+An action given to someone (`givesAction`) is theirs at once: on their own turn added to what they have left, on another's
+lent, so the turn order shows them acting beside whoever has the turn (Impel Ally), as the order's own "give an action"
+does. "standardNext" and the like keep it for the start of their next turn instead (Trust). Modifier targets `halfSpeed`
+(Slowing Stun; no more than the condition track's own halving), `rough.first` (in each move the first square of difficult
+ground costs as plain ground; Trailblazer) and `market.feeFree` (licence fees waived while what was bought that way stays
+within the sum, counted in the actor flag feeFreeUsed; Connections).
+
 A reroll modifier may keep "add": no new die, its amount (value plus formula) added to the result on the card after the roll
 is seen (Hyperdriven). An effect may redirect an attack on an ally to its owner (`redirects: "me"`, with trigger
 `allyAttacked`), and `grantTo` hands an ally a spent power back as well as actions and moves. `credits.perLevel` pays its

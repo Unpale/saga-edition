@@ -36,6 +36,11 @@ export function configureGround() {
       // Difficult ground of its own making: as plain ground to it.
       const own = token?.actor ? (scene?.regions ?? []).filter(r => r.flags?.[ID]?.maker === token.actor.uuid) : [];
       if ( own.length && grid ) { const was = usual; usual = (from, to, distance, segment) => { const p = at(to); return (p && own.some(r => r.testPoint?.(p))) ? distance : was(from, to, distance, segment); }; }
+      // The first square of difficult ground in a move as plain ground (Trailblazer).
+      if ( (token?.actor?.system?.modifiers?.totals?.["rough.first"] ?? 0) > 0 ) {
+        const was = usual; let spared = false;
+        usual = (from, to, distance, segment) => { const cost = was(from, to, distance, segment); if ( !spared && Number.isFinite(cost) && (cost > distance) ) { spared = true; return distance; } return cost; };
+      }
       // A move given at a price: each square an enemy threatens or stands in costs so many.
       const combatant = token?.actor ? game.combat?.getCombatantsByActor?.(token.actor)?.[0] : null, given = combatant?.getFlag?.(ID, "freeMove");
       if ( (given?.costThreatened > 1) && (given.left > 0) && grid ) {

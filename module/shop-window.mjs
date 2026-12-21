@@ -141,7 +141,9 @@ class Market extends ShopWindow {
   #lines(v, all) { const sale = new Map(forSale(v, all).map(p => [p.key, p])); return Object.entries(this.cart).filter(([k, n]) => (n > 0) && sale.has(k)).map(([k, n]) => ({ product: sale.get(k), n: sale.get(k).one ? 1 : n, size: this.sizes[k] ?? sale.get(k).size ?? "" })); }
 
   #bill(v, all, actor) {
-    const lines = this.#lines(v, all).map(l => ({ ...l, ...costTo(actor, v, l.product, l.size) })), total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0), have = actor?.system.credits ?? 0;
+    const lines = this.#lines(v, all).map(l => ({ ...l, ...costTo(actor, v, l.product, l.size) }));
+    if ( actor ) waiveFees(actor, lines);
+    const total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0), have = actor?.system.credits ?? 0;
     return `<h4>${escape(v.name)}</h4><div class="lines scrolls" data-keep="bill">${lines.map(l => {
       const bonus = actor ? haggleBonus(actor, l.product) : 0, b = actor ? bargainOf(actor, v, l.product.key) : null, k = escape(l.product.key);
       return `<div class="li"><div class="top"><span>${escape(l.product.name)}</span><span>${b?.ok ? `<s>${escape(cr(l.full * l.n))}</s> ` : ""}${escape(cr(l.price * l.n))}</span></div>

@@ -262,10 +262,19 @@ export async function giveExtra(entry, slot) {
   return entry.setFlag(ID, "lent", { standard: 0, move: 0, swift: 0, ...(live ? had : {}), [slot]: (live ? (had[slot] ?? 0) : 0) + 1, round: combat.round, turn: combat.turn });
 }
 
+/** An action given to someone on their next turn: kept on their place in the order until that turn begins. */
+export async function owe(entry, slot) {
+  const had = entry.getFlag(ID, "owedActions") ?? {};
+  return entry.setFlag(ID, "owedActions", { ...had, [slot]: (had[slot] ?? 0) + 1 });
+}
+
 /** A turn begins: its actions are all there again. */
 export async function beginTurnActions(combat) {
   const entry = combat.combatant;
   if ( entry ) await entry.update({ [`flags.${ID}.actions`]: new foundry.data.operators.ForcedReplacement(freshActions({ surprise: !!combat.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") })) });
+  // Actions given to it for this turn by someone else (Trust): added now, and the promise kept no longer.
+  const owed = entry?.getFlag(ID, "owedActions");
+  if ( owed ) { for ( const [slot, n] of Object.entries(owed) ) for ( let i = 0; i < n; i++ ) await giveExtra(entry, slot); await entry.unsetFlag(ID, "owedActions"); }
   // A vehicle's crew start its turn afresh as well.
   if ( entry?.getFlag(ID, "crew") ) await entry.unsetFlag(ID, "crew");
   if ( entry?.getFlag(ID, "led") ) await entry.unsetFlag(ID, "led");

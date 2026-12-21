@@ -29,8 +29,28 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "On your next turn, one skill check that needs a standard action takes a move action instead.",
-        "modifiers": [],
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 0,
+            "condition": "Inspire Haste",
+            "group": "",
+            "useSkill": "",
+            "kind": "quicker",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
         "action": ""
       }
     ],
