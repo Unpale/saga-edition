@@ -5,15 +5,23 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "description": "<p>After it pins a creature with the Pin feat, it may move up to its speed as a free action, dragging the target to a square next to it of its choice. This movement provokes no attacks of opportunity.</p>",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "attack.melee",
-        "value": 0,
-        "when": [
-          "grapple"
-        ],
-        "action": "free",
-        "condition": "Drag Away: after a successful Pin, move your speed dragging the target; no attacks of opportunity"
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "label": "Drag the pinned creature",
+        "trigger": "pins",
+        "grants": "move",
+        "grantSafe": true
       }
     ]
   },

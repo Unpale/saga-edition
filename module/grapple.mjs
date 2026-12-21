@@ -71,17 +71,19 @@ const where = token => ({ scene: token.parent.id, token: token.id });
 
 /** The effect that holds: its statuses, what it takes off attacks, and who holds. */
 function holdData(by, kind, check = null) {
+  const has = key => by.system?.modifiers?.totals?.[key] ?? 0;
   const names = { grab: "grabbedBy", grapple: "grappledBy", pin: "pinnedBy" };
   const data = {
     name: G(names[kind], { name: by.name }), img: "icons/svg/net.svg",
     statuses: (kind === "grab") ? ["grabbed"] : (kind === "pin") ? ["pinned", "flatFooted"] : ["grappled"],
     description: G(`says.${kind}`),
-    flags: { [ID]: { hold: { by: by.uuid, byName: by.name, kind, check }, from: by.name, fromActor: by.uuid, applies: "target", rules: [],
+    // Breaking a grab: a full-round action (Strong Grab), and an opposed grapple check to do it (Stava Expertise).
+    flags: { [ID]: { hold: { by: by.uuid, byName: by.name, kind, check, breakAction: has("grab.strong") ? "fullRound" : "standard", opposed: has("grab.opposed") > 0 }, from: by.name, fromActor: by.uuid, applies: "target", rules: [],
       // Held, it fights at -2 unless with a natural or a light weapon.
       modifiers: (kind === "pin") ? [] : [{ target: "attack.all", value: -2, formula: "", type: "", condition: "", group: "", useSkill: "", unless: ["natural", "light"] }] } }
   };
-  // A pin lasts until its maker's next turn begins.
-  if ( kind === "pin" ) {
+  // A pin lasts until its maker's next turn begins (or until it is taken off, where the holder's gear says so).
+  if ( (kind === "pin") && !has("pin.lasts") ) {
     data.duration = { ...EFFECT_DURATIONS.round };
     const combat = game.combat?.started ? game.combat : null, mine = combat?.getCombatantsByActor(by)[0];
     if ( mine ) data.start = startFor(combat, mine);
@@ -90,6 +92,19 @@ function holdData(by, kind, check = null) {
 }
 
 const put = (token, data, steps = 0) => relay("applyEffects", { keep: true, tempHp: null, targets: [{ ...where(token), data, steps }] });
+/** A hold put on a creature, and told: to the holder ("holds", "pins") and to the one held ("heldBy"). */
+async function holdOn(by, token, kind, check = null, via = null) {
+  await put(token, holdData(by, kind, check));
+  const { tell } = await import("./triggers.mjs"), tags = [kind, ...(via ? [via.name] : [])];
+  await tell(by, token.actor, [kind === "pin" ? "pins" : "holds"], { tags });
+  if ( kind !== "pin" ) await tell(token.actor, by, ["heldBy"], { tags });
+}
+/** Those a creature is in a hold with: whom it holds, and (with "both") those who hold it. */
+export function partners(actor, scene, both = false) {
+  const held = heldBy(actor, scene).map(t => t.actor);
+  const holders = both ? holdsOn(actor).map(e => fromUuidSync(holdOf(e).by)).filter(Boolean) : [];
+  return [...new Set([...held, ...holders])].filter(a => a !== actor);
+}
 const act = (token, flags, name) => relay("applyEffects", { keep: false, tempHp: null, targets: [{ ...where(token), data: { name, flags: { [ID]: flags } }, steps: 0 }] });
 const drop = (actor, ids) => ids.length ? relay("endEffects", { actor: actor.uuid, ids }) : null;
 
@@ -114,20 +129,31 @@ function aimFor(actor, what) {
   return target;
 }
 
-/** The unarmed attack a grab or a grapple begins with. Returns whether it hit, or null when it was called off. */
-async function holdAttack(actor, target, { penalty = 0, label, free = false }) {
-  const { promptCheck } = await import("./rolls.mjs");
-  const message = await promptCheck(actor, { mod: actor.system.attack.melee, flavor: label, targets: ["attack.melee"],
-    attack: { kind: "melee", group: "", props: ["melee", "unarmed", "grapple"] },
+/** The Escape Bonds DC of a hold begun with this weapon, where its own hold says one. */
+const holdDcOf = weapon => (weapon?.system?.effects ?? []).find(e => e.holds && e.holdDc)?.holdDc || null;
+
+/** A weapon in hand made for beginning a hold of this kind ("grab" or "grapple"). */
+export const holdWeapon = (actor, kind) => (actor.itemTypes?.weapon ?? []).find(w => (w.system.carry === "held") && ["either", "always", kind].includes(w.system.grabsWith));
+
+/** The attack a grab or a grapple begins with: unarmed, or the weapon's. Returns whether it hit, or null when it was called off. */
+async function holdAttack(actor, target, { penalty = 0, label, free = false, weapon = null }) {
+  const { promptCheck, weaponNumbers, rollContext } = await import("./rolls.mjs");
+  const w = weapon ? weaponNumbers(actor, weapon, rollContext(actor)) : null;
+  const message = await promptCheck(actor, { mod: w ? (w.fixed ? w.attack : actor.system.attack[w.kind] + w.attackAdjust) : actor.system.attack.melee, flavor: w ? `${label} (${weapon.name})` : label, targets: [`attack.${w?.kind ?? "melee"}`],
+    attack: w ? { kind: w.kind, group: w.group, item: weapon, critRange: w.critRange, props: [...(w.props ?? []), "grapple"], names: w.names, shown: w.attack } : { kind: "melee", group: "", props: ["melee", "unarmed", "grapple"] },
     use: { free, when: ["grapple"], tags: [], resolve: () => ({ fixed: penalty ? [{ value: penalty, label: G("grabPenalty") }] : [], notes: [G("noDamage")], dc: null, outcome: null, gains: null }) } });
   const r = message?.flags?.[ID]?.roll;
   if ( !r ) return null;
   const defense = r.verdict?.defense ?? target.actor.system.defenses.reflex.total;
-  return (r.natural !== 1) && ((r.natural === 20) || (r.total >= defense));
+  const hit = (r.natural !== 1) && ((r.natural === 20) || (r.total >= defense));
+  // Latched on: so much more on later grapple checks against this one (Lockbite).
+  const latch = actor.system.modifiers?.totals?.["grapple.latched"] ?? 0;
+  if ( hit && latch && !target.actor.effects.some(e => e.flags?.[ID]?.latchedBy === actor.uuid) ) await put(target.document, { name: G("latched", { name: actor.name }), img: "icons/svg/net.svg", duration: { ...EFFECT_DURATIONS.encounter }, flags: { [ID]: { latchedBy: actor.uuid, modifiers: [], rules: [] } } });
+  return hit;
 }
 
 /** Grab the creature targeted: a standard action, an unarmed attack at -5 that deals no damage. */
-export async function grab(actor) {
+export async function grab(actor, { weapon = null } = {}) {
   const penalty = Math.min(0, SAGA.grabPenalty + (actor.system.modifiers?.totals?.["grab.ease"] ?? 0));
   // Two at once: one action, an attack against each.
   const pair = [...game.user.targets].filter(t => t.actor);
@@ -135,23 +161,28 @@ export async function grab(actor) {
     const big = pair.find(t => !mayHold(actor.system.size, t.actor.system.size));
     if ( big ) return ui.notifications.warn(G("tooLarge", { name: big.name }));
     if ( !(await takeAction(actor, "standard", { what: G("grab") })) ) return;
+    const caught = [];
     for ( const t of pair ) {
       t.setTarget(true, { releaseOthers: true });
-      if ( await holdAttack(actor, t, { free: true, penalty, label: G("grabAttack", { name: t.name }) }) ) await put(t.document, holdData(actor, "grab"));
+      if ( await holdAttack(actor, t, { free: true, penalty, weapon: holdWeapon(actor, "grab"), label: G("grabAttack", { name: t.name }) }) ) { await holdOn(actor, t.document, "grab"); caught.push(t); }
     }
+    // Both caught: told as two at once (Knock Heads).
+    if ( caught.length === 2 ) { const { tell } = await import("./triggers.mjs"); for ( const t of caught ) await tell(actor, t.actor, ["grabsTwo"], { tags: ["grab"] }); }
     return true;
   }
   const target = aimFor(actor, G("grab"));
   if ( !target ) return;
   // One already held is not grabbed again.
   if ( holdsOn(target.actor).some(e => holdOf(e).by === actor.uuid) ) return ui.notifications.info(G("alreadyHeld", { name: target.name }));
-  const hit = await holdAttack(actor, target, { penalty, label: G("grabAttack", { name: target.name }) });
-  if ( hit ) await put(target.document, holdData(actor, "grab"));
+  const via = weapon ?? holdWeapon(actor, "grab");
+  const hit = await holdAttack(actor, target, { penalty, weapon: via, label: G("grabAttack", { name: target.name }) });
+  // (A net or a whip's coil is slipped at its own DC.)
+  if ( hit ) await holdOn(actor, target.document, "grab", holdDcOf(via), via);
   return hit;
 }
 
 /** A hold taken with no attack of its own (a bite that grabs what it hits). */
-export const grabHold = (actor, token) => holdsOn(token.actor).some(e => holdOf(e).by === actor.uuid) ? null : put(token, holdData(actor, "grab"));
+export const grabHold = (actor, token) => holdsOn(token.actor).some(e => holdOf(e).by === actor.uuid) ? null : holdOn(actor, token, "grab");
 
 /** The light weapons a grappler may strike with on winning the check: those held, light, and not ranged. */
 const lightWeapons = actor => (actor.itemTypes?.weapon ?? []).filter(w => w.system.light && !w.system.ranged && (w.system.natural || (w.system.carry === "held")) && w.system.damage);
@@ -176,23 +207,30 @@ function averageOf(dice) { const m = /(\d+)d(\d+)/.exec(dice); return m ? Number
  * @param {boolean} [o.free]   Not an action of its own (a creature's bite that grapples as part of the bite)
  * @param {boolean} [o.held]   The attack that begins it has already hit
  */
-export async function grapple(actor, { free = false, held = false, token = null } = {}) {
+export async function grapple(actor, { free = false, held = false, token = null, option: forced = "", bonus = 0 } = {}) {
   const rules = actor.system.rules ?? new Set();
   if ( !free && !rules.has("pin") && !rules.has("trip") ) return ui.notifications.warn(G("needsFeat"));
   const target = token?.object ?? aimFor(actor, G("grapple"));
   if ( !target ) return;
-  const options = grappleOptions(rules, lightWeapons(actor));
+  // (A trip given by something else is a trip whatever feats there are.)
+  const options = forced ? [{ id: forced }] : grappleOptions(rules, lightWeapons(actor));
   const crush = unarmedFormula(actor), already = holdsOn(target.actor).some(e => holdOf(e).by === actor.uuid);
-  const mine = actor.system.grapple?.total ?? 0, theirs = target.actor.system.grapple?.total ?? 0;
+  // With a wan-shen in hand, Pin and Trip go by its attack bonus (Wan-Shen Kata).
+  const { weaponNumbers, rollContext, promptCheck } = await import("./rolls.mjs");
+  const staff = rules.has("wanShenGrapple") ? (actor.itemTypes?.weapon ?? []).find(w => (w.system.carry === "held") && /wan-?shen/i.test(w.name)) : null;
+  const staffBonus = staff ? weaponNumbers(actor, staff, rollContext(actor)).attack : null;
+  const plain = actor.system.grapple?.total ?? 0, theirs = target.actor.system.grapple?.total ?? 0;
+  // Latched on already: so much more against it.
+  const latched = target.actor.effects.some(e => e.flags?.[ID]?.latchedBy === actor.uuid) ? (actor.system.modifiers?.totals?.["grapple.latched"] ?? 0) : 0;
+  const mine = plain + latched + bonus;
   const label = o => o.weapon ? G("option.weapon", { name: o.weapon.name, damage: o.weapon.system.damage }) : G(`option.${o.id}`);
-  const picked = await foundry.applications.api.DialogV2.prompt({
+  const picked = forced ? { option: forced, damage: crush } : await foundry.applications.api.DialogV2.prompt({
     window: { title: G("title", { name: target.name }), icon: "fa-solid fa-hand-fist" }, classes: ["saga", "saga-roll-window"], position: { width: 440 }, rejectClose: false,
     content: `<div class="saga-roll-dialog">
       <p class="headline"><span>${escape(G("check"))}</span><strong>${signed(mine)}</strong></p>
       <p class="hint">${escape(G("versus", { name: target.name, bonus: signed(theirs) }))}</p>
       <div class="cover-line"><span class="who">${escape(G("onWin"))}</span><select name="option">${options.map(o => `<option value="${escape(o.id)}">${escape(label(o))}</option>`).join("")}</select></div>
       <div class="cover-line"><span class="who">${escape(G("damage"))}</span><input type="text" name="damage" value="${escape(crush)}" data-tooltip="${escape(G("damageTip"))}"></div>
-      <div class="cover-line"><span class="who">${escape(G("situational"))}</span><input type="number" name="other" value="0" step="1"></div>
     </div>`,
     ok: { label: G(already || held ? "rollCheck" : "attackFirst"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
   if ( !picked ) return;
@@ -202,24 +240,31 @@ export async function grapple(actor, { free = false, held = false, token = null 
   if ( !free && !(await takeAction(actor, cost.kind, { times: cost.times, what: G("grapple") })) ) return;
   // The attack that begins it, unless the creature is in hand already.
   if ( !already && !held ) {
-    const hit = await holdAttack(actor, target, { label: G("grappleAttack", { name: target.name }) });
+    const hit = await holdAttack(actor, target, { label: G("grappleAttack", { name: target.name }), weapon: holdWeapon(actor, "grapple") });
     if ( !hit ) return hit;
   }
-  const a = await new foundry.dice.Roll("1d20 + @mod", { mod: mine + (Number(picked.other) || 0) }).evaluate();
   const option = options.find(o => o.id === picked.option) ?? options[0];
+  const asStaff = (staffBonus !== null) && ["pin", "pinCrush", "trip", "tripThrow"].includes(option.id);
+  const startsAt = asStaff ? staffBonus + latched + bonus : mine;
   // Pin and Trip are not both used in one round: said, not refused.
   const kind = ["pin", "pinCrush"].includes(option.id) ? "pin" : ["trip", "tripThrow"].includes(option.id) ? "trip" : "";
   const round = game.combat?.started ? `${game.combat.id}.${game.combat.round}` : "", last = actor.getFlag(ID, "grappleUsed");
   const both = kind && round && (last?.round === round) && last.kind && (last.kind !== kind);
   if ( kind && round ) await actor.setFlag(ID, "grappleUsed", { round, kind });
   // The defender's check is its own: a card it may spend a Force Point on or reroll, and the outcome follows it.
-  const ask = { attacker: actor.uuid, target: where(target.document), attack: a.total, option: option.id, weapon: option.weapon?.id ?? "", damage: picked.damage ?? "", settled: null };
+  // The attacker's check: a card of its own, so a Force Point, a reroll or a bonus for the moment counts.
+  const fixed = [...(latched ? [{ value: latched, label: G("latchedBonus") }] : []), ...(bonus ? [{ value: bonus, label: G("given") }] : [])];
+  const card = await promptCheck(actor, { mod: asStaff ? staffBonus : plain, flavor: G("checkFlavor", { name: target.name }) + (asStaff ? ` (${staff.name})` : ""), targets: ["grapple"], fast: !!forced,
+    use: { free: true, when: ["grapple"], tags: ["grapple", ...(kind ? [kind] : [])], resolve: () => ({ fixed, notes: both ? [G("pinAndTrip")] : [], dc: null, outcome: null, gains: null }) } });
+  if ( !card ) return;
+  const a = { total: card.flags?.[ID]?.roll?.total ?? startsAt };
+  const ask = { attacker: actor.uuid, target: where(target.document), attack: a.total, defense: null, option: option.id, weapon: option.weapon?.id ?? "", damage: picked.damage ?? "", settled: null, attackCard: card.id };
   const asked = await foundry.documents.ChatMessage.implementation.create({
-    speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [a],
-    flavor: escape(G("checkFlavor", { name: target.name })),
-    content: `<div class="saga-effect-card"><p>${escape(G("rolled", { mine: a.total, name: target.name }))}</p>${both ? `<p>${escape(G("pinAndTrip"))}</p>` : ""}
+    speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+    content: `<div class="saga-effect-card"><p>${escape(G("rolled", { mine: a.total, name: target.name }))}</p>
       <p><button type="button" data-saga-grapple-resist>${escape(G("resistButton", { name: target.name }))}</button></p></div>`,
     flags: { [ID]: { grappleAsk: ask } } });
+  if ( card.canUserModify(game.user, "update") ) await card.update({ [`flags.${ID}.grappleAttack`]: asked.id });
   // Whoever runs the defender here rolls at once; a player's creature is asked by the button.
   const player = game.users.find(u => u.active && !u.isGM && target.actor.testUserPermission(u, "OWNER"));
   if ( target.actor.isOwner && !(player && (player !== game.user)) ) await resist(asked, { fast: true });
@@ -233,11 +278,13 @@ async function resist(message, { fast = false } = {}) {
   if ( !actor.isOwner ) return ui.notifications.warn("SAGA.Roll.notYours", { localize: true });
   if ( game.messages.contents.some(m => m.flags?.[ID]?.grappleAnswer === message.id) ) return ui.notifications.info(G("answered"));
   const { promptCheck } = await import("./rolls.mjs");
+  // Steadier against being tripped (Sluissi).
+  const steady = ["trip", "tripThrow"].includes(ask.option) ? (actor.system.modifiers?.totals?.["grapple.versusTrip"] ?? 0) : 0;
   const card = await promptCheck(actor, { mod: actor.system.grapple?.total ?? 0, flavor: G("resistFlavor", { name: fromUuidSync(ask.attacker)?.name ?? "" }), targets: ["grapple"], fast,
-    use: { free: true, when: ["grapple"], tags: ["grapple"], resolve: () => ({ fixed: [], notes: [G("toBeat", { n: ask.attack })], dc: null, outcome: null, gains: null }) } });
+    use: { free: true, when: ["grapple"], tags: ["grapple", "resist"], resolve: () => ({ fixed: steady ? [{ value: steady, label: G("versusTrip") }] : [], notes: [G("toBeat", { n: ask.attack })], dc: null, outcome: null, gains: null }) } });
   if ( !card ) return;
   await card.update({ [`flags.${ID}.grappleAnswer`]: message.id });
-  return relay("settleGrapple", { ask: message.id, total: card.flags?.[ID]?.roll?.total ?? 0 });
+  return relay("settleGrapple", { ask: message.id, defense: card.flags?.[ID]?.roll?.total ?? 0 });
 }
 
 /**
@@ -245,8 +292,14 @@ async function resist(message, { fast = false } = {}) {
  * Worked out again when that check changes (a Force Point, a reroll): what the earlier outcome put on the creature
  * goes first. Damage dealt is not given back. Run by the GM's client.
  */
-export async function settleGrapple(askId, total) {
-  const message = game.messages.get(askId), ask = message?.flags?.[ID]?.grappleAsk;
+export async function settleGrapple(askId, { attack = null, defense = null } = {}) {
+  const message = game.messages.get(askId), was = message?.flags?.[ID]?.grappleAsk;
+  if ( !was ) return;
+  // Either side's check may have changed since: what is known now is kept on the request.
+  const ask = { ...was, ...((attack !== null) ? { attack } : {}), ...((defense !== null) ? { defense } : {}) };
+  if ( (attack !== null) || (defense !== null) ) await message.update({ [`flags.${ID}.grappleAsk.attack`]: ask.attack, [`flags.${ID}.grappleAsk.defense`]: ask.defense });
+  if ( ask.defense === null ) return;
+  const total = ask.defense;
   const actor = ask ? fromUuidSync(ask.attacker) : null, doc = ask ? game.scenes.get(ask.target.scene)?.tokens.get(ask.target.token) : null, target = { actor: doc?.actor, name: doc?.name, document: doc };
   if ( !actor || !doc?.actor ) return;
   const won = ask.attack >= total;
@@ -262,10 +315,10 @@ export async function settleGrapple(askId, total) {
     // What held it before gives way to the grapple (and a trip or a throw leaves it held by nothing).
     const lets = ["trip", "tripThrow"].includes(option.id);
     await drop(target.actor, holdsOn(target.actor).filter(e => holdOf(e).by === actor.uuid).map(e => e.id));
-    if ( !lets ) await put(doc, holdData(actor, "grapple", a.total));
+    if ( !lets ) await holdOn(actor, doc, "grapple", a.total);
     const dealt = async formula => { const roll = await new foundry.dice.Roll(formula).evaluate(); await act(doc, { harm: Math.max(1, roll.total), fromActor: actor.uuid }, G("harm")); lines.push(G("deals", { formula, total: roll.total })); return roll; };
     const rolls = [];
-    if ( ["pin", "pinCrush"].includes(option.id) ) { await put(doc, holdData(actor, "pin", a.total)); lines.push(G("pinned", { name: doc.name })); }
+    if ( ["pin", "pinCrush"].includes(option.id) ) { await holdOn(actor, doc, "pin", a.total); lines.push(G("pinned", { name: doc.name })); }
     if ( (option.id === "pinCrush") && foundry.dice.Roll.validate(picked.damage || "") ) rolls.push(await dealt(picked.damage));
     // What else a win does, for one who knows how.
     const has = key => actor.system.modifiers?.totals?.[key] ?? 0;
@@ -290,21 +343,66 @@ export async function settleGrapple(askId, total) {
 
 /** Break the grabs on a creature: a standard action that clears one grabber for each of its levels. */
 export async function breakGrab(actor) {
-  const grabs = holdsOn(actor).filter(e => holdOf(e).kind === "grab");
-  if ( !grabs.length ) return ui.notifications.info(G("notGrabbed", { name: actor.name }));
-  if ( !(await takeAction(actor, "standard", { what: G("breakGrab") })) ) return;
-  const cleared = grabs.slice(0, Math.max(1, actor.system.level ?? 1));
+  const all = holdsOn(actor).filter(e => holdOf(e).kind === "grab"), netted = all.filter(e => holdOf(e).check), grabs = all.filter(e => !holdOf(e).check);
+  if ( !all.length ) return ui.notifications.info(G("notGrabbed", { name: actor.name }));
+  // (A net, a whip's coil: slipped with Acrobatics at its DC, not broken.)
+  if ( !grabs.length ) return ui.notifications.info(G("netted", { name: actor.name, dc: Math.max(...netted.map(e => holdOf(e).check)) }));
+  const slow = grabs.some(e => holdOf(e).breakAction === "fullRound");
+  if ( !(await takeAction(actor, slow ? "fullRound" : "standard", { what: G("breakGrab") })) ) return;
+  const tried = grabs.slice(0, Math.max(1, actor.system.level ?? 1)), cleared = [], held = [];
+  // A grabber who knows how makes the breaker win an opposed grapple check.
+  const { promptCheck } = await import("./rolls.mjs");
+  for ( const e of tried ) {
+    if ( !holdOf(e).opposed ) { cleared.push(e); continue; }
+    const by = fromUuidSync(holdOf(e).by);
+    const mine = await promptCheck(actor, { mod: actor.system.grapple?.total ?? 0, flavor: G("breakFlavor", { name: holdOf(e).byName }), targets: ["grapple"],
+      use: { free: true, when: ["grapple"], tags: ["grapple", "break free"], resolve: () => ({ fixed: [], notes: [], dc: null, outcome: null, gains: null }) } });
+    if ( !mine ) return;
+    const theirs = await new foundry.dice.Roll("1d20 + @mod", { mod: by?.system.grapple?.total ?? 0 }).evaluate();
+    await theirs.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: by }), flavor: escape(G("holdsOnFlavor", { name: actor.name })) });
+    ((mine.flags?.[ID]?.roll?.total ?? 0) > theirs.total ? cleared : held).push(e);
+  }
   await drop(actor, cleared.map(e => e.id));
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    content: `<p>${escape(G("broke", { name: actor.name, who: cleared.map(e => holdOf(e).byName).join(", ") }))}</p>` });
+    content: [cleared.length ? `<p>${escape(G("broke", { name: actor.name, who: cleared.map(e => holdOf(e).byName).join(", ") }))}</p>` : "",
+      held.length ? `<p>${escape(G("stillHeld", { name: actor.name, who: held.map(e => holdOf(e).byName).join(", ") }))}</p>` : ""].join("") });
 }
 
 /** The DC to slip out of the grapple a creature is in: the highest check among those grappling it. */
-export const escapeDc = actor => Math.max(0, ...holdsOn(actor).filter(e => holdOf(e).kind !== "grab").map(e => holdOf(e).check ?? 0));
+export const escapeDc = actor => Math.max(0, ...holdsOn(actor).filter(e => (holdOf(e).kind !== "grab") || holdOf(e).check).map(e => holdOf(e).check ?? 0));
 
 /** A creature has slipped free: every grapple and pin on it ends. */
 export async function slipFree(actor) {
-  return drop(actor, holdsOn(actor).filter(e => holdOf(e).kind !== "grab").map(e => e.id));
+  return drop(actor, holdsOn(actor).filter(e => (holdOf(e).kind !== "grab") || holdOf(e).check).map(e => e.id));
+}
+
+/** A trip given at no action, with a bonus on its check (Unleashed Mighty Swing). */
+export const freeTrip = (actor, token, bonus = 0) => token?.actor ? grapple(actor, { free: true, held: true, token, option: "trip", bonus }) : null;
+
+/**
+ * Pull a held creature closer: an opposed grapple check (the held one may answer with Strength instead, where the
+ * puller's effect says so), and on a win it is moved so many squares toward the puller (0: next to it). Pushed: nothing provoked.
+ */
+export async function pull(actor, token, squares = 0, { strength = false } = {}) {
+  const doc = token?.document ?? token, them = doc?.actor, mine = tokenOf(actor);
+  if ( !them || !mine || (mine.parent !== doc.parent) ) return;
+  const a = await new foundry.dice.Roll("1d20 + @mod", { mod: actor.system.grapple?.total ?? 0 }).evaluate();
+  const d = await new foundry.dice.Roll("1d20 + @mod", { mod: strength ? (them.system.abilities?.str?.mod ?? 0) : (them.system.grapple?.total ?? 0) }).evaluate();
+  const won = a.total >= d.total, g = doc.parent.grid.size;
+  if ( won ) {
+    const dx = Math.sign(mine.x - doc.x), dy = Math.sign(mine.y - doc.y);
+    const steps = squares > 0 ? squares : Infinity;
+    let x = doc.x, y = doc.y;
+    for ( let i = 0; i < steps; i++ ) {
+      const nx = x + dx * g, ny = y + dy * g, w = (mine.width ?? 1) * g, h = (mine.height ?? 1) * g;
+      // Next to it: no nearer.
+      if ( (nx + g > mine.x) && (nx < mine.x + w) && (ny + g > mine.y) && (ny < mine.y + h) ) break;
+      x = nx; y = ny;
+    }
+    if ( (x !== doc.x) || (y !== doc.y) ) await relay("pushToken", { uuid: doc.uuid, x, y });
+  }
+  return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [a, d],
+    content: `<p>${escape(G(won ? "pulled" : "notPulled", { name: doc.name, mine: a.total, theirs: d.total }))}</p>` });
 }
 
 /** What the sheet shows of grabbing and grappling for a creature. */
@@ -318,7 +416,7 @@ export function grappleContext(actor) {
 }
 
 export function registerGrapple() {
-  onRelay("settleGrapple", ({ ask, total }) => settleGrapple(ask, total));
+  onRelay("settleGrapple", ({ ask, attack = null, defense = null }) => settleGrapple(ask, { attack, defense }));
   Hooks.on("renderChatMessageHTML", (message, html) => {
     for ( const button of html.querySelectorAll("[data-saga-grapple-resist]") ) {
       const ask = message.flags?.[ID]?.grappleAsk;
@@ -326,10 +424,28 @@ export function registerGrapple() {
       button.addEventListener("click", () => resist(message));
     }
   });
-  // The defender's check changed after it was made: the grapple is worked out again.
+  // A hold ends: what its holder put on the creature for as long as it held it goes too.
+  Hooks.on("deleteActiveEffect", effect => {
+    const hold = effect.flags?.[ID]?.hold, them = effect.parent;
+    if ( !hold || !game.users.activeGM?.isSelf || !them?.effects ) return;
+    if ( holdsOn(them).some(e => (e.id !== effect.id) && (holdOf(e).by === hold.by)) ) return;
+    const gone = them.effects.filter(e => e.flags?.[ID]?.whileHeld && (e.flags[ID].fromActor === hold.by)).map(e => e.id);
+    if ( gone.length ) them.deleteEmbeddedDocuments("ActiveEffect", gone);
+  });
+  // Either check changed after it was made: the grapple is worked out again.
   Hooks.on("updateChatMessage", (message, changed) => {
-    const ask = message.flags?.[ID]?.grappleAnswer, total = foundry.utils.getProperty(changed, `flags.${ID}.roll.total`);
-    if ( ask && (total !== undefined) && game.users.activeGM?.isSelf ) settleGrapple(ask, total);
+    const total = foundry.utils.getProperty(changed, `flags.${ID}.roll.total`);
+    if ( (total === undefined) || !game.users.activeGM?.isSelf ) return;
+    if ( message.flags?.[ID]?.grappleAnswer ) settleGrapple(message.flags[ID].grappleAnswer, { defense: total });
+    if ( message.flags?.[ID]?.grappleAttack ) settleGrapple(message.flags[ID].grappleAttack, { attack: total });
+  });
+  // A turn begins or ends: whatever answers being in a hold is told ("holdingTurnStart" for those it holds, "holdingTurnEnd" both ways).
+  Hooks.on("updateCombat", async (combat, changed) => {
+    if ( !game.users.activeGM?.isSelf || !(("turn" in changed) || ("round" in changed)) || !combat.started ) return;
+    const { tell } = await import("./triggers.mjs"), scene = combat.scene ?? canvas?.scene;
+    const ended = combat.previous?.combatantId ? combat.combatants.get(combat.previous.combatantId)?.actor : null, began = combat.combatant?.actor;
+    if ( ended ) for ( const other of partners(ended, scene, true) ) await tell(ended, other, ["holdingTurnEnd"]);
+    if ( began ) for ( const other of partners(began, scene) ) await tell(began, other, ["holdingTurnStart"]);
   });
   // A holder that moves carries what it holds along with it (pushed: no cost, nothing provoked).
   Hooks.on("moveToken", (token, movement, options) => {

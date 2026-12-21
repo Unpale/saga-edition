@@ -85,7 +85,11 @@
         "addTo": "",
         "text": "Caught in {source}'s lightwhip: escape with DC 15 Acrobatics; ending your turn caught deals the whip's base damage (2d4, no modifiers).",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "holds": "grab",
+        "holdDc": 15,
+        "turnDamage": "2d4",
+        "turnWhen": "end"
       }
     ],
     "rules": [],
@@ -95,7 +99,8 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "grabsWith": "either"
   },
   "effects": [],
   "folder": null,

@@ -59,6 +59,7 @@
         "onlyKind": "droid"
       }
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needsHold": true
   }
 }

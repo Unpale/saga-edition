@@ -1433,7 +1433,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "grabsWith": "either"
       },
       "effects": [],
       "folder": null,

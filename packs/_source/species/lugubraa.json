@@ -87,14 +87,12 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "target": "attack.melee",
+        "target": "grapple.latched",
         "value": 5,
-        "condition": "Grapple check against a target latched by Lockbite",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "when": [
-          "targetGrappled"
-        ],
+        "when": [],
         "action": "",
         "confirm": true,
         "state": [],

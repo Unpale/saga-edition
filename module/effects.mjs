@@ -209,6 +209,9 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       stepsAfter: def.stepsAfter ? def.stepsAfter + useMore(source, item, "stepsAfter") : 0,
       // Its carrier's sight is shared with whoever put it there (see shareSight).
       sharesSight: !!def.sharesSight,
+      // A hold by the one who put it there (grapple.mjs reads it), and steps each turn.
+      ...(def.holds ? { hold: { by: source.uuid, byName: source.name, kind: def.holds, check: def.holdDc || null, breakAction: "standard", opposed: false } } : {}),
+      turnSteps: def.turnSteps ?? 0, whileHeld: !!def.whileHeld,
       // What it does each turn of whoever it is on, and the action it costs them.
       turnDamage: def.turnDamage ? readyDice(def.turnDamage, numbers) : "", turnHeal: def.turnHeal ? fillDice(def.turnHeal, numbers) : "", turnWhen: def.turnWhen ?? "start", turnDamageType: def.turnDamageType ?? "", losesAction: def.losesAction ?? "", blocksActions: [...(def.blocksActions ?? [])],
       // Whose side gave it: what counts for "your allies" against the one carrying it goes by this.
@@ -221,6 +224,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
   };
   // Conditions it carries are the creature's for as long as it lasts.
   if ( [...(def.statuses ?? [])].length ) data.statuses = [...def.statuses];
+  if ( def.holds ) data.statuses = [...new Set([...(data.statuses ?? []), (def.holds === "grab") ? "grabbed" : "grappled"])];
   const duration = EFFECT_DURATIONS[def.duration];
   if ( duration ) {
     data.duration = { ...duration };
@@ -251,7 +255,7 @@ const useMore = (actor, item, what) => { if ( item.type !== "skillUse" ) return 
 export const answersDamage = def => !!(def.holdsDamage || def.cutFromShield || def.cutBy || ((def.cutTimes ?? null) !== null) || def.noSteps || def.asStun && def.trigger || def.raiseThreshold || def.addsTaken || def.leavesAt || def.takesFor || def.oneStep || def.notBottom);
 
 /** Whether an effect definition leaves anything behind, or only acts at the moment it is used. */
-const lingers = def => !!(def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
+const lingers = def => !!(def.holds || def.turnSteps || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
 
 /** The numbers of the one using an effect, for formulas. */
 function sourceData(source, item) {
@@ -569,6 +573,13 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( !amount ) return;
   }
   if ( !free && def.needsEffect && !actor.effects.some(e => e.active && ((e.flags?.[ID]?.of === def.needsEffect) || e.name.toLowerCase().includes(def.needsEffect.toLowerCase()))) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.needsOther", { name: def.label ? `${item.name}: ${def.label}` : item.name, other: def.needsEffect }));
+  // Only on one its user holds: said, not refused.
+  if ( def.needsHold || def.trips || def.pulls ) {
+    const G = await import("./grapple.mjs"), aimed = (tokens ?? [...game.user.targets]).map(t => t?.document ?? t).filter(t => t?.actor);
+    if ( def.needsHold ) for ( const t of aimed.filter(t => !G.holdsOn(t.actor).some(e => e.flags?.[ID]?.hold?.by === actor.uuid)) ) ui.notifications.warn(game.i18n.format("SAGA.Grapple.notHeld", { name: t.name, by: actor.name }));
+    for ( const t of aimed ) { if ( def.trips ) await G.freeTrip(actor, t, def.trips); if ( def.pulls ) await G.pull(actor, t, (def.pulls >= 99) ? 0 : def.pulls, { strength: !!def.pullsStrength }); }
+    if ( !(def.modifiers?.length || def.text || def.damage || def.steps || def.statuses?.length || def.holds || def.turnDamage || def.turnSteps) ) return true;
+  }
   if ( def.stepsFormula ) def = { ...def, steps: evalFormula(def.stepsFormula, { ...sourceData(actor, item), amount }) };
   // Steps of its own that something of its user's makes fewer, so often.
   if ( (def.steps < 0) && (def.applies === "self") && !free ) {

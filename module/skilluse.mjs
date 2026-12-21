@@ -259,7 +259,7 @@ export const turnNow = () => { const c = game.combat; return (c?.started) ? `${c
 
 /** What does not fit about the creature a use is made on (its reach, its kind, its attitude), and a use made already this turn. */
 function targetFacts(actor, use, them) {
-  const out = [], asks = use.reach || use.targetKind || use.attitudeAtLeast || use.inSight;
+  const out = [], asks = use.reach || use.targetKind || use.attitudeAtLeast || use.inSight || use.needsHold;
   if ( asks && (!them || (them === actor)) ) out.push(U("noTarget"));
   else if ( asks ) {
     const a = actor.token ?? actor.getActiveTokens?.(false, true)[0], b = them.token ?? them.getActiveTokens?.(false, true)[0];
@@ -267,6 +267,7 @@ function targetFacts(actor, use, them) {
     if ( use.reach && (apart !== null) && (apart > use.reach) ) out.push(U("beyondReach", { n: apart, reach: use.reach }));
     // In line of sight: no wall that blocks sight between the two.
     if ( use.inSight && (apart !== null) && a.object && b.object && CONFIG.Canvas.polygonBackends.sight.testCollision(a.object.center, b.object.center, { type: "sight", mode: "any" }) ) out.push(U("outOfSight", { name: them.name }));
+    if ( use.needsHold && !(them.effects ?? []).some(e => e.flags?.[ID]?.hold?.by === actor.uuid) ) out.push(game.i18n.format("SAGA.Grapple.notHeld", { name: them.name, by: actor.name }));
     const t = them.system, droid = !!(t.hasDroidSystems || t.noConstitution);
     const beast = classKeys(them).includes("class:beast") || (!droid && ((t.abilities?.int?.value ?? 10) <= 2));
     const fits = { beast, droid, living: !droid && !t.noConstitution }[use.targetKind] ?? true;

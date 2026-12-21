@@ -20,11 +20,13 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Knock their heads together (target both)",
+        "label": "Knock their heads together",
         "applies": "target",
         "duration": "manual",
         "damage": "1d6 + @abilities.str.mod",
-        "thresholdLess": 5
+        "thresholdLess": 5,
+        "trigger": "grabsTwo",
+        "asks": true
       }
     ],
     "bonusTrainedSkills": 0,

@@ -85,7 +85,8 @@
         "addTo": "",
         "text": "Grabbed by {source}'s shock whip; {source} can shock you for 2d6 energy damage as a swift action each turn.",
         "modifiers": [],
-        "action": "swift"
+        "action": "swift",
+        "holds": "grab"
       },
       {
         "label": "Prone",
@@ -109,7 +110,8 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "grabsWith": "grab"
   },
   "effects": [],
   "folder": null,

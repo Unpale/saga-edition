@@ -105,7 +105,8 @@
     "generator": "required",
     "onGenerator": true,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "grabsWith": "grab"
   },
   "effects": [],
   "folder": null,

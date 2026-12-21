@@ -55,7 +55,26 @@
         "addTo": "",
         "text": "Caught in {source}'s electronet: grabbed as by a net, and you take its stun damage at the start of each of {source}'s turns.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "holds": "grab"
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "label": "Shocked again",
+        "trigger": "holdingTurnStart",
+        "triggerTags": [],
+        "damage": "3d8",
+        "damageKind": "stun",
+        "needsHold": true
       }
     ],
     "rules": [],

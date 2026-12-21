@@ -12,7 +12,27 @@
     "statuses": [],
     "effect": "Opposed Grapple check: if it loses, it is pulled to the nearest open square next to the creature.",
     "trigger": "Its Prehensile Tongue hits.",
-    "grabs": "grab"
+    "grabs": "grab",
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "label": "Pulled in",
+        "trigger": "holds",
+        "triggerTags": [
+          "grab"
+        ],
+        "pulls": 99
+      }
+    ]
   },
   "flags": {
     "saga-edition": {

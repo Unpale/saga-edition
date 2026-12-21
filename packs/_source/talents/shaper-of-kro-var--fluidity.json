@@ -33,6 +33,27 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "target": "grapple",
+        "value": 5,
+        "condition": "Fluidity: count as one size larger",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "costsForce": true,
+        "confirm": true
       }
     ],
     "effects": [],

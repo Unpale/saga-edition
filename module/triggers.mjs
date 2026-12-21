@@ -647,7 +647,9 @@ async function runOn(actor, moment) {
   const { applyDamageTo } = await import("./damage.mjs");
   for ( const e of [...(actor.effects ?? [])] ) {
     const f = e.flags?.[ID] ?? {};
-    if ( ((f.turnWhen ?? "start") !== moment) || !(f.turnDamage || f.turnHeal) || !actor.effects.has(e.id) ) continue;
+    if ( ((f.turnWhen ?? "start") !== moment) || !(f.turnDamage || f.turnHeal || f.turnSteps) || !actor.effects.has(e.id) ) continue;
+    if ( f.turnSteps && ("condition" in (actor.system ?? {})) ) await actor.update({ "system.condition": Math.clamp((actor.system.condition ?? 0) - f.turnSteps, 0, CONFIG.SAGA.conditionTrack.length - 1) });
+    if ( !(f.turnDamage || f.turnHeal) ) continue;
     const roll = await new foundry.dice.Roll(f.turnDamage || f.turnHeal).evaluate();
     if ( f.turnDamage ) await applyDamageTo(actor, roll.total, { types: [f.turnDamageType || "force"], from: "", again: { why: e.name } });
     else if ( actor.system.hp?.value < actor.system.hp?.max ) {

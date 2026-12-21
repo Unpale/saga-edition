@@ -997,6 +997,15 @@ takes back the holds and the prone of an earlier win first. A holder's `moveToke
 (`sagaPushed`). `takeAction` (turn.mjs) stops a pinned player creature and warns the GM. The flag `grappleUsed` { round, kind } says
 when Pin and Trip meet in one round.
 
+The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask
+and settles once both are known, again when either card changes. A hold is put by `holdOn`, which tells triggers "holds"/"pins" to the holder and
+"heldBy" to the held (tags: the kind, and the weapon it was begun with); `updateCombat` tells "holdingTurnStart" (holder, each held) and
+"holdingTurnEnd" (both ways). A hold's flags carry `breakAction` (`grab.strong`) and `opposed` (`grab.opposed`); `check` on a grab is an Escape
+Bonds DC (`holdDc`), so Break Grab leaves it alone. Effects: `holds` (and `holdDc`) make whatever they go on held by their user; `whileHeld`
+ends with the hold (a `deleteActiveEffect` hook); `turnSteps` steps each turn; `needsHold` warns; `trips` and `pulls` call `freeTrip` and `pull`.
+Weapons: `grabsWith` (grab, grapple, either; "always": `rollWeaponAttack` makes the attack a grab). Totals: `grapple.latched` (an effect flagged
+`latchedBy` on the creature), `grapple.versusTrip`, `pin.lasts`. Rule `wanShenGrapple`: Pin and Trip by a held wan-shen's attack bonus.
+
 What holds a creature is an effect on it with `flags.hold = { by, byName, kind: "grab" | "grapple" | "pin", check }`
 (`holdsOn`, `heldBy`). `grab` and `grapple` begin with an unarmed attack through `promptCheck` (props `melee`,
 `unarmed`, `grapple`, so modifiers tied to a grapple count); `grapple` then rolls both checks

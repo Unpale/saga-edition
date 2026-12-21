@@ -55,7 +55,10 @@
         "addTo": "",
         "text": "Glued down by {source}'s adhesive grenade: unless your Grapple check beat the attack, you cannot move for 3 rounds.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "statuses": [
+          "immobilized"
+        ]
       }
     ],
     "rules": [],

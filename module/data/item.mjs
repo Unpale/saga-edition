@@ -558,6 +558,20 @@ export const automation = () => ({
     eachRound: new f.BooleanField(),
     // Only while its user is under an effect of this item (by name). Set off only by a failure of at most so much, or by one of a lower level.
     needsEffect: new f.StringField({ required: true, blank: true }),
+    // A hold it puts on whoever it goes on ("grab" or "grapple"), by its user; a DC to slip it with Escape Bonds (a net).
+    holds: new f.StringField({ required: true, blank: true }),
+    holdDc: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Steps on the condition track at each turn of its carrier (with turnWhen), like turnDamage.
+    turnSteps: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+    // Only on a creature its user holds: said when it is not.
+    needsHold: new f.BooleanField(),
+    // Ends when its user no longer holds the one it is on (a devouring, a garrote).
+    whileHeld: new f.BooleanField(),
+    // A free trip on whoever it goes on, with so much on the grapple check (0: none); a pull closer on an opposed check,
+    // so many squares (99: next to its user), answered with Strength where "pullsStrength" says so.
+    trips: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    pulls: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    pullsStrength: new f.BooleanField(),
     triggerFailBy: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     triggerLower: new f.BooleanField(),
     // What its own damage is ("stun", "ion"); its steps as a formula; on a way of keeping a power going: for how many rounds.
@@ -1478,6 +1492,7 @@ export class SkillUseData extends BaseItemData {
         choices: { "": "SAGA.Versus.none", ...Object.fromEntries(SAGA.attitudes.map(a => [a, `SAGA.Attitude.${a}`])) } }),
       oncePerTurn: new f.BooleanField({ label: "SAGA.SkillUse.oncePerTurn" }),
       inSight: new f.BooleanField({ label: "SAGA.SkillUse.inSight" }),
+      needsHold: new f.BooleanField({ label: "SAGA.SkillUse.needsHold" }),
       asksTarget: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.asksTarget", choices: { "": "SAGA.Versus.none", ...skills } }),
       // For one that brings back the dead: rounds since it died (0: it does not ask).
       deadWithin: int("SAGA.SkillUse.deadWithin", 0, { min: 0 }),
@@ -1655,6 +1670,9 @@ export class WeaponData extends BaseItemData {
       lightsaber: new f.BooleanField({ label: "SAGA.Item.Lightsaber" }),
       // Built by the one who wields it (a lightsaber they made).
       selfBuilt: new f.BooleanField({ label: "SAGA.Item.SelfBuilt" }),
+      // A weapon a grab or grapple is begun with, in place of bare hands (a net, a snare, a whip); "always": every attack with it is a grab (a garrote).
+      grabsWith: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.grabsWith",
+        choices: { "": "SAGA.Item.grabsWithKind.none", grab: "SAGA.Item.grabsWithKind.grab", grapple: "SAGA.Item.grabsWithKind.grapple", either: "SAGA.Item.grabsWithKind.either", always: "SAGA.Item.grabsWithKind.always" } }),
       // An exotic weapon: proficiency is with this one weapon by name, not with a group.
       exotic: new f.BooleanField({ label: "SAGA.Item.Exotic" }),
       // Part of the body (claws, a bite): always ready, takes no hand, and attacks with it are unarmed attacks.

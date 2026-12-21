@@ -16,6 +16,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
+        "target": "grapple",
+        "value": 0,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
         "kind": "reroll",
         "keep": "second",
         "rerollBonus": 0,
@@ -26,18 +31,27 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "grapple check: may reroll, the second result stands; grabbed foes need an opposed check to escape",
+        "when": [],
+        "action": ""
+      },
+      {
+        "target": "grab.opposed",
+        "value": 1,
+        "condition": "",
         "group": "",
         "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
         "when": [],
-        "action": "",
-        "state": [
-          "armorLightOrNone"
-        ],
-        "confirm": true,
-        "dice": 0
+        "action": ""
       }
     ],
     "effects": [],

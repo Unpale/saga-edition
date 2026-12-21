@@ -116,7 +116,8 @@
         "addTo": "",
         "text": "{source} drains your energy: -1 step on the condition track, persistent until you rest 8 hours.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "needsHold": true
       },
       {
         "label": "Energy Drain (feed)",

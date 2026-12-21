@@ -73,7 +73,9 @@
         "addTo": "",
         "text": "Caught in {source}'s net: Grabbed or Grappled. Escape with a DC 15 Acrobatics check or break out with a DC 20 Strength check.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "holds": "grab",
+        "holdDc": 15
       }
     ],
     "rules": [],
@@ -93,7 +95,8 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "grabsWith": "either"
   },
   "effects": [],
   "folder": null,

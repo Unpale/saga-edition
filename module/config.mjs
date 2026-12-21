@@ -128,7 +128,7 @@ SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravity
   "keepsCount", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
   // Movement before and after an attack is one move; an attacker's cover from a creature is one's own as well; Block and Deflect for an ally
   // beside one, at no Force Point; two creatures grabbed at once; talents for one exotic weapon count for all.
-  "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "exoticAlike",
+  "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "wanShenGrapple", "exoticAlike",
   // A weapon for two hands held in one; those next to it cannot withdraw.
   "oneHandGrip", "stopsWithdrawal",
   // Skill challenges: see challenge.mjs.
@@ -201,7 +201,10 @@ SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "p
   "foeMoves", "allyCheck", "allyFails", "foeCheck", "foiled", "allyAttacked", "allyMiss", "allyDealt", "allyPushed",
   "vehicleAttacked", "vehicleCrit", "vehicleHurt", "vehicleThreshold", "mountAttacked", "hurtCrit",
   // The owner is moved down the condition track by something other than damage; a hit of the owner's was negated.
-  "conditionStep", "negated"];
+  "conditionStep", "negated",
+  // Holds: the owner grabs or grapples someone, pins someone, is grabbed or grappled, grabs two at once; a turn of the
+  // owner's begins while it holds someone ("holdingTurnStart", told for each held) or ends while in any hold ("holdingTurnEnd").
+  "holds", "pins", "heldBy", "grabsTwo", "holdingTurnStart", "holdingTurnEnd"];
 SAGA.effectGrants = ["", "attack", "meleeAttack", "rangedAttack", "move", "power", "use", "askAid", "groupCheck", "mountAttack", "thrownAttack", "secondWind"];
 SAGA.effectRegains = ["", "power", "allPowers", "forcePoint", "lastingPoint", "secondWind"];
 /** How freely a piece of gear can be bought and owned. Any of these may apply together ("restricted, rare"). */
@@ -594,7 +597,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // Skill uses: hit points added, the minutes it takes; what Aid Another gives from one, and to one; and that it cannot fail.
   "use.heal", "use.healMargin", "aid.given", "aid.sure", "aid.toMe",
   // Grabbing: how much of its penalty is taken off; creatures held at once beyond the first.
-  "grab.ease", "grab.more",
+  "grab.ease", "grab.more", "grab.strong", "grab.opposed", "pin.lasts", "grapple.latched", "grapple.versusTrip",
   // A check made on one: so much better or worse for whoever makes it, or rolled twice and the worse kept. The DC of an answer to one's attack.
   "checked", "checkedWorst", "answer.dc",
   // Speeds of other kinds, and what adds to one a creature has.

@@ -93,14 +93,12 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "target": "attack.melee",
+        "target": "grapple.versusTrip",
         "value": 5,
-        "condition": "a Grapple check to resist the Trip feat",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "when": [
-          "grapple"
-        ],
+        "when": [],
         "action": "",
         "whenAny": [],
         "stateAny": [],

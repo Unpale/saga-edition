@@ -1018,7 +1018,8 @@
         "ammoLeft": 2,
         "reloadAction": "move",
         "generator": "",
-        "onGenerator": false
+        "onGenerator": false,
+        "grabsWith": "either"
       },
       "effects": [],
       "folder": null,

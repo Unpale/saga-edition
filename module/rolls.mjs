@@ -1332,6 +1332,8 @@ export const weaponOf = (actor, id) => actor?.items?.get(id) ?? ((id === UNARMED
 
 /** Roll a weapon's attack. */
 export function rollWeaponAttack(actor, item, { asClub = false, fast = false, thrown = false, granted = null } = {}) {
+  // Every attack with it is a grab (a garrote).
+  if ( (item?.system?.grabsWith === "always") && !granted ) return import("./grapple.mjs").then(m => m.grab(actor, { weapon: item }));
   // A stripping that went badly leaves it not working until it is fixed.
   if ( item?.system?.broken ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: item.name })); return null; }
   const w = weaponNumbers(actor, item, rollContext(actor), { asClub, thrown });

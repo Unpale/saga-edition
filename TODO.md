@@ -120,8 +120,12 @@ Things decided on but not built yet.
   the weapon it rides on, or attacks whoever starts a turn near, or is used on all within its reach, by its fields.
   The rest are special abilities: modifiers, effects with a button, hit points regained each turn. Still by hand:
   - **What follows a creature's grapple.** A bite that grabs, or grapples at once, does so (Improved Grab, Devour,
-    Tentacle Grab, Prehensile Tongue, Web Snare), and Constrict sets the crush damage. Still by hand: what devouring
-    or enveloping then deals each round, pulling a held creature closer, Drag Away, and Gray Fear Moss's hold.
+    Tentacle Grab, Prehensile Tongue, Web Snare), and Constrict sets the crush damage. Devouring deals its damage at the
+    start of each of the held creature's turns until let go; Envelop deals its damage at the start of the holder's turn to
+    each creature it still holds; the tongue and Gray Fear Moss pull what they hold closer; Drag Away gives a free move
+    after a pin (the pinned creature is carried along). Still by hand: Envelop asks only that the creature is still held,
+    not that it was pinned and crushed; Gray Fear Moss's damage and Fear Toxin once pinned; Head Butt's push by the margin
+    of its check; Arboreal Grip.
   - **A cone or a square for a creature's own attack.** Sonic Blast and Web are set against whoever is targeted;
     an owned hazard's area is only a circle round the creature.
   - **Damage multiplied or halved by what it is.** Incredible Strength and Battering Rush double it; Semi-Corporeal
@@ -185,7 +189,12 @@ Things decided on but not built yet.
   with Escape Bonds against the grappler's check. Only one creature is held at a time, up to one size larger.
   The defender's check is a roll card of its own (a player's creature is asked by a button), and a Force Point or
   reroll on it works the grapple out again. A pinned creature takes no action (a player is stopped; the GM is told and
-  may go on). A holder carries what it holds when it moves. Pin and Trip in one round is said, not refused. Not done:
+  may go on). A holder carries what it holds when it moves. Pin and Trip in one round is said, not refused. The attacker's
+  check is a card too, and either side's Force Point or reroll works the grapple out again. What answers holds is told by
+  triggers ("holds", "pins", "heldBy", "grabsTwo", "holdingTurnStart", "holdingTurnEnd"): Stun Cloak, Shockweb, Body
+  Spikes, Knock Heads, devouring and the like. Breaking a grab follows its holder's rules (a full-round action, an opposed
+  check); a net or a whip's coil is slipped with Escape Bonds at its DC. Weapons made for it begin a grab or grapple with
+  their own attack (a net at range); a garrote's every attack is a grab. Not done:
   an unarmed strike's damage is by size for Small, Medium and Large only, and Martial Arts' larger die is typed into
   the damage box. A character's own copies of Pin, Crush, Trip and Throw made before this do nothing until the feat
   is dragged on again.
