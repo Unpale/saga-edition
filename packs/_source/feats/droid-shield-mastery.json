@@ -21,7 +21,6 @@
         "applies": "self",
         "duration": "manual",
         "label": "5 points, for two swift actions",
-        "action": "move",
         "restoresShield": 5
       }
     ],

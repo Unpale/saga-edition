@@ -9,83 +9,12 @@ Numbered as they were put to the owner; any not changed is taken as confirmed an
 
 ### Talents, feats and general rules
 
-**7. Coordinated Barrage (a feat)**
-- The rule: when allies Aid Another on your attack, it deals +1 die for every 3 points by which it beats Reflex Defense, up to the number of aiding allies who have this feat, or 5.
-- Unclear: which allies count toward that cap: only those whose aid succeeded on this attack, or every ally with the feat who tried?
-- Now: each successful aid from an ally with the feat raises the cap by one die.
-- Other choice: every ally with the feat who attempted the aid counts.
-
-**8. Attacks sent to a different target (Treacherous, Harm's Way, Mounted Defense, Friendly Fire)**
-- The rule: each makes an attack aimed at you go to someone else (an adjacent creature, a shielded ally, your mount, an adjacent enemy).
-- Unclear: except for Friendly Fire, the rules only say the attack "targets them instead". Does it hit automatically, is it rolled again, or does the same roll stand?
-- Now: the same roll is kept and compared with the new target's own defense.
-- Other choice: it hits automatically, or it is rolled again against them.
-
-**9. What counts as a mount (riding, Mounted Combat, Mounted Defense)**
-- The rule: mounted talents and feats speak of "your mount"; no rule says which creatures can be ridden.
-- Unclear: what may a character get on and ride?
-- Now: a living creature (not a droid or vehicle), at least one size larger than the rider, on the rider's side, next to them. Getting on or off is a move action.
-- Other choice: any willing creature at least one size larger, droids included; or the GM's call each time.
-
-**10. Surprise Strike (a talent)**
-- The rule: if your Deception check fails, you start a fight with a free attack in a surprise round, and "all others" are surprised.
-- Unclear: who is pulled into that fight: everyone on the scene, or only those you were deceiving and those near them?
-- Now: everyone on the scene joins, and all but you are surprised.
-- Other choice: only the people you were talking to, or those within sight.
-
-**11. Protective Reaction (a Korunnai Adept talent)**
-- The rule: an enemy next to your akk dog that attacks you provokes an attack of opportunity from the dog.
-- Unclear: only the akk dog is named. Should another follower next to the attacker get the attack too?
-- Now: any of your followers next to the attacker gets it.
-- Other choice: only the akk dog.
-
-**12. A creature that changes size (Metamorph; templates such as Chrysalis Beast)**
-- The rule: these make a creature a size larger or smaller, without saying what happens to its space on the map.
-- Unclear: does its token grow or shrink to the new size's space, or keep its footprint?
-- Now: the token takes the new size's space, and goes back when the change ends.
-- Other choice: keep the token's size and change only the numbers.
-
-**13. Combat Trance (a Jedi Weapon Master talent)**
-- The rule: after Battle Strike, its bonus applies to your first melee attack each round until the fight ends; it ends if you go a round "without attacking".
-- Unclear: does any attack, ranged included, keep it going, or only a melee attack?
-- Now: it ends after a round with no melee attack.
-- Other choice: any attack keeps it going.
-
-**14. A creature denied its Dexterity bonus (a general rule)**
-- The rule: a flat-footed creature, or one otherwise denied its Dexterity bonus, loses that bonus to Reflex Defense.
-- Unclear: does it also lose its dodge bonuses (fighting defensively, talents)?
-- Now: yes, every dodge bonus goes too.
-- Other choice: only the Dexterity bonus goes.
-
-**15. Uncanny Luck and Skill Confidence (talents)**
-- The rule: Uncanny Luck counts a d20 roll of 16 or more as a natural 20, once an encounter; Skill Confidence gives more on a natural 19 or 20 with its skill.
-- Unclear: when something changes the die (a reroll kept, a die raised), which number counts: the face kept, or the changed result?
-- Now: the face of the die as rolled (the one kept), before any change.
-- Other choice: the die after changes.
-
-**16. Spring the Trap (an Ambusher talent)**
-- The rule: if you and all your allies beat every opponent's Initiative when a fight starts, you get a surprise round.
-- Unclear: when is that compared? (A design choice more than a rule gap.)
-- Now: once everybody in the fight has rolled Initiative.
-- Other choice: the GM decides by hand.
-
-**17. Increases to climb, swim or fly speed (Fast Swimmer, Increased Agility, Long Stride, Improved Trajectory)**
-- The rule: each adds 2 squares to a climb, swim or fly speed.
-- Unclear: for a character with no such speed, does it give one (2 squares) or do nothing?
-- Now: nothing, without that speed.
-- Other choice: it gives a speed of 2 squares, or adds to the speed used for climbing and swimming.
-
-**18. Stalwart Subordinates (a Fugitive Commander talent)**
-- The rule: skill checks against the Will Defense of an ally within 12 squares and in your sight are rolled twice, keeping the lower.
-- Unclear: is the 12 squares and sight checked once, when used, or at each check?
-- Now: put on every ally within 12 squares when used, and kept if they move away.
-- Other choice: it counts only while the ally is within 12 squares and in sight at the moment of the check.
-
-**19. Droid Shield Mastery (a feat)**
-- The rule: restore 5 points of Shield Rating with two swift actions and no Endurance check.
-- Unclear: how are two swift actions paid in one turn, when there is one swift action?
-- Now: it costs a move action; the swift action stays free.
-- Other choice: it costs both the swift and the move action, or is spread over two turns.
+**17. A swim or climb speed bonus for a character who has no swim or climb speed (Fast Swimmer, Increased Agility)**
+- The rule: Fast Swimmer says your swim speed goes up by 2 squares; Increased Agility says the same of climb and swim speed.
+- Example: a Human takes Fast Swimmer. Humans have no swim speed: they swim by making Swim checks, which move them at part of their normal speed.
+- Unclear: what does the feat do for that Human?
+- Now: nothing, since there is no swim speed to raise.
+- Other choices: it gives the Human a swim speed of 2 squares; or a successful Swim check moves them 2 squares further.
 
 ### Force powers and Force talents
 

@@ -697,7 +697,7 @@ SAGA.vehicleSizes = {
 };
 /** Kinds of vehicle. starship: it has a starship scale. dogfight: it can dogfight and strafe. pilotless: gunners run it. */
 SAGA.vehicleKinds = {
-  speeder: {}, tracked: {}, walker: {}, wheeled: {}, emplacement: { pilotless: true }, airspeeder: { starship: true, dogfight: true, flies: true },
+  speeder: {}, speederBike: {}, tracked: {}, walker: {}, wheeled: {}, emplacement: { pilotless: true }, airspeeder: { starship: true, dogfight: true, flies: true },
   starfighter: { starship: true, dogfight: true, flies: true }, spaceTransport: { starship: true, flies: true }, capitalShip: { starship: true }, spaceStation: { starship: true }
 };
 /** Every kind a craft is: its main kind, and those it counts as besides (an airspeeder that is also a speeder). */

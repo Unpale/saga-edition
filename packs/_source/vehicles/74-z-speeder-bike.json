@@ -62,7 +62,10 @@
         "cover": ""
       }
     ],
-    "notes": ""
+    "notes": "",
+    "kinds": [
+      "speederBike"
+    ]
   },
   "prototypeToken": {
     "name": "74-Z Speeder Bike",

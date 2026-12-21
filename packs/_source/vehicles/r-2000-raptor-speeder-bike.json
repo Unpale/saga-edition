@@ -55,7 +55,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: armor bonus, crew quality (left at the default).</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Crew: 1 (Swoop Gang Leader).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 23 printed</li><li>Flat-footed: 9 here, 16 printed</li><li>Initiative: +11 here, +5 printed</li><li>Grapple: +10 here, +20 printed</li><li>Laser Cannon: +5 here, +8 printed</li></ul>"
+    "notes": "<p>Not given in the statistics: armor bonus, crew quality (left at the default).</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Crew: 1 (Swoop Gang Leader).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 23 printed</li><li>Flat-footed: 9 here, 16 printed</li><li>Initiative: +11 here, +5 printed</li><li>Grapple: +10 here, +20 printed</li><li>Laser Cannon: +5 here, +8 printed</li></ul>",
+    "kinds": [
+      "speederBike"
+    ]
   },
   "prototypeToken": {
     "name": "R-2000 Raptor Speeder Bike",

@@ -11,7 +11,7 @@ import { tokensNear, spaceOf } from "./cover.mjs";
 import { areaOutcome, inArea } from "./area.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
-import { mountOf, riddenPath } from "./riding.mjs";
+import { mountOf, mountFor, riddenPath } from "./riding.mjs";
 import { followersOf } from "./leading.mjs";
 import { buildWeapon, failWeapon, leadCheck, placeCover, shareTalent } from "./features.mjs";
 
@@ -100,7 +100,7 @@ async function redirect(actor, item, def, mine, attacker, vars) {
   if ( !vars.message ) return;
   const beside = side => (mine?.parent?.tokens ?? []).filter(t => t.actor && (t !== mine) && !t.hidden && !t.actor.statuses.has("dead") && ((side === "any") || ((t.disposition === mine.disposition) === (side === "ally")))
     && (squaresApart(placeOf(mine), placeOf(t), mine.parent.grid.size) <= 1));
-  const to = (def.redirects === "mount") ? mountOf(actor) : (def.redirects === "me") ? actor : (await choose(beside(def.redirects).filter(t => (def.redirects === "ally") || (t.actor !== attacker)), item.name))?.actor;
+  const to = (def.redirects === "mount") ? mountFor(actor, def) : (def.redirects === "me") ? actor : (await choose(beside(def.redirects).filter(t => (def.redirects === "ally") || (t.actor !== attacker)), item.name))?.actor;
   if ( !to ) return ui.notifications.warn(D((def.redirects === "mount") ? "notRiding" : "nobodyBeside", { name: actor.name }));
   return relay("redirectAttack", { message: vars.message, to: to.uuid, why: item.name, onlyIfHit: def.redirects === "enemy" });
 }

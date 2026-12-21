@@ -2096,6 +2096,7 @@
       "cardNote": "Said on the card when chosen (@level: the user's level)",
       "triggerDamageOver": "Only when the damage was more than this defense of the owner's",
       "allyNamed": "Only allies whose name begins so (its own kind)",
+      "lentWithin": "For allies within so many squares and in sight, not the owner",
       "holds": "Holds whoever it goes on: grab or grapple",
       "holdDc": "Escape Bonds DC to slip that hold (0: broken as usual)",
       "turnSteps": "Steps on the condition track each turn (with the turn's damage moment)",
@@ -2269,6 +2270,8 @@
       "hurtsOne": "only one of them",
       "hurtsCheck": "only those the check beats",
       "redirects": "The attack goes to",
+      "mountKinds": "When ridden, only craft of these kinds",
+      "followerSpecies": "Only a follower of this species",
       "grazes": "A second target shares the damage",
       "duel": "An ally and an enemy match Initiative",
       "startsFight": "A fight begins, its user alone ready",
@@ -4466,6 +4469,7 @@
       "kind": "Type",
       "kinds": {
         "speeder": "Speeder",
+        "speederBike": "Speeder bike",
         "tracked": "Tracked vehicle",
         "walker": "Walker",
         "wheeled": "Wheeled vehicle",
@@ -4484,6 +4488,7 @@
       "scaleTip": "The map the fight is on. It sets which speed and which weapon ranges are used.",
       "kindRule": {
         "speeder": "Ignores difficult terrain.",
+        "speederBike": "Ignores difficult terrain.",
         "tracked": "Ignores difficult terrain. Half damage from collisions with obstacles at least one size smaller.",
         "walker": "Ignores obstacles three or more sizes smaller.",
         "wheeled": "",

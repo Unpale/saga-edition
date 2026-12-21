@@ -173,6 +173,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   vehicleKinds: new f.SetField(new f.StringField({ choices: ["@chosen", ...Object.keys(SAGA.vehicleKinds)] })),
   // Only with at least this many allies next to the target. 0: no such limit.
   allyMin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  // Not for its owner: for each ally within this many squares of them, and in their sight, at the moment it matters (0: its owner's own).
+  lentWithin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Only while an ally is within this many squares of the attacker. 0: no such limit.
   allyWithin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Only for a character whose ability score is below, or at least, a number (0: no such limit).
@@ -418,6 +420,8 @@ export const automation = () => ({
     within: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // Whom the attack, move or point it gives is for: its user, one ally pointed at, or every ally within those squares.
     grantTo: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "ally", "allies", "follower", "other"] }),
+    // Given to a follower: only one of this species (Protective Reaction: the akk dog).
+    followerSpecies: new f.StringField({ required: true, blank: true }),
     // Not for these (a power with the Light Side descriptor); only when the other creature carries an effect of this name.
     triggerNotTags: new f.SetField(new f.StringField()),
     triggerOtherHas: new f.StringField({ required: true, blank: true }),
@@ -539,6 +543,8 @@ export const automation = () => ({
     hurtsCheck: new f.BooleanField(),
     // The attack that set it off goes to an ally beside its user, an enemy beside them, or their mount; or is shared with a second target.
     redirects: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "ally", "enemy", "mount", "any"] }),
+    // Through what its user rides: when that is a craft, only one of these kinds (empty: any).
+    mountKinds: new f.SetField(new f.StringField({ choices: Object.keys(SAGA.vehicleKinds) })),
     // A power pack bomb: made from this (a pack), or armed (the bomb). See module/bombs.mjs.
     packBomb: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "make", "arm"] }),
     grazes: new f.BooleanField(),

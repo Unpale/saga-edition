@@ -109,7 +109,7 @@ function ready(actor, item, index) {
   if ( (s.activatable && !s.active) || (s.limit && s.used && !def.needsEffect) ) return false;
   if ( (def.fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < def.fromLevel) ) return false;
   if ( def.cost && ((actor.system.forcePoints?.value ?? 0) < 1) ) return false;
-  if ( (def.redirects === "mount") && !mountOf(actor) ) return false;
+  if ( (def.redirects === "mount") && !mountFor(actor, def) ) return false;
   if ( actor.system.suspended?.has(item.id) || (def.needsState && !actor.system.states?.has(def.needsState)) ) return false;
   if ( def.needsEffect && !actor.effects.some(e => carries(e, def.needsEffect)) ) return false;
   if ( def.spendsCharge && !chargeOf(actor, def.spendsCharge) ) return false;
@@ -373,7 +373,8 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( isDeed(def) ) await doDeed(actor, item, def, { other, weapon, vars });
   // What its user rides attacks, or a follower who stands beside whoever brought it on.
   if ( (def.grants === "mountAttack") || (def.grantTo === "follower") ) {
-    const { rollWeaponAttack, unarmedStrike } = await import("./rolls.mjs"), mount = mountOf(actor), list = (def.grants === "mountAttack") ? (mount ? [mount] : []) : followersBeside(actor, other);
+    const { rollWeaponAttack, unarmedStrike } = await import("./rolls.mjs"), mount = mountOf(actor), list = (def.grants === "mountAttack") ? (mount ? [mount] : []) : followersBeside(actor, other)
+      .filter(f => !def.followerSpecies || (f.itemTypes.species ?? []).some(s => s.name.trim().toLowerCase() === def.followerSpecies.trim().toLowerCase()));
     if ( !list.length ) return ui.notifications.warn(T("nobodyNear", { name: actor.name, n: 1 }));
     if ( def.grantTo === "follower" ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
     for ( const a of list ) { const w = (a.itemTypes.weapon ?? []).find(x => x.system.natural || (x.system.carry === "held")) ?? unarmedStrike(a); if ( w ) await rollWeaponAttack(a, w, { granted: { tags: [item.name] } }); }
@@ -853,10 +854,12 @@ export function registerTriggers() {
     await (await import("./charges.mjs")).chargeTurn(now);
     await runOn(now, "start");
     await tell(now, null, ["turnStart"]);
-    // What counts for the first attack of each round: given afresh. Not used in a whole round, it is over.
+    // What counts for the first attack of each round: given afresh. A whole round gone by with no attack at all, it is over.
     for ( const e of now.effects.filter(x => x.flags?.[ID]?.eachRound) ) {
       const left = now.effects.find(x => x.flags?.[ID]?.roundOf === e.id);
-      if ( left ) { await now.deleteEmbeddedDocuments("ActiveEffect", [left.id, e.id]); continue; }
+      if ( e.flags[ID].issued && !e.flags[ID].struck ) { await now.deleteEmbeddedDocuments("ActiveEffect", [left?.id, e.id].filter(Boolean)); continue; }
+      if ( left ) await left.delete();
+      await e.update({ [`flags.${ID}.issued`]: true, [`flags.${ID}.struck`]: false });
       await now.createEmbeddedDocuments("ActiveEffect", [{ name: e.name, img: e.img, flags: { [ID]: { roundOf: e.id, endsOn: "attack", applies: "self", rules: [], modifiers: e.flags[ID].eachRound.modifiers } } }]);
     }
     // What its user put off to this turn.

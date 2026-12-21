@@ -108,6 +108,8 @@ export function collectModifiers(items, resolve = () => 0, { states = null, scor
         if ( modifier.forItem ) widened.set(modifier.forItem, Math.max(widened.get(modifier.forItem) ?? 0, modifier.value ?? 0));
         continue;
       }
+      // (Lent to allies near its owner: read where it counts, off the owner's items.)
+      if ( modifier.lentWithin > 0 ) continue;
       if ( modifier.kind === "dieUp" ) { if ( modifier.forItem ) larger.set(modifier.forItem, (larger.get(modifier.forItem) ?? 0) + (modifier.value || 1)); continue; }
       // Decided by who stands near: with nobody there it does not exist. With no map to count on, its words remain.
       let count = null;

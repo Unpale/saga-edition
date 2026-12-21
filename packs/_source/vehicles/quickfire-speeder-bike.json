@@ -55,7 +55,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "kinds": [
+      "speederBike"
+    ]
   },
   "prototypeToken": {
     "name": "QuickFire Speeder Bike",

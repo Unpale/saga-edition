@@ -22,7 +22,10 @@
         "duration": "manual",
         "label": "The mount takes it",
         "trigger": "attacked",
-        "redirects": "mount"
+        "redirects": "mount",
+        "mountKinds": [
+          "speederBike"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

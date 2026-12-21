@@ -64,7 +64,8 @@
     ],
     "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 14 here, 16 printed</li><li>Fortitude: 14 here, 16 printed</li><li>Damage threshold: 19 here, 21 printed</li><li>Initiative: +7 here, +9 printed</li></ul>",
     "kinds": [
-      "speeder"
+      "speeder",
+      "speederBike"
     ]
   },
   "prototypeToken": {

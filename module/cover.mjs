@@ -313,6 +313,24 @@ export function armedInSight(actors, target) {
     .filter(t => !target || inSight(t, target));
 }
 
+/** Modifiers lent to this creature by allies near enough and in sight (Stalwart Subordinates), with this target. */
+export function lentNear(actor, target) {
+  const me = actor?.token ?? actor?.getActiveTokens?.(false, true)[0];
+  if ( !me?.parent ) return [];
+  const g = me.parent.grid.size, out = [];
+  const box = t => ({ x: t._source?.x ?? t.x, y: t._source?.y ?? t.y, w: t.width * g, h: t.height * g });
+  // (Counted as module/threat.mjs counts squares apart: next to each other is 1.)
+  const squares = (a, b) => { const gap = Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h)); return (gap < 0) ? 0 : Math.round(gap / g) + 1; };
+  for ( const t of me.parent.tokens ) {
+    if ( !t.actor || (t === me) || (t.actor === actor) || t.hidden || (t.disposition !== me.disposition) || t.actor.system.helpless ) continue;
+    for ( const item of t.actor.items ) for ( const m of item.system.modifiers ?? [] ) {
+      if ( !(m.lentWithin > 0) || (m.target !== target) || t.actor.system.suspended?.has?.(item.id) ) continue;
+      if ( (squares(box(me), box(t)) <= m.lentWithin) && inSight(t, me) ) out.push({ ...m, source: item.name });
+    }
+  }
+  return out;
+}
+
 /** Whether nothing solid to sight stands between the middles of two tokens. */
 export function inSight(from, to) {
   if ( from.parent !== to.parent ) return false;

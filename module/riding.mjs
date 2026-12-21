@@ -2,7 +2,8 @@
  * Riding a creature. A rider has the uuid of their mount in a flag; the mount's token carries the rider's along, and what
  * the rider's talents do for a mount finds it here.
  *
- * Mounting and dismounting is a move action. A mount is a living creature at least one size larger than its rider, next to them.
+ * Mounting and dismounting is a move action. A mount is a living creature at least one size larger than its rider, next to them,
+ * and not a player's character.
  */
 import { SAGA } from "./config.mjs";
 import { relay } from "./relay.mjs";
@@ -22,10 +23,18 @@ export function mountOf(actor) {
   return mount ?? vehicleOf(actor) ?? null;
 }
 
+/** What is ridden, when it suits an effect limited to some kinds of craft (Mounted Defense: a beast or a speeder bike). */
+export function mountFor(actor, def) {
+  const mount = mountOf(actor), kinds = [...(def?.mountKinds ?? [])];
+  if ( !mount || (mount.type !== "vehicle") || !kinds.length ) return mount;
+  return SAGA.craftKinds(mount).some(k => kinds.includes(k)) ? mount : null;
+}
+
 /** The creature targeted, when it can be ridden by this one. */
 export function rideable(actor) {
   const me = tokenOf(actor), them = [...(game.user?.targets ?? [])][0]?.document, order = Object.keys(SAGA.sizes);
-  if ( !me || !them?.actor || (them.parent !== me.parent) || (them.actor === actor) || (them.actor.type === "vehicle") ) return null;
+  // (Never a player's own character: a mount is a beast.)
+  if ( !me || !them?.actor || (them.parent !== me.parent) || (them.actor === actor) || ["vehicle", "character"].includes(them.actor.type) ) return null;
   if ( them.actor.system.hasDroidSystems || (order.indexOf(them.actor.system.size) <= order.indexOf(actor.system.size)) || (them.disposition !== me.disposition) ) return null;
   return (squaresApart(placeOf(me), placeOf(them), me.parent.grid.size) <= 1) ? them : null;
 }

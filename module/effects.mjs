@@ -379,12 +379,15 @@ export function flatFootedTo(target, attacker) {
 /**
  * @returns {Promise<object[]>}  What the ended effects said of damage: an attack that used them up still deals it.
  */
-export async function endSpentEffects(actor, kind, marks = [], { keep = false } = {}) {
+export async function endSpentEffects(actor, kind, marks = [], { keep = false, ranged = null } = {}) {
   const flag = e => e.flags?.[ID] ?? {};
+  // (A bonus for melee attacks alone is not used by a ranged one, nor the other way round.)
+  const fits = e => { if ( ranged === null ) return true; const t = (flag(e).modifiers ?? []).map(m => m.target ?? "").filter(Boolean);
+    return !t.length || !t.every(x => x === (ranged ? "attack.melee" : "attack.ranged")); };
   const onTarget = e => ["target", "enemies"].includes(flag(e).applies);
   // One tied to a marked creature is used only by a roll against that creature.
   const counted = e => { const tied = (flag(e).modifiers ?? []).filter(m => m.marked); return !tied.length || tied.some(m => marks.includes(m.markOf ? `${m.markOf}|${m.markedBy}` : m.markedBy)); };
-  const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e));
+  const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e) && fits(e));
   const carried = ending.map(e => ({ name: e.name, modifiers: (flag(e).modifiers ?? []).filter(m => /^(damage|ignore)\./.test(m.target ?? "")) })).filter(c => c.modifiers.length);
   // (Asked only what they would carry to the damage roll: they are not yet used up.)
   if ( keep ) return carried;

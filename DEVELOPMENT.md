@@ -1015,6 +1015,14 @@ rider effect `waitingHazard` attacks at the carrier's next turn start) and `bott
 the owner's defenses the damage must exceed (events carry `ownDefenses` and, for "hurt", `damage`). An owned hazard with an `area`
 is placed from the creature's token.
 
+Effect fields `mountKinds` (through what is ridden: a craft only of these kinds; `mountFor(actor, def)` in riding.mjs; Mounted Defense: `speederBike`)
+and `followerSpecies` (a follower granted the attack must be of this species). A player's character is never a mount. The modifier field
+`lentWithin` keeps a modifier off its owner and lends it to each ally within so many squares and in sight at the moment it counts
+(`lentNear(actor, target)` in cover.mjs; read for `checkedWorst`). An `eachRound` effect is flagged `issued` when a round's bonus is given and
+`struck` by any attack; a round issued and not struck ends it. `endSpentEffects(..., { ranged })` leaves a bonus for melee alone to a melee
+attack (and the other way round). The die that counts is the one after changes: a raised die (`minDie`) or a reroll that stands sets `natural`,
+and `offersAfter` re-offers what answers a natural 1, 19 or 20.
+
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask
 and settles once both are known, again when either card changes. A hold is put by `holdOn`, which tells triggers "holds"/"pins" to the holder and
 "heldBy" to the held (tags: the kind, and the weapon it was begun with); `updateCombat` tells "holdingTurnStart" (holder, each held) and

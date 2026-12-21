@@ -64,7 +64,8 @@
     ],
     "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
     "kinds": [
-      "speeder"
+      "speeder",
+      "speederBike"
     ]
   },
   "prototypeToken": {

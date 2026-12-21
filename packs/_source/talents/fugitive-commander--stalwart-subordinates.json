@@ -14,25 +14,17 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "applies": "allies",
-        "duration": "encounter",
-        "label": "Allies within 12 squares",
-        "within": 12,
-        "modifiers": [
-          {
-            "target": "checkedWorst",
-            "value": 1,
-            "condition": "",
-            "onlyFor": [
-              "will"
-            ]
-          }
-        ]
+        "target": "checkedWorst",
+        "value": 1,
+        "onlyFor": [
+          "will"
+        ],
+        "lentWithin": 12
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

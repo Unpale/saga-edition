@@ -24,7 +24,8 @@
         "label": "The akk dog bites back",
         "trigger": "attacked",
         "grants": "attack",
-        "grantTo": "follower"
+        "grantTo": "follower",
+        "followerSpecies": "Akk Dog"
       }
     ],
     "grantedSkills": [],

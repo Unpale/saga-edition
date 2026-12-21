@@ -300,17 +300,19 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   const worstFor = attack ? ((choices?.kinds ?? []).length ? { defense: versusDefense || item?.system?.attackDefense || "reflex", kinds: choices.kinds } : null) : choices?.versus;
   if ( (dice === "1d20") && worstFor?.defense && (game.user.targets.size === 1) ) {
     const them = [...game.user.targets][0].actor, m = them?.system.modifiers;
-    if ( (them !== actor) && ((((attack ? 0 : (m?.totals?.["checkedWorst"] ?? 0))) + rollModifiers((m?.reminders ?? []).filter(r => !attack || r.versusKinds?.length), ["checkedWorst"], "", { tags: [worstFor.defense], kinds: worstFor.kinds ?? [] }).bonus) > 0) ) {
+    const lent = attack ? [] : (await import("./cover.mjs")).lentNear(them, "checkedWorst").filter(x => ![...(x.onlyFor ?? [])].length || [...x.onlyFor].includes(worstFor.defense));
+    if ( (them !== actor) && ((((attack ? 0 : (m?.totals?.["checkedWorst"] ?? 0) + lent.length)) + rollModifiers((m?.reminders ?? []).filter(r => !attack || r.versusKinds?.length), ["checkedWorst"], "", { tags: [worstFor.defense], kinds: worstFor.kinds ?? [] }).bonus) > 0) ) {
       dice = "2d20kl"; chosen.push(game.i18n.format("SAGA.Check.rolledTwiceWorse", { name: [...game.user.targets][0].name })); }
   }
   let roll = await new foundry.dice.Roll(`${dice} + @mod`, { mod: finalMod }).evaluate();
   const kept = roll.dice[0]?.results?.find(r => r.active) ?? roll.dice[0]?.results?.[0];
-  const natural = kept?.result ?? 0;
-  // A low die that counts as a higher one (Exceptional Skill): the difference is shown as its own term.
+  let natural = kept?.result ?? 0;
+  // A low die that counts as a higher one (Exceptional Skill): the difference is shown as its own term, and the raised die is the one that counts.
   const lift = liftFor(choices?.floor, natural);
   if ( lift ) {
     roll = await raised(roll, lift);
     chosen.push(game.i18n.format("SAGA.Check.lifted", { source: choices.floor.source, natural, as: choices.floor.as }));
+    natural = choices.floor.as;
   }
   let verdict = null;
   // One target: the attack is set against its Reflex Defense, with whatever of the target's own counts
@@ -457,14 +459,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   const after = rollModifiers(reminders, targets, group, { ...context, triggers });
 
   // Talents with something to apply when this happens.
-  const offers = [];
-  for ( const owned of actor.items ) {
-    (owned.system.effects ?? []).forEach((effect, index) => {
-      if ( effect.on && triggers.includes(effect.on) && offeredOn((effect.rollTarget === "skill.@chosen") ? { ...effect, rollTarget: `skill.${owned.system.chosenSkill || "none"}` } : effect, targets, group) ) {
-        offers.push({ item: owned.id, index, label: effect.label ? `${owned.name}: ${effect.label}` : owned.name });
-      }
-    });
-  }
+  const offers = offersOn(actor, triggers, targets, group);
 
   const crit = triggers.includes("crit");
   const buttons = [];
@@ -482,8 +477,10 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
 
   // What lasts for one attack is used up by this one.
   // What lasts for a whole attack action is used up by its last attack; until then it only lends its damage.
-  const carried = attack ? [...await endSpentEffects(actor, "attack", context.marks ?? []),
+  const carried = attack ? [...await endSpentEffects(actor, "attack", context.marks ?? [], { ranged: attack.kind === "ranged" }),
     ...await endSpentEffects(actor, "attackAction", context.marks ?? [], { keep: choices?.lastOfAction === false })] : [];
+  // Something that lasts while its user goes on attacking (Combat Trance): this was an attack.
+  if ( attack && actor.isOwner ) for ( const e of actor.effects.filter(x => x.flags?.[ID]?.eachRound && !x.flags[ID].struck) ) await e.setFlag(ID, "struck", true);
   // What ends once its bonus is chosen: chosen now.
   const ticked = new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean));
   const usedUp = ticked.size ? actor.effects.filter(e => e.flags?.[ID]?.endsWhenChosen && (ticked.has(e.name) || ticked.has(e.flags[ID].from))).map(e => e.id) : [];
@@ -1160,12 +1157,33 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   } });
 }
 
+/** Talents with something to apply when a roll does this (a natural 19 or better, a critical hit). */
+function offersOn(actor, triggers, targets, group) {
+  const offers = [];
+  for ( const owned of actor.items ) {
+    (owned.system.effects ?? []).forEach((effect, index) => {
+      if ( effect.on && triggers.includes(effect.on) && offeredOn((effect.rollTarget === "skill.@chosen") ? { ...effect, rollTarget: `skill.${owned.system.chosenSkill || "none"}` } : effect, targets, group) ) {
+        offers.push({ item: owned.id, index, label: effect.label ? `${owned.name}: ${effect.label}` : owned.name });
+      }
+    });
+  }
+  return offers;
+}
+
+/** The die that counts has changed (a reroll that stands, a die taken for a 20): what answers the die is offered by the new one. */
+function offersAfter(actor, r, natural) {
+  const NATURAL = ["natural1", "natural19", "natural20"];
+  const kept = (r.offers ?? []).filter(o => !NATURAL.includes(actor.items.get(o.item)?.system.effects?.[o.index]?.on));
+  const now = [...((natural === 20) ? ["natural20"] : []), ...((natural === 1) ? ["natural1"] : []), ...((natural >= 19) ? ["natural19"] : [])];
+  return [...kept, ...offersOn(actor, now, r.targets ?? [], r.group ?? "")];
+}
+
 /** The die already rolled is taken for a 20: the total goes up by the difference, and an attack is a critical hit. */
 async function countsAsTwenty(message, actor, option) {
   const r = message.flags[ID].roll;
   if ( !message.canUserModify(game.user, "update") ) return;
   const was = r.natural ?? 0;
-  await message.update({ [`flags.${ID}.roll.natural`]: 20, [`flags.${ID}.roll.check.rerolled`]: option.source,
+  await message.update({ [`flags.${ID}.roll.natural`]: 20, [`flags.${ID}.roll.offers`]: offersAfter(actor, r, 20), [`flags.${ID}.roll.check.rerolled`]: option.source,
     ...((r.card?.attack && r.damageKinds?.length && !r.area) ? { [`flags.${ID}.roll.damageKinds`]: [...new Set([...r.damageKinds, "crit"])], [`flags.${ID}.roll.card.crit`]: true } : {}) });
   return applyToCard(message, actor, { bonus: 20 - was, line: game.i18n.format("SAGA.Check.asTwenty", { source: option.source, natural: was }) }, true);
 }
@@ -1195,9 +1213,9 @@ export async function rerollCheck(message, actor, index) {
     return;
   }
   let roll = await new foundry.dice.Roll("1d20 + @mod", { mod: check.mod + (option.bonus ?? 0) }).evaluate();
-  const natural = roll.dice[0]?.results?.[0]?.result ?? 0;
+  let natural = roll.dice[0]?.results?.[0]?.result ?? 0;
   const lift = liftFor(check.floor, natural);
-  if ( lift ) roll = await raised(roll, lift);
+  if ( lift ) { roll = await raised(roll, lift); natural = check.floor.as; }
   const numbers = { first: check.total, second: roll.total };
   let verdict;
   if ( option.keep === "second" ) verdict = game.i18n.format("SAGA.Check.result.second", numbers);
@@ -1209,6 +1227,9 @@ export async function rerollCheck(message, actor, index) {
   if ( message.canUserModify(game.user, "update") ) {
     await message.update({ rolls: [...message.rolls.map(x => x.toJSON()), roll.toJSON()],
       [`flags.${ID}.roll.total`]: standsNew ? roll.total : check.total, [`flags.${ID}.roll.natural`]: standsNew ? natural : was.natural, [`flags.${ID}.roll.rerollKeep`]: option.keep ?? "either",
+      // (The new die is the one that counts: what answers a natural 19 or 20 goes by it, and an attack's 20 is a critical hit.)
+      ...(standsNew ? { [`flags.${ID}.roll.offers`]: offersAfter(actor, was, natural),
+        ...((natural === 20) && was.card?.attack && was.damageKinds?.length && !was.area ? { [`flags.${ID}.roll.damageKinds`]: [...new Set([...was.damageKinds, "crit"])], [`flags.${ID}.roll.card.crit`]: true } : {}) } : {}),
       [`flags.${ID}.roll.card.mod`]: standsNew ? check.mod + (option.bonus ?? 0) : was.card?.mod,
       [`flags.${ID}.roll.history`]: [...(was.history ?? []), { tag: game.i18n.localize("SAGA.Card.rerolled"), line: `${option.label}: ${verdict}` }] });
     foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
