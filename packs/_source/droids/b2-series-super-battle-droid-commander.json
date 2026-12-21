@@ -50,7 +50,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 4 · Military · 6,000 credits</p><p>Languages: Basic, Binary, 2 Unassigned</p>"
+    "notes": "<p>CL 4 · Military · 6,000 credits</p><p>Languages: Basic, Binary, 2 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 14 here, 15 printed</li><li>Will: 12 here, 14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "B2-Series Super Battle Droid Commander",

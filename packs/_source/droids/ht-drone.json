@@ -59,7 +59,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Licensed · 2,000 credits</p><p>Languages: Basic (understand only), Binary, Rodese (understand only)</p><ul><li>Carries: Sensor Unit</li></ul>"
+    "notes": "<p>CL 1 · Licensed · 2,000 credits</p><p>Languages: Basic (understand only), Binary, Rodese (understand only)</p><ul><li>Carries: Sensor Unit</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 12 here, 11 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "HT Drone",

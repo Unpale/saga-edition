@@ -56,7 +56,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Licensed · 11,800 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 2 Unassigned</p><ul><li>Carries: Medpac Reservoir (As 5 Medpacs)</li></ul>"
+    "notes": "<p>CL 1 · Licensed · 11,800 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 2 Unassigned</p><ul><li>Carries: Medpac Reservoir (As 5 Medpacs)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 10 here, 12 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "IM-6 Medical Droid",

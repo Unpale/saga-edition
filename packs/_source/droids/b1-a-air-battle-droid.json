@@ -1502,7 +1502,7 @@
         "rejection": 0,
         "surgeryCost": 0,
         "rejected": false,
-        "quantity": 10,
+        "quantity": 1,
         "weight": 30,
         "cost": 300,
         "carry": "carried",

@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 11 · Illegal · 14,000 credits</p><p>Languages: Basic, Binary, 1 Unassigned</p><ul><li>Carries: Finger Blades</li></ul>"
+    "notes": "<p>CL 11 · Illegal · 14,000 credits</p><p>Languages: Basic, Binary, 1 Unassigned</p><ul><li>Carries: Finger Blades</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 27 here, 26 printed</li><li>Fortitude: 25 here, 27 printed</li><li>Damage threshold: 25 here, 27 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "A-Series Assassin Droid",

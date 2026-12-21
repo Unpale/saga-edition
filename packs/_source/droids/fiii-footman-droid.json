@@ -62,7 +62,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 9 · Military · 35,630 credits</p><p>Languages: Basic, Binary, 3 Unassigned; Translator Unit (DC 15)</p>"
+    "notes": "<p>CL 9 · Military · 35,630 credits</p><p>Languages: Basic, Binary, 3 Unassigned; Translator Unit (DC 15)</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 26 here, 25 printed</li><li>Damage threshold: 26 here, 25 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "FIII Footman Droid",

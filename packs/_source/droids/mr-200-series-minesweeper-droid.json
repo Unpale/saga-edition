@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Military · 15,000 credits</p><p>Languages: Basic (understand only), Binary</p><ul><li>System not in the compendium: Demolition Sensor (+5 to Search for Explosives)</li></ul>"
+    "notes": "<p>CL 1 · Military · 15,000 credits</p><p>Languages: Basic (understand only), Binary</p><ul><li>System not in the compendium: Demolition Sensor (+5 to Search for Explosives)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 30 here, 25 printed — the block leaves out Hardened Systems</li></ul>"
   },
   "prototypeToken": {
     "name": "MR-200-Series Minesweeper Droid",

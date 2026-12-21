@@ -65,7 +65,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Licensed · 11,080 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, Bocce, Huttese</p>"
+    "notes": "<p>CL 1 · Licensed · 11,080 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, Bocce, Huttese</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 15 here, 14 printed</li><li>Fortitude: 11 here, 12 printed</li><li>Damage threshold: 11 here, 12 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "MK-Series Maintenance Droid",

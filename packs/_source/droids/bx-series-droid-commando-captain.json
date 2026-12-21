@@ -56,7 +56,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 7 · Military · 18,800 credits</p><p>Languages: Basic, Binary, 3 Unassigned</p>"
+    "notes": "<p>CL 7 · Military · 18,800 credits</p><p>Languages: Basic, Binary, 3 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 20 here, 21 printed</li><li>Will: 18 here, 20 printed</li><li>Damage threshold: 18 here, 17 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "BX-Series Droid Commando Captain",

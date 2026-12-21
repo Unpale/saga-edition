@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 12 · Illegal, Rare</p><p>Languages: Basic, Binary, 1 Unassigned; Translator Unit (DC 5)</p>"
+    "notes": "<p>CL 12 · Illegal, Rare</p><p>Languages: Basic, Binary, 1 Unassigned; Translator Unit (DC 5)</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 24 here, 26 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "HK-50 Assassin Droid",

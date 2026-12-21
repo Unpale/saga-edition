@@ -53,7 +53,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 9 · Military · 25,705 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, Yuuzhan Vong; Translator Unit (DC 10)</p><ul><li>System not in the compendium: Repulsorlift Booster</li></ul>"
+    "notes": "<p>CL 9 · Military · 25,705 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, Yuuzhan Vong; Translator Unit (DC 10)</p><ul><li>System not in the compendium: Repulsorlift Booster</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 29 here, 27 printed</li><li>Damage threshold: 29 here, 27 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "YVH Battle Droid",

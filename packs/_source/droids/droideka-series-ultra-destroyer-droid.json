@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 5 · Military · 29,000 credits</p><p>Languages: Basic (understand only), Binary</p>"
+    "notes": "<p>CL 5 · Military · 29,000 credits</p><p>Languages: Basic (understand only), Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 30 here, 29 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Droideka-Series Ultra Destroyer Droid",

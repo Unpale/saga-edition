@@ -56,7 +56,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 3</p><p>Languages: Basic (understand only), Binary, 2 Unassigned (understand only)</p>"
+    "notes": "<p>CL 3</p><p>Languages: Basic (understand only), Binary, 2 Unassigned (understand only)</p><p><strong>Differences from the printed block</strong></p><ul><li>Will: 15 here, 14 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "LV-38 Longvision Spotter/Probe Droid",

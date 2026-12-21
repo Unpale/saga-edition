@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Licensed · 8,000 credits</p><p>Languages: Basic (understand only), Binary</p>"
+    "notes": "<p>CL 1 · Licensed · 8,000 credits</p><p>Languages: Basic (understand only), Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 13 here, 15 printed</li><li>Will: 9 here, 10 printed</li><li>Damage threshold: 27 here, 22 printed — the block leaves out Improved Damage Threshold</li></ul>"
   },
   "prototypeToken": {
     "name": "IW-37 Pincer Loader Droid",

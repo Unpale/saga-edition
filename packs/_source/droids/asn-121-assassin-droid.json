@@ -56,7 +56,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 9 · Military · 5,730 credits</p><p>Languages: Basic (understand only), Binary, 1 Unassigned</p>"
+    "notes": "<p>CL 9 · Military · 5,730 credits</p><p>Languages: Basic (understand only), Binary, 1 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 27 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "ASN-121 Assassin Droid",

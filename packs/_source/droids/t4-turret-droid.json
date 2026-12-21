@@ -44,7 +44,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 3 · Military · 26,940 credits</p><p>Languages: Basic (understand only), Binary</p><ul><li>Carries: Cutting Laser</li></ul>"
+    "notes": "<p>CL 3 · Military · 26,940 credits</p><p>Languages: Basic (understand only), Binary</p><ul><li>Carries: Cutting Laser</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 16 here, 11 printed — the block leaves out the size bonus</li></ul>"
   },
   "prototypeToken": {
     "name": "T4 Turret Droid",

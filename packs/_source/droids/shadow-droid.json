@@ -53,7 +53,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 9 · Military · 123,000 credits</p><p>Languages: Basic (understand only), Binary, 1 Unassigned</p><ul><li>System not in the compendium: Organic Brain</li><li>Carries: Laser Cannon</li><li>Carries: Ion Cannon</li><li>Carries: Concussion Missile (8)</li><li>Carries: Proton Torpedo (4)</li></ul>"
+    "notes": "<p>CL 9 · Military · 123,000 credits</p><p>Languages: Basic (understand only), Binary, 1 Unassigned</p><ul><li>System not in the compendium: Organic Brain</li><li>Carries: Laser Cannon</li><li>Carries: Ion Cannon</li><li>Carries: Concussion Missile (8)</li><li>Carries: Proton Torpedo (4)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 21 here, 23 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Shadow Droid",

@@ -59,7 +59,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Restricted · 13,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 1 Unassigned</p>"
+    "notes": "<p>CL 1 · Restricted · 13,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 1 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 10 here, 9 printed</li><li>Damage threshold: 10 here, 9 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "BL-39 Interrogator Droid",

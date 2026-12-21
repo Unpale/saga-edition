@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 2 · Military · 5,860 credits</p><p>Languages: Basic, Binary</p>"
+    "notes": "<p>CL 2 · Military · 5,860 credits</p><p>Languages: Basic, Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 14 here, 13 printed</li><li>Damage threshold: 14 here, 13 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "BCA-11/X Training Droid",

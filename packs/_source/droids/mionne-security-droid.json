@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 4</p><p>Languages: Basic, Binary</p>"
+    "notes": "<p>CL 4</p><p>Languages: Basic, Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 26 here, 21 printed — the block leaves out the size bonus</li></ul>"
   },
   "prototypeToken": {
     "name": "Mionne Security Droid",

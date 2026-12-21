@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 8 · Military · 31,900 credits</p><p>Languages: Basic (understand only), Binary</p>"
+    "notes": "<p>CL 8 · Military · 31,900 credits</p><p>Languages: Basic (understand only), Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 41 here, 31 printed — the block leaves out Hardened Systems</li></ul>"
   },
   "prototypeToken": {
     "name": "Purge Trooper",

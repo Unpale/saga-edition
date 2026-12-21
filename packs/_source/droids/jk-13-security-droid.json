@@ -50,7 +50,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 12 · Illegal · 50,000 credits</p><p>Languages: Binary, 1 Unassigned</p><ul><li>System not in the compendium: Organic Processor</li><li>Carries: Stun Tentacles (See Below)</li></ul>"
+    "notes": "<p>CL 12 · Illegal · 50,000 credits</p><p>Languages: Binary, 1 Unassigned</p><ul><li>System not in the compendium: Organic Processor</li><li>Carries: Stun Tentacles (See Below)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 27 here, 29 printed</li><li>Damage threshold: 42 here, 44 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "JK-13 Security Droid",

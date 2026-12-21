@@ -53,7 +53,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 2</p><p>Languages: Basic (understand only), Binary</p><ul><li>Carries: Circular Saw</li></ul>"
+    "notes": "<p>CL 2</p><p>Languages: Basic (understand only), Binary</p><ul><li>Carries: Circular Saw</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 14 here, 18 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "XK-V8 Excavation Droid",

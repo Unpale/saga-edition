@@ -50,7 +50,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 2 · Military · 900 credits</p><p>Languages: Basic, Binary</p>"
+    "notes": "<p>CL 2 · Military · 900 credits</p><p>Languages: Basic, Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Will: 9 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "OOM-Series Battle Droid",

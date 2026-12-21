@@ -53,7 +53,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Licensed · 3,500 credits</p><p>Languages: Basic (understand only), Binary, 1 Unassigned</p><ul><li>Carries: Heavy Plasma Jet</li><li>Carries: Blowtorch</li><li>Carries: Saw</li></ul>"
+    "notes": "<p>CL 1 · Licensed · 3,500 credits</p><p>Languages: Basic (understand only), Binary, 1 Unassigned</p><ul><li>Carries: Heavy Plasma Jet</li><li>Carries: Blowtorch</li><li>Carries: Saw</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 13 here, 10 printed</li><li>Damage threshold: 13 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "11-17-Series Mining Droid",

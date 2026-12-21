@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 0 · Licensed · 1,100 credits · May be played as a droid hero</p><p>Languages: Basic, Binary</p>"
+    "notes": "<p>CL 0 · Licensed · 1,100 credits · May be played as a droid hero</p><p>Languages: Basic, Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 11 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "FA-5 Valet Droid",

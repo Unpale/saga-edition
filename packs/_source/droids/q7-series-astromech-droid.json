@@ -53,7 +53,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 0 · Licensed · 6,500 credits · May be played as a droid hero</p><p>Languages: Basic (understand only), Binary, 2 Unassigned</p><ul><li>Carries: Electric Arc Welder</li></ul>"
+    "notes": "<p>CL 0 · Licensed · 6,500 credits · May be played as a droid hero</p><p>Languages: Basic (understand only), Binary, 2 Unassigned</p><ul><li>Carries: Electric Arc Welder</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 8 here, 7 printed</li><li>Damage threshold: 8 here, 7 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "Q7-Series Astromech Droid",

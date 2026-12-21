@@ -59,7 +59,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Military · 10,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 4 Unassigned</p>"
+    "notes": "<p>CL 1 · Military · 10,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 4 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 13 here, 12 printed</li><li>Fortitude: 10 here, 9 printed</li><li>Will: 15 here, 14 printed</li><li>Damage threshold: 10 here, 9 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "IT-0 Interrogator Droid",

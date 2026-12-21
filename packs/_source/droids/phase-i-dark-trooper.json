@@ -44,7 +44,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 2 · Military · 10,000 credits</p><p>Languages: Basic, Binary</p><ul><li>Carries: Blast Shield (Wrist-Mounted)</li></ul>"
+    "notes": "<p>CL 2 · Military · 10,000 credits</p><p>Languages: Basic, Binary</p><ul><li>Carries: Blast Shield (Wrist-Mounted)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 17 here, 12 printed — the block leaves out the size bonus</li></ul>"
   },
   "prototypeToken": {
     "name": "Phase I Dark Trooper",

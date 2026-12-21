@@ -59,7 +59,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 7 · Military · 13,000 credits</p><p>Languages: Basic, Binary</p>"
+    "notes": "<p>CL 7 · Military · 13,000 credits</p><p>Languages: Basic, Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 19 here, 22 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
   },
   "prototypeToken": {
     "name": "WSB-15 Sabotage Droid",

@@ -50,7 +50,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 0 · Military · 7,500 credits</p><p>Languages: Basic (understand only), Binary</p>"
+    "notes": "<p>CL 0 · Military · 7,500 credits</p><p>Languages: Basic (understand only), Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 7 here, 10 printed</li><li>Damage threshold: 7 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "R-4 Recon Droid",

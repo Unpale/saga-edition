@@ -47,7 +47,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 0 · Licensed · 2,500 credits · May be played as a droid hero</p><p>Languages: Basic, Binary</p>"
+    "notes": "<p>CL 0 · Licensed · 2,500 credits · May be played as a droid hero</p><p>Languages: Basic, Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 14 here, 10 printed</li><li>Will: 10 here, 9 printed</li><li>Damage threshold: 14 here, 10 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "8D8 Smelting Operator",

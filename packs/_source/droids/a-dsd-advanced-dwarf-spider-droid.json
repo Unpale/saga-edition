@@ -44,7 +44,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 6 · Military · 25,000 credits</p><p>Languages: Basic (understand only), Binary</p>"
+    "notes": "<p>CL 6 · Military · 25,000 credits</p><p>Languages: Basic (understand only), Binary</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 23 here, 31 printed</li><li>Damage threshold: 33 here, 46 printed</li></ul>"
   },
   "prototypeToken": {
     "name": "A-DSD Advanced Dwarf Spider Droid",
