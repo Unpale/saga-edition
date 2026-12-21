@@ -654,6 +654,8 @@ SAGA.featRules = new Map();
 SAGA.droidSystemCategories = ["locomotion", "processor", "appendage", "accessory", "quirk"];
 /** A droid runs this many hours before it must recharge. */
 SAGA.droidMaintenance = { hours: 100, recharge: 1 };
+/** The hour "the next morning" is, for the GM's time window. */
+SAGA.morningHour = 6;
 /** Optional rule, droid quirks: a droid brought to 0 hit points is attacked with this bonus against its Fortitude Defense. */
 SAGA.droidQuirkAttack = 10;
 

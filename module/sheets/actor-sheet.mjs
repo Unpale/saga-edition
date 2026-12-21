@@ -9,7 +9,7 @@ import { openDowntime, downtimeOn, stateNow } from "../downtime.mjs";
 import { rollCheck, rollWeaponAttack, rollWeaponDamage, weaponNumbers, promptCheck, unarmedStrike } from "../rolls.mjs";
 import { catchSecondWind } from "../damage.mjs";
 import { browseCompendium } from "../browse.mjs";
-import { onLevelsCompleted, onNewDay, useForcePoint } from "../forcepoints.mjs";
+import { onLevelsCompleted, useForcePoint } from "../forcepoints.mjs";
 import { takeAction, takeFreeAction, toggleSlot, turnContext } from "../turn.mjs";
 import { recover, tryToWake, restEightHours, rechargeShield, rechargeable } from "../recovery.mjs";
 import { carryAction } from "../turn.mjs";
@@ -232,7 +232,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const system = actor.system;
     const rows = await this.#prepareItems();
 
-    Object.assign(context, { actor, system, editable: this.isEditable });
+    Object.assign(context, { actor, system, editable: this.isEditable, isGM: game.user.isGM });
     context.destiny = destinyContext(actor);
     context.unleashed = unleashedContext(actor);
     context.followers = followersContext(actor, weaponNumbers);
@@ -1332,13 +1332,11 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** A new encounter or a new day: everything limited to that span is ready again. */
   static async #resetUses(event, target) {
     const day = target.dataset.limit === "day";
-    // A new encounter allows another second wind; a new day brings them all back.
-    await this.actor.update(day
-      ? { "system.secondWind.used": 0, "system.secondWind.spent": false }
-      : { "system.secondWind.spent": false });
-    if ( day ) await onNewDay(this.actor);
-    await endSpan(this.actor, day ? "day" : "encounter");
-    return refreshUses(this.actor, day ? "day" : "encounter");
+    if ( day ) return (await import("../time.mjs")).newDayFor(this.actor);
+    // A new encounter allows another second wind.
+    await this.actor.update({ "system.secondWind.spent": false });
+    await endSpan(this.actor, "encounter");
+    return refreshUses(this.actor, "encounter");
   }
 
   static #spendDestinyPoint() {

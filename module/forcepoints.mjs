@@ -77,29 +77,8 @@ export function registerForcePoints() {
       onChange: value => { SAGA.options[key] = !!value; for ( const actor of (game.actors ?? []) ) { actor.reset(); actor.sheet?.rendered && actor.sheet.render(); } } });
     SAGA.options[key] = !!game.settings.get(ID, key);
   }
-  Hooks.on("updateWorldTime", onWorldTime);
 }
 
-/**
- * The world's clock passed into a new day: under the daily rule every character's Force Points come
- * back by themselves. One GM does it for everyone, and says so.
- */
-async function onWorldTime(time, delta) {
-  if ( !SAGA.options?.dailyForcePoints || !game.users.activeGM?.isSelf ) return;
-  const day = seconds => Math.floor(seconds / 86400);
-  if ( day(time) === day(time - delta) ) return;
-  const names = [];
-  for ( const actor of game.actors ) {
-    const fp = actor.system.forcePoints;
-    if ( (actor.type !== "character") || (fp?.max == null) || (fp.value === fp.max) ) continue;
-    await actor.update({ "system.forcePoints.value": fp.max });
-    names.push(`${actor.name} (${fp.max})`);
-  }
-  if ( !names.length ) return;
-  const text = game.i18n.format("SAGA.Force.newDay", { names: names.join(", ") });
-  ui.notifications.info(text);
-  return foundry.documents.ChatMessage.implementation.create({ content: `<p>${foundry.utils.escapeHTML(text)}</p>` });
-}
 
 const say = (actor, text) => foundry.documents.ChatMessage.implementation.create({
   speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
@@ -217,12 +196,14 @@ export async function onLevelsCompleted(actor, before, after) {
 }
 
 /** A new day under the daily rule: the day's Force Points, with nothing carried over. */
-export async function onNewDay(actor) {
-  if ( !SAGA.options?.dailyForcePoints || (actor.system.forcePoints?.max == null) ) return;
+export async function onNewDay(actor, { quiet = false } = {}) {
+  if ( !SAGA.options?.dailyForcePoints || (actor.system.forcePoints?.max == null) ) return "";
   await actor.update({ "system.forcePoints.value": actor.system.forcePoints.max });
   const text = game.i18n.format("SAGA.Force.newDay", { names: `${actor.name} (${actor.system.forcePoints.max})` });
+  if ( quiet ) return text;
   ui.notifications.info(text);
-  return say(actor, text);
+  await say(actor, text);
+  return text;
 }
 
 /**

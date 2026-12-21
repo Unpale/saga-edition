@@ -3937,6 +3937,23 @@
       "dropAsk": "Give up building {item}? What was bought or scavenged for it is lost.",
       "why": "Materials for {item}"
     },
+    "Time": {
+      "title": "Time passes",
+      "clock": "Day {day}, {time}",
+      "who": "Who rests",
+      "nobody": "No player characters in the world.",
+      "persistent": "Persistent conditions",
+      "clears": "cleared by the rest (from injuries)",
+      "morning": "Next morning",
+      "day": "24 hours later",
+      "inCombat": "End the fight before moving time on.",
+      "toMorning": "The next morning: {clock}.",
+      "dayLater": "A day later: {clock}.",
+      "line": "{name} rested: {hp} hit points regained, condition back to normal.",
+      "lineOne": "{name} rested: 1 hit point regained, condition back to normal.",
+      "lineNone": "{name} rested: condition back to normal, no hit points regained.",
+      "lineBlocked": "{name} rested, but a persistent condition stops any recovery."
+    },
     "Downtime": {
       "title": "Calendar",
       "open": "Open the calendar",

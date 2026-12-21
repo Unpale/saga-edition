@@ -3486,3 +3486,6 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 /* What keeps a condition persistent, named beside the tick box: each with its own way to end it. */
 .saga .saga-cause { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 6px; border: 1px solid var(--saga-alert); border-radius: 3px; color: var(--saga-alert); font-size: 0.85em; }
 .saga .saga-cause button { background: none; border: none; padding: 0 2px; width: auto; min-height: 0; line-height: 1; color: inherit; cursor: pointer; }
+
+/* The GM's time window: the world's clock as a read-out. */
+.saga .saga-roll-dialog .saga-readout { font-family: var(--saga-display); color: var(--saga-cyan); font-size: 16px; letter-spacing: 0.06em; margin: 0 0 6px; }

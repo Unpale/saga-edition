@@ -1,7 +1,7 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="talents">
   <div class="suite-bar">
-    <button type="button" class="regain" data-action="resetUses" data-limit="day"><i class="fa-solid fa-sun" inert></i> {{localize "SAGA.Limit.newDay"}}</button>
-    <button type="button" class="regain" data-action="rest" data-tooltip="{{localize 'SAGA.Recovery.restTip'}}"><i class="fa-solid fa-bed" inert></i> {{localize "SAGA.Recovery.restTitle"}}</button>
+    {{#if isGM}}<button type="button" class="regain" data-action="resetUses" data-limit="day"><i class="fa-solid fa-sun" inert></i> {{localize "SAGA.Limit.newDay"}}</button>
+    <button type="button" class="regain" data-action="rest" data-tooltip="{{localize 'SAGA.Recovery.restTip'}}"><i class="fa-solid fa-bed" inert></i> {{localize "SAGA.Recovery.restTitle"}}</button>{{/if}}
     <p class="hint">{{localize "SAGA.Limit.hint"}}</p>
   </div>
   {{#if pendingChoices}}<p class="armor-note warn">{{localize "SAGA.Talent.pending"}} {{pendingChoices}}</p>{{/if}}

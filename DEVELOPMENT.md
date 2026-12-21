@@ -787,10 +787,14 @@ Checked live afterwards (2026-12-21), with what that turned up:
 - A reroll from an effect with `endsWhenChosen` ends the effect when used (Triangulate's allies, `within: 99`).
 - `redirects` takes "any".
 
-Nothing waits on the world clock for spans nobody tracks. The new-day button (`endSpan` "day") ends effects counted in hours,
-clears retries blocked for a day and a Force regimen's day; droid running hours are a note on the droid tab with its Endurance
-check; Gen'Dai regrowth is said in chat. What still runs on world time: the unconscious creature's minute (it passes in a fight)
-and the optional daily Force Points (also given by the new-day button).
+Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button among the token tools (GM only).
+"Next morning" (to `SAGA.morningHour`) and "24 hours later" advance the world's clock, then give each chosen character (those
+a player owns, and their followers) a night's rest (`restFor`) and a new day (`newDayFor`), with one card for all. Players
+have no button that moves time or rests: several of them resting one after the other would each push the clock on. On a
+sheet the GM still has New day and Rest 8 hours for one character. A new day (`endSpan` "day") ends effects counted in hours,
+clears retries blocked for a day and a Force regimen's day, and gives the optional daily Force Points. Droid running hours are a
+note on the droid tab with its Endurance check; Gen'Dai regrowth is said in chat. Still on world time: the unconscious
+creature's minute (it passes in a fight).
 
 ### Templates
 
