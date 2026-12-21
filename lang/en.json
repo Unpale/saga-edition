@@ -1091,14 +1091,12 @@
       "systemsCost": "Systems cost",
       "costUncounted": "Priced in words, not counted",
       "recharge": "Recharged",
-      "rechargeTip": "The droid has shut down and recharged: its running hours start again from now",
+      "rechargeTip": "The droid has shut down and recharged: what going without a recharge did to it is over",
       "fitTitle": "Fit or replace a system",
       "fitPick": "Roll",
       "noneTrained": "No character you control is trained in {skill}.",
-      "recharged": "{name} has recharged for {hours} hour: its running hours start again.",
-      "running": "Running for {hours} of {limit} hours since its last recharge.",
-      "overdue": "Running for {hours} hours since its last recharge: overdue. It must shut down and recharge, or make Endurance checks.",
-      "overdueNotice": "Past {limit} hours without a recharge: {names}. Each must shut down and recharge for {hours} hour, or make Endurance checks.",
+      "recharged": "{name} has shut down and recharged for {hours} hour.",
+      "maintenanceNote": "A droid recharges for {hours} hour after every {limit} hours of running. Past that it makes an Endurance check each hour, DC 10 + the hours over.",
       "quirkGained": "{name}: {total} against Fortitude Defense {fortitude}. It will have a quirk when it is repaired.",
       "quirkAvoided": "{name}: {total} against Fortitude Defense {fortitude}. No quirk.",
       "chooseSystem": "{name}: built with",
@@ -6437,8 +6435,7 @@
         }
       },
       "becomeSpirit": "{name} becomes a Force spirit",
-      "regrows": "{name}’s lost limb grows back in {n} minutes.",
-      "regrown": "{name}’s lost limb has grown back."
+      "regrows": "{name}’s lost limb grows back in {n} minutes: take the maiming off then."
     },
     "Gravity": {
       "title": "Gravity",

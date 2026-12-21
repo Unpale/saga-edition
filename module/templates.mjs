@@ -236,28 +236,14 @@ async function revert(item) {
 export async function maim(actor) {
   const tpl = (await templatesFor(actor, "maim"))[0];
   const made = tpl ? await applyTemplate(actor, tpl) : null;
-  // A creature that grows lost limbs back: the maiming goes after so many minutes of the world's time.
+  // A creature that grows lost limbs back: how long it takes is rolled and said; the maiming is taken off by hand then.
   if ( made && actor.system.rules?.has?.("regrowsLimbs") ) {
     const roll = await new foundry.dice.Roll(SAGA.regrowTime ?? "1d10").evaluate();
-    await actor.setFlag("saga-edition", "regrowAt", game.time.worldTime + (roll.total * 60));
     await roll.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), flavor: foundry.utils.escapeHTML(T("regrows", { name: actor.name, n: roll.total })) });
   }
   return made;
 }
 
-/** Time passes: limbs that were to grow back have. */
-async function regrowLimbs() {
-  if ( !game.users.activeGM?.isSelf ) return;
-  const now = game.time.worldTime, all = [...game.actors, ...game.scenes.contents.flatMap(s => s.tokens.filter(t => !t.actorLink && t.actor).map(t => t.actor))];
-  for ( const actor of all ) {
-    const at = actor.getFlag?.("saga-edition", "regrowAt");
-    if ( !at || (at > now) ) continue;
-    const gone = actor.items.filter(i => (i.type === "trait") && (i.system.template?.kind === "maim")).map(i => i.id);
-    await actor.unsetFlag("saga-edition", "regrowAt");
-    if ( gone.length ) await actor.deleteEmbeddedDocuments("Item", gone);
-    await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(T("regrown", { name: actor.name }))}</p>` });
-  }
-}
 
 /** Pick a template of a kind for an actor, and apply it. */
 export async function chooseTemplate(actor, kind = "") {
@@ -285,7 +271,6 @@ export async function mergeTokens(tokens, kind) {
 }
 
 export function registerTemplates() {
-  Hooks.on("updateWorldTime", () => regrowLimbs());
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const uuid = message.flags?.[ID]?.forceSpirit;
     if ( !uuid || !game.user.isGM || html.querySelector("[data-saga-force-spirit]") ) return;

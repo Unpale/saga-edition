@@ -292,13 +292,11 @@ export async function fitDroidSystem(actor, category, skill) {
   return rollUse(who, skill, findUse(SAGA.droidUses[skill], who), { prompt: promptCheck, call: { id: null, dc: step.dc, hidden: false }, on: actor });
 }
 
-/** A droid past its running hours that keeps going: its Endurance check for this hour. Failing leaves a mark that a recharge takes off. */
+/** A droid past its running hours that keeps going: its Endurance check for this hour (the GM says the DC). Failing leaves a mark that a recharge takes off. */
 export async function maintenanceCheck(actor) {
-  const r = runningHours(actor.system.droid.runSince, game.time.worldTime);
-  if ( !r?.overdue ) return;
   const { rollUse, findUse } = await import("./skilluse.mjs");
   const { promptCheck } = await import("./rolls.mjs");
-  return rollUse(actor, "endurance", findUse(SAGA.droidUses.maintenance, actor), { prompt: promptCheck, call: { id: null, dc: 10 + (r.hours - SAGA.droidMaintenance.hours), hidden: false }, on: actor });
+  return rollUse(actor, "endurance", findUse(SAGA.droidUses.maintenance, actor), { prompt: promptCheck, call: { id: null, dc: null, hidden: false }, on: actor });
 }
 
 /** The droid has recharged: its running hours start again, and what going without a recharge did to it is over. */
@@ -310,7 +308,6 @@ export async function rechargeDroid(actor) {
     await actor.deleteEmbeddedDocuments("ActiveEffect", worn);
     if ( actor.system.conditionPersistent ) await actor.update({ "system.conditionPersistent": false });
   }
-  await actor.update({ "system.droid.runSince": game.time.worldTime });
   return say(actor, D("recharged", { name: actor.name, hours: SAGA.droidMaintenance.recharge }));
 }
 
@@ -330,10 +327,7 @@ export function droidContext(actor) {
       const c = droidCost((actor.itemTypes.droidSystem ?? []).map(item => ({ name: item.name, ...item.system })), s.size);
       return { total: c.total.toLocaleString(), uncounted: c.uncounted.join(", ") };
     })(),
-    running: (() => {
-      const r = runningHours(s.droid.runSince, game.time.worldTime);
-      return r ? { ...r, dc: 10 + Math.max(0, r.hours - SAGA.droidMaintenance.hours), text: D(r.overdue ? "overdue" : "running", { hours: r.hours, limit: SAGA.droidMaintenance.hours }) } : null;
-    })(),
+    running: { text: D("maintenanceNote", { limit: SAGA.droidMaintenance.hours, hours: SAGA.droidMaintenance.recharge }) },
     abilities: Object.entries(s.droidAbilities ?? {}).filter(([, v]) => v).map(([key, v]) => `${v > 0 ? "+" : ""}${v} ${game.i18n.localize(`SAGA.AbilityAbbr.${key}`)}`).join(", "),
     install: SAGA.droidSystemCategories.map(category => ({ category, text: D(`install.${category}`) }))
   };
@@ -395,16 +389,6 @@ export function registerDroid() {
   // A droid brought into the world ready-made (a stock model from the compendium) gets its weapons too.
   Hooks.on("createActor", (actor, options, userId) => { if ( mine(userId) && isDroid(actor) && !actor.pack ) queueSync(actor); });
   Hooks.on("updateItem", (item, changed, options, userId) => { if ( mine(userId) && about(item) && (changed.system?.builtInWeapons !== undefined) ) queueSync(item.parent); });
-  // Running hours: when the clock takes a droid past its limit, the GM is told once.
-  Hooks.on("updateWorldTime", (now, delta) => {
-    for ( const actor of game.actors ) if ( isDroid(actor) && (actor.system.droid.runSince !== null) && actor.sheet?.rendered ) actor.sheet.render();
-    if ( !game.user.isGM || !(delta > 0) || (game.users.activeGM !== game.user) ) return;
-    const late = game.actors.filter(a => isDroid(a) && (a.system.droid.runSince !== null)
-      && runningHours(a.system.droid.runSince, now)?.overdue && !runningHours(a.system.droid.runSince, now - delta)?.overdue);
-    if ( !late.length ) return;
-    foundry.documents.ChatMessage.implementation.create({ whisper: foundry.documents.ChatMessage.implementation.getWhisperRecipients("GM"),
-      content: `<p>${escape(D("overdueNotice", { names: late.map(a => a.name).join(", "), limit: SAGA.droidMaintenance.hours, hours: SAGA.droidMaintenance.recharge }))}</p>` });
-  });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const offer = message.flags?.[ID]?.sacrifice;
     if ( !offer ) return;

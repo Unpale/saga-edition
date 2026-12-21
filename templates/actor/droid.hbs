@@ -12,7 +12,7 @@
       <button type="button" class="add" data-action="toggleShutDown" data-tooltip="{{localize 'SAGA.Droid.shutDownTip'}}"><i class="fa-solid fa-power-off" inert></i> {{localize (ifThen droid.shutDown "SAGA.Droid.startUp" "SAGA.Droid.shutDown")}}</button>
     </span>
   </div>
-  {{#if droid.running}}<p class="hint droid-traits{{#if droid.running.overdue}} overdue{{/if}}">{{droid.running.text}}{{#if droid.running.overdue}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}} {{droid.running.dc}}</button>{{/if}}</p>{{/if}}
+  <p class="hint droid-traits">{{droid.running.text}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button></p>
   <p class="hint droid-traits">{{localize (ifThen droid.heuristic "SAGA.Droid.heuristic" "SAGA.Droid.notHeuristic")}} {{localize (ifThen droid.inhibited "SAGA.Droid.inhibited" "SAGA.Droid.notInhibited")}} {{localize "SAGA.Droid.nonliving"}}</p>
   {{#each droidSystems}}
   <div class="block-head">

@@ -1010,6 +1010,8 @@ export async function endSpan(actor, span = "encounter") {
   if ( gone.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", gone);
   await (await import("./features.mjs")).clearLent(actor);
   const changes = {};
+  // (A Force regimen may be done again, for its benefit or after failing it.)
+  if ( day ) for ( const key of ["regimenAt", "regimenName", "regimenFailed"] ) if ( actor.flags?.[ID]?.[key] !== undefined ) changes[`flags.${ID}.${key}`] = new foundry.data.operators.ForcedDeletion();
   for ( const [key, tries] of Object.entries(actor.flags?.[ID]?.failed ?? {}) ) {
     for ( const [who, was] of Object.entries(tries ?? {}) ) {
       if ( (was?.wait === "never") || (!day && (was?.wait === "day")) ) continue;

@@ -750,8 +750,7 @@ The second round (test `tools/tests/wlt.mjs`):
   hand and suit worn by name for the modifier fields `holding` and `wearing`. Targets `bonus.more` (a type received higher, in
   `stack` and `rollModifiers`), `bonus.gives` (a type its effects give higher, in `effectData`), `nonProficient.less`,
   `armorCheck.step` (armor.mjs `lighter`), `threshold.killTimes` (`resolveDamage` `killTimes`). Rules `repairedOnly` (a droid to
-  `kindOf`, no natural healing unless `forceRepair`), `ionAsCybernetic`, `regrowsLimbs` (templates.mjs `maim` sets `regrowAt`;
-  the world clock ends the maiming). Species: variants with `size`/`speed`, `featChoices` (asked when dropped), `givesGear`,
+  `kindOf`, no natural healing unless `forceRepair`), `ionAsCybernetic`, `regrowsLimbs` (templates.mjs `maim` rolls and says how long it takes; the maiming is taken off by hand). Species: variants with `size`/`speed`, `featChoices` (asked when dropped), `givesGear`,
   `familiarWeapons` "@chosen", `conditionalFeats.bab`.
 - **Triggers.** `conditionStep` (down the track by anything but damage: `preUpdateActor` without `sagaDamage`; `undoesSteps`,
   `raisesDarkSide`), `negated` (hook `saga.negated`: a ward of none, or a gift that negates a hit). Circumstance `damagedByMe`
@@ -787,6 +786,11 @@ Checked live afterwards (2026-12-21), with what that turned up:
   action. A granted attack with `grantAimed` takes no actions to aim.
 - A reroll from an effect with `endsWhenChosen` ends the effect when used (Triangulate's allies, `within: 99`).
 - `redirects` takes "any".
+
+Nothing waits on the world clock for spans nobody tracks. The new-day button (`endSpan` "day") ends effects counted in hours,
+clears retries blocked for a day and a Force regimen's day; droid running hours are a note on the droid tab with its Endurance
+check; Gen'Dai regrowth is said in chat. What still runs on world time: the unconscious creature's minute (it passes in a fight)
+and the optional daily Force Points (also given by the new-day button).
 
 ### Templates
 
