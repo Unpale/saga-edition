@@ -883,7 +883,9 @@
                 "when": [],
                 "action": "",
                 "formula": "",
-                "unless": [],
+                "unless": [
+                  "vehicleWeapon"
+                ],
                 "ability": "str",
                 "abilityBelow": 13
               }

@@ -280,8 +280,49 @@
         "startingFeats": [],
         "talentTrees": [],
         "startingCredits": "",
-        "description": "<p>A prestige class. Only its attack and defense numbers are set here.</p>",
-        "bonusFeatList": []
+        "description": "<p>A hardy front-line fighter with the largest hit die, damage reduction that grows with level, and the ability to put off the effect of one attack.</p>",
+        "bonusFeatList": [],
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [
+          {
+            "label": "Delay Damage",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "The next damage taken is put off until the end of the next turn.",
+            "modifiers": [],
+            "action": "reaction",
+            "uses": "1",
+            "delaysDamage": true
+          }
+        ],
+        "features": [
+          {
+            "level": 1,
+            "name": "Delay Damage",
+            "text": "Once per encounter, as a reaction, you can delay a single attack, ability or effect used against you. Its damage or effect does not take hold until the end of your next turn."
+          },
+          {
+            "level": 2,
+            "name": "Damage Reduction",
+            "text": "You gain damage reduction 1, reducing the damage you take from any attack by 1. It improves by 1 at every even-numbered level after 2nd (DR 2 at 4th level, up to DR 5 at 10th)."
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -309,8 +350,57 @@
         "startingFeats": [],
         "talentTrees": [],
         "startingCredits": "",
-        "description": "<p>A prestige class. Only its attack and defense numbers are set here.</p>",
-        "bonusFeatList": []
+        "description": "<p>A mobile melee combatant with a full attack progression who can ignore awkward terrain or reroll Jump and Acrobatics checks several times per encounter.</p>",
+        "bonusFeatList": [],
+        "modifiers": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "round",
+            "action": "free",
+            "uses": "floor(@classLevel / 2)",
+            "usesKey": "movement",
+            "fromLevel": 2,
+            "label": "Master of Movement: over difficult ground",
+            "rules": [
+              "surefooted"
+            ],
+            "text": "One move this turn is not slowed by difficult terrain or low objects."
+          },
+          {
+            "applies": "self",
+            "duration": "round",
+            "action": "free",
+            "uses": "floor(@classLevel / 2)",
+            "usesKey": "movement",
+            "fromLevel": 2,
+            "label": "Master of Movement: a better Jump or Acrobatics check",
+            "endsOn": "check",
+            "modifiers": [
+              {
+                "target": "skill.jump",
+                "value": 0,
+                "condition": "",
+                "kind": "reroll",
+                "keep": "better"
+              },
+              {
+                "target": "skill.acrobatics",
+                "value": 0,
+                "condition": "",
+                "kind": "reroll",
+                "keep": "better"
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "level": 2,
+            "name": "Master of Movement",
+            "text": "A number of times per encounter equal to one-half your class level (1 at 2nd level, up to 5 at 10th), you can either ignore the movement penalty for difficult terrain or low objects on a single move action, or reroll a single Jump or Acrobatics check and keep the better result."
+          }
+        ]
       },
       "effects": [],
       "folder": null,

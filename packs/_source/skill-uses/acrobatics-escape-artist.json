@@ -47,7 +47,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Raise the Escape Bonds DC by 10 to escape faster: a grapple takes a move action, a net or 1 square of tight space takes a standard action, and ropes, binder cuffs or manacles take 5 rounds.</p>",
-    "common": false,
+    "common": true,
     "dcFrom": "grapple",
     "effects": [
       {
@@ -69,6 +69,9 @@
         "freesGrapple": true
       }
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "grappling"
+    ]
   }
 }

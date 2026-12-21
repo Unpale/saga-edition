@@ -66,6 +66,9 @@
     "guards": true,
     "answers": [
       "ranged"
+    ],
+    "shownWhen": [
+      "holdingLightsaber"
     ]
   }
 }

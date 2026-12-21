@@ -107,6 +107,9 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "shownWhen": [
+      "mounted"
     ]
   }
 }

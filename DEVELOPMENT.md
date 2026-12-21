@@ -801,6 +801,14 @@ done, `calendarCatchUp`), the calendar's next day moves the clock to the next mo
 calendar is lined up with the clock (`alignTo`). A hyperspace jump's card (rolled days × hyperdrive) gives the GM a countdown to
 arrival and a button to move the clock there. Going back only rewinds the clock: what was done stays done.
 
+The sheet's combat block (`shortcutsFor` in skilluse.mjs) lists uses with `shortcut` "combat" that the character is given
+(`grantedKeys`) or that are `common` (trained, where `trained`), while their `shownWhen` holds (`shownNow`): the actor's
+`states`, plus "mounted" and "aboard"; "!" before one means while it does not.
+
+Copies of items on the ready-made NPCs, creatures, droids, vehicles and followers are matched to the compendium items by type
+and name (talents also by tree) and brought up to date in their rule fields and description only; what is each actor's own
+stays. Weapons are left alone: a creature's Bite or Tail is its own. The script was run on 2026-12-21 (431 copies on 347 sheets).
+
 Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button among the token tools (GM only).
 "Next morning" (to `SAGA.morningHour`) and "24 hours later" advance the world's clock, then give each chosen character (those
 a player owns, and their followers) a night's rest (`restFor`) and a new day (`newDayFor`), with one card for all. Players

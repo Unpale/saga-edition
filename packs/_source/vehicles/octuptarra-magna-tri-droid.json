@@ -71,7 +71,7 @@
       "type": "vehicleSystem",
       "img": "icons/svg/item-bag.svg",
       "system": {
-        "description": "",
+        "description": "<p>A chain-fed launcher that fires high-explosive projectiles over long distances at vehicles and other large targets.</p>",
         "stock": true,
         "category": "weapon",
         "station": "7c20179f",
@@ -90,7 +90,13 @@
         "ammoLeft": 48,
         "emplacementPoints": 0,
         "costBase": 0,
-        "costBySize": false
+        "costBySize": false,
+        "modifiers": [],
+        "effects": [],
+        "activatable": false,
+        "limit": "",
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,

@@ -78,6 +78,9 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "shownWhen": [
+      "aboard"
     ]
   }
 }

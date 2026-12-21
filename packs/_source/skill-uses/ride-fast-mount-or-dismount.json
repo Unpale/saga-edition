@@ -28,6 +28,9 @@
     "tiers": [],
     "description": "<p>Mount or dismount as a swift action instead of a move action. You can only attempt it if you could still mount or dismount as a move action this round should the check fail. The armor check penalty applies to this check.</p>",
     "common": true,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "mounted"
+    ]
   }
 }

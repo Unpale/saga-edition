@@ -802,7 +802,12 @@
           "damage": "",
           "times": 1,
           "atTurn": true
-        }
+        },
+        "effects": [],
+        "activatable": false,
+        "limit": "",
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,

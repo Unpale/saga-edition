@@ -1471,6 +1471,9 @@ export class SkillUseData extends BaseItemData {
         rules: new f.SetField(new f.StringField({ choices: SAGA.rules })), trained: new f.BooleanField() })),
       // A common use: listed before the others until a character's own rolls say otherwise.
       common: new f.BooleanField({ label: "SAGA.SkillUse.common" }),
+      // On the sheet's combat block only while these hold: the character's states (prone, grappling, holdingLightsaber,
+      // handFree, holds:<weapon>...), "mounted" (riding) or "aboard" (in a vehicle); "!" before one: while it does not.
+      shownWhen: new f.SetField(new f.StringField(), { label: "SAGA.SkillUse.shownWhen" }),
       ...super.defineSchema()
     };
   }

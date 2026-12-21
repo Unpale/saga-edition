@@ -28,6 +28,9 @@
     "tiers": [],
     "description": "<p>Keep control of a mount while in combat. No roll is needed for riding animals specifically trained for battle.</p>",
     "common": true,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "mounted"
+    ]
   }
 }

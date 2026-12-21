@@ -1205,7 +1205,9 @@
           }
         ],
         "grantedSkills": [],
-        "rules": [],
+        "rules": [
+          "starshipRaider"
+        ],
         "description": "<p>+1 on attack rolls made aboard a starship, with starship or personal weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,

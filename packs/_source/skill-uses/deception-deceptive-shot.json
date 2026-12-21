@@ -65,6 +65,9 @@
         "flatFooted": true,
         "blocksUse": false
       }
+    ],
+    "shownWhen": [
+      "holdingRanged"
     ]
   }
 }

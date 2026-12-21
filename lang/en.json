@@ -5635,7 +5635,8 @@
       "wipesQuirks": "Takes away the droid's software quirks",
       "ruleOff": "{name} is an optional rule the GM has not switched on.",
       "takesUnit": "Unit",
-      "takesNone": "None (an action, or the GM says)"
+      "takesNone": "None (an action, or the GM says)",
+      "shownWhen": "On the combat block only while"
     },
     "Load": {
       "state": {

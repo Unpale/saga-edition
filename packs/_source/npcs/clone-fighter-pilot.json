@@ -753,7 +753,8 @@
             "action": "",
             "confirm": true,
             "state": [],
-            "dice": 0
+            "dice": 0,
+            "shots": 2
           },
           {
             "kind": "",
@@ -798,7 +799,9 @@
             "confirm": false,
             "state": [],
             "dice": 0,
-            "unless": [],
+            "unless": [
+              "vehicleWeapon"
+            ],
             "rider": true,
             "within": 0,
             "extraDamage": "",
@@ -1025,31 +1028,12 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "type": "",
-            "condition": "area attack on your moving vehicle: half damage if it hits, none if it misses",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
-        "rules": [],
-        "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "rules": [
+          "vehicularEvasion"
+        ],
+        "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

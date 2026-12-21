@@ -28,6 +28,9 @@
     "tiers": [],
     "description": "<p>Right after you successfully disarm an opponent, snatch the disarmed object out of the air. You need at least one free hand.</p>",
     "common": false,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "handFree"
+    ]
   }
 }

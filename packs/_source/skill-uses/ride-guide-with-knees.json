@@ -28,6 +28,9 @@
     "tiers": [],
     "description": "<p>Guide your mount with your knees so that both hands are free for combat or another action. The check is made at the start of your turn and takes no action.</p>",
     "common": true,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "mounted"
+    ]
   }
 }

@@ -261,7 +261,7 @@
       "type": "vehicleSystem",
       "img": "icons/svg/item-bag.svg",
       "system": {
-        "description": "",
+        "description": "<p>Ammunition for an ion bomb rack. Usable only in an atmosphere, dropped on a square directly beneath the vehicle, with -5 on the attack roll. Deals ion damage to everything within 10 squares of the impact.</p>",
         "stock": true,
         "category": "weapon",
         "station": "48f91bf9",
@@ -281,7 +281,13 @@
         "ammoLeft": 3,
         "emplacementPoints": 0,
         "costBase": 500,
-        "costBySize": false
+        "costBySize": false,
+        "modifiers": [],
+        "effects": [],
+        "activatable": false,
+        "limit": "",
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,

@@ -175,13 +175,19 @@
       "type": "vehicleSystem",
       "img": "icons/svg/item-bag.svg",
       "system": {
-        "description": "",
+        "description": "<p>Lets the ship travel through hyperspace as a Class 1 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller.</p>",
         "stock": true,
         "category": "hyperdrive",
         "hyperdriveClass": 1,
         "emplacementPoints": 3,
         "costBase": 3000,
-        "costBySize": true
+        "costBySize": true,
+        "modifiers": [],
+        "effects": [],
+        "activatable": false,
+        "limit": "",
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,

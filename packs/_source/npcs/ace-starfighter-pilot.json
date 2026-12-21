@@ -334,9 +334,9 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "Colossal or smaller vehicle: +2 dodge to its Reflex Defense; missiles and torpedoes missing by 5 or more self-destruct",
+            "target": "vehicleReflex",
+            "value": 2,
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -349,15 +349,22 @@
             "per": "",
             "max": 1,
             "used": 0,
-            "when": [],
-            "action": ""
+            "when": [
+              "smallCraft"
+            ],
+            "action": "",
+            "formula": "",
+            "type": "dodge",
+            "vehicleKinds": []
           }
         ],
         "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
-        "rules": [],
-        "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "rules": [
+          "missilesMiss"
+        ],
+        "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -917,31 +924,12 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "type": "",
-            "condition": "dogfight: when you win the opposed check, enemy pilots take -10 on attack rolls",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
-        "rules": [],
-        "description": "<p>In a dogfight, enemy pilots take -10 on attack rolls when you win the opposed Pilot check.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "rules": [
+          "elusiveDogfighter"
+        ],
+        "description": "<p>In a dogfight, enemy pilots take -10 on attack rolls when you win the opposed Pilot check.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1058,7 +1046,7 @@
           {
             "target": "skill.pilot",
             "value": 0,
-            "condition": "starting a dogfight: roll twice and keep the better result",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "rollTwice",
@@ -1072,12 +1060,18 @@
             "max": 1,
             "used": 0,
             "when": [],
-            "action": ""
+            "action": "",
+            "formula": "",
+            "type": "",
+            "vehicleKinds": [],
+            "onlyFor": [
+              "Start a dogfight"
+            ]
           }
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1176,7 +1170,9 @@
           }
         ],
         "grantedSkills": [],
-        "rules": [],
+        "rules": [
+          "starshipRaider"
+        ],
         "description": "<p>+1 on attack rolls made aboard a starship, with starship or personal weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
@@ -1278,31 +1274,12 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "type": "",
-            "condition": "area attack on your moving vehicle: half damage if it hits, none if it misses",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
-        "rules": [],
-        "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "rules": [
+          "vehicularEvasion"
+        ],
+        "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

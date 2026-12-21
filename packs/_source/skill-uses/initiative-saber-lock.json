@@ -31,6 +31,9 @@
     "shortcut": "combat",
     "granted": true,
     "opposedSkill": "initiative",
-    "opposedUse": "initiative-saber-lock"
+    "opposedUse": "initiative-saber-lock",
+    "shownWhen": [
+      "holdingLightsaber"
+    ]
   }
 }

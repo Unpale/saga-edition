@@ -36,6 +36,9 @@
     "common": true,
     "shortcut": "combat",
     "opposedSkill": "perception",
-    "opposedUse": "perception-notice-targets"
+    "opposedUse": "perception-notice-targets",
+    "shownWhen": [
+      "holdingRanged"
+    ]
   }
 }

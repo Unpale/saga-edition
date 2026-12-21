@@ -62,6 +62,9 @@
         "freesGrapple": true
       }
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "grappling"
+    ]
   }
 }

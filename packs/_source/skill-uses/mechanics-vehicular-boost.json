@@ -45,6 +45,9 @@
         "duration": "encounter",
         "tempHp": "5 * @classLevel"
       }
+    ],
+    "shownWhen": [
+      "aboard"
     ]
   }
 }

@@ -490,6 +490,9 @@
         "trigger": "It is hit by a lightsaber.",
         "answers": [
           "hit"
+        ],
+        "answersOnly": [
+          "Lightsabers"
         ]
       },
       "folder": null,

@@ -628,32 +628,14 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "once per day, swift action, vehicle Colossal or smaller below half HP: it gains bonus HP equal to 1/4 its maximum until the encounter ends",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "day",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "swift"
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
-        "rules": [],
-        "description": "<p>Once per day, as a swift action, a Colossal or smaller vehicle you pilot that is below half its maximum hit points gains bonus hit points equal to one-quarter of its maximum. They are lost at the end of the encounter and do not stack.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+        "rules": [
+          "vehicularSurge"
+        ],
+        "description": "<p>Once per day, as a swift action, a Colossal or smaller vehicle you pilot that is below half its maximum hit points gains bonus hit points equal to one-quarter of its maximum. They are lost at the end of the encounter and do not stack.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "swift",

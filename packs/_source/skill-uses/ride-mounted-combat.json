@@ -42,6 +42,9 @@
     "answers": [
       "attacked",
       "mount"
+    ],
+    "shownWhen": [
+      "mounted"
     ]
   }
 }

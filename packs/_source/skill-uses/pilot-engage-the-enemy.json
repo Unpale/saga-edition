@@ -49,6 +49,9 @@
     "tiers": [],
     "description": "<p>When piloting a vehicle in combat, roll Pilot instead of Initiative to set your place in the initiative order. The vehicle's size modifier applies as on every Pilot check: Large -1, Huge -2, Gargantuan -5, Colossal and larger -10.</p>",
     "common": true,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "shownWhen": [
+      "aboard"
+    ]
   }
 }

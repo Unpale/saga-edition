@@ -668,7 +668,8 @@
             "action": "",
             "confirm": true,
             "state": [],
-            "dice": 0
+            "dice": 0,
+            "shots": 2
           },
           {
             "kind": "",
@@ -713,7 +714,9 @@
             "confirm": false,
             "state": [],
             "dice": 0,
-            "unless": [],
+            "unless": [
+              "vehicleWeapon"
+            ],
             "rider": true,
             "within": 0,
             "extraDamage": "",

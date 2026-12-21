@@ -601,7 +601,12 @@
           "damage": "",
           "times": 1,
           "atTurn": false
-        }
+        },
+        "effects": [],
+        "activatable": false,
+        "limit": "",
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,

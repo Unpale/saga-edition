@@ -38,6 +38,9 @@
     "retryWait": "encounter",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "shownWhen": [
+      "aboard"
+    ]
   }
 }

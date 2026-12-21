@@ -30,6 +30,9 @@
     "common": true,
     "granted": false,
     "shortcut": "combat",
-    "dcFrom": "attack"
+    "dcFrom": "attack",
+    "shownWhen": [
+      "handFree"
+    ]
   }
 }

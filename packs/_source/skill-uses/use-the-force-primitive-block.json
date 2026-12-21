@@ -51,6 +51,9 @@
     "repeatGroup": "primitive-block",
     "answers": [
       "melee"
+    ],
+    "shownWhen": [
+      "holdingMelee"
     ]
   }
 }

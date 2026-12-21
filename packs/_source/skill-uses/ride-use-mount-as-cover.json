@@ -47,6 +47,9 @@
     ],
     "answers": [
       "riding"
+    ],
+    "shownWhen": [
+      "mounted"
     ]
   }
 }

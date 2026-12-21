@@ -767,7 +767,12 @@
           "damage": "4d10",
           "times": 2,
           "atTurn": false
-        }
+        },
+        "effects": [],
+        "activatable": false,
+        "limit": "",
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,

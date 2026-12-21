@@ -502,7 +502,9 @@
             "confirm": false,
             "state": [],
             "dice": 0,
-            "unless": [],
+            "unless": [
+              "vehicleWeapon"
+            ],
             "rider": true,
             "within": 0,
             "extraDamage": "",

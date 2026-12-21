@@ -95,7 +95,7 @@
         "startingFeats": [],
         "talentTrees": [],
         "startingCredits": "",
-        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from: Armor Proficiency (Light), Armor Proficiency (Medium), Skill Focus, Skill Training, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Heavy Weapons), Weapon Proficiency (Pistols), Weapon Proficiency (Rifles), Weapon Proficiency (Simple Weapons) (Skill Focus and Skill Training may be taken more than once, for different skills). Add the three as feats.</p>",
+        "description": "<p>The class of ordinary people and of stock droids: workers, officials, thugs, troopers. Its levels are not heroic levels: they add nothing to defenses or to damage. It gains no talents, no Force Points and no Destiny Points. Hit points are 1d4 + Constitution modifier at every level, the first included. Feats are gained as usual by character level. Only one ability score goes up by 1 at every fourth level.</p><p>At 1st level it has three starting feats, chosen from its list (Skill Focus and Skill Training may be taken more than once, for different skills).</p>",
         "bonusFeatList": [
           "Armor Proficiency (Light)",
           "Armor Proficiency (Medium)",
@@ -437,7 +437,8 @@
             "action": "",
             "confirm": true,
             "state": [],
-            "dice": 0
+            "dice": 0,
+            "shots": 2
           },
           {
             "kind": "",
@@ -482,7 +483,9 @@
             "confirm": false,
             "state": [],
             "dice": 0,
-            "unless": [],
+            "unless": [
+              "vehicleWeapon"
+            ],
             "rider": true,
             "within": 0,
             "extraDamage": "",

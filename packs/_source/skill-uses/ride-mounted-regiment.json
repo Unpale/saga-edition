@@ -41,6 +41,9 @@
     "effects": [],
     "answers": [
       "mount"
+    ],
+    "shownWhen": [
+      "mounted"
     ]
   }
 }

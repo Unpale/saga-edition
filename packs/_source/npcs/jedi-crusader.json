@@ -1596,7 +1596,8 @@
             "group": "",
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
-            "modifiers": []
+            "modifiers": [],
+            "optional": true
           },
           {
             "label": "Feint",
@@ -1611,7 +1612,8 @@
             "text": "Loses its Dexterity bonus to Reflex Defense against {source}'s next attack on it.",
             "modifiers": [],
             "endsOn": "attack",
-            "flatFooted": true
+            "flatFooted": true,
+            "optional": true
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",

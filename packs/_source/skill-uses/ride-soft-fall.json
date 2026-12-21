@@ -59,6 +59,9 @@
     ],
     "answers": [
       "mountDown"
+    ],
+    "shownWhen": [
+      "mounted"
     ]
   }
 }

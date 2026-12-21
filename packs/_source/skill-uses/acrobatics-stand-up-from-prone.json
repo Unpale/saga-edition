@@ -59,6 +59,9 @@
           "prone"
         ]
       }
+    ],
+    "shownWhen": [
+      "prone"
     ]
   }
 }

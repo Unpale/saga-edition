@@ -67,6 +67,9 @@
     "answers": [
       "melee"
     ],
-    "lockOnTie": true
+    "lockOnTie": true,
+    "shownWhen": [
+      "holdingLightsaber"
+    ]
   }
 }

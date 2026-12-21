@@ -20,6 +20,8 @@ import { actionIcon } from "./actions.mjs";
 import { squaresApart } from "./threat.mjs";
 import { placeOf } from "./near.mjs";
 import { evalFormula, formulaData } from "./formula.mjs";
+import { mountOf } from "./riding.mjs";
+import { vehicleOf } from "./leading.mjs";
 
 const ID = "saga-edition";
 const PACK = `${ID}.skill-uses`;
@@ -161,9 +163,19 @@ export function grantedKeys(actor) {
 /** Whether a character may make a use: one that must be given needs something that gives it. */
 export const mayUse = (actor, use) => !use.granted || !actor || grantedKeys(actor).has(use.key);
 
+/** Whether a use's "shown while" list holds for a character now. */
+export function shownNow(actor, use) {
+  const want = [...(use.shownWhen ?? [])];
+  if ( !want.length ) return true;
+  const states = new Set(actor.system.states ?? []);
+  if ( mountOf(actor) ) states.add("mounted");
+  if ( vehicleOf(actor) ) states.add("aboard");
+  return want.every(key => key.startsWith("!") ? !states.has(key.slice(1)) : states.has(key));
+}
+
 /**
- * The uses a character has a shortcut to in one place of the sheet ("combat", "force"): those given to them, and
- * of the rest those of skills they are trained in.
+ * The uses a character has a shortcut to in one place of the sheet ("combat", "force"): those something of theirs gives
+ * them, and the common ones (trained, where the use needs it), while what each is for holds.
  */
 export function shortcutsFor(actor, where) {
   const given = grantedKeys(actor), out = new Map();
@@ -172,8 +184,8 @@ export function shortcutsFor(actor, where) {
     const skill = [...(use.skills ?? [])].find(key => actor.system.skills?.[key]);
     if ( !skill ) continue;
     const s = actor.system.skills[skill];
-    // One that must be given: only with what gives it. Any other: with training in the skill, or something that gives it.
-    if ( !given.has(use.key) && (use.granted || !s.trained) ) continue;
+    if ( !given.has(use.key) && (use.granted || !use.common || (use.trained && !s.trained)) ) continue;
+    if ( !shownNow(actor, use) ) continue;
     out.set(use.key, { key: use.key, name: use.name, skill, action: use.action ?? "", total: s.total, label: game.i18n.localize(`SAGA.Skill.${s.via ?? skill}`) });
   }
   return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));

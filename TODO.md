@@ -31,7 +31,6 @@ Things decided on but not built yet.
   counts for whoever is inside at the moment, except where the ship's own rule speaks of beginning a turn there; the attack of an attack run is part
   of its one standard action; Fast Attack Specialist is a full attack by the pilot with a weapon that has Double Attack or the like;
   a gunner's maneuver can be used from the pilot's seat at the pilot's own weapons.
-- **What the combat uses block on the sheet lists.**
 
 ## Workstation: what is still open
 
@@ -91,8 +90,10 @@ Things decided on but not built yet.
 - **Modifiers for one use.** About 430 are tied to their uses. About 700 conditional skill modifiers are about a
   circumstance (terrain, a kind of target, an ally near) or an activity no use covers (sensors, dogfights),
   and stay a choice or a note on that skill's rolls.
-- **Shortcuts.** The combat block lists the uses made in a fight that the character has or is trained for, and what
-  of their own is used in one; Use the Force uses are on the Force tab. Which uses go where is a field on the use.
+- **Shortcuts.** The combat block lists the uses made in a fight that something of the character's gives them, and the
+  common ones (where a use needs training, with it), each only while it applies (the use's "on the combat block only
+  while": prone, grappling, a lightsaber or weapon in hand, a free hand, riding, aboard a vehicle). Use the Force uses
+  are on the Force tab. Which uses go where is a field on the use.
 - **A skill rolled in another's place** (Force Perception) is rolled as that skill, and can be switched off in the
   sheet's settings.
 - **Attitude** is a field on a creature; Change Attitude reads and moves it. Nothing else uses it yet.
