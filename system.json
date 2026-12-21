@@ -292,6 +292,13 @@
       "system": "saga-edition"
     },
     {
+      "name": "mines",
+      "label": "Set Mines",
+      "path": "packs/mines",
+      "type": "Item",
+      "system": "saga-edition"
+    },
+    {
       "name": "npcs",
       "label": "NPCs and Creatures",
       "path": "packs/npcs",

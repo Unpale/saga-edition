@@ -78,6 +78,7 @@ const PACKS = {
   upgrades: { collection: "items", embedded: [] },
   "skill-uses": { collection: "items", embedded: [] },
   hazards: { collection: "items", embedded: [] },
+  mines: { collection: "items", embedded: [] },
   abilities: { collection: "items", embedded: [] },
   backgrounds: { collection: "items", embedded: [] },
   maneuvers: { collection: "items", embedded: [] },

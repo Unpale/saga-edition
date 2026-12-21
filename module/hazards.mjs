@@ -372,14 +372,20 @@ async function joinFight(hazard) {
   await roll.toMessage({ speaker: { alias: hazard.name }, flavor: escape(H("joinCard", { name: hazard.name })) });
 }
 
-/** Use a hazard by its name: a poison a character carries points at the hazard it is. */
+/**
+ * Use a hazard by its name: a poison a character carries points at the hazard it is. The GM's hazards are in the pack
+ * "hazards"; what a mine a player sets does when it goes off is in its own pack, "mines", apart from them.
+ */
 export async function hazardByName(name) {
   const want = String(name ?? "").trim().toLowerCase();
   if ( !want ) return null;
   const world = game.items.find(i => (i.type === "hazard") && (i.name.trim().toLowerCase() === want));
   if ( world ) return world;
-  const pack = game.packs.get(`${ID}.hazards`), entry = pack ? (await pack.getIndex()).find(e => e.name.trim().toLowerCase() === want) : null;
-  return entry ? pack.getDocument(entry._id) : null;
+  for ( const key of ["hazards", "mines"] ) {
+    const pack = game.packs.get(`${ID}.${key}`), entry = pack ? (await pack.getIndex()).find(e => e.name.trim().toLowerCase() === want) : null;
+    if ( entry ) return pack.getDocument(entry._id);
+  }
+  return null;
 }
 
 /** Whether a point lies in a placed device's square. */

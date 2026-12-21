@@ -1031,6 +1031,9 @@ Species field `setScores`: as a follower, its template adds no ability bonus (th
 or less and not a droid) on the rider's side. Spring the Trap is looked at once, when Begin is pressed if every Initiative is in, or else when the
 last one comes in. Giving up cargo or pods takes half the time fitting those points would; a customization tried again costs half.
 
+The pack "mines" (Set Mines) holds what a mine a player sets does when it goes off: no attack roll, everyone in its burst takes the damage.
+It is kept apart from "hazards", which holds only the GM's hazards (Forgotten Minefield and the like keep their attacks). hazardByName looks in both.
+
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask
 and settles once both are known, again when either card changes. A hold is put by `holdOn`, which tells triggers "holds"/"pins" to the holder and
 "heldBy" to the held (tags: the kind, and the weapon it was begun with); `updateCombat` tells "holdingTurnStart" (holder, each held) and
