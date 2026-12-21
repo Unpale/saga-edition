@@ -530,6 +530,8 @@ export const automation = () => ({
     hurtsCheck: new f.BooleanField(),
     // The attack that set it off goes to an ally beside its user, an enemy beside them, or their mount; or is shared with a second target.
     redirects: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "ally", "enemy", "mount", "any"] }),
+    // A power pack bomb: made from this (a pack), or armed (the bomb). See module/bombs.mjs.
+    packBomb: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "make", "arm"] }),
     grazes: new f.BooleanField(),
     // An ally and an enemy match Initiative for an attack; a fight begins with its user alone ready; the other's weapon is taken and used.
     duel: new f.BooleanField(),

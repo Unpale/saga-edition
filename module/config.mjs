@@ -86,7 +86,7 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.
@@ -658,6 +658,8 @@ SAGA.droidMaintenance = { hours: 100, recharge: 1 };
 SAGA.morningHour = 6;
 /** The most a character's time bank holds (seconds): a skill use that takes longer goes to the GM as a note. */
 SAGA.timeBank = 600;
+/** A power pack bomb: the Mechanics DC to make one (with a timing device), and its explosion's attack bonus and burst. */
+SAGA.packBomb = { dc: 15, timerDc: 25, attack: 10, radius: 2 };
 /** Optional rule, droid quirks: a droid brought to 0 hit points is attacked with this bonus against its Fortitude Defense. */
 SAGA.droidQuirkAttack = 10;
 

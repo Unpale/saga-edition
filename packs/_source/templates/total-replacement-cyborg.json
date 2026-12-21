@@ -1,0 +1,34 @@
+{
+  "_id": "sagaTplCyb0rg001",
+  "name": "Total-Replacement Cyborg",
+  "type": "trait",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>Saved from death by a body almost wholly replaced. When you would die you may spend a Destiny Point to be kept alive; allies take you to a cybernetic surgeon, who installs six cybernetic prostheses one after another (each as Install Cybernetics). If any fails, you die. If all succeed you live as before, with six cybernetic prostheses and this template: you may fit any droid system except a processor, and your life support makes you immune to atmospheric hazards and inhaled poisons.</p>",
+    "template": {
+      "abilities": {},
+      "bySize": [],
+      "brings": [],
+      "fits": [
+        "character"
+      ],
+      "kind": "creature",
+      "summary": "Droid systems (no processor); immune to atmospheres and inhaled poison"
+    },
+    "modifiers": [],
+    "rules": [
+      "cyborgHybrid"
+    ],
+    "immune": [
+      "atmosphere",
+      "inhaledPoison"
+    ],
+    "effects": []
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

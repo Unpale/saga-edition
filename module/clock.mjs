@@ -133,10 +133,10 @@ export function leftText(seconds) {
 }
 
 /** Start one: what it is for, how long, and whether the players see it. GM only. */
-export async function addCountdown({ label, seconds, shown = true } = {}) {
+export async function addCountdown({ label, seconds, shown = true, bomb = "" } = {}) {
   if ( !game.user.isGM || !(seconds > 0) ) return;
   const list = countdowns();
-  list.push({ id: foundry.utils.randomID(), label: String(label || C("countdown")), end: game.time.worldTime + seconds, shown: !!shown });
+  list.push({ id: foundry.utils.randomID(), label: String(label || C("countdown")), end: game.time.worldTime + seconds, shown: !!shown, ...(bomb ? { bomb } : {}) });
   return game.settings.set(ID, "countdowns", list);
 }
 
@@ -161,7 +161,8 @@ async function countdownsDue() {
   await game.settings.set(ID, "countdowns", list.filter(c => c.end > now));
   const ChatMessage = foundry.documents.ChatMessage.implementation;
   for ( const c of due ) await ChatMessage.create({ ...(c.shown ? {} : { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) }),
-    content: `<div class="saga-effect-card"><p><i class="fa-solid fa-hourglass-end" inert></i> <strong>${escape(C("over", { label: c.label }))}</strong></p></div>` });
+    content: `<div class="saga-effect-card"><p><i class="fa-solid fa-hourglass-end" inert></i> <strong>${escape(C("over", { label: c.label }))}</strong></p>`
+      + (c.bomb ? `<button type="button" data-saga-bomb="${escape(c.bomb)}"><i class="fa-solid fa-burst" inert></i> ${escape(game.i18n.format("SAGA.Bomb.setOff", { damage: c.bomb }))}</button>` : "") + `</div>` });
 }
 
 /* -------------------------------------------- */

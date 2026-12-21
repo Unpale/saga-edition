@@ -352,7 +352,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.wornArmor = { reflex: suitNow?.system.reflex ?? 0, fortitude: suitNow?.system.fortitude ?? 0 };
     const gear = [...moldFor("defense"), ...lore, ...((SAGA.options?.destinies === false) ? [] : (itemTypes.destiny ?? [])).filter(item => item.system.status === "fulfilled"), ...wornPieces, ...(itemTypes.weapon ?? []).filter(onBody).map(ownLines),
       ...(itemTypes.equipment ?? []).filter(item => onBody(item) && !item.system.rejected),
-      ...(this.hasDroidSystems ? (itemTypes.droidSystem ?? []) : [])].filter(item => item.system.modifiers);
+      ...(this.hasDroidSystems ? (itemTypes.droidSystem ?? [])
+        // A total-replacement cyborg: any droid system but a processor.
+        : (itemTypes.trait ?? []).some(t => t.system.rules?.has?.("cyborgHybrid")) ? (itemTypes.droidSystem ?? []).filter(i => i.system.category !== "processor") : [])].filter(item => item.system.modifiers);
     // Bonuses to an ability score itself (a powered suit's Strength), from anything owned. They are worked
     // out ahead of everything else, since every other number rests on the scores. A formula cannot be
     // used for one: formulas read the scores.

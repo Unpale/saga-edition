@@ -1504,7 +1504,8 @@
       "highGravityNative": "Native to high gravity: no penalties there",
       "zeroGravityNative": "Native to zero gravity: no penalties there",
       "concealedThreatens": "Threatens with a concealed melee weapon",
-      "noOpportunity": "Moving provokes no attacks of opportunity"
+      "noOpportunity": "Moving provokes no attacks of opportunity",
+      "cyborgHybrid": "Total-replacement cyborg: droid systems count, all but processors"
     },
     "Armor": {
       "worn": "Worn",
@@ -6529,6 +6530,32 @@
         "name": "Game clock speed",
         "hint": "How many game seconds pass for each real second while the clock runs with real time. 1 is real time; 2 is twice as fast."
       }
+    },
+    "Bomb": {
+      "name": "Power Pack Bomb",
+      "make": "Make a power pack bomb",
+      "makeButton": "Make it",
+      "packs": "Packs taped together",
+      "die": {
+        "d6": "d6 (pistol pack, power cell)",
+        "d8": "d8 (rifle pack)",
+        "d10": "d10",
+        "d12": "d12"
+      },
+      "hint": "2 to 5 packs, each of the damage die of the weapon it is for. You have {have}.",
+      "timer": "With a timing device",
+      "howMany": "A power pack bomb takes 2 to 5 packs.",
+      "tooFew": "{name} has {have} packs, not {packs}.",
+      "checkFlavor": "Making a power pack bomb ({damage})",
+      "named": "Power Pack Bomb ({damage})",
+      "made": "{name} makes a power pack bomb ({damage}). It goes off 1d6 rounds after it is armed, and cannot be disarmed.",
+      "failed": "{name} fails to make the bomb, and the packs are spent.",
+      "blewUp": "{name}'s power pack bomb goes off in the making!",
+      "notMade": "This is no bomb that was made: make one from power packs.",
+      "armed": "{name} arms a power pack bomb. It cannot be disarmed.",
+      "countdown": "Power pack bomb ({name})",
+      "setOff": "Set it off ({damage}, 2-square burst)",
+      "nowGM": "{name}'s power pack bomb goes off at once."
     }
   }
 }

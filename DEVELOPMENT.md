@@ -814,6 +814,12 @@ damage, and the doubled trip is rolled on a card with the clock's arrival button
 space travel hazard (`spaceHazard`): the Tables compendium's "Space Travel Hazards" for the severity (on a 20, two more), then the
 Minor, Moderate or Major table. What a mishap does is the GM's to apply from its words.
 
+Power pack bombs (module/bombs.mjs): an effect with `packBomb` "make" (Power Pack, Energy Cell) or "arm" (the bomb made, which
+carries its damage in `flags.packBomb`). Made by a Mechanics check (`SAGA.packBomb`); arming starts a secret countdown that
+carries the bomb, and when it runs out (or the making fails badly) the GM's card has a button that makes the explosion a hazard
+of the moment and places it. The total-replacement cyborg is a template (Templates compendium) with rule `cyborgHybrid`: its
+droid systems count, all but processors; the surgery that makes one is six Install Cybernetics uses, done by hand.
+
 Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button among the token tools (GM only).
 "Next morning" (to `SAGA.morningHour`) and "24 hours later" advance the world's clock, then give each chosen character (those
 a player owns, and their followers) a night's rest (`restFor`) and a new day (`newDayFor`), with one card for all. Players

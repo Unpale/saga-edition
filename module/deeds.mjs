@@ -20,7 +20,7 @@ const D = (key, data) => data ? game.i18n.format(`SAGA.Deed.${key}`, data) : gam
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /** The fields that are deeds. */
-export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "sharesTalent", "placesCover", "failsWeapon"];
+export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "sharesTalent", "placesCover", "failsWeapon", "packBomb"];
 export const isDeed = def => DEEDS.some(key => !!def?.[key]);
 
 const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? null;
@@ -64,6 +64,7 @@ export async function doDeed(actor, item, def, { other = null, weapon = "", vars
   if ( def.sharesTalent ) return shareTalent(actor, item, def);
   if ( def.placesCover ) return placeCover(actor, item, def);
   if ( def.failsWeapon ) return failWeapon(actor, item, vars);
+  if ( def.packBomb ) { const P = await import("./bombs.mjs"); return (def.packBomb === "arm") ? P.armBomb(actor, item) : P.makeBomb(actor, item); }
   if ( def.banksAim ) {
     const had = actor.getFlag(ID, "aimBank"), on = [...game.user.targets][0]?.actor?.uuid ?? "";
     await actor.setFlag(ID, "aimBank", { n: ((had?.on === on) ? had.n : 0) + 1, on });

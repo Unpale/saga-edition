@@ -33,7 +33,16 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Make a power pack bomb",
+        "applies": "self",
+        "duration": "manual",
+        "packBomb": "make",
+        "action": "",
+        "modifiers": []
+      }
+    ],
     "rules": [],
     "description": "<p>A small battery that powers devices and some weapons. Can be recharged with a power recharger.</p>",
     "stackable": true,

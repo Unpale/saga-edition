@@ -223,7 +223,7 @@ Things decided on but not built yet.
 
 - **Feats and talents that could still be automated.** 3 are left, with the reason for each in `automation-review.md` outside the system folder:
   Breaching Explosive (doors and walls are not targets), Quick Modification (who built a lightsaber is not kept), Vahl's Brand (part of a hit's damage cannot have a type of its own).
-- **Explosives.** A Power Pack Bomb's damage depends on the packs it is made of, so it has no hazard of its own and is rolled by hand. Mine Mastery and Skilled Demolitionist change an action and stay in words.
+- **Explosives.** A power pack bomb is made from a Power Pack or Energy Cell's Use: the packs of each die, a Mechanics check, then armed for a secret countdown and set off by the GM (an area attack at +10, a 2-square burst). Thrown like a grenade, where it lands is the GM's to place. Mine Mastery and Skilled Demolitionist change an action and stay in words.
 - **Copies made before this.** A character's own copies of changed feats and talents keep their old fields until they are added again.
 
 ## Weapons and ammunition
@@ -450,7 +450,6 @@ or a named character's own gear was left out. Still missing, each waiting on som
   a prototype's rolled crew, passenger, cargo, carried-craft and weapon changes (said on its trait); a living craft's
   dovin basals; a dark side spirit's travel and possession; most droid makers' traits (the once-a-day and
   once-an-encounter ones are Use buttons). Area attacks by Force powers and hazards do not yet add a group's 2 dice.
-- **Total-replacement cyborgs.**
 
 ## What the added content leaves in words
 
