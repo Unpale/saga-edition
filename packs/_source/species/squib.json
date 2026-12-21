@@ -131,6 +131,9 @@
     "knows": [
       "Basic",
       "Squibbian"
+    ],
+    "familiarWeapons": [
+      "squib tensor rifle|rifles"
     ]
   },
   "effects": [],

@@ -432,6 +432,10 @@
         "knows": [
           "Shyriiwook",
           "understands Basic but cannot speak it"
+        ],
+        "familiarWeapons": [
+          "bowcaster|rifles",
+          "ryyk blade|advanced melee weapons"
         ]
       },
       "effects": [],

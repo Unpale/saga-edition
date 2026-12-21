@@ -114,7 +114,10 @@
         "range": "",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 1,
+        "costBase": 2400,
+        "costBySize": false
       },
       "effects": [],
       "folder": null,

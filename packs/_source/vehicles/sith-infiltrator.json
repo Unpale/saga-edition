@@ -84,7 +84,10 @@
         "range": "laserCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 5000,
+        "costBySize": false
       },
       "effects": [],
       "folder": null,

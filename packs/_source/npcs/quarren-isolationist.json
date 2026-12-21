@@ -592,7 +592,7 @@
         "range": "",
         "damage": "1d8",
         "damageType": "bludgeoning",
-        "group": "",
+        "group": "Simple Weapons",
         "carry": "held",
         "hands": 0,
         "description": "<p>Listed at +6 to hit, 1d8+4.</p>"

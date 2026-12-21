@@ -76,7 +76,9 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   // Swung as a club (Gun Club), a ranged weapon is a melee weapon of the club's group and damage.
   const kind = ((item.system.ranged || hurled) && !asClub) ? "ranged" : "melee";
   const damageKind = hurled ? "melee" : kind;
-  const group = asClub ? SAGA.club.group : (item.system.group ?? "");
+  // (A weapon its species knows as one of a group counts as that group's.)
+  const knownAs = asClub ? "" : [...(system.familiarWeapons ?? [])].map(e => String(e).split("|")).find(([n, g]) => g && item.name.trim().toLowerCase().startsWith(n.trim()))?.[1]?.trim() ?? "";
+  const group = asClub ? SAGA.club.group : knownAs ? knownAs.replace(/\b\w/g, c => c.toUpperCase()) : (item.system.group ?? "");
   const reminders = system.modifiers.reminders;
   // What the weapon is comes from its own fields, never from what its group is called.
   const lightsaber = (damageKind === "melee") && !asClub && !!item.system.lightsaber;
@@ -87,7 +89,7 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   // How the weapon sits in this wielder's hands, from its size against theirs. A weapon with no size set
   // goes by its own Light and Two-Handed boxes.
   const handling = weaponHandling(item.system.size, system.size, Object.keys(SAGA.sizes));
-  const light = handling ? (handling === "light") : !!item.system.light;
+  const light = (!asClub && (!!item.system.natural || !!item.flags?.[ID]?.bare)) || (handling ? (handling === "light") : !!item.system.light);
   const loose = (handling === "twoHanded") && (item.system.hands === 1) && system.rules.has("oneHandGrip");
   const bothHands = ((handling === "twoHanded") && !loose) || (item.system.hands === 2);
   // A weapon that is not in hand has to be drawn first; one made for two hands is clumsy in one.
@@ -119,11 +121,12 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   // Without proficiency in the weapon's group, attacks take a penalty. A weapon with no group, or one
   // swung as a club with Gun Club, is not checked.
   const wanted = group.trim().toLowerCase();
-  const exotic = !!item.system.exotic && ([...(system.familiarWeapons ?? [])].some(n => item.name.trim().toLowerCase().startsWith(n)) || system.rules.has("exoticMastery") || (system.rules.has("exoticAlike") && [...system.weaponProficiencies].some(exoticGroup)));
+  const familiar = [...(system.familiarWeapons ?? [])].some(entry => { const [n, g] = String(entry).split("|"); return item.name.trim().toLowerCase().startsWith(n.trim()) && (!g || system.weaponProficiencies.has(g.trim())); });
+  const exotic = !!item.system.exotic && (familiar || system.rules.has("exoticMastery") || (system.rules.has("exoticAlike") && [...system.weaponProficiencies].some(exoticGroup)));
   const proficient = !wanted || asClub || exotic || (!!item.system.improvised && system.rules.has("improvisedProficient")) || !!item.flags?.[ID]?.bare || system.weaponProficiencies.has(wanted)
     || system.weaponProficiencies.has(item.name.trim().toLowerCase())
-    // (A weapon its species knows as its own.)
-    || [...(system.familiarWeapons ?? [])].some(n => item.name.trim().toLowerCase().startsWith(n));
+    // (A weapon its species knows as its own, or as one of a group it is proficient with.)
+    || familiar;
   if ( !proficient ) props.push("notProficient");
   const proficiency = proficient ? 0 : Math.min(0, SAGA.nonProficientPenalty + Math.max(0, system.modifiers?.totals?.["nonProficient.less"] ?? 0));
   if ( !proficient ) attack.notes.unshift(game.i18n.format("SAGA.Roll.notProficient", { group, penalty: proficiency }));

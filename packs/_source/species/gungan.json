@@ -176,6 +176,11 @@
     "knows": [
       "Gunganese",
       "Basic"
+    ],
+    "familiarWeapons": [
+      "atlatl|simple weapons",
+      "cesta|simple weapons",
+      "electropole|simple weapons"
     ]
   },
   "effects": [],

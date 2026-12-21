@@ -264,7 +264,7 @@ export function stack(entries, more = {}) {
   return totals;
 }
 
-const sameGroup = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const sameGroup = (a, b) => { const x = a.trim().toLowerCase(), y = b.trim().toLowerCase(); return (x === y) || !!globalThis.CONFIG?.SAGA?.proficiencyIncludes?.[x]?.includes(y); };
 
 /**
  * A line as it is shown on a roll: whose it is, then what it says. Words that already begin with their item's

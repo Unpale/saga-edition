@@ -206,7 +206,10 @@
         "damageType": "energy",
         "ammoType": "Disruptor Torpedoes",
         "ammoCapacity": 2,
-        "ammoLeft": 2
+        "ammoLeft": 2,
+        "emplacementPoints": 2,
+        "costBase": 2000,
+        "costBySize": false
       },
       "effects": [],
       "folder": null,

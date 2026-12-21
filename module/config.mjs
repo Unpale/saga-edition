@@ -462,7 +462,9 @@ SAGA.coreRules = [
   { name: "SAGA.Core.proneTarget", modifiers: [{ target: "attack.melee", value: 5, type: "position", when: ["targetProne"] }, { target: "attack.ranged", value: -5, when: ["targetProne"] }] },
   { name: "SAGA.Core.helplessTarget", modifiers: [{ target: "attack.melee", value: 5, type: "position", when: ["targetHelpless"] }] },
   { name: "SAGA.Core.prone", modifiers: [{ target: "attack.melee", value: -5, state: ["prone"] }] },
-  { name: "SAGA.Core.intoMelee", modifiers: [{ target: "attack.ranged", value: -5, type: "into melee", when: ["intoMelee"] }] }
+  { name: "SAGA.Core.intoMelee", modifiers: [{ target: "attack.ranged", value: -5, type: "into melee", when: ["intoMelee"] }] },
+  // A lightsaber its wielder built and attuned (a Force Point, once): +1 on its attacks, for that wielder alone.
+  { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.melee", value: 1, when: ["selfBuilt", "lightsaber"] }] }
 ];
 /** A charge: the bonus on the attack, and what it costs the charger's Reflex Defense until their next turn. */
 SAGA.charge = { attack: 2, reflex: -2 };
@@ -644,6 +646,8 @@ SAGA.looseGrip = -2;
 
 /** What a ranged weapon is when swung with Gun Club: a club. */
 SAGA.club = { damage: "1d6", group: "Simple Weapons" };
+/** Weapon groups that proficiency in another includes (lowercase). */
+SAGA.proficiencyIncludes = { "simple weapons": ["grenades", "simple weapons (melee)", "simple weapons (ranged)"], "heavy weapons": ["vehicle weapons"] };
 
 /** Who a talent's tree is open to, besides the classes that list it. */
 SAGA.treeAccess = ["", "forceSensitive", "droid1", "droid2", "droid3", "droid4", "droid5"];

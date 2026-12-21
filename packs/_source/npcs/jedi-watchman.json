@@ -2616,7 +2616,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "selfBuilt": true
       },
       "effects": [],
       "folder": null,

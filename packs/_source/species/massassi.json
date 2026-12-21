@@ -112,6 +112,9 @@
       "Weapon Proficiency (Pistols)",
       "Weapon Proficiency (Rifles)",
       "Weapon Proficiency (Heavy Weapons)"
+    ],
+    "familiarWeapons": [
+      "massassi lanvarok|simple weapons"
     ]
   },
   "effects": [],

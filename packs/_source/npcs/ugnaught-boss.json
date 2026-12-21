@@ -1139,6 +1139,109 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "name": "Ugnaught",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": 0,
+          "dex": -2,
+          "con": 2,
+          "int": 2,
+          "wis": 0,
+          "cha": -2
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "small",
+        "speed": 4,
+        "bonusFeats": 0,
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "conditionalFeats": [
+          {
+            "feat": "Skill Focus (Endurance)",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "",
+            "atLeast": 0,
+            "bab": 0
+          }
+        ],
+        "languages": "Ugnaught",
+        "rules": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "condition": "Mechanical Savant: a standard-action check as a swift action",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "encounter",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift",
+            "replaces": true,
+            "confirm": true
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "condition": "Mechanical Savant: a standard-action check as a swift action",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "encounter",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "swift",
+            "replaces": true,
+            "confirm": true
+          }
+        ],
+        "effects": [],
+        "description": "<p>Ability modifiers: +2 Con, +2 Int, -2 Dex, -2 Cha. Size: Small. Speed: 4 squares. Languages: Ugnaught. Conditional Bonus Feat: Skill Focus (Endurance) if trained in Endurance. Mechanical Savant: once per encounter, a Mechanics or Use Computer check that takes a standard action takes a swift action instead. Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show on the rolls they can affect.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Ugnaught"
+        ],
+        "immune": [],
+        "withholdsFeats": []
+      },
+      "effects": [],
+      "flags": {},
+      "_id": "ba5c1843d80b939d"
     }
   ],
   "effects": [],

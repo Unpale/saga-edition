@@ -466,7 +466,7 @@
           "Weapon Proficiency (Heavy Weapons)"
         ],
         "familiarWeapons": [
-          "amphistaff"
+          "amphistaff|simple weapons"
         ]
       },
       "effects": [],

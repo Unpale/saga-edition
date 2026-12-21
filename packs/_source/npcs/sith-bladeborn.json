@@ -2297,7 +2297,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "selfBuilt": true
       },
       "effects": [],
       "folder": null,
@@ -2387,7 +2388,7 @@
         "range": "",
         "damage": "2d6",
         "damageType": "bludgeoning",
-        "group": "",
+        "group": "Advanced Melee Weapons",
         "carry": "held",
         "hands": 0,
         "description": "<p>Listed at +14 to hit, 2d6+4.</p>"

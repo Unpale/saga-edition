@@ -518,6 +518,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
 
     // Weapon groups the character is proficient with: the choice of every feat with that rule.
     this.weaponProficiencies = new Set(choicesOf("weaponProficiency"));
+    for ( const group of [...this.weaponProficiencies] ) for ( const inner of (SAGA.proficiencyIncludes?.[group] ?? []) ) this.weaponProficiencies.add(inner);
     if ( species?.system.variants?.length && !speciesVariant && !mods.pending.includes(species.name) ) mods.pending.push(species.name);
     // Feats that still need their skill or weapon group chosen before they can do anything.
     for ( const item of (itemTypes.feat ?? []) ) {

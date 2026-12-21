@@ -307,6 +307,9 @@
           "Weapon Proficiency (Pistols)",
           "Weapon Proficiency (Rifles)",
           "Weapon Proficiency (Heavy Weapons)"
+        ],
+        "familiarWeapons": [
+          "felucian skullblade|simple weapons"
         ]
       },
       "effects": [],

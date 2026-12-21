@@ -3101,7 +3101,8 @@
       "proneTarget": "Target is prone",
       "helplessTarget": "Target is helpless",
       "prone": "Prone",
-      "intoMelee": "Shooting into a melee"
+      "intoMelee": "Shooting into a melee",
+      "selfBuilt": "Self-built lightsaber, attuned"
     },
     "Conditions": {
       "fallProne": "Fall prone",

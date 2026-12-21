@@ -38,9 +38,10 @@ Things decided on but not built yet.
   are, so taking one off frees its points and gives it a resale value. A weapon was matched from its name and
   damage (`tools/authoring/vehicles/stock-weapons.json`, each entry with how sure it is and why;
   `tools/authoring/stock-systems.cjs` applies it). Where a plural name deals a die or two more than any listed
-  weapon it is read as fire-linked: an inference, and a four-gun fighter is priced as a linked pair. Left at
-  nothing (251): 79 weapons that needed two mountings guessed, 44 with no listed counterpart, and hyperdrive
-  classes and shield ratings the list has none of (backup drives of class 12, 18, 16; shields of 120, 115, 130).
+  weapon it is read as fire-linked: an inference, and a four-gun fighter is priced as a linked pair. 26 more were given
+  the price of a weapon with the same statistics under another name (`tools/authoring/stock-infer.cjs`). Left at nothing:
+  74 weapons with no such twin or twins that disagree (`tools/vehicle-systems-unpriced.md`), and hyperdrive classes and
+  shield ratings the list has none of (backup drives of class 12, 18, 16; shields of 120, 115, 130).
 - Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.
 - The opening crawl has been run with one player, not with several on separate computers.
 - A droid working on itself sees the plain DC in the shop; the 5 more shows in the plan and on the project.
@@ -110,8 +111,9 @@ Things decided on but not built yet.
   system works out something else, the difference is in the "misc" of that number (a creature's Reflex difference is
   its natural armor). Damage reduction (also the kind that counts only against some damage, or even against a lightsaber), and flying,
   swimming, climbing and burrowing speeds, are on the actor. Not
-  done: attack bonuses are the system's own and were not matched to the blocks (a block's figure often has a feat's
-  trade folded in); nine have a base attack bonus one off the block's; about 200 kinds of possession with no compendium entry (uniforms, robes,
+  done: attack bonuses are the system's own; checked against the blocks, 729 of the 801 lines that can be compared match,
+  and what is left (mostly one or two off, from the blocks themselves) is in `tools/npc-attack-differences.md`; nine have a
+  base attack bonus one off the block's; about 200 kinds of possession with no compendium entry (uniforms, robes,
   some armors) are named in the notes; named individuals and heroes are left out, as are fan-made pages, squads and
   droids (which have a compendium of their own). The class of beasts is in the Classes compendium.
 - **Creature abilities.** 117 in the Creature Abilities compendium, on the creatures that have them. One that
@@ -472,8 +474,9 @@ compendium. A number in brackets is how many of them have it. On each actor thes
 
 - **Abilities the system has nothing for (11).** Attack options, special actions and species traits that are
   no feat, talent, power or skill use of the system's. Each needs making:
-  Mechanical Savant (3); Stealth Field Generator (2); Abominable Presence; Amorphous Nature; Amphistaff
-  Poison; Cooperative; Cover; Dark Baklash; Illusionary Form; Meditative Trace; Tracless Tampering
+  Stealth Field Generator (2); Abominable Presence; Amphistaff Poison; Cooperative; Cover; Dark Baklash;
+  Meditative Trace. (Mechanical Savant, Amorphous Nature and Illusionary Form are now traits of the Ugnaught, Ugor and
+  Croke species; Tracless Tampering was Traceless Tampering misspelt.)
 - **Abilities named after something the system has (227).** A feat, talent, power or skill use of that name
   exists and is on the actor where the block lists it as one. To check: that it does by itself what the block
   counts on (many are tick boxes or reminders):
@@ -564,6 +567,4 @@ compendium. A number in brackets is how many of them have it. On each actor thes
   Personal Belongings; Datapad with Datacards; Fine Robes; Swoop Biker's Garb; Viper Swoop Bike; Belt; Belt
   Pouch; Bespin Guard Uniform; R-4 Recon DroidCategory:Web Enhancements; Shaper Hand; Various personal
   belongings
-- **Species with no compendium entry (3).** Ugnaught (3); Croke; Ugor
-- **Feats and talents with no compendium entry.** Force TrainingH; Tracless Tampering; WatchCircle Initiative; Multiattack Proficiency
 <!-- npc-gaps:end -->

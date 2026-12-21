@@ -87,7 +87,10 @@
         "damageType": "energy",
         "ammoType": "\"Hailfire\" Missiles",
         "ammoCapacity": 30,
-        "ammoLeft": 30
+        "ammoLeft": 30,
+        "emplacementPoints": 5,
+        "costBase": 3500,
+        "costBySize": false
       },
       "effects": [],
       "folder": null,

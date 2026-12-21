@@ -112,6 +112,9 @@
     "knows": [
       "Basic",
       "Verpine"
+    ],
+    "familiarWeapons": [
+      "verpine shattergun|pistols"
     ]
   },
   "effects": [],

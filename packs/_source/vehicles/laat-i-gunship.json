@@ -120,8 +120,8 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 0,
-        "costBase": 0,
+        "emplacementPoints": 3,
+        "costBase": 12000,
         "costBySize": false
       },
       "effects": [],
@@ -151,7 +151,10 @@
         "range": "missile",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 2,
+        "costBase": 6000,
+        "costBySize": false
       },
       "effects": [],
       "folder": null,

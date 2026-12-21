@@ -89,7 +89,10 @@
         "damageType": "stun",
         "range": "",
         "tractor": false,
-        "guided": false
+        "guided": false,
+        "emplacementPoints": 1,
+        "costBase": 1200,
+        "costBySize": false
       },
       "effects": [],
       "folder": null,

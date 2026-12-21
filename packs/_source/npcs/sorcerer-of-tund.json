@@ -64,7 +64,7 @@
         "misc": 0
       },
       "will": {
-        "misc": 1
+        "misc": 0
       }
     },
     "skills": {
@@ -1998,6 +1998,130 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "name": "Croke",
+      "type": "species",
+      "img": "icons/svg/mystery-man.svg",
+      "system": {
+        "abilities": {
+          "str": -6,
+          "dex": -4,
+          "con": -4,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        },
+        "variants": [],
+        "variant": "",
+        "classSkills": [],
+        "size": "diminutive",
+        "speed": 4,
+        "bonusFeats": 0,
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "conditionalFeats": [],
+        "languages": "Basic, Croke",
+        "rules": [],
+        "grantsFeats": [
+          "Force Sensitivity"
+        ],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 1,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "type": "species"
+          },
+          {
+            "target": "attack.all",
+            "value": 0,
+            "condition": "Unusual Physiology: -5 with equipment not made for its species",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "skill.all",
+            "value": 0,
+            "condition": "Unusual Physiology: -5 with equipment not made for its species",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [
+          {
+            "label": "Illusionary Form",
+            "applies": "self",
+            "duration": "manual",
+            "action": "swift",
+            "modifiers": [],
+            "text": "Appears as a Small or Medium creature, different to each viewer. Seen through only while stunned or unconscious: Perception or Use the Force against its Will Defense, a standard action."
+          }
+        ],
+        "description": "<p>Ability modifiers: -6 Str, -4 Dex, -4 Con. Size: Diminutive. Speed: 4 squares. Languages: Basic, Croke. Bonus Feat: Force Sensitivity. Illusionary Form: as a swift action, appears as a Small or Medium creature that looks different to each viewer, for as long as it likes; its statistics do not change. While the Croke is stunned or unconscious, a Perception or Use the Force check against its Will Defense (a standard action) sees through it. Mental Resistance: +1 species bonus to Will Defense. Unusual Physiology: -5 on attacks, skill checks and ability checks with equipment not made for its species. Vacuum Immunity. Ability modifiers, size and base speed are applied when the species is dropped on a character.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1,
+        "knows": [
+          "Basic",
+          "Croke"
+        ],
+        "immune": [
+          "vacuum"
+        ],
+        "withholdsFeats": []
+      },
+      "effects": [],
+      "flags": {},
+      "_id": "d2ca9029e790418b"
     }
   ],
   "effects": [],

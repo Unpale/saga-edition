@@ -428,7 +428,7 @@
         "category": "weapon",
         "quantity": 1,
         "cost": "",
-        "costBase": 0,
+        "costBase": 500,
         "costBySize": false,
         "stock": true,
         "emplacementPoints": 0,
