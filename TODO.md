@@ -4,23 +4,14 @@ Things decided on but not built yet.
 
 ## Waiting on the owner
 
-Questions where the rule text leaves something open. Each says what the system does now.
+**Do mines make an attack roll at all?** The mine entries give damage and a burst, and no attack roll. The system made every mine a
+hazard that attacks everyone in its burst at +10 against Reflex Defense, half damage on a miss, after the hazards that are mines
+(Forgotten Minefield +15, Detonite +10, Repulsorlift Inhibitor +10). The mine descriptions' "half to those it misses" is that
+reading, not the entries' words. Other answers: no roll, everyone in the burst takes the damage; or something else the owner names.
 
-**Increased Agility and a character with no climb or swim speed.** The feat says your climb speed and swim speed go up by 2 squares.
-Most species have neither speed: they climb and swim with Climb and Swim checks, at part of their normal speed. What does the feat
-do for, say, a Human who takes it? Now: nothing for climbing and swimming. Other answers: a climb and swim speed of 2 squares, or a
-successful check moves them 2 squares further.
-
-**A droid system whose installation fails.** Putting a system on a droid (an arm, a processor, a tool) takes a Mechanics check. When
-the check fails, what happens? Now: nothing is lost, and trying again costs only the time again. For vehicle systems the rules say
-that missing by less than 10 lets you try again for half the cost with +5; should droid systems work the same way?
-
-**What attack a mine makes.** None of the mine entries says what attack roll a mine makes against those in its blast. Every mine now
-attacks at +10, the number the hazard rules give placed explosives. Is +10 right?
-
-**A human follower's borrowed feature.** A human follower picks one template (Aggressive, Defensive or Utility) and may borrow one
-thing from another template. Can that one thing be the other template's base attack bonus? For example, a Defensive follower that
-takes the Aggressive template's better base attack bonus. Now: yes.
+**A human follower's one item from another template.** The followers rules (Special Follower Types, Human Followers) let a human
+follower take one item from a follower template other than its own; the examples are a defense bonus and an ability bonus. Can that
+item be the other template's base attack progression (a Defensive follower taking Aggressive's full one)? Now: yes.
 
 ## Topics the owner will explain
 
