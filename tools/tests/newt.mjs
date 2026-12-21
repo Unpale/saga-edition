@@ -1,4 +1,4 @@
-import fs from "node:fs"; import { collectModifiers as C, rollModifiers as R } from new URL("../../module/", import.meta.url).href + "modifiers.mjs";
+import fs from "node:fs"; import { collectModifiers as C, rollModifiers as R } from "../../module/modifiers.mjs";
 const g = f => JSON.parse(fs.readFileSync(`packs/_source/${f}.json`, "utf8"));
 const res = (item, f) => f.includes("wis") ? 3 : f.includes("str") ? 2 : 4;
 const t = (n, got, want) => console.log(got === want ? "pass" : "FAIL", n, got, want);

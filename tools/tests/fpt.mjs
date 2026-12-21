@@ -1,4 +1,4 @@
-import * as F from new URL("../../module/", import.meta.url).href + "forcepoints.mjs";
+import * as F from "../../module/forcepoints.mjs";
 const t = (n, got, want) => console.log(JSON.stringify(got) === JSON.stringify(want) ? "pass" : "FAIL", n, got, want);
 t("dice", [1,7,8,14,15,20].map(F.forceDice), [1,1,2,2,3,3]);
 t("daily", [1,5,6,10,11,15,16,20].map(F.dailyForcePoints), [1,1,2,2,3,3,4,4]);

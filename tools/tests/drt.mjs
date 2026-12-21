@@ -1,5 +1,5 @@
-import fs from "node:fs"; import { collectModifiers as C } from new URL("../../module/", import.meta.url).href + "modifiers.mjs";
-import { applicableDR as D } from new URL("../../module/", import.meta.url).href + "damage.mjs";
+import fs from "node:fs"; import { collectModifiers as C } from "../../module/modifiers.mjs";
+import { applicableDR as D } from "../../module/damage.mjs";
 const g = f => JSON.parse(fs.readFileSync(`packs/_source/${f}.json`, "utf8"));
 const t = (n, got, want) => console.log(got === want ? "pass" : "FAIL", n, got, want);
 let c = C([g("armor/microbe-armor")], () => 0, { states: new Set() });
