@@ -92,6 +92,7 @@ const FINDERS = [
   [/\.turnsInto$/, ["weapon"]],
   [/\.needsEffect$/, ["talent", "feat", "forcePower"]],
   [/^system\.givesWeapons$/, ["weapon"]],
+  [/^system\.givesGear$/, ["equipment"]],
   [/\.(goesWith|uncountedWith|forItem)$/, ["talent", "feat"]],
   [/^system\.(follower\.(feats|allFeats)|feats)$/, ["feat"]],
   [/^system\.follower\.(species|allSpecies)$/, ["species"]]

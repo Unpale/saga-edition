@@ -37,7 +37,7 @@ const SECTIONS = {
   comesBack: ["recurs", "recurrence", "initiative", "endsOnMiss", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "special"],
   fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNames", "onlyCategories"],
   leads: ["follower", "followersOnly", "followerTrade", "abilityChoices", "abilityBonus", "ability", "baseAttack", "feats", "skillPicks", "only"],
-  use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "addsClassSkills", "givesWeapons", "rules", "immune", "offerOnAttack", "tags"]
+  use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
 };
 
 /** Fields of an effect and of a modifier that are a box to fill in or to tick, and nothing more: their words are SAGA.Edit.<name>. */
@@ -392,6 +392,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !system.rules?.has("dropsDescriptor") && !says.includes("@chosenPower") ) hidden.add("chosenPower");
     if ( system.rules?.has("skillSwap") ) hidden.delete("chosenSkill"); else hidden.add("givesUpSkill");
     if ( !["talent", "feat"].includes(item.type) ) hidden.add("addsClassSkills").add("givesWeapons");
+    if ( !["armor", "equipment", "weapon"].includes(item.type) ) hidden.add("givesGear");
     if ( system.rules?.has("weaponProficiency") || system.rules?.has("tripleCrit") ) hidden.delete("weaponGroup");
     hidden.add("orders");
     if ( this.isEditable && (item.type === "talent") ) {

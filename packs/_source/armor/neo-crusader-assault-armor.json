@@ -118,32 +118,16 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "speed",
-        "value": 0,
-        "condition": "Built-in jet pack: fly speed 4 squares",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Helmet with comlink and helmet package, usable only with Armor Proficiency (Heavy). Up to 24 hours of life support. Built-in jet pack limited to fly speed 4. Six unused upgrade slots.</p>"
+    "description": "<p>Helmet with comlink and helmet package, usable only with Armor Proficiency (Heavy). Up to 24 hours of life support. Built-in jet pack limited to fly speed 4. Six unused upgrade slots.</p>",
+    "givesGear": [
+      "Built-in Jet Pack (4 Squares)"
+    ]
   },
   "effects": [],
   "folder": null,

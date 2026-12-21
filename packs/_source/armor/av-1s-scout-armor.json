@@ -99,32 +99,16 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "speed",
-        "value": 0,
-        "condition": "Silent repulsorlift jet pack: fly speed 4 squares",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package and glow rod. Its repulsorlift works as a silent jet pack (no noise, heat or flames) with fly speed 4.</p>"
+    "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package and glow rod. Its repulsorlift works as a silent jet pack (no noise, heat or flames) with fly speed 4.</p>",
+    "givesGear": [
+      "Built-in Jet Pack (4 Squares)"
+    ]
   },
   "effects": [],
   "folder": null,

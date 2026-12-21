@@ -473,8 +473,6 @@ compendium. A number in brackets is how many of them have it. On each actor thes
   themselves or are offered where they apply, but for the Farseeing extras of Visions and Wild Sense.
 - **Senses (1).** Named in the notes; nothing is applied to what the creature can see or notice:
   Poor Vision
-- **Jet packs built into armor.** The Neo-Crusader and Mandalorian armors say their jet pack in words; the ready-made
-  NPCs who wear one carry a Built-in Jet Pack item that is switched on like any other.
 - **Possessions with no compendium entry (158).** Named in the notes of whoever carries them. Some are
   only clothing; some are armor or weapons the Equipment, Armor and Weapons compendiums lack:
   Jedi Robes (16); Various Personal Belongings (15); Officer's Uniform (9); Holorecorder (6); Uniform (4);

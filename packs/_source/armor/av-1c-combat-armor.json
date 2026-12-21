@@ -100,32 +100,16 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "speed",
-        "value": 0,
-        "condition": "Silent repulsorlift jet pack (normal jet pack rules)",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package. Its repulsorlift works as a jet pack under the normal rules but makes no noise, heat or flames.</p>"
+    "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package. Its repulsorlift works as a jet pack under the normal rules but makes no noise, heat or flames.</p>",
+    "givesGear": [
+      "Built-in Jet Pack"
+    ]
   },
   "effects": [],
   "folder": null,

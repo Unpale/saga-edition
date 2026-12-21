@@ -81,12 +81,16 @@ export function configureEffects() {
     if ( them?.system.hp ) await them.update({ "system.hp.value": Math.min(them.system.hp.max, them.system.hp.value + delta) });
   });
   onRelay("endEffects", async ({ actor, ids, taken = false }) => { const a = await fromUuid(actor); const there = (ids ?? []).filter(id => a?.effects.has(id)); if ( there.length ) await a.deleteEmbeddedDocuments("ActiveEffect", there, taken ? { sagaTaken: true } : {}); });
-  // A talent or feat that gives a natural weapon: it comes with it and goes with it.
+  // A talent or feat that gives a natural weapon, or gear with more built into it (armor's jet pack): it comes with it and goes with it.
   Hooks.on("createItem", async (item, options, userId) => {
-    const names = [...(item.system?.givesWeapons ?? [])].map(n => n.trim().toLowerCase()).filter(Boolean), pack = names.length ? game.packs.get("saga-edition.weapons") : null;
-    if ( !pack || (userId !== game.user.id) || !(item.parent instanceof foundry.documents.Actor) || item.parent.items.some(i => i.flags?.[ID]?.givenBy === item.id) ) return;
-    const found = (await pack.getIndex()).filter(e => names.includes(e.name.trim().toLowerCase()));
-    const made = (await Promise.all(found.map(e => pack.getDocument(e._id)))).map(w => foundry.utils.mergeObject(w.toObject(), { flags: { [ID]: { givenBy: item.id } } }));
+    if ( (userId !== game.user.id) || !(item.parent instanceof foundry.documents.Actor) || item.parent.items.some(i => i.flags?.[ID]?.givenBy === item.id) ) return;
+    const made = [];
+    for ( const [field, key] of [["givesWeapons", "weapons"], ["givesGear", "equipment"]] ) {
+      const names = [...(item.system?.[field] ?? [])].map(n => n.trim().toLowerCase()).filter(Boolean), pack = names.length ? game.packs.get(`saga-edition.${key}`) : null;
+      if ( !pack ) continue;
+      const found = (await pack.getIndex()).filter(e => names.includes(e.name.trim().toLowerCase()));
+      for ( const doc of await Promise.all(found.map(e => pack.getDocument(e._id))) ) { const data = foundry.utils.mergeObject(doc.toObject(), { flags: { [ID]: { givenBy: item.id } } }); delete data._id; made.push(data); }
+    }
     if ( made.length ) await item.parent.createEmbeddedDocuments("Item", made);
   });
   Hooks.on("deleteItem", (item, options, userId) => {

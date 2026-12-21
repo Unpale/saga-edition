@@ -1351,25 +1351,6 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "speed",
-            "value": 0,
-            "condition": "Built-in jet pack (see Jet Pack rules)",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -1377,7 +1358,10 @@
           "lowLightVision"
         ],
         "description": "<p>A wearer proficient with light armor gets an internal comlink and Helmet Package (+2 equipment bonus on Perception, low-light vision). Up to 10 hours of life support for vacuum or any other hostile environment. Comes with a built-in jet pack and has four unused upgrade slots.</p>",
-        "equipped": true
+        "equipped": true,
+        "givesGear": [
+          "Built-in Jet Pack"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1733,70 +1717,6 @@
       "flags": {}
     },
     {
-      "_id": "d38d2c5f539a80e3",
-      "name": "Jet Pack",
-      "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
-      "system": {
-        "category": "Survival",
-        "implant": "",
-        "rejection": 0,
-        "surgeryCost": 0,
-        "rejected": false,
-        "quantity": 1,
-        "weight": 30,
-        "cost": 300,
-        "carry": "carried",
-        "hands": 1,
-        "container": "",
-        "availability": [],
-        "isContainer": false,
-        "capacity": 0,
-        "action": "swift",
-        "actionTimes": 1,
-        "grantsFeats": [],
-        "requirements": "",
-        "repeatable": false,
-        "limit": "",
-        "maxUses": 1,
-        "usedCount": 0,
-        "used": false,
-        "activatable": true,
-        "active": false,
-        "weaponGroup": "",
-        "chosenSkill": "",
-        "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "moves.fly",
-            "value": 6,
-            "condition": ""
-          },
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "DC 20 when landing after moving more than 12 squares in the same turn, or fall prone",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "effects": [],
-        "rules": [],
-        "description": "<p>Swift action to activate: fly speed 6 squares until the end of your turn. Holds 10 charges; when run continuously, later rounds need no swift action. Landing after moving more than 12 squares in one turn needs a DC 20 Pilot check or you fall prone. Lifts up to 180 kg.</p>",
-        "stackable": false,
-        "size": "medium",
-        "charges": 10,
-        "chargesLeft": 10
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 24000,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {}
-    },
-    {
       "_id": "ef6a740a19b2434c",
       "name": "Electrobinoculars",
       "type": "equipment",
@@ -1902,6 +1822,74 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "_id": "0e706942ab09e81c",
+      "name": "Built-in Jet Pack",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Survival",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "swift",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "moves.fly",
+            "value": 6,
+            "condition": ""
+          },
+          {
+            "target": "skill.pilot",
+            "value": 0,
+            "condition": "DC 20 when landing after moving more than 12 squares in the same turn, or fall prone",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A jet pack built into a suit of armor, on the sheet for as long as the armor is. Swift action to switch on: fly speed 6 squares until the end of the turn, with 10 charges; kept running, later rounds need no swift action. Landing after more than 12 squares in one turn needs a DC 20 Pilot check, or the wearer falls prone.</p>",
+        "stackable": false,
+        "size": "medium",
+        "charges": 10,
+        "chargesLeft": 10
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "saga-edition": {
+          "givenBy": "01e5da5a6839f8cb"
+        }
+      }
     }
   ],
   "effects": [],

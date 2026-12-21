@@ -34,7 +34,7 @@
           {
             "target": "skill.all",
             "value": 0,
-            "condition": "Inspire Haste",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "quicker",

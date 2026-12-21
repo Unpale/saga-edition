@@ -263,6 +263,8 @@ export const automation = () => ({
   chosenPower: text("SAGA.Item.ChosenPower"),
   // Weapons that are part of the body, given with it, by name.
   givesWeapons: new f.SetField(new f.StringField(), { label: "SAGA.Item.GivesWeapons" }),
+  // Gear built into it (armor's jet pack): put beside it on whoever gets it, and taken away with it.
+  givesGear: new f.SetField(new f.StringField(), { label: "SAGA.Item.GivesGear" }),
   // Skills it makes class skills.
   addsClassSkills: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.skills).map(key => [key, `SAGA.Skill.${key}`])) }), { label: "SAGA.Item.AddsClassSkills" }),
   givesUpSkill: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.GivesUpSkill",

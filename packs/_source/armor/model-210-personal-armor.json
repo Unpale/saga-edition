@@ -119,32 +119,16 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "speed",
-        "value": 0,
-        "condition": "Built-in jet pack (normal jet pack rules)",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Powered armor with a built-in helmet package, jet pack, liquid cable dispenser and vacuum seals. +2 equipment bonus to Strength checks to lift, drag or pull an object.</p>"
+    "description": "<p>Powered armor with a built-in helmet package, jet pack, liquid cable dispenser and vacuum seals. +2 equipment bonus to Strength checks to lift, drag or pull an object.</p>",
+    "givesGear": [
+      "Built-in Jet Pack"
+    ]
   },
   "effects": [],
   "folder": null,

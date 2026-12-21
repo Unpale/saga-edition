@@ -1065,25 +1065,6 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "speed",
-            "value": 0,
-            "condition": "Built-in jet pack: fly speed 4 squares",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -1091,7 +1072,10 @@
           "lowLightVision"
         ],
         "description": "<p>Helmet with comlink and helmet package, usable only with Armor Proficiency (Heavy). Up to 24 hours of life support. Built-in jet pack limited to fly speed 4. Six unused upgrade slots.</p>",
-        "equipped": true
+        "equipped": true,
+        "givesGear": [
+          "Built-in Jet Pack (4 Squares)"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1506,8 +1490,8 @@
       "flags": {}
     },
     {
-      "_id": "c85578da0c6c0be9",
-      "name": "Built-in Jet Pack",
+      "_id": "aeb52afa838e162e",
+      "name": "Built-in Jet Pack (4 Squares)",
       "type": "equipment",
       "img": "icons/svg/item-bag.svg",
       "system": {
@@ -1555,7 +1539,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>The jet pack built into the armor: swift action to switch on, fly speed 4 squares until the end of the turn, 10 charges. Landing after more than 12 squares in a turn needs a DC 20 Pilot check or the wearer falls prone.</p>",
+        "description": "<p>A jet pack built into a suit of armor, on the sheet for as long as the armor is. Swift action to switch on: fly speed 4 squares until the end of the turn, with 10 charges; kept running, later rounds need no swift action. Landing after more than 12 squares in one turn needs a DC 20 Pilot check, or the wearer falls prone. Some armors limit their pack to 4 squares.</p>",
         "stackable": false,
         "size": "medium",
         "charges": 10,
@@ -1567,7 +1551,11 @@
       "ownership": {
         "default": 0
       },
-      "flags": {}
+      "flags": {
+        "saga-edition": {
+          "givenBy": "f2b813c9da395038"
+        }
+      }
     }
   ],
   "effects": [],

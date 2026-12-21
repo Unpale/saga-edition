@@ -452,6 +452,7 @@
       "ChosenPower": "Chosen Force power",
       "GivesUpSkill": "Trained skill given up",
       "GivesWeapons": "Natural weapons it gives",
+      "GivesGear": "Gear built into it",
       "AddsClassSkills": "Class skills it adds",
       "ChosenSkill": "Chosen Skill",
       "LightWeapon": "Light Weapon (only when no size is set)",
