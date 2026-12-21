@@ -91,7 +91,7 @@
         "costBase": 0,
         "costBySize": false,
         "stock": true,
-        "emplacementPoints": 0,
+        "emplacementPoints": 3,
         "availability": "Military",
         "station": "017ac2d0",
         "damage": "5d10",

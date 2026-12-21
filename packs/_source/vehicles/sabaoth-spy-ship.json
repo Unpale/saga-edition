@@ -200,7 +200,8 @@
         "category": "shield",
         "shieldRating": 105,
         "shieldCurrent": 105,
-        "active": true
+        "active": true,
+        "emplacementPoints": 5
       },
       "effects": [],
       "folder": null,
@@ -286,7 +287,8 @@
         "description": "",
         "stock": true,
         "category": "hyperdrive",
-        "hyperdriveClass": 18
+        "hyperdriveClass": 18,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

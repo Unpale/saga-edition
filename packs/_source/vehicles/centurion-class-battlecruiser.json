@@ -339,7 +339,8 @@
         "range": "laserCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,
@@ -435,7 +436,8 @@
         "category": "shield",
         "shieldRating": 140,
         "shieldCurrent": 140,
-        "active": true
+        "active": true,
+        "emplacementPoints": 7
       },
       "effects": [],
       "folder": null,

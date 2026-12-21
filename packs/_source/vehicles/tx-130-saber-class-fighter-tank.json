@@ -224,7 +224,7 @@
         "costBase": 0,
         "costBySize": false,
         "stock": true,
-        "emplacementPoints": 0,
+        "emplacementPoints": 1,
         "availability": "Military",
         "station": "21373d1c",
         "damage": "8d10",
@@ -309,7 +309,8 @@
         "damageType": "energy",
         "ammoType": "Missiles",
         "ammoCapacity": 16,
-        "ammoLeft": 16
+        "ammoLeft": 16,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,
@@ -330,7 +331,8 @@
         "category": "shield",
         "shieldRating": 5,
         "shieldCurrent": 5,
-        "active": true
+        "active": true,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

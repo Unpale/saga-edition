@@ -189,7 +189,8 @@
         "damageType": "energy",
         "ammoType": "Advanced Concussion Missiles",
         "ammoCapacity": 20,
-        "ammoLeft": 20
+        "ammoLeft": 20,
+        "emplacementPoints": 3
       },
       "effects": [],
       "folder": null,

@@ -1,8 +1,10 @@
-# Stock vehicle weapons with no price
+# Stock vehicle weapons with no cost
 
-Stock weapons of craft that still have no emplacement points or cost. 26 were given those of a weapon with the same statistics
-under another name (tools/authoring/stock-infer.cjs, 2026-12-21: a listed weapon of the same statistics first, else the priced stock
-weapons when they agree or two in three of them do). These are left: no weapon shares their statistics, or those that do disagree.
+26 unpriced stock weapons were given the cost and points of a weapon with the same statistics under another name
+(tools/authoring/stock-infer.cjs, 2026-12-21: a listed weapon of the same statistics first, else the priced stock weapons when
+they agree or two in three of them do). These had no such weapon, or ones that disagree. They cost 0, for the GM to set on the
+system's sheet; their emplacement points are those of the listed weapon of the same scale nearest in damage
+(tools/authoring/stock-points.cjs).
 The key is damage | multiplier | battery | ion | autofire | area | tractor | guided | point-defense.
 
 - 3x Laser Cannon, Point-Defense, Battery [2d10|2|4||auto||||pd] no twin

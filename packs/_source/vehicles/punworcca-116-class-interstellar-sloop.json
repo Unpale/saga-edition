@@ -85,7 +85,7 @@
         "costBase": 0,
         "costBySize": false,
         "stock": true,
-        "emplacementPoints": 0,
+        "emplacementPoints": 1,
         "availability": "Licensed",
         "station": "ea6d6a9d",
         "damage": "",

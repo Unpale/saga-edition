@@ -164,7 +164,7 @@
         "ammoType": "Energy Bomblets",
         "ammoCapacity": 10,
         "ammoLeft": 10,
-        "emplacementPoints": 0,
+        "emplacementPoints": 10,
         "costBase": 0,
         "costBySize": false
       },

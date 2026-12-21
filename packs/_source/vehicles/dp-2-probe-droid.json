@@ -82,7 +82,8 @@
         "range": "",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,
@@ -142,7 +143,8 @@
         "damageType": "energy",
         "ammoType": "Space-Beacons",
         "ammoCapacity": 16,
-        "ammoLeft": 16
+        "ammoLeft": 16,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

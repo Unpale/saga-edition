@@ -195,7 +195,8 @@
         "category": "shield",
         "shieldRating": 5,
         "shieldCurrent": 5,
-        "active": true
+        "active": true,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

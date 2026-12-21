@@ -153,7 +153,8 @@
         "damageType": "energy",
         "ammoType": "Drop Net",
         "ammoCapacity": 1,
-        "ammoLeft": 1
+        "ammoLeft": 1,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

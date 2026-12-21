@@ -167,7 +167,8 @@
         "damageType": "energy",
         "ammoType": "Concussion Projectiles",
         "ammoCapacity": 4,
-        "ammoLeft": 4
+        "ammoLeft": 4,
+        "emplacementPoints": 2
       },
       "effects": [],
       "folder": null,

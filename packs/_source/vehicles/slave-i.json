@@ -257,7 +257,8 @@
         "damageType": "energy",
         "ammoType": "Tracking Proton Torpedoes",
         "ammoCapacity": 4,
-        "ammoLeft": 4
+        "ammoLeft": 4,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

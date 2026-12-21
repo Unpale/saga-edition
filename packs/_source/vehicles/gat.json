@@ -154,7 +154,8 @@
         "damageType": "energy",
         "ammoType": "Missiles",
         "ammoCapacity": 24,
-        "ammoLeft": 24
+        "ammoLeft": 24,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

@@ -320,7 +320,8 @@
         "description": "",
         "stock": true,
         "category": "hyperdrive",
-        "hyperdriveClass": 7
+        "hyperdriveClass": 7,
+        "emplacementPoints": 2
       },
       "effects": [],
       "folder": null,

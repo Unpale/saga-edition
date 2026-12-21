@@ -117,7 +117,8 @@
         "damageType": "energy",
         "ammoType": "Torpedoes",
         "ammoCapacity": 12,
-        "ammoLeft": 12
+        "ammoLeft": 12,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

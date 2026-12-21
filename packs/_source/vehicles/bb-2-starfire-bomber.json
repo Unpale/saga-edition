@@ -213,7 +213,8 @@
         "damageType": "energy",
         "ammoType": "Interceptor Missiles",
         "ammoCapacity": 10,
-        "ammoLeft": 10
+        "ammoLeft": 10,
+        "emplacementPoints": 2
       },
       "effects": [],
       "folder": null,
@@ -245,7 +246,8 @@
         "damageType": "energy",
         "ammoType": "Proton Torpedo Salvos",
         "ammoCapacity": 2,
-        "ammoLeft": 2
+        "ammoLeft": 2,
+        "emplacementPoints": 3
       },
       "effects": [],
       "folder": null,

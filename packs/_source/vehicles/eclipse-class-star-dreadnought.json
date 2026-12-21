@@ -265,7 +265,8 @@
         "range": "",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 100
       },
       "effects": [],
       "folder": null,
@@ -639,7 +640,8 @@
         "category": "shield",
         "shieldRating": 500,
         "shieldCurrent": 500,
-        "active": true
+        "active": true,
+        "emplacementPoints": 25
       },
       "effects": [],
       "folder": null,

@@ -116,7 +116,8 @@
         "damageType": "energy",
         "ammoType": "Marker Missiles",
         "ammoCapacity": 8,
-        "ammoLeft": 8
+        "ammoLeft": 8,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

@@ -88,7 +88,7 @@
         "ammoType": "Heavy Ordnance Shells",
         "ammoCapacity": 48,
         "ammoLeft": 48,
-        "emplacementPoints": 0,
+        "emplacementPoints": 3,
         "costBase": 0,
         "costBySize": false,
         "modifiers": [],

@@ -279,7 +279,8 @@
         "damageType": "energy",
         "ammoType": "Super-Heavy Concussion Missiles",
         "ammoCapacity": 36,
-        "ammoLeft": 36
+        "ammoLeft": 36,
+        "emplacementPoints": 20
       },
       "effects": [],
       "folder": null,
@@ -300,7 +301,8 @@
         "category": "shield",
         "shieldRating": 75,
         "shieldCurrent": 75,
-        "active": true
+        "active": true,
+        "emplacementPoints": 4
       },
       "effects": [],
       "folder": null,
@@ -386,7 +388,8 @@
         "description": "",
         "stock": true,
         "category": "hyperdrive",
-        "hyperdriveClass": 12
+        "hyperdriveClass": 12,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

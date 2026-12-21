@@ -108,7 +108,7 @@
         "costBase": 0,
         "costBySize": false,
         "stock": true,
-        "emplacementPoints": 0,
+        "emplacementPoints": 1,
         "availability": "Military",
         "station": "d442a536",
         "damage": "8d6",
@@ -174,7 +174,8 @@
         "category": "shield",
         "shieldRating": 5,
         "shieldCurrent": 5,
-        "active": true
+        "active": true,
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,

@@ -182,7 +182,8 @@
         "range": "laserCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,
@@ -204,7 +205,7 @@
         "costBase": 0,
         "costBySize": false,
         "stock": true,
-        "emplacementPoints": 0,
+        "emplacementPoints": 1,
         "availability": "Military",
         "station": "faeb75e9",
         "damage": "8d10",

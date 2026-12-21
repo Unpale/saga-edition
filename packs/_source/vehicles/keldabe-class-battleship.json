@@ -273,7 +273,8 @@
         "range": "missile",
         "tractor": false,
         "guided": true,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 20
       },
       "effects": [],
       "folder": null,

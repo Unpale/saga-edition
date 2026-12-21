@@ -111,7 +111,8 @@
         "range": "ionCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 20
       },
       "effects": [],
       "folder": null,

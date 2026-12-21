@@ -82,7 +82,8 @@
         "range": "blasterCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,
@@ -109,7 +110,8 @@
         "range": "missile",
         "tractor": false,
         "guided": true,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 2
       },
       "effects": [],
       "folder": null,

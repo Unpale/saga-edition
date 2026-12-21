@@ -232,7 +232,8 @@
         "range": "laserCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy"
+        "damageType": "energy",
+        "emplacementPoints": 1
       },
       "effects": [],
       "folder": null,
@@ -318,7 +319,8 @@
         "description": "",
         "stock": true,
         "category": "hyperdrive",
-        "hyperdriveClass": 0.5
+        "hyperdriveClass": 0.5,
+        "emplacementPoints": 4
       },
       "effects": [],
       "folder": null,

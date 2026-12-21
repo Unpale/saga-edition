@@ -97,7 +97,7 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 0,
+        "emplacementPoints": 2,
         "costBase": 0,
         "costBySize": false
       },
