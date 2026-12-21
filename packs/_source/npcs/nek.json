@@ -58,10 +58,10 @@
         "naturalArmor": 3
       },
       "fortitude": {
-        "misc": -1
+        "misc": 0
       },
       "will": {
-        "misc": -1
+        "misc": 0
       }
     },
     "skills": {
@@ -501,6 +501,59 @@
       "_id": "a8ef1c3ebe51b8dd",
       "folder": null,
       "sort": 8000
+    },
+    {
+      "_id": "UBqO2UmEU7Jnx5gB",
+      "name": "Combat Jumpsuit",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "light",
+        "reflex": 4,
+        "fortitude": 0,
+        "maxDex": 4,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 8,
+        "cost": 1500,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "licensed"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Standard armor with no special rules.</p>",
+        "nickname": "Cybernetic Armor"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {}
     }
   ],
   "effects": [],

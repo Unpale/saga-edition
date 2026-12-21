@@ -58,7 +58,7 @@
         "naturalArmor": 10
       },
       "fortitude": {
-        "misc": -4
+        "misc": 0
       },
       "will": {
         "misc": 0

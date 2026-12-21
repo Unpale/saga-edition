@@ -71,11 +71,11 @@
     "skills": {
       "perception": {
         "trained": true,
-        "misc": -3
+        "misc": 0
       },
       "survival": {
         "trained": true,
-        "misc": -3
+        "misc": 0
       }
     },
     "notes": "<p>Huge Beast 10</p>"

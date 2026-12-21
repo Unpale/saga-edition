@@ -55,7 +55,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 1
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -64,35 +64,35 @@
     "skills": {
       "acrobatics": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "deception": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "initiative": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "gatherInformation": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "knowledgeGalacticLore": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "perception": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "stealth": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "survival": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Scoundrel 3/Scout 4/Gunslinger 1</p><p>Dark Side Score 4</p>"

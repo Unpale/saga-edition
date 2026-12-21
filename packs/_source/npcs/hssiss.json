@@ -63,16 +63,16 @@
         "naturalArmor": 9
       },
       "fortitude": {
-        "misc": 4
+        "misc": 0
       },
       "will": {
-        "misc": 4
+        "misc": 0
       }
     },
     "skills": {
       "stealth": {
         "trained": true,
-        "misc": 5
+        "misc": 0
       }
     },
     "notes": "<p>Large Aquatic Beast 5</p>"

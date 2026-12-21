@@ -54,7 +54,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 3
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -1766,6 +1766,127 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "C9P5MpC64YcxELnx",
+      "name": "Ceremonial Armor",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "medium",
+        "reflex": 7,
+        "fortitude": 0,
+        "maxDex": 2,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 13,
+        "cost": 5000,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "restricted"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Standard armor with no special rules.</p>",
+        "nickname": "Royal Guard Armor"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {}
+    },
+    {
+      "_id": "blQsedigBPcTfcJa",
+      "name": "Helmet Package",
+      "type": "upgrade",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "kind": "armor",
+        "slots": 0,
+        "cost": 4000,
+        "costText": "",
+        "availability": "Common",
+        "only": "",
+        "scratchBuilt": false,
+        "fittedTo": "C9P5MpC64YcxELnx",
+        "shieldRating": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fitted in the armor's helmet. The wearer gains a +2 equipment bonus on Perception checks and low-light vision, and has a hands-free comlink. Fitting it takes 1 hour and a DC 20 Mechanics check.</p>",
+        "prefix": "Helmeted",
+        "costShare": 0,
+        "onlyTypes": [],
+        "onlyWay": "",
+        "onlyGroups": [],
+        "onlyExotic": false,
+        "onlyNotGroups": [],
+        "onlyDamage": [],
+        "onlySizeMin": "",
+        "onlySizeMax": "",
+        "onlyArmor": [],
+        "onlyLoaded": false,
+        "onlyAutofireOnly": false,
+        "onlySingleShot": false,
+        "onlyNotLightsaber": false,
+        "onlyNames": [],
+        "onlyCategories": [],
+        "improves": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

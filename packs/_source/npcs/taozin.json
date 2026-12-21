@@ -64,10 +64,10 @@
         "naturalArmor": 15
       },
       "fortitude": {
-        "misc": 13
+        "misc": 0
       },
       "will": {
-        "misc": 13
+        "misc": 0
       }
     },
     "skills": {

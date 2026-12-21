@@ -61,7 +61,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 2
+        "misc": 0
       },
       "perception": {
         "trained": true

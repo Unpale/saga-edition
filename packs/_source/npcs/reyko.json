@@ -67,7 +67,7 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       }
     },
     "notes": "<p>Large Beast 6</p>"

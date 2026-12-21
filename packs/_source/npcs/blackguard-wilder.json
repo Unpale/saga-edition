@@ -64,7 +64,7 @@
       },
       "endurance": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "perception": {
         "trained": true

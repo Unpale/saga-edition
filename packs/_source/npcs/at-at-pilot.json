@@ -49,10 +49,10 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 4
+        "misc": 0
       },
       "fortitude": {
-        "misc": 1
+        "misc": 0
       },
       "will": {
         "misc": 0

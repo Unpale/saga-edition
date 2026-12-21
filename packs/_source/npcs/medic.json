@@ -63,7 +63,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "knowledgeTactics": {
         "trained": true

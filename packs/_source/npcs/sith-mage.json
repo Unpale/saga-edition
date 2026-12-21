@@ -63,7 +63,7 @@
     "skills": {
       "deception": {
         "trained": true,
-        "misc": 5
+        "misc": 0
       },
       "gatherInformation": {
         "trained": true

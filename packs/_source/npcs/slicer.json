@@ -68,7 +68,7 @@
       },
       "gatherInformation": {
         "trained": true,
-        "misc": 7
+        "misc": 0
       },
       "knowledgeGalacticLore": {
         "trained": true
@@ -81,7 +81,7 @@
       },
       "persuasion": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "useComputer": {
         "trained": true

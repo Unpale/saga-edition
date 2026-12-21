@@ -66,8 +66,8 @@
         "trained": true
       },
       "stealth": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       },
       "treatInjury": {
         "trained": true

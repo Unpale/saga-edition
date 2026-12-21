@@ -54,19 +54,19 @@
     },
     "defenses": {
       "reflex": {
-        "misc": -2
+        "misc": 0
       },
       "fortitude": {
-        "misc": 1
+        "misc": 0
       },
       "will": {
-        "misc": 1
+        "misc": 0
       }
     },
     "skills": {
       "stealth": {
         "trained": true,
-        "misc": -10
+        "misc": 0
       }
     },
     "notes": "<p>Tiny (Swarm) Beast 1</p>"

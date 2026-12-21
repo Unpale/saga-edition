@@ -72,7 +72,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "useTheForce": {
         "trained": true

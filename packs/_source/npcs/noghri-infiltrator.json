@@ -49,7 +49,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": -1
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -73,7 +73,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": -5
+        "misc": 0
       }
     },
     "notes": "<p>Small Noghri Scout 3/Soldier 4/Infiltrator 4</p><p>Dark Side Score 8</p><ul><li>Carries: Primitive Clothing</li></ul>"

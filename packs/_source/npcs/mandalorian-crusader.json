@@ -56,7 +56,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": -1
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -68,7 +68,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "mechanics": {
         "trained": true

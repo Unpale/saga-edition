@@ -49,7 +49,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 2
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -64,7 +64,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": -5
+        "misc": 0
       },
       "survival": {
         "trained": true
@@ -879,6 +879,56 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "mv59ZmWfoEaTG8KX",
+      "name": "Blast Helmet and Vest",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "light",
+        "reflex": 2,
+        "fortitude": 0,
+        "maxDex": 5,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 3,
+        "cost": 500,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Standard armor with no special rules.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

@@ -54,10 +54,10 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 4
+        "misc": 0
       },
       "fortitude": {
-        "misc": 3
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -66,11 +66,11 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 9
+        "misc": 0
       },
       "pilot": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p><ul><li>Carries: Fire-Resistant Clone Trooper Armor</li></ul>"
@@ -1193,6 +1193,141 @@
       },
       "folder": null,
       "sort": 19000
+    },
+    {
+      "_id": "3qXreL5reUCdHUCW",
+      "name": "AV-1C Combat Armor",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "heavy",
+        "reflex": 9,
+        "fortitude": 4,
+        "maxDex": 1,
+        "attuned": false,
+        "powered": true,
+        "upgradeSlots": 2,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 25,
+        "cost": 25000,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "restricted",
+          "rare"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "condition": "Low-light vision",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "type": "equipment"
+          },
+          {
+            "target": "skill.endurance",
+            "value": 0,
+            "condition": "Vacuum sealed",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "speed",
+            "value": 0,
+            "condition": "Silent repulsorlift jet pack (normal jet pack rules)",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package. Its repulsorlift works as a jet pack under the normal rules but makes no noise, heat or flames.</p>",
+        "nickname": "Fire-Resistant Clone Trooper Armor"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {}
     }
   ],
   "effects": [],

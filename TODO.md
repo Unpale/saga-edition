@@ -112,8 +112,9 @@ Things decided on but not built yet.
   system works out something else, the difference is in the "misc" of that number (a creature's Reflex difference is
   its natural armor). Damage reduction (also the kind that counts only against some damage, or even against a lightsaber), and flying,
   swimming, climbing and burrowing speeds, are on the actor. Not
-  done: attack bonuses are the system's own; checked against the blocks, 729 of the 801 lines that can be compared match,
-  and what is left (mostly one or two off, from the blocks themselves) is in `tools/npc-attack-differences.md`; nine have a
+  done: every figure is the system's own, with no hidden adjustments; checked against the blocks, 735 of 801 attack lines
+  and 3,003 of 3,259 defenses and skills match, and what is left (the blocks' own mistakes, with their causes) is in
+  `tools/npc-differences.md`; nine have a
   base attack bonus one off the block's; about 200 kinds of possession with no compendium entry (uniforms, robes,
   some armors) are named in the notes; named individuals and heroes are left out, as are fan-made pages, squads and
   droids (which have a compendium of their own). The class of beasts is in the Classes compendium.

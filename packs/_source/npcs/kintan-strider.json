@@ -67,11 +67,11 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "perception": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       }
     },
     "notes": "<p>Large Beast 6</p><ul><li>Carries: Tree Branch</li></ul>"

@@ -55,7 +55,7 @@
         "misc": 0
       },
       "will": {
-        "misc": -1
+        "misc": 0
       }
     },
     "skills": {
@@ -67,11 +67,11 @@
       },
       "initiative": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "mechanics": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       },
       "pilot": {
         "trained": true

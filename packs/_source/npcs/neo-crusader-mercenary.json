@@ -68,11 +68,11 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 7
+        "misc": 0
       },
       "mechanics": {
         "trained": true,
-        "misc": -2
+        "misc": 0
       }
     },
     "notes": "<p>Medium Zabrak Nonheroic 4/Soldier 2</p><p>Speed: 8 Squares (Jet Pack)</p><p>Dark Side Score 2</p>"

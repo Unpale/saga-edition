@@ -55,7 +55,7 @@
         "misc": 0
       },
       "will": {
-        "misc": -1
+        "misc": 0
       }
     },
     "skills": {
@@ -69,8 +69,8 @@
         "trained": true
       },
       "stealth": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       }
     },
     "notes": "<p>Small Noghri Soldier 3/Scoundrel 3/Scout 1</p><p>Dark Side Score 2</p><ul><li>Carries: Dark Clothing</li></ul>"

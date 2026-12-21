@@ -69,11 +69,11 @@
       },
       "perception": {
         "trained": true,
-        "misc": 5
+        "misc": 0
       },
       "persuasion": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "treatInjury": {
         "trained": true

@@ -49,10 +49,10 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 3
+        "misc": 0
       },
       "fortitude": {
-        "misc": 1
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -775,6 +775,77 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "jSniZ8w2p3MUGbjJ",
+      "name": "Padded Flight Suit",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "light",
+        "reflex": 3,
+        "fortitude": 1,
+        "maxDex": 4,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 5,
+        "cost": 2000,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.endurance",
+            "value": 0,
+            "condition": "Sealed suit: up to 10 hours of life support in vacuum or any hostile environment; protects against decompression and g-forces",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Comes with a helmet and gloves that seal the wearer in, protecting against decompression, g-forces and harmful environments, with up to 10 hours of life support for vacuum or any other hostile environment.</p>",
+        "nickname": "Miner's Suit"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

@@ -49,13 +49,13 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 1
+        "misc": 0
       },
       "fortitude": {
-        "misc": -10
+        "misc": 0
       },
       "will": {
-        "misc": -8
+        "misc": 0
       }
     },
     "skills": {

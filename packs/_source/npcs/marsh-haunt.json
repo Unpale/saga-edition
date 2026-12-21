@@ -58,10 +58,10 @@
         "naturalArmor": 15
       },
       "fortitude": {
-        "misc": 11
+        "misc": 0
       },
       "will": {
-        "misc": 11
+        "misc": 0
       }
     },
     "skills": {
@@ -70,7 +70,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": 5
+        "misc": 0
       },
       "survival": {
         "trained": true

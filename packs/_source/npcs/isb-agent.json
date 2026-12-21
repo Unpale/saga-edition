@@ -51,13 +51,13 @@
     },
     "defenses": {
       "reflex": {
-        "misc": -2
+        "misc": 0
       },
       "fortitude": {
-        "misc": -2
+        "misc": 0
       },
       "will": {
-        "misc": -2
+        "misc": 0
       }
     },
     "skills": {
@@ -78,7 +78,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 3/Scout 3</p><p>Dark Side Score 5</p><ul><li>Carries: ISB Uniform or Street Clothes</li></ul>"

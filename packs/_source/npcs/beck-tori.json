@@ -63,16 +63,16 @@
         "naturalArmor": 22
       },
       "fortitude": {
-        "misc": 13
+        "misc": 0
       },
       "will": {
-        "misc": 11
+        "misc": 0
       }
     },
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "survival": {
         "trained": true

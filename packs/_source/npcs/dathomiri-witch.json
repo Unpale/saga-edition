@@ -74,8 +74,8 @@
         "trained": true
       },
       "persuasion": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       },
       "ride": {
         "trained": true

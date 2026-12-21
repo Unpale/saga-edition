@@ -71,12 +71,12 @@
     },
     "skills": {
       "initiative": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       },
       "stealth": {
         "trained": true,
-        "misc": -15
+        "misc": 0
       },
       "useTheForce": {
         "trained": true

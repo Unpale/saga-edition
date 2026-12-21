@@ -75,7 +75,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": -10
+        "misc": 0
       },
       "persuasion": {
         "trained": true

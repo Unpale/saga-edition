@@ -61,7 +61,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "mechanics": {
         "trained": true

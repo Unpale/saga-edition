@@ -57,7 +57,7 @@
         "misc": 0
       },
       "will": {
-        "misc": -1
+        "misc": 0
       }
     },
     "skills": {
@@ -74,8 +74,8 @@
         "trained": true
       },
       "persuasion": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       },
       "pilot": {
         "trained": true

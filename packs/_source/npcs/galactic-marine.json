@@ -60,10 +60,10 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 3
+        "misc": 0
       },
       "fortitude": {
-        "misc": 2
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -75,11 +75,11 @@
       },
       "initiative": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "perception": {
         "trained": true,
-        "misc": 2
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Soldier 2/Scout 2</p><ul><li>Carries: Clone Spacetrooper Armor</li></ul>"
@@ -1357,6 +1357,140 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "zBahh6qC4bBt2pK8",
+      "name": "AV-1S Scout Armor",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "medium",
+        "reflex": 7,
+        "fortitude": 2,
+        "maxDex": 2,
+        "attuned": false,
+        "powered": true,
+        "upgradeSlots": 2,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 18,
+        "cost": 15000,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "military"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "condition": "Low-light vision",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "type": "equipment"
+          },
+          {
+            "target": "skill.endurance",
+            "value": 0,
+            "condition": "Vacuum sealed",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          },
+          {
+            "target": "speed",
+            "value": 0,
+            "condition": "Silent repulsorlift jet pack: fly speed 4 squares",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package and glow rod. Its repulsorlift works as a silent jet pack (no noise, heat or flames) with fly speed 4.</p>",
+        "nickname": "Clone Spacetrooper Armor"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

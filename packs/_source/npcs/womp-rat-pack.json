@@ -58,7 +58,7 @@
         "naturalArmor": 3
       },
       "fortitude": {
-        "misc": -4
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -67,14 +67,14 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": -4
+        "misc": 0
       },
       "perception": {
         "trained": true
       },
       "stealth": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       }
     },
     "notes": "<p>Large Desert (Pack) Beast 3</p>"

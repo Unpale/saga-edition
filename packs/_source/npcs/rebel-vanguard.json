@@ -61,7 +61,7 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "mechanics": {
         "trained": true

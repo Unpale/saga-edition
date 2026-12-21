@@ -76,7 +76,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 1
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -85,11 +85,11 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "initiative": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "knowledgeTactics": {
         "trained": true
@@ -2163,7 +2163,7 @@
         "rejection": 0,
         "surgeryCost": 0,
         "rejected": false,
-        "quantity": 10,
+        "quantity": 1,
         "weight": 4,
         "cost": 500,
         "carry": "carried",

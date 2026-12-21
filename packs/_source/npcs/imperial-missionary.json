@@ -61,23 +61,23 @@
     "skills": {
       "knowledgeSocialSciences": {
         "trained": true,
-        "misc": -2
+        "misc": 0
       },
       "perception": {
         "trained": true,
-        "misc": -2
+        "misc": 0
       },
       "persuasion": {
         "trained": true,
-        "misc": -2
+        "misc": 0
       },
       "treatInjury": {
         "trained": true,
-        "misc": 3
+        "misc": 0
       },
       "useComputer": {
         "trained": true,
-        "misc": -2
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 3/Noble 3</p><ul><li>Carries: Imperial Missionary Uniform</li></ul>"

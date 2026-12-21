@@ -62,16 +62,16 @@
         "naturalArmor": 12
       },
       "fortitude": {
-        "misc": 6
+        "misc": 0
       },
       "will": {
-        "misc": 6
+        "misc": 0
       }
     },
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": -10
+        "misc": 0
       }
     },
     "notes": "<p>Huge Beast 12</p>"

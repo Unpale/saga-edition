@@ -70,8 +70,8 @@
         "trained": true
       },
       "stealth": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       }
     },
     "notes": "<p>Small (Pack) Beast 1</p>"

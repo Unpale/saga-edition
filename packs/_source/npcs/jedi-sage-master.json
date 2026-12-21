@@ -72,7 +72,7 @@
       },
       "knowledgePhysicalSciences": {
         "trained": true,
-        "misc": -5
+        "misc": 0
       },
       "useTheForce": {
         "trained": true

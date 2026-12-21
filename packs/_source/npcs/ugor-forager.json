@@ -20,7 +20,7 @@
         "value": 15
       },
       "wis": {
-        "value": 10
+        "value": 12
       },
       "cha": {
         "value": 12
@@ -60,7 +60,7 @@
         "misc": 0
       },
       "will": {
-        "misc": 1
+        "misc": 0
       }
     },
     "skills": {
@@ -78,11 +78,11 @@
       },
       "perception": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "persuasion": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "pilot": {
         "trained": true

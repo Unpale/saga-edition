@@ -8,13 +8,13 @@
     "size": "diminutive",
     "abilities": {
       "str": {
-        "value": 2
+        "value": 8
       },
       "dex": {
-        "value": 6
+        "value": 10
       },
       "con": {
-        "value": 6
+        "value": 10
       },
       "int": {
         "value": 16
@@ -58,7 +58,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 1
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -88,7 +88,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": -6
+        "misc": 0
       },
       "persuasion": {
         "trained": true

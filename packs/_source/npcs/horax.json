@@ -62,11 +62,11 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": -4
+        "misc": 0
       },
       "perception": {
         "trained": true,
-        "misc": -4
+        "misc": 0
       }
     },
     "notes": "<p>Huge Beast 8</p><ul><li>Attack: Tail Slap +16 (2-Square Reach) (2d6+10, See Below)</li><li>Attack: Tail Slap +11* (2-Square Reach) (2d6+20, See Below)</li></ul>"

@@ -11,19 +11,19 @@
         "value": 12
       },
       "dex": {
-        "value": 10
+        "value": 12
       },
       "con": {
-        "value": 14
+        "value": 12
       },
       "int": {
-        "value": 8
+        "value": 6
       },
       "wis": {
         "value": 10
       },
       "cha": {
-        "value": 8
+        "value": 10
       }
     },
     "clManual": 2,

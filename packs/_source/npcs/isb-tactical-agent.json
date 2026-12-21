@@ -81,7 +81,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": 2
+        "misc": 0
       },
       "treatInjury": {
         "trained": true
@@ -1668,6 +1668,74 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "llgKz5xOM2ruXvnh",
+      "name": "Helmet Package",
+      "type": "upgrade",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "kind": "armor",
+        "slots": 0,
+        "cost": 4000,
+        "costText": "",
+        "availability": "Common",
+        "only": "",
+        "scratchBuilt": false,
+        "fittedTo": "7e4d2a06d6f9136a",
+        "shieldRating": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fitted in the armor's helmet. The wearer gains a +2 equipment bonus on Perception checks and low-light vision, and has a hands-free comlink. Fitting it takes 1 hour and a DC 20 Mechanics check.</p>",
+        "prefix": "Helmeted",
+        "costShare": 0,
+        "onlyTypes": [],
+        "onlyWay": "",
+        "onlyGroups": [],
+        "onlyExotic": false,
+        "onlyNotGroups": [],
+        "onlyDamage": [],
+        "onlySizeMin": "",
+        "onlySizeMax": "",
+        "onlyArmor": [],
+        "onlyLoaded": false,
+        "onlyAutofireOnly": false,
+        "onlySingleShot": false,
+        "onlyNotLightsaber": false,
+        "onlyNames": [],
+        "onlyCategories": [],
+        "improves": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

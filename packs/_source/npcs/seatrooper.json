@@ -61,11 +61,11 @@
     "skills": {
       "perception": {
         "trained": true,
-        "misc": 2
+        "misc": 0
       },
       "swim": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 6</p><p>Speed: 8 Squares (Swimming, Propulsion Pack)</p><p>Dark Side Score 1</p><ul><li>Carries: Harpoon</li><li>Carries: KnifeCategory:Humans</li></ul>"

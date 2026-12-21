@@ -55,7 +55,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": -1
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -63,8 +63,8 @@
     },
     "skills": {
       "climb": {
-        "trained": true,
-        "misc": -5
+        "trained": false,
+        "misc": 0
       },
       "endurance": {
         "trained": true

@@ -49,7 +49,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 2
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -61,11 +61,11 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "initiative": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       },
       "knowledgeLifeSciences": {
         "trained": true

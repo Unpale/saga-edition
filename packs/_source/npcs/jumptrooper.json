@@ -57,7 +57,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": -1
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -72,7 +72,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 4/Scout 3/Soldier 3</p><p>Speed: 6 Squares (Jet Pack)</p><p>Dark Side Score 5</p><p>Special actions: === Base Stats ===</p>"

@@ -59,7 +59,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 2
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -74,7 +74,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": 2
+        "misc": 0
       },
       "stealth": {
         "trained": true
@@ -1935,6 +1935,147 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "YUuiTUyReXBowL4u",
+      "name": "Armored Flight Suit",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "light",
+        "reflex": 5,
+        "fortitude": 2,
+        "maxDex": 3,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 10,
+        "cost": 4000,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "licensed"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.endurance",
+            "value": 0,
+            "condition": "Life support: up to 10 hours in vacuum or any hostile environment",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Sealed suit with up to 10 hours of life support, letting the wearer survive vacuum or any other hostile environment.</p>",
+        "nickname": "SpecForce Armor"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {}
+    },
+    {
+      "_id": "AD1Murp2xHfAz6go",
+      "name": "Helmet Package",
+      "type": "upgrade",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "kind": "armor",
+        "slots": 0,
+        "cost": 4000,
+        "costText": "",
+        "availability": "Common",
+        "only": "",
+        "scratchBuilt": false,
+        "fittedTo": "YUuiTUyReXBowL4u",
+        "shieldRating": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fitted in the armor's helmet. The wearer gains a +2 equipment bonus on Perception checks and low-light vision, and has a hands-free comlink. Fitting it takes 1 hour and a DC 20 Mechanics check.</p>",
+        "prefix": "Helmeted",
+        "costShare": 0,
+        "onlyTypes": [],
+        "onlyWay": "",
+        "onlyGroups": [],
+        "onlyExotic": false,
+        "onlyNotGroups": [],
+        "onlyDamage": [],
+        "onlySizeMin": "",
+        "onlySizeMax": "",
+        "onlyArmor": [],
+        "onlyLoaded": false,
+        "onlyAutofireOnly": false,
+        "onlySingleShot": false,
+        "onlyNotLightsaber": false,
+        "onlyNames": [],
+        "onlyCategories": [],
+        "improves": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

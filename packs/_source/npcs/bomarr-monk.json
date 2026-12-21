@@ -110,27 +110,27 @@
     "skills": {
       "climb": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "endurance": {
         "trained": true,
-        "misc": 6
+        "misc": 0
       },
       "knowledgeSocialSciences": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "perception": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "persuasion": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       },
       "useTheForce": {
         "trained": true,
-        "misc": 1
+        "misc": 0
       }
     },
     "notes": "<p>Large Nonheroic 6/Scout 3</p><ul><li>Carries: Videorecorder</li></ul>"

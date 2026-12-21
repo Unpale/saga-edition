@@ -61,11 +61,11 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       },
       "perception": {
         "trained": true,
-        "misc": -1
+        "misc": 0
       }
     },
     "notes": "<p>Medium Human Nonheroic 3</p>"

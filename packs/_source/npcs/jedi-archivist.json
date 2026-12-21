@@ -67,7 +67,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 3
+        "misc": 0
       },
       "knowledgeBureaucracy": {
         "trained": true
