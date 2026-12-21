@@ -1532,7 +1532,7 @@
       "switch": "Switch on while it applies; its bonuses count only while on",
       "newEncounter": "New encounter",
       "newDay": "New day",
-      "hint": "Encounter uses come back when initiative is rolled. New day also readies what is limited per day."
+      "hint": "Encounter uses come back when initiative is rolled; what is limited per day, when the GM starts a new day."
     },
     "Target": {
       "languages": "Languages known",

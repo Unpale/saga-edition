@@ -87,10 +87,15 @@ export async function spendTime(actor, use, { take20 = false } = {}) {
 }
 
 /** The GM is told how long it takes, with a button to move the clock on so far. */
-async function tellGM(actor, use, seconds, roll, take20) {
-  const ChatMessage = foundry.documents.ChatMessage.implementation;
+function tellGM(actor, use, seconds, roll, take20) {
+  return relay("clockNote", { actor: actor.uuid, use: use.name, seconds, take20 });
+}
+
+/** The GM's note of how long something takes, with the button to move the clock that far. Run by the GM. */
+async function clockNote({ actor: uuid, use, seconds, take20 }) {
+  const ChatMessage = foundry.documents.ChatMessage.implementation, actor = fromUuidSync(uuid);
   return ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id), speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="saga-effect-card"><p>${escape(C(take20 ? "takesTwenty" : "takes", { name: actor.name, use: use.name, time: spanText(seconds), roll: roll?.formula ?? "" }))}</p>`
+    content: `<div class="saga-effect-card"><p>${escape(C(take20 ? "takesTwenty" : "takes", { name: actor?.name ?? "", use, time: spanText(seconds) }))}</p>`
       + `<button type="button" data-saga-clock-on="${seconds}"><i class="fa-solid fa-forward" inert></i> ${escape(C("moveOn", { time: spanText(seconds) }))}</button></div>` });
 }
 
@@ -298,6 +303,7 @@ export function registerClock() {
   game.settings.register(ID, "timeBanks", { scope: "world", config: false, type: Object, default: {}, onChange: () => render() });
   game.settings.register(ID, "countdowns", { scope: "world", config: false, type: Array, default: [], onChange: () => render() });
   onRelay("bankTime", bankTime);
+  onRelay("clockNote", clockNote);
   Hooks.once("ready", build);
   Hooks.on("updateWorldTime", () => { heard = Date.now(); lastCommit = Date.now(); render(); countdownsDue(); calendarCatchUp(); });
   // The calendar starts on the clock's day: what was on it moves with it.
