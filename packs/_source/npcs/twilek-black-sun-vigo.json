@@ -1107,18 +1107,16 @@
         "description": "<p>Spend a swift action to let one ally move its speed immediately. Usable up to three times on your turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "May move its speed at once, on {source}'s turn.",
+            "label": "An ally moves its speed now",
+            "applies": "self",
+            "duration": "manual",
+            "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "swift",
+            "grantTo": "ally",
+            "grants": "move",
+            "uses": "3",
+            "usesPer": "turn"
           }
         ],
         "maxUses": 1,

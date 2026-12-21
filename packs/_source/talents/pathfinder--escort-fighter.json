@@ -17,18 +17,14 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "When {source} moves, you may move the same number of squares, ending adjacent to {source}.",
+        "label": "An ally moves with you",
+        "applies": "self",
+        "duration": "manual",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "swift",
+        "grantTo": "ally",
+        "grants": "move"
       }
     ],
     "grantedSkills": [],

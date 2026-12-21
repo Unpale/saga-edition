@@ -17,18 +17,15 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "Allied vehicles move",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Vehicle may move up to its speed at once.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "fullRound",
+        "grantTo": "allies",
+        "grants": "move",
+        "onVehicle": true
       }
     ],
     "grantedSkills": [],

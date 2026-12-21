@@ -553,7 +553,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "grantedSkills": [],
-        "rules": [],
+        "rules": [
+          "untrainedKnowledge"
+        ],
         "description": "<p>You can make any Knowledge check untrained.</p>",
         "maxUses": 1,
         "usedCount": 0,

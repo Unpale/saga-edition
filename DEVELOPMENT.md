@@ -820,6 +820,11 @@ carries the bomb, and when it runs out (or the making fails badly) the GM's card
 of the moment and places it. The total-replacement cyborg is a template (Templates compendium) with rule `cyborgHybrid`: its
 droid systems count, all but processors; the surgery that makes one is six Install Cybernetics uses, done by hand.
 
+A reroll modifier may keep "add": no new die, its amount (value plus formula) added to the result on the card after the roll
+is seen (Hyperdriven). An effect may redirect an attack on an ally to its owner (`redirects: "me"`, with trigger
+`allyAttacked`), and `grantTo` hands an ally a spent power back as well as actions and moves. `credits.perLevel` pays its
+amount through the ledger for each level completed (Wealth); the rule `untrainedKnowledge` opens Knowledge's trained uses.
+
 Weapons and proficiency, as the rules have them: natural weapons and unarmed attacks are light (so Weapon Finesse takes them);
 proficiency in a group covers the groups `SAGA.proficiencyIncludes` lists (Simple Weapons: grenades; Heavy Weapons: vehicle
 weapons), and so does a modifier tied to the group (`sameGroup`, read from CONFIG at run time); a species' `familiarWeapons`

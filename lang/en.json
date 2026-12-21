@@ -902,7 +902,8 @@
       "powers": "Force powers",
       "add": "Add Force power",
       "inSuite": "Powers in suite",
-      "recovered": "{name} recovers a Force Point spent in the encounter: now {points}."
+      "recovered": "{name} recovers a Force Point spent in the encounter: now {points}.",
+      "levelWealth": "Wealth, for the level"
     },
     "Starship": {
       "maneuvers": "Starship maneuvers",
@@ -1505,7 +1506,8 @@
       "zeroGravityNative": "Native to zero gravity: no penalties there",
       "concealedThreatens": "Threatens with a concealed melee weapon",
       "noOpportunity": "Moving provokes no attacks of opportunity",
-      "cyborgHybrid": "Total-replacement cyborg: droid systems count, all but processors"
+      "cyborgHybrid": "Total-replacement cyborg: droid systems count, all but processors",
+      "untrainedKnowledge": "Makes any Knowledge check untrained"
     },
     "Armor": {
       "worn": "Worn",
@@ -1691,7 +1693,8 @@
       "damage.joins": "May be added to an ally’s hit (1)",
       "area.missNone": "An area attack that misses deals nothing (1)",
       "thresholdHalf": "The target’s threshold counts as half (1)",
-      "thresholdKillTimes": "Threshold times over, for being killed only"
+      "thresholdKillTimes": "Threshold times over, for being killed only",
+      "credits.perLevel": "Credits for each level gained"
     },
     "SkillVia": "via",
     "Effect": {
@@ -1830,7 +1833,8 @@
       "keep": {
         "second": "the second",
         "better": "the better",
-        "either": "either"
+        "either": "either",
+        "add": "nothing rerolled, an amount added"
       },
       "bonuses": "Optional",
       "notes": "Options",
@@ -1851,7 +1855,8 @@
       "result": {
         "second": "First roll {first}. The reroll stands: {second}.",
         "better": "First roll {first}, reroll {second}. The better stands: {kept}.",
-        "either": "First roll {first}, reroll {second}. Keep either."
+        "either": "First roll {first}, reroll {second}. Keep either.",
+        "add": "{source}: {first} + {bonus} = {total}."
       },
       "rerolledWith": "Rerolled with {source}.",
       "lifted": "{source}: the die showed {natural} and counts as {as}",
@@ -1863,7 +1868,8 @@
         "turn": "used this turn"
       },
       "alreadyUsed": "{source} was already {when}.",
-      "notForUse": "Not allowed for this use."
+      "notForUse": "Not allowed for this use.",
+      "addButton": "Add: {source} (+{bonus})"
     },
     "SkillNotClass": "Not a class skill for this character, so it cannot be trained",
     "Edit": {
@@ -1921,7 +1927,8 @@
       "keeps": {
         "second": "the second result",
         "better": "the better result",
-        "either": "either result"
+        "either": "either result",
+        "add": "an amount added after seeing the roll"
       },
       "periods": {
         "none": "No limit",
@@ -2772,7 +2779,8 @@
       "forceSpent": "Force Point spent",
       "changed": "Changed",
       "breakdown": "Breakdown",
-      "condition": "Condition {step}"
+      "condition": "Condition {step}",
+      "added": "Added"
     },
     "AttackDialog": {
       "weapon": "Weapon",

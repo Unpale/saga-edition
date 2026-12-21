@@ -31,13 +31,14 @@
           {
             "target": "attack.all",
             "value": 2,
-            "condition": "on your next attack roll",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "missed"
       }
     ],
     "grantedSkills": [],

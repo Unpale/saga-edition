@@ -23,18 +23,14 @@
     "description": "<p>Give up your standard action to give one ally in sight an extra standard or move action on its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Gains an extra standard or move action on its next turn.",
+        "label": "An ally takes an extra action",
+        "applies": "self",
+        "duration": "manual",
+        "text": "",
         "modifiers": [],
-        "action": "move"
+        "action": "standard",
+        "grantTo": "ally",
+        "givesAction": "standard"
       }
     ],
     "maxUses": 1,

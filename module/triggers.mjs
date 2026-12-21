@@ -380,7 +380,7 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   // Friends asked for a check: to help with its user's next one, or so that the best of all counts.
   if ( ["askAid", "groupCheck"].includes(def.grants) ) return askFriends(actor, item, def);
   // For somebody else on its user's side: it is put to them, on a card of their own.
-  if ( def.grantTo && (def.grants || def.givesAction || ["forcePoint", "lastingPoint"].includes(def.regains)) ) {
+  if ( def.grantTo && (def.grants || def.givesAction || ["forcePoint", "lastingPoint", "power"].includes(def.regains)) ) {
     let to = (def.grantTo === "allies") ? nearTo(actor, def.within || 999).map(t => t.actor) : ((def.grantTo === "other") && other) ? [other] : [];
     if ( def.grantTo === "ally" ) { const { pickTarget } = await import("./effects.mjs"), token = await pickTarget(actor, name); if ( token?.actor ) to = [token.actor]; }
     for ( const ally of to ) await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: ally }),

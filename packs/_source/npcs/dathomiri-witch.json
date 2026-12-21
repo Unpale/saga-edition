@@ -1177,18 +1177,34 @@
         "description": "<p>As a swift action, spend a Force Point to fly at your base speed until your next turn, ascending at half speed or descending at double speed. If still airborne then, you fall.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "",
+            "label": "Fly",
             "applies": "self",
             "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Flying at your base speed: ascend at half speed, descend at double. You fall if still airborne when this ends.",
-            "modifiers": [],
-            "action": ""
+            "text": "",
+            "modifiers": [
+              {
+                "target": "moves.fly",
+                "value": 0,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "",
+                "keep": "second",
+                "rerollBonus": 0,
+                "dropCompetence": false,
+                "dieFrom": 0,
+                "dieTo": 0,
+                "dieAs": 0,
+                "per": "",
+                "max": 1,
+                "used": 0,
+                "when": [],
+                "action": "",
+                "formula": "@speed"
+              }
+            ],
+            "action": "swift",
+            "cost": "forcePoint"
           }
         ],
         "maxUses": 1,

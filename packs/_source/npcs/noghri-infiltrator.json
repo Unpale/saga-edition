@@ -1603,15 +1603,12 @@
             "label": "",
             "applies": "target",
             "duration": "turnEnd",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Cannot speak or make noise until the end of {source}'s next turn. Stun effect.",
+            "text": "Cannot speak or make noise.",
             "modifiers": [],
-            "action": ""
+            "trigger": "damage",
+            "triggerWhen": [
+              "targetUnaware"
+            ]
           }
         ],
         "grantedSkills": [],

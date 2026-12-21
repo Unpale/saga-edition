@@ -420,7 +420,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   const by = actor.system.skills[rolled];
   // Trained only, unless something gives the character this very use (a species that has it without training).
   // (Rolled as a skill of theirs that stands in for it, it is that skill's training that counts.)
-  if ( use?.trained && !by.trained && !grantedKeys(actor).has(use.key) ) return ui.notifications.warn(U("trainedOnly", { name: use.name }));
+  const knows = rolled.startsWith("knowledge") && actor.system.rules?.has("untrainedKnowledge");
+  if ( use?.trained && !by.trained && !knows && !grantedKeys(actor).has(use.key) ) return ui.notifications.warn(U("trainedOnly", { name: use.name }));
   if ( use && !mayUse(actor, use) && !game.user.isGM ) return ui.notifications.warn(U("notGiven", { name: use.name }));
   if ( use?.onlyWithRule && !SAGA.options?.[use.onlyWithRule] ) return ui.notifications.warn(U("ruleOff", { name: use.name }));
   if ( use ) {

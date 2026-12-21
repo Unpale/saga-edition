@@ -1092,18 +1092,17 @@
         "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Attacks against you target {source} instead.",
+            "label": "Take an attack on an ally beside you",
+            "applies": "self",
+            "duration": "manual",
+            "text": "",
             "modifiers": [],
-            "action": ""
+            "trigger": "allyAttacked",
+            "within": 1,
+            "action": "swift",
+            "redirects": "me",
+            "uses": "1",
+            "usesPer": "round"
           }
         ],
         "maxUses": 1,

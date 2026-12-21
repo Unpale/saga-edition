@@ -18,7 +18,7 @@
       {
         "target": "attack.all",
         "value": 1,
-        "condition": "Comrades in Arms",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "circumstance",

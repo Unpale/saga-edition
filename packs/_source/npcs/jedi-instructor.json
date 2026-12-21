@@ -946,18 +946,15 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "",
-            "applies": "allies",
+            "label": "Return a power an ally spent",
+            "applies": "self",
             "duration": "manual",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "{source} returned one Force power it had spent to its Force power suite.",
+            "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "standard",
+            "grantTo": "ally",
+            "regains": "power",
+            "within": 6
           }
         ],
         "grantedSkills": [],

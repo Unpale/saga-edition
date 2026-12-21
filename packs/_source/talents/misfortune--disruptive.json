@@ -23,15 +23,12 @@
         "label": "",
         "applies": "enemies",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Morale and insight bonuses are suppressed.",
+        "text": "No morale or insight bonuses.",
         "modifiers": [],
-        "action": ""
+        "losesTypes": [
+          "morale",
+          "insight"
+        ]
       }
     ],
     "maxUses": 1,

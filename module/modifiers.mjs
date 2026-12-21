@@ -542,7 +542,8 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
     // Enough to find the modifier again and count its uses.
     const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.source, costsForce: !!r.costsForce };
     switch ( r.kind ) {
-      case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: r.rerollBonus, costsForce: !!r.costsForce, needsForce: waitsForce }); break;
+      // "add": no new die, an amount added to the result after seeing it (Hyperdriven).
+      case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: (r.keep === "add") ? (r.value ?? 0) : r.rerollBonus, costsForce: !!r.costsForce, needsForce: waitsForce }); break;
       // One die of a damage roll rolled again.
       case "rerollDie": case "rerollLowest": out.dieRerolls.push({ ...use, kind: r.kind }); break;
       // (Tied to this very roll by a tag: it is not a choice, it is how the roll is made.)

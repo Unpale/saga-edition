@@ -137,7 +137,7 @@ SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravity
   // proficiency; withdrawing at full speed from one it dodges.
   "gentleImplants", "improvisedProficient", "slipsAway",
   // Aboard a craft: its damage put off to the end of the round; an answer to a wingman being hit, and to a craft that leaves its side.
-  "openMind", "noBolt", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "quickTrigger"];
+  "openMind", "noBolt", "untrainedKnowledge", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "quickTrigger"];
 
 /** Skill challenges: successes for each complexity, the failures that end one, and the DCs by challenge level. */
 SAGA.challenge = { successes: [5, 8, 11], failures: 3, difficulties: ["easy", "medium", "moderate", "hard", "heroic"],
@@ -539,7 +539,7 @@ SAGA.wallCover = ["", "low", "improved"];
 /** Which result stands after a reroll or a roll of two dice. */
 /** Weapon groups by what the weapons in them are, in lower case: read from the weapons there are once the world is up (module/registry.mjs). */
 SAGA.groupsOf = { exotic: new Set(), lightsaber: new Set() };
-SAGA.keepChoices = ["second", "better", "either"];
+SAGA.keepChoices = ["second", "better", "either", "add"];
 /** How often a modifier's option may be used. "item" shares the uses counted on the item itself. */
 SAGA.usePeriods = ["", "item", "encounter", "day", "round", "turn"];
 /** Named bonus types. Two bonuses of the same type do not add up. */
@@ -610,7 +610,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // Bonus hit points one is given come to so much more. Being moved by the Force: only half as far.
   "temp.more", "push.half",
   // What the black market multiplies a price by, less so much. Force regimens one may know.
-  "market.less", "forceRegimens",
+  "market.less", "credits.perLevel", "forceRegimens",
   // Dice of a blast of one's own; a hazard one sets on somebody: its attack; steps down an effect of one's own costs, fewer.
   "blast.dice", "hazard.attack", "effect.steps",
   // A skill use made on everyone in a cone of so many squares; squares added to an area; dice for each ally whose help lets them count by margin.

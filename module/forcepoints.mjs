@@ -188,6 +188,9 @@ export async function onLevelsCompleted(actor, before, after) {
   const points = s.rules?.has("noForcePoints") ? 0 : cls ? (cls.system.forcePoints ?? 0) + Math.floor(after / 2) + (s.modifiers?.totals?.forcePoints ?? 0) : null;
   if ( !daily && (points !== null) ) changes["system.forcePoints.value"] = points;
   await actor.update(changes);
+  // Money that comes with each level (Wealth).
+  const wealth = (s.modifiers?.totals?.["credits.perLevel"] ?? 0) * gain.levels;
+  if ( wealth > 0 ) await (await import("./ledger.mjs")).changeCredits(actor, wealth, game.i18n.localize("SAGA.Force.levelWealth"));
   const parts = [game.i18n.format("SAGA.Force.levelDone", { level: after }),
     ...((daily || (points === null)) ? [] : [game.i18n.format("SAGA.Force.levelPoints", { points })]),
     ...(destiny ? [game.i18n.format("SAGA.Force.levelDestiny", { destiny })] : [])];

@@ -16,7 +16,30 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": 5,
+        "condition": "once per day: untrained, as though trained",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "item",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "untrainedSkill"
+        ],
+        "action": "",
+        "confirm": true
+      }
+    ],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>Once per day, make an untrained skill check as though trained. Not Use the Force unless you have Force Sensitivity. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab.</em></p>",

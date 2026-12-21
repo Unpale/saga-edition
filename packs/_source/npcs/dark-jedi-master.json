@@ -1503,7 +1503,24 @@
         "forceTalent": true,
         "openTo": "forceSensitive",
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "As a swift action",
+            "applies": "self",
+            "duration": "manual",
+            "text": "",
+            "modifiers": [],
+            "powerFor": [
+              "*"
+            ],
+            "optional": true,
+            "setAction": "swift",
+            "needs": [
+              "standardOrMove"
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1598,7 +1615,21 @@
         "forceTalent": true,
         "openTo": "forceSensitive",
         "action": "swift",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Return a [Telekinetic] power",
+            "applies": "self",
+            "duration": "manual",
+            "text": "",
+            "modifiers": [],
+            "action": "swift",
+            "regains": "power",
+            "regainsOnly": "telekinetic",
+            "uses": "1",
+            "usesPer": "encounter"
+          }
+        ]
       },
       "effects": [],
       "folder": null,
