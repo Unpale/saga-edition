@@ -41,7 +41,7 @@ const SECTIONS = {
 };
 
 /** Fields of an effect and of a modifier that are a box to fill in or to tick, and nothing more: their words are SAGA.Edit.<name>. */
-const EFFECT_FIELDS = { triggerDamageOver: "text", cardNote: "text", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", trips: "number", pulls: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", undoesPush: "check", oneStep: "check", notBottom: "check",
+const EFFECT_FIELDS = { triggerDamageOver: "text", cardNote: "text", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", undoesPush: "check", oneStep: "check", notBottom: "check",
   stepsAfter: "number", roundsFormula: "text", growsWhenHurt: "check", losesTypes: "list", makesPersistent: "check", meetsDc: "check", forgoesPowers: "check", forgetsRepeat: "text", shotFrom: "number",
   aroundTarget: "number", asAreaAttack: "check", sharesWithin: "number", insteadOf: "check", fullDamage: "check", nextTurn: "check", strikes: "text", strikeAttack: "text", strikeVersus: "text", strikeWithin: "number", strikeHeals: "check", uncountedWith: "text",
   leads: "text", leadsMost: "text", buildsWeapon: "text", buildsBonus: "text", sharesTalent: "text", placesCover: "text", failsWeapon: "check", tempts: "check", needsState: "text",

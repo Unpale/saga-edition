@@ -17,7 +17,8 @@
     ],
     "effect": "Immobilized until it escapes.",
     "area": "square",
-    "areaRadius": 4
+    "areaRadius": 4,
+    "areaWithin": 20
   },
   "flags": {
     "saga-edition": {

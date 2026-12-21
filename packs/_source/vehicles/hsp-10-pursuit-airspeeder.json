@@ -55,7 +55,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +11 here, +10 printed</li><li>Grapple: +21 here, +20 printed</li><li>Laser Cannon, Double: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Ion Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +11 here, +10 printed</li><li>Grapple: +21 here, +20 printed</li><li>Laser Cannon, Double: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Ion Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "kinds": [
+      "speeder"
+    ]
   },
   "prototypeToken": {
     "name": "HSP-10 Pursuit Airspeeder",

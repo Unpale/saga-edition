@@ -26,7 +26,8 @@
         "modifiers": [],
         "label": "Envelop",
         "trigger": "holdingTurnStart",
-        "damage": "2d8+30"
+        "damage": "2d8+30",
+        "triggerOtherHas": "Crushed by"
       }
     ]
   },

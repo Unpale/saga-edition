@@ -89,7 +89,7 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   add(V("part.aided"), how.aid?.attack ?? 0);
   add(how.strike?.name ?? V("part.other"), how.attack ?? 0);
   // What of the craft's own, and on the target, counts for this very shot.
-  const against = them ? [them.uuid] : [], group = w.group ?? "", kind = vehicle.system.kind;
+  const against = them ? [them.uuid] : [], group = w.group ?? "", kind = SAGA.craftKinds(vehicle);
   const ours = craftRoll(vehicle, ["attack.ranged"], { when, against, group });
   add(V("part.craft"), ours.bonus);
   const exposed = them ? againstMe(them, vehicle, when) : { attack: 0, dice: 0, damage: 0, critRange: 20, notes: [] };

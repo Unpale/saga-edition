@@ -4,33 +4,234 @@ Things decided on but not built yet.
 
 ## Waiting on the owner
 
-- **Readings made for prestige classes, to confirm or change.** While the Dark Side Score is below Wisdom a Sith class loses its features and the talents taken at its levels, but keeps its base attack and defense bonuses;
-  Contraband is paid for at its base price, as the rule says, while Resources are free; an officer without a level history may share any talent of the four trees; a weapon built on the spot may be one size larger than its builder;
-  Unexpected Results is a button on the attack's card; a droid with Sapience is always open to mind-affecting effects from its own side, and never to an enemy's.
-- **Readings made for the third round, to confirm or change.** Coordinated Barrage counts every ally whose help the attack carries; an attack sent to somebody else keeps its roll and is set against their own defense;
-  a mount must be a living creature larger than its rider, on its side; everyone on the scene is in a fight begun by Surprise Strike; Protective Reaction works for any follower beside the attacker, not an akk dog alone; a creature that grows takes the space of its new size;
-  Combat Trance ends when a round goes by without a melee attack; the larger squares of Force Storm (Acid Rain) lie half a square down and to the right where they cannot be centred; On-Board System Link counts as always plugged in.
-- **Readings made for the last round of abilities, to confirm or change.** A creature denied its Dexterity bonus loses every dodge bonus too; Uncanny Luck's and Skill
-  Confidence's dice count from the die as rolled; Spring the Trap looks at initiative once everybody has rolled; an increase to climb, swim or fly speed does nothing for one
-  who has no such speed; Stalwart Subordinates goes on every ally within 12 squares when it is used and stays if they walk away; Improved Crucitorn answers any hit past the threshold.
-- **Readings made for the second pass, to confirm or change.** Improved Healing Boost brings Vital Transfer to 2 more points per class level in all, not 3; Krath Surge's and Combustion's extra die is a d6;
-  Flash and Clear's concealment is the target's -2 on attacks against you; Droid Shield Mastery's two swift actions are taken as a move action.
-- **Readings made at the workstation, to confirm or change.** A Starship Designer customization tried again costs
-  one and a half times the first try (the rule's "half again as much"); a designed ship is built by paying for
-  its frame, with no time or check; a frame's trade that is real but rounds to no emplacement points is still
-  offered, showing +0; a droid system that fails to go on is not lost and is tried again for nothing; giving up
-  cargo or escape pods takes no time and no check.
-- **Readings made in the added content, to confirm or change.** A mine with no attack bonus of its own attacks at +10,
-  as every one that states a bonus does; "favorable" and "unfavorable circumstances" are +2 and -2; a liquid cable
-  trap is set against Reflex Defense; spice affects only the living.
-- **Readings made for followers, to confirm or change.** A human follower may take the full base attack progression as
-  its one thing of another template; an akk dog's template bonus goes on top of its set ability scores; a follower
-  with nothing to do fights defensively in the ordinary way (+2, or +5 trained in Acrobatics, and -5 on attacks of
-  opportunity), not as a total defense.
-- **Readings made for vehicle combat, to confirm or change.** Tactical Fire lasts to the start of the ship's next turn, and
-  counts for whoever is inside at the moment, except where the ship's own rule speaks of beginning a turn there; the attack of an attack run is part
-  of its one standard action; Fast Attack Specialist is a full attack by the pilot with a weapon that has Double Attack or the like;
-  a gunner's maneuver can be used from the pilot's seat at the pilot's own weapons.
+Choices made where the rule text was unclear. For each: the rule, what is unclear, what the system does now, and the other choice.
+Numbered as they were put to the owner; any not changed is taken as confirmed and dropped.
+
+### Talents, feats and general rules
+
+**7. Coordinated Barrage (a feat)**
+- The rule: when allies Aid Another on your attack, it deals +1 die for every 3 points by which it beats Reflex Defense, up to the number of aiding allies who have this feat, or 5.
+- Unclear: which allies count toward that cap: only those whose aid succeeded on this attack, or every ally with the feat who tried?
+- Now: each successful aid from an ally with the feat raises the cap by one die.
+- Other choice: every ally with the feat who attempted the aid counts.
+
+**8. Attacks sent to a different target (Treacherous, Harm's Way, Mounted Defense, Friendly Fire)**
+- The rule: each makes an attack aimed at you go to someone else (an adjacent creature, a shielded ally, your mount, an adjacent enemy).
+- Unclear: except for Friendly Fire, the rules only say the attack "targets them instead". Does it hit automatically, is it rolled again, or does the same roll stand?
+- Now: the same roll is kept and compared with the new target's own defense.
+- Other choice: it hits automatically, or it is rolled again against them.
+
+**9. What counts as a mount (riding, Mounted Combat, Mounted Defense)**
+- The rule: mounted talents and feats speak of "your mount"; no rule says which creatures can be ridden.
+- Unclear: what may a character get on and ride?
+- Now: a living creature (not a droid or vehicle), at least one size larger than the rider, on the rider's side, next to them. Getting on or off is a move action.
+- Other choice: any willing creature at least one size larger, droids included; or the GM's call each time.
+
+**10. Surprise Strike (a talent)**
+- The rule: if your Deception check fails, you start a fight with a free attack in a surprise round, and "all others" are surprised.
+- Unclear: who is pulled into that fight: everyone on the scene, or only those you were deceiving and those near them?
+- Now: everyone on the scene joins, and all but you are surprised.
+- Other choice: only the people you were talking to, or those within sight.
+
+**11. Protective Reaction (a Korunnai Adept talent)**
+- The rule: an enemy next to your akk dog that attacks you provokes an attack of opportunity from the dog.
+- Unclear: only the akk dog is named. Should another follower next to the attacker get the attack too?
+- Now: any of your followers next to the attacker gets it.
+- Other choice: only the akk dog.
+
+**12. A creature that changes size (Metamorph; templates such as Chrysalis Beast)**
+- The rule: these make a creature a size larger or smaller, without saying what happens to its space on the map.
+- Unclear: does its token grow or shrink to the new size's space, or keep its footprint?
+- Now: the token takes the new size's space, and goes back when the change ends.
+- Other choice: keep the token's size and change only the numbers.
+
+**13. Combat Trance (a Jedi Weapon Master talent)**
+- The rule: after Battle Strike, its bonus applies to your first melee attack each round until the fight ends; it ends if you go a round "without attacking".
+- Unclear: does any attack, ranged included, keep it going, or only a melee attack?
+- Now: it ends after a round with no melee attack.
+- Other choice: any attack keeps it going.
+
+**14. A creature denied its Dexterity bonus (a general rule)**
+- The rule: a flat-footed creature, or one otherwise denied its Dexterity bonus, loses that bonus to Reflex Defense.
+- Unclear: does it also lose its dodge bonuses (fighting defensively, talents)?
+- Now: yes, every dodge bonus goes too.
+- Other choice: only the Dexterity bonus goes.
+
+**15. Uncanny Luck and Skill Confidence (talents)**
+- The rule: Uncanny Luck counts a d20 roll of 16 or more as a natural 20, once an encounter; Skill Confidence gives more on a natural 19 or 20 with its skill.
+- Unclear: when something changes the die (a reroll kept, a die raised), which number counts: the face kept, or the changed result?
+- Now: the face of the die as rolled (the one kept), before any change.
+- Other choice: the die after changes.
+
+**16. Spring the Trap (an Ambusher talent)**
+- The rule: if you and all your allies beat every opponent's Initiative when a fight starts, you get a surprise round.
+- Unclear: when is that compared? (A design choice more than a rule gap.)
+- Now: once everybody in the fight has rolled Initiative.
+- Other choice: the GM decides by hand.
+
+**17. Increases to climb, swim or fly speed (Fast Swimmer, Increased Agility, Long Stride, Improved Trajectory)**
+- The rule: each adds 2 squares to a climb, swim or fly speed.
+- Unclear: for a character with no such speed, does it give one (2 squares) or do nothing?
+- Now: nothing, without that speed.
+- Other choice: it gives a speed of 2 squares, or adds to the speed used for climbing and swimming.
+
+**18. Stalwart Subordinates (a Fugitive Commander talent)**
+- The rule: skill checks against the Will Defense of an ally within 12 squares and in your sight are rolled twice, keeping the lower.
+- Unclear: is the 12 squares and sight checked once, when used, or at each check?
+- Now: put on every ally within 12 squares when used, and kept if they move away.
+- Other choice: it counts only while the ally is within 12 squares and in sight at the moment of the check.
+
+**19. Droid Shield Mastery (a feat)**
+- The rule: restore 5 points of Shield Rating with two swift actions and no Endurance check.
+- Unclear: how are two swift actions paid in one turn, when there is one swift action?
+- Now: it costs a move action; the swift action stays free.
+- Other choice: it costs both the swift and the move action, or is spread over two turns.
+
+### Force powers and Force talents
+
+**20. Force Storm (Acid Rain) (a power)**
+- The rule: a 3x3, 4x4, 5x5 or 6x6 square of acid rain within 12 squares, by the check.
+- Unclear: 4x4 and 6x6 have no middle square: where do they sit around the point chosen? (A design choice.)
+- Now: half a square down and to the right of it.
+- Other choice: the user places a corner instead, or moves the area on the map.
+
+**21. Improved Crucitorn (Force lore)**
+- The rule: if you used Crucitorn against an attack and its damage still goes past your damage threshold, Crucitorn is not spent.
+- Unclear: which threshold (raised by Crucitorn or not), and must Crucitorn have been used against that very hit?
+- Now: it comes back on any hit past your threshold, with Crucitorn's bonus counted if it was used.
+- Other choice: only when used against that exact hit, and the damage beats the raised threshold.
+
+**22. Improved Healing Boost (a Jedi Healer talent)**
+- The rule: Healing Boost makes Vital Transfer heal 1 more point per class level; Improved makes it 2.
+- Unclear: does Improved replace Healing Boost (2 in all) or add to it (3)?
+- Now: it replaces it: 2 more per class level in all.
+- Other choice: they add up to 3.
+
+**23. Krath Surge and Combustion (talents)**
+- The rule: each adds a die of damage to a damaging Force power (Combustion's is fire, and sets the target alight).
+- Unclear: what size is that die?
+- Now: a d6.
+- Other choice: the power's own damage die.
+
+**24. Flash and Clear (a feat)**
+- The rule: damaging a target with a burst or splash weapon gives you concealment against it until your next turn.
+- Unclear: everything concealment does (such as hiding with Stealth), or only worse attacks for that target?
+- Now: only that target's −2 on attacks against you.
+- Other choice: full concealment against that target, including the chance to hide.
+
+**25. On-Board System Link (a droid talent)**
+- The rule: plugged into a ship's systems, the droid reroutes power or recharges shields with two swift actions instead of three.
+- Unclear: should being plugged in be tracked? (A design choice.)
+- Now: it always counts as plugged in.
+- Other choice: a switch on the droid for plugged in or not.
+
+### Workstation (building and modifying)
+
+**26. Retrying a Starship Designer customization (a feat)**
+- The rule: a custom modification costs credits and a Mechanics check; a failed one may be tried again for "half again as much".
+- Unclear: does the retry cost 1.5 times the first price, or an extra half of it?
+- Now: 1.5 times the first try.
+- Other choice: half the first price.
+
+**27. Building a ship you designed (Starship Designer)**
+- The rule: designing takes at least 30 days and a DC 25 Mechanics check; nothing says what building the design takes.
+- Unclear: besides credits, what does building it cost?
+- Now: you pay for its frame (and the systems fitted), with no time and no check.
+- Other choice: the normal time and check for building a vehicle, or a time the GM sets.
+
+**28. Trading away part of a ship's frame for emplacement points**
+- The rule: a design can give up crew, passengers, cargo or supplies for emplacement points.
+- Unclear: a trade that is real but rounds to no points: offer it or not? (A design choice.)
+- Now: offered, showing +0.
+- Other choice: hide trades that give nothing.
+
+**29. A droid system that fails to go on (Modify Droid, Mechanics)**
+- The rule: fitting a droid system takes a Mechanics check (DC 15-25 by kind) and time; a failure is not described.
+- Unclear: is the part lost or damaged, and does trying again cost anything?
+- Now: nothing is lost; trying again costs only the time.
+- Other choice: the part is ruined and bought again, or the retry costs more.
+
+**30. Giving up cargo space or escape pods for emplacement points**
+- The rule: cargo (so many tons a point, by size) or escape pods (Colossal or larger) can become emplacement points; no time or check is given.
+- Unclear: does it take work time or a Mechanics check, like other modifications?
+- Now: instant, no time and no check.
+- Other choice: treated like fitting a system (time, check and workers).
+
+### Added content (hazards and drugs)
+
+**31. Mines without an attack bonus**
+- The rule: every mine that lists an attack bonus attacks at +10; a few list none.
+- Unclear: what does one with none use?
+- Now: +10, like the rest.
+- Other choice: the setter's Mechanics check, or the GM sets it.
+
+**32. "Favorable" and "unfavorable circumstances" (armor templates, backgrounds, feats, species traits)**
+- The rule: many things give "favorable circumstances" on a check without a number.
+- Unclear: what are they worth?
+- Now: +2 and −2.
+- Other choice: +5 and −5, or the GM's number each time.
+
+**33. Liquid Cable Trap (a hazard)**
+- The rule: dispensers in a doorway wrap whoever passes in hardening cable; its attack is +10.
+- Unclear: which defense does it attack?
+- Now: Reflex Defense.
+- Other choice: Fortitude Defense.
+
+**34. Spice (Nyriaan Spice and its comedown)**
+- The rule: a dose gives a second wind and a step up the condition track, then a Wisdom penalty for hours.
+- Unclear: can a droid (or another non-living creature) be affected?
+- Now: only the living.
+- Other choice: anyone who takes a dose.
+
+### Followers
+
+**35. A human follower's extra feature (follower templates)**
+- The rule: a human follower may take one feature from a second template; templates give an ability bonus, a defense bonus, a proficiency, a trained skill and a base attack progression.
+- Unclear: is the base attack progression one of the features a human can borrow?
+- Now: yes (the Aggressive template's full progression, for example).
+- Other choice: only the ability, defense, proficiency or skill.
+
+**36. The akk dog's ability scores (Akk Dog Master)**
+- The rule: the akk dog has set ability scores and is built with any follower template, each of which gives +2 to an ability.
+- Unclear: does the template's +2 go on top of the set scores, or are they final?
+- Now: on top.
+- Other choice: the set scores are final.
+
+**37. A follower given nothing to do in a round**
+- The rule: a follower that gets no action from its leader fights defensively.
+- Unclear: ordinary fighting defensively (+2 Reflex, +5 trained in Acrobatics, −5 on its attacks of opportunity), or total defense, since it makes no attack?
+- Now: ordinary fighting defensively.
+- Other choice: total defense.
+
+### Vehicle combat
+
+**38. Tactical Fire (ship tactics)**
+- The rule: instead of attacking, the ship lays fire over the squares round it, helping friends or hindering enemies "inside it"; some versions speak of a ship that "begins its turn" inside.
+- Unclear: how long does it last, and who does it affect: whoever is inside at any moment, or whoever was when it was laid?
+- Now: until the start of the ship's next turn, for whoever is inside at the moment; the versions about beginning a turn inside act at that turn's start.
+- Other choice: only those inside when it is laid, or only to the end of the round.
+
+**39. Attack run (a pilot action)**
+- The rule: move up to your speed straight at the target, then attack at +2, with −2 to the vehicle's Reflex Defense until the pilot's next turn.
+- Unclear: is the attack part of the same action as the move?
+- Now: move and attack together are one standard action.
+- Other choice: a full-round action, or a move action and a standard action.
+
+**40. Fast Attack Specialist (a Gunner talent)**
+- The rule: once an encounter, piloting a vehicle of Gargantuan size or smaller, make a full attack as a standard action.
+- Unclear: what is a pilot's full attack: extra attacks from Double Attack and the like, or one attack with each pilot weapon?
+- Now: a full attack with a weapon that allows more than one attack (Double Attack or the like).
+- Other choice: one attack with each weapon the pilot controls.
+
+**41. Gunner maneuvers used by a pilot (starship maneuvers)**
+- The rule: some starship maneuvers are for gunners.
+- Unclear: may a pilot use them with the weapons fired from the pilot's seat, or only someone at a gunner's station?
+- Now: the pilot can, with their own weapons.
+- Other choice: only from a gunner's station.
+
+## Topics the owner will explain
+
+Put here at the owner's word, to be explained later: missiles; hacking; doors; explosives; skill challenges; storage.
 
 ## Workstation: what is still open
 
@@ -123,9 +324,9 @@ Things decided on but not built yet.
     Tentacle Grab, Prehensile Tongue, Web Snare), and Constrict sets the crush damage. Devouring deals its damage at the
     start of each of the held creature's turns until let go; Envelop deals its damage at the start of the holder's turn to
     each creature it still holds; the tongue and Gray Fear Moss pull what they hold closer; Drag Away gives a free move
-    after a pin (the pinned creature is carried along). Still by hand: Envelop asks only that the creature is still held,
-    not that it was pinned and crushed; Gray Fear Moss's damage and Fear Toxin once pinned; Head Butt's push by the margin
-    of its check; Arboreal Grip.
+    after a pin (the pinned creature is carried along); Envelop strikes one it pinned and crushed and still holds; Gray Fear
+    Moss hurts and poisons one pulled against it; Head Butt shoves by the margin of its grapple check; Arboreal Grip stands
+    against pulls.
   - **The rest act by themselves.** Sonic Blast is a cone from the creature and Web a 4-square area placed on the map;
     Incredible Strength and Battering Rush double damage, Semi-Corporeal halves it unless it is energy alone, Sonic
     Vulnerability adds a die; a rage begins when a hit is more than its Will and ends with a persistent step; Shadow Cloak
@@ -133,10 +334,9 @@ Things decided on but not built yet.
     goes with the light (where lighting is judged: the light concealment setting); Induce Raging Madness waits for the
     target's next turn; auras check line of sight and strike once for several of a kind; four poisons immobilize instead of
     knocking out; Overwhelm, Pack Lord and Swarm Attack count only their own kind; the Living Nightmare's slam goes against
-    Will as energy that ignores damage reduction; Nullify Force stops Force use within 6 squares. Still by hand: Web's
-    range of 20 squares is not measured; the slam still meets shields; Battering Rush's push; the Prehensile Tongue's hit
-    is a button on the card; Mnggal-Mnggal Seed's and Rakghoul Disease's hours and minutes are words; an aura does not
-    reach whoever acts first when a fight begins.
+    Will as energy that ignores damage reduction; Nullify Force stops Force use within 6 squares; Web's 20 squares are measured; the slam ignores
+    shields; Battering Rush offers its push. Still by hand: the Prehensile Tongue's hit is a button on the card; Mnggal-Mnggal
+    Seed's and Rakghoul Disease's hours and minutes are words.
   What a prestige class gives the NPCs who have it (Delay Damage, Command Cover, Serenity, Familiar Foe and the
   like) is under Prestige classes.
 
@@ -196,8 +396,8 @@ Things decided on but not built yet.
   (To withdraw, set the token's movement to Withdraw.)
 - **Run.** A kind of movement a token can be set to: the first square run takes the whole turn, and going past the
   run distance on the sheet is said, not stopped. That a run goes in a straight line is not checked.
-- **Tiny, Diminutive and Fine creatures.** They must enter a target's space to attack, and doing so
-  provokes. Not handled.
+- **Tiny, Diminutive and Fine creatures.** Their attack dialog says when they are not yet in the target's space; moving in
+  provokes as leaving any threatened square does. Not refused.
 - **A chosen target.** A talent that names one creature has an effect that marks it (its Use button, with the
   creature targeted), and what it or its allies get against that creature counts by itself when that creature
   is targeted. A class can mark too (the Assassin's Mark, from the Core tab). Giving the mark up takes it off and leaves the
@@ -402,11 +602,13 @@ Things decided on but not built yet.
     seat for each; a ship with more has one seat, and more are added by hand under the same name.
   - **What a block names beyond its numbers** is a line in the craft's notes: special actions (a vehicle's Battlefield Effect is chosen
     by the GM from the compendium, 107 name having one), attack options other than autofire (146), weapon properties (19).
-  - **A second kind (36)**, such as an airspeeder that is also a speeder: one kind is stored.
-  - **Weapon ranges (30).** Grenade and missile launchers, repeating blasters and the like have no range set.
+  - **Kinds.** A craft has a main kind and any others it counts as (36 have one from their blocks); every check of a kind
+    accepts them.
+  - **Weapon ranges.** Each weapon has the range table of what it is; mines, bombs, claws, drills and the like have none.
   - **Missing from the block (47)**: fighting space at character scale (32: that of its size is used), crew quality where the crew is
     named (12), cover (7), armor (4). Left at the default, with a note.
-  - **Other movement (10), vehicle templates (7), weaknesses and immunities**: no field.
+  - **Other ways of moving** are a list on the craft (7 have one: climbing walkers, walking wheel bikes and droid fighters);
+    "immobile in firing mode" is words. **Vehicle templates (7), weaknesses and immunities**: no field.
 ## The Force
 
 - **Force powers.** 89 powers. Using one rolls Use the Force, sets it against the target's defense where the

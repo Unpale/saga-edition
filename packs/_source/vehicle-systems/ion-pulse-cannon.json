@@ -19,7 +19,7 @@
     "ion": true,
     "attackBonus": 0,
     "damageBonus": 0,
-    "range": "",
+    "range": "ionCannon",
     "rangesCharacter": "",
     "rangesStarship": "",
     "autofire": false,

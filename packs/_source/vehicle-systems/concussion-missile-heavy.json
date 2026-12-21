@@ -19,7 +19,7 @@
     "ion": false,
     "attackBonus": 0,
     "damageBonus": 0,
-    "range": "",
+    "range": "missile",
     "rangesCharacter": "",
     "rangesStarship": "",
     "autofire": false,

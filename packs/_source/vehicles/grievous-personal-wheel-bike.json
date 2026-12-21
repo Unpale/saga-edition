@@ -55,7 +55,16 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a wheeled.</p><p>Moves also: 6 Squares (Walking).</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Also counts as a wheeled.</p><p>Moves also: 6 Squares (Walking).</p><p>Special actions: Battlefield Effects.</p>",
+    "kinds": [
+      "wheeled"
+    ],
+    "speeds": [
+      {
+        "mode": "walk",
+        "squares": 6
+      }
+    ]
   },
   "prototypeToken": {
     "name": "Grievous' Personal Wheel Bike",

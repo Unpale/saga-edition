@@ -12,8 +12,14 @@
     <label>{{localize "SAGA.Vehicle.spaceCharacter"}} <input type="number" name="system.space.character" value="{{system.space.character}}" min="1"></label>
     {{#if isStarship}}<label>{{localize "SAGA.Vehicle.spaceStarship"}} <input type="text" name="system.space.starship" value="{{system.space.starship}}"></label>{{/if}}
     <label>{{localize "SAGA.Vehicle.cover"}} <select name="system.cover">{{selectOptions covers selected=system.cover localize=true}}</select></label>
+    <label class="wide">{{localize "SAGA.Vehicle.alsoKinds"}} <multi-select name="system.kinds">{{selectOptions kindChoices selected=alsoKinds}}</multi-select></label>
     <label>{{localize "SAGA.Vehicle.computerFriendly"}} <input type="checkbox" name="system.computerFriendly" {{checked system.computerFriendly}}></label>
   </div>
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.otherSpeeds"}}</h3><button type="button" class="icon" data-action="addSpeed" data-tooltip="{{localize 'SAGA.Vehicle.addSpeed'}}"><i class="fa-solid fa-plus" inert></i></button></div>
+  {{#if otherSpeeds.length}}<div class="vehicle-grid">{{#each otherSpeeds}}
+    <label><select name="system.speeds.{{i}}.mode">{{selectOptions ../speedModes selected=mode}}</select> <input type="number" name="system.speeds.{{i}}.squares" value="{{squares}}" min="0"> <span class="unit">{{localize "SAGA.Vehicle.squares"}}</span>
+      <button type="button" class="icon" data-action="removeSpeed" data-index="{{i}}" data-tooltip="{{localize 'SAGA.Vehicle.removeSpeed'}}"><i class="fa-solid fa-xmark" inert></i></button></label>
+  {{/each}}</div>{{/if}}
   {{#if group}}
   <div class="block-head"><h3>{{localize "SAGA.Vehicle.group.title"}}</h3><span class="hint">{{localize "SAGA.Vehicle.group.hint"}}</span></div>
   {{#if group.leader}}<p class="hint">{{localize "SAGA.Vehicle.group.leaderIs"}} {{group.leader}}</p>{{/if}}

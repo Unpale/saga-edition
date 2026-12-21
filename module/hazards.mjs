@@ -202,6 +202,9 @@ export async function hazardAttack(source, { tokens = null, again = false, sette
     const how = await askCharge(hazard, setter, most);
     placed = how ? await placeHazard(h, how.shape, from) : null;
     if ( !placed ) return;
+    // Placed farther than it reaches: said, not refused.
+    if ( (h.areaWithin > 0) && from && placed.centre ) { const g = canvas.scene.grid.size, f = from.document ?? from, far = Math.round(Math.max(Math.abs(placed.centre.x - (f.x + g / 2)), Math.abs(placed.centre.y - (f.y + g / 2))) / g);
+      if ( far > h.areaWithin ) ui.notifications.warn(H("tooFar", { name: hazard.name, n: far, most: h.areaWithin })); }
     spent = how.count; h.damage = moreDice(h.damage, togetherDice(spent));
     if ( how.ground && placed.centre ) { const { roughGround } = await import("./ground.mjs"); await roughGround({ scene: canvas.scene.id, centre: placed.centre, radius: h.areaRadius, name: hazard.name, clear: how.ground === "clear" }); if ( how.ground === "clear" ) h.damage = ""; }
     const floor = canvas.level?.id ?? "";

@@ -137,7 +137,7 @@
         "station": "97e8d6a7",
         "damageType": "",
         "damage": "4d6",
-        "range": "",
+        "range": "missile",
         "rangesCharacter": "6/12/30/60",
         "area": "burst",
         "areaRadius": 2,

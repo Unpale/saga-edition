@@ -540,7 +540,8 @@
         ],
         "effect": "Immobilized until it escapes.",
         "area": "square",
-        "areaRadius": 4
+        "areaRadius": 4,
+        "areaWithin": 20
       },
       "folder": null,
       "sort": 12000

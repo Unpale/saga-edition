@@ -111,7 +111,7 @@
         "damage": "3d10",
         "multiplier": 1,
         "autofire": true,
-        "range": "",
+        "range": "blasterCannon",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

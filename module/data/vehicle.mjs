@@ -17,6 +17,10 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       kind: choice("SAGA.Vehicle.kind", Object.keys(SAGA.vehicleKinds), "SAGA.Vehicle.kinds", "speeder"),
+      // Kinds it counts as besides its main one: everything asked of a kind accepts these too.
+      kinds: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.vehicleKinds).map(k => [k, `SAGA.Vehicle.kinds.${k}`])) }), { label: "SAGA.Vehicle.alsoKinds" }),
+      // Other ways of moving, at character scale: walking legs on a wheel bike, a walker that climbs.
+      speeds: new f.ArrayField(new f.SchemaField({ mode: new f.StringField({ required: true, initial: "walk", choices: SAGA.vehicleSpeedModes }), squares: int("", 0, { min: 0 }) }), { label: "SAGA.Vehicle.otherSpeeds" }),
       size: choice("SAGA.Size.label", Object.keys(SAGA.vehicleSizes), "SAGA.Vehicle.sizes", "large"),
       // The map the fight is on: character scale or starship scale. It picks the speed and the weapon ranges used.
       scale: choice("SAGA.Vehicle.scale", ["character", "starship"], "SAGA.Vehicle.scales", "character"),
@@ -92,6 +96,9 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
   /** @override */
   prepareDerivedData() {
     const view = () => vehicleView(this.parent);
+    // What a token on the map moves by: its speed at the scale in use, and its other ways of moving (character scale).
+    const main = (this.scale === "starship") ? (this.speed?.starship ?? 0) : (this.speed?.character ?? 0);
+    this.movement = { total: main, modes: (this.scale === "starship") ? {} : Object.fromEntries((this.speeds ?? []).filter(s => (s.squares > 0) && (s.mode !== "walk")).map(s => [s.mode, s.squares])) };
     // What the rest of the system reads from an actor. Each is worked out when read, since it depends on the
     // crew, who are other actors and may not be ready when this one is prepared.
     const lazy = (name, get) => Object.defineProperty(this, name, { get, configurable: true, enumerable: false });

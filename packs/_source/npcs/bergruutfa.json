@@ -377,15 +377,25 @@
             "condition": "Head Butt: after a charge",
             "group": "",
             "useSkill": ""
-          },
+          }
+        ],
+        "effects": [
           {
-            "target": "attack.melee",
-            "value": 0,
-            "formula": "",
-            "type": "",
-            "condition": "Head Butt: a hit on an adjacent target is followed by an opposed grapple check; the target moves back 1 square per 5 points it loses by",
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
             "group": "",
-            "useSkill": ""
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "label": "Shove",
+            "trigger": "hit",
+            "triggerNear": 1,
+            "triggerGroup": "",
+            "shoves": 5
           }
         ]
       },

@@ -69,7 +69,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Attack options: Harpoon Gun.</p><p>Crew: 2 (Luke Skywalker, Hoth Pilot as Pilot; Skilled Crew Quality as Gunner).</p><p>Defenses: Elusive Dogfighter.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 24 printed</li><li>Flat-footed: 10 here, 17 printed</li><li>Initiative: +10 here, +13 printed</li><li>Grapple: +18 here, +23 printed</li><li>Laser Cannon, Double: +6 here, +11 printed</li></ul>"
+    "notes": "<p>Also counts as a speeder.</p><p>Attack options: Harpoon Gun.</p><p>Crew: 2 (Luke Skywalker, Hoth Pilot as Pilot; Skilled Crew Quality as Gunner).</p><p>Defenses: Elusive Dogfighter.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 24 printed</li><li>Flat-footed: 10 here, 17 printed</li><li>Initiative: +10 here, +13 printed</li><li>Grapple: +18 here, +23 printed</li><li>Laser Cannon, Double: +6 here, +11 printed</li></ul>",
+    "kinds": [
+      "speeder"
+    ]
   },
   "prototypeToken": {
     "name": "Luke's Snowspeeder",
@@ -162,7 +165,7 @@
         "ion": false,
         "attackBonus": 0,
         "damageBonus": 0,
-        "range": "",
+        "range": "tractorBeam",
         "rangesCharacter": "",
         "rangesStarship": "",
         "autofire": false,

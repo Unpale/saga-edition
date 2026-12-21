@@ -238,7 +238,7 @@
         "ion": false,
         "attackBonus": 0,
         "damageBonus": 0,
-        "range": "",
+        "range": "tractorBeam",
         "rangesCharacter": "",
         "rangesStarship": "",
         "autofire": false,

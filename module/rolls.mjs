@@ -813,7 +813,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
       rows.push([AD("range"), `<select name="band">${bands.map((band, i) => `<option value="${band}"${band === range.band ? " selected" : ""}>${escape(label(band, i))}</option>`).join("")}</select>
         <small>${range.distance === null ? R("unmeasured") : R("measured", { distance: range.distance })}</small>`]);
     }
-    if ( melee && (melee.away !== null) ) rows.push([AD("reach"), `<span class="${melee.away > melee.reach ? "warn" : ""}">${escape(R(melee.away <= melee.reach ? "reachIn" : "reachOut", melee))}</span>`]);
+    if ( melee && (melee.away !== null) ) rows.push([AD("reach"), (melee.small ? `<span class="${melee.inside ? "" : "warn"}">${escape(R(melee.inside ? "insideSpace" : "enterSpace"))}</span>` : `<span class="${melee.away > melee.reach ? "warn" : ""}">${escape(R(melee.away <= melee.reach ? "reachIn" : "reachOut", melee))}</span>`)]);
     const hints = [...(s?.stun === "only" ? [Ar("stunOnly", { range: s.stunRange })] : []), ...(s?.area ? [Ar(`${s.area}Hint`, { radius: s.areaRadius })] : []),
       ...((s?.autofire && !s.single) ? [Ar("autofireOnly", { penalty: SAGA.autofirePenalty })] : [])];
     // What can be switched on for this attack.
@@ -1628,6 +1628,12 @@ function detectReach(actor, item) {
   // Squares between the two spaces, plus one: next to each other is 1 square away.
   const gap = Math.max(0, a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h));
   const away = Math.round(gap / grid) + 1;
+  // Tiny or smaller: it attacks from inside its target's space (getting there provokes, as leaving any threatened square does).
+  const sizes = Object.keys(SAGA.sizes), small = sizes.indexOf(actor.system.size) >= 0 && (sizes.indexOf(actor.system.size) <= sizes.indexOf("tiny"));
+  if ( small && !(item?.system?.reach > 1) ) {
+    const inside = (a.x < b.x + b.w - 1) && (b.x < a.x + a.w - 1) && (a.y < b.y + b.h - 1) && (b.y < a.y + a.h - 1);
+    return { reach: 0, away: inside ? 0 : away, adjacent: inside, inside, small: true };
+  }
   return { reach, away, adjacent: away <= 1 };
 }
 
@@ -1635,6 +1641,7 @@ function detectReach(actor, item) {
 function reachFieldset(melee) {
   const R = (key, data) => data ? game.i18n.format(`SAGA.Range.${key}`, data) : game.i18n.localize(`SAGA.Range.${key}`);
   if ( melee.away === null ) return "";
+  if ( melee.small ) return `<fieldset><legend>${R("reachTitle")}</legend><p class="hint${melee.inside ? "" : " warn"}">${escape(R(melee.inside ? "insideSpace" : "enterSpace"))}</p></fieldset>`;
   const line = melee.away === null ? R("reachUnmeasured", melee) : R(melee.away <= melee.reach ? "reachIn" : "reachOut", melee);
   return `<fieldset><legend>${R("reachTitle")}</legend><p class="hint${(melee.away !== null) && (melee.away > melee.reach) ? " warn" : ""}">${escape(line)}</p></fieldset>`;
 }
@@ -2008,7 +2015,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   // A die of it may be rolled again; it may be added to an ally's hit; the target's threshold may count as half.
   const offered = rollOptions(actor.system.modifiers.reminders, [`damage.${w.damageKind}`], w.group, { when: bare.when, weaponNames: w.names, tags, marks: context.marks ?? [] }).dieRerolls
     .filter(o => !optionSpent(actor, o) && ((o.kind !== "rerollLowest") || ((roll.dice ?? []).reduce((n, d) => n + (d.results?.length ?? 0), 0) >= 2)));
-  const damage = { total: dealt, after, lessDR: less("ignore.dr"), lessThreshold: less("ignore.threshold"), ignoreDR: w.ignoreDR, kind, types, area: shares, actor: actor.uuid, when: context.when, maim,
+  const damage = { total: dealt, after, lessDR: less("ignore.dr"), lessThreshold: less("ignore.threshold"), ignoreDR: w.ignoreDR, ignoreShield: !!item?.system?.ignoresShield, kind, types, area: shares, actor: actor.uuid, when: context.when, maim,
     halfThreshold: less("threshold.half") > 0, joins: less("damage.joins") > 0, dieRerolls: (fixed !== null) ? [] : offered, perDie: (crit ? 2 + less("crit.times") : 1) * times,
     targets: targets.map(token => ({ scene: token.document.parent.id, token: token.id })) };
   // What gives up its bonus for this damage roll is switched off now.
@@ -2169,7 +2176,7 @@ function onRenderChatMessage(message, html) {
           if ( !actor?.isOwner ) continue;
           // In an area each creature has its own cover from the blast.
           const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
-          if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
+          if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
           if ( (t.amount > 0) && damage.actor ) { const dealer = fromUuidSync(damage.actor); if ( dealer ) await logEvent(dealer, "damage", [actor]); }
           done++;
         }
@@ -2183,7 +2190,7 @@ function onRenderChatMessage(message, html) {
         const actor = t ? game.scenes.get(t.scene)?.tokens.get(t.token)?.actor : null;
         if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
         const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
-        if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
+        if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
         const dealer = damage.actor ? fromUuidSync(damage.actor) : null;
         if ( dealer && (t.amount > 0) ) await logEvent(dealer, "damage", [actor]);
       });
@@ -2197,7 +2204,7 @@ function onRenderChatMessage(message, html) {
         const allowed = [...new Set(actors.filter(actor => actor?.isOwner))];
         if ( !allowed.length ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
         const amount = button.dataset.sagaApplyDamage === "half" ? Math.floor(damage.total / 2) : damage.total;
-        for ( const actor of allowed ) await dealTo(actor, amount, { ignoreDR: damage.ignoreDR, lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: damage.when ?? [], maim: !!damage.maim, from: damage.actor ?? "" });
+        for ( const actor of allowed ) await dealTo(actor, amount, { ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: damage.when ?? [], maim: !!damage.maim, from: damage.actor ?? "" });
         const dealer = damage.actor ? fromUuidSync(damage.actor) : null;
         if ( dealer && (amount > 0) ) await logEvent(dealer, "damage", allowed);
       });

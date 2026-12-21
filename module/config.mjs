@@ -597,7 +597,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // Skill uses: hit points added, the minutes it takes; what Aid Another gives from one, and to one; and that it cannot fail.
   "use.heal", "use.healMargin", "aid.given", "aid.sure", "aid.toMe",
   // Grabbing: how much of its penalty is taken off; creatures held at once beyond the first.
-  "grab.ease", "grab.more", "grab.strong", "grab.opposed", "pin.lasts", "grapple.latched", "grapple.versusTrip",
+  "grab.ease", "grab.more", "grab.strong", "grab.opposed", "pin.lasts", "grapple.latched", "grapple.versusTrip", "grapple.versusPull",
   // A check made on one: so much better or worse for whoever makes it, or rolled twice and the worse kept. The DC of an answer to one's attack.
   "checked", "checkedWorst", "answer.dc",
   // Speeds of other kinds, and what adds to one a creature has.
@@ -700,6 +700,12 @@ SAGA.vehicleKinds = {
   speeder: {}, tracked: {}, walker: {}, wheeled: {}, emplacement: { pilotless: true }, airspeeder: { starship: true, dogfight: true, flies: true },
   starfighter: { starship: true, dogfight: true, flies: true }, spaceTransport: { starship: true, flies: true }, capitalShip: { starship: true }, spaceStation: { starship: true }
 };
+/** Every kind a craft is: its main kind, and those it counts as besides (an airspeeder that is also a speeder). */
+SAGA.craftKinds = actor => [actor?.system?.kind, ...(actor?.system?.kinds ?? [])].filter(Boolean);
+/** Whether any kind the craft is has this quality (dogfight, flies, starship). */
+SAGA.craftIs = (actor, quality) => SAGA.craftKinds(actor).some(k => !!SAGA.vehicleKinds[k]?.[quality]);
+/** Ways a craft can move besides its main speed. */
+SAGA.vehicleSpeedModes = ["walk", "fly", "swim", "climb", "burrow"];
 /** Vehicle weapon ranges: the far end of point-blank, short, medium and long range, in squares at each scale. */
 SAGA.vehicleRanges = {
   blasterCannon: { character: [120, 240, 600, 1200], starship: [1, 2, 4, 8] },

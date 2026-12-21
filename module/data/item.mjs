@@ -576,6 +576,8 @@ export const automation = () => ({
     trips: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     pulls: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     pullsStrength: new f.BooleanField(),
+    // A shove back on an opposed grapple check, a square for every so many points it is lost by (0: none).
+    shoves: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     triggerFailBy: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     triggerLower: new f.BooleanField(),
     // What its own damage is ("stun", "ion"); its steps as a formula; on a way of keeping a power going: for how many rounds.
@@ -1364,6 +1366,8 @@ export class HazardData extends BaseItemData {
       ignoresSR: new f.BooleanField({ label: "SAGA.Hazard.field.ignoresSR" }),
       // Set off by damage, it attacks at the start of the creature's next turn, not at once.
       waits: new f.BooleanField({ label: "SAGA.Hazard.field.waits" }),
+      // How far from the creature its area may be placed (0: anywhere).
+      areaWithin: int("SAGA.Hazard.field.areaWithin", 0, { min: 0 }),
       // Brought to the bottom of the condition track by it: this condition, one step short of unconscious.
       bottomStatus: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.bottomStatus" }),
       // The skills suggested against it: the check, what it needs, what success does, and whether success ends it.
@@ -1776,6 +1780,7 @@ export class WeaponData extends BaseItemData {
       reach: int("SAGA.Item.Reach", 0, { min: 0 }),
       ...physical(),
       ignoresDR: new f.BooleanField({ label: "SAGA.Item.IgnoresDR" }),
+      ignoresShield: new f.BooleanField({ label: "SAGA.Item.IgnoresShield" }),
       // How many of its furthest range bands it cannot reach: 1 stops at medium range, 2 at short.
       rangeBandsLost: int("SAGA.Item.RangeBandsLost", 0, { min: 0, max: 3 }),
       // The lowest natural roll with it that threatens a critical hit. 0: a 20, as any weapon.

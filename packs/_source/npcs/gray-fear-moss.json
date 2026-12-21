@@ -881,6 +881,38 @@
             "trigger": "holdingTurnStart",
             "pulls": 1,
             "pullsStrength": true
+          },
+          {
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "label": "Pinned against it",
+            "trigger": "holdingTurnStart",
+            "triggerNear": 1,
+            "damage": "2d6"
+          },
+          {
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "label": "Fear Toxin",
+            "trigger": "holdingTurnStart",
+            "triggerNear": 1,
+            "setsHazard": "Fear Toxin"
           }
         ]
       },

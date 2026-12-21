@@ -62,7 +62,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
+    "kinds": [
+      "speeder"
+    ]
   },
   "prototypeToken": {
     "name": "Veltiss-2 Airspeeder",

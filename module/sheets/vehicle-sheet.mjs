@@ -36,6 +36,8 @@ export class SagaVehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       toggleShield: SagaVehicleSheet.#toggleShield,
       reloadWeapon: SagaVehicleSheet.#reloadWeapon,
       removeMember: SagaVehicleSheet.#removeMember,
+      addSpeed: SagaVehicleSheet.#addSpeed,
+      removeSpeed: SagaVehicleSheet.#removeSpeed,
       releaseHold: SagaVehicleSheet.#releaseHold
     }
   };
@@ -76,7 +78,11 @@ export class SagaVehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.stationCovers = { "": V("covers.same"), ...choices(Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers") };
     context.qualities = choices(Object.keys(SAGA.crewQuality), "SAGA.Vehicle.qualities");
     context.roles = choices(SAGA.crewRoles, "SAGA.Vehicle.roles");
-    context.isStarship = !!SAGA.vehicleKinds[system.kind]?.starship;
+    context.isStarship = SAGA.craftIs(this.actor, "starship");
+    context.kindChoices = Object.fromEntries(Object.keys(SAGA.vehicleKinds).filter(k => k !== system.kind).map(k => [k, game.i18n.localize(`SAGA.Vehicle.kinds.${k}`)]));
+    context.alsoKinds = [...(system.kinds ?? [])];
+    context.speedModes = Object.fromEntries(SAGA.vehicleSpeedModes.map(m => [m, game.i18n.localize(`SAGA.Vehicle.speedModes.${m}`)]));
+    context.otherSpeeds = (system.speeds ?? []).map((s, i) => ({ ...s, i }));
     context.hpPercent = system.hp.max ? Math.round(Math.max(0, Math.min(1, system.hp.value / system.hp.max)) * 100) : 0;
     context.conditionSteps = SAGA.conditionTrack.map((step, index) => ({ index, label: step.label, active: index === system.condition, passed: index < system.condition }));
     context.readouts = [
@@ -99,7 +105,7 @@ export class SagaVehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     ].filter(Boolean).map(key => V(`state.${key}`));
     context.held = view.held ? view.holder.name : "";
     // The fighter group this craft leads: only craft that can dogfight form one.
-    context.group = SAGA.vehicleKinds[system.kind]?.dogfight ? {
+    context.group = SAGA.craftIs(this.actor, "dogfight") ? {
       members: view.group.map(member => ({ uuid: member.uuid, name: member.name })),
       benefits: choices(["battery", "checks"], "SAGA.Vehicle.group.benefits"),
       leader: (() => { try { return system.group.leader ? fromUuidSync(system.group.leader)?.name ?? "" : ""; } catch { return ""; } })()
@@ -244,6 +250,8 @@ export class SagaVehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return item.update({ "system.active": up, ...((up && !item.system.shieldCurrent) ? { "system.shieldCurrent": item.system.shieldRating } : {}) });
   }
 
+  static #addSpeed() { return this.actor.update({ "system.speeds": [...(this.actor.system.toObject().speeds ?? []), { mode: "walk", squares: 0 }] }); }
+  static #removeSpeed(event, target) { const list = [...(this.actor.system.toObject().speeds ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.speeds": list }); }
   static #removeMember(event, target) {
     const member = fromUuidSync(target.dataset.uuid);
     return member ? editGroup(this.actor, member, { remove: true }) : this.actor.update({ "system.group.members": this.actor.system.group.members.filter(uuid => uuid !== target.dataset.uuid) });

@@ -191,10 +191,10 @@ const lightWeapons = actor => (actor.itemTypes?.weapon ?? []).filter(w => w.syst
 export function unarmedFormula(actor) {
   const str = actor.system.abilities?.str?.mod ?? 0, half = actor.system.halfLevel ?? 0;
   const natural = (actor.itemTypes?.weapon ?? []).filter(w => w.system.natural && w.system.damage).map(w => w.system.damage);
-  const size = SAGA.unarmedDamage[actor.system.size] ?? "";
+  const size = (SAGA.unarmedSteps ?? [])[Math.clamp((SAGA.unarmedSteps ?? []).indexOf(SAGA.unarmedDamage[actor.system.size]) + (actor.system.modifiers?.totals?.["unarmed.step"] ?? 0), 0, (SAGA.unarmedSteps ?? [""]).length - 1)] ?? SAGA.unarmedDamage[actor.system.size] ?? "";
   // What its kind crushes for, where that is said, stands for all of it.
   if ( actor.system.grapple?.crush ) return actor.system.grapple.crush;
-  const best = natural.sort((a, b) => averageOf(b) - averageOf(a))[0] ?? size;
+  const best = [...natural, ...(size ? [size] : [])].sort((a, b) => averageOf(b) - averageOf(a))[0] ?? "";
   return best ? `${best} + ${str + half}` : "";
 }
 function averageOf(dice) { const m = /(\d+)d(\d+)/.exec(dice); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 : 0; }
@@ -320,6 +320,7 @@ export async function settleGrapple(askId, { attack = null, defense = null } = {
     const rolls = [];
     if ( ["pin", "pinCrush"].includes(option.id) ) { await holdOn(actor, doc, "pin", a.total); lines.push(G("pinned", { name: doc.name })); }
     if ( (option.id === "pinCrush") && foundry.dice.Roll.validate(picked.damage || "") ) rolls.push(await dealt(picked.damage));
+    if ( option.id === "pinCrush" ) await put(doc, { name: G("crushedBy", { name: actor.name }), img: "icons/svg/net.svg", flags: { [ID]: { crushedBy: actor.uuid, whileHeld: true, fromActor: actor.uuid, modifiers: [], rules: [] } } });
     // What else a win does, for one who knows how.
     const has = key => actor.system.modifiers?.totals?.[key] ?? 0;
     if ( has("grapple.theirStr") ) { const n = Math.max(1, target.actor.system.abilities?.str?.mod ?? 0); await act(doc, { harm: n, fromActor: actor.uuid }, G("harm")); lines.push(G("deals", { formula: String(n), total: n })); }
@@ -387,7 +388,7 @@ export async function pull(actor, token, squares = 0, { strength = false } = {})
   const doc = token?.document ?? token, them = doc?.actor, mine = tokenOf(actor);
   if ( !them || !mine || (mine.parent !== doc.parent) ) return;
   const a = await new foundry.dice.Roll("1d20 + @mod", { mod: actor.system.grapple?.total ?? 0 }).evaluate();
-  const d = await new foundry.dice.Roll("1d20 + @mod", { mod: strength ? (them.system.abilities?.str?.mod ?? 0) : (them.system.grapple?.total ?? 0) }).evaluate();
+  const d = await new foundry.dice.Roll("1d20 + @mod", { mod: (strength ? (them.system.abilities?.str?.mod ?? 0) : (them.system.grapple?.total ?? 0)) + (them.system.modifiers?.totals?.["grapple.versusPull"] ?? 0) }).evaluate();
   const won = a.total >= d.total, g = doc.parent.grid.size;
   if ( won ) {
     const dx = Math.sign(mine.x - doc.x), dy = Math.sign(mine.y - doc.y);
@@ -403,6 +404,27 @@ export async function pull(actor, token, squares = 0, { strength = false } = {})
   }
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [a, d],
     content: `<p>${escape(G(won ? "pulled" : "notPulled", { name: doc.name, mine: a.total, theirs: d.total }))}</p>` });
+}
+
+/**
+ * Shove a creature back: the shover's grapple check (a card, where a bonus for the moment can be chosen) against its own,
+ * and so many squares straight away for every 5 points it lost by (Head Butt). Pushed: nothing provoked.
+ */
+export async function shove(actor, token, per = 5) {
+  const doc = token?.document ?? token, them = doc?.actor, mine = tokenOf(actor);
+  if ( !them || !mine || (mine.parent !== doc.parent) ) return;
+  const { promptCheck } = await import("./rolls.mjs");
+  const card = await promptCheck(actor, { mod: actor.system.grapple?.total ?? 0, flavor: G("shoveFlavor", { name: doc.name }), targets: ["grapple"],
+    use: { free: true, when: ["grapple"], tags: ["grapple", "shove"], resolve: () => ({ fixed: [], notes: [], dc: null, outcome: null, gains: null }) } });
+  if ( !card ) return;
+  const a = card.flags?.[ID]?.roll?.total ?? 0, d = await new foundry.dice.Roll("1d20 + @mod", { mod: them.system.grapple?.total ?? 0 }).evaluate();
+  const n = (a >= d.total) ? Math.floor((a - d.total) / per) : 0, g = doc.parent.grid.size;
+  if ( n > 0 ) {
+    const dx = Math.sign(doc.x - mine.x), dy = Math.sign(doc.y - mine.y);
+    await relay("pushToken", { uuid: doc.uuid, x: doc.x + dx * g * n, y: doc.y + dy * g * n });
+  }
+  return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [d],
+    content: `<p>${escape(G(n > 0 ? "shoved" : "notShoved", { name: doc.name, n, mine: a, theirs: d.total }))}</p>` });
 }
 
 /** What the sheet shows of grabbing and grappling for a creature. */

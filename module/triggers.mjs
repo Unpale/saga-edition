@@ -585,7 +585,7 @@ export function cardOffers(message, { spent = false } = {}) {
     ev.aboutHas = [...(near?.effects ?? [])].filter(e => e.active).map(e => e.name);
     // (Measured to the friend it is about, not to the other creature.)
     if ( near !== other ) { const a = tokenOf(actor), b = tokenOf(near); ev.distance = (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null; if ( near?.type === "vehicle" ) ev.when.push("targetVehicle"); }
-    for ( const x of answering(actor, ev, { spent: spent && answer }) ) if ( !((x.def.grazes || x.def.takesWeapon) && (r.tags ?? []).some(t => String(t).toLowerCase() === x.item.name.toLowerCase())) ) out.push({ actor: actor.uuid, other: other?.uuid ?? "", item: x.item.id, index: x.index, label: offerText(actor, x.item, x.def), answer, gone: !!x.gone });
+    for ( const x of answering(actor, ev, { spent: spent && answer }) ) if ( !x.def.failsWeapon && !((x.def.grazes || x.def.takesWeapon) && (r.tags ?? []).some(t => String(t).toLowerCase() === x.item.name.toLowerCase())) ) out.push({ actor: actor.uuid, other: other?.uuid ?? "", item: x.item.id, index: x.index, label: offerText(actor, x.item, x.def), answer, gone: !!x.gone });
   };
   add(by, them, ["attack", ...(good ? ["landed"] : ["miss"]), ...((natural === 20) ? ["natural20"] : [])], false);
   if ( them !== by ) add(them, by, ["attacked", ...(good ? [] : ["missed", "resisted"]), ...((natural === 1) ? ["fumbled"] : [])], true);
@@ -724,6 +724,16 @@ function lentButtons(message, html) {
 
 /** Called once, at init. */
 export function registerTriggers() {
+  // A natural 1 that disables the weapon (Unexpected Results): done at once, on the GM's client.
+  Hooks.on("createChatMessage", async message => {
+    const r = message.flags?.[ID]?.roll, v = r?.verdict;
+    if ( !game.users.activeGM?.isSelf || (v?.kind !== "attack") || (r.natural !== 1) || !v.target ) return;
+    const them = fromUuidSync(v.target), by = fromUuidSync(r.actor);
+    if ( !them?.items || !by ) return;
+    const ev = eventOf(message, them, by, new Set(["attacked", "missed", "resisted", "fumbled"]));
+    const { failWeapon } = await import("./features.mjs");
+    for ( const item of them.items ) for ( const def of (item.system.effects ?? []) ) if ( def.failsWeapon && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower) ) { await failWeapon(them, item, { message: message.id }); return; }
+  });
   Hooks.on("saga.damaged", (actor, r, { from = "", message = "", note = "", again = false } = {}) => {
     // (Dealt again after something answered it: what it sets off has had its turn.)
     if ( again ) return;

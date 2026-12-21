@@ -430,8 +430,8 @@ export async function editGroup(leader, member, { remove = false } = {}) {
   if ( !leader.isOwner ) return ui.notifications.warn(V("notYours", { name: leader.name }));
   const members = [...(leader.system.group?.members ?? [])].filter(uuid => uuid !== member.uuid);
   if ( !remove ) {
-    const kind = SAGA.vehicleKinds[leader.system.kind] ?? {};
-    if ( !kind.dogfight || (member.system.kind !== leader.system.kind) || (member.system.size !== leader.system.size) || (member === leader) ) return ui.notifications.warn(V("group.refuse"));
+    const kind = { dogfight: SAGA.craftIs(leader, "dogfight") };
+    if ( !kind.dogfight || !SAGA.craftKinds(member).some(k => SAGA.craftKinds(leader).includes(k)) || (member.system.size !== leader.system.size) || (member === leader) ) return ui.notifications.warn(V("group.refuse"));
     if ( members.length + 2 > R().group.max ) return ui.notifications.warn(V("group.full", { max: R().group.max }));
     members.push(member.uuid);
   }
@@ -592,7 +592,7 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
   const flavor = `${title} (${crew.name}, ${vehicle.name})`, actor = crew.actor;
   let message;
   if ( actor?.system?.modifiers ) {
-    const craft = vehicle.system.kind, o = rollOptions(actor.system.modifiers.reminders, targets, "", { when, tags: tags.map(x => x.toLowerCase()), craft });
+    const craft = SAGA.craftKinds(vehicle), o = rollOptions(actor.system.modifiers.reminders, targets, "", { when, tags: tags.map(x => x.toLowerCase()), craft });
     const ask = !quiet && (o.bonuses.length || o.take10.length || o.take20.length || o.twice.some(x => !x.tied));
     message = await promptCheck(actor, { mod: bonus, flavor, targets, fast: !ask, use: { tags, when, craft, notice: false, free: true, resolve: () => ({ dc: (dc === null) ? null : { value: dc }, notes: said }) } });
     if ( !message?.flags ) return null;
@@ -961,7 +961,7 @@ async function fall(vehicle) {
 async function onVehicleDown(vehicle, result) {
   await vehicle.update({ "system.state.fullStop": true, "system.state.allOut": false, "system.state.attackRun": false, "system.state.defensive": "" });
   // Something that flies may have been in the air.
-  if ( SAGA.vehicleKinds[vehicle.system.kind]?.flies ) {
+  if ( SAGA.craftIs(vehicle, "flies") ) {
     await Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(V("falling.offer", { name: vehicle.name, first: R().falling.first, then: R().falling.then }))}</p>
       <div class="saga-card-buttons"><button type="button" data-saga-vehicle-fall="1">${escape(V("falling.button"))}</button></div>`, flags: { [ID]: { vehicleFall: vehicle.uuid } } });
   }

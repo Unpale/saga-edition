@@ -997,6 +997,15 @@ takes back the holds and the prone of an earlier win first. A holder's `moveToke
 (`sagaPushed`). `takeAction` (turn.mjs) stops a pinned player creature and warns the GM. The flag `grappleUsed` { round, kind } says
 when Pin and Trip meet in one round.
 
+Vehicles: `system.kinds` (kinds it counts as besides `kind`; `SAGA.craftKinds(actor)`, `SAGA.craftIs(actor, "dogfight"|"flies"|"starship")`
+are what every check of a kind uses, and a modifier's `craft` matches any of them); `system.speeds` (other ways of moving: walk, fly, swim,
+climb, burrow) and the derived `movement` { total: the speed at the scale in use, modes } that the turn's movement and the ground costs read.
+Weapons: `ignoresShield`. Class picks (features.mjs `classPicks`, `choosePick`): a class with `pickOwn` and `pickLevels` has its picks from the
+level history, or chosen on the Core tab (class flag `picks`) where there is none; Share Talent lends only those. Unexpected Results
+(`failsWeapon` on a "fumbled" effect) is done by a `createChatMessage` hook in triggers.mjs, not offered. A Tiny or smaller attacker's reach
+is its target's space (`detectReach` gives `small`/`inside`). Hazards: `areaWithin`. Effects: `shoves` (grapple.mjs `shove`). Total
+`grapple.versusPull` against pulls.
+
 Creature traits (creatures.mjs): rules `lightSusceptible` (two persistent steps while `lightAt` says light, flag `lightSteps`),
 `regenerates` (damage.mjs turns "dead" into "down"; flag `regenFrom` is the round it starts healing), `nullifiesForce` (`mayUseForce`,
 called by `usePower` and by `rollUse` for Use the Force). Modifier targets `taken.half` (with `bypass`: not halved when the damage is

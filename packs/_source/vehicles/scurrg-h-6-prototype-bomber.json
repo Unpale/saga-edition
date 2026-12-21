@@ -125,7 +125,7 @@
         "damage": "6d10",
         "multiplier": 2,
         "autofire": true,
-        "range": "",
+        "range": "laserCannon",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

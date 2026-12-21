@@ -69,7 +69,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Proton Beam Cannon: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Also counts as a speeder.</p><p>Proton Beam Cannon: range not given.</p><p>Special actions: Battlefield Effects.</p>",
+    "kinds": [
+      "speeder"
+    ]
   },
   "prototypeToken": {
     "name": "Lancet Aerial Artillery",
@@ -93,7 +96,7 @@
         "battery": 1,
         "damage": "6d10",
         "multiplier": 5,
-        "range": "",
+        "range": "turbolaser",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

@@ -46,7 +46,7 @@ export async function dogfight(vehicle, crew, act, { together = 0, extra = 0, na
   const s = vehicle.system, starting = (act === "dogfight") && !s.state.dogfight;
   const foe = starting ? targeted()[0]?.actor : (lookup(s.state.dogfightWith) ?? targeted()[0]?.actor);
   const other = (isVehicle(foe) && (foe !== vehicle)) ? foe : null;
-  if ( starting && other && !SAGA.vehicleKinds[other.system.kind]?.dogfight ) { ui.notifications.warn(V("refuse.notAFighter", { name: other.name })); return null; }
+  if ( starting && other && !SAGA.craftIs(other, "dogfight") ) { ui.notifications.warn(V("refuse.notAFighter", { name: other.name })); return null; }
   const them = other ? crewNumbers(other, occupantOf(other, "pilot")) : null;
   // A larger craft whose pilot knows how punches through those who try to pin it down.
   const penalty = !starting ? 0 : (them?.has("punchThrough") && (sizeRank(s.size) < sizeRank(other.system.size))) ? R().punchThrough : R().dogfight;

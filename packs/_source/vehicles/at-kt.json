@@ -87,7 +87,7 @@
         "damage": "2d10",
         "multiplier": 2,
         "damageType": "stun",
-        "range": "",
+        "range": "ionCannon",
         "tractor": false,
         "guided": false,
         "emplacementPoints": 1,

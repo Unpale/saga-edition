@@ -84,6 +84,7 @@
 
   {{#if suspendedNote}}<p class="hint warn">{{suspendedNote}}</p>{{/if}}
   {{#if classGoods.length}}<div class="class-uses">{{#each classGoods}}<span data-item-id="{{id}}"><button type="button" class="spend apply" data-action="classGoods" data-index="{{index}}" data-tooltip="{{tooltip}}"><i class="fa-solid fa-box-open" inert></i> {{label}}</button></span>{{/each}}</div>{{/if}}
+  {{#each classPicks}}<p class="class-picks" data-item-id="{{id}}"><span class="lbl">{{label}}:</span> {{#each picks}}<span class="tag">{{name}}{{#if here}} <a role="button" data-action="classUnpick" data-talent="{{id}}" data-tooltip="{{localize 'SAGA.Feature.pickRemove'}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}</span> {{/each}}{{#if open}}<button type="button" class="spend" data-action="classPick"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Feature.pickChoose"}} ({{open}})</button>{{/if}}</p>{{/each}}
   {{#if classUses.length}}
   <div class="class-uses">{{#each classUses}}<span data-item-id="{{id}}"><button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}"><i class="fa-solid fa-crosshairs" inert></i> {{label}}</button></span>{{/each}}</div>
   {{/if}}

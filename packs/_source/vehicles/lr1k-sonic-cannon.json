@@ -87,7 +87,7 @@
         "damage": "4d10",
         "multiplier": 2,
         "damageType": "sonic",
-        "range": "",
+        "range": "laserCannon",
         "tractor": false,
         "guided": false,
         "emplacementPoints": 1

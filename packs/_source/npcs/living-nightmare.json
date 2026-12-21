@@ -258,7 +258,8 @@
         "hands": 0,
         "description": "<p>Listed at +9 to hit, 2d6+2.</p>",
         "attackDefense": "will",
-        "ignoresDR": true
+        "ignoresDR": true,
+        "ignoresShield": true
       },
       "_id": "021e7195d44c3301",
       "folder": null,

@@ -574,10 +574,10 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   }
   if ( !free && def.needsEffect && !actor.effects.some(e => e.active && ((e.flags?.[ID]?.of === def.needsEffect) || e.name.toLowerCase().includes(def.needsEffect.toLowerCase()))) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.needsOther", { name: def.label ? `${item.name}: ${def.label}` : item.name, other: def.needsEffect }));
   // Only on one its user holds: said, not refused.
-  if ( def.needsHold || def.trips || def.pulls ) {
+  if ( def.needsHold || def.trips || def.pulls || def.shoves ) {
     const G = await import("./grapple.mjs"), aimed = (tokens ?? [...game.user.targets]).map(t => t?.document ?? t).filter(t => t?.actor);
     if ( def.needsHold ) for ( const t of aimed.filter(t => !G.holdsOn(t.actor).some(e => e.flags?.[ID]?.hold?.by === actor.uuid)) ) ui.notifications.warn(game.i18n.format("SAGA.Grapple.notHeld", { name: t.name, by: actor.name }));
-    for ( const t of aimed ) { if ( def.trips ) await G.freeTrip(actor, t, def.trips); if ( def.pulls ) await G.pull(actor, t, (def.pulls >= 99) ? 0 : def.pulls, { strength: !!def.pullsStrength }); }
+    for ( const t of aimed ) { if ( def.trips ) await G.freeTrip(actor, t, def.trips); if ( def.pulls ) await G.pull(actor, t, (def.pulls >= 99) ? 0 : def.pulls, { strength: !!def.pullsStrength }); if ( def.shoves ) await G.shove(actor, t, def.shoves); }
     if ( !(def.modifiers?.length || def.text || def.damage || def.steps || def.statuses?.length || def.holds || def.turnDamage || def.turnSteps) ) return true;
   }
   if ( def.stepsFormula ) def = { ...def, steps: evalFormula(def.stepsFormula, { ...sourceData(actor, item), amount }) };

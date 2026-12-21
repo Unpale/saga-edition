@@ -118,7 +118,7 @@
         "multiplier": 1,
         "area": "burst",
         "areaRadius": 2,
-        "range": "",
+        "range": "missile",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

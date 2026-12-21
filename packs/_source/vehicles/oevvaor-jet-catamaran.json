@@ -76,7 +76,10 @@
         "cover": "none"
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 10 here, 13 printed</li><li>Flat-footed: 8 here, 11 printed</li><li>Initiative: +2 here, +5 printed</li><li>Grapple: +21 here, +31 printed</li></ul>"
+    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 10 here, 13 printed</li><li>Flat-footed: 8 here, 11 printed</li><li>Initiative: +2 here, +5 printed</li><li>Grapple: +21 here, +31 printed</li></ul>",
+    "kinds": [
+      "speeder"
+    ]
   },
   "prototypeToken": {
     "name": "\"Oevvaor\" Jet Catamaran",

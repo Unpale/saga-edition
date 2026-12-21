@@ -347,7 +347,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     if ( (r.unless ?? []).some(key => when.includes(key)) ) continue;
     if ( r.within && when.includes("ranged") && (distance !== null) && (distance > r.within) ) continue;
     // Only aboard a vehicle of certain kinds.
-    if ( r.craft?.length && !r.craft.includes(craft) ) continue;
+    if ( r.craft?.length && !r.craft.some(k => [craft].flat().includes(k)) ) continue;
     // A defense that is only against certain kinds of effect.
     if ( r.versusKinds?.length && !r.versusKinds.some(kind => kinds.includes(kind)) ) continue;
     // Only with enough allies next to the target, counted on the map; with no map, one the player ticks is taken at their word.
@@ -526,7 +526,7 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
     // One for a single use of a skill belongs only to rolls of that use.
     if ( r.skillUse && !when.includes(r.skillUse) ) continue;
     if ( r.onlyFor?.length && !r.onlyFor.some(tag => tags.includes(tag)) ) continue;
-    if ( r.craft?.length && !r.craft.includes(craft) ) continue;
+    if ( r.craft?.length && !r.craft.some(k => [craft].flat().includes(k)) ) continue;
     if ( (r.unless ?? []).some(key => when.includes(key)) ) continue;
     if ( r.within && when.includes("ranged") && (distance !== null) && (distance > r.within) ) continue;
     if ( r.weapons?.length && !r.weapons.some(name => weaponNames.includes(name)) ) continue;

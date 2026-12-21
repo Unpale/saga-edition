@@ -2,7 +2,7 @@ import { SAGA, hpMode } from "../config.mjs";
 import { rollModifiers, actionFor } from "../modifiers.mjs";
 import { useEffect, refreshUses, spendItemUse, endSpan, usesOf } from "../effects.mjs";
 import { mountUp, ridingContext } from "../riding.mjs";
-import { goodsContext, takeGoods } from "../features.mjs";
+import { goodsContext, takeGoods, classPicks, choosePick, unpick } from "../features.mjs";
 import { grappleContext, grab, grapple, breakGrab, release } from "../grapple.mjs";
 import { noPower, newCell, useCharge, poweredContext } from "../running.mjs";
 import { openDowntime, downtimeOn, stateNow } from "../downtime.mjs";
@@ -78,6 +78,8 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       grab: SagaActorSheet.#grab,
       mountUp: SagaActorSheet.#mountUp,
       classGoods: SagaActorSheet.#classGoods,
+      classPick: SagaActorSheet.#classPick,
+      classUnpick: SagaActorSheet.#classUnpick,
       grapple: SagaActorSheet.#grapple,
       breakGrab: SagaActorSheet.#breakGrab,
       releaseHold: SagaActorSheet.#releaseHold,
@@ -511,6 +513,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       label: (effect.label || c.name) + (usesOf(this.actor, c, index) ? ` ${usesOf(this.actor, c, index).left}/${usesOf(this.actor, c, index).max}` : ""), locked: (effect.fromLevel > 0) && ((c.system.levels ?? 0) < effect.fromLevel), tooltip: `${c.name}: ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}` })).filter(e => !e.addTo && !e.locked));
     if ( this.actor.system.suspended?.size ) context.classUses = context.classUses.filter(u => !this.actor.system.suspended.has(u.id));
     context.classGoods = goodsContext(this.actor);
+    context.classPicks = classPicks(this.actor);
     context.suspendedNote = this.actor.system.suspended?.size ? game.i18n.format("SAGA.Class.suspended", { names: this.actor.itemTypes.class.filter(c => this.actor.system.suspended.has(c.id)).map(c => c.name).join(", ") }) : "";
     // On the creature sheet they stand with its other abilities.
     if ( this.actor.type === "npc" ) context.abilities = [...(context.abilities ?? []), ...context.classUses.map(u => ({ id: u.id, name: u.label, action: this.actor.items.get(u.id)?.system.effects[u.index]?.action ?? "", note: this.actor.items.get(u.id)?.name ?? "", classUse: true, effects: [{ index: u.index, label: game.i18n.localize("SAGA.Trait.use") }] }))];
@@ -1283,6 +1286,8 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #grab() { return grab(this.actor); }
   static #mountUp() { return mountUp(this.actor); }
+  static #classPick(event, target) { return choosePick(this.actor, this.actor.items.get(target.closest("[data-item-id]").dataset.itemId)); }
+  static #classUnpick(event, target) { return unpick(this.actor.items.get(target.closest("[data-item-id]").dataset.itemId), target.dataset.talent); }
   static #classGoods(event, target) { return takeGoods(this.actor, this.actor.items.get(target.closest("[data-item-id]").dataset.itemId), Number(target.dataset.index)); }
   static #grapple() { return grapple(this.actor); }
   static #breakGrab() { return breakGrab(this.actor); }

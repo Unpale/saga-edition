@@ -188,13 +188,13 @@
         "description": "<p>+20 species bonus on opposed grapple checks to resist being pulled off the tree it clings to.</p>",
         "modifiers": [
           {
-            "target": "attack.melee",
+            "target": "grapple.versusPull",
             "value": 20,
             "type": "species",
             "when": [
               "grapple"
             ],
-            "condition": "resisting being pulled from its tree"
+            "condition": ""
           }
         ]
       },

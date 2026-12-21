@@ -130,7 +130,7 @@ export function around(vehicle, within = Infinity) {
 /** Who pilots a craft, as an actor. */
 export const pilotOf = vehicle => { const who = lookup(vehicle?.system?.stations?.find(st => st.role === "pilot")?.actor); return (who && !isVehicle(who)) ? who : null; };
 
-const fightsClose = actor => isVehicle(actor) && !!SAGA.vehicleKinds[actor.system.kind]?.dogfight;
+const fightsClose = actor => isVehicle(actor) && SAGA.craftIs(actor, "dogfight");
 const notCapital = actor => isVehicle(actor) && !SAGA.vehicleSizes[actor.system.size]?.capital;
 
 /** The friendly craft next to this one that are not capital ships. */

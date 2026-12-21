@@ -135,7 +135,7 @@ export async function buildWeapon(actor, item, def) {
     use: { tags: [def.label || item.name], resolve: () => ({ dc: { value: dc, label: "" }, notes: [], fixed: [], outcome: null, gains: null }) } });
   if ( !message || !((message.flags?.[ID]?.roll?.total ?? 0) >= dc) ) return;
   const sizes = Object.keys(SAGA.sizes), index = await game.packs.get(`${ID}.weapons`).getIndex({ fields: ["system.cost", "system.group", "system.exotic", "system.size", "system.natural"] });
-  const list = index.filter(e => !e.system?.natural && (e.system?.cost > 0) && (e.system.cost <= worth) && weaponProficient(actor, e.system, e.name) && (sizes.indexOf(e.system.size || "medium") <= sizes.indexOf(actor.system.size) + 1))
+  const list = index.filter(e => !e.system?.natural && (e.system?.cost > 0) && (e.system.cost <= worth) && weaponProficient(actor, e.system, e.name) && (sizes.indexOf(e.system.size || "medium") <= sizes.indexOf(actor.system.size)))
     .map(e => ({ id: e._id, name: e.name, img: e.img, words: `${e.system.group} · ${creditText(e.system.cost.toLocaleString(game.i18n.lang))}` })).sort((a, b) => a.name.localeCompare(b.name));
   const got = await pickFrom(list, { title: C("buildWhich", { worth: worth.toLocaleString(game.i18n.lang) }) });
   if ( !got ) return;
@@ -155,11 +155,39 @@ export async function buildWeapon(actor, item, def) {
   return post(actor, C("builds", { name: actor.name, what: made.name }));
 }
 
+/**
+ * The talents a class has its character pick at some of its levels from trees of their own (an officer's shared talents):
+ * those chosen in the level history, or, for a character with none there, those chosen on the sheet (flag "picks" on the class).
+ * @returns {{id: string, label: string, picks: {id: string, name: string, here: boolean}[], open: number}[]}
+ */
+export function classPicks(actor) {
+  return (actor.itemTypes.class ?? []).filter(c => [...(c.system.pickOwn ?? [])].length && [...(c.system.pickLevels ?? [])].length).map(c => {
+    const due = [...c.system.pickLevels].filter(l => Number(l) <= (c.system.levels ?? 0)).length;
+    const fromHistory = (actor.system.progression ?? []).filter(e => e.classId === c.id).map(e => e.choices?.classPick).filter(Boolean);
+    const ids = fromHistory.length ? fromHistory : [...(c.getFlag(ID, "picks") ?? [])];
+    const picks = ids.map(id => actor.items.get(id)).filter(Boolean).map(t => ({ id: t.id, name: t.name, here: !fromHistory.length }));
+    return { id: c.id, label: (c.system.effects ?? []).find(e => e.sharesTalent)?.label || c.name, picks, open: fromHistory.length ? 0 : Math.max(0, due - picks.length) };
+  }).filter(x => x.picks.length || x.open);
+}
+
+/** Choose one more of a class's picks on the sheet: from the character's own talents of its trees. */
+export async function choosePick(actor, cls) {
+  const trees = new Set([...(cls.system.pickOwn ?? [])].map(t => t.trim().toLowerCase())), had = new Set(cls.getFlag(ID, "picks") ?? []);
+  const own = (actor.itemTypes.talent ?? []).filter(t => !t.flags?.[ID]?.lasts && trees.has(String(t.system.tree ?? "").trim().toLowerCase()) && !had.has(t.id));
+  if ( !own.length ) return warn("pickNone", { name: actor.name, trees: [...(cls.system.pickOwn ?? [])].join(", ") });
+  const { pickFrom } = await import("./picker.mjs"), got = await pickFrom(own.map(t => ({ id: t.id, name: t.name, img: t.img, words: t.system.tree })), { title: C("pickTitle", { name: cls.name }) });
+  if ( got ) await cls.setFlag(ID, "picks", [...had, got.id]);
+}
+/** Take one back (a pick chosen on the sheet). */
+export const unpick = (cls, id) => cls.setFlag(ID, "picks", (cls.getFlag(ID, "picks") ?? []).filter(x => x !== id));
+
 /** A talent of one's own for allies near, until the encounter is over: each talent once a day. */
 export async function shareTalent(actor, item, def) {
   const { pickFrom } = await import("./picker.mjs"), { nearTo } = await import("./triggers.mjs"), n = numbers(actor, item), trees = new Set([...(item.system.pickOwn ?? [])].map(t => t.trim().toLowerCase()));
-  const chosen = new Set((actor.system.progression ?? []).filter(e => e.classId === item.id).map(e => e.choices?.classPick).filter(Boolean));
-  const own = (actor.itemTypes.talent ?? []).filter(t => !t.flags?.[ID]?.lasts && (chosen.size ? chosen.has(t.id) : trees.has(String(t.system.tree ?? "").trim().toLowerCase())));
+  // Only the talents picked for it (in the level history, or chosen on the sheet).
+  const chosen = new Set((classPicks(actor).find(x => x.id === item.id)?.picks ?? []).map(p => p.id));
+  if ( !chosen.size ) return warn("pickFirst", { name: actor.name, label: def.label || item.name });
+  const own = (actor.itemTypes.talent ?? []).filter(t => !t.flags?.[ID]?.lasts && chosen.has(t.id));
   const free = own.filter(t => !item.flags?.[ID]?.uses?.[`share-${t.id}`]);
   if ( !free.length ) return warn(own.length ? "shareSpent" : "shareNone", { name: actor.name });
   const got = await pickFrom(free.map(t => ({ id: t.id, name: t.name, img: t.img, words: t.system.tree })), { title: item.name }), talent = got ? actor.items.get(got.id) : null;

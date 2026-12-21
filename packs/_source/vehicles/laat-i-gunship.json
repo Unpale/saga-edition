@@ -90,7 +90,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Mass-Driver Cannon: range not given.</p><p>Composite Beam Cannon: penetration 10.</p><p>Payload: 24 Missiles.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +41 here, +38 printed</li><li>Mass-Driver Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Rocket Launcher: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Also counts as a speeder.</p><p>Mass-Driver Cannon: range not given.</p><p>Composite Beam Cannon: penetration 10.</p><p>Payload: 24 Missiles.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +41 here, +38 printed</li><li>Mass-Driver Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Rocket Launcher: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "kinds": [
+      "speeder"
+    ]
   },
   "prototypeToken": {
     "name": "LAAT/i Gunship",
@@ -116,7 +119,7 @@
         "multiplier": 2,
         "area": "splash",
         "areaRadius": 2,
-        "range": "",
+        "range": "laserCannon",
         "tractor": false,
         "guided": false,
         "damageType": "energy",
@@ -214,7 +217,7 @@
         "ion": false,
         "attackBonus": 0,
         "damageBonus": 0,
-        "range": "",
+        "range": "turbolaser",
         "rangesCharacter": "",
         "rangesStarship": "",
         "autofire": false,

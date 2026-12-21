@@ -137,7 +137,7 @@
         "battery": 1,
         "damage": "",
         "multiplier": 1,
-        "range": "",
+        "range": "missile",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

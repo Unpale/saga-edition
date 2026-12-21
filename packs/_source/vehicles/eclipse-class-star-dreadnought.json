@@ -262,7 +262,7 @@
         "battery": 1,
         "damage": "8d10",
         "multiplier": 50,
-        "range": "",
+        "range": "turbolaser",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

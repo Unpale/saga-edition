@@ -93,7 +93,7 @@
         "battery": 1,
         "damage": "4d10",
         "multiplier": 2,
-        "range": "",
+        "range": "laserCannon",
         "tractor": false,
         "guided": false,
         "damageType": "energy",

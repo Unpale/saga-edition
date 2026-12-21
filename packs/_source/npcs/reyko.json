@@ -370,6 +370,27 @@
             ],
             "action": ""
           }
+        ],
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "",
+            "modifiers": [],
+            "label": "Push the vehicle",
+            "trigger": "hit",
+            "triggerWhen": [
+              "charge",
+              "targetVehicle"
+            ],
+            "pushes": 1
+          }
         ]
       },
       "folder": null,

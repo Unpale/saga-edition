@@ -2123,6 +2123,9 @@
 body.saga-picking canvas#board { cursor: crosshair !important; }
 
 /* What a class lets its character do to a creature, and powered upgrades. */
+.saga .class-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 2px 0 6px; }
+.saga .class-picks .lbl { color: var(--saga-muted, inherit); }
+.saga .class-picks .tag a { opacity: 0.6; }
 .saga .class-uses { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .saga .powered-list .item-row.is-running { box-shadow: inset 2px 0 0 var(--saga-amber); }
 
