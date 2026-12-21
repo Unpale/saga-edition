@@ -473,7 +473,7 @@ or a named character's own gear was left out. Still missing, each waiting on som
 Written by `tools/authoring/list-npc-gaps.mjs` from the 531 statistics blocks behind the NPCs and Creatures
 compendium. A number in brackets is how many of them have it. On each actor these are only names in its notes.
 
-- **Abilities the system has nothing for (11).** Attack options, special actions and species traits that are
+- **Abilities the system has nothing for (8).** Attack options, special actions and species traits that are
   no feat, talent, power or skill use of the system's. Each needs making:
   Stealth Field Generator (2); Abominable Presence; Amphistaff Poison; Cooperative; Cover; Dark Baklash;
   Meditative Trace. (Mechanical Savant, Amorphous Nature and Illusionary Form are now traits of the Ugnaught, Ugor and
