@@ -990,6 +990,13 @@ and leaves the rest of it alone (a full run would lose what was added to that fi
 
 ### Grabbing and grappling (`grapple.mjs`)
 
+The defender's grapple check is asked for on a card flagged `grappleAsk` { attacker, target, attack, option, damage, settled }: rolled at once
+where the one running the defender is the one grappling, otherwise by its button. Its roll card is flagged `grappleAnswer` (the ask's id);
+`settleGrapple` (GM, by the `settleGrapple` relay, and again on `updateChatMessage` when that card's total changes) applies the win, or
+takes back the holds and the prone of an earlier win first. A holder's `moveToken` moves what it holds by the same distance
+(`sagaPushed`). `takeAction` (turn.mjs) stops a pinned player creature and warns the GM. The flag `grappleUsed` { round, kind } says
+when Pin and Trip meet in one round.
+
 What holds a creature is an effect on it with `flags.hold = { by, byName, kind: "grab" | "grapple" | "pin", check }`
 (`holdsOn`, `heldBy`). `grab` and `grapple` begin with an unarmed attack through `promptCheck` (props `melee`,
 `unarmed`, `grapple`, so modifiers tied to a grapple count); `grapple` then rolls both checks

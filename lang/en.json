@@ -226,7 +226,16 @@
       "harm": "Grapple damage",
       "notGrabbed": "{name} is not grabbed.",
       "broke": "{name} breaks the grab of {who}.",
-      "cannotMove": "{name} is held and cannot move from its space."
+      "cannotMove": "{name} is held and cannot move from its space.",
+      "rolled": "Grapple check {mine} against {name}: waiting for {name}'s check.",
+      "resistButton": "Roll {name}'s grapple check",
+      "resistFlavor": "Grapple check to resist {name}",
+      "toBeat": "To hold out: beat {n} (a tie goes to the attacker).",
+      "answered": "That grapple check has been made already.",
+      "again": "Worked out again after the check changed.",
+      "pinAndTrip": "Pin and Trip are not both used in the same round.",
+      "pinnedNo": "{name} is pinned and can take no action until its holder's next turn begins.",
+      "pinnedGM": "{name} is pinned and can take no action until its holder's next turn begins (going on, as the GM)."
     },
     "Language": {
       "title": "Languages",

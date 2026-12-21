@@ -316,6 +316,11 @@ export async function shareDeed(actor, deed) {
  * @returns {Promise<boolean>} Always true: callers go on. (Kept as an answer so that one could ever call it off.)
  */
 export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "" } = {}) {
+  // Pinned, a creature takes no action until its holder's next turn begins.
+  if ( actor?.statuses?.has("pinned") && ["standard", "move", "swift", "fullRound"].includes(kind) ) {
+    ui.notifications.warn(game.i18n.format(game.user.isGM ? "SAGA.Grapple.pinnedGM" : "SAGA.Grapple.pinnedNo", { name: actor.name }));
+    if ( !game.user.isGM ) return false;
+  }
   const entry = turnOf(actor);
   if ( !tracking() || !entry || !entry.isOwner || !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
   const squad = squadOf(entry, actor);

@@ -183,11 +183,12 @@ Things decided on but not built yet.
   was chosen: hold, pin, pin and crush, trip, trip and throw, or a light weapon's damage. Held creatures cannot
   be moved by their players and have -2 on attacks unless with a natural or light weapon; a grapple is slipped
   with Escape Bonds against the grappler's check. Only one creature is held at a time, up to one size larger.
-  Not done: the defender's check is rolled for it, with no Force Point or reroll of its own; a pinned creature is
-  told it cannot act and is not stopped; a holder does not carry what it holds when it moves; an unarmed strike's
-  damage is by size for Small, Medium and Large only, and Martial Arts' larger die is typed into the damage box;
-  Pin and Trip in one round is not refused. A character's own copies of Pin, Crush, Trip and Throw made before
-  this do nothing until the feat is dragged on again.
+  The defender's check is a roll card of its own (a player's creature is asked by a button), and a Force Point or
+  reroll on it works the grapple out again. A pinned creature takes no action (a player is stopped; the GM is told and
+  may go on). A holder carries what it holds when it moves. Pin and Trip in one round is said, not refused. Not done:
+  an unarmed strike's damage is by size for Small, Medium and Large only, and Martial Arts' larger die is typed into
+  the damage box. A character's own copies of Pin, Crush, Trip and Throw made before this do nothing until the feat
+  is dragged on again.
 - **Reactions.** A creature may take only one reaction to any one action. The slip closes once one is taken; the list under the chat card still offers the rest.
 - **Tumble.** A successful check means the movement after it provokes no attacks of opportunity until the next turn.
   (To withdraw, set the token's movement to Withdraw.)
