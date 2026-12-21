@@ -2,11 +2,10 @@
 
 Measured 2026-12-21 on the 801 weapon lines that can be compared directly (lines with Power Attack marked *, two-weapon or
 "and" lines, autofire, braced, area and "with ..." lines are left out: their figures fold in a choice the system makes in the
-attack dialog). 729 match. What is left, system figure first; most differ by one or two and come from the statistics
+attack dialog). 732 match. What is left, system figure first; most differ by one or two and come from the statistics
 themselves (an ability score or a feat the block does not list):
 
-- Trandoshan Elite Mercenary: its statistics give it light and medium armor proficiency only, while it wears heavy battle armor,
-  so the system applies the -10 armor check penalty the block leaves out.
+- Ace Starfighter Pilot: the block leaves its Dexterity out of the pistol line (its weapon system line has it).
 - Clone Commando grenades, Commando Strike Leader, Imperial Dungeoneer and Elite Senate Guard vibroblades: the block lists no
   proficiency for the weapon its bonus assumes.
 
@@ -69,9 +68,6 @@ themselves (an ability score or a feat the block does not list):
 | Sith Assassin | Force Pike +8 (2d8+3) | system +5, statistics +8 |
 | Spaarti Stormtrooper | Frag Grenade (1) +4 (4d6, 2-Square Burst) | system +3, statistics +4 |
 | Swamptrooper | Flechette Launcher +7 (3d8+2, 1-Square Splash) | system +8, statistics +7 |
-| Trandoshan Elite Mercenary | Knife +15 (1d4+7) | system +5, statistics +15 |
-| Trandoshan Elite Mercenary | Blaster Carbine +17 (3d8+9) | system +7, statistics +17 |
-| Trandoshan Elite Mercenary | Heavy Blaster Pistol +15 (3d8+5) | system +5, statistics +15 |
 | Tribal Shaman | Knife +4 (1d4+4) | system +5, statistics +4 |
 | Ugnaught Boss | Blaster Carbine +7 (3d8+1) | system +6, statistics +7 |
 | Ugnaught Rigger | Heavy Blaster Pistol +4 (3d8) | system +3, statistics +4 |

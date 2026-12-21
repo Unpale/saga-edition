@@ -49,10 +49,10 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 6
+        "misc": 0
       },
       "fortitude": {
-        "misc": 2
+        "misc": 0
       },
       "will": {
         "misc": 0
@@ -61,7 +61,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 10
+        "misc": 0
       }
     },
     "notes": "<p>Medium Trandoshan Nonheroic 3/Soldier 5/Elite Trooper 6</p><p>Dark Side Score 8</p>"
@@ -1493,14 +1493,14 @@
     },
     {
       "_id": "b30738f1c11804b1",
-      "name": "Heavy Battle Armor",
+      "name": "Battle Armor",
       "type": "armor",
       "img": "icons/svg/shield.svg",
       "system": {
-        "armorType": "heavy",
-        "reflex": 10,
-        "fortitude": 4,
-        "maxDex": 1,
+        "armorType": "medium",
+        "reflex": 8,
+        "fortitude": 2,
+        "maxDex": 2,
         "attuned": false,
         "powered": false,
         "upgradeSlots": 1,
@@ -1511,8 +1511,8 @@
         "charges": 0,
         "chargesLeft": 0,
         "fit": "medium",
-        "weight": 30,
-        "cost": 15000,
+        "weight": 16,
+        "cost": 7000,
         "carry": "worn",
         "hands": 1,
         "container": "",
@@ -1536,16 +1536,10 @@
         "modifiers": [],
         "effects": [],
         "rules": [],
-        "description": "<p>Standard armor with no special rules.</p>",
-        "equipped": true
+        "description": "<p>Standard armor with no special rules.</p>"
       },
-      "effects": [],
       "folder": null,
-      "sort": 23000,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {}
+      "sort": 23000
     },
     {
       "_id": "c699311a999260c1",
