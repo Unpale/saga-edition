@@ -3568,3 +3568,9 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
   --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line));
   background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, var(--face); background-origin: border-box;
   color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
+
+/* A sheet in a window too small to keep its top in view: all of it scrolls, and the tabs stay at the top (module/sheets/scrolling.mjs). */
+.saga.sheet .window-content.scrolls-whole { overflow-x: hidden; overflow-y: auto; }
+.saga.sheet .window-content.scrolls-whole > * { flex: none; }
+.saga.sheet .window-content.scrolls-whole > nav.sheet-tabs { position: sticky; top: 0; z-index: 5; }
+.saga.sheet.sheet.sheet .window-content.scrolls-whole > .saga-tab { overflow: visible; min-height: auto; }

@@ -256,3 +256,6 @@ field is added to that list.
 1. Find its kind in the list above and use that part's classes.
 2. If it is a new kind, add it here and to the "Shared parts" block before using it.
 3. Check it beside an existing example of the same kind in a screenshot.
+
+**Small windows.** A sheet with tabs goes through `ScrollingSheet` (module/sheets/scrolling.mjs): its top stays in view while the open tab still
+has about half the window; in a smaller one the whole sheet scrolls and only the tabs stay.

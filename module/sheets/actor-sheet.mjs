@@ -1,3 +1,4 @@
+import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA, hpMode } from "../config.mjs";
 import { rollModifiers, actionFor } from "../modifiers.mjs";
 import { useEffect, refreshUses, spendItemUse, endSpan, usesOf } from "../effects.mjs";
@@ -50,7 +51,7 @@ const PAID_ON_USE = new Set(["talent", "feat", "class", "species"]);
  * The character sheet. A header that never scrolls away holds what a player checks every turn
  * (hit points, condition, defences, Force points); everything else lives in tabs.
  */
-export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
     classes: ["saga", "sheet", "actor", "themed", "theme-dark"],
     position: { width: 880, height: 860 },

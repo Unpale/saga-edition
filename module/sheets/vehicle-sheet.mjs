@@ -1,3 +1,4 @@
+import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA } from "../config.mjs";
 import { browseCompendium } from "../browse.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
@@ -13,7 +14,7 @@ const V = key => game.i18n.localize(`SAGA.Vehicle.${key}`);
  * condition track, the defenses as the present crew makes them, and how it is being flown. The Crew tab is
  * the stations: who sits where, what each can do, and the weapons fired from there.
  */
-export class SagaVehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
     classes: ["saga", "sheet", "actor", "vehicle", "themed", "theme-dark"],
     position: { width: 860, height: 820 },
