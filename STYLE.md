@@ -25,6 +25,7 @@ natural sentence that tells the reader what it means for them. Buttons say what 
 
 A button that opens a window goes in the system's own menu in the left toolbar ("GM Tools", "Party Tools" for players) with `addTool` from
 `module/toolbar.mjs`. Never among the token controls: those are for what is done to tokens on the map.
+What is set up once and then left alone (Sound Effects) is a button in the game settings instead, with `game.settings.registerMenu`.
 
 ## Colours and type (CSS variables)
 

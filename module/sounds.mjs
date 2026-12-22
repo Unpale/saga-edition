@@ -15,7 +15,6 @@
  *     sfx("trap", { own: path })          its own sound first
  */
 import { SAGA } from "./config.mjs";
-import { addTool } from "./toolbar.mjs";
 
 const ID = "saga-edition", VOLUME = 0.8;
 
@@ -209,5 +208,4 @@ export function registerSounds() {
     else if ( effect.statuses.has("unconscious") && !vehicle ) harm(actor, ["down"]);
   });
   Hooks.once("ready", () => { game.socket.on(`system.${ID}`, ({ op, data } = {}) => { if ( op === "sound" ) heardOf(data); }); ahead(); });
-  addTool("sagaSounds", { title: "SAGA.Sound.title", icon: "fa-solid fa-volume-high", gm: true, open: async () => (await import("./sound-window.mjs")).openSounds() });
 }

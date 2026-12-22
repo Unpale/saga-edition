@@ -1429,7 +1429,7 @@ The GM changes the picture at any time (`run.pic`), and a scene may bring its ow
 
 ### Sound effects (`sounds.mjs`, `sound-window.mjs`)
 
-GM Tools, Sound Effects. What can have a sound is `SAGA.sounds`, by group; its words are `SAGA.Sound.moment`. The world setting `sounds` holds
+Game settings, Saga Edition, Sound Effects (a settings menu, GM only). What can have a sound is `SAGA.sounds`, by group; its words are `SAGA.Sound.moment`. The world setting `sounds` holds
 the files, volume and "GM only" of each; an empty one is silent. No sounds are shipped (two moments start with a file of Foundry's own). The client setting
 `soundVolume` is each user's own. A new moment: a key in `SAGA.sounds`, its words, and one of the two ways below.
 

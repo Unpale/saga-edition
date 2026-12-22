@@ -7,7 +7,7 @@ const S = (key, data) => data ? game.i18n.format(`SAGA.Sound.${key}`, data) : ga
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 const nameOf = path => decodeURIComponent(String(path).split("/").pop()).replace(/\.\w+$/, "");
-let app = null, trying = null;
+let trying = null;
 class SoundWindow extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-sounds", classes: ["saga", "saga-attack", "saga-sounds"], tag: "div", window: { icon: "fa-solid fa-volume-high", resizable: true, title: "SAGA.Sound.title" }, position: { width: 660, height: 620 } };
   group = Object.keys(SAGA.sounds)[0];
@@ -54,6 +54,10 @@ class SoundWindow extends foundry.applications.api.ApplicationV2 {
     }
   }
   /** @override */
-  _onClose(options) { super._onClose?.(options); trying?.stop?.(); app = null; }
+  _onClose(options) { super._onClose?.(options); trying?.stop?.(); }
 }
-export function openSounds() { app ??= new SoundWindow(); app.render({ force: true }); return app; }
+
+/** Its button in the game settings, for the GM. */
+export function registerSoundMenu() {
+  game.settings.registerMenu(ID, "soundWindow", { name: "SAGA.Sound.title", label: "SAGA.Sound.menu", hint: "SAGA.Sound.menuHint", icon: "fa-solid fa-volume-high", type: SoundWindow, restricted: true });
+}

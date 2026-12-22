@@ -7702,6 +7702,8 @@
     },
     "Sound": {
       "title": "Sound Effects",
+      "menu": "Choose sounds",
+      "menuHint": "Pick the sounds that play for weapons, lightsabers, the Force, wounds, explosions, ships, stations and big moments.",
       "add": "Add a sound",
       "addTo": "Add a sound: {name}",
       "remove": "Remove {name}",

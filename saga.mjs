@@ -60,6 +60,7 @@ import { registerChallenges } from "./module/challenge-builder.mjs";
 import { registerEncounters } from "./module/encounter.mjs";
 import { registerDice } from "./module/dice.mjs";
 import { registerSounds } from "./module/sounds.mjs";
+import { registerSoundMenu } from "./module/sound-window.mjs";
 import { registerToolbar } from "./module/toolbar.mjs";
 import { registerSenses } from "./module/senses.mjs";
 import { registerProjects } from "./module/projects.mjs";
@@ -179,6 +180,7 @@ Hooks.once("init", () => {
   registerEncounters();
   registerDice();
   registerSounds();
+  registerSoundMenu();
   registerToolbar();
   registerSenses();
   registerFireModes();
