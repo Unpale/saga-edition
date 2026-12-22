@@ -56,6 +56,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A device that shocks anyone who tampers with what it guards.</p>"
+    "description": "<p>A device that shocks anyone who tampers with what it guards.</p>",
+    "scales": true
   }
 }

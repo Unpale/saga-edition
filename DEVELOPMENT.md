@@ -1212,6 +1212,27 @@ looks the hazard up (`hazardByName`: world items first, then the pack) and uses 
 data was written from the rules pages by `tools/authoring/gen-hazards.mjs` (pages marked fan-made are skipped
 unless it is run with `--homebrew`); `gen-poison-links.mjs` set `hazard` on the fifteen doses of poison.
 
+### Explosives on the map (`explosives.mjs`)
+
+An explosive or a mine (a hazard whose `explosive` is set) is put down from the gear's Use, by dragging it from a sheet, or by the GM from a compendium. It is a
+Region over the squares of its blast; everything known of it is in `flags.saga-edition.explosive` (listed at the top of the file). Set by a timer, a trigger or a mine's
+own trigger. The player's client asks and rolls, the GM's judges through the roll's `call` (`explosive:<scene>:<region>:set|disarm`), and again when a total is raised.
+Timers are checked every second against `shownTime()`, because the world's time is only written once a minute; arming one outside a fight starts the clock. The bar
+above the clock is `#saga-charges`. Fields: `detonator` on equipment; `senses`, `fuse`, `placeBonus` on hazards. Modifier targets: `charge.safe`, `charge.breach`,
+`charge.quickMine` beside the older `charge.*`. A blast hurts every stretch of every breakable wall in its area; the care in placing it counts for the structure it lies
+against, which is the wall there and those of the same make joined to its ends (`structureAt` in `walls.mjs`).
+
+### Station dangers (`dangers.mjs`)
+
+Cameras, tripwires (`wire`) and power boxes (`power`) are devices among the scene's consoles; a trap room is a Region with `flags.saga-edition.danger`. Who slips by is asked
+on a card and judged through `danger:<scene>:<kind>:<id>:<token>`. Hazards say how they act in a trap room: `inZone`, `alongside`, `avoids` (on a skill) and `scales`
+(`atLevel`). `balancePower` puts out and brings back what a box feeds; walls carry `unpowered`. A Search (`SAGA.searchUse`) finds what is hidden near the searcher.
+
+### Cargo (`cargo.mjs`)
+
+What a vehicle carries are items on the vehicle with `flags.saga-edition.hold`; its holds come from its own data and from systems with `cargoAdds`, `hidesShare`, `hidesKg`.
+Anyone in the party moves cargo through the relay.
+
 ### The relay (`relay.mjs`)
 
 A player cannot write to another player's actor. Anything that does (handing over an item, writing an

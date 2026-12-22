@@ -40,6 +40,8 @@
     ],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Dispensers in a doorway or passage that wrap whoever passes in hardening cable.</p>"
+    "description": "<p>Dispensers in a doorway or passage that wrap whoever passes in hardening cable.</p>",
+    "scales": true,
+    "inZone": "enter"
   }
 }

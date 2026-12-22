@@ -36,7 +36,8 @@
         "dc": 20,
         "requires": "",
         "text": "As a free action, keeps its footing and is not affected.",
-        "ends": false
+        "ends": false,
+        "avoids": true
       }
     ],
     "special": "Moving with the belt is at twice the normal rate, moving against it at half.",

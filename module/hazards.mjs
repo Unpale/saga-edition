@@ -87,7 +87,7 @@ export const lingers = h => ["turnStart", "ownerTurn", "initiative", "minute", "
 
 /* -------------------------------------------- */
 
-const plain = doc => ({ name: doc.name, img: doc.img ?? "icons/svg/hazard.svg", uuid: doc.uuid ?? "", owner: doc.parent?.uuid ?? doc.owner ?? "", ownerName: doc.parent?.name ?? doc.ownerName ?? "", system: (doc.system?.toObject?.() ?? foundry.utils.deepClone(doc.system)) });
+export const plain = doc => ({ name: doc.name, img: doc.img ?? "icons/svg/hazard.svg", uuid: doc.uuid ?? "", owner: doc.parent?.uuid ?? doc.owner ?? "", ownerName: doc.parent?.name ?? doc.ownerName ?? "", system: (doc.system?.toObject?.() ?? foundry.utils.deepClone(doc.system)) });
 const targetOf = (actor, { area = "", cover = "none" } = {}) => ({ cover: ((cover !== "none") && actor.system.rules?.has("areaCover")) ? "total" : cover, evasion: !!actor.system.rules?.has("evasion"), defenses: actor.system.defenses, droid: !!(actor.system.noConstitution || actor.system.hasDroidSystems), vehicle: actor.type === "vehicle", immune: actor.system.immune ?? [],
   guards: (defense, kinds) => rollModifiers(actor.system.modifiers?.reminders ?? [], [`defense.${defense}`], "", { skipPlain: true, kinds, when: area ? ["area"] : [] }).bonus });
 const carried = actor => actor.effects.filter(e => e.flags?.[ID]?.hazard);
@@ -145,26 +145,23 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
 }
 
 /** What somebody has that counts for an explosive or a mine they set. */
-function chargeTotal(setter, what, kind) {
+export function chargeTotal(setter, what, kind) {
   const m = setter?.system.modifiers;
   return (m?.totals?.[what] ?? 0) + rollModifiers(m?.reminders ?? [], [what], "", { tags: [kind] }).bonus;
 }
 
-/** How an explosive is set off, where there is a choice: how many together, and its shape. Null: called off. */
-async function askCharge(hazard, setter, most) {
-  const h = hazard.system, shapes = (h.area === "burst") && (chargeTotal(setter, "charge.shape", h.explosive) > 0), ground = chargeTotal(setter, "charge.ground", h.explosive) > 0, many = (h.explosive === "charge") && (most > 1);
-  if ( !shapes && !many && !ground ) return { count: 1, shape: "", ground: "" };
-  const radius = h.areaRadius;
+/** The choices of whoever can shape a blast, or do something to the ground with it. "" when they cannot. */
+export function askShape(hazard, setter) {
+  const h = hazard.system, shapes = (h.area === "burst") && (chargeTotal(setter, "charge.shape", h.explosive) > 0), ground = chargeTotal(setter, "charge.ground", h.explosive) > 0;
+  const radius = h.areaRadius + (["burst", "cord"].includes(h.area) ? chargeTotal(setter, "charge.radius", h.explosive) : 0);
   const shape = !shapes ? "" : `<fieldset><legend>${escape(H("shape"))}</legend><div class="saga-pills">${[["", "shapeBurst", radius], ["line", "shapeLine", radius * 2], ["cone", "shapeCone", radius * 3]].map(([key, word, n]) =>
     `<label class="saga-pill"><input type="radio" name="shape" value="${key}"${key ? "" : " checked"}><span>${escape(H(word, { n }))}</span></label>`).join("")}</div></fieldset>`;
-  const count = !many ? "" : `<label class="saga-each"><span>${escape(H("together"))}</span><input type="number" name="n" value="1" min="1" max="${most}" step="1"></label>`;
   const after = !ground ? "" : `<fieldset><legend>${escape(H("ground"))}</legend><div class="saga-pills">${["", "rough", "clear"].map(key => `<label class="saga-pill"><input type="radio" name="ground" value="${key}"${key ? "" : " checked"}><span>${escape(H(`groundKind.${key || "none"}`))}</span></label>`).join("")}</div></fieldset>`;
-  return foundry.applications.api.DialogV2.prompt({ classes: ["saga"], window: { title: hazard.name }, rejectClose: false, position: { width: 380 }, content: `<div class="saga-roll-dialog">${count}${shape}${after}</div>`,
-    ok: { label: H("place"), callback: (event, button) => { const f = button.form.elements; return { count: Math.min(most, Math.max(1, Math.floor(Number(f.n?.value ?? 1)) || 1)), shape: f.shape?.value ?? "", ground: f.ground?.value ?? "" }; } } });
+  return shape + after;
 }
 
 /** Have the user place a hazard's area on the map. Null: called off. */
-async function placeHazard(h, shape, from = null) {
+export async function placeHazard(h, shape, from = null) {
   const pick = key => game.i18n.localize(`SAGA.Area.pick.${key}`), g = canvas.grid.size;
   if ( (h.area === "burst") && !shape ) return placeArea({ kind: "burst", radius: h.areaRadius, hint: pick("burst") });
   if ( h.area === "square" ) return placeArea({ kind: "square", radius: h.areaRadius / 2, hint: pick("burst") });
@@ -186,29 +183,24 @@ async function placeHazard(h, shape, from = null) {
  * @param {object} [o]
  * @param {Token[]} [o.tokens]   Whom it attacks, when not the user's targets
  * @param {boolean} [o.again]    It comes back for a creature it has hit before
- * @param {Actor} [o.setter]     Who set it: what they have for explosives and mines counts
- * @param {number} [o.most]      How many of it there are to set off together
+ * @param {object} [o.at]        Where it already lies: { scene, level, area, ground, near, breach, also }. also: a token it hits wherever it is; ground: what becomes of the ground; near: what it does to the
+ *                               structure it was put against ({ point, times, ignoreDR }); breach: past the damage threshold of walls and doors
  */
-export async function hazardAttack(source, { tokens = null, again = false, setter = null, most = 1, from = null } = {}) {
+export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null } = {}) {
   const hazard = source.system?.toObject || source.uuid ? plain(source) : foundry.utils.deepClone(source);
   const h = hazard.system;
   const covers = new Map();
-  let placed = null, spent = 1;
-  if ( h.explosive && setter && !again ) {
-    h.damage = moreDice(h.damage, chargeTotal(setter, "charge.dice", h.explosive));
-    if ( ["burst", "cord"].includes(h.area) ) h.areaRadius += chargeTotal(setter, "charge.radius", h.explosive);
-  }
-  if ( h.area && !tokens && !again && canvas?.ready ) {
-    const how = await askCharge(hazard, setter, most);
-    placed = how ? await placeHazard(h, how.shape, from) : null;
+  let placed = null;
+  if ( h.area && !tokens && !again && (at || canvas?.ready) ) {
+    const scene = at?.scene ?? canvas.scene;
+    placed = at ? at.area : await placeHazard(h, "", from);
     if ( !placed ) return;
     // Placed farther than it reaches: said, not refused.
-    if ( (h.areaWithin > 0) && from && placed.centre ) { const g = canvas.scene.grid.size, f = from.document ?? from, far = Math.round(Math.max(Math.abs(placed.centre.x - (f.x + g / 2)), Math.abs(placed.centre.y - (f.y + g / 2))) / g);
+    if ( (h.areaWithin > 0) && from && placed.centre ) { const g = scene.grid.size, f = from.document ?? from, far = Math.round(Math.max(Math.abs(placed.centre.x - (f.x + g / 2)), Math.abs(placed.centre.y - (f.y + g / 2))) / g);
       if ( far > h.areaWithin ) ui.notifications.warn(H("tooFar", { name: hazard.name, n: far, most: h.areaWithin })); }
-    spent = how.count; h.damage = moreDice(h.damage, togetherDice(spent));
-    if ( how.ground && placed.centre ) { const { roughGround } = await import("./ground.mjs"); await roughGround({ scene: canvas.scene.id, centre: placed.centre, radius: h.areaRadius, name: hazard.name, clear: how.ground === "clear" }); if ( how.ground === "clear" ) h.damage = ""; }
-    const floor = canvas.level?.id ?? "";
-    tokens = canvas.scene.tokens.filter(t => t.actor && (t !== from) && !t.hidden && (!floor || !t.level || (t.level === floor)) && inArea(spaceOf(t), placed, canvas.grid.size));
+    if ( at?.ground && placed.centre ) { const { roughGround } = await import("./ground.mjs"); await roughGround({ scene: scene.id, centre: placed.centre, radius: h.areaRadius, name: hazard.name, clear: at.ground === "clear" }); if ( at.ground === "clear" ) h.damage = ""; }
+    const floor = at ? at.level : (canvas.level?.id ?? "");
+    tokens = scene.tokens.filter(t => t.actor && (t !== from) && !t.hidden && (!floor || !t.level || (t.level === floor)) && ((t.id === at?.also) || inArea(spaceOf(t), placed, scene.grid.size)));
     for ( const t of tokens ) covers.set(t.id, (placed.kind === "line" && h.area === "cord") ? "none" : placed.centre ? coverFromPoint(placed.centre, t).level : from ? coverForTokens(from, t).level : "none");
   }
   const aimed = (tokens ?? (game.user.targets.size ? [...game.user.targets] : canvas.tokens.controlled)).map(t => t.document ?? t).filter(t => t.actor);
@@ -230,7 +222,7 @@ export async function hazardAttack(source, { tokens = null, again = false, sette
   const damage = h.damage && foundry.dice.Roll.validate(h.damage) ? await new foundry.dice.Roll(h.damage).evaluate() : null;
   const roll = attack ? { natural: attack.dice[0].results[0].result, total: attack.total } : null;
   // (Breakable walls in the area it fills take its damage.)
-  if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR }); }
+  if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(at?.scene ?? canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR, near: at?.near ?? null, breach: !!at?.breach }); }
   const rows = aimed.map(t => { const { entry, ...j } = judgeHazard(h, targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), roll, damage?.total ?? 0); return { scene: t.parent.id, token: t.id, name: t.name, ...j, by: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);
@@ -242,7 +234,7 @@ export async function hazardAttack(source, { tokens = null, again = false, sette
   // The card is drawn from this (module/card.mjs): what each viewer may see is decided there.
   return foundry.documents.ChatMessage.implementation.create({
     speaker: { alias: hazard.ownerName ? `${hazard.ownerName}: ${hazard.name}` : hazard.name }, rolls: [attack, damage].filter(Boolean), content: escape(hazard.name),
-    flags: { [ID]: { hazardCard: { hazard, rows, applied: mine, again, spent, nobody: !!placed && !rows.length,
+    flags: { [ID]: { hazardCard: { hazard, rows, applied: mine, again, nobody: !!placed && !rows.length,
       attack: attacks ? { total: roll.total, natural: roll.natural, bonus: h.attack, defense: game.i18n.localize(`SAGA.Defense.${h.defense}`) } : null,
       damage: damage ? { total: damage.total, formula: h.damage } : null,
       said: { cl: h.cl ? H("cl", { cl: h.cl }) : "", ignores, onHit: does.join("; "), onMiss: h.missEffect ?? "", recurs: h.recurrence ?? "", special: h.special ?? "" },

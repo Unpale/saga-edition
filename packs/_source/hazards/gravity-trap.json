@@ -37,6 +37,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Artificial gravity turned against intruders. It does not tell them from the crew.</p>"
+    "description": "<p>Artificial gravity turned against intruders. It does not tell them from the crew.</p>",
+    "inZone": "enter"
   }
 }

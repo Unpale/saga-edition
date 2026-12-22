@@ -43,7 +43,8 @@
         "dc": 28,
         "requires": "",
         "text": "Catches itself and does not fall.",
-        "ends": false
+        "ends": false,
+        "avoids": true
       },
       {
         "skill": "climb",
@@ -59,6 +60,8 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A hatch in the floor that drops trespassers into another part of the station.</p>"
+    "description": "<p>A hatch in the floor that drops trespassers into another part of the station.</p>",
+    "scales": true,
+    "inZone": "enter"
   }
 }

@@ -16,9 +16,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "placing a mine takes a standard action",
+        "target": "charge.quickMine",
+        "value": 1,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -32,15 +32,15 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "standard",
-        "skillUse": "mechanics-handle-explosives"
+        "action": "",
+        "skillUse": ""
       }
     ],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Place a mine as a standard action instead of a full-round action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Place a mine as a standard action instead of a full-round action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

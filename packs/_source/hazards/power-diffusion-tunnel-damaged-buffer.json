@@ -38,6 +38,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A broken energy buffer discharging into its surroundings.</p>"
+    "description": "<p>A broken energy buffer discharging into its surroundings.</p>",
+    "scales": true
   }
 }

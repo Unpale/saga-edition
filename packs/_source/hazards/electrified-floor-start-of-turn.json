@@ -38,6 +38,8 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>The jolt that takes the legs from under anyone who stays on an electrified floor.</p>"
+    "description": "<p>The jolt that takes the legs from under anyone who stays on an electrified floor.</p>",
+    "scales": true,
+    "inZone": "start"
   }
 }

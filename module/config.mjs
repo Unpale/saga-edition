@@ -157,10 +157,19 @@ SAGA.consoles = {
   hangar: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL.filter(c => !["cameras", "watch"].includes(c)) },
   main: { start: 0, how: "hard", way: "steps", doors: "all", able: CONSOLE_ALL },
   // Not talked to, but looked through from the others.
-  camera: { start: 1, how: "medium", doors: "none", device: true, able: [] }
+  camera: { start: 1, how: "medium", doors: "none", device: true, able: [] },
+  // Nor these: a beam across a passage, and what the power comes from.
+  wire: { start: 1, how: "medium", doors: "none", device: true, able: [] },
+  power: { start: 1, how: "medium", doors: "none", device: true, able: [] }
 };
 /** A camera: how far it sees in squares, how wide in degrees, its hit points. */
-SAGA.camera = { sees: 6, angle: 90, hp: 3 };
+SAGA.camera = { sees: 6, angle: 90, hp: 3, alarm: 2 };
+/** Tripwires: what each more beam beside the first adds to slipping through, and at most. Forcing a door without power (Strength). A Search: its use, how far a quick
+ *  look round reaches (squares) and what it costs. The hazard a closing door is. */
+SAGA.wire = { each: 5, most: 15 };
+SAGA.forceUnpowered = 20;
+SAGA.searchUse = "perception-search"; SAGA.searchFar = 2; SAGA.searchQuick = 10;
+SAGA.crushedBy = "Crushing Damage";
 /** How far "near" is, in squares; the penalty on a try at access by the computer's attitude; what covering one's tracks adds; what finding something takes. */
 SAGA.consoleNear = 10;
 SAGA.consoleAttitude = [-10, -5, -2, 0, 0];
@@ -169,9 +178,13 @@ SAGA.consoleBacktrail = 25;
 SAGA.consoleFind = { general: { dc: 15, takes: "1", unit: "minute" }, specific: { dc: 20, takes: "10", unit: "minute" }, private: { dc: 25, takes: "1", unit: "hour" }, secret: { dc: 30, takes: "32", unit: "hour" } };
 /** A system wipe: how many rounds it takes when the GM does not say. */
 SAGA.consoleWipe = 10;
-/** The locks a door may have, and the Mechanics DC of each (0: not to be opened that way); and the one it has when nothing is said. */
+/** Explosives: the check to set a detonator, and to disarm one; a harder one to disarm is set at so much less than that. Failed by so much, it goes off.
+ *  What a check to place one does to the structure it lies against. The longest a timer runs (seconds), how far a trigger reaches (squares), the tools to disarm one. */
+SAGA.charges = { set: 10, disarm: 15, easier: 5, setBoom: 10, disarmBoom: 5, disarmChoices: [15, 20, 25, 30], longest: 3600, reach: 30, kit: "Security Kit",
+  place: [{ dc: 15, times: 1 }, { dc: 25, times: 2 }, { dc: 35, times: 3 }] };
 /** Cargo: the share of a ship its compartments may take up before anyone sees it, the usual DC to find what is hidden, the disguise's bonus, what a jettison takes to notice, and the seconds a search takes for each point of the ship's cost modifier. */
 SAGA.cargo = { obviousShare: 0.05, findDc: 25, disguised: 5, jettisonDc: 30, routine: 60, detailed: 3600 };
+/** The locks a door may have, and the Mechanics DC of each (0: not to be opened that way); and the one it has when nothing is said. */
 SAGA.locks = { mechanical: 15, electronic: 20, complex: 25, none: 0 };
 SAGA.lockUsual = "electronic";
 /** What a panel or a terminal takes to mend: jury-rigged at once, or repaired. */
@@ -639,7 +652,8 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // The radius of the areas one's weapons and charges make.
   "area.radius", "area.sparesAllies",
   // Explosives and mines one sets: a wider burst, more dice of damage, and a burst turned into a line or a cone.
-  "charge.radius", "charge.dice", "charge.shape", "charge.ground",
+  // One never sets them off by mistake; walls' and doors' damage threshold does not stop them; a mine is placed as a standard action.
+  "charge.radius", "charge.dice", "charge.shape", "charge.ground", "charge.safe", "charge.breach", "charge.quickMine",
   // An effect that strikes: so much further, and half on a miss. A thrown weapon back in hand on a miss. Withdrawing at full speed; recovering for less.
   "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less",
   // Offered on an attack: the area it is made over (the modifier's own "shape").

@@ -46,6 +46,7 @@
     "area": "cord",
     "areaRadius": 1,
     "explosive": "charge",
-    "areaLength": 6
+    "areaLength": 6,
+    "placeBonus": 5
   }
 }

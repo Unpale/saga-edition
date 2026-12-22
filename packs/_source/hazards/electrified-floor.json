@@ -38,6 +38,8 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A floor that can be charged against intruders.</p>"
+    "description": "<p>A floor that can be charged against intruders.</p>",
+    "scales": true,
+    "alongside": "Electrified Floor (Start of Turn)"
   }
 }

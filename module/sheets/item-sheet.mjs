@@ -32,7 +32,7 @@ const SECTIONS = {
   near: ["aura"],
   making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once"],
   changes: ["addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "mounts"],
-  attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "areaAttack", "sizeBonus", "steps", "persistent", "prone", "effect", "missEffect"],
+  attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "fuse", "placeBonus", "areaAttack", "sizeBonus", "steps", "persistent", "prone", "effect", "missEffect"],
   owned: ["limit", "reach", "aura", "who", "onDamage", "grabs", "statuses", "blocksActions", "lasts", "fastHealing", "crushDamage", "answers", "answersWithin", "answersOnly"],
   comesBack: ["recurs", "recurrence", "initiative", "endsOnMiss", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "special"],
   fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNames", "onlyCategories"],
@@ -375,6 +375,9 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Play state set from the character sheet, and what the sheet's header and the workshop show.
     // A hazard takes an action, and has what a creature's own use of it needs, only when a creature owns it.
     if ( (item.type === "hazard") && !item.parent ) for ( const name of ["action", "actionTimes", "limit", "reach", "aura", "who", "onDamage"] ) hidden.add(name);
+    if ( (item.type === "hazard") && !system.explosive ) for ( const name of ["senses", "fuse", "placeBonus"] ) hidden.add(name);
+    // (Only among the explosives is there a timer or a trigger.)
+    if ( !system.detonator && (system.category !== "Explosives") ) hidden.add("detonator");
     hidden.add("used");
     hidden.add("skills").add("mountOn").add("stunOn").add("autofireOn").add("nickname").add("history").add("pendingStrip").add("alters");
     if ( system.carry !== "held" ) hidden.add("hands");

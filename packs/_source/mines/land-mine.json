@@ -52,6 +52,7 @@
     "grade": null,
     "area": "burst",
     "areaRadius": 1,
-    "explosive": "mine"
+    "explosive": "mine",
+    "senses": 0
   }
 }

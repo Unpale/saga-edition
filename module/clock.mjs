@@ -132,6 +132,9 @@ export function leftText(seconds) {
   return d ? `${C(d === 1 ? "dayOne" : "days", { n: d })} ${clock}` : clock;
 }
 
+/** Set the clock going with real time, where it was stopped. GM only. */
+export function startClock() { if ( on() && !running() && game.user.isGM ) return game.settings.set(ID, "clockRunning", true); }
+
 /** Start one: what it is for, how long, and whether the players see it. GM only. */
 export async function addCountdown({ label, seconds, shown = true, bomb = "", quiet = false, id = foundry.utils.randomID() } = {}) {
   if ( !game.user.isGM || !(seconds > 0) ) return;

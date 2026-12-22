@@ -8,12 +8,14 @@ import { VOICES } from "./data/voices.mjs";
 import { K, consolesOf, consoleOf, doorsOf, stationOf, setStation, soundAlarm, silenceAlarm, placeConsole, deleteConsole, changeConsole, mendConsole, breakConsole, useConsole, showLines, pickPoint, dcOf, startWipe, stopWipe } from "./consoles.mjs";
 import { aimCamera } from "./cameras.mjs";
 import { leftText } from "./clock.mjs";
+import { zonesOf, zoneData, placeZone, flipZone, switchZone, showZone, wireSets } from "./dangers.mjs";
 
 const ID = "saga-edition";
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const chip = (on, attrs, label) => `<button type="button" class="saga-chip${on ? " on" : ""}" ${attrs}><span>${label}</span></button>`;
 /** What a file's download is counted in: "" for one only read. */
 const unitOf = f => f.rounds ? (f.unit || "round") : "";
+const D = (key, data) => data ? game.i18n.format(`SAGA.Danger.${key}`, data) : game.i18n.localize(`SAGA.Danger.${key}`);
 let panel = null, wipeRounds = SAGA.consoleWipe;
 const where = () => game.settings.get(ID, "stationPlace") ?? {};
 
@@ -45,7 +47,7 @@ export function refreshStation() {
       : `<div class="chips">${[1, 2, 3].map(i => chip(false, `data-alarm="${i}"`, esc(K("alarmLevel", { n: i })))).join("")}</div>`}
     <h4>${esc(K("wipe"))}</h4>${st.wipe ? `<div class="chips"><span class="left">${esc(leftText(st.wipe.end - game.time.worldTime))}</span>${chip(false, "data-wipe-stop", esc(K("callOff")))}</div>`
       : `<div class="chips"><input type="number" name="wipe" min="1" step="1" value="${wipeRounds}" aria-label="${esc(K("rounds"))}"><small>${esc(K("rounds"))}</small>${chip(false, "data-wipe", esc(K("start")))}</div>`}
-    <h4>${esc(K("place"))}</h4><div class="chips">${Object.keys(SAGA.consoles).map(k => chip(false, `data-place="${k}"`, esc(K(`kind.${k}`)))).join("")}</div>
+    <h4>${esc(K("place"))}</h4><div class="chips">${Object.keys(SAGA.consoles).map(k => chip(false, `data-place="${k}"`, esc(K(`kind.${k}`)))).join("")}${chip(false, "data-zone-new", esc(D("trapRoom")))}</div>${zoneRows(scene)}
     ${list.length ? `<h4>${esc(K("onMap"))}</h4><ul class="list">${list.map(c => `<li data-id="${c.id}"><a role="button" tabindex="0" data-show>${esc(c.name)}</a><small>${esc(c.broken ? K("deadShort") : c.download ? K("downloadShort") : c.locked ? K("lockedOut") : c.talk ? c.talk.name : "")}</small><button type="button" class="fold" data-edit aria-label="${esc(K("settings"))}"><i class="fa-solid fa-gear" inert></i></button></li>`).join("")}</ul>` : ""}`;
   const on = (sel, fn) => panel.querySelectorAll(sel).forEach(el => el.addEventListener("click", () => fn(el))), idOf = el => el.closest("[data-id]").dataset.id;
   on("[data-close]", closeStation);
@@ -57,6 +59,10 @@ export function refreshStation() {
   on("[data-wipe]", () => startWipe(scene, wipeRounds));
   on("[data-wipe-stop]", () => stopWipe(scene));
   on("[data-place]", async el => { el.classList.add("on"); const id = await placeConsole(el.dataset.place); el.classList.remove("on"); if ( id ) openConsoleSettings(scene, id); });
+  on("[data-zone-new]", async el => { el.classList.add("on"); const id = await placeZone(); el.classList.remove("on"); refreshStation(); if ( id ) openZone(scene, id); });
+  const zoneOf = el => scene.regions.get(el.closest("[data-zone]").dataset.zone);
+  on("[data-zone-flip]", el => flipZone(scene, zoneOf(el)));
+  on("[data-zone-edit]", el => openZone(scene, zoneOf(el).id));
   on("[data-show]", el => { const c = consoleOf(scene, idOf(el)); canvas.animatePan({ x: c.x, y: c.y }); if ( !c.broken ) useConsole(scene, c.id); });
   on("[data-edit]", el => openConsoleSettings(scene, idOf(el)));
   panel.querySelector(".top").addEventListener("pointerdown", event => {
@@ -67,6 +73,46 @@ export function refreshStation() {
     window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
   });
 }
+
+/* -------------------------------------------- */
+/*  Trap rooms                                  */
+/* -------------------------------------------- */
+
+/** Those of the map, each with its switch. */
+function zoneRows(scene) {
+  const list = zonesOf(scene);
+  return list.length ? `<h4>${esc(D("trapRooms"))}</h4><ul class="list">${list.map(r => `<li data-zone="${r.id}"><a role="button" tabindex="0" data-zone-edit>${esc(r.name)}</a>${chip(zoneData(r).on, "data-zone-flip", esc(D(zoneData(r).on ? "on" : "off")))}</li>`).join("")}</ul>` : "";
+}
+
+/** What one does, to whom, and whether the players see it. Its shape is the region's own. */
+class ZoneSettings extends foundry.applications.api.ApplicationV2 {
+  static DEFAULT_OPTIONS = { classes: ["saga", "saga-attack", "saga-console-settings"], tag: "div", window: { icon: "fa-solid fa-triangle-exclamation", resizable: true }, position: { width: 440, height: "auto" } };
+  constructor(region) { super({ id: `saga-zone-${region.id}` }); this.region = region; }
+  get title() { return this.region.name; }
+  async _renderHTML() {
+    const z = zoneData(this.region), row = (label, field) => `<label class="set"><span>${esc(D(label))}</span>${field}</label>`;
+    const pick = (name, options, now) => `<select name="${name}">${options.map(([v, l]) => `<option value="${v}"${(String(now) === String(v)) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+    return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(this.region.name)}">`)}${row("does", pick("does", ["hazard", "alarm", "tell"].map(k => [k, D(`doing.${k}`)]), z.does))}
+      ${(z.does === "hazard") ? `<h4>${esc(D("hazards"))}</h4><ul class="switches">${z.hazards.map((h, i) => `<li><span>${esc(h)}</span><button type="button" class="fold" data-less="${i}" aria-label="${esc(K("drop"))}"><i class="fa-solid fa-xmark" inert></i></button></li>`).join("")}</ul><div class="chips">${chip(false, "data-more", esc(D("addHazard")))}</div>` : ""}
+      ${row("strikes", pick("spares", [["", D("whom.all")], ["others", D("whom.party")], ["party", D("whom.others")]], z.spares))}${row("now", pick("on", [[1, D("on")], [0, D("off")]], z.on ? 1 : 0))}${row("players", pick("seen", [[0, D("hidden")], [1, D("shown")]], z.seen ? 1 : 0))}
+      <div class="chips last">${chip(false, "data-gone", esc(K("takeOff")))}</div></div>`;
+  }
+  _replaceHTML(result, content) {
+    content.innerHTML = result;
+    const r = this.region, set = change => r.update(Object.fromEntries(Object.entries(change).map(([k, v]) => [`flags.${ID}.danger.${k}`, v]))), on = (sel, type, fn) => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el)));
+    on("[name]", "change", async el => {
+      if ( el.name === "name" ) { await r.update({ name: el.value.trim() || r.name }); if ( this.window.title ) this.window.title.textContent = r.name; }
+      else if ( el.name === "on" ) await switchZone(r, !!Number(el.value));
+      else if ( el.name === "seen" ) await showZone(r, !!Number(el.value));
+      else await set({ [el.name]: el.value });
+      if ( el.name === "does" ) this.render();
+    });
+    on("[data-more]", "click", async () => { const name = await (await import("./picker.mjs")).pickName(["hazard"]); if ( name ) { await set({ hazards: [...zoneData(r).hazards, name] }); this.render(); } });
+    on("[data-less]", "click", async el => { await set({ hazards: zoneData(r).hazards.toSpliced(Number(el.dataset.less), 1) }); this.render(); });
+    on("[data-gone]", "click", async () => { await r.delete(); this.close(); });
+  }
+}
+export function openZone(scene, id) { const r = scene.regions.get(id); return zoneData(r) ? new ZoneSettings(r).render({ force: true }) : null; }
 
 /* -------------------------------------------- */
 /*  A console's own settings                    */
@@ -85,7 +131,11 @@ class ConsoleSettings extends foundry.applications.api.ApplicationV2 {
     const kind = SAGA.consoles[con.kind], doors = doorsOf(this.scene, con), start = con.start ?? kind.start, how = con.how || kind.how, finds = kind.able.includes("find");
     const pick = (name, options, now) => `<select name="${name}" aria-label="${esc(K(`set.${name}`))}">${options.map(([v, l]) => `<option value="${v}"${(String(now) === String(v)) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
     const row = (name, field) => `<label class="set"><span>${esc(K(`set.${name}`))}</span>${field}</label>`, last = `<div class="chips last">${con.broken ? chip(false, "data-mend", esc(K("mendNow"))) : chip(false, "data-break", esc(K("breakIt")))}${chip(false, "data-delete", esc(K("takeOff")))}</div></div>`;
-    if ( kind.device ) return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}${row("sees", `<input type="number" name="sees" min="1" step="1" value="${Number(con.sees) || SAGA.camera.sees}">`)}${row("night", pick("night", [[0, K("needsLight")], [1, K("seesDark")]], con.night ? 1 : 0))}<div class="chips">${chip(false, "data-aim", esc(K("aim")))}</div>${last}`;
+    const yes = [[0, K("no")], [1, K("yes")]];
+    if ( con.kind === "wire" ) return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}${row("sets", pick("sets", wireSets(this.scene), con.sets))}${row("beams", pick("beams", [0, 1, 2, 3].map(n => [n, String(n + 1)]), con.beams ?? 0))}
+      ${row("anyone", pick("anyone", [[0, K("partyOnly")], [1, K("everybody")]], con.anyone ? 1 : 0))}${row("found", pick("found", yes, con.found ? 1 : 0))}${last}`;
+    if ( con.kind === "power" ) return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}${row("whole", pick("whole", [[0, K("feedsNear", { n: SAGA.consoleNear })], [1, K("feedsAll")]], con.whole ? 1 : 0))}${row("off", pick("off", [[0, K("powerOn")], [1, K("powerOff")]], con.off ? 1 : 0))}${last}`;
+    if ( kind.device ) return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}${row("sees", `<input type="number" name="sees" min="1" step="1" value="${Number(con.sees) || SAGA.camera.sees}">`)}${row("night", pick("night", [[0, K("needsLight")], [1, K("seesDark")]], con.night ? 1 : 0))}${row("spots", pick("spots", [["alarm", K("spots.alarm")], ["tell", K("spots.tell")], ["none", K("spots.none")]], con.spots ?? "none"))}${row("pans", pick("pans", [[0, K("fixed")], [1, K("turning")]], con.pans ? 1 : 0))}<div class="chips">${chip(false, "data-aim", esc(K("aim")))}</div>${last}`;
     return `<div class="body">
       ${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}
       ${row("voice", pick("voice", Object.entries(VOICES).map(([k, v]) => [k, v.n]).sort((a, b) => a[1].localeCompare(b[1])), con.voice))}
@@ -103,7 +153,7 @@ class ConsoleSettings extends foundry.applications.api.ApplicationV2 {
     content.innerHTML = result;
     const scene = this.scene, id = this.console, change = fn => changeConsole(scene, id, fn);
     const on = (sel, type, fn) => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el)));
-    on("[name]", "change", async el => { await change(c => { c[el.name] = (el.name === "night") ? !!Number(el.value) : ["start", "access", "sees"].includes(el.name) ? Number(el.value) : (el.value.trim() || c[el.name]); }); if ( this.window.title ) this.window.title.textContent = this.title; });
+    on("[name]", "change", async el => { await change(c => { c[el.name] = ["night", "pans", "whole", "off", "found", "anyone"].includes(el.name) ? !!Number(el.value) : ["start", "access", "sees", "beams"].includes(el.name) ? Number(el.value) : (el.value.trim() || c[el.name]); }); if ( this.window.title ) this.window.title.textContent = this.title; });
     on("[data-door]", "change", el => scene.walls.get(el.dataset.door)?.update({ [`flags.${ID}.doorName`]: el.value.trim() }));
     on("[data-aim]", "click", async el => { el.classList.add("on"); showLines(true); await aimCamera(scene, id); if ( !panel ) showLines(false); el.classList.remove("on"); });
     on("[data-switch]", "change", el => change(c => { c.switches[Number(el.dataset.switch)] = el.value.trim(); }));
@@ -151,5 +201,6 @@ export function openConsoleSettings(scene, id) {
 export function registerStation() {
   game.settings.register(ID, "stationPlace", { scope: "client", config: false, type: Object, default: {} });
   Hooks.on("updateWorldTime", () => { if ( panel ) refreshStation(); });
+  for ( const hook of ["createRegion", "updateRegion", "deleteRegion"] ) Hooks.on(hook, region => { if ( panel && zoneData(region) ) refreshStation(); });
   Hooks.on("canvasReady", () => { if ( panel ) { showLines(true); refreshStation(); } });
 }

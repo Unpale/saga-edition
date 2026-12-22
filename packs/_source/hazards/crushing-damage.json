@@ -38,6 +38,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Heavy machinery or walls squeezing whoever is caught between them.</p>"
+    "description": "<p>Heavy machinery or walls squeezing whoever is caught between them.</p>",
+    "scales": true
   }
 }

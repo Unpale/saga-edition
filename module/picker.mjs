@@ -85,7 +85,7 @@ const FINDERS = [
   [/^system\.needSystems$/, ["droidSystem", "forceTradition"]],
   [/^system\.(naturalWeapons|builtInWeapons|onDamage)$/, ["weapon"]],
   [/^system\.(needs|consumes|runOn)$/, ["equipment", "weapon"]],
-  [/^system\.hazard$/, ["hazard"]],
+  [/^system\.(hazard|alongside)$/, ["hazard"]],
   [/^system\.chosenPower$/, ["forcePower"]],
   [/\.extendsPower$/, ["forcePower"]],
   [/\.setsHazard$/, ["hazard"]],

@@ -4,7 +4,7 @@ Things decided on but not built yet.
 
 ## Topics the owner will explain
 
-Put here at the owner's word, to be explained later: missiles; explosives; skill challenges; storage.
+Put here at the owner's word, to be explained later: missiles; skill challenges.
 
 ## Walls
 
@@ -15,8 +15,15 @@ Put here at the owner's word, to be explained later: missiles; explosives; skill
   settings. Any wall, door or window is targeted with
   Foundry's own target tool or key, one 5-foot stretch at a time (a door is one piece), and attacked like anything else (Reflex 5); a Strength check with one
   targeted, within reach, tries to break it. One that cannot break answers as one too hard does, and its figures are the GM's alone. Out
-  of a fight a blow's note offers to keep at it, the clock moving on, and the GM is told it can be heard. Not done: Breaching Explosive,
+  of a fight a blow's note offers to keep at it, the clock moving on, and the GM is told it can be heard. Not done:
   a Force power's area, and undoing a blow (mend the wall instead).
+
+## Station dangers and cargo
+
+- **Dangers.** Cameras, tripwires, trap rooms, power boxes, secret doors and crushing doors (`module/dangers.mjs`). A camera or a tripwire watches for the players'
+  characters only. A trap room strikes by where a token's squares are, not its elevation in stairwells. Not done: heat, sonic and droid sensors (a trap room
+  that sets off the alarm stands for them), the power surge of a coupling station, an incinerator's flare every fifth round.
+- **Cargo.** The Cargo tab of every vehicle (`module/cargo.mjs`). An inspection by the GM's own inspector is not tested in play.
 
 ## Lightsabers
 
@@ -217,9 +224,9 @@ Put here at the owner's word, to be explained later: missiles; explosives; skill
 - **Minions.** Attract Minion and Attract Superior Minion pick a nonheroic character from the compendium, up to the level
   they allow; it joins as a character of its own, owned with its master. Its species and the rest are the compendium's.
 
-- **Feats and talents that could still be automated.** 2 are left, with the reason for each in `automation-review.md` outside the system folder:
-  Breaching Explosive (doors and walls are not targets), Vahl's Brand (part of a hit's damage cannot have a type of its own).
-- **Explosives.** A power pack bomb is made from a Power Pack or Energy Cell's Use: the packs of each die, a Mechanics check, then armed for a secret countdown and set off by the GM (an area attack at +10, a 2-square burst). Thrown like a grenade, where it lands is the GM's to place. Mine Mastery and Skilled Demolitionist change an action and stay in words.
+- **Feats and talents that could still be automated.** 1 is left, with the reason in `automation-review.md` outside the system folder:
+  Vahl's Brand (part of a hit's damage cannot have a type of its own).
+- **Explosives.** A power pack bomb is made from a Power Pack or Energy Cell's Use: the packs of each die, a Mechanics check, then armed for a secret countdown and set off by the GM (an area attack at +10, a 2-square burst). Thrown like a grenade, where it lands is the GM's to place. Explosives and mines are put down on the map (`module/explosives.mjs`). Not done: what a smart mine or laser trip mine reacts to is the GM's call; a blast through a wall that holds reaches who is behind it only as cover allows.
 - **Copies made before this.** A character's own copies of changed feats and talents keep their old fields until they are added again.
 
 ## Weapons and ammunition
@@ -455,9 +462,8 @@ or a named character's own gear was left out. Still missing, each waiting on som
   hit and rerolled damage are reminders. A dual-phase lightsaber cannot hold its second crystal.
 - **Weapon and armor templates.** A damage type added to a weapon is a reminder. Templates that make a weapon exotic
   offer the -5 as a choice on the attack.
-- **Hazards.** Battlestation hazards are written for a station of challenge level 8 and say how to change them. What gravity stress does to a ship's Reflex Defense is set by hand. Periodic
-  damage acts on count 10, which the GM sets in the tracker. A check that avoids a trap is rolled before it is used.
-- **Mines.** Who steps on one is the GM's call: a mine is not placed on the map.
+- **Hazards.** Battlestation hazards are written for a station of challenge level 8; in a trap room they go by the station's level, used by hand they say how to change them. What gravity stress does to a ship's Reflex Defense is set by hand. Periodic
+  damage acts on count 10, which the GM sets in the tracker. A check that avoids a trap is asked for in a trap room; used by hand, it is rolled first.
 - **Near-Humans.** The climate, implant or cybernetic chosen with a trait is not a field.
 
 <!-- npc-gaps:start -->

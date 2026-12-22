@@ -51,6 +51,7 @@
     "grade": null,
     "area": "cone",
     "areaRadius": 6,
-    "explosive": "mine"
+    "explosive": "mine",
+    "senses": 0
   }
 }

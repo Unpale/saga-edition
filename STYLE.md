@@ -48,6 +48,9 @@ face, a line border, no window header. A grip to drag it by (kept per user), a f
 in cyan, and below it ordinary chips. It starts bottom left, just above the players list, and never covers more than it must:
 folded it is one line.
 
+**Charges bar** (`#saga-charges`). Sits on top of the clock and moves with it, only while something is armed. A row per charge: its name, then a countdown in the display
+face, or a guarded button: a striped cover that lifts on the first press and falls shut again after five seconds. The only red button in the system.
+
 **Console screen** (`.saga-console`). The one window everybody watches at once. Left, the seal: four rings whose gaps line up one by one as the
 computer trusts them more, in the tone of its attitude (alert, dim, text, cyan, amber), with the attitude in the display face. Right, the talk:
 the computer in that tone, the player in amber on the right, a roll small and dim with its total in cyan, a file in a sunken box. While a

@@ -1220,9 +1220,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       if ( !how ) return;
       if ( how !== "now" ) return coatWeapon(this.actor, item, this.actor.items.get(how));
     }
-    const many = item.system.stackable ? Math.max(1, item.system.quantity) : 1;
-    const card = await hazardAttack(hazard, { setter: this.actor, most: many });
-    if ( card?.id && item.system.stackable && (item.system.quantity > 0) ) await item.update({ "system.quantity": Math.max(0, item.system.quantity - (card.flags?.["saga-edition"]?.hazardCard?.spent ?? 1)) });
+    // An explosive or a mine is put down first, and set.
+    if ( hazard.system.explosive ) return (await import("../explosives.mjs")).setExplosive(hazard, { actor: this.actor, item });
+    const card = await hazardAttack(hazard);
+    if ( card?.id && item.system.stackable && (item.system.quantity > 0) ) await item.update({ "system.quantity": item.system.quantity - 1 });
   }
 
   /** An immunity of the creature's own: the first it does not have yet. */

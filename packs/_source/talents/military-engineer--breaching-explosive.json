@@ -16,9 +16,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "damage.all",
-        "value": 0,
-        "condition": "mines and fixed explosives: ignore the damage threshold of doors and walls",
+        "target": "charge.breach",
+        "value": 1,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -32,14 +32,15 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "skillUse": ""
       }
     ],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Your mines and fixed (non-grenade) explosives ignore the damage threshold of doors and walls.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Your mines and fixed (non-grenade) explosives ignore the damage threshold of doors and walls.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

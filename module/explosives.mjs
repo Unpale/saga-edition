@@ -1,0 +1,442 @@
+/**
+ * Explosives and mines put down on the map, and what sets them off.
+ *
+ * One put down is a Region over the squares of its blast, so everyone sees what it will reach; all that is known of it is in the region's
+ * flags.saga-edition.explosive:
+ *   hazard   what it does (a hazard, its damage and radius already those of whoever set it), area and centre: where
+ *   by       "timer" (goes off at world time `end`), "trigger" (the button above the clock of whoever set it) or "own" (a mine's own)
+ *   state    "loose" (nothing is set to set it off yet) or "armed"
+ *   setDc    the check to set its detonator; dc: the check to disarm it (SAGA.charges)
+ *   place    what the care in placing it does to the structure it lies against: { times, ignoreDR }
+ *   gear     the items it was made of, given back when it is picked up; seen: whether the players know of it
+ *
+ * A player's client asks and rolls; the GM's client puts things down, judges the checks and does the explosions. Which gear is a timer or a
+ * trigger is the item's own field (`detonator`), and what a mine reacts to its hazard's (`senses`, `fuse`): no names are known here.
+ */
+
+import { SAGA } from "./config.mjs";
+import { relay, onRelay } from "./relay.mjs";
+import { inArea, areaSquares } from "./area.mjs";
+import { showArea, clearArea } from "./placement.mjs";
+import { spaceOf } from "./cover.mjs";
+import { takeAction } from "./turn.mjs";
+import { shownTime, leftText, startClock } from "./clock.mjs";
+import { chargeTotal, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain } from "./hazards.mjs";
+
+const ID = "saga-edition", USE = "mechanics-handle-explosives";
+const X = (key, data) => data ? game.i18n.format(`SAGA.Explosive.${key}`, data) : game.i18n.localize(`SAGA.Explosive.${key}`);
+const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
+const dataOf = region => region?.flags?.[ID]?.explosive ?? null;
+const chargesOn = scene => scene ? scene.regions.filter(r => dataOf(r)) : [];
+/** On the floor of the scene that is looked at. */
+const here = x => !x.level || !canvas.level || (x.level === canvas.level.id);
+const Msg = () => foundry.documents.ChatMessage.implementation;
+const say = (content, { gm = false, actor = null } = {}) => Msg().create({ speaker: actor ? Msg().getSpeaker({ actor }) : { alias: X("title") }, ...(gm ? { whisper: Msg().getWhisperRecipients("GM").map(u => u.id) } : {}), content: `<div class="saga-effect-card"><p>${esc(content)}</p></div>` });
+const refuse = text => { ui.notifications.warn(text); return game.user.isGM; };
+
+/* -------------------------------------------- */
+/*  Pure parts                                  */
+/* -------------------------------------------- */
+
+/** The check to set a detonator that takes this to disarm. The plain one: 10 to set, 15 to disarm. */
+export const setDcFor = disarm => Math.max(SAGA.charges.set, disarm - SAGA.charges.easier);
+
+/** What came of setting one: "armed", "loose" (it is not set) or "boom". safe: whoever sets it never sets it off by mistake. */
+export const setResult = (total, dc, safe = false) => (total >= dc) ? "armed" : ((total <= dc - SAGA.charges.setBoom) && !safe) ? "boom" : "loose";
+
+/** What came of disarming one: "loose", "armed" (nothing happens) or "boom". */
+export const disarmResult = (total, dc) => (total >= dc) ? "loose" : (total <= dc - SAGA.charges.disarmBoom) ? "boom" : "armed";
+
+/** What a placement check does to the structure it lies against. */
+export function placement(total) {
+  const best = [...SAGA.charges.place].reverse().find(p => total >= p.dc);
+  return { times: best?.times ?? 1, ignoreDR: !!best };
+}
+
+/** The squares between a space and a point on the map: 0 when it lies in the space or at its edge. */
+export function squaresTo(space, p, grid) {
+  const d = Math.max(space.x - p.x, p.x - (space.x + space.w), space.y - p.y, p.y - (space.y + space.h), 0);
+  return Math.ceil(d / grid - 1e-6);
+}
+
+/** Squares of an area as rectangles, a run along each row: the shapes of its region. */
+export function rowsOf(squares, grid) {
+  const rows = new Map();
+  for ( const s of squares ) rows.set(s.y, [...(rows.get(s.y) ?? []), s.x]);
+  const out = [];
+  for ( const [y, xs] of rows ) {
+    xs.sort((a, b) => a - b);
+    let from = xs[0], last = xs[0];
+    for ( const x of [...xs.slice(1), Infinity] ) { if ( x !== last + grid ) { out.push({ type: "rectangle", x: from, y, width: last + grid - from, height: grid }); from = x; } last = x; }
+  }
+  return out;
+}
+
+/* -------------------------------------------- */
+/*  Putting one down                            */
+/* -------------------------------------------- */
+
+const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)?.find(t => t.parent === canvas.scene) ?? null;
+/** A character's timers or triggers. (A copy made before the field was goes by what it was copied from.) */
+async function detonators(actor, kind) {
+  const pack = game.packs.get(`${ID}.equipment`), known = pack ? await pack.getIndex({ fields: ["system.detonator"] }) : [], of = i => i.system.detonator || (known.find(e => e.uuid === i._stats?.compendiumSource)?.system?.detonator ?? "");
+  return (actor?.items ?? []).filter(i => (i.type === "equipment") && ((i.system.quantity ?? 1) > 0) && (of(i) === kind));
+}
+
+/** How it is to be set: asked once. */
+async function askSet({ hazard, actor, most, token }) {
+  const h = hazard.system, mine = h.explosive === "mine", gm = game.user.isGM, has = { timer: (await detonators(actor, "timer")).length, trigger: (await detonators(actor, "trigger")).length };
+  const ways = [...(mine ? ["own"] : []), "timer", "trigger"], open = w => (w === "own") || gm || has[w];
+  const usual = ways.find(open) ?? ways[0];
+  const chip = (name, value, on, label, off = false) => `<label class="saga-chip${off ? " off" : ""}"><input type="radio" name="${name}" value="${value}"${on ? " checked" : ""}${off ? " disabled" : ""}><span>${label}</span></label>`;
+  const place = ["", "roll", ...(game.combat?.started ? [] : ["10", "20"])];
+  return foundry.applications.api.DialogV2.prompt({ window: { title: X("setTitle", { name: hazard.name }), icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
+    content: `<div class="saga-roll-dialog saga-attack saga-set-charge">
+      <h4>${esc(X("setOffBy"))}</h4><div class="chips set">${ways.map(w => chip("by", w, w === usual, esc(X(`by.${w}`)) + (open(w) ? "" : ` <small>${esc(X("none"))}</small>`), !open(w))).join("")}</div>
+      <div class="form-group" data-for="timer"><label>${esc(X("after"))}</label><div class="form-fields"><input type="number" name="n" min="1" step="1" value="5"><select name="unit"><option value="6">${esc(X("rounds"))}</option><option value="60">${esc(X("minutes"))}</option></select></div></div>
+      ${!mine && (most > 1) ? `<div class="form-group"><label>${esc(X("together"))}</label><div class="form-fields"><input type="number" name="count" min="1" max="${most}" step="1" value="1"><span class="readout" data-dice></span></div></div>` : ""}
+      <div data-for="timer trigger"><h4>${esc(X("hard"))}</h4><div class="chips set">${SAGA.charges.disarmChoices.map((dc, i) => chip("dc", dc, !i, `${dc} <small>${esc(X("setsAt", { dc: setDcFor(dc) }))}</small>`)).join("")}</div></div>
+      <h4>${esc(X("against"))}</h4><div class="chips set">${place.map(p => chip("place", p, !p, esc(X(`placing.${p || "no"}`)))).join("")}</div>
+      ${askShape(hazard, actor)}</div>`,
+    render: (event, dialog) => {
+      const form = dialog.element.querySelector("form") ?? dialog.element;
+      const show = () => {
+        const by = form.querySelector("[name=by]:checked")?.value, n = Number(form.querySelector("[name=count]")?.value ?? 1), dice = form.querySelector("[data-dice]");
+        for ( const el of form.querySelectorAll("[data-for]") ) el.hidden = !el.dataset.for.split(" ").includes(by);
+        if ( dice ) dice.textContent = moreDice(h.damage, chargeTotal(actor, "charge.dice", h.explosive) + togetherDice(Math.max(1, Math.min(most, n))));
+      };
+      form.addEventListener("input", show); show();
+    },
+    ok: { label: X("pickSpot"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
+}
+
+/**
+ * Set an explosive or a mine: how, then where, then the check. From a character's gear, or (GM) from anywhere.
+ * @param {Item} hazard  what it does
+ * @param {object} o     { actor: who sets it, item: the gear it is, at: a point already picked }
+ */
+export async function setExplosive(hazard, { actor = null, item = null, at = null } = {}) {
+  const token = tokenOf(actor), gm = game.user.isGM, mine = hazard.system.explosive === "mine";
+  if ( !canvas?.ready ) return;
+  if ( !token && !gm ) return refuse(X("noToken", { name: actor?.name ?? "" }));
+  const most = item?.system.stackable ? Math.max(0, item.system.quantity) : 1;
+  if ( !most ) return refuse(X("noneLeft", { name: item.name }));
+  const how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token });
+  if ( !how ) return;
+  const by = how.by ?? "own", checks = !!actor && (by !== "own");
+  if ( checks && !gm && !actor.system.skills.mechanics?.trained ) return refuse(X("untrained", { name: actor.name }));
+  const h = plain(hazard), s = h.system, count = Math.max(1, Math.min(gm && !item ? 20 : most, Math.floor(Number(how.count) || 1)));
+  s.damage = moreDice(s.damage, chargeTotal(actor, "charge.dice", s.explosive) + togetherDice(count));
+  if ( ["burst", "cord"].includes(s.area) ) s.areaRadius += chargeTotal(actor, "charge.radius", s.explosive);
+  // Where: beside whoever sets it. The squares it will reach follow the pointer.
+  let area = null;
+  while ( !area ) {
+    area = (at && (s.area === "burst") && !how.shape) ? { kind: "burst", radius: s.areaRadius, centre: canvas.grid.getSnappedPoint(at, { mode: CONST.GRID_SNAPPING_MODES.VERTEX }) } : await placeHazard(s, how.shape ?? "");
+    if ( !area ) return clearArea();
+    const spot = area.centre ?? area.origin;
+    if ( token && (squaresTo(spaceOf(token), spot, canvas.grid.size) > 1) && !refuse(X("beside", { name: actor.name })) ) { if ( at ) return clearArea(); area = null; }
+  }
+  clearArea();
+  const seconds = (by === "timer") ? Math.min(SAGA.charges.longest, Math.max(1, Number(how.n) || 1) * Number(how.unit)) : (s.fuse ?? 0) * 6;
+  if ( by === "own" && actor && !(await takeAction(actor, chargeTotal(actor, "charge.quickMine", "mine") ? "standard" : (item?.system.action || "fullRound"), { what: hazard.name })) ) return;
+  const det = checks ? (await detonators(actor, by))[0] : null, dc = Number(how.dc) || SAGA.charges.disarm;
+  const id = await relay("explosiveLay", { scene: canvas.scene.id, item: item?.uuid ?? "", count, detonator: det?.uuid ?? "", by, explosive: { hazard: h, area, centre: area.centre ?? area.origin, by, seconds, count, level: canvas.level?.id ?? "",
+    state: checks ? "loose" : "armed", end: null, dc, setDc: setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
+    ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner } });
+  if ( typeof id !== "string" ) return;
+  if ( how.place ) await relay("explosivePlace", { scene: canvas.scene.id, id, actor: actor?.uuid ?? "", how: how.place });
+  if ( checks ) return rollSet(canvas.scene, id, actor);
+}
+
+/** The check to set its detonator. */
+async function rollSet(scene, id, actor) {
+  const x = dataOf(scene.regions.get(id)) ?? await new Promise(resolve => setTimeout(() => resolve(dataOf(scene.regions.get(id))), 500));
+  return x ? roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false) : null;
+}
+async function roll(actor, call, dc, hidden) {
+  const { findUse, rollUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs"), use = findUse(USE, actor);
+  return use ? rollUse(actor, "mechanics", use, { prompt: promptCheck, call: { id: call, dc, hidden } }) : null;
+}
+
+/* -------------------------------------------- */
+/*  On the GM's client                          */
+/* -------------------------------------------- */
+
+const change = (region, changes) => region.update(Object.fromEntries(Object.entries(changes).map(([k, v]) => [`flags.${ID}.explosive.${k}`, v])));
+const seenAs = seen => seen ? CONST.REGION_VISIBILITY.ALWAYS : CONST.REGION_VISIBILITY.GAMEMASTER;
+
+/** Take so many of an item, and give back what was taken. */
+async function takeGear(uuid, n) {
+  const item = uuid ? await fromUuid(uuid) : null;
+  if ( !item?.parent ) return null;
+  const o = item.toObject(), left = (item.system.quantity ?? 1) - n;
+  delete o._id; if ( "quantity" in o.system ) o.system.quantity = n; if ( "container" in o.system ) o.system.container = "";
+  if ( item.system.stackable ) await item.update({ "system.quantity": Math.max(0, left) }); else await item.delete();
+  return o;
+}
+
+async function lay({ scene: sceneId, item, detonator, count, explosive: x }, user) {
+  const scene = game.scenes.get(sceneId), who = x.setter ? await fromUuid(x.setter) : null;
+  if ( !scene || (!user.isGM && !who?.testUserPermission(user, "OWNER")) ) return false;
+  x.gear = [await takeGear(item, count), await takeGear(detonator, 1)].filter(Boolean);
+  if ( x.state === "armed" ) Object.assign(x, started(x));
+  const [region] = await scene.createEmbeddedDocuments("Region", [{ name: x.hazard.name, color: COLOR, visibility: seenAs(x.seen), levels: x.level ? [x.level] : [], shapes: rowsOf(areaSquares(x.area, scene.grid.size), scene.grid.size), flags: { [ID]: { explosive: x } } }]);
+  return region.id;
+}
+
+/** What being armed sets going: the clock of a timer, or of a mine that goes off by itself so long after. (A stopped clock starts: outside a fight nothing else would count it down.) */
+function started(x) {
+  if ( (x.seconds > 0) && !game.combats.some(c => c.started) ) startClock();
+  return { state: "armed", end: (x.seconds > 0) ? shownTime() + x.seconds : null };
+}
+
+/** Placed with care against a structure: the GM's own secret roll. */
+async function placeWell({ scene: sceneId, id, actor: uuid, how }) {
+  const region = game.scenes.get(sceneId)?.regions.get(id), x = dataOf(region), actor = uuid ? await fromUuid(uuid) : null;
+  if ( !x ) return;
+  const bonus = (actor?.system.skills?.mechanics?.total ?? 0) + (x.hazard.system.placeBonus ?? 0), taken = Number(how) || 0;
+  const die = taken ? null : await new foundry.dice.Roll(`1d20 + ${bonus}`).evaluate(), total = die?.total ?? (taken + bonus), place = placement(total);
+  await change(region, { place });
+  await say(X(place.times > 1 ? "placedTimes" : place.ignoreDR ? "placedDR" : "placedPoor", { name: x.setterName || X("title"), what: x.hazard.name, total, times: place.times }), { gm: true });
+}
+
+/** The totals judged, by message: one raised afterwards (a Force Point) is judged again. */
+const judged = new Map();
+async function judge(message, again = false) {
+  const r = message.flags?.[ID]?.roll, [what, sceneId, id, deed] = String(r?.call ?? "").split(":");
+  if ( (what !== "explosive") || !game.users.activeGM?.isSelf || !Number.isFinite(r.total) || (again && !(r.total > judged.get(message.id))) ) return;
+  const region = game.scenes.get(sceneId)?.regions.get(id), x = dataOf(region), name = message.speaker?.alias ?? "";
+  if ( !x ) return void judged.delete(message.id);
+  judged.set(message.id, r.total);
+  if ( deed === "set" ) {
+    if ( x.state !== "loose" ) return;
+    const out = setResult(r.total, x.setDc, x.safe);
+    if ( out === "armed" ) { await change(region, started(x)); return say(X("armed", { name, what: x.hazard.name })); }
+    if ( out === "boom" ) { await say(X("slipped", { name, what: x.hazard.name })); return explode(region); }
+    return again ? null : say(X("notSet", { name, what: x.hazard.name }));
+  }
+  if ( x.state !== "armed" ) return;
+  const out = disarmResult(r.total, x.dc);
+  if ( out === "loose" ) { await change(region, { state: "loose", end: null }); return say(X("disarmed", { name, what: x.hazard.name })); }
+  if ( out === "boom" ) { await say(X("wrongWire", { name, what: x.hazard.name })); return explode(region); }
+  return again ? null : say(X("stillArmed", { name, what: x.hazard.name }));
+}
+
+const going = new Set();
+/** It goes off: whoever and whatever is in its squares, and the walls that can break. also: the token that set it off, wherever its move has taken it since. */
+export async function explode(region, also = "") {
+  const x = dataOf(region), scene = region.parent;
+  if ( !x || going.has(region.id) ) return;
+  going.add(region.id);
+  await region.delete({ sagaBoom: { x: x.centre.x, y: x.centre.y, size: Math.max(2, (x.hazard.system.areaRadius ?? 1) + 1) } });
+  await hazardAttack(x.hazard, { at: { scene, level: x.level, area: x.area, ground: x.ground, also, near: { point: x.centre, ...x.place }, breach: x.breach } });
+}
+
+/** Timers that ran out. Told by the clock as it is shown, so one of half a minute does not wait for the next minute. */
+function timersDue() {
+  if ( !game.users.activeGM?.isSelf ) return;
+  const now = shownTime();
+  for ( const scene of game.scenes ) for ( const r of chargesOn(scene) ) { const x = dataOf(r); if ( (x.state === "armed") && Number.isFinite(x.end) && (x.end <= now) ) explode(r); }
+}
+
+/** Set off by whoever holds its trigger. */
+async function fire({ scene, id }, user) {
+  const region = game.scenes.get(scene)?.regions.get(id), x = dataOf(region);
+  if ( !x || (x.state !== "armed") ) return false;
+  if ( !user.isGM && !((x.by === "trigger") && (await fromUuid(x.setter))?.testUserPermission(user, "OWNER")) ) return false;
+  await explode(region);
+  return true;
+}
+
+/** Those the players do not know of; and one found. (For whoever searches: module/dangers.mjs.) */
+export const hiddenCharges = scene => chargesOn(scene).filter(r => !dataOf(r).seen).map(r => ({ region: r, centre: dataOf(r).centre, hazard: dataOf(r).hazard }));
+export const revealCharge = region => region.update({ visibility: seenAs(true), [`flags.${ID}.explosive.seen`]: true });
+
+/** The way a token went, square by square: every one along it counts, not only where it stops. */
+export function pathOf(movement, grid) {
+  const ends = [movement.origin, ...(movement.passed?.waypoints ?? [movement.destination])];
+  return ends.flatMap((p, i) => { const q = ends[i + 1]; if ( !q ) return [p]; const n = Math.max(1, Math.round(Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)) / grid)); return Array.from({ length: n }, (_, k) => ({ x: p.x + (q.x - p.x) * k / n, y: p.y + (q.y - p.y) * k / n })); });
+}
+
+/** Somebody came near a mine: the GM says whether it goes off. */
+function stepped(token, movement) {
+  if ( !game.users.activeGM?.isSelf || !token.actor ) return;
+  const grid = token.parent.grid.size, size = { w: token.width * grid, h: token.height * grid }, path = pathOf(movement, grid);
+  for ( const region of chargesOn(token.parent) ) {
+    const x = dataOf(region), reach = x.hazard.system.senses;
+    if ( (x.by !== "own") || (x.state !== "armed") || !Number.isInteger(reach) ) continue;
+    const zone = { kind: "square", centre: x.centre, radius: Math.max(1, reach) }, inside = p => inArea({ ...p, ...size }, zone, grid);
+    if ( inside(path[0]) || !path.some(inside) ) continue;
+    Msg().create({ whisper: Msg().getWhisperRecipients("GM").map(u => u.id), speaker: { alias: x.hazard.name }, content: `<div class="saga-effect-card"><p>${esc(X("near", { name: token.name, what: x.hazard.name }))}</p>
+      <button type="button" data-saga-explode="${token.parent.id}:${region.id}:${token.id}"><i class="fa-solid fa-burst" inert></i> ${esc(X("setOff"))}</button></div>` });
+  }
+}
+
+/* -------------------------------------------- */
+/*  On the map                                  */
+/* -------------------------------------------- */
+
+const COLOR = "#f07a66", ALERT = 0xF07A66, AMBER = 0xF0A83A, HULL = 0x18202C, EDGE = 0x647590;
+let layer = null;
+
+function draw() {
+  if ( !canvas?.ready ) return;
+  if ( layer && !layer.destroyed ) layer.destroy({ children: true });
+  layer = canvas.controls.addChild(new PIXI.Container());
+  const scene = canvas.scene, s = scene.grid.size * 0.36, { PreciseText } = foundry.canvas.containers;
+  for ( const region of chargesOn(scene) ) {
+    const x = dataOf(region);
+    if ( (!x.seen && !game.user.isGM) || !here(x) ) continue;
+    const box = layer.addChild(new PIXI.Container()), g = box.addChild(new PIXI.Graphics()), live = x.state === "armed";
+    box.position.set(x.centre.x, x.centre.y); box.sagaCharge = region.id; box.alpha = x.seen ? 1 : 0.65;
+    g.lineStyle(Math.max(1.5, s * 0.06), live ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-s / 2, -s * 0.36, s, s * 0.72, s * 0.08).endFill();
+    g.lineStyle(0).beginFill(0x8C5A3C); for ( let i = 0; i < 3; i++ ) g.drawRect(-s * 0.38 + i * s * 0.27, -s * 0.2, s * 0.21, s * 0.44); g.endFill();
+    g.beginFill(live ? ALERT : EDGE).drawCircle(s * 0.36, -s * 0.24, s * 0.09).endFill();
+    const label = box.addChild(new PreciseText(region.name, PreciseText.getTextStyle({ fontSize: Math.max(14, scene.grid.size * 0.17), fontFamily: "Signika" })));
+    label.anchor.set(0.5, 1); label.position.set(0, -s * 0.6); label.visible = false;
+    const ring = box.addChild(new PIXI.Graphics()); ring.lineStyle(Math.max(2, s * 0.07), AMBER, 1).drawRoundedRect(-s * 0.66, -s * 0.54, s * 1.32, s * 1.08, s * 0.1); ring.visible = false;
+    box.eventMode = "static"; box.interactiveChildren = false; box.cursor = "pointer"; box.hitArea = new PIXI.Rectangle(-s * 0.7, -s * 0.6, s * 1.4, s * 1.2);
+    box.on("pointerover", () => { ring.visible = label.visible = true; showArea(x.area); }).on("pointerout", () => { ring.visible = label.visible = false; clearArea(); })
+      .on("pointerdown", event => { if ( event.button !== 0 ) return; event.stopPropagation(); menu(scene, region.id); });
+  }
+  inView();
+}
+function inView() {
+  if ( !layer || layer.destroyed ) return;
+  const free = !canvas.visibility?.tokenVision || (game.user.isGM && !canvas.tokens.controlled.length);
+  for ( const c of layer.children ) c.visible = free || canvas.visibility.testVisibility({ x: c.x, y: c.y }, { tolerance: canvas.grid.size / 2 });
+}
+
+/** The blast, on everyone's map: a ring that runs out over its squares. */
+function flash({ x, y, size }) {
+  if ( !canvas?.ready ) return;
+  const g = canvas.controls.addChild(new PIXI.Graphics()), full = size * canvas.grid.size, start = performance.now(), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const step = () => {
+    const t = Math.min(1, (performance.now() - start) / 700);
+    if ( g.destroyed ) return canvas.app.ticker.remove(step);
+    const r = full * (still ? 1 : 1 - (1 - t) ** 3);
+    g.clear().beginFill(0xFFE0A0, 0.55 * (1 - t)).drawCircle(x, y, r * 0.8).endFill().lineStyle(canvas.grid.size * 0.14 * (1 - t) + 1, ALERT, 1 - t).drawCircle(x, y, r);
+    if ( t >= 1 ) { canvas.app.ticker.remove(step); g.destroy(); }
+  };
+  canvas.app.ticker.add(step);
+}
+
+/** What can be done with one that lies there, by the token at hand. */
+async function menu(scene, id) {
+  const region = scene.regions.get(id), x = dataOf(region), gm = game.user.isGM, { sitter } = await import("./consoles.mjs"), token = sitter(scene), actor = token?.actor ?? null;
+  if ( !x ) return;
+  const near = token && (squaresTo(spaceOf(token), x.centre, scene.grid.size) <= 1), armed = x.state === "armed", mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
+  const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : ""].filter(Boolean);
+  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null,
+    gm ? [x.seen ? "hide" : "show", x.seen ? "fa-eye-slash" : "fa-eye"] : null, gm && !armed ? ["arm", "fa-toggle-on"] : null, gm ? ["setOff", "fa-burst"] : null, gm ? ["remove", "fa-trash"] : null].filter(Boolean);
+  if ( !can.length ) return ui.notifications.info(X("tooFar", { what: region.name }));
+  const did = await foundry.applications.api.DialogV2.wait({ window: { title: region.name, icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content: `<p>${esc(facts.join(" · "))}</p>`,
+    buttons: can.map(([action, icon]) => ({ action, label: X(`do.${action}`), icon: `fa-solid ${icon}` })) });
+  if ( !did ) return;
+  if ( did === "disarm" ) {
+    const kit = SAGA.charges.kit.toLowerCase();
+    if ( !actor.items.some(i => i.name.toLowerCase().includes(kit)) && !refuse(X("noKit", { name: actor.name, kit: SAGA.charges.kit })) ) return;
+    return roll(actor, `explosive:${scene.id}:${id}:disarm`, x.dc, !gm);
+  }
+  if ( did === "set" ) return roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false);
+  if ( did === "take" ) return relay("explosiveTake", { scene: scene.id, id, actor: actor.uuid });
+  if ( did === "setOff" ) return explode(region);
+  if ( did === "remove" ) return region.delete();
+  if ( did === "arm" ) return change(region, started(x));
+  return region.update({ visibility: seenAs(did === "show"), [`flags.${ID}.explosive.seen`]: did === "show" });
+}
+
+/* -------------------------------------------- */
+/*  The bar above the clock                     */
+/* -------------------------------------------- */
+
+let bar = null, shown = "", cover = null;
+
+/** Those this user sees there: their own triggers, and every timer they know of. The GM: all that is set. */
+function rows() {
+  const gm = game.user.isGM, scene = canvas?.ready ? canvas.scene : null;
+  return chargesOn(scene).map(r => ({ id: r.id, name: r.name, x: dataOf(r) })).filter(({ x }) => (x.state === "armed") && (gm || x.seen)).map(({ id, name, x }) => {
+    const mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
+    return (Number.isFinite(x.end) && (gm || mine || (x.by === "timer"))) ? { id, name, end: x.end } : ((x.by === "trigger") && (gm || mine)) ? { id, name, trigger: true } : null;
+  }).filter(Boolean);
+}
+
+function drawBar() {
+  const list = rows(), key = JSON.stringify([list, cover]);
+  if ( !list.length ) { bar?.remove(); bar = null; shown = ""; return; }
+  if ( !bar?.isConnected ) { bar = document.createElement("section"); bar.id = "saga-charges"; bar.className = "saga saga-dialog"; document.body.append(bar); shown = ""; }
+  if ( key !== shown ) {
+    shown = key;
+    bar.innerHTML = list.map(r => `<div class="charge" data-id="${r.id}"><span class="what">${esc(r.name)}</span>${r.end ? `<span class="left" data-end="${r.end}"></span>`
+      : `<button type="button" class="detonate${cover === r.id ? " open" : ""}" aria-label="${esc(X(cover === r.id ? "detonate" : "lift"))}"><span class="lid"></span><b>${esc(X(cover === r.id ? "detonate" : "lift"))}</b></button>`}</div>`).join("");
+    for ( const b of bar.querySelectorAll(".detonate") ) b.addEventListener("click", () => press(b.closest("[data-id]").dataset.id));
+    for ( const el of bar.querySelectorAll(".charge") ) el.addEventListener("pointerenter", () => { const x = dataOf(canvas.scene?.regions.get(el.dataset.id)); if ( x ) showArea(x.area); });
+    for ( const el of bar.querySelectorAll(".charge") ) el.addEventListener("pointerleave", () => clearArea());
+  }
+  for ( const el of bar.querySelectorAll("[data-end]") ) { const left = Number(el.dataset.end) - shownTime(); el.textContent = leftText(left); el.classList.toggle("soon", left <= 12); }
+  const clock = document.getElementById("saga-clock")?.getBoundingClientRect(), players = document.getElementById("players")?.getBoundingClientRect(), over = clock ?? players;
+  bar.style.left = `${Math.max(8, over?.left ?? 8)}px`;
+  // Above the clock; under it where it was dragged to the top of the window.
+  const high = bar.offsetHeight, top = (over?.top ?? innerHeight - 72) - high - 6;
+  bar.style.top = `${top >= 0 ? top : (over.bottom + 6)}px`;
+}
+
+/** The first press lifts the cover, the second sets it off; left alone, the cover falls shut. */
+let falls = null;
+async function press(id) {
+  clearTimeout(falls);
+  if ( cover !== id ) { cover = id; falls = setTimeout(() => { cover = null; drawBar(); }, 5000); return drawBar(); }
+  cover = null; clearArea(); drawBar();
+  const scene = canvas.scene, x = dataOf(scene.regions.get(id)), actor = x?.setter ? fromUuidSync(x.setter) : null, token = tokenOf(actor);
+  if ( !x ) return;
+  if ( token ) {
+    const far = squaresTo(spaceOf(token), x.centre, scene.grid.size);
+    if ( (far > SAGA.charges.reach) && !refuse(X("outOfReach", { n: far, most: SAGA.charges.reach })) ) return;
+    if ( !(await takeAction(actor, "swift", { what: X("detonate") })) ) return;
+  }
+  return relay("explosiveFire", { scene: scene.id, id });
+}
+
+/* -------------------------------------------- */
+
+/** Called at init. */
+export function registerExplosives() {
+  onRelay("explosiveLay", lay);
+  onRelay("explosivePlace", placeWell);
+  onRelay("explosiveFire", fire);
+  onRelay("explosiveTake", async ({ scene, id, actor: uuid }, user) => {
+    const region = game.scenes.get(scene)?.regions.get(id), x = dataOf(region), actor = await fromUuid(uuid);
+    if ( !x || (x.state === "armed") || !actor?.testUserPermission(user, "OWNER") ) return false;
+    if ( x.gear?.length ) await actor.createEmbeddedDocuments("Item", x.gear);
+    await region.delete();
+    return true;
+  });
+  // Dragged from a character's gear onto the map, or (GM) from a compendium: set there.
+  Hooks.on("dropCanvasData", (canvas, data) => {
+    if ( data.type !== "Item" ) return;
+    const known = fromUuidSync(data.uuid), mayBe = (known?.type === "hazard") || (known?.type === "equipment");
+    if ( !mayBe || !(game.user.isGM || known.parent?.isOwner) ) return;
+    (async () => {
+      const item = await fromUuid(data.uuid), hazard = (item.type === "hazard") ? item : item.system.hazard ? await hazardByName(item.system.hazard) : null;
+      if ( hazard?.system.explosive ) return setExplosive(hazard, { at: { x: data.x, y: data.y }, ...(item.parent ? { actor: item.parent, item: (item.type === "hazard") ? null : item } : {}) });
+    })();
+  });
+  Hooks.on("canvasReady", () => { draw(); drawBar(); });
+  for ( const hook of ["createRegion", "updateRegion", "deleteRegion"] ) Hooks.on(hook, (region, ...more) => {
+    if ( !dataOf(region) ) return;
+    const boom = (hook === "deleteRegion") ? more[0]?.sagaBoom : null;
+    if ( region.parent === canvas?.scene ) { if ( boom ) flash(boom); clearArea(); draw(); drawBar(); }
+  });
+  Hooks.on("sightRefresh", inView);
+  Hooks.on("updateWorldTime", timersDue);
+  Hooks.on("moveToken", (token, movement, options) => { if ( !options?.sagaPushed ) stepped(token, movement); });
+  Hooks.once("ready", () => setInterval(() => { timersDue(); if ( bar ) drawBar(); }, 1000));
+  Hooks.on("createChatMessage", message => judge(message));
+  Hooks.on("updateChatMessage", message => { if ( judged.has(message.id) ) judge(message, true); });
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    for ( const b of html.querySelectorAll("[data-saga-explode]") ) {
+      if ( !game.user.isGM ) { b.remove(); continue; }
+      b.addEventListener("click", () => { b.disabled = true; const [scene, id, by] = b.dataset.sagaExplode.split(":"), region = game.scenes.get(scene)?.regions.get(id); if ( region ) explode(region, by); });
+    }
+  });
+}

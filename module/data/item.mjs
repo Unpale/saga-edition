@@ -1358,6 +1358,14 @@ export class HazardData extends BaseItemData {
         choices: Object.fromEntries(["", "burst", "cone", "square", "cord"].map(key => [key, `SAGA.Hazard.areaKind.${key || "none"}`])) }),
       areaRadius: int("SAGA.Hazard.field.areaRadius", 1, { min: 1 }),
       areaLength: int("SAGA.Hazard.field.areaLength", 6, { min: 1 }),
+      // A mine's own trigger: so many squares from it (0: onto it; none: the GM says), or so many rounds after it is set. What it adds to the check to place it.
+      senses: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, min: 0, label: "SAGA.Hazard.field.senses" }),
+      fuse: int("SAGA.Hazard.field.fuse", 0, { min: 0 }),
+      placeBonus: int("SAGA.Hazard.field.placeBonus"),
+      // In a trap room: when it strikes, and what else comes with it. scales: written for a station of its challenge level, and goes up and down with it.
+      inZone: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.inZone", choices: { "": "SAGA.Hazard.zone.both", enter: "SAGA.Hazard.zone.enter", start: "SAGA.Hazard.zone.start" } }),
+      alongside: text("SAGA.Hazard.field.alongside"),
+      scales: new f.BooleanField({ label: "SAGA.Hazard.field.scales" }),
       // Set by somebody: what they have for explosives or mines then counts (the charge.* modifiers).
       explosive: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.explosive",
         choices: { "": "SAGA.Hazard.explosiveKind.none", charge: "SAGA.Hazard.explosiveKind.charge", mine: "SAGA.Hazard.explosiveKind.mine" } }),
@@ -1392,7 +1400,9 @@ export class HazardData extends BaseItemData {
         dc: int("", 15, { min: 0 }),
         requires: new f.StringField({ required: true, blank: true, initial: "" }),
         text: new f.StringField({ required: true, blank: true, initial: "" }),
-        ends: new f.BooleanField()
+        ends: new f.BooleanField(),
+        // Made as it strikes, it keeps it from happening at all (a trap room asks for it first).
+        avoids: new f.BooleanField()
       })),
       special: text("SAGA.Hazard.field.special"),
       // Owned by a creature: what it deals when it crushes a creature it has pinned, in place of its unarmed damage.
@@ -1939,6 +1949,8 @@ export class EquipmentData extends BaseItemData {
       // A part installed in the body: a cybernetic, a brain implant (which counts as one), or a bio-implant.
       // The hazard this is when it is used (a dose of poison): by that hazard's name.
       hazard: text("SAGA.Item.HazardName"),
+      // What it sets a placed explosive off with.
+      detonator: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Detonator", choices: { "": "SAGA.Explosive.detonators.none", timer: "SAGA.Explosive.detonators.timer", trigger: "SAGA.Explosive.detonators.trigger" } }),
       implant: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Implant",
         choices: { "": "SAGA.Implant.kind.none", cybernetic: "SAGA.Implant.kind.cybernetic", implant: "SAGA.Implant.kind.implant", bioImplant: "SAGA.Implant.kind.bioImplant" } }),
       // The attack bonus of its rejection when installed (0: no risk), what the surgery costs, and whether the body rejected it.

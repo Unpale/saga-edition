@@ -118,24 +118,41 @@ export function stretchesIn(wall, area, grid) {
  * What one hit does to one stretch. Pure.
  * @returns {{dealt: number, taken: number, steps: number, down: boolean, destroyed: boolean}}
  */
-export function hitStretch(stats, { taken = 0, steps = 0 }, amount, ignoreDR = false, lessDR = 0) {
+export function hitStretch(stats, { taken = 0, steps = 0 }, amount, ignoreDR = false, lessDR = 0, breach = false) {
   const dealt = Math.max(0, amount - (ignoreDR ? 0 : Math.max(0, (stats.dr || 0) - lessDR)));
-  const over = (stats.threshold > 0) && (dealt >= stats.threshold);
+  const over = (stats.threshold > 0) && (dealt > 0) && (breach || (dealt >= stats.threshold));
   const t = taken + dealt, s = steps + (over ? 1 : 0), zero = t >= stats.hp;
   return { dealt, taken: t, steps: s, down: zero || (s >= SAGA.objectDisabledSteps), destroyed: zero && over };
 }
 
 /** Area damage on the map: breakable walls in it take it, stretch by stretch. Done by the GM's client. */
-export async function damageArea(scene, area, amount, { ignoreDR = false, lessDR = 0 } = {}) {
+export async function damageArea(scene, area, amount, { ignoreDR = false, lessDR = 0, near = null, breach = false } = {}) {
   if ( !scene || !area || !(amount > 0) ) return;
   if ( !scene.walls.some(w => wallStats(w.flags?.[ID]?.wall) && !w.flags[ID].wall.broken) ) return;
-  return relay("damageWalls", { scene: scene.id, area, amount, ignoreDR, lessDR });
+  return relay("damageWalls", { scene: scene.id, area, amount, ignoreDR, lessDR, near, breach });
 }
 
-async function damageWalls({ scene: id, area, amount, ignoreDR, lessDR = 0 }) {
+/** How far a point is from a wall, in pixels. */
+function gapTo([x1, y1, x2, y2], p) {
+  const dx = x2 - x1, dy = y2 - y1, t = Math.min(1, Math.max(0, ((p.x - x1) * dx + (p.y - y1) * dy) / ((dx * dx + dy * dy) || 1)));
+  return Math.hypot(p.x - x1 - dx * t, p.y - y1 - dy * t);
+}
+
+/** The structure something lies against: the walls within reach of the point, and those of the same make that go on from their ends. Pure. */
+export function structureAt(walls, point, reach) {
+  const key = w => { const k = w.flags?.[ID]?.wall ?? {}; return [k.kind, k.substance, k.cm, w.door > 0].join("|"); }, near = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by) <= 2;
+  const joined = (a, b) => [[a.c[0], a.c[1]], [a.c[2], a.c[3]]].some(([x, y]) => near(x, y, b.c[0], b.c[1]) || near(x, y, b.c[2], b.c[3]));
+  const found = walls.filter(w => gapTo(w.c, point) <= reach), out = new Set(found);
+  while ( found.length ) { const a = found.pop(); for ( const b of walls ) if ( !out.has(b) && (key(a) === key(b)) && joined(a, b) ) { out.add(b); found.push(b); } }
+  return out;
+}
+
+/** near: { point, times, ignoreDR }: the structure at that point takes so many times as much. breach: any damage at all counts as past the threshold. */
+async function damageWalls({ scene: id, area, amount, ignoreDR, lessDR = 0, near = null, breach = false }) {
   const scene = game.scenes.get(id), g = scene?.grid.size;
   if ( !scene ) return;
   const lines = [], open = [];
+  const structure = near?.point ? structureAt([...scene.walls].filter(w => wallStats(w.flags?.[ID]?.wall) && !w.flags[ID].wall.broken), near.point, g * 0.75) : null;
   for ( const wall of [...scene.walls] ) {
     const w = wall.flags?.[ID]?.wall, stats = wallStats(w);
     if ( !stats || w.broken ) continue;
@@ -143,9 +160,10 @@ async function damageWalls({ scene: id, area, amount, ignoreDR, lessDR = 0 }) {
     if ( !struck.length ) continue;
     const taken = parts.map((p, i) => (w.taken ?? [])[i] ?? 0), steps = parts.map((p, i) => (w.steps ?? [])[i] ?? 0), down = parts.map(() => false);
     let dealt = 0, destroyed = false;
+    const against = structure?.has(wall) ? near : null;
     const door = wall.door === CONST.WALL_DOOR_TYPES.DOOR;
     for ( const s of struck ) {
-      const r = hitStretch(stats, { taken: taken[s.i], steps: steps[s.i] }, amount, ignoreDR, lessDR);
+      const r = hitStretch(stats, { taken: taken[s.i], steps: steps[s.i] }, amount * (against?.times ?? 1), ignoreDR || !!against?.ignoreDR, lessDR, breach);
       dealt = r.dealt;
       taken[s.i] = r.taken; steps[s.i] = r.steps; down[s.i] = r.down; destroyed ||= r.destroyed;
     }

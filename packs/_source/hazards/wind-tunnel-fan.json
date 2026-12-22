@@ -37,6 +37,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>The blades at the end of a wind tunnel or exhaust vent.</p>"
+    "description": "<p>The blades at the end of a wind tunnel or exhaust vent.</p>",
+    "scales": true
   }
 }

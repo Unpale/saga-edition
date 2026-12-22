@@ -52,6 +52,7 @@
       "standard",
       "move",
       "swift"
-    ]
+    ],
+    "scales": true
   }
 }

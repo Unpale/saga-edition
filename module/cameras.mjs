@@ -9,6 +9,7 @@ import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { K, consolesOf, consoleOf, changeConsole, pickPoint } from "./consoles.mjs";
 import { wayTo } from "./slicing.mjs";
+import { powerless } from "./dangers.mjs";
 
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
@@ -53,7 +54,7 @@ const looked = () => canvas.perception.update({ initializeVisionModes: true, ref
 
 /** Follow what is being watched on this scene: called when anything of its consoles changes. */
 export function followWatch(scene) {
-  const con = watchedFrom(scene), mine = con?.talk.user === game.user.id, cam = (con && (mine || !game.user.isGM)) ? consoleOf(scene, con.talk.watch) : null;
+  const con = watchedFrom(scene), mine = con?.talk.user === game.user.id, was = (con && (mine || !game.user.isGM)) ? consoleOf(scene, con.talk.watch) : null, cam = was ? { ...was, broken: was.broken || (powerless(scene, was) ? "dark" : "") } : null;
   if ( !cam ) return endWatch();
   const all = camerasOf(scene, con), key = JSON.stringify([con.id, cam.id, cam.x, cam.y, cam.dir, cam.sees, cam.night, cam.broken, cam.name, all.length]);
   if ( view?.key === key ) return;

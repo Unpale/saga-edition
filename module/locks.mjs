@@ -10,6 +10,7 @@ import { SAGA } from "./config.mjs";
 import { besides } from "./walls.mjs";
 import { squaresApart } from "./threat.mjs";
 import { sitter } from "./consoles.mjs";
+import { atDeadDoor } from "./dangers.mjs";
 
 const ID = "saga-edition", USE = "mechanics-disable-device";
 const L = (key, data) => data ? game.i18n.format(`SAGA.DoorLock.${key}`, data) : game.i18n.localize(`SAGA.DoorLock.${key}`);
@@ -85,7 +86,9 @@ export function registerLocks() {
   CONFIG.Canvas.doorControlClass = class extends Usual {
     /** @override */
     _onMouseDown(event) {
-      const wall = this.wall.document, mine = (event.button === 0) && !game.user.isGM && !game.paused && isLocked(wall) && game.user.can("WALL_DOORS");
+      const wall = this.wall.document, dead = (event.button === 0) && !game.user.isGM && !game.paused && (wall.door > 0) && (wall.ds !== CONST.WALL_DOOR_STATES.OPEN) && wall.flags?.[ID]?.unpowered && !wall.flags[ID].stuck;
+      if ( dead ) { event.stopPropagation(); return atDeadDoor(wall); }
+      const mine = (event.button === 0) && !game.user.isGM && !game.paused && isLocked(wall) && game.user.can("WALL_DOORS");
       const done = super._onMouseDown(event);
       if ( mine ) atLockedDoor(wall);
       return done;

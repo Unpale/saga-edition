@@ -24,6 +24,7 @@ import { challengeDc } from "./challenge.mjs";
 import { squaresApart } from "./threat.mjs";
 import { placeOf } from "./near.mjs";
 import { camerasOf, eyeOf, seesOf, watchedFrom, followWatch, registerCameras } from "./cameras.mjs";
+import { powerless, zonesFor, flipZone, atDevice, registerDangers } from "./dangers.mjs";
 import { COMMANDS, FRIENDLY, HELPFUL, weigh, wayTo, accessResult, alarmLevel, alertAfter, responseOf, downloadTime } from "./slicing.mjs";
 
 const ID = "saga-edition";
@@ -92,7 +93,7 @@ export function filesOf(scene, con) {
 /** What can be activated from a console, by the names the GM gave: its own, and the whole station's for one that controls all of it. */
 export function switchesOf(scene, con) {
   const all = (SAGA.consoles[con.kind].doors === "all") ? [con, ...consolesOf(scene).filter(c => c.id !== con.id)] : [con];
-  return [...new Set(all.flatMap(c => c.switches ?? []))].filter(Boolean).map(name => ({ id: name, name }));
+  return [...new Set([...all.flatMap(c => c.switches ?? []), ...zonesFor(scene, con).map(r => r.name)])].filter(Boolean).map(name => ({ id: name, name }));
 }
 
 /** All that module/slicing.mjs asks about a console and whoever is at it. */
@@ -121,9 +122,10 @@ export function sitter(scene) {
 export async function useConsole(scene, id) {
   const con = consoleOf(scene, id), token = con ? sitter(scene) : null, { openConsole } = await import("./console-window.mjs");
   if ( !con ) return;
-  // (A camera is nothing to talk to: the GM sets it up.)
-  if ( SAGA.consoles[con.kind].device && !con.broken ) return game.user.isGM ? import("./station.mjs").then(m => m.openConsoleSettings(scene, id)) : undefined;
+  // (A camera is nothing to talk to: the GM sets it up. What a character can do at a wire or a power box: module/dangers.mjs.)
+  if ( SAGA.consoles[con.kind].device && !con.broken ) return game.user.isGM ? import("./station.mjs").then(m => m.openConsoleSettings(scene, id)) : atDevice(scene, con);
   if ( con.broken ) return mendDialog(scene, con, token);
+  if ( powerless(scene, con) && !SAGA.consoles[con.kind].device ) return ui.notifications.info(K("noPower", { name: con.name }));
   if ( game.user.isGM || con.talk ) return openConsole(scene, id);
   if ( con.download ) return ui.notifications.info(K("busyDownload", { what: con.download.what }));
   if ( game.paused ) return ui.notifications.warn("GAME.PausedWarning", { localize: true });
@@ -205,8 +207,8 @@ function say(con, key, { attitude = 0, x = "" } = {}) {
   talk.log.push({ k: "pc", t: line });
 }
 const note = (con, text) => { con.feed = [text, ...(con.feed ?? [])]; };
-const toGM = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
-const toAll = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
+export const toGM = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
+export const toAll = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
 
 function sitNow({ scene: sid, id, token: tid, user }) {
   const scene = game.scenes.get(sid), token = scene?.tokens.get(tid);
@@ -304,8 +306,12 @@ async function carryOut(scene, con, actor, raw, roll) {
     what = loose.map(d => d.name).join(", ");
     say(con, w.cmd, { x: (loose.length === c.doors.length) && (loose.length > 2) ? K("allDoors") : loose.map(d => d.name).join(K("and")) });
   }
-  // (What comes of it is the GM's to say.)
-  else if ( w.cmd === "activate" ) { what = w.what; say(con, "activate", { x: what }); await toAll(K("activated", { what, name: talk.name })); }
+  else if ( w.cmd === "activate" ) {
+    what = w.what; say(con, "activate", { x: what });
+    // (A trap room goes on or off; what else comes of it is the GM's to say.)
+    const zone = zonesFor(scene, con).find(r => r.name === what), on = zone ? await flipZone(scene, zone) : null;
+    await toAll(K((on === null) ? "activated" : on ? "switchedOn" : "switchedOff", { what, name: talk.name }));
+  }
   else if ( w.cmd === "cameras" ) { con.cameras = !(con.cameras ?? true); what = K(con.cameras ? "on" : "off"); say(con, con.cameras ? "camerasOn" : "cameras"); await toGM(K(con.cameras ? "feed.camerasOn" : "feed.camerasOff", { name: con.name })); }
   else if ( w.cmd === "lights" ) { await switchLights(scene, con); what = K(con.dark ? "off" : "on"); say(con, con.dark ? "lights" : "lightsOn"); }
   else if ( w.cmd === "alarm" ) { if ( w.off ) await silenceAlarm(scene); else await soundAlarm(scene, 1); what = K(w.off ? "off" : "on"); say(con, w.off ? "alarm" : "raise"); }
@@ -468,7 +474,7 @@ export async function silenceAlarm(scene) {
 }
 
 /** The lights a console has: those within its reach, or all of the map's. With none drawn, the scene's own darkness. */
-async function switchLights(scene, con) {
+export async function switchLights(scene, con) {
   if ( con.dark ) {
     const back = scene.lights.filter(l => con.dark.lights?.includes(l.id)).map(l => ({ _id: l.id, hidden: false }));
     if ( back.length ) await scene.updateEmbeddedDocuments("AmbientLight", back);
@@ -476,7 +482,7 @@ async function switchLights(scene, con) {
     con.dark = null;
     return;
   }
-  const all = SAGA.consoles[con.kind].doors === "all", lit = scene.lights.filter(l => !l.hidden && (all || (Math.hypot(l.x - con.x, l.y - con.y) <= SAGA.consoleNear * scene.grid.size)));
+  const all = con.whole || (SAGA.consoles[con.kind].doors === "all"), lit = scene.lights.filter(l => !l.hidden && (all || (Math.hypot(l.x - con.x, l.y - con.y) <= SAGA.consoleNear * scene.grid.size)));
   if ( lit.length ) await scene.updateEmbeddedDocuments("AmbientLight", lit.map(l => ({ _id: l.id, hidden: true })));
   else { con.dark = { lights: [], level: scene.environment.darknessLevel }; return scene.update({ "environment.darknessLevel": 1 }, { animateDarkness: 1500 }); }
   con.dark = { lights: lit.map(l => l.id), level: null };
@@ -535,6 +541,8 @@ export const sizeOf = scene => scene.grid.size * 0.44;
 /** One console's picture: a screen on a stand, or a panel with its keys. */
 function picture(con, s) {
   if ( con.kind === "camera" ) return cameraPicture(con, s);
+  if ( con.kind === "wire" ) return wirePicture(con, s);
+  if ( con.kind === "power" ) return powerPicture(con, s);
   const g = new PIXI.Graphics(), tone = con.broken ? ALERT : CYAN, panel = con.kind === "panel", w = panel ? s * 0.62 : s, h = panel ? s : s * 0.8;
   g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-w / 2, -h / 2, w, h, s * 0.08).endFill();
   g.lineStyle(0).beginFill(WELL).drawRect(-w * 0.38, -h * 0.36, w * 0.76, h * (panel ? 0.36 : 0.5)).endFill();
@@ -557,6 +565,20 @@ function cameraPicture(con, s) {
   g.rotation = (con.dir ?? 90) * Math.PI / 180;
   return g;
 }
+function wirePicture(con, s) {
+  const g = new PIXI.Graphics();
+  g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? EDGE : ALERT, 1).beginFill(HULL, 0.95).drawRoundedRect(-s * 0.2, -s * 0.28, s * 0.4, s * 0.56, s * 0.06).endFill();
+  g.lineStyle(0).beginFill(con.broken ? EDGE : ALERT).drawCircle(0, 0, s * 0.08).endFill();
+  return g;
+}
+/** A box with a bolt on it: lit while it feeds. */
+function powerPicture(con, s) {
+  const g = new PIXI.Graphics(), dead = con.broken || con.off;
+  g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-s * 0.36, -s * 0.46, s * 0.72, s * 0.92, s * 0.06).endFill();
+  g.lineStyle(0).beginFill(dead ? EDGE : AMBER).drawPolygon([s * 0.08, -s * 0.32, -s * 0.2, s * 0.05, -s * 0.02, s * 0.05, -s * 0.08, s * 0.32, s * 0.2, -s * 0.06, s * 0.02, -s * 0.06]).endFill();
+  if ( con.broken ) g.lineStyle(s * 0.06, ALERT, 1).moveTo(-s * 0.3, -s * 0.34).lineTo(s * 0.3, s * 0.36);
+  return g;
+}
 export function drawConsoles() {
   if ( !canvas?.ready ) return;
   if ( layer && !layer.destroyed ) layer.destroy({ children: true });
@@ -566,6 +588,8 @@ export function drawConsoles() {
   const text = (words, y) => { const t = new PreciseText(words, PreciseText.getTextStyle({ fontSize: Math.max(14, scene.grid.size * 0.17), fontFamily: "Signika" })); t.anchor.set(0.5, 0.5); t.position.set(0, y); return t; };
   const watched = watchedFrom(scene)?.talk.watch;
   for ( const con of consolesOf(scene).filter(here) ) {
+    // (A tripwire nobody found is the GM's to see.)
+    if ( (con.kind === "wire") && !con.found && !con.broken && !game.user.isGM ) continue;
     if ( (con.kind === "camera") && game.user.isGM && (linesShown || (watched === con.id)) ) {
       const eye = eyeOf(scene, con), a = (con.dir ?? 90) * Math.PI / 180, half = SAGA.camera.angle * Math.PI / 360;
       links.lineStyle(Math.max(2, s * 0.04), CYAN, 0.8).beginFill(CYAN, 0.12).moveTo(eye.x, eye.y).arc(eye.x, eye.y, seesOf(con) * scene.grid.size, a - half, a + half).lineTo(eye.x, eye.y).endFill();
@@ -573,6 +597,14 @@ export function drawConsoles() {
     const box = layer.addChild(new PIXI.Container());
     box.sagaConsole = con.id; box.position.set(con.x, con.y);
     box.addChild(picture(con, s));
+    if ( (con.kind === "wire") && con.to ) {
+      const beam = box.addChildAt(new PIXI.Graphics(), 0), x = con.to.x - con.x, y = con.to.y - con.y;
+      if ( !con.broken && !powerless(scene, con) ) for ( let i = 0; i <= Math.min(SAGA.wire.most / SAGA.wire.each, con.beams ?? 0); i++ ) beam.lineStyle(Math.max(1.5, s * 0.05), ALERT, i ? 0.4 : 0.85).moveTo(i * s * 0.14, i * s * 0.14).lineTo(x + i * s * 0.14, y + i * s * 0.14);
+      beam.lineStyle(0).beginFill(EDGE).drawCircle(x, y, s * 0.12).endFill();
+      if ( !con.found ) box.alpha = 0.65;
+    }
+    if ( !["wire", "power"].includes(con.kind) && !con.broken && powerless(scene, con) ) box.alpha = 0.45;
+    if ( (con.kind === "power") && linesShown && !con.whole ) links.lineStyle(Math.max(2, s * 0.04), AMBER, 0.5).drawCircle(con.x, con.y, SAGA.consoleNear * scene.grid.size);
     const ring = box.addChild(new PIXI.Graphics()); ring.lineStyle(Math.max(2, s * 0.06), AMBER, 1).drawRoundedRect(-s * 0.62, -s * 0.62, s * 1.24, s * 1.24, s * 0.1); ring.visible = false;
     const label = box.addChild(text(con.name, -s * 0.95)); label.visible = false;
     box.eventMode = "static"; box.interactiveChildren = false; box.cursor = "pointer"; box.hitArea = new PIXI.Rectangle(-s * 0.62, -s * 0.62, s * 1.24, s * 1.24);
@@ -609,7 +641,7 @@ function press(event, scene, con, box) {
   const move = e => { const p = e.getLocalPosition(stage); if ( moved || (Math.hypot(p.x - from.x, p.y - from.y) > canvas.grid.size * 0.12) ) { moved = true; box.position.set(p.x, p.y); } };
   const up = () => {
     stage.off("pointermove", move); stage.off("pointerup", up); stage.off("pointerupoutside", up);
-    if ( moved ) return changeConsole(scene, con.id, c => { c.x = Math.round(box.x); c.y = Math.round(box.y); });
+    if ( moved ) return changeConsole(scene, con.id, c => { const x = Math.round(box.x), y = Math.round(box.y); if ( c.to ) c.to = { x: c.to.x + x - c.x, y: c.to.y + y - c.y }; c.x = x; c.y = y; });
     return useConsole(scene, con.id);
   };
   stage.on("pointermove", move); stage.on("pointerup", up); stage.on("pointerupoutside", up);
@@ -634,9 +666,9 @@ export function pickPoint(hint, many = null) {
 export async function placeConsole(kind) {
   const scene = canvas.scene, p = await pickPoint(K("placeHint", { name: K(`kind.${kind}`) }));
   if ( !p || (canvas.scene !== scene) ) return;
-  const at = (kind === "camera") ? await pickPoint(K("aimHint")) : null;
-  if ( (kind === "camera") && !at ) return;
-  const own = at ? { name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
+  const aims = ["camera", "wire"].includes(kind), at = aims ? await pickPoint(K((kind === "wire") ? "wireHint" : "aimHint")) : null;
+  if ( aims && !at ) return;
+  const own = (kind === "wire") ? { to: { x: Math.round(at.x), y: Math.round(at.y) }, sets: "alarm", beams: 0, found: false, anyone: false, hurt: 0 } : (kind === "power") ? { whole: false, off: false, out: null } : at ? { spots: "alarm", pans: false, name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
   const id = foundry.utils.randomID();
   await scene.update({ [`flags.${ID}.consoles.${id}`]: { id, kind, name: K(`kind.${kind}`), x: Math.round(p.x), y: Math.round(p.y), level: canvas.level?.id ?? null, voice: pick(Object.keys(VOICES)), access: 1, how: "", start: null, doors: null,
     files: [], switches: [], attitudes: {}, locked: false, broken: "", cameras: true, dark: null, operator: null, users: [], talk: null, feed: [], ...own } });
@@ -650,7 +682,7 @@ export const consoleThing = {
   at(scene, p, within) {
     const half = sizeOf(scene) * 0.6;
     let best = null;
-    for ( const con of consolesOf(scene).filter(c => here(c) && !c.broken) ) {
+    for ( const con of consolesOf(scene).filter(c => here(c) && !c.broken && ((c.kind !== "wire") || c.found || game.user.isGM)) ) {
       const d = Math.max(0, Math.abs(p.x - con.x) - half, Math.abs(p.y - con.y) - half);
       // (Right on it, it comes before the wall it hangs on.)
       if ( (d <= within) && (!best || (d < best.d)) ) best = { kind: "console", id: con.id, i: 0, d: d ? d : -1, spots: [squareOf(scene, con)] };
@@ -670,8 +702,8 @@ export const consoleThing = {
   /** Any damage does for it. */
   async struck(scene, thing, { amount, ion }) {
     const con = consoleOf(scene, thing.id);
-    // (A camera has a few hit points.)
-    if ( (con?.kind === "camera") && (amount > 0) && ((con.hurt ?? 0) + amount < SAGA.camera.hp) ) { await changeConsole(scene, thing.id, c => { c.hurt = (c.hurt ?? 0) + amount; }); return false; }
+    // (A camera and a tripwire have a few hit points.)
+    if ( ["camera", "wire"].includes(con?.kind) && (amount > 0) && ((con.hurt ?? 0) + amount < SAGA.camera.hp) ) { await changeConsole(scene, thing.id, c => { c.hurt = (c.hurt ?? 0) + amount; }); return false; }
     if ( amount > 0 ) await breakConsole(scene, thing.id, ion ? "ion" : "shot");
     return amount > 0;
   }
@@ -681,6 +713,7 @@ export const consoleThing = {
 
 export function registerConsoles() {
   registerCameras();
+  registerDangers();
   onRelay("consoleSit", sitNow);
   onRelay("consoleLeave", leaveNow);
   onRelay("consoleLine", lineNow);
