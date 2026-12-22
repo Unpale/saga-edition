@@ -3828,6 +3828,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .block-head:has(+ [data-own-sounds][hidden]) { display: none; }
 .saga [data-own-sounds] .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .saga.saga.saga.saga.saga [data-own-sounds] button.saga-chip.on { --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
+.saga [data-own-sounds] .family { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--saga-dim); font-size: 12px; }
+.saga [data-own-sounds] .family select { width: auto; }
 .saga [data-own-sounds] .chips small { color: var(--saga-cyan); }
 
 /* The challenge builder: the encounter builder's two columns, with fields. */

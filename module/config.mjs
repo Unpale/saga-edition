@@ -176,8 +176,8 @@ SAGA.forceUnpowered = 20;
  * picks (Foundry's own only); gm: never for the players. The words: SAGA.Sound.moment.   module/sounds.mjs
  */
 SAGA.sounds = {
-  weapons: { pistols: {}, rifles: {}, heavy: {}, ranged: {}, grenades: {}, melee: {}, advancedMelee: {}, unarmed: {}, stun: {}, autofire: {}, hit: { gap: 300 }, miss: { gap: 300 }, crit: {}, reload: {}, empty: {} },
-  lightsabers: { ignite: {}, extinguish: {}, lightsaber: {}, block: {}, deflect: {} },
+  weapons: { shot: {}, stun: {}, autofire: {}, hit: { gap: 300 }, miss: { gap: 300 }, crit: {}, reload: {}, empty: {} },
+  lightsabers: { ignite: { family: true }, extinguish: { family: true }, block: {}, deflect: {} },
   force: { power: {}, darkPower: {}, forcePoint: {}, destinyPoint: {} },
   harm: { hurt: { gap: 800 }, shield: { gap: 800 }, condition: { gap: 800 }, down: { gap: 800 }, killed: { gap: 800 }, healed: { gap: 800 }, secondWind: {} },
   explosives: { chargeSet: { gap: 800 }, tick: { gap: 800 }, explosion: { gap: 600 }, trap: { gap: 800 }, wallBroken: { gap: 800 } },
@@ -187,10 +187,18 @@ SAGA.sounds = {
 };
 /** Which of a thing's own sounds goes with which moment. Moments not here have none of a thing's own. (What each thing has: slotsOf in module/sounds.mjs.) */
 SAGA.soundSlots = {
-  use: ["pistols", "rifles", "heavy", "ranged", "grenades", "melee", "advancedMelee", "unarmed", "lightsaber", "power", "darkPower", "trap", "explosion", "shipLaser", "shipTurbolaser", "shipBlaster", "shipIon", "shipMissile", "shipTractor"],
+  use: ["shot", "power", "darkPower", "trap", "explosion", "shipLaser", "shipTurbolaser", "shipBlaster", "shipIon", "shipMissile", "shipTractor"],
   stun: ["stun"], autofire: ["autofire"], hit: ["hit"], reload: ["reload"], empty: ["empty"], ignite: ["ignite"], extinguish: ["extinguish"],
   hurt: ["hurt", "condition", "shipHurt"], down: ["killed", "down", "shipDestroyed"]
 };
+/** The families of weapons that sound alike, and the sounds each can have: [slot, its word]. Which one a weapon is in: soundFamily() in module/sounds.mjs, or what is chosen on its sheet. */
+{
+  const gun = [["use", "fire"], ["stun", "stun"], ["autofire", "autofire"], ["hit", "hit"], ["reload", "reload"], ["empty", "empty"]], thrown = [["use", "thrown"], ["hit", "hit"]], swung = [["use", "swing"], ["hit", "hit"]];
+  SAGA.soundFamilies = { blaster: gun, slugthrower: gun, ion: gun, sonic: gun, flame: gun, launcher: gun, bow: [["use", "fire"], ["hit", "hit"], ["reload", "reload"], ["empty", "empty"]], grenade: thrown,
+    lightsaber: [["ignite", "ignite"], ["use", "swing"], ["hit", "hit"], ["extinguish", "extinguish"]], vibro: swung, shock: swung, blade: swung, blunt: swung, unarmed: swung };
+}
+/** What a weapon's ammunition says of its family, before its damage does. */
+SAGA.soundAmmo = { Clip: "slugthrower", "Powder and Shot": "slugthrower", Shell: "slugthrower", Missile: "launcher", Torpedo: "launcher", Projectile: "launcher", Grenade: "launcher", "Micro grenade": "launcher", "Rocket arm": "launcher", "Wrist Rocket": "launcher", Tank: "flame" };
 /** The skill uses that are Block and Deflect, by their keys. */
 SAGA.soundUses = { block: ["use-the-force-block", "use-the-force-primitive-block"], deflect: ["use-the-force-deflect", "use-the-force-shield-gauntlet-deflect"] };
 /** How many seconds before the end a countdown is heard ticking. */

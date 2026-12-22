@@ -7730,14 +7730,7 @@
         "table": "Big Moments"
       },
       "moment": {
-        "pistols": "Pistols",
-        "rifles": "Rifles",
-        "heavy": "Heavy weapons",
-        "ranged": "Other ranged weapons",
-        "grenades": "Grenades",
-        "melee": "Simple melee weapons",
-        "advancedMelee": "Advanced melee weapons",
-        "unarmed": "Fists and claws",
+        "shot": "Attack",
         "stun": "Stun shot",
         "autofire": "Autofire",
         "hit": "Hit",
@@ -7747,7 +7740,6 @@
         "empty": "Out of ammo",
         "ignite": "Ignite",
         "extinguish": "Switch off",
-        "lightsaber": "Swing",
         "block": "Block",
         "deflect": "Deflect",
         "power": "Force power",
@@ -7811,7 +7803,26 @@
         "explodes": "Explosion",
         "hurt": "Hurt",
         "down": "Brought down"
-      }
+      },
+      "family": {
+        "blaster": "Blasters",
+        "slugthrower": "Slugthrowers",
+        "ion": "Ion weapons",
+        "sonic": "Sonic weapons",
+        "flame": "Flamethrowers",
+        "launcher": "Launchers",
+        "bow": "Bows and thrown weapons",
+        "grenade": "Grenades",
+        "lightsaber": "Lightsabers",
+        "vibro": "Vibroweapons",
+        "shock": "Stun batons and shock weapons",
+        "blade": "Blades",
+        "blunt": "Clubs and staffs",
+        "unarmed": "Fists and claws"
+      },
+      "anyWeapon": "Any weapon",
+      "all": "All {name}",
+      "soundsLike": "Sounds like"
     },
     "Toolbar": {
       "gm": "GM Tools",
