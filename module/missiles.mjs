@@ -1,11 +1,15 @@
 /**
- * Missiles and torpedoes that hold a lock. One that was aimed and missed comes round again on its gunner's next turn; until then it is on the map: a
- * token that flies from the ship that fired it and stays on its target's tail, to be targeted and shot down like anything else (Reflex Defense 30, 10 hit
- * points, in its target's square), with a place of its own in the turn order, just before its gunner. On that turn it strikes by itself, and is gone.
+ * Missiles and torpedoes that hold a lock. One that was aimed and missed goes over its target, round in a wide loop, and waits off to one side for its
+ * gunner's next turn; until then it is on the map: a token to be targeted and shot down like anything else (Reflex Defense 30, 10 hit points, in its
+ * target's square), with a place of its own in the turn order, just before its gunner. On that turn it attacks by itself. One that misses again is gone.
  *
  *   The entry in the turn order holds the attack to come (flag "missile": what secondPass in module/gunnery.mjs asks for). The token is a "thing"
  *   (module/objects.mjs) of the same id, and knows its target (flag "missile"). Either one deleted takes the other with it: that is how a GM calls it off.
- *   The token is saved in the middle of its target, and follows it; that it trails behind is only drawn, by each client.
+ *   The token is saved in the middle of its target, and follows it; that it flies three squares off is only drawn, by each client.
+ *
+ *   A hit can be answered until its damage is rolled (module/reactions.mjs, answerHit in module/gunnery.mjs), and so long the missile holds just short of
+ *   its target: the first shot's as a picture on each client, by the "flight" of the shot on its card; a token's by the flag "closing". What the card
+ *   says then (stands) sends it in or past.
  */
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -29,17 +33,35 @@ const first = () => !!game.users.activeGM?.isSelf;
 export const countBefore = initiative => Math.round(((initiative ?? 0) + 0.01) * 100) / 100;
 /** What it has taken after one more hit, and whether that brings it down. */
 export const takes = (taken, amount) => { const now = taken + Math.max(0, amount); return { taken: now, down: now >= SAGA.missile.hp }; };
-/**
- * Where a missile on its target's tail is next: it keeps its distance, on the side it is on already, so that when the target moves off it falls in behind.
- * at: where it is; centre: its target; radius: how far it keeps off; share: how much of the way it makes up now (1: all of it).
- */
-export function tail({ at, centre, radius, share = 1 }) {
-  const dx = at.x - centre.x, dy = at.y - centre.y, len = Math.hypot(dx, dy), [ux, uy] = len ? [dx / len, dy / len] : [-1, 0];
-  const to = { x: centre.x + ux * radius, y: centre.y + uy * radius };
-  return { x: at.x + (to.x - at.x) * share, y: at.y + (to.y - at.y) * share };
+/** How far from the middle of its target it waits: three squares off, from a bigger ship's edge. All in pixels. */
+export const standoff = (size, grid) => size / 2 + grid * 2.5;
+/** Where several wait around one target: the first free place, as an angle from the way they were fired. One on each side, then further back. */
+export function place(taken) {
+  for ( let n = 0; ; n++ ) { const side = (n % 2) ? -1 : 1, angle = side * (Math.PI / 2 - Math.floor(n / 2) * 0.3); if ( !taken.some(a => Math.abs(a - angle) < 0.01) ) return angle; }
 }
-/** Several on the same tail fly side by side: how far off the middle line each is (n of count), in its own spacing. */
-export const abreast = (n, count) => n - (count - 1) / 2;
+/**
+ * The way of one that misses: straight over its target to as far behind it as it will wait beside it, then three quarters of a circle round,
+ * which ends beside the target with its nose on it.
+ * done: 0 to 1 of the way; from: where it was fired; centre: its target; off: how far off it waits; side: 1 or -1.
+ */
+export function loop({ done, from, centre, off, side }) {
+  const away = Math.hypot(centre.x - from.x, centre.y - from.y), dir = Math.atan2(centre.y - from.y, centre.x - from.x), dx = Math.cos(dir), dy = Math.sin(dir);
+  const line = away + off, at = done * (line + 1.5 * Math.PI * off);
+  if ( at <= line ) return { x: from.x + dx * at, y: from.y + dy * at, heading: dir };
+  const turn = (at - line) / off, ux = -dy * side, uy = dx * side, mx = centre.x + (dx + ux) * off, my = centre.y + (dy + uy) * off;
+  return { x: mx + off * (Math.sin(turn) * dx - Math.cos(turn) * ux), y: my + off * (Math.sin(turn) * dy - Math.cos(turn) * uy), heading: dir + side * turn };
+}
+/** How it keeps its aim: every second a small correction to one side, made quickly and then held. seed: its own; now: ms. side: -1 to 1; lean: how hard it is turning. */
+export function calibrate(seed, now) {
+  const n = Math.floor(now / 1000), t = Math.min(1, (now / 1000 - n) / 0.7), roll = k => { const v = Math.sin(k * 127.1 + seed * 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; }, a = roll(n), b = roll(n + 1);
+  return { side: a + (b - a) * t * t * (3 - 2 * t), lean: (b - a) * Math.sin(Math.PI * t) / 2 };
+}
+/** What a shot's card says of it now: "open" (a hit that may still be answered), "hit" (its damage is rolled) or "miss". */
+export function stands(flags) {
+  const r = flags?.roll, v = r?.verdict;
+  if ( flags?.vehicleShot?.negated || ((v?.kind === "attack") && ((r.natural === 1) || ((r.natural !== 20) && (r.total < v.defense)))) ) return "miss";
+  return r?.damageRoll ? "hit" : "open";
+}
 
 /* -------------------------------------------- */
 /*  The lock                                    */
@@ -62,39 +84,52 @@ export async function holdLock(pending) {
   return relay("missileLock", pending);
 }
 
+/** Where it was fired from, and which way: its place beside the target goes by that. */
+const wayOf = (firer, target) => { if ( firer?.parent !== target.parent ) return { from: null, dir: 0 }; const a = mid(firer), b = mid(target); return { from: a, dir: Math.atan2(b.y - a.y, b.x - a.x) }; };
+
 async function lock(pending) {
   const combat = game.combat, vehicle = lookup(pending.vehicle), target = targetOf(pending), firer = pending.from ? game.scenes.get(pending.from.scene)?.tokens.get(pending.from.token) : null;
   if ( !combat?.started || !vehicle ) return;
   const gunner = lookup(pending.gunner), by = combat.combatants.find(c => gunner && (c.actor === gunner)) ?? turnTaker(vehicle) ?? combat.combatant;
   const side = firer?.disposition ?? vehicle.prototypeToken.disposition;
   if ( target ) {
+    const others = target.parent.tokens.filter(t => isMissile(t) && (dataOf(t).target === target.id)).map(t => dataOf(t).place);
     const { standInActor } = await import("./objects.mjs"), actor = await standInActor();
     await target.parent.createEmbeddedDocuments("Token", [{ actorId: actor.id, actorLink: false, name: M("name"), ...spot(target), width: SIZE, height: SIZE, elevation: target.elevation, sort: 100000, hidden: target.hidden, locked: true,
       disposition: side, displayName: CONST.TOKEN_DISPLAY_MODES.HOVER, displayBars: CONST.TOKEN_DISPLAY_MODES.NONE, texture: { src: IMG }, ...(target.level ? { level: target.level } : {}),
-      flags: { [ID]: { thing: { kind: "missile", id: pending.id }, missile: { target: target.id, taken: 0, from: (firer?.parent === target.parent) ? mid(firer) : null } } } }]);
+      flags: { [ID]: { thing: { kind: "missile", id: pending.id }, missile: { target: target.id, taken: 0, place: place(others), ...wayOf(firer, target) } } } }]);
   }
   await combat.createEmbeddedDocuments("Combatant", [{ name: M("entry", { name: target?.name ?? vehicle.name }), img: CARD, initiative: countBefore(by?.initiative),
     flags: { [ID]: { aware: true, missile: { ...pending, friend: vehicle.hasPlayerOwner || (side > 0) } } } }]);
 }
 
-/** Take one off the map and out of the turn order. how: "hit", "miss", "shot" or "" for no more ado. */
-async function remove(pending, how = "") {
+const leaving = new Set();
+/** Take one off the map and out of the turn order. how: "hit", "miss", "shot" or "" for no more ado. later: a turn is just beginning. */
+async function remove(pending, how = "", later = false) {
+  if ( leaving.has(pending.id) ) return;
+  leaving.add(pending.id);
+  try { await takeOff(pending, how, later); } finally { leaving.delete(pending.id); }
+}
+async function takeOff(pending, how, later) {
   const token = tokenOf(pending), entries = game.combats.contents.flatMap(c => entriesOf(c)).filter(c => pendingOf(c).id === pending.id);
   if ( token ) await token.delete({ sagaMissile: how || "gone" });
   for ( const c of entries ) {
     // (On its own turn: the turn passes on first. What the next turn begins with is saved with the turn's number in the order, so it is let finish before
     // this entry goes and the numbers change.)
     if ( c.parent.started && (c.parent.combatant === c) && (c.parent.combatants.size > 1) ) { await c.parent.nextTurn(); await new Promise(r => setTimeout(r, 1200)); }
+    else if ( later ) await new Promise(r => setTimeout(r, 1200));
     if ( c.parent.combatants.has(c.id) ) await c.delete({ sagaMissile: true });
   }
 }
 const pendingFor = id => game.combats.contents.flatMap(c => entriesOf(c)).map(pendingOf).find(p => p.id === id) ?? { id };
 
 const striking = new Set();
-/** Its turn: it attacks again, its damage is rolled if it hits, and it is gone. */
+/** Its turn: it attacks again. A miss, and it is gone; a hit, and it closes in until the damage is rolled or the hit is turned aside. */
 async function strike(combatant) {
   const pending = pendingOf(combatant), vehicle = lookup(pending.vehicle), target = targetOf(pending);
   if ( striking.has(pending.id) ) return;
+  // (It has hit already, and nobody rolled the damage before its turn came.)
+  if ( pending.struck ) return remove(pending, "hit");
   striking.add(pending.id);
   try {
     if ( !vehicle || !target?.actor || target.actor.statuses.has("dead") ) { await Msg().create({ speaker: { alias: M("name") }, content: `<p>${esc(M("lost"))}</p>` }); return await remove(pending, "miss"); }
@@ -103,10 +138,15 @@ async function strike(combatant) {
     if ( !combatant.parent?.combatants.has(combatant.id) ) return;
     const G = await import("./gunnery.mjs"), message = await G.secondPass(vehicle, pending), f = message?.flags?.[ID], r = f?.roll;
     const hit = !!r && (r.natural !== 1) && ((r.natural === 20) || (r.total >= (r.verdict?.defense ?? Infinity)));
-    if ( hit ) await G.rollShotDamage(f.vehicleShot, f.vehicleShot.crit ? "crit" : "hit", message);
-    await remove(pending, hit ? "hit" : "miss");
+    return hit ? await close(pending, message) : await remove(pending, "miss");
   }
   finally { striking.delete(pending.id); }
+}
+
+/** A hit that may still be answered: it closes in on its target, and what becomes of it is on that card. */
+async function close(pending, message) {
+  await tokenOf(pending)?.update({ [`flags.${ID}.missile.closing`]: true });
+  for ( const c of game.combats.contents.flatMap(x => entriesOf(x)) ) if ( pendingOf(c).id === pending.id ) await c.update({ [`flags.${ID}.missile.struck`]: message.id });
 }
 
 /** What damage does to one, as a thing (module/objects.mjs). */
@@ -151,8 +191,15 @@ function warn(combat) {
 const seen = new Map(), alerts = new Map();
 let drawing = false;
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !!game.settings.get("core", "photosensitiveMode");
-// How fast it catches up with a target that moves away, in ms; how far behind it stays and how far apart several fly, in squares.
-const CATCH = 420, BEHIND = 0.4, APART = 0.28;
+// How fast it catches up with a target that moves away, in ms; how far it strays in keeping its aim, and how far short of its target it holds, in squares.
+const CATCH = 700, STRAY = 0.3, SHORT = 0.9;
+const seedOf = id => [...id].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9973, 7);
+/** Around a point it keeps to, with its nose on its target: where it is this moment. */
+function homing(id, at, centre, grid) {
+  const { side, lean } = still() ? { side: 0, lean: 0 } : calibrate(seedOf(id), Date.now()), heading = Math.atan2(centre.y - at.y, centre.x - at.x), aside = side * STRAY * grid;
+  const x = at.x - Math.sin(heading) * aside, y = at.y + Math.cos(heading) * aside;
+  return { x, y, heading: Math.atan2(centre.y - y, centre.x - x) + lean * 0.35 };
+}
 
 function tick() {
   const all = canvas?.ready ? canvas.tokens.placeables.filter(t => isMissile(t.document) && !t.destroyed && t.mesh) : [];
@@ -161,28 +208,37 @@ function tick() {
   for ( const token of all ) {
     const d = dataOf(token.document), quarry = canvas.tokens.get(d.target);
     if ( !quarry ) continue;
-    const near = count.get(quarry) ?? [];
-    near.push(token); count.set(quarry, near);
-  }
-  for ( const [quarry, list] of count ) list.forEach((token, n) => {
-    const g = canvas.grid.size, d = dataOf(token.document), centre = quarry.center, radius = Math.max(quarry.w, quarry.h) / 2 + g * BEHIND;
+    const g = canvas.grid.size, centre = quarry.center, size = Math.max(quarry.w, quarry.h), off = standoff(size, g), angle = d.place ?? Math.PI / 2;
     let s = seen.get(token.id);
-    // Fired just now: it comes from the ship that fired it. Here already when the map was opened: it is in its place.
-    if ( !s ) seen.set(token.id, s = { last: now, mid: d.from ?? centre });
-    if ( !s.mid ) s.mid = tail({ at: d.from ?? centre, centre, radius });
-    s.mid = tail({ at: s.mid, centre, radius, share: quiet ? 1 : 1 - Math.exp((s.last - now) / CATCH) });
+    if ( !s ) seen.set(token.id, s = { start: now, last: now });
+    const dir = d.dir ?? 0;
+    // Fired just now: over its target and round. (One that was here already when the map was opened is in its place.)
+    if ( (s.start !== undefined) && (!d.from || quiet || d.closing) ) { s.start = undefined; s.base = s.at; }
+    if ( s.start !== undefined ) {
+      const long = Math.hypot(centre.x - d.from.x, centre.y - d.from.y) + off * (1 + 1.5 * Math.PI), t = Math.min(1, (now - s.start) / (1200 + 85 * long / g));
+      const done = 1 - (1 - t) ** 1.6, p = loop({ done, from: d.from, centre, off, side: Math.sign(angle) });
+      s.at = p; s.done = done;
+      if ( t >= 1 ) { s.start = undefined; s.base = { x: p.x, y: p.y }; s.eased = now; }
+    }
+    if ( s.start === undefined ) {
+      const reach = d.closing ? size / 2 + g * SHORT : off, to = { x: centre.x + Math.cos(dir + angle) * reach, y: centre.y + Math.sin(dir + angle) * reach }, share = 1 - Math.exp((s.last - now) / CATCH);
+      s.base = (s.base && !quiet) ? { x: s.base.x + (to.x - s.base.x) * share, y: s.base.y + (to.y - s.base.y) * share } : to;
+      // (From the loop into its corrections without a jump.)
+      const p = homing(token.id, s.base, centre, g), k = s.eased ? Math.min(1, (now - s.eased) / 900) : 1, straight = Math.atan2(centre.y - s.base.y, centre.x - s.base.x);
+      s.at = { x: s.base.x + (p.x - s.base.x) * k, y: s.base.y + (p.y - s.base.y) * k, heading: straight + (p.heading - straight) * k };
+      s.done = 1;
+    }
     s.last = now;
-    // Its nose on its target, and never quite still.
-    const heading = Math.atan2(centre.y - s.mid.y, centre.x - s.mid.x), aside = g * (abreast(n, list.length) * APART + (quiet ? 0 : 0.012 * Math.sin(now / 620 + n * 2)));
-    const p = s.at = { x: s.mid.x - Math.sin(heading) * aside, y: s.mid.y + Math.cos(heading) * aside };
-    token.position.set(p.x - token.w / 2, p.y - token.h / 2);
-    token.mesh.position.set(p.x, p.y);
-    token.mesh.angle = Math.toDegrees(heading);
-  });
-  for ( const [quarry, list] of count ) {
+    token.position.set(s.at.x - token.w / 2, s.at.y - token.h / 2);
+    token.mesh.position.set(s.at.x, s.at.y);
+    token.mesh.angle = Math.toDegrees(s.at.heading);
+    // (The warning comes up once it has gone by.)
+    if ( s.done > 0.45 ) count.set(quarry, (count.get(quarry) ?? 0) + 1);
+  }
+  for ( const [quarry, n] of count ) {
     let a = alerts.get(quarry.id);
     if ( !a || a.destroyed ) alerts.set(quarry.id, a = drawAlert(Math.min(Math.max(quarry.w, quarry.h) * 1.15, canvas.grid.size * 6)));
-    const n = list.length, wave = quiet ? 0.6 : 0.5 + 0.5 * Math.sin(now / 420);
+    const wave = quiet ? 0.6 : 0.5 + 0.5 * Math.sin(now / 420);
     a.visible = quarry.visible;
     a.position.set(quarry.center.x, quarry.center.y);
     // (Faint throughout: the ship under it stays in sight. Now and then it flickers, as projections do.)
@@ -224,37 +280,87 @@ function draw() {
   canvas.app.ticker.add(tick);
 }
 
-/** Whether one is on the map, so that its way to its target is drawn when it is taken off. */
+/** Whether one is on the map, so that its way to its target is drawn by its token. */
 export const aloft = id => !!tokenOf({ id });
+/** Where a shot flies: from one token to another on the same map, or null where there is nothing to draw. */
+export const course = (from, target) => (!from || (from.parent !== target?.parent) || isMissile(target)) ? null : { scene: target.parent.id, target: target.id, from: mid(from) };
 
-/** One that has no lock to hold, or hits at once: it flies to its target, and explodes on it or goes by. Drawn for everybody. */
-export function fly(from, target, hit) {
-  if ( !from || (from.parent !== target?.parent) || isMissile(target) ) return;
-  const data = { scene: target.parent.id, target: target.id, from: mid(from), hit };
+/** One that misses, with no lock to hold: over its target, and gone. Drawn for everybody. */
+export function flyBy(from, target) {
+  const data = course(from, target);
+  if ( !data ) return;
   game.socket.emit(`system.${ID}`, { op: "missileFlight", data });
   flown(data);
 }
-function flown({ scene, target: id, from, hit }) {
+
+function picture() {
+  const sprite = canvas.interface.addChild(PIXI.Sprite.from(IMG));
+  sprite.anchor.set(0.5); sprite.width = sprite.height = canvas.grid.size * SIZE; sprite.eventMode = "none"; sprite.zIndex = 1000;
+  return sprite;
+}
+
+/** The last of its way: into its target, where it explodes, or over it and out of sight. */
+function flown({ scene, target: id, from, hit = false }) {
   const target = (canvas?.ready && (canvas.scene.id === scene)) ? canvas.tokens.get(id) : null;
   if ( !target?.visible ) return;
   const g = canvas.grid.size, c = target.center, away = Math.hypot(c.x - from.x, c.y - from.y) || 1, wide = Math.min(target.w, target.h);
   // It strikes the hull on the side it comes from, and a bigger ship is a bigger blaze.
-  const short = hit ? Math.min(wide * 0.22, away * 0.9) : 0, to = { x: c.x - (c.x - from.x) / away * short, y: c.y - (c.y - from.y) / away * short };
+  const long = hit ? away - Math.min(wide * 0.22, away * 0.9) : away + g * 5, to = { x: from.x + (c.x - from.x) / away * long, y: from.y + (c.y - from.y) / away * long };
   const boom = () => { burst({ ...to, radius: Math.min(Math.max(wide * 0.5, g * 0.7), g * 2.5), back: Math.atan2(from.y - c.y, from.x - c.x), calm: still() }); hear("explosion"); };
   if ( still() ) return hit ? boom() : null;
-  const len = Math.max(1, away - short), far = hit ? 1 : 1 + g * 3 / len, ms = 700;
-  const sprite = canvas.interface.addChild(PIXI.Sprite.from(IMG)), start = performance.now(), step = () => {
+  const ms = 260 + Math.min(1100, 85 * long / g), sprite = picture(), start = performance.now(), step = () => {
     if ( sprite.destroyed ) return canvas.app?.ticker.remove(step);
-    const t = Math.min(1, (performance.now() - start) / ms), k = t * t * far;
+    const t = Math.min(1, (performance.now() - start) / ms), k = t ** 1.5;
     sprite.position.set(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k);
-    if ( !hit ) sprite.alpha = Math.min(1, (1 - t) * 3);
+    if ( !hit ) sprite.alpha = Math.min(1, (1 - t) * 4);
     if ( t < 1 ) return;
     canvas.app.ticker.remove(step); sprite.destroy();
     if ( hit ) boom();
   };
-  sprite.anchor.set(0.5); sprite.width = sprite.height = canvas.grid.size * SIZE; sprite.eventMode = "none"; sprite.zIndex = 1000;
-  sprite.rotation = Math.atan2(to.y - from.y, to.x - from.x);
+  sprite.position.set(from.x, from.y); sprite.rotation = Math.atan2(to.y - from.y, to.x - from.x);
   canvas.app.ticker.add(step);
+}
+
+/** Shots that have hit and may still be answered: each holds just short of its target. By the id of the flight. */
+const inbound = new Map();
+function approach(flight) {
+  const target = (canvas?.ready && (canvas.scene.id === flight.scene)) ? canvas.tokens.get(flight.target) : null;
+  if ( !target?.visible || still() || inbound.has(flight.id) ) return;
+  const sprite = picture(), start = performance.now(), { from } = flight, one = { sprite, flight, at: from }, step = () => {
+    if ( sprite.destroyed || target.destroyed ) { canvas.app?.ticker.remove(step); if ( !sprite.destroyed ) sprite.destroy(); inbound.delete(flight.id); return; }
+    const g = canvas.grid.size, c = target.center, away = Math.hypot(c.x - from.x, c.y - from.y) || 1, short = Math.min(Math.max(target.w, target.h) / 2 + g * SHORT, away * 0.6), way = away - short;
+    const t = Math.min(1, (performance.now() - start) / (350 + 110 * way / g)), k = 1 - (1 - t) ** 2, base = { x: from.x + (c.x - from.x) / away * way * k, y: from.y + (c.y - from.y) / away * way * k };
+    const p = homing(flight.id, base, c, g * t * 0.6);
+    one.at = { x: p.x, y: p.y };
+    sprite.position.set(p.x, p.y); sprite.rotation = p.heading;
+  };
+  one.stop = () => { canvas.app?.ticker.remove(step); if ( !sprite.destroyed ) sprite.destroy(); inbound.delete(flight.id); };
+  inbound.set(flight.id, one);
+  step(); canvas.app.ticker.add(step);
+}
+/** It is settled: in, or past. */
+function release(flight, hit) {
+  const one = inbound.get(flight.id), from = one?.at ?? flight.from;
+  one?.stop();
+  flown({ ...flight, from, hit });
+}
+
+/** A shot's card is made or changes: what its missile does. */
+function onShot(message, changed = null) {
+  const f = message.flags?.[ID], flight = f?.vehicleShot?.flight, now = f?.vehicleShot ? stands(f) : "", c = changed?.flags?.[ID];
+  if ( !now || (changed && !c) ) return;
+  // A first shot, and one with no token: a picture on every screen.
+  if ( flight && !flight.up ) {
+    if ( now === "open" ) { if ( c?.vehicleShot?.flight ) approach(flight); }
+    else if ( inbound.has(flight.id) || !changed || c.roll?.damageRoll ) release(flight, now === "hit");
+  }
+  if ( !first() ) return;
+  // One with a token: it is taken off, and that draws it.
+  const p = game.combats.contents.flatMap(x => entriesOf(x)).map(pendingOf).find(x => flight ? (x.id === flight.id) : ((x.struck ?? x.message) === message.id));
+  if ( !p ) return;
+  if ( p.struck ) return (now === "open") ? null : remove(p, now);
+  // The shot that missed hits after all (a Force Point, a reroll): it never came round. Its card gets the damage it had no place for.
+  if ( !flight && (now !== "miss") && !striking.has(p.id) ) return close(p, message).then(() => message.update({ [`flags.${ID}.vehicleShot.kinds`]: ["hit"] }));
 }
 
 /* -------------------------------------------- */
@@ -268,10 +374,14 @@ export function registerMissiles() {
     for ( const t of canvas.tokens.placeables ) if ( isMissile(t.document) ) seen.set(t.id, { last: performance.now() });
     draw();
   });
-  Hooks.on("canvasTearDown", () => canvas.app?.ticker.remove(tick));
+  Hooks.on("canvasTearDown", () => { canvas.app?.ticker.remove(tick); for ( const one of [...inbound.values()] ) one.stop(); });
   Hooks.on("drawToken", draw);
   Hooks.on("updateCombat", (combat, changed, options) => {
     if ( !(("turn" in changed) || ("round" in changed)) || (options?.direction === -1) || !combat.started ) return;
+    // A hit nobody answered or rolled the damage of in its turn: in it goes.
+    for ( const one of [...inbound.values()] ) release(one.flight, true);
+    const was = combat.combatants.get(combat.previous?.combatantId)?.flags?.[ID]?.missile;
+    if ( first() && was?.struck ) remove(was, "hit", true);
     if ( combat.combatant?.flags?.[ID]?.missile ) return first() ? strike(combat.combatant) : null;
     return warn(combat);
   });
@@ -300,11 +410,7 @@ export function registerMissiles() {
     if ( !first() || !(changed.system?.hp) || (actor.system.hp?.value > 0) ) return;
     for ( const p of game.combats.contents.flatMap(c => entriesOf(c)).map(pendingOf) ) if ( !striking.has(p.id) && (targetOf(p)?.actor === actor) ) remove(p);
   });
-  // The shot that missed hits after all (a Force Point, a reroll): it never came round.
-  Hooks.on("updateChatMessage", (message, changed) => {
-    const r = message.flags?.[ID]?.roll;
-    if ( !first() || !changed.flags?.[ID]?.roll || !r?.verdict || (r.natural === 1) || !((r.natural === 20) || (r.total >= r.verdict.defense)) ) return;
-    const p = game.combats.contents.flatMap(c => entriesOf(c)).map(pendingOf).find(x => x.message === message.id);
-    if ( p ) remove(p, "hit");
-  });
+  Hooks.on("createChatMessage", message => onShot(message));
+  Hooks.on("updateChatMessage", onShot);
+  Hooks.on("deleteChatMessage", message => inbound.get(message.flags?.[ID]?.vehicleShot?.flight?.id)?.stop());
 }

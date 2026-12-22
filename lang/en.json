@@ -7833,7 +7833,7 @@
       "name": "Missile",
       "entry": "Missile after {name}",
       "warning": "Missile lock!",
-      "coming": "A missile from {from} is on your tail. It strikes again on its gunner's next turn.",
+      "coming": "A missile from {from} is circling and still locked on you. It strikes again on its gunner's next turn.",
       "shootIt": "Target it on the map to shoot it down: Reflex Defense {defense}, {hp} hit points.",
       "down": "The missile after {name} is shot down.",
       "hurt": "The missile after {name} takes {amount} damage and flies on ({left} hit points left).",

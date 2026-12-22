@@ -1691,13 +1691,17 @@ can be grown have a `growDc`, and need equipment with `growsCrystals` on the cha
 
 ## Missiles in flight
 
-module/missiles.mjs. A locked missile or torpedo that misses in a started fight becomes a token on its target's tail and an entry in the turn order; the rule:
-second attack on the gunner's next turn at -5, then it destroys itself; until then Reflex Defense 30, 10 hit points, in its target's square
-(`SAGA.missile`). Out of a fight the shot's "Second pass" button does it. Readying to shoot one before its first attack is left to the table.
+module/missiles.mjs. A locked missile or torpedo that misses in a started fight becomes a token and an entry in the turn order; the rule: second attack on
+the gunner's next turn at -5, then it destroys itself; until then Reflex Defense 30, 10 hit points, in its target's square (`SAGA.missile`). Out of a
+fight the shot's "Second pass" button does it. Readying to shoot one before its first attack is left to the table.
 
-- The entry (flag `missile`) holds the attack to come and strikes by itself on its turn, on the GM's client; the token is a THING of kind "missile"
-  with `hurt` instead of hit points. Deleting either calls it off. The token is saved in the middle of its target; that it trails behind its target
-  (`tail`: it keeps its distance on the side it is on, so a target that moves off has it fall in behind) is only drawn, per client. The warning over the target is a see-through hologram (`drawAlert`).
+- The entry (flag `missile`) holds the attack to come and attacks by itself on its turn, on the GM's client; the token is a THING of kind "missile"
+  with `hurt` instead of hit points. Deleting either calls it off. The token is saved in the middle of its target; where it flies is only drawn, per
+  client: over the target and round (`loop`), then three squares off at a right angle to the shot (`standoff`, `place`), correcting its aim every second
+  (`calibrate`: from the clock, so it is the same on every screen). The warning over the target is a see-through hologram (`drawAlert`).
+- A hit waits for its answers: the missile holds just short of its target until the card says what became of it (`stands`: damage rolled, or negated).
+  A first shot's is a picture on each client (`approach`, by `vehicleShot.flight` on the card); a token's has `closing`, and its entry `struck`, the card's id.
+  So the second attack does not roll its own damage: the turn stays with the missile until someone does. A turn that passes on sends it in.
 - Stand-in tokens (flag `thing`) are left out wherever tokens are counted as creatures: cover, flanking, threat, auras. Do so in new code too.
 - Removing an entry from the order: updates to any Combatant carry the turn's number as it was when they were sent, so an entry deleted while the next
   turn is still beginning makes the order skip one. `remove` waits for that.

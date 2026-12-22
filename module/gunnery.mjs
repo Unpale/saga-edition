@@ -21,7 +21,7 @@ import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { paintLine, paintBlock } from "./paint.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
-import { holdLock, isMissile, quarryOf, fly, aloft } from "./missiles.mjs";
+import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
 import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName } from "./vehicle.mjs";
 
 const ID = "saga-edition";
@@ -311,13 +311,17 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
     lines.push(V(shaken ? "fire.shaken" : "fire.comesRound", { penalty: under(vehicle, "missileSteady") ? 0 : rule.lockedAgain, name: single?.name ?? "" }));
     const from = craftToken(vehicle), pending = { id: foundry.utils.randomID(8), vehicle: vehicle.uuid, weapon: weapon.id, bonus: total - natural, band: how.band, gunner: g.actor?.uuid ?? "", message: message.id, from: from ? at(from) : null, targets: single ? [at(single)] : [] };
     // In a fight it is on the map and in the turn order until then; out of one, its second attack is a button.
-    if ( shaken ) fly(from, single, false);
+    if ( shaken ) flyBy(from, single);
     else if ( !(await holdLock(pending)) ) {
+      flyBy(from, single);
       await vehicle.setFlag(ID, "missiles", [...(vehicle.flags?.[ID]?.missiles ?? []), pending]);
       await Msg().create({ speaker: speakerOf(vehicle), content: `<div class="saga-card-buttons"><button type="button" data-saga-vehicle-missile="${pending.id}">${escape(V("fire.secondPass"))}</button></div>`, flags: { [ID]: { vehicleMissile: vehicle.uuid } } });
     }
   }
-  else if ( w.guided && single && !(again && aloft(again.id)) ) fly(craftToken(vehicle), single, !!v.hit);
+  const up = !!again && aloft(again.id), way = (w.guided && single && !up) ? course(craftToken(vehicle), single) : null;
+  if ( way && (v.hit === false) && (!locked || again) ) flyBy(craftToken(vehicle), single);
+  // A hit: it holds just short of its target until the damage is rolled, for whoever may still answer it (module/missiles.mjs).
+  const flight = ((v.hit === false) || !(up || way)) ? null : { id: again?.id ?? foundry.utils.randomID(8), up, ...way };
   if ( again && !v.hit ) lines.push(V("fire.selfDestructs"));
   if ( wv.counted ) lines.push(V("fire.left", { left: weapon.system.ammoLeft, what: w.ammoType || weapon.name }));
   // "I Have You Now": a hit that also beats Fortitude Defense pushes the target down the condition track once it hurts it.
@@ -339,7 +343,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   await message.update({
     [`flags.${ID}.roll.card.outcome`]: [...(was.outcome ?? []), ...lines], [`flags.${ID}.roll.card.crit`]: single ? v.crit : !!was.crit,
     [`flags.${ID}.roll.area`]: shares.length ? shares : null,
-    [`flags.${ID}.vehicleShot`]: { vehicle: vehicle.uuid, weapon: weapon.id, gunner: g.actor?.uuid ?? "", extra, guns: how.guns, every: everyFor(single), crit: v.crit, critTimes: critTimes(g, weapon, single), shares, kinds, tractor: !!w.tractor,
+    [`flags.${ID}.vehicleShot`]: { vehicle: vehicle.uuid, weapon: weapon.id, gunner: g.actor?.uuid ?? "", extra, guns: how.guns, every: everyFor(single), crit: v.crit, critTimes: critTimes(g, weapon, single), shares, kinds, tractor: !!w.tractor, flight,
       dice: shot.dice, bonus: shot.damage + (((trade > 0) && (focus === single?.actor.uuid)) ? trade * 2 : 0), notes: shot.notes, bigger: !!under(vehicle, "biggerDice"), heavy: g.has("heavyHitter"),
       extraStep: g.has("systemHit") ? 1 : 0, ignoresShield: !!strike?.ignoresShield, ignoreDR: isVehicle(single?.actor) && !!under(vehicle, "ignoresReduction"), strike: strike?.tiers?.length ? { name: strike.name, tiers: strike.tiers } : null, push,
       targets: (single ? [single] : struck).map(at) }

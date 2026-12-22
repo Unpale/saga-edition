@@ -297,4 +297,4 @@ has about half the window; in a smaller one the whole sheet scrolls and only the
 ## On the map
 
 Things drawn over tokens look like projections: thin glowing lines, see-through, scanlines and corner brackets, a slow pulse; the token under them stays in
-sight. Pictures of objects are shaded and realistic, never cartoon icons with outlines. Between turns things hold their place; they move when something in the game moves. Movement stops for people who ask for less of it.
+sight. Pictures of objects are shaded and realistic, never cartoon icons with outlines. Between turns things hold their place; they move when something in the game moves. (What is in flight, such as a missile, drifts a little and corrects itself.) Movement stops for people who ask for less of it.
