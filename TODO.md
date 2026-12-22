@@ -6,6 +6,12 @@ Things decided on but not built yet.
 
 Put here at the owner's word, to be explained later: missiles; skill challenges.
 
+## Rule sets to add
+
+- **Chases.** On foot or in speeders: obstacles, and the gap between the two sides kept in view.
+- **Organizations.** The party's standing with factions, and what it earns them.
+- **Gambling.** A quick game at the table by the Gamble rules.
+
 ## Walls
 
 - **Breakable walls.** Only a wall the GM says what it is can break: one of the rules' barriers (bars, permacrete, hull, wooden,
