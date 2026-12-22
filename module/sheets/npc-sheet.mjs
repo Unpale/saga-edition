@@ -18,7 +18,7 @@ const part = name => `systems/saga-edition/templates/npc/${name}.hbs`;
 export class SagaNpcSheet extends SagaActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["npc"],
-    position: { width: 660, height: 760 },
+    position: { width: 760, height: 980 },
     actions: { openBuild: SagaNpcSheet.#openBuild, openLeader: SagaNpcSheet.#openLeader }
   };
 

@@ -138,7 +138,7 @@ function displayOf(item, fields, gear) {
 export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["saga", "sheet", "item", "themed", "theme-dark"],
-    position: { width: 640, height: 640 },
+    position: { width: 720, height: 860 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: { addRow: SagaItemSheet.#addRow, deleteRow: SagaItemSheet.#deleteRow, openWorkshop: SagaItemSheet.#openWorkshop, useHazard: SagaItemSheet.#useHazard, showPane: SagaItemSheet.#showPane, toggleEdit: SagaItemSheet.#toggleEdit, reloadWeapon: SagaItemSheet.#reloadWeapon, setMode: SagaItemSheet.#setMode, addHistory: SagaItemSheet.#addHistory, deleteHistory: SagaItemSheet.#deleteHistory }

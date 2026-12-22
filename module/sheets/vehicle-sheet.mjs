@@ -17,7 +17,7 @@ const V = key => game.i18n.localize(`SAGA.Vehicle.${key}`);
 export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
     classes: ["saga", "sheet", "actor", "vehicle", "themed", "theme-dark"],
-    position: { width: 860, height: 820 },
+    position: { width: 980, height: 1000 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {

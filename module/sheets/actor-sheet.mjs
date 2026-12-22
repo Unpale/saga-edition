@@ -54,7 +54,7 @@ const PAID_ON_USE = new Set(["talent", "feat", "class", "species"]);
 export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
     classes: ["saga", "sheet", "actor", "themed", "theme-dark"],
-    position: { width: 880, height: 860 },
+    position: { width: 1000, height: 1100 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
