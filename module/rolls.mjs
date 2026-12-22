@@ -2047,7 +2047,10 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
     // The creatures the attack was made against are the ones the damage is for, whoever is targeted now.
     const aimed = into.flags[ID]?.roll?.verdict?.target ? canvas.tokens?.placeables.find(t => t.actor?.uuid === into.flags[ID].roll.verdict.target) : null;
     if ( aimed && !shares.length ) damage.targets = [{ scene: aimed.document.parent.id, token: aimed.id }];
-    return into.update({ rolls: [...into.rolls.map(x => x.toJSON()), roll.toJSON()], [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage });
+    // (Breakable walls in the area take it too: once for the card, whatever is rolled again.)
+    const areaIn = into.flags[ID]?.roll?.areaIn;
+    if ( areaIn && !into.flags[ID]?.wallsHit && canvas?.scene ) { const { damageArea } = await import("./walls.mjs"); await damageArea(canvas.scene, areaIn, dealt, { ignoreDR: !!w.ignoreDR }); }
+    return into.update({ rolls: [...into.rolls.map(x => x.toJSON()), roll.toJSON()], [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage, ...(areaIn ? { [`flags.${ID}.wallsHit`]: true } : {}) });
   }
   return roll.toMessage({
     speaker: speakerFor(actor),

@@ -2977,6 +2977,18 @@
       "endsTime": "For {time}.",
       "endsRemoved": "Until it is removed."
     },
+    "Wall": {
+      "title": "Walls",
+      "hp": "Hit points per square",
+      "hpHint": "0: it cannot be broken. Area damage hurts each square-long stretch it reaches by itself; a stretch at 0 opens, and the rest of the wall stands.",
+      "dr": "Damage reduction",
+      "isBroken": "This stretch is broken: it blocks nothing until mended.",
+      "left": "Hit points left, stretch by stretch: {list} (of {hp}).",
+      "mend": "Mend it",
+      "breaks": "A wall breaks: {dealt} damage to {n} stretch(es), and those at 0 are open now.",
+      "holds": "A wall holds: {dealt} damage to {n} stretch(es); the worst has {left} hit points left.",
+      "unhurt": "A wall takes no damage: its damage reduction stops it."
+    },
     "Attitude": {
       "label": "How it stands toward everyone (the GM's; players never see it)",
       "everyone": "everyone",

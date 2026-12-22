@@ -6,6 +6,12 @@ Things decided on but not built yet.
 
 Put here at the owner's word, to be explained later: missiles; hacking; doors; explosives; skill challenges; storage.
 
+## Walls
+
+- **Breakable walls.** Only a wall the GM gives hit points (per square) can break; area damage (area attacks, explosives and mines
+  placed on the map) hurts each square-long stretch it reaches, and a stretch at 0 opens while the rest stands. Mended from the wall's
+  settings. Not done: hitting one wall with a single attack (walls cannot be targeted), Breaching Explosive, and a Force power's area.
+
 ## Workstation: what is still open
 
 - **Stock systems of craft.** 1,545 of 1,796 have the emplacement points and cost of the listed system they

@@ -229,6 +229,8 @@ export async function hazardAttack(source, { tokens = null, again = false, sette
   const attack = attacks ? await new foundry.dice.Roll(`1d20 + ${h.attack}`).evaluate() : null;
   const damage = h.damage && foundry.dice.Roll.validate(h.damage) ? await new foundry.dice.Roll(h.damage).evaluate() : null;
   const roll = attack ? { natural: attack.dice[0].results[0].result, total: attack.total } : null;
+  // (Breakable walls in the area it fills take its damage.)
+  if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR }); }
   const rows = aimed.map(t => { const { entry, ...j } = judgeHazard(h, targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), roll, damage?.total ?? 0); return { scene: t.parent.id, token: t.id, name: t.name, ...j, by: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);
