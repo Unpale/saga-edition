@@ -972,6 +972,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   async _onDropItem(event, item) {
     // Out of the workstation's loot: it is taken, not copied.
     if ( item.parent?.type === "workstation" ) return (await import("../workstation.mjs")).takeLoot(item, this.actor);
+    // Out of a vehicle's cargo, the same.
+    if ( (item.parent?.type === "vehicle") && (item.type !== "vehicleSystem") ) return (await import("../cargo.mjs")).takeCargo(item, this.actor);
     // A droid part bought in a shop becomes the system it is once it is put on a droid.
     if ( item.getFlag?.("saga-edition", "part") && isDroid(this.actor) ) {
       const { partOf, usePart } = await import("../shop.mjs"), system = await partOf(item, "droidSystem");

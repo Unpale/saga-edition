@@ -42,6 +42,13 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       // Escape pods aboard. A space transport or a capital ship comes with enough for everyone it carries.
       escapePods: int("SAGA.Vehicle.escapePods", 0, { min: 0 }),
       cargo: text("SAGA.Vehicle.cargo"),
+      // The party may move its cargo; the containers put aboard (their capacity in kilograms); the hidden holds the party does not know of. See cargo.mjs.
+      cargoOpen: new f.BooleanField({ label: "SAGA.Cargo.open" }),
+      containers: new f.ArrayField(new f.SchemaField({
+        id: new f.StringField({ required: true, blank: false }), name: new f.StringField({ required: true, blank: true, initial: "" }),
+        capacity: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0 }), hidden: new f.BooleanField(), dc: new f.NumberField({ required: true, nullable: false, integer: true, initial: 25, min: 0 })
+      })),
+      unknownHolds: new f.SetField(new f.StringField({ required: true, blank: false })),
       consumables: text("SAGA.Vehicle.consumables"),
       carriedCraft: text("SAGA.Vehicle.carriedCraft"),
       hyperdrive: text("SAGA.Vehicle.hyperdrive"),
@@ -162,6 +169,15 @@ export class VehicleSystemData extends BaseItemData {
       driveSpeed: int("SAGA.VehicleSystem.driveSpeed", 0, { min: 0 }),
       // A hyperdrive: its class, the multiplier of travel time (0: not a hyperdrive).
       hyperdriveClass: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.VehicleSystem.hyperdriveClass" }),
+      // Cargo: tons it adds; a hidden hold, as a share of the ship's cargo (per cent) or in kilograms; these for each point of the ship's cost modifier
+      // except the share. The DC to notice that there is a section nobody can get into, and to find the way in; disguised as another system; it dumps cargo.
+      cargoAdds: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.Cargo.field.adds" }),
+      hidesShare: int("SAGA.Cargo.field.share", 0, { min: 0, max: 100 }),
+      hidesKg: int("SAGA.Cargo.field.kg", 0, { min: 0 }),
+      noticeDc: int("SAGA.Cargo.field.notice", 0, { min: 0 }),
+      findDc: int("SAGA.Cargo.field.find", 25, { min: 0 }),
+      disguised: new f.BooleanField({ label: "SAGA.Cargo.field.disguised" }),
+      jettison: new f.BooleanField({ label: "SAGA.Cargo.field.jettison" }),
       // Its payload: what it fires, how many it carries and how many are left. A capacity of 0: not counted.
       ammoType: text("SAGA.Item.AmmoType"),
       ammoCapacity: int("SAGA.Item.AmmoCapacity", 0, { min: 0 }),

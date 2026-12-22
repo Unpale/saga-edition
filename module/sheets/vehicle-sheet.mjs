@@ -1,6 +1,7 @@
 import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA } from "../config.mjs";
 import { browseCompendium } from "../browse.mjs";
+import * as Cargo from "../cargo.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -48,6 +49,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     crew: { template: part("crew"), scrollable: [""] },
     systems: { template: part("systems"), scrollable: [""] },
+    cargo: { template: part("cargo"), templates: [part("cargo-row")], scrollable: [""] },
     details: { template: part("details"), scrollable: [""] },
     notes: { template: part("notes"), scrollable: [""] }
   };
@@ -59,6 +61,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       tabs: [
         { id: "crew", icon: "fa-solid fa-users" },
         { id: "systems", icon: "fa-solid fa-gears" },
+        { id: "cargo", icon: "fa-solid fa-boxes-stacked" },
         { id: "details", icon: "fa-solid fa-clipboard-list" },
         { id: "notes", icon: "fa-solid fa-book-open" }
       ]
@@ -138,6 +141,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       cost: added.reduce((sum, item) => sum + (item.system.costBase ?? 0) * (item.system.costBySize ? bySize : 1) * Math.max(1, item.system.quantity), 0).toLocaleString() };
     context.notes = { field: system.schema.fields.notes, value: system.notes,
       enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.notes ?? "", { relativeTo: vehicle }) };
+    context.cargo = Cargo.cargoView(vehicle);
     context.kindRule = V(`kindRule.${system.kind}`);
     return context;
   }
@@ -152,6 +156,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    this.#cargoRender();
     // A station's own fields, and the station a weapon is fired from: saved field by field.
     for ( const input of this.element.querySelectorAll("[data-station-field]") ) {
       input.addEventListener("change", event => {
@@ -184,8 +189,63 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     // A ship's part bought in a shop becomes the system it is.
     const { partOf, usePart } = await import("../shop.mjs"), part = await partOf(item, "vehicleSystem");
     if ( part ) { const made = await super._onDropItem(event, part); if ( made ) await usePart(item); return made; }
+    if ( Cargo.STOWABLE.includes(item.type) ) return Cargo.stow(this.actor, item);
     if ( item.type !== "vehicleSystem" ) { ui.notifications.warn(V("onlySystems")); return null; }
     return super._onDropItem(event, item);
+  }
+
+  /** The Cargo tab answers to everyone who may move cargo, whether or not they may edit the vehicle. */
+  #cargoRender() {
+    const tab = this.element.querySelector('.tab[data-tab="cargo"]'), may = Cargo.mayUse(this.actor);
+    if ( !this.#cargoBound ) {
+      this.#cargoBound = true;
+      // Anywhere on the sheet will do. (Caught on its way in: Foundry itself takes nothing from whoever does not own the vehicle.)
+      this.element.addEventListener("dragover", event => { if ( Cargo.mayUse(this.actor) ) event.preventDefault(); });
+      this.element.addEventListener("drop", event => this.#cargoDrop(event), { capture: true });
+    }
+    for ( const button of tab.querySelectorAll("button") ) button.disabled = false;
+    for ( const el of tab.querySelectorAll("[data-cargo-act]") ) el.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); this.#cargoAct(el); });
+    for ( const row of tab.querySelectorAll("[data-cargo-item]") ) row.addEventListener("dragstart", event => {
+      event.stopPropagation();
+      const item = this.actor.items.get(row.dataset.cargoItem);
+      if ( may && item ) event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+    });
+    for ( const spot of tab.querySelectorAll("[data-hold], [data-box]") ) {
+      spot.addEventListener("dragover", event => { if ( !may ) return; for ( const el of tab.querySelectorAll(".drop-here") ) el.classList.remove("drop-here"); (event.target.closest("[data-box]") ?? event.target.closest("[data-hold]"))?.classList.add("drop-here"); });
+      spot.addEventListener("dragleave", () => spot.classList.remove("drop-here"));
+    }
+  }
+  #cargoBound = false;
+
+  #cargoDrop(event) {
+    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event), inTab = event.target.closest?.('.tab[data-tab="cargo"]');
+    if ( (data?.type !== "Item") || !Cargo.mayUse(this.actor) ) return;
+    const known = fromUuidSync(data.uuid), ours = known?.parent === this.actor;
+    // A part bought in a shop, let go anywhere but over the cargo, is fitted by whoever may.
+    if ( !Cargo.STOWABLE.includes(known?.type) || (!inTab && (ours || (this.isEditable && known.flags?.["saga-edition"]?.part))) ) return;
+    event.preventDefault(); event.stopPropagation();
+    const box = event.target.closest?.("[data-box]"), hold = event.target.closest?.("[data-hold]")?.dataset.hold ?? "";
+    fromUuid(data.uuid).then(async item => { if ( item && (await Cargo.stow(this.actor, item, hold, box?.dataset.box ?? "")) && !inTab ) ui.notifications.info(game.i18n.format("SAGA.Cargo.aboard", { item: item.name, ship: this.actor.name })); });
+  }
+
+  async #cargoAct(el) {
+    const ship = this.actor, hold = el.closest("[data-hold]")?.dataset.hold ?? "", item = ship.items.get(el.closest("[data-cargo-item]")?.dataset.cargoItem);
+    switch ( el.dataset.cargoAct ) {
+      case "open": return Cargo.toggleOpen(ship);
+      case "search": return Cargo.searchShip(ship);
+      case "goods": return Cargo.addGoods(ship);
+      case "container": return Cargo.editContainer(ship, el.closest("[data-hold]") ? hold : "");
+      case "uncontainer": return Cargo.removeContainer(ship, hold);
+      case "known": return Cargo.toggleKnown(ship, hold);
+      case "jettison": return Cargo.jettison(ship, hold);
+      case "show": return item?.sheet.render(true);
+      case "delete": return item?.deleteDialog();
+      case "take": {
+        const { sitter } = await import("../consoles.mjs"), who = (canvas.ready ? sitter(canvas.scene)?.actor : null) ?? game.user.character;
+        if ( !who || isVehicle(who) ) return ui.notifications.warn("SAGA.Cargo.pickTaker", { localize: true });
+        return Cargo.takeCargo(item, who);
+      }
+    }
   }
 
   #item(target) {

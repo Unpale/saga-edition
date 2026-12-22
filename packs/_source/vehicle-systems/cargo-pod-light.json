@@ -63,7 +63,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>External cargo space: adds the ship's cost modifier x 1 tons of cargo capacity. Each pod lowers the ship's Dexterity by 2; several can be fitted, but none that would take Dexterity below 1. Pod cargo space cannot be converted into emplacement points. For five times the cost it can be made detachable and serve as an escape pod. Gargantuan or larger ships only.</p>"
+    "description": "<p>External cargo space: adds the ship's cost modifier x 1 tons of cargo capacity. Each pod lowers the ship's Dexterity by 2; several can be fitted, but none that would take Dexterity below 1. Pod cargo space cannot be converted into emplacement points. For five times the cost it can be made detachable and serve as an escape pod. Gargantuan or larger ships only.</p>",
+    "cargoAdds": 1
   },
   "effects": [],
   "folder": null,

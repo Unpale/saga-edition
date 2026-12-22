@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Hidden cargo hold: DC 15 on a routine inspection to notice an unreachable section (DC 20 if disguised as another system); DC 25 on a detailed inspection to find the access",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Converts 50% of the ship's cargo capacity into a hold reached through a false wall or hidden hatch. A routine inspection (1 minute x the ship's cost modifier) notices an unreachable section with a DC 15 Perception check; finding the way in takes a detailed inspection (1 hour x cost modifier) and DC 25. For 1 more emplacement point the hold is disguised as another system, raising the routine DC to 20.</p>"
+    "description": "<p>Converts 50% of the ship's cargo capacity into a hold reached through a false wall or hidden hatch. A routine inspection (1 minute x the ship's cost modifier) notices an unreachable section with a DC 15 Perception check; finding the way in takes a detailed inspection (1 hour x cost modifier) and DC 25. For 1 more emplacement point the hold is disguised as another system, raising the routine DC to 20.</p>",
+    "hidesShare": 50,
+    "noticeDc": 15,
+    "findDc": 25
   },
   "effects": [],
   "folder": null,

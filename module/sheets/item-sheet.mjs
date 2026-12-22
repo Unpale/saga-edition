@@ -27,7 +27,7 @@ const SECTIONS = {
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "reloadAction", "generator", "onGenerator"],
   protection: ["reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
   handling: ["carry", "concealed", "hands", "light", "oneHandPenalty", "lightsaber", "selfBuilt", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "attackFixed", "attackDefense", "tags"],
-  holds: ["isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
+  holds: ["cargoAdds", "hidesShare", "hidesKg", "noticeDc", "findDc", "disguised", "jettison", "isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
   slots: ["upgradeSlots", "stripped", "enlarged"],
   near: ["aura"],
   making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once"],
@@ -427,6 +427,8 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       else for ( const name of ["quantity", "cost", "costBase", "costBySize", "emplacementPoints", "stock", "availability"] ) hidden.add(name);
       if ( system.category !== "hyperdrive" ) hidden.add("hyperdriveClass");
       if ( system.category !== "engine" ) hidden.add("driveSpeed");
+      if ( system.category !== "other" ) for ( const name of ["cargoAdds", "hidesShare", "hidesKg", "jettison"] ) hidden.add(name);
+      if ( !system.hidesShare && !system.hidesKg ) for ( const name of ["noticeDc", "findDc", "disguised"] ) hidden.add(name);
       if ( system.category !== "shield" ) hidden.add("shieldRating");
       if ( system.category !== "armor" ) hidden.add("armorBonus");
       if ( (system.category === "weapon") && !system.autofire ) hidden.add("autofireOnly");

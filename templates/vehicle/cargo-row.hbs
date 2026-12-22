@@ -1,0 +1,13 @@
+<li class="item-row" data-cargo-item="{{id}}"{{#if box}} data-box="{{id}}"{{/if}} draggable="{{ifThen may 'true' 'false'}}">
+  <div class="item-line">
+    <img src="{{img}}" alt="">
+    <a class="item-name" data-cargo-act="show">{{name}}{{#if count}} ×{{count}}{{/if}}</a>
+    {{#if room}}<span class="tags">{{room}}</span>{{/if}}
+    <span class="tags">{{mass}}</span>
+    <span class="controls">
+      {{#if may}}<button type="button" class="icon" data-cargo-act="take" data-tooltip="{{localize 'SAGA.Cargo.take'}}"><i class="fa-solid fa-hand" inert></i></button>{{/if}}
+      {{#if gm}}<button type="button" class="icon" data-cargo-act="delete" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+    </span>
+  </div>
+  {{#if inside.length}}<ol class="item-list vehicle-systems inside">{{#each inside}}{{> "systems/saga-edition/templates/vehicle/cargo-row.hbs" may=../may gm=../gm}}{{/each}}</ol>{{/if}}
+</li>

@@ -51,19 +51,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Smuggler's compartments: DC 30 on a detailed inspection to find them; obvious if they exceed 5% of original cargo capacity",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Concealed cargo space found only by a detailed inspection and a DC 30 Perception check. Each section holds 200 kg x the ship's cost modifier, and sections can be combined. If more than 5% of the ship's original cargo capacity is converted, the missing space is obvious to any inspector.</p>"
+    "description": "<p>Concealed cargo space found only by a detailed inspection and a DC 30 Perception check. Each section holds 200 kg x the ship's cost modifier, and sections can be combined. If more than 5% of the ship's original cargo capacity is converted, the missing space is obvious to any inspector.</p>",
+    "hidesKg": 200,
+    "findDc": 30
   },
   "effects": [],
   "folder": null,

@@ -1,0 +1,28 @@
+<section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="cargo">
+  <div class="suite-bar">
+    {{#if cargo.gm}}<button type="button" class="spend switch{{#if cargo.open}} is-on{{/if}}" data-cargo-act="open" aria-pressed="{{cargo.open}}">{{localize "SAGA.Cargo.open"}}</button>{{/if}}
+    <span class="head-actions">
+      <button type="button" class="add" data-cargo-act="search"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize (ifThen cargo.gm "SAGA.Cargo.inspect" "SAGA.Cargo.search")}}</button>
+      {{#if cargo.may}}<button type="button" class="add" data-cargo-act="goods"><i class="fa-solid fa-boxes-stacked" inert></i> {{localize "SAGA.Cargo.goods"}}</button>{{/if}}
+      {{#if editable}}<button type="button" class="add" data-cargo-act="container"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Cargo.container"}}</button>{{/if}}
+    </span>
+  </div>
+  {{#each cargo.holds}}
+  <div class="cargo-hold{{#if hidden}} is-hidden{{/if}}" data-hold="{{id}}">
+    <div class="block-head">
+      <h3>{{#if hidden}}<i class="fa-solid fa-eye-slash" inert></i> {{/if}}{{name}}</h3>
+      {{#if dcs}}<span class="hint">{{dcs}}</span>{{/if}}
+      <span class="load{{#if full}} overdue{{/if}}">{{load}}</span>
+      {{#if @root.cargo.gm}}{{#if hidden}}<button type="button" class="spend switch{{#if known}} is-on{{/if}}" data-cargo-act="known" aria-pressed="{{known}}">{{localize "SAGA.Cargo.known"}}</button>{{/if}}{{/if}}
+      {{#if @root.cargo.jettison}}{{#unless adrift}}{{#if rows.length}}<button type="button" class="add" data-cargo-act="jettison"><i class="fa-solid fa-wind" inert></i> {{localize "SAGA.Cargo.jettison"}}</button>{{/if}}{{/unless}}{{/if}}
+      {{#if own}}{{#if @root.editable}}<button type="button" class="add" data-cargo-act="container" data-tooltip="{{localize 'SAGA.Cargo.edit'}}"><i class="fa-solid fa-pen" inert></i></button><button type="button" class="add" data-cargo-act="uncontainer" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}{{/if}}
+    </div>
+    {{#if capacity}}<div class="cargo-bar{{#if full}} overdue{{/if}}"><span style="width: {{part}}%"></span></div>{{/if}}
+    {{#if rows.length}}
+    <ol class="item-list vehicle-systems">
+      {{#each rows}}{{> "systems/saga-edition/templates/vehicle/cargo-row.hbs" may=@root.cargo.may gm=@root.cargo.gm}}{{/each}}
+    </ol>
+    {{else}}<p class="empty">{{localize "SAGA.Cargo.empty"}}</p>{{/if}}
+  </div>
+  {{/each}}
+</section>
