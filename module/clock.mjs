@@ -133,12 +133,15 @@ export function leftText(seconds) {
 }
 
 /** Start one: what it is for, how long, and whether the players see it. GM only. */
-export async function addCountdown({ label, seconds, shown = true, bomb = "" } = {}) {
+export async function addCountdown({ label, seconds, shown = true, bomb = "", quiet = false, id = foundry.utils.randomID() } = {}) {
   if ( !game.user.isGM || !(seconds > 0) ) return;
   const list = countdowns();
-  list.push({ id: foundry.utils.randomID(), label: String(label || C("countdown")), end: game.time.worldTime + seconds, shown: !!shown, ...(bomb ? { bomb } : {}) });
+  list.push({ id, label: String(label || C("countdown")), end: game.time.worldTime + seconds, shown: !!shown, ...(bomb ? { bomb } : {}), ...(quiet ? { quiet } : {}) });
   return game.settings.set(ID, "countdowns", list);
 }
+
+/** End one before its time. GM only. */
+export const endCountdown = id => countdowns().some(c => c.id === id) ? game.settings.set(ID, "countdowns", countdowns().filter(c => c.id !== id)) : null;
 
 async function askCountdown() {
   const units = [["round", 6], ["minute", 60], ["hour", 3600], ["day", DAY]];
@@ -160,7 +163,8 @@ async function countdownsDue() {
   if ( !due.length ) return;
   await game.settings.set(ID, "countdowns", list.filter(c => c.end > now));
   const ChatMessage = foundry.documents.ChatMessage.implementation;
-  for ( const c of due ) await ChatMessage.create({ ...(c.shown ? {} : { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) }),
+  // (Quiet: whoever started it says what comes of it.)
+  for ( const c of due.filter(c => !c.quiet) ) await ChatMessage.create({ ...(c.shown ? {} : { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) }),
     content: `<div class="saga-effect-card"><p><i class="fa-solid fa-hourglass-end" inert></i> <strong>${escape(C("over", { label: c.label }))}</strong></p>`
       + (c.bomb ? `<button type="button" data-saga-bomb="${escape(c.bomb)}"><i class="fa-solid fa-burst" inert></i> ${escape(game.i18n.format("SAGA.Bomb.setOff", { damage: c.bomb }))}</button>` : "") + `</div>` });
 }

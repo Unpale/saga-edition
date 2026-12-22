@@ -52,6 +52,10 @@ export function giftsFor(acts, actor, skill) {
 
 /* -------------------------------------------- */
 
+/** Put one in the chat. @param {Actor[]} who  those who may take part */
+export const createChallenge = ({ name, cl, need, catastrophe = false, recovery = false }, who) => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: C("title") }, content: "<div class=\"saga-challenge\"></div>",
+  flags: { [ID]: { challenge: { name: name || C("title"), cl, need, catastrophe, recovery, acts: [], actors: who.map(a => ({ uuid: a.uuid, name: a.name })) } } } });
+
 /** The GM starts one. */
 export async function startChallenge() {
   if ( !game.user.isGM ) return;
@@ -66,8 +70,7 @@ export async function startChallenge() {
       <div class="saga-pills">${["catastrophe", "recovery"].map(k => `<label class="saga-pill" data-tooltip="${esc(C(`${k}Tip`))}"><input type="checkbox" name="${k}"><span>${esc(C(k))}</span></label>`).join("")}</div></div>`,
     ok: { label: C("begin"), callback: (event, button) => { const f = button.form.elements; return { name: f.name.value.trim(), cl: Number(f.cl.value) || 1, need: Number(f.need.value), catastrophe: f.catastrophe.checked, recovery: f.recovery.checked }; } } });
   if ( !picked ) return;
-  return foundry.documents.ChatMessage.implementation.create({ speaker: { alias: C("title") }, content: "<div class=\"saga-challenge\"></div>",
-    flags: { [ID]: { challenge: { name: picked.name || C("title"), cl: picked.cl, need: picked.need, catastrophe: picked.catastrophe, recovery: picked.recovery, acts: [], actors: who.map(a => ({ uuid: a.uuid, name: a.name })) } } } });
+  return createChallenge(picked, who);
 }
 
 /** One of those taking part does something about it. */

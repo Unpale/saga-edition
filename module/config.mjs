@@ -144,6 +144,34 @@ SAGA.challenge = { successes: [5, 8, 11], failures: 3, difficulties: ["easy", "m
   dcs: [[1, 13, 18, 23, 26, 31], [2, 14, 19, 24, 27, 32], [4, 16, 21, 26, 29, 34], [6, 17, 22, 27, 30, 35], [8, 18, 23, 28, 32, 37], [10, 19, 24, 29, 33, 38], [12, 21, 26, 31, 35, 40], [14, 22, 27, 32, 36, 41],
     [15, 22, 27, 32, 37, 42], [16, 23, 28, 33, 38, 43], [18, 24, 29, 34, 39, 44], [20, 26, 31, 36, 41, 46]].map(([from, ...dc]) => ({ from, dc })) };
 
+/**
+ * Consoles (module/consoles.mjs). start: its attitude to begin with, by number. how: what its Will Defense is, by difficulty of the station. way: how a
+ * try at access goes (module/slicing.mjs). doors: which it controls when the GM has not said. able: the commands it knows. jams: shot, its doors stay as they are.
+ */
+const CONSOLE_ALL = ["help", "access", "find", "download", "open", "close", "lock", "cameras", "lights", "alarm", "message", "who", "cover", "bye"];
+SAGA.consoles = {
+  panel: { start: 1, how: "medium", way: "single", doors: "nearest", jams: true, able: ["help", "access", "open", "close", "lock", "bye"] },
+  terminal: { start: 2, how: "medium", way: "steps", doors: "none", able: ["help", "access", "find", "download", "message", "who", "cover", "bye"] },
+  security: { start: 1, how: "moderate", way: "once", doors: "all", able: CONSOLE_ALL },
+  detention: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL },
+  hangar: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL.filter(c => c !== "cameras") },
+  main: { start: 0, how: "hard", way: "steps", doors: "all", able: CONSOLE_ALL }
+};
+/** How far "near" is, in squares; the penalty on a try at access by the computer's attitude; what covering one's tracks adds; what finding something takes. */
+SAGA.consoleNear = 10;
+SAGA.consoleAttitude = [-10, -5, -2, 0, 0];
+SAGA.consoleCover = 5;
+SAGA.consoleBacktrail = 25;
+SAGA.consoleFind = { general: { dc: 15, takes: "1", unit: "minute" }, specific: { dc: 20, takes: "10", unit: "minute" }, private: { dc: 25, takes: "1", unit: "hour" }, secret: { dc: 30, takes: "32", unit: "hour" } };
+/** A system wipe: how many rounds it takes when the GM does not say. */
+SAGA.consoleWipe = 10;
+/** What a panel or a terminal takes to mend: jury-rigged at once, or repaired. */
+SAGA.consoleMend = { "mechanics-jury-rig": 25, "mechanics-repair": 20 };
+/** A station on alert, and on high alert, counts as so much higher a challenge level for its difficulties. */
+SAGA.consoleAlert = [0, 3, 5];
+/** How long until an alarm of level 1, 2 or 3 is answered, by the station's challenge level: dice, and the seconds each counts for. */
+SAGA.consoleAlarms = [[1, ["1d10", 60], ["1d6", 60], ["1d12", 6]], [5, ["2d4", 60], ["1d4", 60], ["1d10", 6]], [9, ["1d8", 60], ["4d10", 6], ["1d8", 6]], [13, ["1d6", 60], ["2d10", 6], ["1d6", 6]], [17, ["1d4", 60], ["1d10", 6], ["1d4", 6]]].map(([from, ...dice]) => ({ from, dice }));
+
 /** Senses a creature can have. A concealing area lists the ones that see through it. */
 SAGA.senses = ["lowLightVision", "darkvision", "thermalVision", "sonar"];
 /** Every sense a creature can have: see senses.mjs for what each does. */

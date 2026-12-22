@@ -1951,6 +1951,8 @@ export class EquipmentData extends BaseItemData {
       category: text("SAGA.Item.Category"),
       // How big it is, which is what it is as an object: its hit points, how hard it is to break.
       size: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.ObjectSize", choices: Object.fromEntries(Object.keys(SAGA.sizes).map(key => [key, SAGA.sizes[key].label])) }),
+      // How far the consoles of a station trust whoever carries it (a code cylinder, a key card): 0 not at all, 5 everywhere.
+      clearance: int("SAGA.Item.Clearance", 0, { min: 0, max: 5 }),
       quantity: int("SAGA.Item.Quantity", 1, { min: 0 }),
       // Charges it holds when full, and those left (a jet pack's): spent by what uses them, filled again by hand.
       charges: int("SAGA.Item.Charges", 0, { min: 0 }),

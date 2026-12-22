@@ -1,6 +1,6 @@
 /**
- * Things that are not creatures, targeted and attacked like any other target: for now a square-long stretch of wall, a door or a
- * window. (Another kind of thing needs only its own entry in THINGS.)
+ * Things that are not creatures, targeted and attacked like any other target: for now a square-long stretch of wall, a door, a
+ * window, or a console (module/consoles.mjs). (Another kind of thing needs only its own entry in THINGS.)
  *
  * Foundry targets tokens alone. Clicking a wall with the target tool (or pressing the target key over it) therefore has the GM's
  * client put a stand-in there: a hidden, unseen token beside the stretch, on the attacker's side, which becomes the target. Being
@@ -17,6 +17,7 @@ import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { THING_REFLEX as REFLEX } from "./data/things.mjs";
 import { wallStats, sections, besides, hitStretch, setStretch } from "./walls.mjs";
+import { consoleThing } from "./consoles.mjs";
 
 const ID = "saga-edition";
 // (Inside a sentence, a thing's name is an ordinary word: "the door".)
@@ -104,7 +105,8 @@ const THINGS = {
     /** It has taken so much now, or given way. */
     async set(scene, thing, now) { for ( const s of stretchOf(scene, thing) ) { const w = s.wall.flags?.[ID]?.wall ?? {};
       await setStretch(s.wall, s.i, { taken: Math.max(now.taken, (w.taken ?? [])[s.i] ?? 0), steps: Math.max(now.steps, (w.steps ?? [])[s.i] ?? 0), down: now.down }); } }
-  }
+  },
+  console: consoleThing
 };
 
 /* -------------------------------------------- */
@@ -171,8 +173,8 @@ function drawMarks() {
     const trace = () => { marks.moveTo(line[0].a.x, line[0].a.y); for ( const { b } of line ) marks.lineTo(b.x, b.y); };
     marks.lineStyle(10 * s, 0x000000, 0.5); trace();
     marks.lineStyle(5 * s, color, mine ? 1 : 0.6); trace();
-    // A bracket at each end.
-    for ( const [p, q] of [[line[0].a, line[0].b], [line.at(-1).b, line.at(-1).a]] ) {
+    // A bracket at each end. (A thing with a box round it needs none.)
+    if ( !THINGS[thing.kind].box ) for ( const [p, q] of [[line[0].a, line[0].b], [line.at(-1).b, line.at(-1).a]] ) {
       const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, ux = (q.x - p.x) / len, uy = (q.y - p.y) / len;
       for ( const side of [1, -1] ) marks.moveTo(p.x, p.y).lineTo(p.x + (ux * w * 0.4) - (uy * side * w), p.y + (uy * w * 0.4) + (ux * side * w));
     }
@@ -192,21 +194,28 @@ const blow = (state, amount, o) => state ? hitStretch(state.stats, state, amount
 export async function hurtThing(actor, amount, { ignoreDR = false, lessDR = 0, kind = "", types = [], source = null, message = "" } = {}) {
   const token = actor.token, thing = thingOf(token), by = source?.actor ? fromUuidSync(source.actor) : null;
   // (Stun does nothing to a thing, and ion damage half.)
+  const ion = kind === "ion";
   if ( (kind === "stun") || types.includes("stun") ) amount = 0;
   else if ( kind === "ion" ) amount = Math.floor(amount / 2);
   // What broke it once has it broken: another blow finds nothing.
   if ( !THINGS[thing.kind]?.name(token.parent, thing) ) return;
   const weapon = (by && source.item) ? (await import("./rolls.mjs")).weaponOf(by, source.item) : null;
-  return relay("hurtThing", { token: token.uuid, amount, ignoreDR: ignoreDR || !!weapon?.system?.lightsaber, lessDR, message, name: by?.name ?? "",
+  return relay("hurtThing", { token: token.uuid, amount, ion, ignoreDR: ignoreDR || !!weapon?.system?.lightsaber, lessDR, message, name: by?.name ?? "",
     keep: (weapon && !weapon.system.ranged && !inFight(by)) ? { actor: source.actor, item: source.item } : null, quiet: inFight(by) });
 }
 
 /** What is said of it, to everyone: that it gives way, takes damage, or does not give. */
 const outcome = (name, r) => O(r.down ? "givesWay" : r.dealt ? "takes" : "holds", { name, dealt: r.dealt });
 
-async function hurtNow({ token: uuid, amount, ignoreDR, lessDR, name: who, keep, quiet }) {
+async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, name: who, keep, quiet }) {
   const token = await fromUuid(uuid), thing = thingOf(token), scene = token?.parent, kind = THINGS[thing?.kind];
   if ( !kind ) return;
+  // (A thing with no hit points of its own says what becomes of it.)
+  if ( kind.struck ) {
+    const name = token.name, out = await kind.struck(scene, thing, { amount, ion });
+    await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: name }, content: `<div class="saga-effect-card"><p>${esc(O(out ? "goesDead" : "holds", { name }))}</p></div>` });
+    return quiet ? null : hush(who, name);
+  }
   const state = kind.state(scene, thing), r = blow(state, amount, { ignoreDR, lessDR }), name = token.name;
   await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: name }, flags: { [ID]: (keep && !r.down) ? { keepAt: { ...keep, token: uuid } } : {} },
     content: `<div class="saga-effect-card"><p>${esc(outcome(name, r))}</p></div>` });

@@ -1044,11 +1044,22 @@ Breakable walls (module/walls.mjs): flags.saga-edition.wall = { kind (SAGA.wallK
 hp, dr, threshold; empty: unbreakable), taken[] and steps[] (per square-long stretch), broken (what it blocked) }; `wallStats` reads it,
 `hitStretch` is the pure rule (DR, threshold step, disabled at 0 or 5 steps, destroyed at 0 by threshold damage).
 
+Consoles (module/consoles.mjs): door panels, terminals and desks in `flags.saga-edition.consoles.<id>` of the scene, drawn on canvas.controls, not
+documents of their own; the scene's `flags.saga-edition.station` = { cl, alert, alarm, wipe }. What each kind is and may do: `SAGA.consoles`. The pure rules
+(reading a line, what an attitude allows, a try at access, alarm levels, suggestions) are module/slicing.mjs, tested by tools/tests/slc.mjs. A line
+typed is weighed on the player's client, which makes the roll, and again on the GM's (`consoleLine` by relay), which acts on it; changes to a console
+go one at a time through `inTurn` and are saved whole. The roll's DC is never put in the card (`call` is `console:<scene>:<id>`). A failed check keeps
+how things stood, and is judged again when its result changes. The words are module/data/voices.mjs: a new voice needs every key the others have. The
+shared screen is module/console-window.mjs (made once, then filled in, so typing is not lost); the GM's Station panel and each console's settings are
+module/station.mjs. A console is an entry of THINGS in objects.mjs with `struck` instead of hit points: any damage kills it, a panel's doors get
+`flags.saga-edition.stuck`, ion opens them first. Files with `rounds` are downloads (a quiet countdown, and `hold` successes for a skill challenge card);
+`timeIsUp` ends downloads and the wipe as the world's clock moves. An item's `clearance` makes consoles of that level or lower Friendly.
+
 Targeting things (module/objects.mjs): Foundry targets tokens alone, so clicking a wall with the target tool (or the target key over it) has the
 GM's client put a stand-in there: a hidden token with `flags.saga-edition.thing = { kind, id, i }`, unlinked, of the one world actor flagged
 `standIn`, on the attacker's side. Hidden, it is skipped by everything that counts creatures; targets are set by id, which works for players
-too. data/things.mjs gives it Reflex 5; `applyDamageTo` hands its damage to `hurtThing`. THINGS holds the kinds (at, ends, name, state, set):
-a control panel would be another entry. A stand-in goes with its wall, or after 20 minutes untargeted. A door is one stretch (`sections`) and breaks as one (`cut`);
+too. data/things.mjs gives it Reflex 5; `applyDamageTo` hands its damage to `hurtThing`. THINGS holds the kinds (at, line, name, state, set):
+walls, and consoles. A stand-in goes with its wall, or after 20 minutes untargeted. A door is one stretch (`sections`) and breaks as one (`cut`);
 short lines joined in a jagged or curved wall are hit together until the way through is a square wide (`stretchOf`). module/keys.mjs names keys
 that arrive without a physical name (another alphabet's layout in an embedded window) before Foundry reads them. `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
 and by a placed hazard; the GM's client cuts a wall at broken stretches into runs, the broken ones blocking nothing.

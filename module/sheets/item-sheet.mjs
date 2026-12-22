@@ -21,7 +21,7 @@ const { ItemSheetV2 } = foundry.applications.sheets;
  * Only where a field is shown: nothing reads this to decide what an item does.
  */
 const SECTIONS = {
-  basics: ["group", "category", "kind", "armorType", "size", "quantity", "plural", "stackable", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix"],
+  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix"],
   damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius"],
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "reloadAction", "generator", "onGenerator"],
@@ -379,6 +379,8 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     hidden.add("skills").add("mountOn").add("stunOn").add("autofireOn").add("nickname").add("history").add("pendingStrip").add("alters");
     if ( system.carry !== "held" ) hidden.add("hands");
     if ( !system.isContainer ) hidden.add("capacity");
+    // (Only what holds data can hold a clearance.)
+    if ( !system.clearance && (system.category !== "Computers and Storage") ) hidden.add("clearance");
     // A weapon's count shows only on one carried by the handful.
     if ( (item.type === "weapon") && !system.stackable ) hidden.add("quantity");
     if ( !system.shieldRating ) hidden.add("shieldCurrent").add("charges").add("chargesLeft");

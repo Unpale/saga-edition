@@ -4,7 +4,13 @@ Things decided on but not built yet.
 
 ## Topics the owner will explain
 
-Put here at the owner's word, to be explained later: missiles; hacking; doors; explosives; skill challenges; storage.
+Put here at the owner's word, to be explained later: missiles; doors; explosives; skill challenges; storage.
+
+## Consoles: what comes after
+
+Consoles, downloads, alarms and the system wipe are built. Offered and not chosen yet: seeing through placed cameras (`/watch`), looping them,
+the intercom, turrets, lifts, power and gravity of a section, false orders. Also from the rules: being spotted by a camera, extendable
+bridges, force fields, a closing door that crushes, sabotage. A console's `cameras` is only on or off so far; the GM is told.
 
 ## Walls
 

@@ -3574,3 +3574,109 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet .window-content.scrolls-whole > * { flex: none; }
 .saga.sheet .window-content.scrolls-whole > nav.sheet-tabs { position: sticky; top: 0; z-index: 5; }
 .saga.sheet.sheet.sheet .window-content.scrolls-whole > .saga-tab { overflow: visible; min-height: auto; }
+
+/* ---------- Consoles: the shared screen, the Station panel, a console's settings (module/console-window.mjs, module/station.mjs) ---------- */
+.saga-console .window-content { padding: 0; }
+.saga-console .scr { --tone: var(--saga-dim); flex: 1; display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 0; height: 100%; transition: background 0.6s; }
+.saga-console .scr.gm { grid-template-columns: 200px minmax(0, 1fr) 300px; }
+.saga-console .scr[data-a="0"] { --tone: var(--saga-alert); background: #261d27; }
+.saga-console .scr[data-a="1"] { --tone: #b9a58f; }
+.saga-console .scr[data-a="2"] { --tone: var(--saga-text); }
+.saga-console .scr[data-a="3"] { --tone: var(--saga-cyan); }
+.saga-console .scr[data-a="4"] { --tone: var(--saga-amber); }
+.saga-console .seal { display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 18px 16px 14px; border-right: 1px solid var(--saga-line); text-align: center; }
+.saga-console .seal svg { width: 100%; max-width: 190px; min-height: 0; overflow: visible; }
+.saga-console .ring { fill: none; stroke: var(--saga-line); stroke-width: 9; transform-origin: 0 0; transition: transform 1.1s cubic-bezier(0.3, 1.3, 0.5, 1), stroke 0.5s; }
+.saga-console .ring.open { stroke: var(--tone); }
+.saga-console .beam { stroke: var(--tone); stroke-width: 4; }
+.saga-console .core { fill: var(--saga-well); stroke: var(--saga-line); stroke-width: 3; transition: 0.6s; }
+.saga-console .core.lit { fill: var(--tone); stroke: var(--tone); }
+.saga-console .att { margin-top: 14px; font: 20px/1.1 var(--saga-display); color: var(--tone); transition: color 0.5s; }
+.saga-console .at { width: 100%; margin-top: auto; padding-top: 10px; text-align: left; font-size: 13px; }
+.saga-console .at div { color: var(--saga-dim); }
+.saga-console .at b { color: var(--saga-amber); font-weight: 600; }
+.saga-console .talk { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.saga-console .log { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.saga-console .dead .log { opacity: 0.6; }
+.saga-console .ln { max-width: 60ch; }
+.saga-console .ln i { display: block; font-style: normal; font-size: 11px; color: var(--saga-dim); }
+.saga-console .ln p { margin: 0; font-size: 16px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.saga-console .ln.me { align-self: flex-end; text-align: right; }
+.saga-console .ln.me p { color: var(--saga-amber); }
+.saga-console .ln.pc p { color: var(--tone); }
+.saga-console .ln.op { padding-left: 10px; border-left: 2px solid var(--saga-alert); }
+.saga-console .ln.op p { color: var(--saga-alert); }
+.saga-console .ln.file { padding: 8px 12px; border: 1px solid var(--saga-line); background: var(--saga-well); }
+.saga-console .ln.file i { color: var(--saga-cyan); font-size: 12px; }
+.saga-console .ln.file p { font-size: 14px; }
+.saga-console .ln:is(.roll, .note) p { font-size: 13px; color: var(--saga-dim); }
+.saga-console .ln.roll b { font: 16px var(--saga-display); color: var(--saga-cyan); }
+.saga-console .wait u { display: inline-block; width: 6px; height: 6px; margin-right: 4px; background: var(--tone); animation: saga-console-wait 0.7s infinite alternate; }
+.saga-console .wait u:nth-child(2) { animation-delay: 0.2s; }
+.saga-console .wait u:nth-child(3) { animation-delay: 0.4s; }
+@keyframes saga-console-wait { to { opacity: 0.2; } }
+.application.saga.saga-console .window-content .helps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 2px 14px; }
+.application.saga.saga-console:not(.sheet) .window-content .helps button[data-c]:not(.saga-chip) { display: block; min-height: 0; padding: 3px 0; border: 0; background: none; text-align: left; font-weight: 400; }
+.saga-console .helps b { color: var(--saga-amber); font-weight: 600; }
+.saga-console .helps i { font-style: normal; color: var(--saga-cyan); }
+.saga-console .helps span { display: block; color: var(--saga-dim); }
+.saga-console .helps button:hover:not(:disabled) b { text-decoration: underline; }
+.saga-console .sug { flex: none; max-height: 178px; padding: 4px; overflow-y: auto; border-top: 1px solid var(--saga-line); background: var(--saga-well); }
+.saga-console .sug[hidden] { display: none; }
+.saga-console .sug div { display: flex; align-items: baseline; gap: 9px; padding: 4px 12px; cursor: pointer; }
+.saga-console .sug div.on { background: var(--saga-panel); box-shadow: inset 2px 0 var(--saga-amber); }
+.saga-console .sug i { font-style: normal; font-size: 12px; color: var(--saga-cyan); }
+.saga-console .sug span { margin-left: auto; color: var(--saga-dim); }
+.saga-console .say { flex: none; display: flex; align-items: stretch; gap: 8px; padding: 10px 14px; background: var(--saga-well); }
+.saga-console .say.watch { display: none; }
+.saga-console .say button { height: 34px; }
+.saga-console .ghost { position: relative; flex: 1; display: flex; min-width: 0; background: var(--saga-hull); }
+.application.saga.saga-console:not(.sheet) .ghost input[type="text"] { position: relative; width: 100%; height: 34px; padding: 0 10px; background: none; font-size: 15px; }
+.saga-console .ghost span { position: absolute; inset: 0; padding: 0 11px; font-size: 15px; line-height: 34px; color: #6f7d93; white-space: pre; overflow: hidden; pointer-events: none; }
+.saga-console .ghost s { visibility: hidden; }
+.saga-console .side { min-height: 0; padding: 2px 14px 14px; overflow-y: auto; border-left: 1px solid var(--saga-line); background: var(--saga-hull); }
+.saga-console .side .chips, .saga-console-settings .chips, #saga-stationpanel .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.saga-console .side .chips:is(.first, .last), .saga-console-settings .chips.last { margin-top: 12px; }
+.saga-console .side select[name="voice"], .saga-console .speak input { flex: 1; min-width: 0; }
+.saga-console .amount { display: flex; align-items: center; gap: 6px; }
+.saga-console .amount input { width: 48px; text-align: center; }
+.saga-console .req { display: grid; gap: 8px; margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--saga-amber); background: var(--saga-well); }
+.saga-console .req q { quotes: none; font-size: 16px; line-height: 1.3; }
+.saga-console .req > small { color: var(--saga-dim); }
+.saga-console .feed { margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.saga-console .feed li { margin: 0; padding: 4px 0; border-bottom: 1px solid var(--saga-line); }
+.saga-console .feed li.none { border: 0; color: var(--saga-dim); }
+.saga-console button.saga-chip.on, .saga-console-settings button.saga-chip.on, #saga-stationpanel button.saga-chip.on {
+  --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
+
+#saga-stationpanel { position: fixed; z-index: 70; width: 292px; max-height: calc(100vh - 40px); padding: 8px 12px 12px; overflow-y: auto; background: var(--saga-hull); border: 1px solid var(--saga-line); border-radius: 3px; color: var(--saga-text); font-family: var(--saga-body); font-size: 12px; pointer-events: auto; }
+#saga-stationpanel .top { display: flex; align-items: center; gap: 8px; cursor: grab; font-size: 13px; }
+#saga-stationpanel .top b { flex: 1; }
+#saga-stationpanel .grip { color: var(--saga-edge); }
+:is(#saga-stationpanel, .application.saga.saga-console-settings .window-content) button.fold { width: 20px; height: 20px; min-height: 0; padding: 0; border: 0; background: none; color: var(--saga-edge); line-height: 1; box-shadow: none; cursor: pointer; }
+:is(#saga-stationpanel, .application.saga.saga-console-settings .window-content) button.fold:hover { color: var(--saga-amber); }
+#saga-stationpanel small { color: var(--saga-dim); font-size: 11px; }
+#saga-stationpanel .cl { min-width: 28px; text-align: center; font: 22px var(--saga-display); color: var(--saga-cyan); }
+#saga-stationpanel .left { font: 20px var(--saga-display); color: var(--saga-alert); }
+#saga-stationpanel .list { margin: 0; padding: 0; list-style: none; }
+#saga-stationpanel .list li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 2px 0; border-bottom: 1px solid var(--saga-line); }
+#saga-stationpanel .list a { flex: 1; color: var(--saga-text); }
+#saga-stationpanel .list a:hover { color: var(--saga-amber); text-shadow: none; }
+
+.saga-console-settings .body { display: grid; gap: 6px; padding: 4px 2px; }
+.saga-console-settings .set { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 8px; }
+.saga-console-settings .set > span { color: var(--saga-dim); }
+.saga-console-settings :is(.doors, .files) { display: grid; gap: 6px; max-height: 260px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.saga-console-settings .doors li { display: grid; grid-template-columns: minmax(0, 1fr) 60px; align-items: center; gap: 8px; margin: 0; }
+.saga-console-settings .doors small { color: var(--saga-dim); }
+.saga-console-settings .files li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 20px; align-items: center; gap: 6px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--saga-line); }
+.saga-console-settings .files :is([data-f="words"], textarea) { grid-column: 1 / -1; }
+@media (max-width: 900px) { .saga-console .scr, .saga-console .scr.gm { grid-template-columns: minmax(0, 1fr); overflow-y: auto; } .saga-console .seal { border-right: 0; } .saga-console .seal svg { max-width: 110px; } .saga-console .log { min-height: 220px; } .saga-console .side { border-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .saga-console :is(.ring, .core, .scr, .att) { transition: none; } .saga-console .wait u { animation: none; } }
+.saga-console .wipe { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 20px; border-bottom: 1px solid var(--saga-alert); background: color-mix(in srgb, var(--saga-alert) 18%, var(--saga-well)); color: var(--saga-alert); }
+.saga-console .wipe[hidden] { display: none; }
+.saga-console .wipe b { font: 14px var(--saga-display); }
+.saga-console .wipe span { font: 22px var(--saga-display); }
+.saga-console-settings .files .dl { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.saga-console-settings .files .dl small { color: var(--saga-dim); }
+.saga-console-settings .files .dl input, #saga-stationpanel input[name="wipe"] { width: 52px; text-align: center; }

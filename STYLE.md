@@ -48,6 +48,12 @@ face, a line border, no window header. A grip to drag it by (kept per user), a f
 in cyan, and below it ordinary chips. It starts bottom left, just above the players list, and never covers more than it must:
 folded it is one line.
 
+**Console screen** (`.saga-console`). The one window everybody watches at once. Left, the seal: four rings whose gaps line up one by one as the
+computer trusts them more, in the tone of its attitude (alert, dim, text, cyan, amber), with the attitude in the display face. Right, the talk:
+the computer in that tone, the player in amber on the right, a roll small and dim with its total in cyan, a file in a sunken box. While a
+command is typed, suggestions open above the field: the command, its argument in cyan, what it does in dim. The GM's own column is ordinary parts.
+The Station panel (`#saga-stationpanel`) is a floating panel like the clock.
+
 **Chip** (`.saga-chip`). Every choice is a chip: a tick, one of a few, an amount. A square box 26px high with two
 corner brackets (top left, bottom right), panel face, faint line border, 12px text, optional dim `small` for a
 figure (`−5`, `2 swift`). This is the **bracket chip**; attack, damage and Use buttons on a sheet share its shape.
