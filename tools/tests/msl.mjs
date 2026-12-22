@@ -12,6 +12,9 @@ eq("makes up part of the way at a time", r(tail({ at: { x: 0, y: 0 }, centre, ra
 eq("falls in behind a target that moves off", (() => { let at = { x: 50, y: 0 }; for ( let y = 0; y <= 1000; y += 10 ) at = tail({ at, centre: { x: 100, y }, radius: 50 }); return r(at); })(), [100, 950]);
 eq("a target on top of it", r(tail({ at: centre, centre, radius: 50 })), [50, 0]);
 eq("side by side", [0, 1, 2].map(n => abreast(n, 3)), [-1, 0, 1]);
+const { fire, during } = await import("../../module/blast.mjs");
+eq("fire cools from white to a dull red", [1, 0.6, 0, 2, -1].map(fire), [0xFFFFFF, 0xFF8A24, 0x3A0D06, 0xFFFFFF, 0x3A0D06]);
+eq("what lasts a while begins and ends", [during(5, 10, 10), during(10, 10, 10), during(15, 10, 10), during(21, 10, 10)], [null, 0, 0.5, null]);
 const words = JSON.parse(readFileSync(new URL("../../lang/en.json", import.meta.url))).SAGA.Missile, code = readFileSync(new URL("../../module/missiles.mjs", import.meta.url), "utf8");
 eq("its words are there", ["name", "entry", "warning", "coming", "shootIt", "down", "hurt", "unhurt", "lost"].filter(k => !words[k] || !code.includes(`"${k}"`)), []);
 eq("its alarm and its picture are there", [SAGA.sounds.ships.missileLock.preset.replace("systems/saga-edition/", ""), "icons/missile.svg"].filter(f => !existsSync(new URL(`../../${f}`, import.meta.url))), []);

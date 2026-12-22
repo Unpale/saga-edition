@@ -21,7 +21,7 @@ import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { paintLine, paintBlock } from "./paint.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
-import { holdLock, isMissile, quarryOf, fly } from "./missiles.mjs";
+import { holdLock, isMissile, quarryOf, fly, aloft } from "./missiles.mjs";
 import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName } from "./vehicle.mjs";
 
 const ID = "saga-edition";
@@ -317,7 +317,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
       await Msg().create({ speaker: speakerOf(vehicle), content: `<div class="saga-card-buttons"><button type="button" data-saga-vehicle-missile="${pending.id}">${escape(V("fire.secondPass"))}</button></div>`, flags: { [ID]: { vehicleMissile: vehicle.uuid } } });
     }
   }
-  else if ( w.guided && !again && single ) fly(craftToken(vehicle), single, !!v.hit);
+  else if ( w.guided && single && !(again && aloft(again.id)) ) fly(craftToken(vehicle), single, !!v.hit);
   if ( again && !v.hit ) lines.push(V("fire.selfDestructs"));
   if ( wv.counted ) lines.push(V("fire.left", { left: weapon.system.ammoLeft, what: w.ammoType || weapon.name }));
   // "I Have You Now": a hit that also beats Fortitude Defense pushes the target down the condition track once it hurts it.

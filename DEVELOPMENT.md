@@ -1702,4 +1702,6 @@ second attack on the gunner's next turn at -5, then it destroys itself; until th
 - Removing an entry from the order: updates to any Combatant carry the turn's number as it was when they were sent, so an entry deleted while the next
   turn is still beginning makes the order skip one. `remove` waits for that.
 - The alarm is the moment `missileLock` (sounds/missile-lock.wav, made for this system), heard on the locked ship's turn by whoever owns it or its crew.
+- A hit explodes on the target (`burst`, module/blast.mjs) with the moment `explosion`: the first shot, the one that comes round, and the "Second pass" button
+  alike. `fly` draws those with no token; taking a token off with how "hit" draws the rest. One shot down goes up in a smaller one.
 - Test: `tools/tests/msl.mjs`.

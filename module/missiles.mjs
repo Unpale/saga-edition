@@ -10,7 +10,7 @@
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { hear } from "./sounds.mjs";
-import { flash } from "./explosives.mjs";
+import { burst } from "./blast.mjs";
 import { turnTaker } from "./fleet.mjs";
 import { isVehicle, occupantOf, occupantsOf } from "./vehicle.mjs";
 
@@ -224,17 +224,25 @@ function draw() {
   canvas.app.ticker.add(tick);
 }
 
-/** One that has no lock to hold, or hits at once: it flies to its target, and bursts there or goes by. Drawn for everybody. */
+/** Whether one is on the map, so that its way to its target is drawn when it is taken off. */
+export const aloft = id => !!tokenOf({ id });
+
+/** One that has no lock to hold, or hits at once: it flies to its target, and explodes on it or goes by. Drawn for everybody. */
 export function fly(from, target, hit) {
   if ( !from || (from.parent !== target?.parent) || isMissile(target) ) return;
   const data = { scene: target.parent.id, target: target.id, from: mid(from), hit };
   game.socket.emit(`system.${ID}`, { op: "missileFlight", data });
   flown(data);
 }
-function flown({ scene, target: id, from, hit, on = null }) {
+function flown({ scene, target: id, from, hit }) {
   const target = (canvas?.ready && (canvas.scene.id === scene)) ? canvas.tokens.get(id) : null;
-  if ( !target?.visible || still() ) return;
-  const to = on ?? target.center, len = Math.hypot(to.x - from.x, to.y - from.y) || 1, far = hit ? 1 : 1 + canvas.grid.size * 3 / len, ms = on ? 500 : 700;
+  if ( !target?.visible ) return;
+  const g = canvas.grid.size, c = target.center, away = Math.hypot(c.x - from.x, c.y - from.y) || 1, wide = Math.min(target.w, target.h);
+  // It strikes the hull on the side it comes from, and a bigger ship is a bigger blaze.
+  const short = hit ? Math.min(wide * 0.22, away * 0.9) : 0, to = { x: c.x - (c.x - from.x) / away * short, y: c.y - (c.y - from.y) / away * short };
+  const boom = () => { burst({ ...to, radius: Math.min(Math.max(wide * 0.5, g * 0.7), g * 2.5), back: Math.atan2(from.y - c.y, from.x - c.x), calm: still() }); hear("explosion"); };
+  if ( still() ) return hit ? boom() : null;
+  const len = Math.max(1, away - short), far = hit ? 1 : 1 + g * 3 / len, ms = 700;
   const sprite = canvas.interface.addChild(PIXI.Sprite.from(IMG)), start = performance.now(), step = () => {
     if ( sprite.destroyed ) return canvas.app?.ticker.remove(step);
     const t = Math.min(1, (performance.now() - start) / ms), k = t * t * far;
@@ -242,7 +250,7 @@ function flown({ scene, target: id, from, hit, on = null }) {
     if ( !hit ) sprite.alpha = Math.min(1, (1 - t) * 3);
     if ( t < 1 ) return;
     canvas.app.ticker.remove(step); sprite.destroy();
-    if ( hit ) flash({ ...to, size: 0.8 });
+    if ( hit ) boom();
   };
   sprite.anchor.set(0.5); sprite.width = sprite.height = canvas.grid.size * SIZE; sprite.eventMode = "none"; sprite.zIndex = 1000;
   sprite.rotation = Math.atan2(to.y - from.y, to.x - from.x);
@@ -272,7 +280,7 @@ export function registerMissiles() {
       const at = seen.get(token.id)?.at, how = options.sagaMissile, d = dataOf(token);
       seen.delete(token.id);
       if ( at && (token.parent === canvas?.scene) && (how !== "gone") && how ) {
-        if ( how === "shot" ) { flash({ x: at.x, y: at.y, size: 0.6 }); hear("explosion"); }
+        if ( how === "shot" ) { burst({ x: at.x, y: at.y, radius: canvas.grid.size * 0.4, calm: still() }); hear("explosion"); }
         else flown({ scene: token.parent.id, target: d.target, from: at, hit: how === "hit" });
       }
       if ( first() && !how ) remove(pendingFor(token.flags[ID].thing.id));
