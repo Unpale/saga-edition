@@ -1712,8 +1712,10 @@ export class WeaponData extends BaseItemData {
       // Its blade: whether it is lit, and its colour. Empty: its crystal's.
       lit: new f.BooleanField({ label: "SAGA.Item.Lit" }),
       bladeColor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BladeColor", choices: { "": "SAGA.Blade.fromCrystal", ...Object.fromEntries(Object.keys(SAGA.blade.colors).map(key => [key, `SAGA.Blade.color.${key}`])) } }),
-      // Built by the one who wields it (a lightsaber they made).
+      // Built by the one who wields it, who is attuned to it (a lightsaber they made).
       selfBuilt: new f.BooleanField({ label: "SAGA.Item.SelfBuilt" }),
+      // Who is attuned to it, by uuid. Empty, on one its wielder built: whoever that is.
+      attunedTo: new f.StringField({ required: true, blank: true, initial: "" }),
       // A weapon a grab or grapple is begun with, in place of bare hands (a net, a snare, a whip); "always": every attack with it is a grab (a garrote).
       grabsWith: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.grabsWith",
         choices: { "": "SAGA.Item.grabsWithKind.none", grab: "SAGA.Item.grabsWithKind.grab", grapple: "SAGA.Item.grabsWithKind.grapple", either: "SAGA.Item.grabsWithKind.either", always: "SAGA.Item.grabsWithKind.always" } }),

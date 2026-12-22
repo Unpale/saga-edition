@@ -837,7 +837,7 @@ Weapons and proficiency, as the rules have them: natural weapons and unarmed att
 proficiency in a group covers the groups `SAGA.proficiencyIncludes` lists (Simple Weapons: grenades; Heavy Weapons: vehicle
 weapons), and so does a modifier tied to the group (`sameGroup`, read from CONFIG at run time); a species' `familiarWeapons`
 entry is a name (proficient outright) or "name|group" (the weapon counts as that group's, for proficiency and for what is tied to
-the group); a self-built lightsaber (weapon field `selfBuilt`) gives its wielder +1 on attacks (`SAGA.coreRules`).
+the group); a lightsaber its wielder built and is attuned to (weapon fields `selfBuilt`, `attunedTo`; `attune` in blades.mjs) gives +1 on attacks (`SAGA.coreRules`), or what its crystal gives instead.
 
 Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button in the GM Tools menu.
 "Next morning" (to `SAGA.morningHour`) and "24 hours later" advance the world's clock, then give each chosen character (those

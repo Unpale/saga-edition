@@ -409,7 +409,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !["talent", "feat"].includes(item.type) ) hidden.add("addsClassSkills").add("givesWeapons");
     if ( !["armor", "equipment", "weapon"].includes(item.type) ) hidden.add("givesGear");
     if ( system.rules?.has("weaponProficiency") || system.rules?.has("tripleCrit") ) hidden.delete("weaponGroup");
-    hidden.add("orders").add("lit");
+    hidden.add("orders").add("lit").add("attunedTo");
     // A blade's colour, for lightsabers and what goes into them.
     if ( (item.type === "weapon") ? !system.lightsaber : (system.shelf !== "lightsaber") ) hidden.add("bladeColor").add("bladeGlow");
     if ( this.isEditable && (item.type === "talent") ) {

@@ -19,7 +19,7 @@ import { delay, actNow, ready, takeReadied, waitingContext } from "../waiting.mj
 import { toggleProne, toggleSqueeze, movementSkill } from "../conditions.mjs";
 import { reload, toggleStock, countsShots, tracksAmmo, ammoView } from "../ammo.mjs";
 import { modeView, switchMode } from "../firemode.mjs";
-import { bladeView, switchBlade } from "../blades.mjs";
+import { bladeView, switchBlade, attune, mayAttune, crystalIn } from "../blades.mjs";
 import { openLedger, ledgerContext } from "../ledger.mjs";
 import { installPart } from "../implants.mjs";
 import { aboardContext, crewAct, shipOrder } from "../vehicle.mjs";
@@ -141,6 +141,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       openVehicle: SagaActorSheet.#openVehicle,
       toggleStock: SagaActorSheet.#toggleStock,
       switchBlade: SagaActorSheet.#switchBlade,
+      attuneBlade: SagaActorSheet.#attuneBlade,
       tryToWake: SagaActorSheet.#tryToWake,
       endPersistent: SagaActorSheet.#endPersistent,
       rest: SagaActorSheet.#rest,
@@ -427,6 +428,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.attitudesToward = game.user.isGM ? (await import("../attitude.mjs")).attitudesToward(actor) : [];
     // A lightsaber in hand has its switch beside its name, wherever it is listed.
     for ( const row of rows.weapon ) if ( row.item.system.lightsaber && (row.item.system.carry === "held") ) row.blade = { lit: row.item.system.lit, color: bladeView(row.item).color };
+    for ( const row of rows.weapon ) row.attune = mayAttune(actor, row.item);
     context.weapons = rows.weapon.map(row => {
       const kind = row.item.system.ranged ? "ranged" : "melee";
       const w = weaponNumbers(actor, row.item);
@@ -1362,6 +1364,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const item = this.#item(target);
     if ( !item ) return;
     const on = !item.system.active;
+    // A lightsaber's crystal: its benefit comes with being attuned to the weapon.
+    const saber = on ? crystalIn(item) : null;
+    if ( saber ) return attune(this.actor, saber);
     // What runs on an energy cell needs something left in it.
     const dry = on ? noPower(this.actor, item) : "";
     if ( dry ) return ui.notifications.warn(game.i18n.format("SAGA.Run.noPower", { name: dry }));
@@ -1462,6 +1467,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #gainSlot(event, target) { return gainSlot(this.actor, this.#item(target)); }
 
   static #reloadWeapon(event, target) { const item = this.#item(target); return item ? reload(this.actor, item) : null; }
+
+  /** Attune to a lightsaber of one's own making. */
+  static #attuneBlade(event, target) { const item = this.#item(target); return item ? attune(this.actor, item) : null; }
 
   /** Light a lightsaber, or put it out. */
   static #switchBlade(event, target) { const item = this.#item(target); return item ? switchBlade(this.actor, item) : null; }

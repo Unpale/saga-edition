@@ -8,7 +8,7 @@
 
 import { penaltiesFor, autofireOf, bandsOf } from "./traits.mjs";
 import { modeView, modePicked } from "./firemode.mjs";
-import { warnOut } from "./blades.mjs";
+import { warnOut, attunedBonus } from "./blades.mjs";
 import { coverAboard } from "./vehicle.mjs";
 import { againstMe, under } from "./fleet.mjs";
 import { SAGA } from "./config.mjs";
@@ -107,7 +107,7 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   const props = asClub ? ["melee", "asClub", "bludgeoning", bothHands ? "twoHanded" : "oneHanded"] : [
     kind, ...(hurled ? ["thrown"] : []), ...(sy.natural ? ["natural", "unarmed"] : item.flags?.[ID]?.bare ? ["unarmed"] : []), ...(sy.improvised ? ["improvised"] : []),
     ...((hurled || (sy.ranged && (sy.range === "thrown"))) ? ["thrownWeapon"] : []), ...(lightsaber ? ["lightsaber"] : []), ...(sy.exotic ? ["exotic"] : []), ...(light ? ["light"] : []),
-    bothHands ? "twoHanded" : "oneHanded", ...(sy.damage2 ? ["doubleWeapon"] : []), ...(sy.ion ? ["ion"] : []), ...(sy.selfBuilt ? ["selfBuilt"] : []),
+    bothHands ? "twoHanded" : "oneHanded", ...(sy.damage2 ? ["doubleWeapon"] : []), ...(sy.ion ? ["ion"] : []), ...(sy.selfBuilt ? ["selfBuilt"] : []), ...(attunedBonus(actor, item) ? ["attuned"] : []),
     // (On foot aboard a starship, where the scene says it is one.)
     ...(((actor.token?.parent ?? actor.getActiveTokens?.(false, true)?.find(t => t.parent === globalThis.canvas?.scene)?.parent)?.flags?.[ID]?.aboardStarship) ? ["aboardStarship"] : []), ...((sy.stock === "extended") ? ["stockExtended"] : []),
     ...[sy.damageType, sy.damageTypeMode === "and" ? sy.damageTypeAlt : ""].filter(type => ["energy", "bludgeoning", "piercing", "slashing"].includes(type))];

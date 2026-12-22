@@ -329,7 +329,7 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   melee, ranged, unarmed, lightsaber, exotic, light, oneHanded, twoHanded (held in two hands),
  *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
  */
-SAGA.modifierWhen = ["natural1", "damagedByMe", "notProficient", "selfBuilt", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
+SAGA.modifierWhen = ["natural1", "damagedByMe", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
   "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
   "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "noAllyCloser", "shortOrCloser",
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
@@ -502,10 +502,11 @@ SAGA.maimPenalty = -5;
  * for a character with the quickDraw rule.
  */
 /**
- * A lightsaber's blade: what lighting it takes, how far it glows (squares, dim; bright to half of it) and how strongly, the
- * colours there are, and the one it has when neither it nor its crystal says.
+ * A lightsaber's blade: what lighting it takes; its glow, faint: how many squares it reaches, how strong its colour is and how
+ * much it brightens what it falls on; the colours there are, and the one it has when neither it nor its crystal says; and what
+ * attuning to one of one's own making takes, beside a Force Point.
  */
-SAGA.blade = { action: "swift", glow: 2, strength: 0.5, usual: "blue",
+SAGA.blade = { action: "swift", glow: 2, strength: 0.3, brightens: 0.1, usual: "blue", attune: "fullRound",
   colors: { blue: "#2f7bff", green: "#35e04a", red: "#ff2a2a", purple: "#a04bff", yellow: "#ffe23d", orange: "#ff8c1a", cyan: "#3df0ff", silver: "#dfe8f5", white: "#ffffff", magenta: "#ff4bd0" } };
 
 SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "move", pickUp: "move", handle: "move", drop: "swift", quickDraw: "swift" };
@@ -526,8 +527,8 @@ SAGA.coreRules = [
   { name: "SAGA.Core.helplessTarget", modifiers: [{ target: "attack.melee", value: 5, type: "position", when: ["targetHelpless"] }] },
   { name: "SAGA.Core.prone", modifiers: [{ target: "attack.melee", value: -5, state: ["prone"] }] },
   { name: "SAGA.Core.intoMelee", modifiers: [{ target: "attack.ranged", value: -5, type: "into melee", when: ["intoMelee"] }] },
-  // A lightsaber its wielder built and attuned (a Force Point, once): +1 on its attacks, for that wielder alone.
-  { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.melee", value: 1, when: ["selfBuilt", "lightsaber"] }] }
+  // A lightsaber its wielder built and is attuned to: +1 on its attacks, unless its crystal gives something of its own instead.
+  { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.all", value: 1, when: ["attuned", "lightsaber"] }] }
 ];
 /** A charge: the bonus on the attack, and what it costs the charger's Reflex Defense until their next turn. */
 SAGA.charge = { attack: 2, reflex: -2 };

@@ -110,7 +110,7 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>The lightsaber deals 1 more die of damage to a target whose Shield Rating is up and would reduce the damage.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action: switch the crystal on then. The benefit takes the place of the usual +1 on attack rolls.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>The lightsaber deals 1 more die of damage to a target whose Shield Rating is up and would reduce the damage.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>"
   },
   "effects": [],
   "folder": null,

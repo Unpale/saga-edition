@@ -93,7 +93,7 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>With the lightsaber in hand, a natural 19 on a Use the Force check to activate a Force power gives back some spent Force powers: every one with the light side descriptor if your Dark Side Score is 0, every one with the dark side descriptor if it is 1 or more. A natural 20 still gives back all of them.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action: switch the crystal on then. The benefit takes the place of the usual +1 on attack rolls.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>With the lightsaber in hand, a natural 19 on a Use the Force check to activate a Force power gives back some spent Force powers: every one with the light side descriptor if your Dark Side Score is 0, every one with the dark side descriptor if it is 1 or more. A natural 20 still gives back all of them.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>"
   },
   "effects": [],
   "folder": null,

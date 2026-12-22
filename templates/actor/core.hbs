@@ -51,7 +51,7 @@
             <img src="{{img}}" alt="">
             <a class="item-name" data-action="editItem">{{name}}</a>
             {{#if stack}}<span class="stack{{#if stack.none}} none{{/if}}" data-tooltip="{{localize 'SAGA.Stack.tip'}}"><a data-action="stackStep" data-by="-1"><i class="fa-solid fa-minus" inert></i></a><b>{{stack.count}}</b><a data-action="stackStep" data-by="1"><i class="fa-solid fa-plus" inert></i></a></span>{{/if}}
-            {{#if blade}}<button type="button" class="roll blade{{#if blade.lit}} is-lit{{/if}}" data-action="switchBlade" aria-pressed="{{blade.lit}}" style="--blade:{{blade.color}}"><i inert></i>{{#if blade.lit}}{{localize "SAGA.Blade.putOut"}} {{{sagaAction "free"}}}{{else}}{{localize "SAGA.Blade.light"}} {{{sagaAction "swift"}}}{{/if}}</button>{{/if}}
+            {{#if attune}}<button type="button" class="roll" data-action="attuneBlade">{{localize "SAGA.Blade.attune"}} {{{sagaAction "fullRound"}}}</button>{{/if}}{{#if blade}}<button type="button" class="roll blade{{#if blade.lit}} is-lit{{/if}}" data-action="switchBlade" aria-pressed="{{blade.lit}}" style="--blade:{{blade.color}}"><i inert></i>{{#if blade.lit}}{{localize "SAGA.Blade.putOut"}} {{{sagaAction "free"}}}{{else}}{{localize "SAGA.Blade.light"}} {{{sagaAction "swift"}}}{{/if}}</button>{{/if}}
             <button type="button" class="roll" data-action="rollWeaponAttack">{{localize "SAGA.Roll.attack"}} {{attack}}</button>
             <button type="button" class="roll" data-action="rollWeaponDamage">{{#if damage}}{{damage}} {{damageBonus}}{{else}}{{localize "SAGA.Roll.damage"}}{{/if}}</button>
           </div>

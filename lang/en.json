@@ -613,7 +613,7 @@
       "PrimedShot": "Primed shot",
       "primed": "{name} primes {weapon}: ready at the start of the next turn, if no attack is made with it before.",
       "NaturalWeapon": "Grows a natural weapon (its damage)",
-      "SelfBuilt": "Built by its wielder",
+      "SelfBuilt": "Built by its wielder, who is attuned to it",
       "Lit": "Lit",
       "BladeColor": "Blade color",
       "Clearance": "Security clearance"
@@ -2794,6 +2794,7 @@
       "damagedByMe": "a creature you damaged in this fight",
       "notProficient": "with a weapon it is not proficient with",
       "selfBuilt": "with a weapon its wielder built",
+      "attuned": "with a lightsaber its wielder built and is attuned to",
       "coupDeGrace": "a coup de grace"
     },
     "State": {
@@ -5534,6 +5535,11 @@
       "did": "igniting {name}",
       "out": "{name} is not lit.",
       "notInHand": "{name} is not in hand.",
+      "attune": "Attune",
+      "attuning": "attuning to {name}",
+      "attunePlain": "Spend a Force Point to attune to {name}? You get +1 on attack rolls with it from then on.",
+      "attuneCrystal": "Spend a Force Point to attune to {name}? You get the benefit of its {crystal} from then on.",
+      "notMaker": "Only the one who built {name} can attune to it.",
       "fromCrystal": "Its crystal's color",
       "noColor": "None of its own",
       "color": {

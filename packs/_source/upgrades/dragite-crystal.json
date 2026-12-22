@@ -89,7 +89,7 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>A critical hit with the lightsaber deals 1 more die of damage, which is sonic damage and is added after the damage is multiplied.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action: switch the crystal on then. The benefit takes the place of the usual +1 on attack rolls.</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>A critical hit with the lightsaber deals 1 more die of damage, which is sonic damage and is added after the damage is multiplied.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>"
   },
   "effects": [],
   "folder": null,

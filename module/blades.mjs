@@ -2,7 +2,7 @@
  * A lightsaber's blade: lit or not, its colour, and the glow it gives off on the map.
  *
  * Lighting it is a swift action; drawing it lights it for someone proficient with it; putting it out is free, and it goes
- * out when it leaves the hand. The glow is worked out each time a token's data is prepared, so nothing is written to the token.
+ * out when it leaves the hand. One its wielder built can be attuned to them (a Force Point, a full-round action). The glow is worked out each time a token's data is prepared, so nothing is written to the token.
  */
 import { SAGA } from "./config.mjs";
 
@@ -28,7 +28,35 @@ export function bladeOf(s, upgrades = []) {
 }
 
 /** The same, for a weapon a character carries. */
-export const bladeView = item => bladeOf(item.system, (item.parent?.itemTypes?.upgrade ?? []).filter(u => (u.system.fittedTo === item.id) && !u.system.off).map(u => u.system));
+export const bladeView = item => bladeOf(item.system, fittedTo(item).map(u => u.system));
+const fittedTo = item => (item.parent?.itemTypes?.upgrade ?? []).filter(u => (u.system.fittedTo === item.id) && !u.system.off);
+/** The crystal in a lightsaber: the one upgrade of the set "crystal" on it. */
+const crystalOf = item => fittedTo(item).find(u => u.system.alone === "crystal") ?? null;
+
+/** Whether this character is attuned to a lightsaber. */
+export const attuned = (actor, item) => !!(item?.system?.lightsaber && item.system.selfBuilt && (!item.system.attunedTo || (item.system.attunedTo === actor?.uuid)));
+/** ... and has the ordinary +1 of it: a crystal fitted gives what it gives in place of that. */
+export const attunedBonus = (actor, item) => attuned(actor, item) && !crystalOf(item);
+/** Whether to offer it: one of their own making, not attuned yet. */
+export const mayAttune = (actor, item) => !!(item?.system?.lightsaber && item.system.madeBy && (item.system.madeBy === actor?.uuid) && !attuned(actor, item));
+
+/** Attune to a lightsaber of one's own making: a Force Point and a full-round action. Its crystal's benefit begins with it. */
+export async function attune(actor, item) {
+  const s = item?.system;
+  if ( !s?.lightsaber ) return;
+  if ( s.madeBy && (s.madeBy !== actor.uuid) ) { ui.notifications.warn(B("notMaker", { name: item.name })); if ( !game.user.isGM ) return; }
+  if ( (actor.system.forcePoints?.value ?? 0) < 1 ) return ui.notifications.warn("SAGA.Force.none", { localize: true });
+  const crystal = crystalOf(item), text = foundry.utils.escapeHTML(crystal ? B("attuneCrystal", { name: item.name, crystal: crystal.name }) : B("attunePlain", { name: item.name }));
+  if ( !(await foundry.applications.api.DialogV2.confirm({ window: { title: B("attune") }, rejectClose: false, content: `<p>${text}</p>` })) ) return;
+  const { takeAction } = await import("./turn.mjs"), { spendForcePoint } = await import("./forcepoints.mjs");
+  if ( !(await takeAction(actor, SAGA.blade.attune, { what: B("attuning", { name: item.name }) })) || !(await spendForcePoint(actor)) ) return;
+  const updates = [{ _id: item.id, "system.selfBuilt": true, "system.attunedTo": actor.uuid }];
+  if ( crystal?.system.activatable ) updates.push({ _id: crystal.id, "system.active": true });
+  return actor.updateEmbeddedDocuments("Item", updates);
+}
+
+/** The lightsaber a crystal is in, when switching the crystal on is attuning to it. */
+export const crystalIn = item => { const w = (item?.system?.alone === "crystal") ? item.parent?.items?.get(item.system.fittedTo) : null; return w?.system.lightsaber ? w : null; };
 
 /** The glow of whatever lit blades a creature holds: the one that reaches furthest. Null: none. */
 export function glowOf(actor) {
@@ -42,7 +70,9 @@ export function shineOn(token) {
   if ( !blade ) return;
   const reach = blade.glow * (token.parent?.grid?.distance ?? 1);
   if ( Math.max(token.light.dim, token.light.bright) >= reach ) return;
-  Object.assign(token.light, { dim: reach, bright: reach / 2, color: foundry.utils.Color.from(blade.color), alpha: SAGA.blade.strength, angle: 360 });
+  // A faint glow, fading from the token outwards. Only a crystal made to shine lights things up as a lamp does.
+  const lamp = blade.glow > SAGA.blade.glow;
+  Object.assign(token.light, { dim: reach, bright: lamp ? reach : 0, color: foundry.utils.Color.from(blade.color), alpha: SAGA.blade.strength, luminosity: lamp ? SAGA.blade.brightens * 3 : SAGA.blade.brightens, attenuation: 1, angle: 360 });
 }
 
 /** Light the blade (a swift action) or put it out (free). */

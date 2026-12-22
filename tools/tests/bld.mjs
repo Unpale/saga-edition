@@ -1,5 +1,5 @@
 // Lightsaber blades: whose colour counts, how far they glow, and when one is lit.   node tools/tests/bld.mjs
-import { bladeOf, isLit, isOut, glowOf } from "../../module/blades.mjs";
+import { bladeOf, isLit, isOut, glowOf, attuned, attunedBonus, mayAttune } from "../../module/blades.mjs";
 let fails = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if ( !ok ) fails++; console.log(ok ? "pass" : "FAIL", name, ok ? "" : `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`); };
 const red = { bladeColor: "red" }, bright = { bladeColor: "silver", bladeGlow: 6, activatable: true };
@@ -12,4 +12,9 @@ const saber = (lit, carry, more = {}) => ({ id: "a", system: { lightsaber: true,
 eq("lit only in hand", [isLit(saber(true, "held")), isLit(saber(true, "carried")), isLit(saber(false, "held"))], [true, false, false]);
 eq("out only in hand", [isOut(saber(false, "held")), isOut(saber(false, "carried")), isOut(saber(true, "held"))], [true, false, false]);
 eq("no glow with none lit", glowOf({ itemTypes: { weapon: [saber(false, "held")] } }), null);
+const me = { uuid: "me" }, you = { uuid: "you" }, own = (more, ups = []) => ({ id: "a", parent: { itemTypes: { upgrade: ups } }, system: { lightsaber: true, ...more } });
+const crystal = { system: { fittedTo: "a", alone: "crystal" } };
+eq("attuned: its builder alone", [attuned(me, own({ selfBuilt: true, attunedTo: "me" })), attuned(you, own({ selfBuilt: true, attunedTo: "me" })), attuned(me, own({ selfBuilt: true }))], [true, false, true]);
+eq("+1, or the crystal's own instead", [attunedBonus(me, own({ selfBuilt: true })), attunedBonus(me, own({ selfBuilt: true }, [crystal]))], [true, false]);
+eq("offered on one's own work, once", [mayAttune(me, own({ madeBy: "me" })), mayAttune(you, own({ madeBy: "me" })), mayAttune(me, own({})), mayAttune(me, own({ madeBy: "me", selfBuilt: true, attunedTo: "me" }))], [true, false, false, false]);
 console.log(fails ? `${fails} FAILED` : "all pass"); process.exitCode = fails ? 1 : 0;
