@@ -232,7 +232,23 @@ function pickStretch(list) {
   });
 }
 
-/** Strike a stretch of wall within reach of the token one controls: with a weapon, unarmed, or by Strength. */
+/** The longest a character keeps at a wall by themselves, out of a fight: in rounds (an hour). */
+const KEEP_AT_MOST = 600;
+
+/** Whether a weapon's best damage could get past the wall's damage reduction at all. */
+async function getsThrough(formula, stats, ignoreDR) {
+  if ( ignoreDR || !(stats.dr > 0) ) return true;
+  try { return (await new foundry.dice.Roll(formula).evaluate({ maximize: true })).total > stats.dr; } catch { return true; }
+}
+
+/** A duration in rounds, in words. */
+const roundsText = n => { const s = n * 6, m = Math.floor(s / 60), r = s % 60; return m ? (r ? B("minutesSeconds", { m, s: r }) : B("minutes", { m })) : B("seconds", { s }); };
+
+/**
+ * Strike a stretch of wall within reach of the token one controls: with a weapon, unarmed, or by Strength. In a fight it is one
+ * blow, a standard action. Out of one, the character keeps at it with that weapon until the stretch gives way (or an hour has
+ * gone), and the clock moves on by as long as it took. A weapon that cannot get past the wall's damage reduction says so first.
+ */
 export async function strikeWall() {
   const token = canvas.tokens?.controlled.find(t => t.actor?.isOwner) ?? null, actor = token?.actor;
   if ( !actor ) return ui.notifications.warn(B("noToken"));
@@ -240,43 +256,70 @@ export async function strikeWall() {
   if ( !list.length ) return ui.notifications.warn(B("noneInReach", { name: token.name }));
   const s = await pickStretch(list);
   if ( !s ) return;
-  const w = s.wall.flags[ID].wall, stats = wallStats(w), R = await import("./rolls.mjs");
-  const weapons = [...(actor.itemTypes.weapon ?? []).filter(x => x.system.natural || (x.system.carry === "held")), R.unarmedStrike(actor)].filter(Boolean);
+  const w = s.wall.flags[ID].wall, stats = wallStats(w), R = await import("./rolls.mjs"), name = wallName(w);
+  const fight = !!(game.combat?.started && game.combat.combatants.some(c => c.actor === actor));
+  const weapons = [...(actor.itemTypes.weapon ?? []).filter(x => x.system.natural || (x.system.carry === "held")), R.unarmedStrike(actor)].filter(Boolean).map(weapon => {
+    const n = R.weaponNumbers(actor, weapon, R.rollContext(actor));
+    return { weapon, n, formula: [R.addDice(n.formula || "1d4", n.damageDice ?? 0), n.damage ? String(n.damage) : ""].filter(Boolean).join(" + "), ignoreDR: !!n.ignoreDR || !!weapon.system?.lightsaber };
+  });
+  for ( const x of weapons ) x.through = await getsThrough(x.formula, stats, x.ignoreDR);
   const steps = (w.steps ?? [])[s.i] ?? 0, dc = stats.breakDc ? stats.breakDc + (SAGA.conditionTrack[Math.min(steps, SAGA.conditionTrack.length - 1)]?.penalty ?? 0) : 0;
-  const how = await foundry.applications.api.DialogV2.wait({ window: { title: B("strikeTitle", { name: wallName(w) }), icon: "fa-solid fa-hammer" }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
-    buttons: [...weapons.map((x, n) => ({ action: `w${n}`, label: x.name })), ...(dc ? [{ action: "str", label: B("byStrength", { dc }) }] : [])] });
+  const how = await foundry.applications.api.DialogV2.wait({ window: { title: B("strikeTitle", { name }), icon: "fa-solid fa-hammer" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
+    content: `<p class="hint">${esc(B(fight ? "oneBlow" : "keepAtIt"))}</p>`,
+    buttons: [...weapons.map((x, n) => ({ action: `w${n}`, label: x.through ? x.weapon.name : B("tooWeak", { weapon: x.weapon.name }), disabled: !fight && !x.through })),
+      ...(dc ? [{ action: "str", label: B("byStrength", { dc }) }] : [])] });
   if ( !how ) return;
-  const { takeAction } = await import("./turn.mjs");
-  if ( !(await takeAction(actor, "standard", { what: B("strikeTitle", { name: wallName(w) }) })) ) return;
   const speaker = foundry.documents.ChatMessage.implementation.getSpeaker({ token: token.document });
+  const at = { scene: s.wall.parent.id, wall: s.wall.id, i: s.i, noise: fight ? "" : B("noise", { who: token.name, name }) };
+  if ( fight ) { const { takeAction } = await import("./turn.mjs"); if ( !(await takeAction(actor, "standard", { what: B("strikeTitle", { name }) })) ) return; }
   if ( how === "str" ) {
     const roll = await new foundry.dice.Roll("1d20 + @mod", { mod: actor.system.abilities?.str?.mod ?? 0 }).evaluate(), ok = roll.total >= dc;
-    await roll.toMessage({ speaker, flavor: esc(B(ok ? "brokeIt" : "heldFast", { name: wallName(w), dc })) });
-    if ( ok ) await relay("hitOneStretch", { scene: s.wall.parent.id, wall: s.wall.id, i: s.i, broken: true });
-    return;
+    await roll.toMessage({ speaker, flavor: esc(B(ok ? "brokeIt" : "heldFast", { name, dc })) });
+    return relay("hitOneStretch", { ...at, broken: ok, seconds: fight ? 0 : 6 });
   }
-  const weapon = weapons[Number(how.slice(1))], n = R.weaponNumbers(actor, weapon, R.rollContext(actor));
-  const attack = await new foundry.dice.Roll("1d20 + @mod", { mod: n.attack }).evaluate(), natural = attack.dice[0].results[0].result;
+  const x = weapons[Number(how.slice(1))];
+  // Out of a fight: blow after blow, until it gives way or the hour is gone.
+  if ( !fight ) {
+    let state = { taken: (w.taken ?? [])[s.i] ?? 0, steps }, rounds = 0, done = false, destroyed = false;
+    while ( !done && (rounds < KEEP_AT_MOST) ) {
+      rounds++;
+      const a = await new foundry.dice.Roll("1d20 + @mod", { mod: x.n.attack }).evaluate(), nat = a.dice[0].results[0].result;
+      if ( !((nat === 20) || ((nat !== 1) && (a.total >= STRETCH_REFLEX))) ) continue;
+      const r = hitStretch(stats, state, (await new foundry.dice.Roll(x.formula).evaluate()).total, x.ignoreDR);
+      state = { taken: r.taken, steps: r.steps }; done = r.down; destroyed = r.destroyed;
+    }
+    const line = done ? B("keptGaveWay", { who: token.name, name, weapon: x.weapon.name, time: roundsText(rounds) })
+      : B("keptStands", { who: token.name, name, weapon: x.weapon.name, time: roundsText(rounds), left: Math.max(0, stats.hp - state.taken) });
+    await foundry.documents.ChatMessage.implementation.create({ speaker, content: `<div class="saga-effect-card"><p><strong>${esc(B("strikeTitle", { name }))}</strong></p><p>${esc(line)}</p></div>` });
+    return relay("hitOneStretch", { ...at, set: { ...state, down: done, destroyed }, seconds: rounds * 6 });
+  }
+  // In a fight: one blow.
+  const attack = await new foundry.dice.Roll("1d20 + @mod", { mod: x.n.attack }).evaluate(), natural = attack.dice[0].results[0].result;
   const hit = (natural === 20) || ((natural !== 1) && (attack.total >= STRETCH_REFLEX));
-  const formula = [R.addDice(n.formula || "1d4", n.damageDice ?? 0), n.damage ? String(n.damage) : ""].filter(Boolean).join(" + ");
-  const damage = hit ? await new foundry.dice.Roll(formula).evaluate() : null;
-  const ignoreDR = !!n.ignoreDR || !!weapon.system?.lightsaber;
-  const r = hit ? hitStretch(stats, { taken: (w.taken ?? [])[s.i] ?? 0, steps }, damage.total, ignoreDR) : null;
-  const line = !hit ? B("missed", { name: wallName(w), total: attack.total, reflex: STRETCH_REFLEX }) : !r.dealt ? B("noDent", { name: wallName(w), damage: damage.total })
-    : B("struck", { name: wallName(w), dealt: r.dealt, left: Math.max(0, stats.hp - r.taken) });
+  const damage = hit ? await new foundry.dice.Roll(x.formula).evaluate() : null;
+  const r = hit ? hitStretch(stats, { taken: (w.taken ?? [])[s.i] ?? 0, steps }, damage.total, x.ignoreDR) : null;
+  const line = !hit ? B("missed", { name }) : !r.dealt ? B("noDent", { name, damage: damage.total }) : B("struck", { name, dealt: r.dealt, left: Math.max(0, stats.hp - r.taken) });
   await foundry.documents.ChatMessage.implementation.create({ speaker, rolls: [attack, ...(damage ? [damage] : [])],
-    content: `<div class="saga-effect-card"><p><strong>${esc(B("strikeTitle", { name: wallName(w) }))}</strong> ${esc(weapon.name)}</p><p>${esc(B("attackLine", { total: attack.total, reflex: STRETCH_REFLEX }))}${damage ? ` · ${esc(B("damageLine", { total: damage.total }))}` : ""}</p><p>${esc(line)}</p></div>` });
-  if ( hit && r.dealt ) await relay("hitOneStretch", { scene: s.wall.parent.id, wall: s.wall.id, i: s.i, amount: damage.total, ignoreDR });
+    content: `<div class="saga-effect-card"><p><strong>${esc(B("strikeTitle", { name }))}</strong> ${esc(x.weapon.name)}</p><p>${esc(B("attackLine", { total: attack.total, reflex: STRETCH_REFLEX }))}${damage ? ` · ${esc(B("damageLine", { total: damage.total }))}` : ""}</p><p>${esc(line)}</p></div>` });
+  if ( hit && r.dealt ) await relay("hitOneStretch", { ...at, amount: damage.total, ignoreDR: x.ignoreDR });
 }
 
-/** One stretch takes a hit, or is broken outright (by Strength). Done by the GM's client. */
-async function hitOne({ scene: id, wall: wid, i, amount = 0, ignoreDR = false, broken = false }) {
+/**
+ * One stretch takes a hit, is broken outright (by Strength), or is set to what a long while at it came to. The clock moves on
+ * by the time it took, and out of a fight the GM is told privately that it can be heard. Done by the GM's client.
+ */
+async function hitOne({ scene: id, wall: wid, i, amount = 0, ignoreDR = false, broken = false, set = null, seconds = 0, noise = "" }) {
   const scene = game.scenes.get(id), wall = scene?.walls.get(wid), w = wall?.flags?.[ID]?.wall, stats = wallStats(w);
+  if ( noise ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: B("title") }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<p>${esc(noise)}</p>` });
+  if ( seconds > 0 ) await game.time.advance(seconds);
   if ( !stats || w.broken ) return;
   const parts = sections(wall, scene.grid.size), taken = parts.map((p, n) => (w.taken ?? [])[n] ?? 0), steps = parts.map((p, n) => (w.steps ?? [])[n] ?? 0), down = parts.map(() => false);
-  if ( broken ) down[i] = true;
-  else { const r = hitStretch(stats, { taken: taken[i], steps: steps[i] }, amount, ignoreDR); taken[i] = r.taken; steps[i] = r.steps; down[i] = r.down;
-    if ( r.down ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: B("title") }, content: `<div class="saga-effect-card"><p>${esc(B(r.destroyed ? "destroyed" : "disabled", { name: wallName(w), n: 1, dealt: r.dealt }))}</p></div>` }); }
+  let destroyed = false, dealt = 0;
+  if ( set ) { taken[i] = set.taken; steps[i] = set.steps; down[i] = !!set.down; destroyed = !!set.destroyed; }
+  else if ( broken ) down[i] = true;
+  else if ( amount > 0 ) { const r = hitStretch(stats, { taken: taken[i], steps: steps[i] }, amount, ignoreDR); taken[i] = r.taken; steps[i] = r.steps; down[i] = r.down; destroyed = r.destroyed; dealt = r.dealt; }
+  else return;
+  if ( down[i] && !set && !broken ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: B("title") }, content: `<div class="saga-effect-card"><p>${esc(B(destroyed ? "destroyed" : "disabled", { name: wallName(w), n: 1, dealt }))}</p></div>` });
   if ( !down.some(Boolean) ) return wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps });
   return cut(wall, parts, taken, steps, down);
 }

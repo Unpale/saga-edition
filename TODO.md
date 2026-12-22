@@ -13,7 +13,9 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
   (area attacks, explosives and mines placed on the map) hurts each square-long stretch it reaches, less its damage reduction (a
   lightsaber ignores it), with threshold steps; a stretch disabled or destroyed opens while the rest stands. Mended from the wall's
   settings. A character can strike one 5-foot stretch within reach (a scene control shown only where there are breakable walls), with a
-  weapon or unarmed against Reflex 5, or break it by Strength against its Break DC. Not done: shooting a wall from farther away,
+  weapon or unarmed against Reflex 5, or break it by Strength against its Break DC. In a fight it is one blow; out of one, the character keeps at it
+  until it gives way or an hour has gone, and the clock moves on. A weapon that cannot get past the damage reduction says so (out of a
+  fight it cannot be chosen), and out of a fight the GM is told privately that it can be heard. Not done: shooting a wall from farther away,
   Breaching Explosive, and a Force power's area.
 
 ## Lightsabers
