@@ -1,3 +1,4 @@
+import { slotsOf } from "../sounds.mjs";
 import { rowsText, parseRows, useChoices } from "../skilluse.mjs";
 import { creditText } from "../config.mjs";
 import { addFinders } from "../picker.mjs";
@@ -612,7 +613,10 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         }
         return [{ field, name: `system.${name}`, value: stored[name] }];
       });
-    context.hasSound = ["weapon", "forcePower", "hazard"].includes(item.type) || ((item.type === "vehicleSystem") && (system.category === "weapon"));
+    // (One in a locked compendium has no fields to open: the GM finds its sounds on its plain side.)
+    const sounds = slotsOf(item).length > 0;
+    context.hasSound = sounds && this.isEditable;
+    context.soundInView = sounds && !this.isEditable && game.user.isGM;
     // The fields in groups, so the sheet reads as a few cards and not one long column.
     // A hazard's fields go in its own two cards, whatever other card has a field of the same name.
     const own = (item.type === "hazard") ? ["attacks", "comesBack"] : [];

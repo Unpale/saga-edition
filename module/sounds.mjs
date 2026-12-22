@@ -4,15 +4,15 @@
  *
  *     World setting "sounds": { moment: { files: [path], volume: 0 to 1, gm: only the GM hears it } }. What there is to set: SAGA.sounds.
  *     Client setting "soundVolume": how loud this user has them, 0 for none.
- *     Flag "sound" on a weapon, a ship's weapon, a Force power, a hazard: its own, in place of its kind's. Flags "sound" (hurt) and "soundDown"
- *     (brought down) on an actor.
+ *     Flag "sounds" on a weapon, a ship's weapon, a Force power, a hazard, an actor: its own, { slot: { files, volume } }, in place of the general ones.
+ *     World setting "soundsOfKind": the same for every copy of a thing, by kindOf() (its type and name). What a thing has slots for: slotsOf().
  *
  * Two ways a moment is noticed. What everybody's client learns of anyway (a card in the chat, a document changed) each client hears of by itself:
  * the hooks below. The rest is said by the client it happens on, with sfx(), to all of them:
  *
  *     sfx("alarm", { scene })             scene: only those looking at it (the GM always)
  *     sfx("timeUp", { gm: true })         only the GM
- *     sfx("trap", { own: path })          its own sound first
+ *     sfx("trap", { own: ownsOf(item) })  its own sound first
  */
 import { SAGA } from "./config.mjs";
 
@@ -30,12 +30,38 @@ export function setFor(key, stored = {}) {
   return { files: mine.files ?? (def.preset ? [def.preset] : []), volume: mine.volume ?? VOLUME, gm: !!def.gm || !!mine.gm };
 }
 
-/** The first of some moments that has a sound: { key, src, volume, gm }, or null. own: a file that goes before any. pick: which of so many. */
-export function choose(keys, stored, own = "", pick = n => Math.floor(Math.random() * n)) {
-  const list = [keys].flat().filter(k => k && momentOf(k));
-  if ( own && list.length ) { const { volume, gm } = setFor(list[0], stored); return { key: list[0], src: own, volume, gm }; }
-  for ( const key of list ) { const s = setFor(key, stored); if ( s.files.length ) return { key, src: s.files[pick(s.files.length)], volume: s.volume, gm: s.gm }; }
+const slotFor = key => Object.keys(SAGA.soundSlots).find(slot => SAGA.soundSlots[slot].includes(key)) ?? null;
+/**
+ * The first of some moments that has a sound: { key, src, volume, gm }, or null. For each, the thing's own comes before the general one.
+ * @param {object[]} owns   The thing's own sounds, then those of every copy of it (ownsOf)
+ * @param {Function} pick   Which of so many
+ */
+export function choose(keys, stored, owns = [], pick = n => Math.floor(Math.random() * n)) {
+  for ( const key of [keys].flat().filter(k => k && momentOf(k)) ) {
+    const s = setFor(key, stored), slot = slotFor(key), own = slot ? (owns ?? []).map(o => o?.[slot]).find(o => o?.files?.length) : null, from = own ?? s;
+    if ( from.files.length ) return { key, src: from.files[pick(from.files.length)], volume: from.volume ?? VOLUME, gm: s.gm };
+  }
   return null;
+}
+
+/** The sounds a thing can have of its own, each with the word for it (SAGA.Sound.slot). */
+export function slotsOf(doc) {
+  const s = doc.system ?? {}, loaded = s.ammoCapacity > 0;
+  if ( doc.documentName === "Actor" ) return ["hurt", "down"].map(k => [k, k]);
+  if ( doc.type === "forcePower" ) return [["use", "used"]];
+  if ( doc.type === "hazard" ) return [["use", s.explosive ? "explodes" : "strikes"]];
+  if ( doc.type === "vehicleSystem" ) return (s.category === "weapon") ? [["use", "fire"]] : [];
+  if ( doc.type !== "weapon" ) return [];
+  if ( s.lightsaber ) return ["ignite", ["use", "swing"], "hit", "extinguish"].map(k => Array.isArray(k) ? k : [k, k]);
+  if ( s.group === "Grenades" ) return [["use", "thrown"], ["hit", "hit"]];
+  if ( !s.ranged ) return [["use", "swing"], ["hit", "hit"]];
+  return [["use", "fire"], ...(s.stun ? [["stun", "stun"]] : []), ...(s.autofire ? [["autofire", "autofire"]] : []), ["hit", "hit"], ...(loaded ? [["reload", "reload"], ["empty", "empty"]] : [])];
+}
+
+/** What every copy of a thing goes by: its type and its name. (For a token's creature, the name of the actor it was made from.) */
+export function kindOf(doc) {
+  const actor = doc.documentName === "Actor", name = (actor ? doc.token?.baseActor?.name : null) ?? doc.name ?? "";
+  return `${actor ? "actor" : (doc.type ?? "hazard")}:${name.trim().toLowerCase()}`;
 }
 
 /** The moments a shot or a blow may be, the most particular first. w: the weapon's fields, if there is one. */
@@ -80,10 +106,13 @@ export function harmKinds(was, now, vehicle = false) {
 /* -------------------------------------------- */
 
 export const stored = () => game.settings.get(ID, "sounds") ?? {};
+export const storedKinds = () => game.settings.get(ID, "soundsOfKind") ?? {};
+/** The own sounds of a thing: this copy's, then every copy's. (Of a hazard also as the plain object it is dealt with as.) */
+export const ownsOf = doc => doc ? [doc.flags?.[ID]?.sounds ?? doc.sounds ?? null, storedKinds()[kindOf(doc)] ?? null].filter(Boolean) : [];
 const last = new Map();
 
 /** Play a moment on this client alone, if it has a sound. Several of the same at once are one. */
-export function hear(keys, { own = "", gm = false, wait = 0 } = {}) {
+export function hear(keys, { own = [], gm = false, wait = 0 } = {}) {
   const mine = game.settings.get(ID, "soundVolume") / 100, s = choose(keys, stored(), own);
   if ( !s || !(mine > 0) || !(s.volume > 0) || game.audio.locked || ((gm || s.gm) && !game.user.isGM) ) return false;
   const now = Date.now(), gap = momentOf(s.key).gap ?? 150;
@@ -96,7 +125,7 @@ export const sound = (src, volume) => game.audio.play(src, { volume, context: ga
 
 const looking = scene => !scene || game.user.isGM || (canvas?.scene?.id === scene);
 /** Say to every client that something happened. actor: only those who can know of it. */
-export function sfx(keys, { own = "", gm = false, scene = null, actor = null } = {}) {
+export function sfx(keys, { own = [], gm = false, scene = null, actor = null } = {}) {
   if ( !game.ready || !choose(keys, stored(), own) ) return;
   const data = { keys, own, gm, scene: scene?.id ?? scene ?? null, actor: actor?.uuid ?? null };
   if ( !gm || !game.user.isGM || (game.users.filter(u => u.active && u.isGM).length > 1) ) game.socket.emit(`system.${ID}`, { op: "sound", data });
@@ -129,8 +158,7 @@ function harm(actor, keys) {
   harmed.set(actor.uuid, set);
   setTimeout(() => {
     harmed.delete(actor.uuid);
-    const list = WEIGHT.filter(k => set.has(k)), fell = ["killed", "shipDestroyed", "down"].includes(list[0]), f = actor.flags?.[ID] ?? {};
-    hear(list, { own: fell ? (f.soundDown || f.sound) : ["shield", "shipShields"].includes(list[0]) ? "" : f.sound });
+    hear(WEIGHT.filter(k => set.has(k)), { own: ownsOf(actor) });
   }, 300);
 }
 
@@ -142,22 +170,23 @@ function onCard(message) {
   if ( f.absorbed ) { const a = fromUuidSync(f.absorbed); if ( a ) harm(a, [(a.type === "vehicle") ? "shipShields" : "shield"]); }
   if ( !r || r.card?.damageOnly ) return;
   const actor = r.actor ? fromUuidSync(r.actor) : null;
-  let first = false;
+  let first = false, weapon = null;
   if ( r.power ) {
     const power = fromUuidSync(r.power), kinds = [...(power?.system?.descriptors ?? [])];
-    first = hear([kinds.includes("darkSide") ? "darkPower" : "", "power"], { own: power?.flags?.[ID]?.sound });
+    first = hear([kinds.includes("darkSide") ? "darkPower" : "", "power"], { own: ownsOf(power) });
   }
-  else if ( r.ship ) { const w = fromUuidSync(r.ship); if ( w ) first = hear(shipKind(w.system), { own: w.flags?.[ID]?.sound }); }
+  else if ( r.ship ) { const w = fromUuidSync(r.ship); if ( w ) first = hear(shipKind(w.system), { own: ownsOf(w) }); }
   else if ( r.card?.attack && !r.initiative ) {
-    const w = actor?.items?.get(r.item) ?? null, melee = (r.targets ?? []).some(t => t.startsWith("attack.melee")) && !r.thrown;
+    const w = actor?.items?.get(r.item) ?? null; weapon = r.asClub ? null : w;
+    const melee = (r.targets ?? []).some(t => t.startsWith("attack.melee")) && !r.thrown;
     first = hear(shotKinds(w?.system, { melee: melee || r.asClub, stun: r.stun, group: r.group, unarmed: (r.group === "Unarmed") || (r.when ?? []).includes("unarmed"),
-      autofire: (r.areaIn?.kind === "autofire") || (r.when ?? []).includes("autofire") }), { own: w?.flags?.[ID]?.sound });
+      autofire: (r.areaIn?.kind === "autofire") || (r.when ?? []).includes("autofire") }), { own: ownsOf(weapon) });
   }
   else {
     const did = Object.entries(SAGA.soundUses).find(([, uses]) => uses.some(u => (r.tags ?? []).includes(u)))?.[0], v = r.verdict;
     if ( did && (r.natural !== 1) && (!v || (r.total >= (v.dc ?? v.defense ?? 0))) ) first = hear(did);
   }
-  hear(outcomeKinds(r), { wait: first ? 450 : 0 });
+  hear(outcomeKinds(r), { own: ownsOf(weapon), wait: first ? 450 : 0 });
 }
 
 const BEFORE = { hp: "hp.value", temp: "hp.temp", condition: "condition", forcePoints: "forcePoints.value", destinyPoints: "destinyPoints.value", credits: "credits", level: "forcePoints.grantedLevel", wind: "secondWind.used", spent: "secondWind.spent" };
@@ -177,8 +206,8 @@ function onActor(actor, changes, options) {
 function onItem(item, changes, options) {
   const was = options.sagaHeard?.[item.id], actor = item.parent;
   if ( !was || !actor || !knows(actor) ) return;
-  if ( ("lit" in (changes.system ?? {})) && (!!was.lit !== !!item.system.lit) ) hear(item.system.lit ? "ignite" : "extinguish");
-  if ( item.system.ammoLeft > was.ammo ) hear("reload");
+  if ( ("lit" in (changes.system ?? {})) && (!!was.lit !== !!item.system.lit) ) hear(item.system.lit ? "ignite" : "extinguish", { own: ownsOf(item) });
+  if ( item.system.ammoLeft > was.ammo ) hear("reload", { own: ownsOf(item) });
   if ( (item.type === "vehicleSystem") && item.flags?.[ID]?.out && !was.out ) hear("systemOut");
 }
 
@@ -190,11 +219,12 @@ export function tickDown(ends, now) { if ( ends.some(e => (e > now) && (e - now 
 /** Loaded beforehand, so that the first shot is heard when it is fired. */
 async function ahead() {
   if ( !(game.settings.get(ID, "soundVolume") > 0) ) return;
-  for ( const src of new Set(Object.values(SAGA.sounds).flatMap(g => Object.keys(g)).flatMap(k => setFor(k, stored()).files)) ) await game.audio.preload(src).catch(() => null);
+  for ( const src of new Set(Object.values(SAGA.sounds).flatMap(g => Object.keys(g)).flatMap(k => setFor(k, stored()).files).concat(Object.values(storedKinds()).flatMap(k => Object.values(k)).flatMap(s => s.files ?? []))) ) await game.audio.preload(src).catch(() => null);
 }
 
 export function registerSounds() {
   game.settings.register(ID, "sounds", { scope: "world", config: false, type: Object, default: {}, onChange: () => { foundry.applications.instances.get("saga-sounds")?.render(); ahead(); } });
+  game.settings.register(ID, "soundsOfKind", { scope: "world", config: false, type: Object, default: {}, onChange: () => { ahead(); Hooks.callAll("saga.soundsOfKind"); } });
   game.settings.register(ID, "soundVolume", { name: "SAGA.Sound.mine.name", hint: "SAGA.Sound.mine.hint", scope: "client", config: true, type: Number, default: 100, range: { min: 0, max: 100, step: 5 } });
   Hooks.on("createChatMessage", onCard);
   Hooks.on("preUpdateActor", (actor, changes, options) => { if ( changes.system ) (options.sagaHeard ??= {})[actor.id] = reading(actor); });

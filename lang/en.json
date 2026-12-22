@@ -7713,11 +7713,8 @@
       "tryIt": "Play it: {name}",
       "muted": "Your own sound effects are turned off. Turn them up in the game settings, under Saga Edition.",
       "missing": "{name} would not play. The file may have been moved or deleted.",
-      "ownHint": "With several sounds, one is picked at random each time. A weapon, Force power or hazard can have a sound of its own on its sheet, and so can a character, creature or ship.",
-      "own": "Sound",
-      "ownHurt": "When hurt",
-      "ownDown": "When brought down",
-      "ownFire": "When used",
+      "ownHint": "With several sounds, one is picked at random each time. Weapons, Force powers, hazards, creatures and ships can have sounds of their own, on their sheets. These play for everything else.",
+      "own": "Sounds",
       "mine": {
         "name": "My sound effects",
         "hint": "How loud the game's sound effects are for you alone. 0 turns them off."
@@ -7795,6 +7792,25 @@
         "lost": "Skill challenge lost",
         "levelUp": "Level up",
         "credits": "Credits received"
+      },
+      "every": "Every {name}",
+      "onlyThis": "Only this one",
+      "slot": {
+        "fire": "Fire",
+        "swing": "Swing",
+        "thrown": "Thrown",
+        "stun": "Stun",
+        "autofire": "Autofire",
+        "hit": "Hit",
+        "reload": "Reload",
+        "empty": "Out of ammo",
+        "ignite": "Ignite",
+        "extinguish": "Switch off",
+        "used": "When used",
+        "strikes": "When it strikes",
+        "explodes": "Explosion",
+        "hurt": "Hurt",
+        "down": "Brought down"
       }
     },
     "Toolbar": {

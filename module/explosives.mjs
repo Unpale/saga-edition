@@ -14,7 +14,7 @@
  * trigger is the item's own field (`detonator`), and what a mine reacts to its hazard's (`senses`, `fuse`): no names are known here.
  */
 
-import { sfx, hear, tickDown } from "./sounds.mjs";
+import { sfx, hear, tickDown, ownsOf } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { inArea, areaSquares } from "./area.mjs";
@@ -231,7 +231,7 @@ export async function explode(region, also = "") {
   const x = dataOf(region), scene = region.parent;
   if ( !x || going.has(region.id) ) return;
   going.add(region.id);
-  await region.delete({ sagaBoom: { x: x.centre.x, y: x.centre.y, size: Math.max(2, (x.hazard.system.areaRadius ?? 1) + 1), sound: x.hazard.flags?.[ID]?.sound ?? "" } });
+  await region.delete({ sagaBoom: { x: x.centre.x, y: x.centre.y, size: Math.max(2, (x.hazard.system.areaRadius ?? 1) + 1), sounds: ownsOf(x.hazard) } });
   await hazardAttack(x.hazard, { at: { scene, level: x.level, area: x.area, ground: x.ground, also, near: { point: x.centre, ...x.place }, breach: x.breach } });
 }
 
@@ -428,7 +428,7 @@ export function registerExplosives() {
   for ( const hook of ["createRegion", "updateRegion", "deleteRegion"] ) Hooks.on(hook, (region, ...more) => {
     if ( !dataOf(region) ) return;
     const boom = (hook === "deleteRegion") ? more[0]?.sagaBoom : null;
-    if ( boom && ((region.parent === canvas?.scene) || game.user.isGM) ) hear("explosion", { own: boom.sound });
+    if ( boom && ((region.parent === canvas?.scene) || game.user.isGM) ) hear("explosion", { own: boom.sounds });
     if ( region.parent === canvas?.scene ) { if ( boom ) flash(boom); clearArea(); draw(); drawBar(); }
   });
   Hooks.on("sightRefresh", inView);

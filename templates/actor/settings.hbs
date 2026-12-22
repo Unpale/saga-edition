@@ -35,8 +35,5 @@
     <input type="text" name="system.forceTradition" value="{{system.forceTradition}}" placeholder="{{localize 'SAGA.Settings.traditionPlaceholder'}}">
   </label>
   <div class="block-head"><h3>{{localize "SAGA.Sound.own"}}</h3></div>
-  <div class="own-sounds">
-    <div class="form-group"><label>{{localize "SAGA.Sound.ownHurt"}}</label><div class="form-fields"><file-picker type="audio" name="flags.saga-edition.sound" value="{{actor.flags.saga-edition.sound}}"></file-picker></div></div>
-    <div class="form-group"><label>{{localize "SAGA.Sound.ownDown"}}</label><div class="form-fields"><file-picker type="audio" name="flags.saga-edition.soundDown" value="{{actor.flags.saga-edition.soundDown}}"></file-picker></div></div>
-  </div>
+  <div data-own-sounds></div>
 </section>

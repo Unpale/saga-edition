@@ -185,6 +185,12 @@ SAGA.sounds = {
   stations: { alarm: { gap: 2000 }, granted: {}, denied: {}, computer: {}, spotted: { gm: true }, lockOpened: { preset: "sounds/lock.wav" }, activated: {}, wipe: {} },
   table: { natural20: {}, natural1: {}, timeUp: { preset: "sounds/drums.wav" }, won: {}, lost: {}, levelUp: { gap: 2000 }, credits: { gap: 2000 } }
 };
+/** Which of a thing's own sounds goes with which moment. Moments not here have none of a thing's own. (What each thing has: slotsOf in module/sounds.mjs.) */
+SAGA.soundSlots = {
+  use: ["pistols", "rifles", "heavy", "ranged", "grenades", "melee", "advancedMelee", "unarmed", "lightsaber", "power", "darkPower", "trap", "explosion", "shipLaser", "shipTurbolaser", "shipBlaster", "shipIon", "shipMissile", "shipTractor"],
+  stun: ["stun"], autofire: ["autofire"], hit: ["hit"], reload: ["reload"], empty: ["empty"], ignite: ["ignite"], extinguish: ["extinguish"],
+  hurt: ["hurt", "condition", "shipHurt"], down: ["killed", "down", "shipDestroyed"]
+};
 /** The skill uses that are Block and Deflect, by their keys. */
 SAGA.soundUses = { block: ["use-the-force-block", "use-the-force-primitive-block"], deflect: ["use-the-force-deflect", "use-the-force-shield-gauntlet-deflect"] };
 /** How many seconds before the end a countdown is heard ticking. */

@@ -13,7 +13,7 @@
  *
  *     Everything it does comes from its fields. See HazardData in data/item.mjs.
  */
-import { sfx } from "./sounds.mjs";
+import { sfx, ownsOf } from "./sounds.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
 import { immuneTo as turnedAway, immunityText } from "./immunity.mjs";
@@ -88,7 +88,7 @@ export const lingers = h => ["turnStart", "ownerTurn", "initiative", "minute", "
 
 /* -------------------------------------------- */
 
-export const plain = doc => ({ name: doc.name, img: doc.img ?? "icons/svg/hazard.svg", uuid: doc.uuid ?? "", owner: doc.parent?.uuid ?? doc.owner ?? "", ownerName: doc.parent?.name ?? doc.ownerName ?? "", system: (doc.system?.toObject?.() ?? foundry.utils.deepClone(doc.system)) });
+export const plain = doc => ({ sounds: doc.flags?.[ID]?.sounds ?? doc.sounds ?? null, name: doc.name, img: doc.img ?? "icons/svg/hazard.svg", uuid: doc.uuid ?? "", owner: doc.parent?.uuid ?? doc.owner ?? "", ownerName: doc.parent?.name ?? doc.ownerName ?? "", system: (doc.system?.toObject?.() ?? foundry.utils.deepClone(doc.system)) });
 const targetOf = (actor, { area = "", cover = "none" } = {}) => ({ cover: ((cover !== "none") && actor.system.rules?.has("areaCover")) ? "total" : cover, evasion: !!actor.system.rules?.has("evasion"), defenses: actor.system.defenses, droid: !!(actor.system.noConstitution || actor.system.hasDroidSystems), vehicle: actor.type === "vehicle", immune: actor.system.immune ?? [],
   guards: (defense, kinds) => rollModifiers(actor.system.modifiers?.reminders ?? [], [`defense.${defense}`], "", { skipPlain: true, kinds, when: area ? ["area"] : [] }).bonus });
 const carried = actor => actor.effects.filter(e => e.flags?.[ID]?.hazard);
@@ -189,7 +189,7 @@ export async function placeHazard(h, shape, from = null) {
  */
 export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null, trap = false } = {}) {
   const hazard = source.system?.toObject || source.uuid ? plain(source) : foundry.utils.deepClone(source);
-  const h = hazard.system, noise = source.flags?.[ID]?.sound ?? hazard.flags?.[ID]?.sound ?? "";
+  const h = hazard.system, own = ownsOf(hazard);
   const covers = new Map();
   let placed = null;
   if ( h.area && !tokens && !again && (at || canvas?.ready) ) {
@@ -219,7 +219,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   const pull = h.gravityDice ? SAGA.gravity[(aimed[0]?.parent ?? canvas?.scene)?.flags?.[ID]?.gravity]?.die : null;
   if ( pull && h.damage ) h.damage = h.damage.replace(/d6\b/g, pull);
   // (What explodes on the map is heard as it goes: module/explosives.mjs.)
-  if ( (noise || trap) && !again && !at ) sfx("trap", { own: noise });
+  if ( (trap || own.some(o => o.use?.files?.length)) && !again && !at ) sfx("trap", { own });
   const attacks = (h.attack !== null) && (h.attack !== undefined) && !!h.defense;
   const attack = attacks ? await new foundry.dice.Roll(`1d20 + ${h.attack}`).evaluate() : null;
   const damage = h.damage && foundry.dice.Roll.validate(h.damage) ? await new foundry.dice.Roll(h.damage).evaluate() : null;

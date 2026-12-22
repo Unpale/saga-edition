@@ -12,7 +12,7 @@
  *
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
-import { sfx } from "./sounds.mjs";
+import { sfx, ownsOf } from "./sounds.mjs";
 import { actionFor } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
 import { takeAction } from "./turn.mjs";
@@ -129,7 +129,7 @@ export async function useShots(item, shots, { stun = null } = {}) {
   if ( !tracksAmmo() || !countsShots(s) ) return true;
   const fired = fire(s, shots);
   if ( !fired.ok ) {
-    sfx("empty", { actor: item.parent });
+    sfx("empty", { actor: item.parent, own: ownsOf(item) });
     // Out of shots: with a spare load in the gear, reloading is offered there and then. It takes its action,
     // so the attack is off either way.
     const actor = item.parent, spare = actor ? spareFor(actor.items.contents, s.ammoType) : null;

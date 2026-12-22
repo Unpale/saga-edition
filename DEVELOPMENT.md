@@ -1440,8 +1440,13 @@ the files, volume and "GM only" of each; an empty one is silent. No sounds are s
   it hears it. What is secret passes `gm: true`.
 
 One thing makes one sound: a list of moments plays the first that has a file (stun, then autofire, then the weapon's group), what befalls one actor within
-0.3 seconds plays the weightiest, and the same moment within its `gap` plays once. A roll's result follows its shot by 0.45 seconds. A thing's own sound is
-the flag `sound` on a weapon, ship's weapon, Force power or hazard, and `sound` / `soundDown` on an actor: flags, so the packs need no rebuild.
+0.3 seconds plays the weightiest, and the same moment within its `gap` plays once. A roll's result follows its shot by 0.45 seconds.
+
+A thing's own sounds come before the general ones. The flag `sounds` ({ slot: { files, volume } }) on a weapon, ship's weapon, Force power, hazard or actor is
+this copy's; the world setting `soundsOfKind` holds the same for every copy, by `kindOf()` (type and name, so a renamed copy no longer shares them; a token's
+creature goes by its base actor). `slotsOf()` says which slots a thing has, `SAGA.soundSlots` which moments each slot answers, `SAGA.Sound.slot` its word.
+Callers pass `own: ownsOf(item)`. A sheet shows the section wherever its template has an element with `data-own-sounds`; `drawOwn()` in `sound-window.mjs`
+fills it. Flags and a setting, so the packs need no rebuild.
 Silent on purpose: ordinary checks, initiative, damage rolls, moving, shopping, conditions starting and ending. Test: `tools/tests/snd.mjs`. The window is
 a file of its own because the offline tests load `sounds.mjs` without Foundry's application classes.
 

@@ -50,13 +50,22 @@
     {{#if automation.length}}
     <section class="does"><h3>{{localize "SAGA.Sheet.does"}}</h3><ul>{{#each automation}}<li>{{this}}</li>{{/each}}</ul></section>
     {{/if}}
+    {{#if soundInView}}
+  <section class="field-card" data-section="sound">
+    <h3>{{localize "SAGA.Sound.own"}}</h3>
+    <div data-own-sounds></div>
+  </section>
+    {{/if}}
   </div>
 
   <nav class="saga-panes" hidden>
     <a data-action="showPane" data-pane="fields"><i class="fa-solid fa-sliders" inert></i> {{localize "SAGA.Sheet.pane.fields"}}</a>
     <a data-action="showPane" data-pane="notes"><i class="fa-solid fa-align-left" inert></i> {{localize "SAGA.Sheet.pane.notes"}}</a>
+    {{#if hasSound}}<a data-action="showPane" data-pane="sounds"><i class="fa-solid fa-volume-high" inert></i> {{localize "SAGA.Sound.own"}}</a>{{/if}}
     {{#if isGM}}<a data-action="showPane" data-pane="rules" data-tooltip="{{localize 'SAGA.Sheet.rulesTip'}}"><i class="fa-solid fa-gears" inert></i> {{localize "SAGA.Sheet.pane.rules"}}</a>{{/if}}
   </nav>
+
+  {{#if hasSound}}<div class="pane" data-pane-body="sounds" hidden><div data-own-sounds></div></div>{{/if}}
 
   <div class="pane" data-pane-body="fields" hidden>
   {{#if variants.length}}
@@ -77,14 +86,6 @@
     </div>
   </section>
   {{/each}}
-  {{#if hasSound}}
-  <section class="field-card" data-section="sound">
-    <h3>{{localize "SAGA.Sound.own"}}</h3>
-    <div class="field-grid">
-      <div class="form-group"><label>{{localize "SAGA.Sound.ownFire"}}</label><div class="form-fields"><file-picker type="audio" name="flags.saga-edition.sound" value="{{item.flags.saga-edition.sound}}"></file-picker></div></div>
-    </div>
-  </section>
-  {{/if}}
   {{#if isHazard}}
   <section class="field-card alters" data-section="hazardSkills">
     <div class="editor-head"><h3>{{localize "SAGA.Hazard.skillsTitle"}}</h3>
