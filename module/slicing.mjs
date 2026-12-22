@@ -9,6 +9,9 @@
 /** Hostile, Unfriendly, Indifferent, Friendly, Helpful: attitudes by number, as in SAGA.attitudes. */
 export const FRIENDLY = 3, HELPFUL = 4;
 
+/** How long a file's download takes: its seconds, or null for one that goes on until the GM ends it. One only read takes a round, in a system wipe. */
+export const downloadTime = f => (f.unit === "open") ? null : Math.max(1, Number(f.rounds) || 0) * ({ minute: 60, hour: 3600 }[f.unit] ?? 6);
+
 /**
  * The commands. need: the attitude it takes. arg: what follows it (door, what, text, alarm). words: plain words that mean it.
  * check: the DC of a check it takes, by name; changes: it does something another could give a contrary order about.

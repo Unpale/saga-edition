@@ -10,8 +10,8 @@
  * makes the roll it takes, and by the GM's, which does what comes of it. A result changed afterwards (a Force Point) is judged again.
  * The computer answers by itself, in its personality's words; the GM is asked only for what nobody prepared.
  *
- * A file can take rounds to download: the screen closes, the time runs where all can see it, and the party holds the room (a skill
- * challenge, if the GM wants one) until the screen comes back with the data. Lost, it is begun again. A system wipe runs the same way
+ * A file can take time to download (rounds, minutes, hours, or until the GM ends it): the screen closes and comes back with the data. What
+ * happens meanwhile is the GM's: they finish it or break it off when they like. Broken off, it can be begun again. A system wipe runs the same way
  * for the whole station: what nobody has downloaded when it ends is gone. The security desk and the main computer reach every console's files.
  *
  * Shot, a console is dead until somebody mends it. A door panel shot leaves its doors stuck as they are (and the other panels of those doors
@@ -20,11 +20,11 @@
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { VOICES } from "./data/voices.mjs";
-import { challengeDc, createChallenge, standingOf } from "./challenge.mjs";
+import { challengeDc } from "./challenge.mjs";
 import { squaresApart } from "./threat.mjs";
 import { placeOf } from "./near.mjs";
 import { camerasOf, eyeOf, seesOf, watchedFrom, followWatch, registerCameras } from "./cameras.mjs";
-import { COMMANDS, FRIENDLY, HELPFUL, weigh, wayTo, accessResult, alarmLevel, alertAfter, responseOf } from "./slicing.mjs";
+import { COMMANDS, FRIENDLY, HELPFUL, weigh, wayTo, accessResult, alarmLevel, alertAfter, responseOf, downloadTime } from "./slicing.mjs";
 
 const ID = "saga-edition";
 export const K = (key, data) => data ? game.i18n.format(`SAGA.Console.${key}`, data) : game.i18n.localize(`SAGA.Console.${key}`);
@@ -295,7 +295,7 @@ async function carryOut(scene, con, actor, raw, roll) {
     say(con, "hold");
   }
   let what = "";
-  if ( w.cmd === "download" ) { await startDownload(scene, con, c.files[w.file]); what = c.files[w.file].name; }
+  if ( w.cmd === "download" ) { await startDownload(con, c.files[w.file]); what = c.files[w.file].name; }
   if ( w.doors ) {
     const doors = c.doors.filter(d => w.doors.includes(d.id)), loose = doors.filter(d => !d.stuck);
     if ( !loose.length ) { note(con, K("feed.stuck", { doors: doors.map(d => d.name).join(", ") })); return void say(con, "fail"); }
@@ -321,7 +321,7 @@ async function fileFound(con, actor, roll, file, harder = con.talk.covered ? SAG
   if ( roll.total < f.dc + harder ) { say(con, "fail"); note(con, K("feed.notFound", { what: file.name })); return false; }
   say(con, "find", { x: file.name });
   con.talk.found = [...new Set([...(con.talk.found ?? []), file.name])];
-  if ( file.rounds ) { con.talk.log.push({ k: "note", t: K((file.rounds === 1) ? "asDownloadOne" : "asDownload", { n: file.rounds }) }); return void note(con, K("feed.found", { what: file.name })); }
+  if ( file.rounds ) { con.talk.log.push({ k: "note", t: (file.unit === "open") ? K("asDownloadOpen") : K("asDownload", { time: game.i18n.format(`SAGA.Clock.${file.unit || "round"}${(file.rounds === 1) ? "One" : "s"}`, { n: file.rounds }) }) }); return void note(con, K("feed.found", { what: file.name })); }
   if ( file.text ) con.talk.log.push({ k: "file", w: file.name, t: file.text });
   note(con, K(file.text ? "feed.found" : "feed.foundTell", { what: file.name }));
 }
@@ -372,13 +372,12 @@ async function judgeAgain(message) {
 /*  Downloads, and the system wipe              */
 /* -------------------------------------------- */
 
-/** A download begins: the screen closes, and the room is to be held until it is done. (The console is saved by the caller.) */
-async function startDownload(scene, con, f) {
-  const { addCountdown } = await import("./clock.mjs"), rounds = f.rounds || 1, id = foundry.utils.randomID(), actor = fromUuidSync(con.talk.actor);
-  await addCountdown({ id, label: K("downloading", { what: f.name }), seconds: rounds * 6, quiet: true });
-  const party = [...new Set([actor, ...game.users.filter(u => !u.isGM && u.character?.system?.skills).map(u => u.character)])].filter(Boolean);
-  const card = f.hold ? await createChallenge({ name: K("holdRoom", { what: f.name }), cl: stationOf(scene).cl, need: f.hold }, party) : null;
-  con.download = { id, what: f.name, at: f.at, i: f.i, end: game.time.worldTime + rounds * 6, card: card?.id ?? null, talk: null };
+/** A download begins: the screen closes until it is done. (The console is saved by the caller.) */
+async function startDownload(con, f) {
+  const { addCountdown } = await import("./clock.mjs"), seconds = downloadTime(f), id = foundry.utils.randomID(), label = K("downloading", { what: f.name });
+  if ( seconds ) await addCountdown({ id, label, seconds, quiet: true });
+  else await toAll(label);
+  con.download = { id, what: f.name, at: f.at, i: f.i, end: seconds ? game.time.worldTime + seconds : null, talk: null };
   say(con, "copy", { x: f.name });
   con.talk.over = true;
 }
@@ -436,7 +435,7 @@ async function timeIsUp() {
   for ( const scene of game.scenes ) {
     const list = consolesOf(scene), wipe = scene.flags?.[ID]?.station?.wipe;
     // (Both at once, or the clock moved far: a download that ended before the wipe did was in time.)
-    for ( const con of list ) if ( con.download && (con.download.end <= now) && (!wipe || (con.download.end <= wipe.end)) ) await endDownload(scene, con.id, true);
+    for ( const con of list ) if ( con.download?.end && (con.download.end <= now) && (!wipe || (con.download.end <= wipe.end)) ) await endDownload(scene, con.id, true);
     if ( !wipe || (wipe.end > now) ) continue;
     await setStation(scene, { wipe: null });
     for ( const con of consolesOf(scene) ) if ( con.files?.length || con.download ) await changeConsole(scene, con.id, async c => { await dropDownload(c); for ( const f of c.files ?? [] ) if ( !f.saved ) f.wiped = true; });
@@ -444,11 +443,6 @@ async function timeIsUp() {
   }
 }
 
-/** The skill challenge of a download was won or lost. */
-function heldOrNot(message) {
-  const ch = game.users.activeGM?.isSelf ? message.flags?.[ID]?.challenge : null, over = ch ? standingOf(ch.need, ch.acts).over : "";
-  if ( over ) for ( const scene of game.scenes ) for ( const con of consolesOf(scene) ) if ( con.download?.card === message.id ) endDownload(scene, con.id, over === "won");
-}
 
 /* -------------------------------------------- */
 /*  Alarms and lights                           */
@@ -706,7 +700,6 @@ export function registerConsoles() {
     }
   });
   Hooks.on("updateWorldTime", timeIsUp);
-  Hooks.on("updateChatMessage", heldOrNot);
   Hooks.on("updateChatMessage", message => { if ( failed.has(message.id) ) judgeAgain(message); });
   // Whoever walks away from one is no longer at it.
   Hooks.on("updateToken", (token, change) => {

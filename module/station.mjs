@@ -12,6 +12,8 @@ import { leftText } from "./clock.mjs";
 const ID = "saga-edition";
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const chip = (on, attrs, label) => `<button type="button" class="saga-chip${on ? " on" : ""}" ${attrs}><span>${label}</span></button>`;
+/** What a file's download is counted in: "" for one only read. */
+const unitOf = f => f.rounds ? (f.unit || "round") : "";
 let panel = null, wipeRounds = SAGA.consoleWipe;
 const where = () => game.settings.get(ID, "stationPlace") ?? {};
 
@@ -92,7 +94,7 @@ class ConsoleSettings extends foundry.applications.api.ApplicationV2 {
       ${row("access", pick("access", [[0, K("anyone")], ...[1, 2, 3, 4, 5].map(i => [i, K("clearance", { n: i })])], con.access ?? 1))}
       ${kind.able.includes("open") ? `<h4>${esc(K("doors"))}</h4><ul class="doors">${doors.map(d => `<li><input type="text" data-door="${d.id}" value="${esc(d.name)}" aria-label="${esc(d.name)}"><small>${esc(d.stuck ? K("stuck") : K(`door.${d.state}`))}</small></li>`).join("")}</ul><div class="chips">${chip(false, "data-link", esc(K("pickDoors")))}${con.doors ? chip(false, "data-usual", esc(K("usualDoors"))) : ""}</div>` : ""}
       ${finds ? `<h4>${esc(K("files"))}</h4><ul class="files">${(con.files ?? []).map((f, i) => `<li data-file="${i}"><input type="text" data-f="name" value="${esc(f.name)}" placeholder="${esc(K("fileName"))}" aria-label="${esc(K("fileName"))}"><select data-f="how" aria-label="${esc(K("fileHow"))}">${Object.entries(SAGA.consoleFind).map(([k, x]) => `<option value="${k}"${(f.how === k) ? " selected" : ""}>${esc(K(`find.${k}`))} (${x.dc})</option>`).join("")}</select><button type="button" class="fold" data-drop aria-label="${esc(K("remove"))}"><i class="fa-solid fa-xmark" inert></i></button>
-        <input type="text" data-f="words" value="${esc(f.words)}" placeholder="${esc(K("fileWords"))}" aria-label="${esc(K("fileWords"))}"><span class="dl"><small>${esc(K("dlRounds"))}</small><input type="number" data-f="rounds" min="0" step="1" value="${Number(f.rounds) || 0}" aria-label="${esc(K("dlRounds"))}">${f.rounds ? `<select data-f="hold" aria-label="${esc(K("hold"))}">${[0, ...SAGA.challenge.successes].map(n => `<option value="${n}"${((f.hold ?? 0) === n) ? " selected" : ""}>${esc(n ? K("holdN", { n }) : K("holdNone"))}</option>`).join("")}</select>` : ""}${f.wiped ? chip(true, "data-unwipe", esc(K("wiped"))) : ""}</span><textarea data-f="text" rows="2" placeholder="${esc(K("itSays"))}" aria-label="${esc(K("itSays"))}">${esc(f.text)}</textarea></li>`).join("")}</ul><div class="chips">${chip(false, "data-add", esc(K("addFile")))}</div>` : ""}
+        <input type="text" data-f="words" value="${esc(f.words)}" placeholder="${esc(K("fileWords"))}" aria-label="${esc(K("fileWords"))}"><span class="dl"><small>${esc(K("dl"))}</small><select data-f="unit" aria-label="${esc(K("dl"))}">${["", "round", "minute", "hour", "open"].map(u => `<option value="${u}"${(unitOf(f) === u) ? " selected" : ""}>${esc(K(`dlUnit.${u || "none"}`))}</option>`).join("")}</select>${["", "open"].includes(unitOf(f)) ? "" : `<input type="number" data-f="rounds" min="1" step="1" value="${f.rounds}" aria-label="${esc(K("dlHowLong"))}">`}${f.wiped ? chip(true, "data-unwipe", esc(K("wiped"))) : ""}</span><textarea data-f="text" rows="2" placeholder="${esc(K("itSays"))}" aria-label="${esc(K("itSays"))}">${esc(f.text)}</textarea></li>`).join("")}</ul><div class="chips">${chip(false, "data-add", esc(K("addFile")))}</div>` : ""}
       ${kind.able.includes("activate") ? `<h4>${esc(K("switches"))}</h4><ul class="switches">${(con.switches ?? []).map((s, i) => `<li><input type="text" data-switch="${i}" value="${esc(s)}" placeholder="${esc(K("switchName"))}" aria-label="${esc(K("switchName"))}"><button type="button" class="fold" data-unswitch="${i}" aria-label="${esc(K("remove"))}"><i class="fa-solid fa-xmark" inert></i></button></li>`).join("")}</ul><div class="chips">${chip(false, "data-newswitch", esc(K("addSwitch")))}</div>` : ""}
       ${last}`;
   }
@@ -120,10 +122,16 @@ class ConsoleSettings extends foundry.applications.api.ApplicationV2 {
     });
     on("[data-usual]", "click", async () => { await change(c => { c.doors = null; }); this.render(); });
     const file = el => Number(el.closest("[data-file]").dataset.file);
-    on("[data-f]", "change", async el => { await change(c => { c.files[file(el)][el.dataset.f] = ["rounds", "hold"].includes(el.dataset.f) ? Math.max(0, Number(el.value) || 0) : el.value.trim(); }); if ( el.dataset.f === "rounds" ) this.render(); });
+    on("[data-f]", "change", async el => { await change(c => {
+        const f = c.files[file(el)], key = el.dataset.f;
+        f[key] = (key === "rounds") ? Math.max(1, Math.round(Number(el.value)) || 1) : el.value.trim();
+        if ( key === "unit" ) f.rounds = f.unit ? (f.rounds || 5) : 0;
+      });
+      if ( ["unit", "rounds"].includes(el.dataset.f) ) this.render();
+    });
     on("[data-unwipe]", "click", async el => { await change(c => { c.files[file(el)].wiped = false; }); this.render(); });
     on("[data-drop]", "click", async el => { await change(c => { c.files.splice(file(el), 1); }); this.render(); });
-    on("[data-add]", "click", async () => { await change(c => { c.files = [...(c.files ?? []), { name: "", words: "", how: "specific", text: "", rounds: 0, hold: 0 }]; }); await this.render(); content.querySelector("li:last-child [data-f=name]")?.focus(); });
+    on("[data-add]", "click", async () => { await change(c => { c.files = [...(c.files ?? []), { name: "", words: "", how: "specific", text: "", rounds: 0, unit: "" }]; }); await this.render(); content.querySelector("li:last-child [data-f=name]")?.focus(); });
     on("[data-mend]", "click", async () => { await mendConsole(scene, id); this.render(); });
     on("[data-break]", "click", async () => { await breakConsole(scene, id, "shot"); this.render(); });
     on("[data-delete]", "click", async () => { if ( await foundry.applications.api.DialogV2.confirm({ window: { title: this.title }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: `<p>${esc(K("takeOffAsk", { name: this.title }))}</p>` }) ) await deleteConsole(scene, id); });

@@ -56,6 +56,7 @@ t("not when already found", S.weigh("/download vault plans", d({ found: ["Vault 
 t("what is only read is no download", S.weigh("/download menu", d()).say, "none");
 t("unless all of it is being wiped", S.weigh("/download menu", d({ wiping: true })).file, 1);
 t("a secret one needs Helpful", S.weigh("/download codes", d()).say, "no");
+t("how long one takes", [{ rounds: 5 }, { rounds: 2, unit: "minute" }, { rounds: 3, unit: "hour" }, { rounds: 5, unit: "open" }, { rounds: 0 }].map(S.downloadTime), [30, 120, 10800, null, 6]);
 t("downloads offered", S.offers("/download ", d()).map(o => o.label), ["Vault plans"]);
 t("a wiped file is gone", S.weigh("/find vault", d({ files: [{ ...dl[0], wiped: true }] })).say, "none");
 

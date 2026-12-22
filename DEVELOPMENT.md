@@ -1052,7 +1052,8 @@ go one at a time through `inTurn` and are saved whole. The roll's DC is never pu
 how things stood, and is judged again when its result changes. The words are module/data/voices.mjs: a new voice needs every key the others have. The
 shared screen is module/console-window.mjs (made once, then filled in, so typing is not lost); the GM's Station panel and each console's settings are
 module/station.mjs. A console is an entry of THINGS in objects.mjs with `struck` instead of hit points: any damage kills it, a panel's doors get
-`flags.saga-edition.stuck`, ion opens them first. Files with `rounds` are downloads (a quiet countdown, and `hold` successes for a skill challenge card);
+`flags.saga-edition.stuck`, ion opens them first. Files with `rounds` are downloads: so many of `unit` (round, minute, hour; none said is rounds), with a quiet countdown, or `open`, until the GM ends it;
+what happens meanwhile is the GM's, nothing is tied to it;
 `timeIsUp` ends downloads and the wipe as the world's clock moves. An item's `clearance` makes consoles of that level or lower Friendly.
 Cameras (module/cameras.mjs) are entries of the same list with `kind: "camera"` (dir in degrees from east round by south, sees, night, hurt).
 `console.talk.watch` is the one looked through: each player's client makes a PointVisionSource on a token that is never saved, and pans there; the
