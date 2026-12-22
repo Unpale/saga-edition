@@ -69,7 +69,9 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
   are on the Force tab. Which uses go where is a field on the use.
 - **A skill rolled in another's place** (Force Perception) is rolled as that skill, and can be switched off in the
   sheet's settings.
-- **Attitude** is a field on a creature; Change Attitude reads and moves it. Nothing else uses it yet.
+- **Attitude** is a field on a creature. Read and moved by: Change Attitude, Etiquette, Respected Officer, Improve Access (a
+  computer's attitude), Falleen pheromones (a creature brought low turns friendly), skill uses that need a target at least so friendly
+  (Wild Sense). A vendor's haggling mood is a setting of the vendor, not the attitude of any actor.
 ## NPCs and creatures
 
 - **The NPC sheet.** An NPC opens on a sheet of its own: its statistics stay in sight above three tabs (what it does
@@ -248,8 +250,8 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
   due, and it is decided and done when the GM ends the day. A GM setting switches it off, and help is then typed
   into the roll. Any activity can be put on it by hand, with a check of any skill or none: it takes the time and says how the
   check went, and what comes of it is for the table. Helpers join at any time; only one who has rolled cannot
-  leave. Not done: nothing but crafting is carried out for you (healing, droid maintenance, research, regimens
-  are activities typed in by hand); the
+  leave. Not done: nothing but crafting is carried out for you. Typed in by hand as activities: natural healing over days,
+  droid maintenance, research, and Force regimens; the
   days have no dates; a hyperspace period is opened by the GM by hand, not by the astrogation check. Fitting
   one's own gear from the workshop and scavenging go through it too.
 - **Shops.** Vendors only sell. Characters sell their gear from its right-click on the sheet, to nobody in particular. A bought droid or ship part is fitted by dropping it on the craft, with no
