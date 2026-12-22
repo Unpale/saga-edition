@@ -1691,13 +1691,13 @@ can be grown have a `growDc`, and need equipment with `growsCrystals` on the cha
 
 ## Missiles in flight
 
-module/missiles.mjs. A locked missile or torpedo that misses in a started fight becomes a token round its target and an entry in the turn order; the rule:
+module/missiles.mjs. A locked missile or torpedo that misses in a started fight becomes a token on its target's tail and an entry in the turn order; the rule:
 second attack on the gunner's next turn at -5, then it destroys itself; until then Reflex Defense 30, 10 hit points, in its target's square
 (`SAGA.missile`). Out of a fight the shot's "Second pass" button does it. Readying to shoot one before its first attack is left to the table.
 
 - The entry (flag `missile`) holds the attack to come and strikes by itself on its turn, on the GM's client; the token is a THING of kind "missile"
-  with `hurt` instead of hit points. Deleting either calls it off. The token is saved in the middle of its target; the orbit is only drawn, per client,
-  and stops under the pointer so that it can be clicked. The warning over the target is a see-through hologram (`drawAlert`).
+  with `hurt` instead of hit points. Deleting either calls it off. The token is saved in the middle of its target; that it trails behind its target
+  (`tail`: it keeps its distance on the side it is on, so a target that moves off has it fall in behind) is only drawn, per client. The warning over the target is a see-through hologram (`drawAlert`).
 - Stand-in tokens (flag `thing`) are left out wherever tokens are counted as creatures: cover, flanking, threat, auras. Do so in new code too.
 - Removing an entry from the order: updates to any Combatant carry the turn's number as it was when they were sent, so an entry deleted while the next
   turn is still beginning makes the order skip one. `remove` waits for that.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab2b9"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".6" stop-color="#c9d0d5"/><stop offset="1" stop-color="#59626b"/></linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59626b"/><stop offset=".35" stop-color="#8b959e"/><stop offset="1" stop-color="#22272c"/></linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f8cff" stop-opacity="0"/><stop offset=".7" stop-color="#6fbcff" stop-opacity=".55"/><stop offset="1" stop-color="#f1fbff"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#e8f7ff" stop-opacity=".9"/><stop offset=".4" stop-color="#7cc4ff" stop-opacity=".4"/><stop offset="1" stop-color="#3f8cff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g transform="translate(256 256) rotate(-62) scale(1.02 1.7) translate(-262 -256)">
+  <path d="M8 256 150 245v22z" fill="url(#trail)"/>
+  <circle cx="148" cy="256" r="30" fill="url(#glow)"/>
+  <path d="M156 243 146 224h26l24 19zM156 269l-10 19h26l24-19z" fill="url(#dark)"/>
+  <path d="M148 243h22v26h-22z" fill="url(#dark)"/>
+  <path d="M170 241h232v30H170z" fill="url(#hull)"/>
+  <path d="M402 241c46 1 78 8 100 15-22 7-54 14-100 15z" fill="url(#dark)"/>
+  <path d="M206 241h7v30h-7zM330 241h5v30h-5zM392 241h10v30h-10z" fill="#3c454d"/>
+  <path d="M232 253h70v4h-70z" fill="#6d7780" opacity=".7"/>
+  </g>
+</svg>

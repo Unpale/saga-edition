@@ -1,11 +1,11 @@
 /**
  * Missiles and torpedoes that hold a lock. One that was aimed and missed comes round again on its gunner's next turn; until then it is on the map: a
- * token that flies from the ship that fired it and circles its target, to be targeted and shot down like anything else (Reflex Defense 30, 10 hit
+ * token that flies from the ship that fired it and stays on its target's tail, to be targeted and shot down like anything else (Reflex Defense 30, 10 hit
  * points, in its target's square), with a place of its own in the turn order, just before its gunner. On that turn it strikes by itself, and is gone.
  *
  *   The entry in the turn order holds the attack to come (flag "missile": what secondPass in module/gunnery.mjs asks for). The token is a "thing"
  *   (module/objects.mjs) of the same id, and knows its target (flag "missile"). Either one deleted takes the other with it: that is how a GM calls it off.
- *   The token is saved in the middle of its target, and follows it; that it circles is only drawn, by each client.
+ *   The token is saved in the middle of its target, and follows it; that it trails behind is only drawn, by each client.
  */
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -14,7 +14,7 @@ import { flash } from "./explosives.mjs";
 import { turnTaker } from "./fleet.mjs";
 import { isVehicle, occupantOf, occupantsOf } from "./vehicle.mjs";
 
-const ID = "saga-edition", IMG = `systems/${ID}/icons/missile.svg`, SIZE = 0.5, ALERT = 0xFF3B30;
+const ID = "saga-edition", IMG = `systems/${ID}/icons/missile.svg`, CARD = `systems/${ID}/icons/missile-card.svg`, SIZE = 0.5, ALERT = 0xFF3B30;
 const M = (key, data) => data ? game.i18n.format(`SAGA.Missile.${key}`, data) : game.i18n.localize(`SAGA.Missile.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const Msg = () => foundry.documents.ChatMessage.implementation;
@@ -29,13 +29,17 @@ const first = () => !!game.users.activeGM?.isSelf;
 export const countBefore = initiative => Math.round(((initiative ?? 0) + 0.01) * 100) / 100;
 /** What it has taken after one more hit, and whether that brings it down. */
 export const takes = (taken, amount) => { const now = taken + Math.max(0, amount); return { taken: now, down: now >= SAGA.missile.hp }; };
-/** Where it is on its way round: from a point to its ring (t from 0 to 1), then round it. angle: in radians. */
-export function flightAt({ from, centre, radius, angle, t = 1 }) {
-  const on = { x: centre.x + Math.cos(angle) * radius, y: centre.y + Math.sin(angle) * radius };
-  if ( t >= 1 ) return { ...on, heading: angle + Math.PI / 2 };
-  const e = t * t * (3 - 2 * t);
-  return { x: from.x + (on.x - from.x) * e, y: from.y + (on.y - from.y) * e, heading: Math.atan2(on.y - from.y, on.x - from.x) };
+/**
+ * Where a missile on its target's tail is next: it keeps its distance, on the side it is on already, so that when the target moves off it falls in behind.
+ * at: where it is; centre: its target; radius: how far it keeps off; share: how much of the way it makes up now (1: all of it).
+ */
+export function tail({ at, centre, radius, share = 1 }) {
+  const dx = at.x - centre.x, dy = at.y - centre.y, len = Math.hypot(dx, dy), [ux, uy] = len ? [dx / len, dy / len] : [-1, 0];
+  const to = { x: centre.x + ux * radius, y: centre.y + uy * radius };
+  return { x: at.x + (to.x - at.x) * share, y: at.y + (to.y - at.y) * share };
 }
+/** Several on the same tail fly side by side: how far off the middle line each is (n of count), in its own spacing. */
+export const abreast = (n, count) => n - (count - 1) / 2;
 
 /* -------------------------------------------- */
 /*  The lock                                    */
@@ -66,10 +70,10 @@ async function lock(pending) {
   if ( target ) {
     const { standInActor } = await import("./objects.mjs"), actor = await standInActor();
     await target.parent.createEmbeddedDocuments("Token", [{ actorId: actor.id, actorLink: false, name: M("name"), ...spot(target), width: SIZE, height: SIZE, elevation: target.elevation, sort: 100000, hidden: target.hidden, locked: true,
-      disposition: side, displayName: CONST.TOKEN_DISPLAY_MODES.HOVER, displayBars: CONST.TOKEN_DISPLAY_MODES.NONE, texture: { src: IMG, scaleX: 1.5, scaleY: 1.5 }, ...(target.level ? { level: target.level } : {}),
+      disposition: side, displayName: CONST.TOKEN_DISPLAY_MODES.HOVER, displayBars: CONST.TOKEN_DISPLAY_MODES.NONE, texture: { src: IMG }, ...(target.level ? { level: target.level } : {}),
       flags: { [ID]: { thing: { kind: "missile", id: pending.id }, missile: { target: target.id, taken: 0, from: (firer?.parent === target.parent) ? mid(firer) : null } } } }]);
   }
-  await combat.createEmbeddedDocuments("Combatant", [{ name: M("entry", { name: target?.name ?? vehicle.name }), img: IMG, initiative: countBefore(by?.initiative),
+  await combat.createEmbeddedDocuments("Combatant", [{ name: M("entry", { name: target?.name ?? vehicle.name }), img: CARD, initiative: countBefore(by?.initiative),
     flags: { [ID]: { aware: true, missile: { ...pending, friend: vehicle.hasPlayerOwner || (side > 0) } } } }]);
 }
 
@@ -147,7 +151,8 @@ function warn(combat) {
 const seen = new Map(), alerts = new Map();
 let drawing = false;
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !!game.settings.get("core", "photosensitiveMode");
-const LAUNCH = 1100, ROUND = 16000;
+// How fast it catches up with a target that moves away, in ms; how far behind it stays and how far apart several fly, in squares.
+const CATCH = 420, BEHIND = 0.4, APART = 0.28;
 
 function tick() {
   const all = canvas?.ready ? canvas.tokens.placeables.filter(t => isMissile(t.document) && !t.destroyed && t.mesh) : [];
@@ -158,18 +163,22 @@ function tick() {
     if ( !quarry ) continue;
     const near = count.get(quarry) ?? [];
     near.push(token); count.set(quarry, near);
+  }
+  for ( const [quarry, list] of count ) list.forEach((token, n) => {
+    const g = canvas.grid.size, d = dataOf(token.document), centre = quarry.center, radius = Math.max(quarry.w, quarry.h) / 2 + g * BEHIND;
     let s = seen.get(token.id);
-    if ( !s ) seen.set(token.id, s = { start: now, last: now, angle: d.from ? Math.atan2(d.from.y - quarry.center.y, d.from.x - quarry.center.x) + 0.6 : 0 });
-    // It waits under the pointer, so that it can be clicked.
-    if ( !token.hover && !quiet ) s.angle += (now - s.last) / ROUND * 2 * Math.PI;
+    // Fired just now: it comes from the ship that fired it. Here already when the map was opened: it is in its place.
+    if ( !s ) seen.set(token.id, s = { last: now, mid: d.from ?? centre });
+    if ( !s.mid ) s.mid = tail({ at: d.from ?? centre, centre, radius });
+    s.mid = tail({ at: s.mid, centre, radius, share: quiet ? 1 : 1 - Math.exp((s.last - now) / CATCH) });
     s.last = now;
-    // (Several after the same target: spread round it.)
-    const p = flightAt({ from: d.from ?? quarry.center, centre: quarry.center, radius: Math.max(quarry.w, quarry.h) / 2 + canvas.grid.size * 0.45, angle: s.angle + (near.length - 1) * 0.9, t: d.from && !quiet && !s.known ? Math.min(1, (now - s.start) / LAUNCH) : 1 });
-    s.at = p;
+    // Its nose on its target, and never quite still.
+    const heading = Math.atan2(centre.y - s.mid.y, centre.x - s.mid.x), aside = g * (abreast(n, list.length) * APART + (quiet ? 0 : 0.012 * Math.sin(now / 620 + n * 2)));
+    const p = s.at = { x: s.mid.x - Math.sin(heading) * aside, y: s.mid.y + Math.cos(heading) * aside };
     token.position.set(p.x - token.w / 2, p.y - token.h / 2);
     token.mesh.position.set(p.x, p.y);
-    token.mesh.angle = Math.toDegrees(p.heading);
-  }
+    token.mesh.angle = Math.toDegrees(heading);
+  });
   for ( const [quarry, list] of count ) {
     let a = alerts.get(quarry.id);
     if ( !a || a.destroyed ) alerts.set(quarry.id, a = drawAlert(Math.min(Math.max(quarry.w, quarry.h) * 1.15, canvas.grid.size * 6)));
@@ -235,7 +244,7 @@ function flown({ scene, target: id, from, hit, on = null }) {
     canvas.app.ticker.remove(step); sprite.destroy();
     if ( hit ) flash({ ...to, size: 0.8 });
   };
-  sprite.anchor.set(0.5); sprite.width = sprite.height = canvas.grid.size * SIZE * 1.5; sprite.eventMode = "none"; sprite.zIndex = 1000;
+  sprite.anchor.set(0.5); sprite.width = sprite.height = canvas.grid.size * SIZE; sprite.eventMode = "none"; sprite.zIndex = 1000;
   sprite.rotation = Math.atan2(to.y - from.y, to.x - from.x);
   canvas.app.ticker.add(step);
 }
@@ -247,8 +256,8 @@ export function registerMissiles() {
   Hooks.once("ready", () => game.socket.on(`system.${ID}`, ({ op, data } = {}) => { if ( op === "missileFlight" ) flown(data); }));
   Hooks.on("canvasReady", () => {
     drawing = false; seen.clear(); alerts.clear();
-    // (One that was there already is on its ring.)
-    for ( const t of canvas.tokens.placeables ) if ( isMissile(t.document) ) seen.set(t.id, { start: 0, last: performance.now(), angle: 0, known: true });
+    // (One that was there already is in its place.)
+    for ( const t of canvas.tokens.placeables ) if ( isMissile(t.document) ) seen.set(t.id, { last: performance.now() });
     draw();
   });
   Hooks.on("canvasTearDown", () => canvas.app?.ticker.remove(tick));
