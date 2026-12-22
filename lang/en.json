@@ -423,6 +423,8 @@
       "sizeBonus": "{name}: +{bonus} for its size"
     },
     "Item": {
+      "madeBy": "Made by",
+      "madeByUnknown": "unknown",
       "ChosenVehicle": "Kind of vehicle",
       "Description": "Description",
       "Levels": "Levels",
@@ -1378,6 +1380,7 @@
       "heavy": "Heavy"
     },
     "Rule": {
+      "quickModification": "One accessory or modification swapped in a minute, on a lightsaber of one's own make",
       "sprint": "Runs at five times speed",
       "oneHandGrip": "Holds a two-handed weapon in one hand, at a penalty",
       "stopsWithdrawal": "Those it threatens cannot withdraw",
@@ -2975,7 +2978,15 @@
       "endsRemoved": "Until it is removed."
     },
     "Attitude": {
-      "label": "How it stands toward the party",
+      "label": "How it stands toward everyone (the GM's; players never see it)",
+      "everyone": "everyone",
+      "noteTitle": "Attitude",
+      "note": "{name} should turn from {from} to {to} toward {who}.",
+      "noteSame": "{name} stays {attitude} toward {who}.",
+      "notCounted": "The roll left out their attitude's modifier ({label}: {value}).",
+      "make": "Make it {attitude}",
+      "towardTip": "How it stands toward this character alone",
+      "clear": "Same as toward everyone",
       "hostile": "Hostile",
       "unfriendly": "Unfriendly",
       "indifferent": "Indifferent",

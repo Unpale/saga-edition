@@ -514,8 +514,9 @@ const labelOf = step => YARD.has(step.kind) ? yardLabel(step) : S(`step.${((step
  * What a step on an item asks of whoever does it: the check, the working hours, whether it may be taken at 10, and
  * whether helpers share the time out (a modification made by hand).
  */
-async function stepNeed(step) {
+async function stepNeed(step, quick = false) {
   const kind = step.kind ?? "fit", T = SAGA.upgrades.timeHours;
+  if ( quick && ["fit", "remove"].includes(kind) ) { const base = await stepNeed(step); return { ...base, hours: T["1 minute"], quick: true }; }
   if ( kind === "strip" ) return { dc: SAGA.upgrades.strip.dc, hours: (step.state === "failed") ? 1 : SAGA.upgrades.strip.hours, take10: true, shared: false };
   if ( kind === "remove" ) { const r = installCheck(step.slots, { scratch: step.scratch, remove: true }); return { dc: r.dc, hours: T[step.rough ? roughTime(r.time) : r.time] ?? 1, take10: true, shared: false }; }
   const s = (await fromUuid(step.uuid))?.system ?? {};
@@ -523,12 +524,15 @@ async function stepNeed(step) {
   return { dc: need.dc, hours: need.days ? need.days * SAGA.station.perDay : (T[need.time] ?? 1), take10: !(s.fitDc > 0), shared: s.fitDc > 0 };
 }
 
+/** Whether its crafter may swap a part on this item in a minute: a lightsaber they made, and the rule for it (Quick Modification). */
+export const quickOn = (item, crafter) => !!(item?.system?.lightsaber && crafter && (item.system.madeBy === crafter.uuid) && crafter.system?.rules?.has("quickModification"));
+
 /** What the next step asks: the check, the hours, whether it may be taken at 10. Null: it is bought, not worked. */
 async function needOf(p, step, item) {
   if ( YARD.has(step.kind) ) return yardNeed(p, step, actorOf(p), crafterOf(p));
   if ( ["buy", "enlarge"].includes(step.kind) ) return null;
   if ( step.kind === "build" ) return { dc: step.dc, hours: 1, take10: true, shared: false };
-  return stepNeed(step);
+  return stepNeed(step, quickOn(item, crafterOf(p)));
 }
 
 /** An assistant's check for the step in hand. */
@@ -661,6 +665,9 @@ async function settleStep(pid, sid, made, { total = 0, aid = 0, dc = 0, who = ""
     built = now - (step.built ?? 0);
     state = (now >= step.need) ? "done" : "todo";
     extra = { built: now, hours: (step.hours ?? 0) + hours };
+    // Finished: whoever built it is its maker.
+    const maker = crafter ?? (p.crafter ? await fromUuid(p.crafter) : null);
+    if ( (state === "done") && item && maker && ("madeBy" in (item.system ?? {})) ) await item.update({ "system.madeBy": maker.uuid, "system.madeByName": maker.name });
     key = built ? "built" : "noWork";
     tail = built ? "" : "";
     if ( many ) total = `${wins}/${hours}`;
@@ -898,6 +905,12 @@ export function openWorkstation() {
 }
 
 export function registerWorkstation() {
+  // A maker who takes a new name: what they made keeps it, for when they are gone.
+  Hooks.on("updateActor", async (actor, changed) => {
+    if ( !("name" in changed) || !game.users.activeGM?.isSelf ) return;
+    const items = [...game.items, ...game.actors.contents.flatMap(a => [...a.items])].filter(i => i.system?.madeBy === actor.uuid);
+    for ( const i of items ) if ( i.system.madeByName !== actor.name ) await i.update({ "system.madeByName": actor.name });
+  });
   Hooks.on("getSceneControlButtons", controls => {
     const tools = controls?.tokens?.tools;
     if ( tools && !Array.isArray(tools) ) tools.sagaWorkstation = { name: "sagaWorkstation", title: "SAGA.Station.title", icon: "fa-solid fa-screwdriver-wrench", order: Object.keys(tools).length, button: true, visible: true, onChange: () => openWorkstation() };

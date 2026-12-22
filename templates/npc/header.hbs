@@ -25,7 +25,10 @@
       <span class="bar"><i style="width: {{hpPercent}}%"></i></span>
     </div>
     {{#if effectShield}}<span class="shield-now" data-tooltip="{{effectShield.name}}"><i class="fa-solid fa-shield-halved" inert></i> {{localize "SAGA.Item.ShieldNow"}} {{effectShield.rating}}</span>{{/if}}
-    <select class="attitude" name="system.attitude" data-tooltip="{{localize 'SAGA.Attitude.label'}}" aria-label="{{localize 'SAGA.Attitude.label'}}">{{selectOptions attitudes selected=system.attitude}}</select>
+    {{#if isGM}}<span class="attitude-box">
+      <select class="attitude" name="system.attitude" data-tooltip="{{localize 'SAGA.Attitude.label'}}" aria-label="{{localize 'SAGA.Attitude.label'}}">{{selectOptions attitudes selected=system.attitude}}</select>
+      {{#each attitudesToward}}<span class="toward" data-tooltip="{{localize 'SAGA.Attitude.towardTip'}}">{{name}}: {{label}}<a data-action="clearAttitude" data-id="{{id}}" aria-label="{{localize 'SAGA.Attitude.clear'}}"><i class="fa-solid fa-xmark" inert></i></a></span>{{/each}}
+    </span>{{/if}}
     <input class="change" type="number" data-hp-change placeholder="{{localize 'SAGA.Npc.hpChange'}}" data-tooltip="{{localize 'SAGA.Npc.hpChangeTip'}}" aria-label="{{localize 'SAGA.Npc.hpChangeTip'}}">
     <div class="track pc" role="group" aria-label="{{localize 'SAGA.Condition.label'}}" data-step="{{system.condition}}">
       {{#each conditionSteps}}

@@ -196,6 +196,8 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       atResult: def.atResult ?? 0,
       // Whose mark this is, and of which talent: lets that talent's bonuses find the marked creature.
       fromActor: source.uuid,
+      // Whether the GM made the roll it comes from: a player's roll never counts the target's attitude.
+      byGM: !!game.user?.isGM,
       // Set off by what happened, it is renewed and never counted twice.
       renews: !!def.trigger || (def.stackTo > 0), stackTo: def.growsWhenHurt ? 0 : (def.stackTo ?? 0),
       tempts: !!def.tempts, endsTogether: !!def.endsTogether && !source.system.rules?.has("hazeStays"), flanksFrom: !!def.flanksFrom, harmKind: def.damageKind ?? "", sizeStep: def.sizeStep ?? 0,
@@ -307,9 +309,11 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
   // What gives a mark up takes that mark off the creature.
   const f = data.flags?.[ID] ?? {};
   // Brought to the bottom of the track by it: another attitude, one step short of falling unconscious.
+  // (The step short of unconscious is the rule's; the attitude is the GM's, told privately.)
   if ( f.bottomAttitude && (steps < 0) && ("attitude" in actor.system) && (actor.system.condition >= CONFIG.SAGA.conditionTrack.length - 1) ) {
-    await actor.update({ "system.attitude": f.bottomAttitude, "system.condition": CONFIG.SAGA.conditionTrack.length - 2 });
-    await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Effect.turnsAttitude", { name: actor.name, attitude: game.i18n.localize(`SAGA.Attitude.${f.bottomAttitude}`) }))}</p>` });
+    await actor.update({ "system.condition": CONFIG.SAGA.conditionTrack.length - 2 });
+    const { noteAttitude } = await import("./attitude.mjs");
+    await noteAttitude(actor, f.fromActor ? await fromUuid(f.fromActor) : null, { to: f.bottomAttitude, why: f.of || f.from || "" });
   }
   if ( f.endsMark ) {
     const gone = actor.effects.filter(e => (e.flags?.[ID]?.mark === f.endsMark) && (e.flags[ID].fromActor === f.fromActor) && (e.flags[ID].applies === "target") && !e.flags[ID].endsMark).map(e => e.id);
@@ -340,9 +344,14 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
   if ( f.freesGrapple ) { const { slipFree } = await import("./grapple.mjs"); await slipFree(actor); }
   // Damage it deals at once, and a change in how the creature stands toward the party.
   if ( f.harm > 0 ) await applyDamageTo(actor, f.harm, { ...(f.harmKind ? { kind: f.harmKind, types: [f.harmKind] } : {}), lessThreshold: f.harmLess ?? 0 });
+  // A change of attitude is the GM's to make: they are told privately, toward whom, and why.
   if ( f.attitude && ("attitude" in actor.system) ) {
-    const order = CONFIG.SAGA.attitudes, now = Math.max(0, order.indexOf(actor.system.attitude));
-    await actor.update({ "system.attitude": order[Math.clamp(now + f.attitude, 0, order.length - 1)] });
+    const { noteAttitude, attitudeOf } = await import("./attitude.mjs"), toward = f.fromActor ? await fromUuid(f.fromActor) : null;
+    // (A player's roll left out the modifier for the creature's attitude: the GM is told what it would have been.)
+    const use = data.origin ? fromUuidSync(data.origin) : null, now = attitudeOf(actor, toward);
+    const row = (!f.byGM && use) ? (use.system?.adjust ?? []).find(a => String(a.auto ?? "") === `attitude:${now}`) : null;
+    const missed = (row && row.value) ? game.i18n.format("SAGA.Attitude.notCounted", { label: row.label, value: row.value > 0 ? `+${row.value}` : `\u2212${Math.abs(row.value)}` }) : "";
+    await noteAttitude(actor, toward, { steps: f.attitude, why: f.of || f.from || "", missed });
   }
   // Counted to the turn of the creature it is on, when it says so.
   if ( (f.anchor === "recipient") && data.duration && game.combat?.started ) {

@@ -3058,6 +3058,9 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 /* ---- Shortcuts to skill uses on a sheet: a list like the attacks, each with one thing to press ---- */
 .saga.sheet .item-list.uses .item-name.plain { display: inline-flex; align-items: center; gap: 6px; }
 .saga.sheet .block-head.sub { margin-top: 10px; }
+.saga.sheet.actor.npc .attitude-box { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.saga.sheet.actor.npc .attitude-box .toward { font-size: var(--font-size-11); padding: 1px 6px; border-radius: 10px; background: var(--saga-well); border: 1px solid var(--saga-line); white-space: nowrap; }
+.saga.sheet.actor.npc .attitude-box .toward a { margin-left: 4px; opacity: .6; }
 .saga.sheet.actor.npc select.attitude { height: 26px; max-width: 120px; background: var(--saga-well); color: var(--saga-text); border: 1px solid var(--saga-line); }
 
 /* ------------------------------------------------------------------ */

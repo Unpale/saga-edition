@@ -23,6 +23,8 @@ import { evalFormula, formulaData } from "./formula.mjs";
 import { mountOf } from "./riding.mjs";
 import { vehicleOf } from "./leading.mjs";
 
+import { attitudeOf } from "./attitude.mjs";
+
 const ID = "saga-edition";
 const PACK = `${ID}.skill-uses`;
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -200,7 +202,8 @@ function autoHolds(auto, actor, them) {
   if ( kind === "notSelf" ) return them ? them !== actor : null;
   if ( kind === "hasItem" ) return owns(what);
   if ( kind === "noItem" ) return !owns(what);
-  if ( kind === "attitude" ) return them?.system.attitude ? them.system.attitude === what : null;
+  // (Only the GM's roll counts the creature's attitude toward the one rolling: a player is never shown it.)
+  if ( kind === "attitude" ) return (them && game.user.isGM) ? attitudeOf(them, actor) === what : null;
   if ( kind === "targetDroid" ) return them ? !!(them.system.hasDroidSystems || them.system.noConstitution) : null;
   // Asked only of a droid of one of these degrees: of any other droid it does not hold.
   if ( kind === "askIfDegree" ) return (them?.system.hasDroidSystems && !what.split(",").map(n => Number(n.trim())).includes(them.system.droid?.degree)) ? false : null;
@@ -272,8 +275,9 @@ function targetFacts(actor, use, them) {
     const beast = classKeys(them).includes("class:beast") || (!droid && ((t.abilities?.int?.value ?? 10) <= 2));
     const fits = { beast, droid, living: !droid && !t.noConstitution }[use.targetKind] ?? true;
     if ( !fits ) out.push(U("notKind", { name: them.name, kind: U(`targetKinds.${use.targetKind}`) }));
-    const order = SAGA.attitudes, need = order.indexOf(use.attitudeAtLeast), has = order.indexOf(t.attitude ?? "indifferent");
-    if ( (need >= 0) && (has < need) ) out.push(U("attitudeLow", { name: them.name, attitude: game.i18n.localize(`SAGA.Attitude.${t.attitude}`), need: game.i18n.localize(`SAGA.Attitude.${use.attitudeAtLeast}`) }));
+    // (Said to the GM only: a player is not told how a creature stands toward them.)
+    const order = SAGA.attitudes, need = order.indexOf(use.attitudeAtLeast), now = attitudeOf(them, actor), has = order.indexOf(now);
+    if ( game.user.isGM && (need >= 0) && (has < need) ) out.push(U("attitudeLow", { name: them.name, attitude: game.i18n.localize(`SAGA.Attitude.${now}`), need: game.i18n.localize(`SAGA.Attitude.${use.attitudeAtLeast}`) }));
   }
   if ( use.oncePerTurn && turnNow() && (actor.getFlag(ID, `turnUse.${use.key}`) === turnNow()) ) out.push(U("usedThisTurn"));
   return out;

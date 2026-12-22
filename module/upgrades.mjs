@@ -494,6 +494,8 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   const slots = slotCount(host.system, others.map(u => u.system.slots));
   if ( slots.free < s.slots ) return refused(U("noSlots", { item: host.name, free: slots.free, need: s.slots }));
   const need = fitNeed(s, s.cost);
+  // (On a lightsaber of one's own make, with Quick Modification: a minute.)
+  if ( host.system.lightsaber && (host.system.madeBy === actor.uuid) && actor.system.rules?.has("quickModification") ) Object.assign(need, { time: "1 minute", days: 0 });
   // A modification with a check of its own (Tech Specialist) cannot be taken at 10.
   const made = byHand || await mechanics(actor, U("fitting", { name: upgrade.name, item: host.name }), need.dc, [U("takes", { time: need.time }), ...(s.only ? [U("onlyFor", { only: s.only })] : [])], { take10: !(s.fitDc > 0), decided });
   if ( made === null ) return "cancelled";

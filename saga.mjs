@@ -49,6 +49,7 @@ import { registerBombs } from "./module/bombs.mjs";
 import { registerHazards } from "./module/hazards.mjs";
 import { registerGrapple } from "./module/grapple.mjs";
 import { registerCreatures } from "./module/creatures.mjs";
+import { registerAttitude } from "./module/attitude.mjs";
 import { registerDeeds } from "./module/deeds.mjs";
 import { registerFeatures } from "./module/features.mjs";
 import { registerTemplates } from "./module/templates.mjs";
@@ -150,6 +151,7 @@ Hooks.once("init", () => {
   registerHazards();
   registerGrapple();
   registerCreatures();
+  registerAttitude();
   registerDeeds();
   registerFeatures();
   registerRiding();

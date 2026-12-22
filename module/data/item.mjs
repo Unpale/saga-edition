@@ -66,6 +66,10 @@ const physical = (carry = "carried") => ({
   hands: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 0, max: 2, label: "SAGA.Item.Hands" }),
   // While stowed: the container it is in, by that item's id.
   container: new f.StringField({ required: true, blank: true, initial: "" }),
+  // Who made it: the character who built it at the workstation (by actor uuid, so a new name follows), with the name they had
+  // then, for when they are gone. Empty: made by nobody known (bought, found, or made by the GM).
+  madeBy: new f.StringField({ required: true, blank: true, initial: "" }),
+  madeByName: new f.StringField({ required: true, blank: true, initial: "" }),
   availability: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.availabilities.map(key => [key, `SAGA.Availability.${key}`])) }),
     { label: "SAGA.Item.Availability" })
 });

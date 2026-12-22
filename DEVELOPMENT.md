@@ -1034,6 +1034,12 @@ last one comes in. Giving up cargo or pods takes half the time fitting those poi
 The pack "mines" (Set Mines) holds what a mine a player sets does when it goes off: no attack roll, everyone in its burst takes the damage.
 It is kept apart from "hazards", which holds only the GM's hazards (Forgotten Minefield and the like keep their attacks). hazardByName looks in both.
 
+Attitude (module/attitude.mjs): `attitudeOf(them, toward)` reads flags.saga-edition.attitudes[actor id], else system.attitude. Effects with
+`attitude` or `bottomAttitude` call `noteAttitude`, which has the GM's client whisper the GMs a note (flag `attitudeNote`) with a button that
+sets it; a player's roll never counts an "attitude:*" adjustment. Physical items have `madeBy` (actor uuid) and `madeByName`, set when a build
+step finishes at the workstation and kept current on rename; the sheet shows "Made by" (unknown when empty). Rule `quickModification`:
+fitting or removing a part on a lightsaber whose madeBy is the crafter takes a minute (`quickOn`).
+
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask
 and settles once both are known, again when either card changes. A hold is put by `holdOn`, which tells triggers "holds"/"pins" to the holder and
 "heldBy" to the held (tags: the kind, and the weapon it was begun with); `updateCombat` tells "holdingTurnStart" (holder, each held) and

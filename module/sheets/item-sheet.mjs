@@ -78,6 +78,14 @@ function inWords(field, value) {
   return named(value);
 }
 
+/** Who made a thing, by their name now: "unknown" when nobody known did. */
+export function madeByName(s) {
+  if ( !s?.madeBy ) return game.i18n.localize("SAGA.Item.madeByUnknown");
+  let who = null;
+  try { who = fromUuidSync(s.madeBy); } catch { who = null; }
+  return who?.name || s.madeByName || game.i18n.localize("SAGA.Item.madeByUnknown");
+}
+
 /**
  * What the sheet's first page shows of an item: its few key numbers as tiles, what is true of it as short
  * labels, and whatever else has a value as a list. All of it is read from the item's own fields; which
@@ -90,7 +98,7 @@ function displayOf(item, fields, gear) {
   const s = item.system, F = s.schema.fields;
   const T = key => game.i18n.localize(`SAGA.Sheet.tile.${key}`);
   const word = name => F[name] ? inWords(F[name], s[name]) : null;
-  const tiles = [], used = new Set(["nickname", "history", "ammoLeft", "carry", "hands", "upgradeSlots", "stripped", "enlarged"]);
+  const tiles = [], used = new Set(["nickname", "history", "ammoLeft", "carry", "hands", "upgradeSlots", "stripped", "enlarged", "madeBy", "madeByName"]);
   const tile = (label, value, sub = "", ...names) => { for ( const n of names ) used.add(n); if ( (value !== null) && (value !== undefined) && (value !== "") ) tiles.push({ label, value, sub: sub || "" }); };
   const money = n => n ? `${creditText(Number(n).toLocaleString("en-US"))}` : null;
   const signed = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
@@ -122,6 +130,8 @@ function displayOf(item, fields, gear) {
     if ( said === true ) chips.push(plainLabel(field)); else facts.push({ label: plainLabel(field), value: said });
   }
   const fitted = (gear && item.parent) ? (item.parent.itemTypes.upgrade ?? []).filter(u => u.system.fittedTo === item.id).map(u => u.name) : [];
+  // Who made it, by their name now; gone, by the name they had.
+  if ( "madeBy" in F ) facts.unshift({ label: game.i18n.localize("SAGA.Item.madeBy"), value: madeByName(s) });
   return { tiles, chips, facts, fitted };
 }
 
@@ -361,7 +371,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( item.type === "forcePower" ) for ( const name of ["grantsFeats", "repeatable", "maxUses", "weaponGroup", "chosenDefense", "chosenSkill", "requirements", "limit", "activatable"] ) hidden.add(name);
     if ( !system.action ) hidden.add("actionTimes");
     // Where a thing is and what it is stowed in are set from the character sheet.
-    hidden.add("container").add("forms").add("form");
+    hidden.add("container").add("forms").add("form").add("madeBy").add("madeByName");
     // Play state set from the character sheet, and what the sheet's header and the workshop show.
     // A hazard takes an action, and has what a creature's own use of it needs, only when a creature owns it.
     if ( (item.type === "hazard") && !item.parent ) for ( const name of ["action", "actionTimes", "limit", "reach", "aura", "who", "onDamage"] ) hidden.add(name);

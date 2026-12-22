@@ -16,32 +16,14 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "lightsaber you built: swap one accessory or modification in 1 minute",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
-    "description": "<p>Spend 1 minute to swap one accessory or modification on a lightsaber you built for another. The GM may forbid some.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "rules": [
+      "quickModification"
+    ],
+    "description": "<p>On a lightsaber you built, swapping one accessory or modification for another takes 1 minute. The GM may forbid some.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

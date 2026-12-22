@@ -69,9 +69,10 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
   are on the Force tab. Which uses go where is a field on the use.
 - **A skill rolled in another's place** (Force Perception) is rolled as that skill, and can be switched off in the
   sheet's settings.
-- **Attitude** is a field on a creature. Read and moved by: Change Attitude, Etiquette, Respected Officer, Improve Access (a
-  computer's attitude), Falleen pheromones (a creature brought low turns friendly), skill uses that need a target at least so friendly
-  (Wild Sense). A vendor's haggling mood is a setting of the vendor, not the attitude of any actor.
+- **Attitude** is the GM's alone: an NPC has one toward everyone and may have its own toward particular characters (both on its
+  sheet, for the GM). Nothing changes it by itself: Change Attitude, Etiquette, Respected Officer, Improve Access and the Falleen's
+  pheromones send the GM a private note (who should turn how, toward whom, and any modifier a player's roll left out) with a button
+  that makes it so. A player's roll never counts the attitude, and is never told it.
 ## NPCs and creatures
 
 - **The NPC sheet.** An NPC opens on a sheet of its own: its statistics stay in sight above three tabs (what it does
@@ -200,8 +201,8 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
 - **Minions.** Attract Minion and Attract Superior Minion pick a nonheroic character from the compendium, up to the level
   they allow; it joins as a character of its own, owned with its master. Its species and the rest are the compendium's.
 
-- **Feats and talents that could still be automated.** 3 are left, with the reason for each in `automation-review.md` outside the system folder:
-  Breaching Explosive (doors and walls are not targets), Quick Modification (who built a lightsaber is not kept), Vahl's Brand (part of a hit's damage cannot have a type of its own).
+- **Feats and talents that could still be automated.** 2 are left, with the reason for each in `automation-review.md` outside the system folder:
+  Breaching Explosive (doors and walls are not targets), Vahl's Brand (part of a hit's damage cannot have a type of its own).
 - **Explosives.** A power pack bomb is made from a Power Pack or Energy Cell's Use: the packs of each die, a Mechanics check, then armed for a secret countdown and set off by the GM (an area attack at +10, a 2-square burst). Thrown like a grenade, where it lands is the GM's to place. Mine Mastery and Skilled Demolitionist change an action and stay in words.
 - **Copies made before this.** A character's own copies of changed feats and talents keep their old fields until they are added again.
 

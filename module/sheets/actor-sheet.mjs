@@ -65,6 +65,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rollWeaponAttack: SagaActorSheet.#rollWeaponAttack,
       rollWeaponDamage: SagaActorSheet.#rollWeaponDamage,
       setCondition: SagaActorSheet.#setCondition,
+      clearAttitude: SagaActorSheet.#clearAttitude,
       toggleItem: SagaActorSheet.#toggleItem,
       toggleSpent: SagaActorSheet.#toggleSpent,
       toggleWorn: SagaActorSheet.#toggleWorn,
@@ -419,6 +420,8 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.standIns = (actor.system.standIns ?? []).map(sub => ({ skill: sub.skill, on: !sub.off,
       text: game.i18n.format("SAGA.Settings.standIn", { skill: game.i18n.localize(`SAGA.Skill.${sub.skill}`), by: game.i18n.localize(`SAGA.Skill.${sub.from}`), source: sub.source }) }));
     context.attitudes = Object.fromEntries(SAGA.attitudes.map(key => [key, game.i18n.localize(`SAGA.Attitude.${key}`)]));
+    context.isGM = game.user.isGM;
+    context.attitudesToward = game.user.isGM ? (await import("../attitude.mjs")).attitudesToward(actor) : [];
     context.weapons = rows.weapon.map(row => {
       const kind = row.item.system.ranged ? "ranged" : "melee";
       const w = weaponNumbers(actor, row.item);
@@ -1176,6 +1179,11 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   #item(target) {
     return this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+  }
+
+  /** What the creature felt toward one character goes: it stands toward them as toward everyone. */
+  static async #clearAttitude(event, target) {
+    if ( game.user.isGM ) await this.actor.unsetFlag("saga-edition", `attitudes.${target.dataset.id}`);
   }
 
   static #setCondition(event, target) {

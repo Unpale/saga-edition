@@ -125,7 +125,7 @@ SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravity
   "forcePointRecovery",
   // A readied action leaves the initiative count alone; a whole side first in the order has a surprise round; the bonus of one's species to one
   // defense given up for another's; a trained skill given up for another while it is on; the chosen power is neither dark nor light.
-  "keepsCount", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
+  "keepsCount", "quickModification", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
   // Movement before and after an attack is one move; an attacker's cover from a creature is one's own as well; Block and Deflect for an ally
   // beside one, at no Force Point; two creatures grabbed at once; talents for one exotic weapon count for all.
   "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "wanShenGrapple", "lightSusceptible", "regenerates", "nullifiesForce", "exoticAlike",
@@ -783,7 +783,7 @@ SAGA.upgrades = {
  */
 SAGA.downtime = { hours: 8, aid: { dc: 10, bonus: 2 }, jump: "1d6" };
 /** The times the rules give for work, as working hours. */
-SAGA.upgrades.timeHours = { "10 minutes": 0.25, "1 hour": 1, "1 day (8 hours)": 8, "1 week (5 days)": 40 };
+SAGA.upgrades.timeHours = { "1 minute": 1 / 60, "10 minutes": 0.25, "1 hour": 1, "1 day (8 hours)": 8, "1 week (5 days)": 40 };
 /**
  * What a thing is as an object, to be attacked or broken: damage reduction, hit points, damage threshold,
  * Strength and the DC to break it. Manufactured objects go by size; weapons have figures of their own.
