@@ -5,12 +5,14 @@
  * shot over by anyone next to it) or as a narrow opening (improved cover). The choice is kept on the wall itself, in
  * its flags, and is read by module/cover.mjs.
  *
- * Breaking. A wall is breakable only where the GM gives it hit points (flags.saga-edition.wall.hp, for each square of its
- * length) and, if they like, damage reduction (wall.dr). Area damage (an area attack's damage roll, an explosive or a
- * mine that goes off) hurts each square-long stretch of it whose square on either side is in the area, by itself: what
- * each stretch has taken is kept (wall.taken, one number a stretch). A stretch brought to 0 breaks: the wall is cut
- * there, and that stretch stops blocking anything; the rest stands as it was. A broken stretch remembers what it
- * blocked (wall.broken), and the GM can mend it from its settings.
+ * Breaking. A wall (a door, a window) can be broken only where the GM says what it is (flags.saga-edition.wall.kind): one of the
+ * rules' barriers, a substance of so many centimetres, or figures of the GM's own. That gives it damage reduction, hit points for
+ * each square-long stretch of its length (a very large object has hit points for each section) and a damage threshold.
+ * Area damage (an area attack's damage roll, an explosive or a mine that goes off) hurts each stretch whose square on either
+ * side is in the area, by itself, less its damage reduction (a lightsaber ignores that). Damage at least the threshold moves the
+ * stretch a step down its condition track. A stretch at 0 hit points, or 5 steps down, is disabled; at 0 by damage at least its
+ * threshold, destroyed. Either way it opens: the wall is cut there, and that stretch stops blocking anything while the rest
+ * stands. A broken stretch remembers what it blocked (wall.broken), and the GM can mend it from its settings.
  */
 
 import { SAGA } from "./config.mjs";
@@ -28,35 +30,67 @@ export function configureCover() {
   onRelay("mendWall", async ({ scene, wall }) => mend(game.scenes.get(scene)?.walls.get(wall)));
 }
 
-/** Add the cover choice and the wall's toughness to its settings window. Their names make them part of the form. */
+/** What a wall is as an object: { dr, hp, threshold, breakDc }. Null: it cannot be broken. */
+export function wallStats(w) {
+  if ( !w ) return null;
+  const kind = w.kind ?? ((w.hp > 0) ? "custom" : "");
+  if ( SAGA.wallKinds[kind] ) return { ...SAGA.wallKinds[kind] };
+  if ( kind === "substance" ) { const s = SAGA.wallSubstances[w.substance]; const hp = s ? Math.max(1, Math.round(s.perCm * (Number(w.cm) || 0))) : 0;
+    return (s && (Number(w.cm) > 0)) ? { dr: s.dr, hp, threshold: 0, breakDc: 0 } : null; }
+  if ( kind === "custom" ) return (Number(w.hp) > 0) ? { dr: Number(w.dr) || 0, hp: Number(w.hp), threshold: Number(w.threshold) || 0, breakDc: 0 } : null;
+  return null;
+}
+
+/** Add the cover choice and what the wall is made of to its settings window. Their names make them part of the form. */
 function onRenderWallConfig(app, element) {
   const body = element.querySelector(".standard-form.scrollable") ?? element.querySelector(".standard-form");
   if ( !body || body.querySelector(".saga-wall-cover") ) return;
   const doc = app.document, current = doc.flags?.[ID]?.cover ?? "", w = doc.flags?.[ID]?.wall ?? {};
+  const kind = w.kind ?? ((w.hp > 0) ? "custom" : ""), stats = wallStats(w);
   const L = key => game.i18n.localize(`SAGA.Cover.wall.${key}`);
+  const opt = (value, label, now) => `<option value="${value}"${value === now ? " selected" : ""}>${esc(label)}</option>`;
   const group = document.createElement("fieldset");
   group.className = "saga-wall-cover";
-  const parts = sections(doc), hurt = (w.taken ?? []).some(n => n > 0);
+  const parts = sections(doc), hurt = (w.taken ?? []).some(n => n > 0) || (w.steps ?? []).some(n => n > 0);
   group.innerHTML = `<legend>${L("title")}</legend>
     <div class="form-group">
       <label>${L("label")}</label>
       <div class="form-fields"><select name="flags.${ID}.cover">
-        ${SAGA.wallCover.map(kind => `<option value="${kind}"${kind === current ? " selected" : ""}>${L(kind || "ordinary")}</option>`).join("")}
+        ${SAGA.wallCover.map(k => opt(k, L(k || "ordinary"), current)).join("")}
       </select></div>
       <p class="hint">${L("hint")}</p>
     </div>
     <div class="form-group">
-      <label>${esc(B("hp"))}</label>
-      <div class="form-fields"><input type="number" min="0" step="1" name="flags.${ID}.wall.hp" value="${Number(w.hp) || 0}"></div>
-      <p class="hint">${esc(B("hpHint"))}</p>
+      <label>${esc(B("kind"))}</label>
+      <div class="form-fields"><select name="flags.${ID}.wall.kind" data-saga-wallkind>
+        ${opt("", B("kinds.none"), kind)}
+        <optgroup label="${esc(B("barriers"))}">${Object.keys(SAGA.wallKinds).map(k => opt(k, B(`kinds.${k}`), kind)).join("")}</optgroup>
+        ${opt("substance", B("kinds.substance"), kind)}${opt("custom", B("kinds.custom"), kind)}
+      </select></div>
     </div>
-    <div class="form-group">
-      <label>${esc(B("dr"))}</label>
-      <div class="form-fields"><input type="number" min="0" step="1" name="flags.${ID}.wall.dr" value="${Number(w.dr) || 0}"></div>
+    <div class="form-group" data-saga-for="substance">
+      <label>${esc(B("substance"))}</label>
+      <div class="form-fields"><select name="flags.${ID}.wall.substance">${Object.keys(SAGA.wallSubstances).map(k => opt(k, B(`substances.${k}`), w.substance ?? "metal")).join("")}</select>
+        <input type="number" min="1" step="1" name="flags.${ID}.wall.cm" value="${Number(w.cm) || 10}" aria-label="${esc(B("cm"))}"><span class="units">${esc(B("cmShort"))}</span></div>
     </div>
-    ${w.broken ? `<p class="hint">${esc(B("isBroken"))}</p>` : (hurt && (w.hp > 0)) ? `<p class="hint">${esc(B("left", { list: parts.map((p, i) => `${Math.max(0, w.hp - ((w.taken ?? [])[i] ?? 0))}`).join(" · "), hp: w.hp }))}</p>` : ""}
+    <div class="form-group" data-saga-for="custom">
+      <label>${esc(B("figures"))}</label>
+      <div class="form-fields">
+        <label>${esc(B("dr"))} <input type="number" min="0" step="1" name="flags.${ID}.wall.dr" value="${Number(w.dr) || 0}"></label>
+        <label>${esc(B("hp"))} <input type="number" min="0" step="1" name="flags.${ID}.wall.hp" value="${Number(w.hp) || 0}"></label>
+        <label>${esc(B("threshold"))} <input type="number" min="0" step="1" name="flags.${ID}.wall.threshold" value="${Number(w.threshold) || 0}"></label>
+      </div>
+    </div>
+    ${stats ? `<p class="hint" data-saga-wallstats>${esc(B("stats", { dr: stats.dr || "\u2014", hp: stats.hp, threshold: stats.threshold || "\u2014" }))}${stats.breakDc ? ` ${esc(B("breakDc", { dc: stats.breakDc }))}` : ""}</p>` : ""}
+    <p class="hint">${esc(B("hint"))}</p>
+    ${w.broken ? `<p class="hint">${esc(B("isBroken"))}</p>` : (hurt && stats) ? `<p class="hint">${esc(B("left", { list: parts.map((p, i) => `${Math.max(0, stats.hp - ((w.taken ?? [])[i] ?? 0))}`).join(" \u00b7 "), hp: stats.hp }))}</p>` : ""}
     ${(w.broken || hurt) ? `<button type="button" data-saga-mend><i class="fa-solid fa-trowel-bricks" inert></i> ${esc(B("mend"))}</button>` : ""}`;
   body.append(group);
+  // Only the rows for what is chosen are shown.
+  const select = group.querySelector("[data-saga-wallkind]");
+  const show = () => { for ( const row of group.querySelectorAll("[data-saga-for]") ) row.hidden = row.dataset.sagaFor !== select.value; };
+  select.addEventListener("change", () => { show(); group.querySelector("[data-saga-wallstats]")?.remove(); });
+  show();
   group.querySelector("[data-saga-mend]")?.addEventListener("click", async () => { await mend(doc); app.close(); });
 }
 
@@ -78,34 +112,53 @@ export function stretchesIn(wall, area, grid) {
   return sections(wall, grid).map((p, i) => ({ ...p, i })).filter(p => besides(wall.c, p, grid).some(r => inArea(r, area, grid)));
 }
 
-/** Area damage on the map: breakable walls in it take it, stretch by stretch. Done by the GM's client. */
-export async function damageArea(scene, area, amount, { ignoreDR = false } = {}) {
-  if ( !scene || !area || !(amount > 0) ) return;
-  if ( !scene.walls.some(w => (w.flags?.[ID]?.wall?.hp > 0) && !w.flags[ID].wall.broken) ) return;
-  return relay("damageWalls", { scene: scene.id, area, amount, ignoreDR });
+/**
+ * What one hit does to one stretch. Pure.
+ * @returns {{dealt: number, taken: number, steps: number, down: boolean, destroyed: boolean}}
+ */
+export function hitStretch(stats, { taken = 0, steps = 0 }, amount, ignoreDR = false, lessDR = 0) {
+  const dealt = Math.max(0, amount - (ignoreDR ? 0 : Math.max(0, (stats.dr || 0) - lessDR)));
+  const over = (stats.threshold > 0) && (dealt >= stats.threshold);
+  const t = taken + dealt, s = steps + (over ? 1 : 0), zero = t >= stats.hp;
+  return { dealt, taken: t, steps: s, down: zero || (s >= SAGA.objectDisabledSteps), destroyed: zero && over };
 }
 
-async function damageWalls({ scene: id, area, amount, ignoreDR }) {
+/** Area damage on the map: breakable walls in it take it, stretch by stretch. Done by the GM's client. */
+export async function damageArea(scene, area, amount, { ignoreDR = false, lessDR = 0 } = {}) {
+  if ( !scene || !area || !(amount > 0) ) return;
+  if ( !scene.walls.some(w => wallStats(w.flags?.[ID]?.wall) && !w.flags[ID].wall.broken) ) return;
+  return relay("damageWalls", { scene: scene.id, area, amount, ignoreDR, lessDR });
+}
+
+async function damageWalls({ scene: id, area, amount, ignoreDR, lessDR = 0 }) {
   const scene = game.scenes.get(id), g = scene?.grid.size;
   if ( !scene ) return;
   const lines = [];
   for ( const wall of [...scene.walls] ) {
-    const w = wall.flags?.[ID]?.wall;
-    if ( !(w?.hp > 0) || w.broken ) continue;
+    const w = wall.flags?.[ID]?.wall, stats = wallStats(w);
+    if ( !stats || w.broken ) continue;
     const parts = sections(wall, g), struck = stretchesIn(wall, area, g);
     if ( !struck.length ) continue;
-    const dealt = Math.max(0, amount - (ignoreDR ? 0 : (Number(w.dr) || 0)));
-    const taken = parts.map((p, i) => ((w.taken ?? [])[i] ?? 0) + (struck.some(s => s.i === i) ? dealt : 0));
-    const down = taken.map(n => n >= w.hp);
-    lines.push(B(down.some(Boolean) ? "breaks" : dealt ? "holds" : "unhurt", { n: struck.length, dealt, left: Math.max(0, w.hp - Math.max(...struck.map(s => taken[s.i]))) }));
-    if ( !down.some(Boolean) ) { await wall.update({ [`flags.${ID}.wall.taken`]: taken }); continue; }
-    await cut(wall, parts, taken, down);
+    const taken = parts.map((p, i) => (w.taken ?? [])[i] ?? 0), steps = parts.map((p, i) => (w.steps ?? [])[i] ?? 0), down = parts.map(() => false);
+    let dealt = 0, destroyed = false;
+    for ( const s of struck ) {
+      const r = hitStretch(stats, { taken: taken[s.i], steps: steps[s.i] }, amount, ignoreDR, lessDR);
+      dealt = r.dealt;
+      taken[s.i] = r.taken; steps[s.i] = r.steps; down[s.i] = r.down; destroyed ||= r.destroyed;
+    }
+    const left = Math.max(0, stats.hp - Math.max(...struck.map(s => taken[s.i])));
+    lines.push(B(down.some(Boolean) ? (destroyed ? "destroyed" : "disabled") : dealt ? "holds" : "unhurt", { n: struck.length, dealt, left, name: wallName(w) }));
+    if ( !down.some(Boolean) ) { await wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps }); continue; }
+    await cut(wall, parts, taken, steps, down);
   }
   if ( lines.length ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: B("title") }, content: `<div class="saga-effect-card">${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` });
 }
 
+/** What the wall is, in words. */
+const wallName = w => { const kind = w.kind ?? "custom"; return (kind === "substance") ? B("ofSubstance", { what: B(`substances.${w.substance}`), cm: w.cm }) : B(`kinds.${kind}`); };
+
 /** Cut a wall at the stretches that broke: runs of whole stretches stay walls as they were, broken runs stop blocking. */
-async function cut(wall, parts, taken, down) {
+async function cut(wall, parts, taken, steps, down) {
   const [x1, y1, x2, y2] = wall.c, at = t => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t].map(Math.round);
   const base = wall.toObject(); delete base._id;
   const runs = [];
@@ -116,10 +169,10 @@ async function cut(wall, parts, taken, down) {
     const w = data.flags[ID].wall;
     if ( r.down ) {
       // (What it blocked, so that it can be mended.)
-      w.broken = Object.fromEntries([...BLOCKS, "door"].map(k => [k, base[k]])); w.taken = [];
+      w.broken = Object.fromEntries([...BLOCKS, "door"].map(k => [k, base[k]])); w.taken = []; w.steps = [];
       for ( const k of BLOCKS ) data[k] = CONST.WALL_SENSE_TYPES?.NONE ?? 0;
       data.door = 0;
-    } else w.taken = taken.slice(r.from, r.to + 1);
+    } else { w.taken = taken.slice(r.from, r.to + 1); w.steps = steps.slice(r.from, r.to + 1); }
     return data;
   });
   await wall.parent.createEmbeddedDocuments("Wall", made);
@@ -131,5 +184,5 @@ async function mend(wall) {
   if ( !wall ) return;
   if ( !game.user.isGM ) return relay("mendWall", { scene: wall.parent.id, wall: wall.id });
   const w = wall.flags?.[ID]?.wall ?? {};
-  return wall.update({ ...(w.broken ?? {}), [`flags.${ID}.wall.broken`]: null, [`flags.${ID}.wall.taken`]: [] });
+  return wall.update({ ...(w.broken ?? {}), [`flags.${ID}.wall.broken`]: null, [`flags.${ID}.wall.taken`]: [], [`flags.${ID}.wall.steps`]: [] });
 }

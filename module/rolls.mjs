@@ -2049,7 +2049,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
     if ( aimed && !shares.length ) damage.targets = [{ scene: aimed.document.parent.id, token: aimed.id }];
     // (Breakable walls in the area take it too: once for the card, whatever is rolled again.)
     const areaIn = into.flags[ID]?.roll?.areaIn;
-    if ( areaIn && !into.flags[ID]?.wallsHit && canvas?.scene ) { const { damageArea } = await import("./walls.mjs"); await damageArea(canvas.scene, areaIn, dealt, { ignoreDR: !!w.ignoreDR }); }
+    if ( areaIn && !into.flags[ID]?.wallsHit && canvas?.scene ) { const { damageArea } = await import("./walls.mjs"); await damageArea(canvas.scene, areaIn, dealt, { ignoreDR: !!w.ignoreDR || !!item?.system?.lightsaber, lessDR: damage.lessDR ?? 0 }); }
     return into.update({ rolls: [...into.rolls.map(x => x.toJSON()), roll.toJSON()], [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage, ...(areaIn ? { [`flags.${ID}.wallsHit`]: true } : {}) });
   }
   return roll.toMessage({

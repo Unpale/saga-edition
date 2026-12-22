@@ -539,6 +539,21 @@ SAGA.stunSettings = ["", "setting", "only"];
 SAGA.stunRange = 6;
 /** What a wall can be for cover, besides an ordinary wall. */
 SAGA.wallCover = ["", "low", "improved"];
+/**
+ * What a breakable wall, door or window is made of, by the rules for attacking objects. A barrier has its own figures, for its usual
+ * thickness; a substance has damage reduction and so many hit points for each centimetre of thickness (and no damage threshold).
+ * Hit points are for each square-long stretch of a wall (a very large object has hit points for each section).
+ */
+SAGA.wallKinds = {
+  metalBars: { dr: 10, hp: 30, threshold: 25, breakDc: 30 }, permacrete: { dr: 10, hp: 150, threshold: 30, breakDc: 35 }, hull: { dr: 10, hp: 150, threshold: 35, breakDc: 40 },
+  woodenDoor: { dr: 5, hp: 25, threshold: 10, breakDc: 15 }, metalDoor: { dr: 10, hp: 50, threshold: 30, breakDc: 35 }, blastDoor: { dr: 10, hp: 750, threshold: 40, breakDc: 45 }
+};
+SAGA.wallSubstances = {
+  glass: { dr: 0, perCm: 1 }, ice: { dr: 0, perCm: 1 }, ceramic: { dr: 0, perCm: 1 }, softPlastic: { dr: 0, perCm: 1 }, hardPlastic: { dr: 2, perCm: 2 }, wood: { dr: 5, perCm: 5 },
+  lightMetal: { dr: 5, perCm: 5 }, stone: { dr: 10, perCm: 5 }, metal: { dr: 10, perCm: 10 }, heavyMetal: { dr: 10, perCm: 15 }, exoticMetal: { dr: 20, perCm: 20 }
+};
+/** An object moved so many steps down its condition track is disabled. */
+SAGA.objectDisabledSteps = 5;
 /** Which result stands after a reroll or a roll of two dice. */
 /** Weapon groups by what the weapons in them are, in lower case: read from the weapons there are once the world is up (module/registry.mjs). */
 SAGA.groupsOf = { exotic: new Set(), lightsaber: new Set() };

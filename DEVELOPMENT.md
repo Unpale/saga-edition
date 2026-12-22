@@ -1040,8 +1040,9 @@ sets it; a player's roll never counts an "attitude:*" adjustment. Physical items
 step finishes at the workstation and kept current on rename; the sheet shows "Made by" (unknown when empty). Rule `quickModification`:
 fitting or removing a part on a lightsaber whose madeBy is the crafter takes a minute (`quickOn`).
 
-Breakable walls (module/walls.mjs): flags.saga-edition.wall = { hp (per square; 0 or none: unbreakable), dr, taken[] (per square-long stretch),
-broken (what it blocked) }. `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
+Breakable walls (module/walls.mjs): flags.saga-edition.wall = { kind (SAGA.wallKinds key, "substance" with substance and cm, or "custom" with
+hp, dr, threshold; empty: unbreakable), taken[] and steps[] (per square-long stretch), broken (what it blocked) }; `wallStats` reads it,
+`hitStretch` is the pure rule (DR, threshold step, disabled at 0 or 5 steps, destroyed at 0 by threshold damage). `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
 and by a placed hazard; the GM's client cuts a wall at broken stretches into runs, the broken ones blocking nothing.
 
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask

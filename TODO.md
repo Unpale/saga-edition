@@ -8,9 +8,16 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
 
 ## Walls
 
-- **Breakable walls.** Only a wall the GM gives hit points (per square) can break; area damage (area attacks, explosives and mines
-  placed on the map) hurts each square-long stretch it reaches, and a stretch at 0 opens while the rest stands. Mended from the wall's
-  settings. Not done: hitting one wall with a single attack (walls cannot be targeted), Breaching Explosive, and a Force power's area.
+- **Breakable walls.** Only a wall the GM says what it is can break: one of the rules' barriers (bars, permacrete, hull, wooden,
+  metal or blast door), a substance of so many centimetres (glass, wood, metal and the rest), or figures of the GM's own. Area damage
+  (area attacks, explosives and mines placed on the map) hurts each square-long stretch it reaches, less its damage reduction (a
+  lightsaber ignores it), with threshold steps; a stretch disabled or destroyed opens while the rest stands. Mended from the wall's
+  settings. Not done: hitting one wall with a single attack (walls cannot be targeted), a Strength check to break one (its Break DC is
+  shown), Breaching Explosive, and a Force power's area.
+
+## Lightsabers
+
+- Switching a lightsaber on and off, and a lit one giving off light on the map.
 
 ## Workstation: what is still open
 
