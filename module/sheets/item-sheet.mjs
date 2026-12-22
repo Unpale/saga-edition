@@ -30,12 +30,12 @@ const SECTIONS = {
   holds: ["cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
   slots: ["upgradeSlots", "stripped", "enlarged"],
   near: ["aura"],
-  making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once"],
+  making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once", "buildDc", "buildCost", "buildDcAdd", "growDc", "growsCrystals"],
   changes: ["addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "bladeColor", "bladeGlow", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "mounts"],
   attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "fuse", "placeBonus", "areaAttack", "sizeBonus", "steps", "persistent", "prone", "effect", "missEffect"],
   owned: ["limit", "reach", "aura", "who", "onDamage", "grabs", "statuses", "blocksActions", "lasts", "fastHealing", "crushDamage", "answers", "answersWithin", "answersOnly"],
   comesBack: ["recurs", "recurrence", "initiative", "endsOnMiss", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "special"],
-  fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNames", "onlyCategories"],
+  fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNotDouble", "onlyNames", "onlyCategories"],
   leads: ["follower", "followersOnly", "followerTrade", "setScores", "abilityChoices", "abilityBonus", "ability", "baseAttack", "feats", "skillPicks", "only"],
   use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
 };
@@ -382,6 +382,8 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     hidden.add("skills").add("mountOn").add("stunOn").add("autofireOn").add("nickname").add("history").add("pendingStrip").add("alters");
     if ( system.carry !== "held" ) hidden.add("hands");
     if ( !system.isContainer ) hidden.add("capacity");
+    if ( (item.type === "weapon") && !system.lightsaber ) for ( const key of ["buildDc", "buildCost"] ) hidden.add(key);
+    if ( (item.type === "upgrade") && (system.shelf !== "lightsaber") ) for ( const key of ["buildDcAdd", "growDc"] ) hidden.add(key);
     // (Only what holds data can hold a clearance.)
     if ( !system.clearance && (system.category !== "Computers and Storage") ) hidden.add("clearance");
     // A weapon's count shows only on one carried by the handful.

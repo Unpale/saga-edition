@@ -924,6 +924,8 @@ export class TalentData extends BaseItemData {
       tree: text("SAGA.Item.TalentTree"),
       // A Force talent counts for anything that scales with the number of Force talents.
       forceTalent: new f.BooleanField({ label: "SAGA.Item.ForceTalent" }),
+      // Slow work with the Force (making a talisman): shown under Force Practice as well.
+      practice: new f.BooleanField({ label: "SAGA.Item.Practice" }),
       // Who may take it besides the classes that list its tree.
       openTo: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.OpenTo",
         choices: Object.fromEntries(SAGA.treeAccess.map(key => [key, `SAGA.OpenTo.${key || "classes"}`])) }),
@@ -1170,6 +1172,9 @@ export class UpgradeData extends BaseItemData {
       // A crystal: the colour it gives a lightsaber's blade, and how many squares the blade then lights (0: as any blade).
       bladeColor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BladeColor", choices: { "": "SAGA.Blade.noColor", ...Object.fromEntries(Object.keys(SAGA.blade.colors).map(key => [key, `SAGA.Blade.color.${key}`])) } }),
       bladeGlow: int("SAGA.Upgrade.bladeGlow", 0, { min: 0 }),
+      // What it changes the DC of building a lightsaber by; and, for a crystal that can be grown, the DC of the Use the Force check (0: it is found).
+      buildDcAdd: int("SAGA.Upgrade.buildDcAdd", 0),
+      growDc: int("SAGA.Upgrade.growDc", 0, { min: 0 }),
       // Only one upgrade of the same set on an item; and only one of this very upgrade.
       alone: text("SAGA.Upgrade.alone"),
       // Fitted, it lets its item have one more upgrade of this set.
@@ -1218,6 +1223,7 @@ export class UpgradeData extends BaseItemData {
       onlyAutofireOnly: new f.BooleanField({ label: "SAGA.Upgrade.onlyAutofireOnly" }),
       onlySingleShot: new f.BooleanField({ label: "SAGA.Upgrade.onlySingleShot" }),
       onlyNotLightsaber: new f.BooleanField({ label: "SAGA.Upgrade.onlyNotLightsaber" }),
+      onlyNotDouble: new f.BooleanField({ label: "SAGA.Upgrade.onlyNotDouble" }),
       onlyNames: new f.SetField(new f.StringField(), { label: "SAGA.Upgrade.onlyNames" }),
       onlyCategories: new f.SetField(new f.StringField(), { label: "SAGA.Upgrade.onlyCategories" }),
       // What of an item it makes better. It does not go on an item that was stripped of that.
@@ -1462,7 +1468,7 @@ export class SkillUseData extends BaseItemData {
       answersWithin: int("SAGA.Item.AnswersWithin", 0, { min: 0 }),
       // Where the sheet keeps a shortcut to it, besides the skill's own panel.
       shortcut: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.shortcut",
-        choices: { "": "SAGA.SkillUse.shortcutKind.none", combat: "SAGA.SkillUse.shortcutKind.combat", force: "SAGA.SkillUse.shortcutKind.force" } }),
+        choices: { "": "SAGA.SkillUse.shortcutKind.none", combat: "SAGA.SkillUse.shortcutKind.combat", force: "SAGA.SkillUse.shortcutKind.force", practice: "SAGA.SkillUse.shortcutKind.practice" } }),
       // A DC that comes from elsewhere: the latest attack roll made against the user, or a formula
       // ("10 + @target.level", "@target.threshold").
       dcFrom: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.dcFrom",
@@ -1712,6 +1718,9 @@ export class WeaponData extends BaseItemData {
       // Its blade: whether it is lit, and its colour. Empty: its crystal's.
       lit: new f.BooleanField({ label: "SAGA.Item.Lit" }),
       bladeColor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BladeColor", choices: { "": "SAGA.Blade.fromCrystal", ...Object.fromEntries(Object.keys(SAGA.blade.colors).map(key => [key, `SAGA.Blade.color.${key}`])) } }),
+      // Building one with the Force: the DC of the check, before its crystal, and what the parts cost. A DC of 0: not built this way.
+      buildDc: int("SAGA.Item.BuildDc", 0, { min: 0 }),
+      buildCost: int("SAGA.Item.BuildCost", 0, { min: 0 }),
       // Built by the one who wields it, who is attuned to it (a lightsaber they made).
       selfBuilt: new f.BooleanField({ label: "SAGA.Item.SelfBuilt" }),
       // Who is attuned to it, by uuid. Empty, on one its wielder built: whoever that is.
@@ -1967,6 +1976,8 @@ export class EquipmentData extends BaseItemData {
       // A bio-implant that grows a natural weapon: its damage (the weapon is added with it, and goes with it).
       naturalWeapon: text("SAGA.Item.NaturalWeapon"),
       rejected: new f.BooleanField({ label: "SAGA.Item.Rejected" }),
+      // A machine that grows synthetic lightsaber crystals.
+      growsCrystals: new f.BooleanField({ label: "SAGA.Item.GrowsCrystals" }),
       // What kind of gear it is: communications, tools, medical and so on. Shown when browsing.
       category: text("SAGA.Item.Category"),
       // How big it is, which is what it is as an object: its hit points, how hard it is to break.

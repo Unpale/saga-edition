@@ -76,7 +76,8 @@
       }
     ],
     "formAction": "",
-    "description": "<p>The lightsaber deals ion damage in place of its normal damage, whoever wields it.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>The lightsaber deals ion damage in place of its normal damage, whoever wields it.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>",
+    "buildDcAdd": 0
   },
   "effects": [],
   "folder": null,

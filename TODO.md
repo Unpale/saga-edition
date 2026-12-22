@@ -448,8 +448,7 @@ or a named character's own gear was left out. Still missing, each waiting on som
 
 ## What the added content leaves in words
 
-- **Lightsabers.** A crystal's change to the DC of building the weapon is in its description: building a lightsaber is
-  not a process of its own, so the workshop asks its usual check. Fire damage from the Barab Ingot, extra dice on a critical
+- **Lightsabers.** Fire damage from the Barab Ingot, extra dice on a critical
   hit and rerolled damage are reminders. A dual-phase lightsaber cannot hold its second crystal.
 - **Weapon and armor templates.** A damage type added to a weapon is a reminder. Templates that make a weapon exotic
   offer the -5 as a choice on the attack.

@@ -90,7 +90,8 @@
     "alters": [],
     "formAction": "",
     "description": "<p>+1 on attack rolls with the lightsaber.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>",
-    "bladeColor": "blue"
+    "bladeColor": "blue",
+    "buildDcAdd": 0
   },
   "effects": [],
   "folder": null,

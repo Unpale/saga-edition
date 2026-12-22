@@ -29,10 +29,46 @@
     {{/each}}
   </ol>
   {{/if}}
+  {{!-- The slow work: a lightsaber, a crystal, a trance, a talisman, and the regimens. --}}
+  <div class="block-head"><h3>{{localize "SAGA.Practice.title"}}</h3></div>
+  <ol class="item-list uses practice">
+    {{#each practice.work}}
+    <li class="item-row" data-work="{{id}}"><div class="item-line">
+      <img src="{{img}}" alt=""><span class="item-name plain">{{title}}</span>
+      <span class="tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</span>
+      <button type="button" class="spend apply" data-action="finishWork" {{#if early}}disabled{{/if}}>{{button}}</button>
+      <span class="item-controls"><a data-action="abandonWork" data-tooltip="{{localize 'SAGA.Practice.abandon'}}" aria-label="{{localize 'SAGA.Practice.abandon'}}"><i class="fa-solid fa-trash" inert></i></a></span>
+    </div></li>
+    {{/each}}
+    {{#each practice.attune}}
+    <li class="item-row" data-item-id="{{id}}"><div class="item-line"><span class="item-name plain">{{name}}</span><button type="button" class="spend apply" data-action="attuneBlade">{{localize "SAGA.Blade.attune"}} {{{sagaAction "fullRound"}}}</button></div></li>
+    {{/each}}
+    {{#if practice.build}}
+    <li class="item-row"><div class="item-line"><span class="item-name plain">{{localize "SAGA.Practice.buildSaber"}}</span>{{#if practice.lacks}}<span class="hint">{{practice.lacks}}</span>{{/if}}
+      <button type="button" class="spend apply" data-action="buildSaber" {{#if practice.barred}}disabled{{/if}}>{{localize "SAGA.Practice.build"}}</button></div></li>
+    {{/if}}
+    {{#if practice.grow}}
+    <li class="item-row"><div class="item-line"><span class="item-name plain">{{localize "SAGA.Practice.growTitle"}}</span><button type="button" class="spend apply" data-action="growCrystal">{{localize "SAGA.Practice.grow"}}</button></div></li>
+    {{/if}}
+    {{#each practice.uses}}
+    <li class="item-row"><div class="item-line">
+      <span class="item-name plain">{{name}} {{{sagaAction action}}}</span>
+      <button type="button" class="roll" data-action="rollUse" data-use="{{key}}" data-skill="{{skill}}">{{label}} {{bonus}}</button>
+    </div></li>
+    {{/each}}
+    {{#each practice.talents}}{{> saga.itemRow this}}{{/each}}
+  </ol>
+  {{#with practice.regimens}}
+  <div class="practice-sub"><strong>{{localize "SAGA.Practice.regimens"}}</strong>{{#if (or allowed owned)}} <small class="hint{{#if (gt owned allowed)}} overdue{{/if}}"{{#if (gt owned allowed)}} data-tooltip="{{localize "SAGA.ForceLore.overTip"}}"{{/if}}>{{owned}} / {{allowed}}</small>{{/if}}
+    {{#if ../regimen}}<span class="hint">{{localize "SAGA.ForceLore.running"}} {{../regimen.name}} ({{../regimen.hours}} h)</span>{{/if}}
+    <button type="button" class="add" data-action="createItem" data-type="{{type}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.ForceLore.add"}}</button>
+    <button type="button" class="add browse" data-action="browseItems" data-type="{{type}}"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
+  </div>
+  {{#if rows.length}}<ol class="item-list">{{#each rows}}{{> saga.itemRow this}}{{/each}}</ol>{{else}}<p class="empty">{{localize empty}}</p>{{/if}}
+  {{/with}}
   {{#each forceLore}}
   <div class="block-head">
     <h3><i class="fa-solid {{icon}}" inert></i> {{localize label}}{{#if (or allowed owned)}}{{#unless (eq allowed null)}} <small class="hint{{#if (gt owned allowed)}} overdue{{/if}}"{{#if (gt owned allowed)}} data-tooltip="{{localize "SAGA.ForceLore.overTip"}}"{{/if}}>{{owned}} / {{allowed}}</small>{{/unless}}{{/if}}</h3>
-    {{#if rows.0.perform}}{{#if ../regimen}}<span class="hint">{{localize "SAGA.ForceLore.running"}} {{../regimen.name}} ({{../regimen.hours}} h)</span>{{/if}}{{/if}}
     <button type="button" class="add" data-action="createItem" data-type="{{type}}"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.ForceLore.add"}}</button>
     <button type="button" class="add browse" data-action="browseItems" data-type="{{type}}"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>
   </div>

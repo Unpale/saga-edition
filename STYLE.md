@@ -69,6 +69,9 @@ command is typed, suggestions open above the field: the command, its argument in
 Looking through a camera (`#saga-camera`), the map is the screen: corner brackets, and one bar at the bottom with the name and the arrows;
 a dead one is a dark screen with "No signal". The Station panel (`#saga-stationpanel`) is a floating panel like the clock.
 
+**Lightsaber Construction** (`.saga-saber`). The one picture in it is the lightsaber itself, drawn above the choices in its own color and length and changing with them; everything below is
+ordinary chips, with the numbers in readout tiles beside the button.
+
 **Scene** (`.saga-scene`). What everybody looks at while a skill challenge is played: the picture across the top (almost half the window for players, a strip for
 the GM), what the heroes want in the display face at its foot, the score, the portraits, and the story beside them. Players press nothing until the GM calls for a roll.
 People play over voice: a player's screen never asks them to type what they have just said.

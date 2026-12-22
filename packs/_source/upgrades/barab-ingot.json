@@ -89,7 +89,8 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>The lightsaber deals fire damage in place of energy and slashing damage, whoever wields it. A target that takes damage from it also catches fire (the Fire hazard).</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>The lightsaber deals fire damage in place of energy and slashing damage, whoever wields it. A target that takes damage from it also catches fire (the Fire hazard).</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
+    "buildDcAdd": 5
   },
   "effects": [],
   "folder": null,

@@ -80,7 +80,9 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "buildDc": 20,
+    "buildCost": 2250
   },
   "effects": [],
   "folder": null,

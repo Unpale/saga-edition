@@ -35,7 +35,8 @@
     "forceTalent": true,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "practice": true
   },
   "effects": [],
   "folder": null,

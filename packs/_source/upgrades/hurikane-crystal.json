@@ -90,7 +90,8 @@
     "alters": [],
     "formAction": "",
     "description": "<p>+2 Force bonus on attack rolls with the lightsaber against targets that have an armor bonus to Reflex Defense.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
-    "bladeColor": "purple"
+    "bladeColor": "purple",
+    "buildDcAdd": 5
   },
   "effects": [],
   "folder": null,

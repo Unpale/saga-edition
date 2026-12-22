@@ -326,6 +326,7 @@ export function unfitFor(u, item) {
   if ( u.onlyAutofireOnly && !(weapon && s.autofire && !s.single) ) miss("autofireOnly");
   if ( u.onlySingleShot && !(weapon && s.single && !s.area) ) miss("singleShot");
   if ( u.onlyNotLightsaber && weapon && s.lightsaber ) miss("notLightsaber");
+  if ( u.onlyNotDouble && weapon && s.damage2 ) miss("notDouble");
   if ( has(u.onlyNames) && !lower(u.onlyNames).includes(String(item.name ?? "").trim().toLowerCase()) ) miss("names", { names: [...u.onlyNames].join(", ") });
   // A setting it would give (a stock, a stun setting) that the item has already.
   for ( const a of (u.alters ?? []) ) if ( SAGA.upgrades.alter.whenEmpty.includes(a.field) && (a.how === "set") && s[a.field] ) miss("hasAlready", { field: a.field });

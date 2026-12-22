@@ -90,7 +90,9 @@
     "alters": [],
     "formAction": "",
     "description": "<p>+1 on attack rolls with the lightsaber. One can be made in a geological compressor: 24 hours, then a DC 20 Use the Force check. On a failure the crystal is of no use.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>",
-    "bladeColor": "red"
+    "bladeColor": "red",
+    "buildDcAdd": 0,
+    "growDc": 20
   },
   "effects": [],
   "folder": null,

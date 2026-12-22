@@ -106,7 +106,8 @@
       }
     ],
     "formAction": "",
-    "description": "<p>The lightsaber's damage dice are a step smaller, whoever wields it. (A weapon that rolls d4s rolls one die fewer, of d6s, instead: 2d4 becomes 1d6.) The wielder it is attuned to has +1 on attack rolls with it.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action.</p><p>Building a lightsaber with it is 5 easier: -5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>The lightsaber's damage dice are a step smaller, whoever wields it. (A weapon that rolls d4s rolls one die fewer, of d6s, instead: 2d4 becomes 1d6.) The wielder it is attuned to has +1 on attack rolls with it.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action.</p><p>Building a lightsaber with it is 5 easier: -5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
+    "buildDcAdd": -5
   },
   "effects": [],
   "folder": null,

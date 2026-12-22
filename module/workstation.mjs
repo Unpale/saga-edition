@@ -295,11 +295,11 @@ export async function startNew() {
     if ( !source || !BUILDABLE.includes(source.type) ) return;
     const s = source.system, sizes = Object.keys(SAGA.sizes), size = sizes.includes(s.size) ? s.size : "small", B = k => game.i18n.localize(`SAGA.Project.${k}`), Bf = (k, d) => game.i18n.format(`SAGA.Project.${k}`, d);
     const how = await foundry.applications.api.DialogV2.wait({ window: { title: S("startTitle"), icon: "fa-solid fa-hammer" }, classes: ["saga", "saga-roll-window"], position: { width: 480 }, rejectClose: false,
-      content: `<div class="saga-roll-dialog"><p><strong>${escape(source.name)}</strong></p>
+      content: s.lightsaber ? `<div class="saga-roll-dialog"><p><strong>${escape(source.name)}</strong></p><p>${escape(game.i18n.localize("SAGA.Practice.notHere"))}</p></div>` : `<div class="saga-roll-dialog"><p><strong>${escape(source.name)}</strong></p>
         <div class="form-group"><label>${escape(S("complexity"))}</label><div class="form-fields"><select name="complexity">${Object.keys(SAGA.build.dc).map(k => `<option value="${k}" ${k === "moderate" ? "selected" : ""}>${escape(Bf(`complex.${k}`, { dc: SAGA.build.dc[k] }))}</option>`).join("")}</select></div></div>
         <div class="form-group"><label>${escape(S("size"))}</label><div class="form-fields"><select name="size">${sizes.map(k => `<option value="${k}" ${k === size ? "selected" : ""}>${escape(game.i18n.localize(SAGA.sizes[k].label))} – ${escape(Bf("sizeWork", { hp: buildNeed(k) }))}</option>`).join("")}</select></div></div>
         ${Object.keys(SAGA.build.mods).map(k => `<label class="saga-tick"><input type="checkbox" name="mod.${k}"><span>${escape(B(`mod.${k}`))} <small>${signed(SAGA.build.mods[k])}</small></span></label>`).join("")}</div>`,
-      buttons: [{ action: "build", label: `${S("buildIt")} · ${S("buildCost", { cost: cr(materialsCost(source.type, s.cost)) })}`, icon: "fa-solid fa-hammer", default: true, callback: (ev, button) => ({ how: "build", ...new foundry.applications.ux.FormDataExtended(button.form).object }) },
+      buttons: [...(s.lightsaber ? [] : [{ action: "build", label: `${S("buildIt")} · ${S("buildCost", { cost: cr(materialsCost(source.type, s.cost)) })}`, icon: "fa-solid fa-hammer", default: true, callback: (ev, button) => ({ how: "build", ...new foundry.applications.ux.FormDataExtended(button.form).object }) }]),
         { action: "buy", label: `${S("buyIt")} · ${S("buyCost", { cost: cr(s.cost) })}`, icon: "fa-solid fa-coins", callback: () => ({ how: "buy" }) }] });
     if ( !how?.how ) return;
     const data = source.toObject(); delete data._id;

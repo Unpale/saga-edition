@@ -1649,3 +1649,13 @@ comes first, then its crystal's, then `SAGA.blade.usual`. Lighting is a swift ac
 lights it for a proficient character, and it goes out when it leaves the hand (a `preUpdateItem` hook). The glow is never stored: `shineOn` sets the token's
 prepared light from `senses.mjs`, `SAGA.blade.glow` squares or the crystal's, and leaves a stronger light of the token's own alone. An attack, Block or Deflect
 with the blade out is only warned about. Tested by `tools/tests/bld.mjs`.
+
+## Force Practice
+
+`module/practice.mjs`. The section of the Force tab for slow work with the Force: lightsabers being built, blades that can be attuned to, growing a crystal, skill
+uses whose `shortcut` is "practice" (Force Trance), talents with `practice` ticked (the talismans), and the regimens. None of it is Mechanics or the workstation, which
+only sells lightsabers. Building: the window offers every weapon with `lightsaber` and a `buildDc`, the crystals (`alone: "crystal"`) loose in the builder's gear, and the accessories
+of the lightsaber shelf that fit it (`unfitWords`), as many as `accessoryRoom` says. The DC is `buildDc` plus each part's `buildDcAdd`; `buildCost` is paid once.
+Work under way is the actor flag `forceWork`: the weapon and its parts as data, the DC, the day it is ready. The crystal leaves the gear when it begins and comes back if it is taken
+apart. With the calendar the check waits for the next day; without it, it comes at once. A failed lightsaber stays, to be rebuilt; a failed crystal is gone. Crystals that
+can be grown have a `growDc`, and need equipment with `growsCrystals` on the character or the workstation. Numbers: `SAGA.saber`. Tested by `tools/tests/sbr.mjs`.

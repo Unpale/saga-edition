@@ -103,7 +103,9 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "buildDc": 25,
+    "buildCost": 2000
   },
   "effects": [],
   "folder": null,

@@ -150,7 +150,9 @@
     ],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "buildDc": 20,
+    "buildCost": 2000
   },
   "effects": [],
   "folder": null,

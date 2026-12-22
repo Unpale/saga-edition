@@ -111,7 +111,8 @@
     "alters": [],
     "formAction": "",
     "description": "<p>With the lightsaber in hand, +2 Force bonus on Use the Force checks to activate a Force power that has you as its only target.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>Building a lightsaber with it is 10 harder: +10 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
-    "bladeColor": "cyan"
+    "bladeColor": "cyan",
+    "buildDcAdd": 10
   },
   "effects": [],
   "folder": null,

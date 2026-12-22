@@ -29,7 +29,7 @@
     "description": "<p>Place an adjacent willing ally you touch into a Force trance. The ally rests as though in a deep coma and is helpless, regaining hit points equal to its character level each hour and emerging fully rested after 4 consecutive hours, and can go ten times as long as normal without air, food or water. The ally cannot leave the trance by its own will; you can bring an adjacent ally you touch out of it as a swift action. Unwilling targets cannot be affected.</p>",
     "common": false,
     "granted": false,
-    "shortcut": "force",
+    "shortcut": "practice",
     "effects": [
       {
         "label": "Force trance",

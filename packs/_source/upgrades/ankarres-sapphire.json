@@ -117,7 +117,8 @@
     "alters": [],
     "formAction": "",
     "description": "<p>With the lightsaber in hand and a Dark Side Score of 0, +5 Force bonus on Treat Injury checks and on Use the Force checks to activate Vital Transfer.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
-    "bladeColor": "blue"
+    "bladeColor": "blue",
+    "buildDcAdd": 5
   },
   "effects": [],
   "folder": null,

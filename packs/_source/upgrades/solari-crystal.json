@@ -93,7 +93,8 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>With the lightsaber in hand, +2 Force bonus on Use the Force checks to Deflect.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>"
+    "description": "<p>With the lightsaber in hand, +2 Force bonus on Use the Force checks to Deflect.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>It does not change the construction DC. A lightsaber has one crystal, set when it is built.</p>",
+    "buildDcAdd": 0
   },
   "effects": [],
   "folder": null,

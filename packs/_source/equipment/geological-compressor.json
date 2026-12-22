@@ -39,7 +39,8 @@
     "rules": [],
     "description": "<p>Makes a synthetic lightsaber crystal from carbon-rich raw material. After 24 hours in the machine a DC 20 Use the Force check decides it: a success gives a usable crystal, a failure one that cannot be used to build a lightsaber.</p>",
     "stackable": false,
-    "size": ""
+    "size": "",
+    "growsCrystals": true
   },
   "effects": [],
   "folder": null,

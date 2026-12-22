@@ -19,6 +19,7 @@ import { delay, actNow, ready, takeReadied, waitingContext } from "../waiting.mj
 import { toggleProne, toggleSqueeze, movementSkill } from "../conditions.mjs";
 import { reload, toggleStock, countsShots, tracksAmmo, ammoView } from "../ammo.mjs";
 import { modeView, switchMode } from "../firemode.mjs";
+import { practiceContext, openSaber, growCrystal, finishWork, abandonWork } from "../practice.mjs";
 import { bladeView, switchBlade, attune, mayAttune, crystalIn } from "../blades.mjs";
 import { openLedger, ledgerContext } from "../ledger.mjs";
 import { installPart } from "../implants.mjs";
@@ -142,6 +143,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       toggleStock: SagaActorSheet.#toggleStock,
       switchBlade: SagaActorSheet.#switchBlade,
       attuneBlade: SagaActorSheet.#attuneBlade,
+      buildSaber: SagaActorSheet.#buildSaber,
+      growCrystal: SagaActorSheet.#growCrystal,
+      finishWork: SagaActorSheet.#finishWork,
+      abandonWork: SagaActorSheet.#abandonWork,
       tryToWake: SagaActorSheet.#tryToWake,
       endPersistent: SagaActorSheet.#endPersistent,
       rest: SagaActorSheet.#rest,
@@ -490,6 +495,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
           tags: [...(row.tags ?? []), ...((type === "forceTradition") && row.item.system.tree ? [row.item.system.tree] : []), ...(row.item.system.power ? [row.item.system.power] : []),
             ...((type === "forceRegimen") && row.item.system.time ? [row.item.system.time] : [])] })) }));
     context.regimen = regimenContext(actor);
+    // Force Practice: the slow work, with the regimens in it and whatever talents are marked for it.
+    context.practice = { ...practiceContext(actor), uses: shortcutsFor(actor, "practice").map(u => ({ ...u, bonus: signedNumber(u.total) })), talents: rows.talent.filter(row => row.item.system.practice), regimens: context.forceLore.find(l => l.type === "forceRegimen") };
+    context.forceLore = context.forceLore.filter(l => l.type !== "forceRegimen");
     context.upgrades = upgradesContext(actor);
     // Everything on the body weighs on it: weapons, armor and equipment, except what has been dropped.
     const physicalRows = [...rows.weapon, ...rows.armor, ...rows.equipment];
@@ -1469,6 +1477,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #reloadWeapon(event, target) { const item = this.#item(target); return item ? reload(this.actor, item) : null; }
 
   /** Attune to a lightsaber of one's own making. */
+  static #buildSaber() { return openSaber(this.actor); }
+  static #growCrystal() { return growCrystal(this.actor); }
+  static #finishWork(event, target) { return finishWork(this.actor, target.closest("[data-work]")?.dataset.work); }
+  static #abandonWork(event, target) { return abandonWork(this.actor, target.closest("[data-work]")?.dataset.work); }
   static #attuneBlade(event, target) { const item = this.#item(target); return item ? attune(this.actor, item) : null; }
 
   /** Light a lightsaber, or put it out. */

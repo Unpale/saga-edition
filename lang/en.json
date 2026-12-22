@@ -616,6 +616,10 @@
       "SelfBuilt": "Built by its wielder, who is attuned to it",
       "Lit": "Lit",
       "BladeColor": "Blade color",
+      "BuildDc": "Use the Force DC to build it (0: not built with the Force)",
+      "BuildCost": "What the parts to build it cost",
+      "GrowsCrystals": "Grows lightsaber crystals",
+      "Practice": "Shown under Force Practice",
       "Clearance": "Security clearance"
     },
     "Tab": {
@@ -1486,6 +1490,7 @@
       "combinedFire": "A battery gains a gun for every 2 points over; one attack is kept with Tactical Fire",
       "scavenger": "Scavenger: can scavenge raw materials for an object being built",
       "techSpecialist": "Tech Specialist: can make custom modifications to gear",
+      "masterworkSaber": "Masterwork Lightsaber: one more accessory on lightsabers they build, and a surer hand for those they mentor",
       "starshipDesigner": "Starship Designer",
       "unleashed": "Unleashed Abilities",
       "superiorTech": "Superior Tech: can make advanced modifications to gear",
@@ -5357,6 +5362,62 @@
         "gunner": "A gunner"
       }
     },
+    "Practice": {
+      "title": "Force Practice",
+      "regimens": "Regimens",
+      "buildSaber": "Build a Lightsaber",
+      "build": "Build",
+      "grow": "Grow",
+      "growTitle": "Grow a Crystal",
+      "windowTitle": "Lightsaber Construction: {name}",
+      "needs": "Needs {what}",
+      "lacks": {
+        "sensitive": "Force Sensitivity",
+        "proficient": "proficiency with lightsabers",
+        "level": "{level} heroic levels"
+      },
+      "under": {
+        "saber": "{name}, unfinished",
+        "crystal": "{name}, growing"
+      },
+      "roll": {
+        "saber": "Building: {name}",
+        "crystal": "Growing: {name}"
+      },
+      "dc": "DC {dc}",
+      "dcAdd": "{n} DC",
+      "readyDay": "Ready on day {day}",
+      "hours": "Takes {hours} hours without a break",
+      "finish": "Finish",
+      "again": "Rebuild",
+      "abandon": "Take it apart",
+      "abandonCrystal": "Take the unfinished {name} apart? The {crystal} comes back. What the parts cost does not.",
+      "abandonPlain": "Give up on the {name}?",
+      "begun": "Work begins on the {name}: {hours} hours, ready on day {day}.",
+      "tooSoon": "The {name} is not ready before day {day}.",
+      "failed": "The {name} does not come together. Taking it apart and building it again takes another {hours} hours, and no more credits.",
+      "ruined": "The {name} comes out flawed: no lightsaber can be built with it.",
+      "grown": "The {name} is ready to go into a lightsaber.",
+      "built": "{who} finishes a {name} of their own making.",
+      "paidFor": "Parts for a {name}",
+      "noKinds": "There are no lightsabers to build in the compendium.",
+      "kind": "Hilt",
+      "kindLine": "{name} \u00b7 DC {dc} \u00b7 {cost} credits",
+      "crystal": "Crystal",
+      "noCrystal": "{name} has no crystal. One found, given or grown shows here once it is in their gear.",
+      "needCrystal": "Choose a crystal.",
+      "accessories": "Accessories",
+      "color": "Blade",
+      "asCrystal": "As the crystal",
+      "usual": "Usual",
+      "mentor": "Mentored by",
+      "dcLabel": "DC",
+      "cost": "Parts",
+      "hoursLabel": "Hours",
+      "start": "Build it",
+      "short": "The parts cost {cost} credits, and there are {have}.",
+      "notHere": "A lightsaber is built with the Force: see Force Practice on its builder's Force tab."
+    },
     "ForceLore": {
       "heading": {
         "forceTradition": "Force traditions",
@@ -5558,6 +5619,8 @@
     "Upgrade": {
       "heading": "Upgrades",
       "bladeGlow": "Squares its blade lights (0: as any blade)",
+      "buildDcAdd": "Added to the DC of building a lightsaber with it",
+      "growDc": "Use the Force DC to grow it (0: it is found)",
       "add": "Add upgrade",
       "empty": "No upgrades. Add one, or drag one here, then choose the item it is fitted to.",
       "kindField": "Fitted to",
@@ -5769,6 +5832,7 @@
       "onlyAutofireOnly": "Only on weapons that fire only on autofire",
       "onlySingleShot": "Only on single-shot weapons with no burst or splash",
       "onlyNotLightsaber": "Never on a lightsaber",
+      "onlyNotDouble": "Never on a double weapon",
       "onlyNames": "Only on items of these names",
       "onlyCategories": "Only on equipment of these categories",
       "doesNotFit": "{name} does not go on {item}: {why}.",
@@ -5786,6 +5850,7 @@
         "autofireOnly": "needs a weapon that fires only on autofire",
         "singleShot": "needs a single-shot weapon with no burst or splash",
         "notLightsaber": "not for a lightsaber",
+        "notDouble": "not on a double weapon",
         "names": "only for {names}",
         "categories": "only for {categories}",
         "hasAlready": "it already has one ({what})",
@@ -5912,7 +5977,8 @@
       "shortcutKind": {
         "none": "none",
         "combat": "the combat block",
-        "force": "the Force tab"
+        "force": "the Force tab",
+        "practice": "Force Practice"
       },
       "dcFrom": "DC taken from",
       "dcFromKind": {

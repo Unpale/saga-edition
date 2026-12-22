@@ -100,7 +100,9 @@
     "form": "",
     "stackable": false,
     "quantity": 1,
-    "grabsWith": "either"
+    "grabsWith": "either",
+    "buildDc": 25,
+    "buildCost": 2500
   },
   "effects": [],
   "folder": null,

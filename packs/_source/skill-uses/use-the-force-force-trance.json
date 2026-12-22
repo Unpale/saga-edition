@@ -29,6 +29,6 @@
     "description": "<p>Enter a trance in which you stay fully aware of your surroundings. Each hour in the trance restores hit points equal to your character level. After 4 consecutive hours you emerge fully rested, as though you had rested 8 hours. While in the trance you can go ten times as long as normal without air, food or water. Leaving the trance is a swift action.</p>",
     "common": true,
     "granted": false,
-    "shortcut": "force"
+    "shortcut": "practice"
   }
 }

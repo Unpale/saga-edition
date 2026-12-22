@@ -84,7 +84,8 @@
       }
     ],
     "formAction": "swift",
-    "description": "<p>A swift action joins the hilt to that of another lightsaber with the same accessory. Together they are a double weapon, one size larger than the larger of the two. The joined form's second end is set to a standard lightsaber's 2d8: change that line when the other weapon deals something else.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>"
+    "description": "<p>A swift action joins the hilt to that of another lightsaber with the same accessory. Together they are a double weapon, one size larger than the larger of the two. The joined form's second end is set to a standard lightsaber's 2d8: change that line when the other weapon deals something else.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>",
+    "onlyNotDouble": true
   },
   "effects": [],
   "folder": null,

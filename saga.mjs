@@ -148,7 +148,7 @@ Hooks.once("init", () => {
   registerNear();
   configureGround();
   // Everything the lists and windows read of a compendium's items, so that each is asked for once.
-  CONFIG.Item.compendiumIndexFields = [...new Set([...(CONFIG.Item.compendiumIndexFields ?? []), "system.tree", "system.group", "system.category", "system.followersOnly", "system.cost", "system.kind", "system.armorType", "system.rules", "system.costBase", "system.costBySize", "system.costFactor", "system.costBasis", "system.speeds", "system.availability", "system.reflex", "system.damage", "system.damageType", "system.natural", "system.slots", "system.cl", "system.size", "system.prerequisites", "system.requirements", "system.repeatable", "system.openTo"])];
+  CONFIG.Item.compendiumIndexFields = [...new Set([...(CONFIG.Item.compendiumIndexFields ?? []), "system.tree", "system.group", "system.category", "system.followersOnly", "system.cost", "system.kind", "system.armorType", "system.rules", "system.costBase", "system.costBySize", "system.costFactor", "system.costBasis", "system.speeds", "system.availability", "system.reflex", "system.damage", "system.damageType", "system.natural", "system.slots", "system.cl", "system.size", "system.prerequisites", "system.requirements", "system.repeatable", "system.openTo", "system.lightsaber", "system.buildDc", "system.buildCost", "system.growDc", "system.shelf", "system.alone"])];
   registerGround();
   registerTriggers();
   registerProjects();

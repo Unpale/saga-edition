@@ -3917,3 +3917,24 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet button.roll.blade i { width: 16px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--blade) 30%, transparent); }
 .saga.sheet button.roll.blade.is-lit { border-color: var(--blade); }
 .saga.sheet button.roll.blade.is-lit i { background: #fff; box-shadow: 0 0 5px 2px var(--blade); }
+
+/* Force Practice: the regimens, a list within the section. */
+.saga.sheet .practice-sub { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.saga.sheet .practice-sub .add:not(.browse) { margin-left: auto; }
+
+/* Lightsaber Construction: the blade as it would be, above the choices. */
+.saga-saber .hilt { display: flex; align-items: center; justify-content: flex-start; height: 54px; padding: 0 20px; background: var(--saga-well); }
+.saga-saber .hilt:has(.left) { justify-content: center; }
+.saga-saber .hilt span { flex: none; width: 74px; height: 13px; border-radius: 2px; background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(0, 0, 0, 0.45) 7px 9px) 18px 0 / 36px 100% no-repeat, linear-gradient(#aab4c2, #59647a 55%, #333c4b); }
+.saga-saber .hilt b { width: var(--long); height: 6px; border-radius: 0 6px 6px 0; background: #fff; box-shadow: 0 0 4px 2px var(--blade), 0 0 14px 3px color-mix(in srgb, var(--blade) 60%, transparent); transition: width 0.25s ease-out, box-shadow 0.25s; }
+.saga-saber .hilt b.left { border-radius: 6px 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .saga-saber .hilt b { transition: none; } }
+.saga-saber .window-content select[name=kind] { width: 100%; }
+.saga-saber h4 small { font-family: var(--saga-body); letter-spacing: 0; color: var(--saga-cyan); }
+.saga-saber .swatch { width: 14px; height: 4px; border-radius: 2px; background: #fff; box-shadow: 0 0 4px 2px var(--blade); }
+.saga-saber footer { display: flex; align-items: stretch; gap: 8px; margin-top: 16px; }
+.saga-saber footer .readout { min-width: 68px; padding: 6px 10px; border: 1px solid var(--saga-line); background: var(--saga-well); text-align: center; }
+.saga-saber footer .readout b { display: block; font: 400 15px/1.3 var(--saga-display); color: var(--saga-cyan); white-space: nowrap; }
+.saga-saber footer .readout small { font-size: 11px; color: var(--saga-dim); }
+.saga-saber footer button.primary { margin-left: auto; align-self: center; }
+.saga-saber .hint.warn { color: var(--saga-alert); }

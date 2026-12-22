@@ -125,7 +125,7 @@ SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravity
   "forcePointRecovery",
   // A readied action leaves the initiative count alone; a whole side first in the order has a surprise round; the bonus of one's species to one
   // defense given up for another's; a trained skill given up for another while it is on; the chosen power is neither dark nor light.
-  "keepsCount", "quickModification", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
+  "keepsCount", "quickModification", "masterworkSaber", "springsTrap", "inbornResilience", "skillSwap", "dropsDescriptor",
   // Movement before and after an attack is one move; an attacker's cover from a creature is one's own as well; Block and Deflect for an ally
   // beside one, at no Force Point; two creatures grabbed at once; talents for one exotic weapon count for all.
   "splitMove", "sharesCover", "shieldsAllies", "multiGrab", "wanShenGrapple", "lightSusceptible", "regenerates", "nullifiesForce", "exoticAlike",
@@ -508,6 +508,12 @@ SAGA.maimPenalty = -5;
  */
 SAGA.blade = { action: "swift", glow: 2, strength: 0.3, brightens: 0.1, usual: "blue", attune: "fullRound",
   colors: { blue: "#2f7bff", green: "#35e04a", red: "#ff2a2a", purple: "#a04bff", yellow: "#ffe23d", orange: "#ff8c1a", cyan: "#3df0ff", silver: "#dfe8f5", white: "#ffffff", magenta: "#ff4bd0" } };
+
+/**
+ * Building a lightsaber with the Force: the heroic levels it takes; the hours before the check, and again after each failure;
+ * how many accessories one is built with, and how many more each of these rules allows; what a mentor with the last of them takes off the DC.
+ */
+SAGA.saber = { level: 7, hours: 24, accessories: 1, moreWith: ["techSpecialist", "masterworkSaber"], mentorRule: "masterworkSaber", mentor: -5 };
 
 SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "move", pickUp: "move", handle: "move", drop: "swift", quickDraw: "swift" };
 

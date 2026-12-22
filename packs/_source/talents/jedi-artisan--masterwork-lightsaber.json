@@ -40,7 +40,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "masterworkSaber"
+    ],
     "description": "<p>Lightsabers you build get one extra accessory or modification. When you hit with one, you may reroll one damage die but must keep the new result. Mentoring another builder lowers their construction DC by 5.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
