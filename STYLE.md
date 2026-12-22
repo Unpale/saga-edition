@@ -52,7 +52,8 @@ folded it is one line.
 computer trusts them more, in the tone of its attitude (alert, dim, text, cyan, amber), with the attitude in the display face. Right, the talk:
 the computer in that tone, the player in amber on the right, a roll small and dim with its total in cyan, a file in a sunken box. While a
 command is typed, suggestions open above the field: the command, its argument in cyan, what it does in dim. The GM's own column is ordinary parts.
-The Station panel (`#saga-stationpanel`) is a floating panel like the clock.
+Looking through a camera (`#saga-camera`), the map is the screen: corner brackets, and one bar at the bottom with the name and the arrows;
+a dead one is a dark screen with "No signal". The Station panel (`#saga-stationpanel`) is a floating panel like the clock.
 
 **Chip** (`.saga-chip`). Every choice is a chip: a tick, one of a few, an amount. A square box 26px high with two
 corner brackets (top left, bottom right), panel face, faint line border, 12px text, optional dim `small` for a

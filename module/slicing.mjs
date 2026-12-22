@@ -16,8 +16,10 @@ export const FRIENDLY = 3, HELPFUL = 4;
 export const COMMANDS = {
   help: { always: true, words: ["help", "what can you", "options", "commands"] },
   access: { always: true, words: ["trust me", "let me in", "log in", "hack", "access", "slice"] },
+  watch: { arg: "camera", need: FRIENDLY, words: ["watch", "look through", "camera feed", "show the camera", "show me the camera", "see the camera"] },
   find: { arg: "what", need: 2, words: ["find", "search", "look up", "where is", "show me", "who is in"] },
   download: { arg: "file", need: FRIENDLY, changes: true, words: ["download", "copy"] },
+  activate: { arg: "switch", need: FRIENDLY, changes: true, words: ["activate", "trigger", "set off"] },
   open: { arg: "door", need: FRIENDLY, changes: true, words: ["open", "unlock", "release"] },
   close: { arg: "door", need: FRIENDLY, changes: true, words: ["close", "shut"] },
   lock: { arg: "door", need: FRIENDLY, changes: true, words: ["lock", "seal"] },
@@ -68,7 +70,7 @@ export function fileMeant(arg, files) {
  * What a line comes to, before any roll.
  * @param {object} c   { able, attitude, locked, doors: [{ id, name }], files: [{ name, words, how, rounds, wiped }], found: names already found, wiping: a system wipe runs, operator }
  * @returns {object}   { cmd, say?, check?, doors?, file?, off?, ask? }
- *   say: it answers with that and nothing happens. check: a roll is made first ("access", "who", "file", "order" with its DC's name in `dc`).
+ *   say: it answers with that and nothing happens. which: it cannot tell which of these names is meant. check: a roll is made first ("access", "who", "file", "order" with its DC's name in `dc`).
  */
 export function weigh(raw, c) {
   const { cmd, arg } = readLine(raw, c.able), it = COMMANDS[cmd];
@@ -92,6 +94,17 @@ export function weigh(raw, c) {
     if ( !one ) return { cmd, say: arg ? "none" : "unk" };
     if ( (one.f.how === "secret") && (c.attitude < HELPFUL) ) return { cmd, say: "no", refused: true };
     return { cmd, file: one.i, ...(!c.found?.includes(one.f.name) ? { check: "file" } : c.operator ? { check: "order", dc: "" } : {}) };
+  }
+  if ( cmd === "watch" ) {
+    if ( c.dark ) return { cmd, say: "cameras" };
+    const all = c.cameras ?? [], hit = arg ? doorsMeant(arg, all)[0] : null;
+    // (With none named, the first: from there they are gone through one by one.)
+    return { cmd, camera: hit ?? all[0]?.id };
+  }
+  if ( cmd === "activate" ) {
+    const all = c.switches ?? [], hit = doorsMeant(arg, all);
+    if ( hit.length !== 1 ) return { cmd, which: all.map(s => s.name) };
+    return { cmd, what: hit[0], ...(c.operator ? { check: "order", dc: "" } : {}) };
   }
   const out = { cmd, arg, ...(cmd === "alarm" ? { off } : {}) };
   if ( it.arg === "door" ) { out.doors = doorsMeant(arg, c.doors); if ( !out.doors.length ) return { cmd, say: "which" }; }
@@ -125,7 +138,7 @@ export const alertAfter = (level, alert) => Math.max(alert, level - 1);
 export const responseOf = (cl, level, table) => ([...table].reverse().find(r => cl >= r.from) ?? table[0]).dice[Math.min(3, Math.max(1, level)) - 1];
 
 /** What is offered while a line is typed: { value, label, arg, note }[]. @param {Function} word  what a command does, and what its argument is called */
-export function offers(line, { able, attitude, doors, files = [], wiping = false }, word = () => "") {
+export function offers(line, { able, attitude, doors, files = [], cameras = [], switches = [], dark = false, wiping = false }, word = () => "") {
   if ( !line.startsWith("/") ) return [];
   const [, name, gap, rest] = line.match(/^\/(\S*)(\s*)([\s\S]*)$/), cmd = name.toLowerCase();
   if ( !gap ) return able.filter(c => c.startsWith(cmd)).map(c => ({ value: `/${c}${COMMANDS[c].arg ? " " : ""}`, label: `/${c}`, arg: COMMANDS[c].arg ? word("arg", COMMANDS[c].arg) : "", note: word("does", c) }));
@@ -133,7 +146,12 @@ export function offers(line, { able, attitude, doors, files = [], wiping = false
   const typed = rest.toLowerCase();
   if ( COMMANDS[cmd].arg === "alarm" ) return ["raise", "off"].filter(o => o.startsWith(typed) && (o !== typed)).map(o => ({ value: `/${cmd} ${o}`, label: o, arg: "", note: "" }));
   if ( (COMMANDS[cmd].arg === "file") && (attitude >= FRIENDLY) ) return files.filter(f => !f.wiped && (f.rounds || wiping) && ((f.how !== "secret") || (attitude >= HELPFUL)) && f.name.toLowerCase().startsWith(typed) && (f.name.toLowerCase() !== typed)).map(f => ({ value: `/${cmd} ${f.name}`, label: f.name, arg: "", note: "" }));
+  const named = { camera: (attitude >= FRIENDLY) && !dark ? cameras : [], switch: (attitude >= FRIENDLY) ? switches : [] }[COMMANDS[cmd].arg];
+  if ( named ) return named.filter(d => d.name.toLowerCase().startsWith(typed) && (d.name.toLowerCase() !== typed)).map(d => ({ value: `/${cmd} ${d.name}`, label: d.name, arg: "", note: "" }));
   // (Which doors there are is the computer's to tell, once it is Friendly.)
   if ( (COMMANDS[cmd].arg !== "door") || (attitude < FRIENDLY) ) return [];
   return doors.filter(d => d.name.toLowerCase().startsWith(typed) && (d.name.toLowerCase() !== typed)).map(d => ({ value: `/${cmd} ${d.name}`, label: d.name, arg: "", note: word("door", d.state) }));
 }
+
+/** The way from one point toward another in whole degrees, from east round by south. */
+export const wayTo = (from, to) => (Math.round(Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI) + 360) % 360;

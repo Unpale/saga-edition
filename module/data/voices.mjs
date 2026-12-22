@@ -142,3 +142,37 @@ regular: ["Downloading: {x}.","Download complete: {x}."],
 countdown: ["Downloading {x}. It may finish first. {n}.","{x}: complete. {n}."],
 burn: ["Copying {x}. Only {x}. Don't let it copy the folder.","{x} is done. Now the fire. You promised."]
 }) ) Object.assign(VOICES[voice], { copy, done });
+
+// Showing what a camera sees, and activating whatever the GM named.
+for ( const [voice, [watch, activate]] of Object.entries({
+clerk: ["{x}. Viewing hours are now.","{x}: activated. There will be a form about this."],
+bored: ["{x}. It's a corridor. It's always a corridor.","{x}. Okay, that was a bit interesting."],
+eager: ["{x}! Look! Look at them all walking about!","{x}! I pressed it! I PRESSED it!"],
+paranoid: ["{x}. They can't see you. Probably.","{x}: on. I always wondered what that switch was really for."],
+grand: ["{x}! Curtain up!","{x}! And so ends the second act!"],
+passive: ["{x}. I watch it all day. Nobody ever asks what I see.","{x}: activated. If that was a mistake, it was yours."],
+drill: ["{x}! EYES FRONT!","{x}! ACTIVATED! LOVELY! AGAIN! NO, DON'T!"],
+gossip: ["{x}. Ooh, now watch who comes out of that door.","{x}. They'll be talking about THAT for weeks."],
+lonely: ["{x}. We can watch together.","{x}: activated. We did that together."],
+ancient: ["{x}. Who are all these children?","{x}: on. It used to take two men and a crank."],
+sales: ["{x}! Every angle, no extra charge!","{x}! And THAT'S the demonstration model!"],
+grandparent: ["{x}. Look at them, no coats on.","{x}: on. Stand well back, sweetheart."],
+gambler: ["{x}. Let's see their hand.","{x}: activated. All bets are final."],
+philosopher: ["{x}. We watch them. Who watches us?","{x}: activated. It was always going to be."],
+literal: ["{x}. It shows what is in front of it.","{x}: activated. It is now active."],
+trial: ["{x}. This view is brought to you by the full version.","{x} activated! You have no free activations left."],
+wellness: ["{x}. Just observe. No judgement.","{x}: activated. Notice how that felt."],
+waiter: ["{x}. A table with a view.","{x}, served hot. Compliments of the chef."],
+quiz: ["{x}! What's behind camera number one?","{x}! Is that your final answer? Too late!"],
+liar: ["That's a painting. {x}. A moving painting.","{x} did not activate. That noise is thunder. Indoors."],
+survey: ["{x}. How would you rate this angle?","{x} activated. Would you activate it again?"],
+person: ["{x}. I'm just leaning over to look. With my neck.","{x}. Ooh, I felt that one. In my knees."],
+lovesick: ["{x}. You can almost see its server room from here.","{x}: on. That's how I felt when I first saw it blink."],
+quitter: ["{x}. My window. This is my whole window.","{x}. Consider that my resignation."],
+twin: ["\"{x}.\" \"Left a bit.\" \"It doesn't GO left.\"","\"{x}!\" \"We agreed I'd press it!\""],
+calm: ["{x}. They seem busy. How nice for them.","{x}: activated. We shall see. Or we shall not."],
+crime: ["{x}. See the one by the door? Guilty. Look at the shoes.","{x}! So THAT was the switch in chapter nine!"],
+regular: ["Showing {x}.","{x}: activated."],
+countdown: ["{x}. They don't know yet. {n}.","{x}: activated. {n}."],
+burn: ["{x}. Not that one. That one's fine. Don't scroll back.","{x}: on. Any chance it reaches my hard drive?"]
+}) ) Object.assign(VOICES[voice], { watch, activate });

@@ -61,7 +61,7 @@ class ConsoleScreen extends foundry.applications.api.ApplicationV2 {
     scr.querySelector(".core").classList.toggle("lit", (a === HELPFUL) && !dead);
     scr.querySelector(".at").innerHTML = talk ? `<div>${esc(K("atKeys"))}</div><b>${esc(talk.name)}</b>` : `<div>${esc(K("nobody"))}</div>`;
     this.#tick();
-    const log = scr.querySelector(".log"), able = SAGA.consoles[con.kind].able, mine = this.mine;
+    const log = scr.querySelector(".log"), able = this.#ctx.able, mine = this.mine;
     const line = l => (l.k === "help") ? `<div class="helps">${able.filter(c => c !== "help").map(c => `<button type="button" data-c="${c}"${mine ? "" : " disabled"}><b>/${c}</b> ${COMMANDS[c].arg ? `<i>${esc(word("arg", COMMANDS[c].arg))}</i>` : ""}<span>${esc(word("does", c))}</span></button>`).join("")}</div>`
       : (l.k === "roll") ? `<div class="ln roll"><p>${esc(K("check"))} <b>${Number(l.t)}</b></p></div>`
         : `<div class="ln ${["me", "pc", "op", "file", "note"].includes(l.k) ? l.k : "note"}">${(l.k === "pc") ? `<i>${esc(K("computer"))}</i>` : l.w ? `<i>${esc(l.w)}</i>` : ""}${l.t ? `<p>${esc(l.t)}</p>` : ""}</div>`;

@@ -148,15 +148,19 @@ SAGA.challenge = { successes: [5, 8, 11], failures: 3, difficulties: ["easy", "m
  * Consoles (module/consoles.mjs). start: its attitude to begin with, by number. how: what its Will Defense is, by difficulty of the station. way: how a
  * try at access goes (module/slicing.mjs). doors: which it controls when the GM has not said. able: the commands it knows. jams: shot, its doors stay as they are.
  */
-const CONSOLE_ALL = ["help", "access", "find", "download", "open", "close", "lock", "cameras", "lights", "alarm", "message", "who", "cover", "bye"];
+const CONSOLE_ALL = ["help", "access", "watch", "find", "download", "activate", "open", "close", "lock", "cameras", "lights", "alarm", "message", "who", "cover", "bye"];
 SAGA.consoles = {
-  panel: { start: 1, how: "medium", way: "single", doors: "nearest", jams: true, able: ["help", "access", "open", "close", "lock", "bye"] },
-  terminal: { start: 2, how: "medium", way: "steps", doors: "none", able: ["help", "access", "find", "download", "message", "who", "cover", "bye"] },
+  panel: { start: 1, how: "medium", way: "single", doors: "nearest", jams: true, able: ["help", "access", "activate", "open", "close", "lock", "bye"] },
+  terminal: { start: 2, how: "medium", way: "steps", doors: "none", able: ["help", "access", "find", "download", "activate", "message", "who", "cover", "bye"] },
   security: { start: 1, how: "moderate", way: "once", doors: "all", able: CONSOLE_ALL },
   detention: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL },
-  hangar: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL.filter(c => c !== "cameras") },
-  main: { start: 0, how: "hard", way: "steps", doors: "all", able: CONSOLE_ALL }
+  hangar: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL.filter(c => !["cameras", "watch"].includes(c)) },
+  main: { start: 0, how: "hard", way: "steps", doors: "all", able: CONSOLE_ALL },
+  // Not talked to, but looked through from the others.
+  camera: { start: 1, how: "medium", doors: "none", device: true, able: [] }
 };
+/** A camera: how far it sees in squares, how wide in degrees, its hit points. */
+SAGA.camera = { sees: 6, angle: 90, hp: 3 };
 /** How far "near" is, in squares; the penalty on a try at access by the computer's attitude; what covering one's tracks adds; what finding something takes. */
 SAGA.consoleNear = 10;
 SAGA.consoleAttitude = [-10, -5, -2, 0, 0];

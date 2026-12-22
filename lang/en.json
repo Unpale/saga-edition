@@ -6805,7 +6805,8 @@
         "security": "Security desk",
         "detention": "Detention desk",
         "hangar": "Hangar desk",
-        "main": "Main computer"
+        "main": "Main computer",
+        "camera": "Camera"
       },
       "attitude": {
         "0": "Hostile",
@@ -6833,14 +6834,18 @@
         "who": "Who was here last",
         "cover": "Hide what you do here",
         "bye": "Leave",
-        "download": "Copy a file to take with you"
+        "download": "Copy a file to take with you",
+        "watch": "Look through the cameras",
+        "activate": "Activate something"
       },
       "arg": {
         "door": "door",
         "what": "what",
         "text": "text",
         "alarm": "raise | off",
-        "file": "file"
+        "file": "file",
+        "camera": "camera",
+        "switch": "what"
       },
       "door": {
         "open": "open",
@@ -6941,7 +6946,9 @@
         "voice": "Voice",
         "start": "Starts",
         "how": "Hard to get into",
-        "access": "Lets in"
+        "access": "Lets in",
+        "sees": "Sees (squares)",
+        "night": "Light"
       },
       "anyone": "Anyone",
       "clearance": "Clearance {n} or higher",
@@ -6980,7 +6987,21 @@
       "hold": "Holding the room",
       "holdNone": "No skill challenge",
       "holdN": "Challenge: {n} successes",
-      "wiped": "Wiped"
+      "wiped": "Wiped",
+      "cameraN": "Camera {n}",
+      "before": "Previous camera",
+      "next": "Next camera",
+      "back": "Back to the screen",
+      "noSignal": "No signal",
+      "aim": "Point it",
+      "aimHint": "Click what the camera looks at. Escape calls it off.",
+      "needsLight": "Needs light to see",
+      "seesDark": "Sees in the dark",
+      "whichOne": "Which one: {names}?",
+      "switches": "Can activate",
+      "switchName": "Anything: airlock, turrets, incinerator",
+      "addSwitch": "Add one",
+      "activated": "{name} activates: {what}"
     }
   }
 }

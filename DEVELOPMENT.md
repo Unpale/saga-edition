@@ -1054,6 +1054,10 @@ shared screen is module/console-window.mjs (made once, then filled in, so typing
 module/station.mjs. A console is an entry of THINGS in objects.mjs with `struck` instead of hit points: any damage kills it, a panel's doors get
 `flags.saga-edition.stuck`, ion opens them first. Files with `rounds` are downloads (a quiet countdown, and `hold` successes for a skill challenge card);
 `timeIsUp` ends downloads and the wipe as the world's clock moves. An item's `clearance` makes consoles of that level or lower Friendly.
+Cameras (module/cameras.mjs) are entries of the same list with `kind: "camera"` (dir in degrees from east round by south, sees, night, hurt).
+`console.talk.watch` is the one looked through: each player's client makes a PointVisionSource on a token that is never saved, and pans there; the
+GM's map only has its view marked. `/activate` takes any name in a console's `switches`: nothing is worked out, everyone is told, the GM says
+what happens (the owner's word: no hazard rules here). A command there is nothing for is left out of `contextOf().able`.
 
 Targeting things (module/objects.mjs): Foundry targets tokens alone, so clicking a wall with the target tool (or the target key over it) has the
 GM's client put a stand-in there: a hidden token with `flags.saga-edition.thing = { kind, id, i }`, unlinked, of the one world actor flagged

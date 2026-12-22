@@ -58,3 +58,18 @@ t("unless all of it is being wiped", S.weigh("/download menu", d({ wiping: true 
 t("a secret one needs Helpful", S.weigh("/download codes", d()).say, "no");
 t("downloads offered", S.offers("/download ", d()).map(o => o.label), ["Vault plans"]);
 t("a wiped file is gone", S.weigh("/find vault", d({ files: [{ ...dl[0], wiped: true }] })).say, "none");
+
+// Cameras, and what the GM lets be activated.
+const cams = [{ id: "k1", name: "Camera 1" }, { id: "k2", name: "Hangar" }], switches = ["Airlock 1", "Blaster turret", "Coffee machine"].map(name => ({ id: name, name })), q = o => c({ cameras: cams, switches, ...o });
+t("the first camera when none is named", S.weigh("/watch", q()).camera, "k1");
+t("one by name", S.weigh("/watch hangar", q()).camera, "k2");
+t("plain words for it", S.weigh("show me the cameras", q()).cmd, "watch");
+t("turning them off is another thing", S.weigh("turn off the cameras", q({ attitude: 4 })).cmd, "cameras");
+t("cameras that are off", S.weigh("/watch", q({ dark: true })).say, "cameras");
+t("activated by name", S.weigh("/activate coffee machine", q()).what, "Coffee machine");
+t("in plain words", S.weigh("activate the blaster turret", q()).what, "Blaster turret");
+t("which one", S.weigh("/activate", q()).which.length, 3);
+t("lights are not activated", S.weigh("turn on the lights", q()).cmd, "lights");
+t("not for strangers", S.weigh("/activate airlock 1", q({ attitude: 2 })).say, "no");
+t("offered", S.offers("/activate a", q()).map(o => o.label), ["Airlock 1"]);
+t("which way it looks", [S.wayTo({ x: 0, y: 0 }, { x: 5, y: 0 }), S.wayTo({ x: 0, y: 0 }, { x: 0, y: 5 }), S.wayTo({ x: 0, y: 0 }, { x: 0, y: -5 })], [0, 90, 270]);

@@ -6,6 +6,7 @@
 import { SAGA } from "./config.mjs";
 import { VOICES } from "./data/voices.mjs";
 import { K, consolesOf, consoleOf, doorsOf, stationOf, setStation, soundAlarm, silenceAlarm, placeConsole, deleteConsole, changeConsole, mendConsole, breakConsole, useConsole, showLines, pickPoint, dcOf, startWipe, stopWipe } from "./consoles.mjs";
+import { aimCamera } from "./cameras.mjs";
 import { leftText } from "./clock.mjs";
 
 const ID = "saga-edition";
@@ -81,7 +82,8 @@ class ConsoleSettings extends foundry.applications.api.ApplicationV2 {
     if ( !con ) return "";
     const kind = SAGA.consoles[con.kind], doors = doorsOf(this.scene, con), start = con.start ?? kind.start, how = con.how || kind.how, finds = kind.able.includes("find");
     const pick = (name, options, now) => `<select name="${name}" aria-label="${esc(K(`set.${name}`))}">${options.map(([v, l]) => `<option value="${v}"${(String(now) === String(v)) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
-    const row = (name, field) => `<label class="set"><span>${esc(K(`set.${name}`))}</span>${field}</label>`;
+    const row = (name, field) => `<label class="set"><span>${esc(K(`set.${name}`))}</span>${field}</label>`, last = `<div class="chips last">${con.broken ? chip(false, "data-mend", esc(K("mendNow"))) : chip(false, "data-break", esc(K("breakIt")))}${chip(false, "data-delete", esc(K("takeOff")))}</div></div>`;
+    if ( kind.device ) return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}${row("sees", `<input type="number" name="sees" min="1" step="1" value="${Number(con.sees) || SAGA.camera.sees}">`)}${row("night", pick("night", [[0, K("needsLight")], [1, K("seesDark")]], con.night ? 1 : 0))}<div class="chips">${chip(false, "data-aim", esc(K("aim")))}</div>${last}`;
     return `<div class="body">
       ${row("name", `<input type="text" name="name" value="${esc(con.name)}">`)}
       ${row("voice", pick("voice", Object.entries(VOICES).map(([k, v]) => [k, v.n]).sort((a, b) => a[1].localeCompare(b[1])), con.voice))}
@@ -91,15 +93,20 @@ class ConsoleSettings extends foundry.applications.api.ApplicationV2 {
       ${kind.able.includes("open") ? `<h4>${esc(K("doors"))}</h4><ul class="doors">${doors.map(d => `<li><input type="text" data-door="${d.id}" value="${esc(d.name)}" aria-label="${esc(d.name)}"><small>${esc(d.stuck ? K("stuck") : K(`door.${d.state}`))}</small></li>`).join("")}</ul><div class="chips">${chip(false, "data-link", esc(K("pickDoors")))}${con.doors ? chip(false, "data-usual", esc(K("usualDoors"))) : ""}</div>` : ""}
       ${finds ? `<h4>${esc(K("files"))}</h4><ul class="files">${(con.files ?? []).map((f, i) => `<li data-file="${i}"><input type="text" data-f="name" value="${esc(f.name)}" placeholder="${esc(K("fileName"))}" aria-label="${esc(K("fileName"))}"><select data-f="how" aria-label="${esc(K("fileHow"))}">${Object.entries(SAGA.consoleFind).map(([k, x]) => `<option value="${k}"${(f.how === k) ? " selected" : ""}>${esc(K(`find.${k}`))} (${x.dc})</option>`).join("")}</select><button type="button" class="fold" data-drop aria-label="${esc(K("remove"))}"><i class="fa-solid fa-xmark" inert></i></button>
         <input type="text" data-f="words" value="${esc(f.words)}" placeholder="${esc(K("fileWords"))}" aria-label="${esc(K("fileWords"))}"><span class="dl"><small>${esc(K("dlRounds"))}</small><input type="number" data-f="rounds" min="0" step="1" value="${Number(f.rounds) || 0}" aria-label="${esc(K("dlRounds"))}">${f.rounds ? `<select data-f="hold" aria-label="${esc(K("hold"))}">${[0, ...SAGA.challenge.successes].map(n => `<option value="${n}"${((f.hold ?? 0) === n) ? " selected" : ""}>${esc(n ? K("holdN", { n }) : K("holdNone"))}</option>`).join("")}</select>` : ""}${f.wiped ? chip(true, "data-unwipe", esc(K("wiped"))) : ""}</span><textarea data-f="text" rows="2" placeholder="${esc(K("itSays"))}" aria-label="${esc(K("itSays"))}">${esc(f.text)}</textarea></li>`).join("")}</ul><div class="chips">${chip(false, "data-add", esc(K("addFile")))}</div>` : ""}
-      <div class="chips last">${con.broken ? chip(false, "data-mend", esc(K("mendNow"))) : chip(false, "data-break", esc(K("breakIt")))}${chip(false, "data-delete", esc(K("takeOff")))}</div></div>`;
+      ${kind.able.includes("activate") ? `<h4>${esc(K("switches"))}</h4><ul class="switches">${(con.switches ?? []).map((s, i) => `<li><input type="text" data-switch="${i}" value="${esc(s)}" placeholder="${esc(K("switchName"))}" aria-label="${esc(K("switchName"))}"><button type="button" class="fold" data-unswitch="${i}" aria-label="${esc(K("remove"))}"><i class="fa-solid fa-xmark" inert></i></button></li>`).join("")}</ul><div class="chips">${chip(false, "data-newswitch", esc(K("addSwitch")))}</div>` : ""}
+      ${last}`;
   }
 
   _replaceHTML(result, content) {
     content.innerHTML = result;
     const scene = this.scene, id = this.console, change = fn => changeConsole(scene, id, fn);
     const on = (sel, type, fn) => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el)));
-    on("[name]", "change", async el => { await change(c => { c[el.name] = ["start", "access"].includes(el.name) ? Number(el.value) : (el.value.trim() || c[el.name]); }); if ( this.window.title ) this.window.title.textContent = this.title; });
+    on("[name]", "change", async el => { await change(c => { c[el.name] = (el.name === "night") ? !!Number(el.value) : ["start", "access", "sees"].includes(el.name) ? Number(el.value) : (el.value.trim() || c[el.name]); }); if ( this.window.title ) this.window.title.textContent = this.title; });
     on("[data-door]", "change", el => scene.walls.get(el.dataset.door)?.update({ [`flags.${ID}.doorName`]: el.value.trim() }));
+    on("[data-aim]", "click", async el => { el.classList.add("on"); showLines(true); await aimCamera(scene, id); if ( !panel ) showLines(false); el.classList.remove("on"); });
+    on("[data-switch]", "change", el => change(c => { c.switches[Number(el.dataset.switch)] = el.value.trim(); }));
+    on("[data-unswitch]", "click", async el => { await change(c => { c.switches.splice(Number(el.dataset.unswitch), 1); }); this.render(); });
+    on("[data-newswitch]", "click", async () => { await change(c => { c.switches = [...(c.switches ?? []).filter(Boolean), ""]; }); await this.render(); content.querySelector(".switches li:last-child input")?.focus(); });
     on("[data-link]", "click", async el => {
       el.classList.add("on"); showLines(true);
       const g = scene.grid.size, middle = w => ({ x: (w.c[0] + w.c[2]) / 2, y: (w.c[1] + w.c[3]) / 2 });

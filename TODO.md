@@ -8,9 +8,8 @@ Put here at the owner's word, to be explained later: missiles; doors; explosives
 
 ## Consoles: what comes after
 
-Consoles, downloads, alarms and the system wipe are built. Offered and not chosen yet: seeing through placed cameras (`/watch`), looping them,
-the intercom, turrets, lifts, power and gravity of a section, false orders. Also from the rules: being spotted by a camera, extendable
-bridges, force fields, a closing door that crushes, sabotage. A console's `cameras` is only on or off so far; the GM is told.
+Offered and not chosen: looping a camera's picture so guards see an empty room, the intercom, false orders. From the rules: being spotted
+by a camera (an Acrobatics check beside its view).
 
 ## Walls
 

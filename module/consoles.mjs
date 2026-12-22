@@ -23,7 +23,8 @@ import { VOICES } from "./data/voices.mjs";
 import { challengeDc, createChallenge, standingOf } from "./challenge.mjs";
 import { squaresApart } from "./threat.mjs";
 import { placeOf } from "./near.mjs";
-import { COMMANDS, FRIENDLY, HELPFUL, weigh, accessResult, alarmLevel, alertAfter, responseOf } from "./slicing.mjs";
+import { camerasOf, eyeOf, seesOf, watchedFrom, followWatch, registerCameras } from "./cameras.mjs";
+import { COMMANDS, FRIENDLY, HELPFUL, weigh, wayTo, accessResult, alarmLevel, alertAfter, responseOf } from "./slicing.mjs";
 
 const ID = "saga-edition";
 export const K = (key, data) => data ? game.i18n.format(`SAGA.Console.${key}`, data) : game.i18n.localize(`SAGA.Console.${key}`);
@@ -88,8 +89,19 @@ export function filesOf(scene, con) {
   return (SAGA.consoles[con.kind].doors === "all") ? [...own(con), ...consolesOf(scene).filter(c => c.id !== con.id).flatMap(own)] : own(con);
 }
 
+/** What can be activated from a console, by the names the GM gave: its own, and the whole station's for one that controls all of it. */
+export function switchesOf(scene, con) {
+  const all = (SAGA.consoles[con.kind].doors === "all") ? [con, ...consolesOf(scene).filter(c => c.id !== con.id)] : [con];
+  return [...new Set(all.flatMap(c => c.switches ?? []))].filter(Boolean).map(name => ({ id: name, name }));
+}
+
 /** All that module/slicing.mjs asks about a console and whoever is at it. */
-export const contextOf = (scene, con, actor) => ({ able: SAGA.consoles[con.kind].able, attitude: attitudeToward(con, actor), doors: doorsOf(scene, con), files: filesOf(scene, con), found: con.talk?.found ?? [], wiping: !!stationOf(scene).wipe, operator: !!con.operator });
+export function contextOf(scene, con, actor) {
+  const cameras = camerasOf(scene, con), switches = switchesOf(scene, con), none = [...(cameras.length ? [] : ["watch"]), ...(switches.length ? [] : ["activate"])];
+  // (What there is none of here is not among its commands.)
+  return { able: SAGA.consoles[con.kind].able.filter(c => !none.includes(c)), attitude: attitudeToward(con, actor), doors: doorsOf(scene, con), files: filesOf(scene, con), cameras, switches, dark: con.cameras === false,
+    found: con.talk?.found ?? [], wiping: !!stationOf(scene).wipe, operator: !!con.operator };
+}
 
 /** The token of an actor on this scene, and whether it is next to a console. */
 const tokenOn = (scene, actor) => (actor?.token?.parent === scene) ? actor.token : scene.tokens.find(t => t.actorId === actor?.id) ?? null;
@@ -109,6 +121,8 @@ export function sitter(scene) {
 export async function useConsole(scene, id) {
   const con = consoleOf(scene, id), token = con ? sitter(scene) : null, { openConsole } = await import("./console-window.mjs");
   if ( !con ) return;
+  // (A camera is nothing to talk to: the GM sets it up.)
+  if ( SAGA.consoles[con.kind].device && !con.broken ) return game.user.isGM ? import("./station.mjs").then(m => m.openConsoleSettings(scene, id)) : undefined;
   if ( con.broken ) return mendDialog(scene, con, token);
   if ( game.user.isGM || con.talk ) return openConsole(scene, id);
   if ( con.download ) return ui.notifications.info(K("busyDownload", { what: con.download.what }));
@@ -128,7 +142,7 @@ export async function typeLine(scene, id, raw) {
   const w = weigh(raw, contextOf(scene, con, actor));
   let roll = null;
   if ( w.check ) { roll = await checkFor(scene, con, actor, w.check); if ( !roll ) return false; }
-  else if ( !w.say && (COMMANDS[w.cmd]?.changes || (w.cmd === "message")) && !(await (await import("./turn.mjs")).takeAction(actor, "standard", { what: con.name })) ) return false;
+  else if ( !w.say && !w.which && (COMMANDS[w.cmd]?.changes || (w.cmd === "message")) && !(await (await import("./turn.mjs")).takeAction(actor, "standard", { what: con.name })) ) return false;
   return relay("consoleLine", { scene: scene.id, id, raw, roll, actor: actor.uuid });
 }
 
@@ -238,6 +252,7 @@ function lineNow({ scene: sid, id, raw, roll, actor: uuid, found = false }) {
 async function carryOut(scene, con, actor, raw, roll) {
   const c = contextOf(scene, con, actor), w = weigh(raw, c), at = c.attitude, talk = con.talk, harder = talk.covered ? SAGA.consoleCover : 0;
   if ( w.say ) { if ( w.refused ) note(con, K("feed.refused", { what: `/${w.cmd}`, attitude: K(`attitude.${at}`) })); return void say(con, w.say, { attitude: at }); }
+  if ( w.which ) return void talk.log.push({ k: "note", t: K("whichOne", { names: w.which.join(", ") }) });
   if ( w.check && !roll ) return;
   switch ( w.cmd ) {
     case "help": say(con, "help"); talk.log.push({ k: "help" }); return;
@@ -253,6 +268,7 @@ async function carryOut(scene, con, actor, raw, roll) {
       if ( r.alarm ) await soundAlarm(scene, r.alarm);
       return r.ok;
     }
+    case "watch": talk.watch = w.camera; say(con, "watch", { x: consoleOf(scene, w.camera).name }); return void note(con, K("feed.done", { what: `/watch ${consoleOf(scene, w.camera).name}` }));
     case "who": {
       if ( roll.total < SAGA.consoleBacktrail + harder ) { say(con, "fail"); note(con, K("feed.failed", { name: talk.name, what: "/who" })); return false; }
       const last = lastUser(con, actor);
@@ -288,6 +304,8 @@ async function carryOut(scene, con, actor, raw, roll) {
     what = loose.map(d => d.name).join(", ");
     say(con, w.cmd, { x: (loose.length === c.doors.length) && (loose.length > 2) ? K("allDoors") : loose.map(d => d.name).join(K("and")) });
   }
+  // (What comes of it is the GM's to say.)
+  else if ( w.cmd === "activate" ) { what = w.what; say(con, "activate", { x: what }); await toAll(K("activated", { what, name: talk.name })); }
   else if ( w.cmd === "cameras" ) { con.cameras = !(con.cameras ?? true); what = K(con.cameras ? "on" : "off"); say(con, con.cameras ? "camerasOn" : "cameras"); await toGM(K(con.cameras ? "feed.camerasOn" : "feed.camerasOff", { name: con.name })); }
   else if ( w.cmd === "lights" ) { await switchLights(scene, con); what = K(con.dark ? "off" : "on"); say(con, con.dark ? "lights" : "lightsOn"); }
   else if ( w.cmd === "alarm" ) { if ( w.off ) await silenceAlarm(scene); else await soundAlarm(scene, 1); what = K(w.off ? "off" : "on"); say(con, w.off ? "alarm" : "raise"); }
@@ -495,7 +513,7 @@ export function mendConsole(scene, id) {
     const con = clone(consoleOf(scene, id));
     if ( !con?.broken ) return;
     if ( SAGA.consoles[con.kind].jams ) await scene.updateEmbeddedDocuments("Wall", doorsOf(scene, con).filter(d => d.stuck).map(d => ({ _id: d.id, [`flags.${ID}.stuck`]: false })), { sagaConsole: true });
-    await save(scene, { ...con, broken: "" });
+    await save(scene, { ...con, broken: "", hurt: 0 });
   });
 }
 
@@ -522,6 +540,7 @@ export const sizeOf = scene => scene.grid.size * 0.44;
 
 /** One console's picture: a screen on a stand, or a panel with its keys. */
 function picture(con, s) {
+  if ( con.kind === "camera" ) return cameraPicture(con, s);
   const g = new PIXI.Graphics(), tone = con.broken ? ALERT : CYAN, panel = con.kind === "panel", w = panel ? s * 0.62 : s, h = panel ? s : s * 0.8;
   g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-w / 2, -h / 2, w, h, s * 0.08).endFill();
   g.lineStyle(0).beginFill(WELL).drawRect(-w * 0.38, -h * 0.36, w * 0.76, h * (panel ? 0.36 : 0.5)).endFill();
@@ -535,6 +554,15 @@ function picture(con, s) {
   return g;
 }
 
+function cameraPicture(con, s) {
+  const g = new PIXI.Graphics(), tone = con.broken ? ALERT : CYAN;
+  g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-s * 0.42, -s * 0.24, s * 0.62, s * 0.48, s * 0.06).endFill();
+  g.beginFill(WELL).drawPolygon([s * 0.2, -s * 0.12, s * 0.42, -s * 0.24, s * 0.42, s * 0.24, s * 0.2, s * 0.12]).endFill();
+  g.lineStyle(0).beginFill(tone).drawCircle(-s * 0.24, 0, s * 0.07).endFill();
+  if ( con.broken ) g.lineStyle(s * 0.06, ALERT, 1).moveTo(-s * 0.3, -s * 0.34).lineTo(s * 0.05, -s * 0.05).lineTo(-s * 0.08, s * 0.06).lineTo(s * 0.3, s * 0.36);
+  g.rotation = (con.dir ?? 90) * Math.PI / 180;
+  return g;
+}
 export function drawConsoles() {
   if ( !canvas?.ready ) return;
   if ( layer && !layer.destroyed ) layer.destroy({ children: true });
@@ -542,7 +570,12 @@ export function drawConsoles() {
   const scene = canvas.scene, s = sizeOf(scene), { PreciseText } = foundry.canvas.containers;
   const links = layer.addChild(new PIXI.Graphics()); links.eventMode = "none";
   const text = (words, y) => { const t = new PreciseText(words, PreciseText.getTextStyle({ fontSize: Math.max(14, scene.grid.size * 0.17), fontFamily: "Signika" })); t.anchor.set(0.5, 0.5); t.position.set(0, y); return t; };
+  const watched = watchedFrom(scene)?.talk.watch;
   for ( const con of consolesOf(scene).filter(here) ) {
+    if ( (con.kind === "camera") && game.user.isGM && (linesShown || (watched === con.id)) ) {
+      const eye = eyeOf(scene, con), a = (con.dir ?? 90) * Math.PI / 180, half = SAGA.camera.angle * Math.PI / 360;
+      links.lineStyle(Math.max(2, s * 0.04), CYAN, 0.8).beginFill(CYAN, 0.12).moveTo(eye.x, eye.y).arc(eye.x, eye.y, seesOf(con) * scene.grid.size, a - half, a + half).lineTo(eye.x, eye.y).endFill();
+    }
     const box = layer.addChild(new PIXI.Container());
     box.sagaConsole = con.id; box.position.set(con.x, con.y);
     box.addChild(picture(con, s));
@@ -607,9 +640,12 @@ export function pickPoint(hint, many = null) {
 export async function placeConsole(kind) {
   const scene = canvas.scene, p = await pickPoint(K("placeHint", { name: K(`kind.${kind}`) }));
   if ( !p || (canvas.scene !== scene) ) return;
+  const at = (kind === "camera") ? await pickPoint(K("aimHint")) : null;
+  if ( (kind === "camera") && !at ) return;
+  const own = at ? { name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
   const id = foundry.utils.randomID();
   await scene.update({ [`flags.${ID}.consoles.${id}`]: { id, kind, name: K(`kind.${kind}`), x: Math.round(p.x), y: Math.round(p.y), level: canvas.level?.id ?? null, voice: pick(Object.keys(VOICES)), access: 1, how: "", start: null, doors: null,
-    files: [], attitudes: {}, locked: false, broken: "", cameras: true, dark: null, operator: null, users: [], talk: null, feed: [] } });
+    files: [], switches: [], attitudes: {}, locked: false, broken: "", cameras: true, dark: null, operator: null, users: [], talk: null, feed: [], ...own } });
   return id;
 }
 
@@ -638,23 +674,30 @@ export const consoleThing = {
   state: () => null,
   set: () => null,
   /** Any damage does for it. */
-  async struck(scene, thing, { amount, ion }) { if ( amount > 0 ) await breakConsole(scene, thing.id, ion ? "ion" : "shot"); return amount > 0; }
+  async struck(scene, thing, { amount, ion }) {
+    const con = consoleOf(scene, thing.id);
+    // (A camera has a few hit points.)
+    if ( (con?.kind === "camera") && (amount > 0) && ((con.hurt ?? 0) + amount < SAGA.camera.hp) ) { await changeConsole(scene, thing.id, c => { c.hurt = (c.hurt ?? 0) + amount; }); return false; }
+    if ( amount > 0 ) await breakConsole(scene, thing.id, ion ? "ion" : "shot");
+    return amount > 0;
+  }
 };
 
 /* -------------------------------------------- */
 
 export function registerConsoles() {
+  registerCameras();
   onRelay("consoleSit", sitNow);
   onRelay("consoleLeave", leaveNow);
   onRelay("consoleLine", lineNow);
   onRelay("consoleDrop", ({ scene, id }) => changeConsole(game.scenes.get(scene), id, con => { if ( con.talk ) con.talk.ask = null; }));
   onRelay("consoleMend", ({ scene, id }) => mendConsole(game.scenes.get(scene), id));
-  Hooks.on("canvasReady", async () => { named.clear(); drawConsoles(); (await import("./console-window.mjs")).followScene(canvas.scene, true); });
+  Hooks.on("canvasReady", async () => { named.clear(); drawConsoles(); (await import("./console-window.mjs")).followScene(canvas.scene, true); followWatch(canvas.scene); });
   for ( const hook of ["sightRefresh", "visibilityRefresh", "controlToken"] ) Hooks.on(hook, showSeen);
   for ( const hook of ["createWall", "updateWall", "deleteWall"] ) Hooks.on(hook, wall => { if ( (wall.parent === canvas?.scene) && consolesOf(wall.parent).length && (linesShown || named.size) ) drawConsoles(); });
   Hooks.on("updateScene", async (scene, change) => {
     if ( !change.flags?.[ID]?.consoles && !change.flags?.[ID]?.station ) return;
-    if ( scene === canvas?.scene ) { if ( change.flags[ID].consoles ) drawConsoles(); (await import("./console-window.mjs")).followScene(scene); rollAsked(scene); }
+    if ( scene === canvas?.scene ) { if ( change.flags[ID].consoles ) drawConsoles(); (await import("./console-window.mjs")).followScene(scene); followWatch(scene); rollAsked(scene); }
     if ( game.user.isGM ) (await import("./station.mjs")).refreshStation();
     // What stood for one that is dead or gone goes too.
     if ( game.users.activeGM?.isSelf ) {

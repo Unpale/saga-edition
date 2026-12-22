@@ -3680,3 +3680,24 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-console-settings .files .dl { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
 .saga-console-settings .files .dl small { color: var(--saga-dim); }
 .saga-console-settings .files .dl input, #saga-stationpanel input[name="wipe"] { width: 52px; text-align: center; }
+
+/* ---- Looking through a camera ---- */
+.saga-watching .saga-console { opacity: 0 !important; pointer-events: none !important; }
+.saga-watching .saga-console * { pointer-events: none !important; }
+.saga-watching #hotbar { visibility: hidden; }
+#saga-camera { position: fixed; inset: 0; z-index: 60; pointer-events: none; color: var(--saga-text); box-shadow: inset 0 0 140px 30px rgb(0 0 0 / 65%); }
+#saga-camera.dead { background: var(--saga-well); }
+#saga-camera .frame { position: absolute; inset: 24px; }
+#saga-camera .frame u { position: absolute; width: 44px; height: 44px; border: 0 solid var(--saga-cyan); }
+#saga-camera .frame u:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+#saga-camera .frame u:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+#saga-camera .frame u:nth-child(3) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+#saga-camera .frame u:nth-child(4) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+#saga-camera.dead .frame u { border-color: var(--saga-alert); }
+#saga-camera .lost { position: absolute; inset: 0; display: grid; place-items: center; font: 34px var(--saga-display); color: var(--saga-alert); }
+#saga-camera .bar { position: absolute; left: 50%; bottom: 40px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; transform: translateX(-50%); border: 1px solid var(--saga-line); background: var(--saga-hull); pointer-events: auto; }
+#saga-camera .name { min-width: 150px; text-align: center; }
+#saga-camera .name b { display: block; font: 18px/1.2 var(--saga-display); color: var(--saga-cyan); }
+#saga-camera .name small { color: var(--saga-dim); }
+.saga-console-settings .switches { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.saga-console-settings .switches li { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 6px; margin: 0; }
