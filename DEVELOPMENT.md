@@ -862,7 +862,8 @@ A maiming hit puts the template of kind "maim" on its target (damage.mjs). A For
 killed gets a GM button on the damage card that applies the Force Spirit template (`gmOnly` takes the players' ownership,
 kept to give back). `persistentSteps` moves the track and names the template as the cause.
 Rules: `unitMelee` (melee is an area on all in reach; `unitMeleeChooses` lets a squad pick), `unitSplash`,
-`areaHurtsMore` (2 dice from weapon area attacks), `noGrapple`, `incorporeal`, `livingShield`, `archaic`,
+`areaHurtsMore` (2 dice more from every area attack: weapons, vehicle weapons, area powers, hazards; `groupDice` in area.mjs, kept on
+the creature's row as `more`), `noGrapple`, `incorporeal`, `livingShield`, `archaic`,
 `antiquated`, `junker`. Hazard riders: `versusAttackRoll`, `weaponDice`.
 
 ### Regimens and traditions

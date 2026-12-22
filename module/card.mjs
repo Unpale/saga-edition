@@ -105,7 +105,7 @@ export function drawCard(message, html) {
   const rows = many ? `<div class="sc-rows">${area.map((t, i) => {
     const hit = t.share !== "none";
     const them = game.scenes.get(t.scene)?.tokens.get(t.token)?.actor;
-    return `<div class="sc-row"><b>${esc(t.name)}</b><span class="${hit ? "good" : "bad"}">${t.label ? esc(t.label) : game.i18n.localize(`SAGA.Area.share.${t.share}`)}${("amount" in t) ? ` · ${t.amount}` : ""}${t.note ? ` <small>${esc(t.note)}</small>` : ""}</span>
+    return `<div class="sc-row"><b>${esc(t.name)}</b><span class="${hit ? "good" : "bad"}">${t.label ? esc(t.label) : game.i18n.localize(`SAGA.Area.share.${t.share}`)}${("amount" in t) ? ` · ${t.amount}` : ""}${(t.more && t.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: t.more }))}</small>` : ""}${t.note ? ` <small>${esc(t.note)}</small>` : ""}</span>
       ${("amount" in t) && them?.isOwner ? `<button type="button" class="sc-key" data-saga-apply-one="${i}">${C("apply")}</button>` : ""}</div>`;
   }).join("")}</div>` : (c.areaKind ? `<p class="sc-quiet">${game.i18n.localize("SAGA.Area.nobody")}</p>` : "");
 
@@ -172,7 +172,7 @@ export function drawHazard(message, html) {
   ].filter(Boolean);
   const rows = (k.rows ?? []).map(r => {
     const what = r.immune ? `${H("immune")}${r.by ? ` (${r.by})` : ""}` : a ? C(r.hit ? "hit" : "miss") : H("affected");
-    return `<div class="sc-row"><b>${esc(r.name)}</b><span class="${r.immune ? "" : r.hit ? "bad" : "good"}">${esc(what)}${(gm && a && !r.immune) ? ` <small>${r.defense}</small>` : ""}${r.amount ? ` \u00b7 ${r.amount}` : ""}${r.reason ? ` <small>${esc(game.i18n.localize(`SAGA.Area.reason.${r.reason}`))}</small>` : ""}</span></div>`;
+    return `<div class="sc-row"><b>${esc(r.name)}</b><span class="${r.immune ? "" : r.hit ? "bad" : "good"}">${esc(what)}${(gm && a && !r.immune) ? ` <small>${r.defense}</small>` : ""}${r.amount ? ` \u00b7 ${r.amount}` : ""}${(r.more && r.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: r.more }))}</small>` : ""}${r.reason ? ` <small>${esc(game.i18n.localize(`SAGA.Area.reason.${r.reason}`))}</small>` : ""}</span></div>`;
   }).join("") || (k.nobody ? `<p class="sc-quiet">${esc(game.i18n.localize("SAGA.Area.nobody"))}</p>` : "");
   const out = [said.onHit ? [H("onHit"), said.onHit] : null, said.onMiss ? [H("onMiss"), said.onMiss] : null, said.recurs ? [H("recurs"), said.recurs] : null].filter(Boolean);
   const foot = [

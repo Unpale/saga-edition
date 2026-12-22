@@ -23,7 +23,7 @@ import { usesOneUp, throwOne } from "./stacks.mjs";
 import { immuneTo, immunitiesAgainst, immuneLine } from "./immunity.mjs";
 import { spendForcePoint, rollForceBonus, mayCallDarkSide } from "./forcepoints.mjs";
 import { coverForTokens, coverFromPoint, flankedBy, flanksFromAfar, alliesNear, spaceOf, COVER_BONUS, COVER_LEVELS, sameFloor } from "./cover.mjs";
-import { inArea, areaOutcome, shareOf } from "./area.mjs";
+import { inArea, areaOutcome, shareRows, keepMore, groupDice } from "./area.mjs";
 import { placeArea, showArea, clearArea } from "./placement.mjs";
 import { besideWall } from "./near.mjs";
 import { rangeLimits, rangeBand, bandPenalty, weaponHandling } from "./range.mjs";
@@ -1329,7 +1329,7 @@ export async function applyToCard(message, actor, force, gift = false) {
     const said = lines.filter((line, i) => !i || !(v && (i === 1)));
     await message.update({ [`flags.${ID}.roll.total`]: total, ...(gift ? {} : { [`flags.${ID}.roll.forced`]: true, [`flags.${ID}.roll.forceBonus`]: force.bonus }), ...(again ? {} : { [`flags.${ID}.roll.area`]: struck ? struck.targets : (r.area ?? null) }),
       [`flags.${ID}.roll.history`]: [...(r.history ?? []), { tag: game.i18n.localize(gift ? "SAGA.Card.changed" : "SAGA.Card.forceSpent"), line: said.join(" ") }],
-      ...((damage && struck) ? { [`flags.${ID}.damage.area`]: struck.targets.map(t => ({ ...t, amount: shareOf(damage.total, t.share) })) } : {}) });
+      ...((damage && struck) ? { [`flags.${ID}.damage.area`]: shareRows(keepMore(struck.targets, damage.area), damage.total) } : {}) });
     foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
   }
   // A power's whole result is worked out again from the new total: its lines, its effects, each creature's share.
@@ -2021,10 +2021,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   const targets = [...game.user.targets].filter(token => token.actor);
   const names = targets.map(token => escape(token.name)).join(", ");
   // After an area attack: what each creature in the area takes, by the share the attack roll gave it.
-  // (Two dice more for whatever in it is a pack, a swarm or a squad.)
-  const tough = (area ?? []).filter(t => (t.share !== "none") && game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.system.rules?.has("areaHurtsMore"));
-  const twoMore = tough.length ? (await new foundry.dice.Roll(`2${/d\d+/.exec(w.formula)?.[0] ?? "d6"}`).evaluate()).total : 0;
-  const shares = (area ?? []).map(t => ({ ...t, amount: shareOf(dealt + (tough.includes(t) ? twoMore : 0), t.share), ...(tough.includes(t) ? { label: `${game.i18n.localize(`SAGA.Area.share.${t.share}`)}, ${game.i18n.format("SAGA.Template.twoMore", { n: twoMore })}` } : {}) }));
+  const shares = shareRows(await groupDice(area, w.formula), dealt);
   const title = game.i18n.format(crit ? "SAGA.Roll.WeaponCritDamage" : "SAGA.Roll.WeaponDamage", { weapon: asClub ? game.i18n.format("SAGA.Roll.asClub", { weapon: called(item) }) : called(item) });
   // What the card says of the damage, and what the buttons that apply it need.
   const damageRoll = { total: dealt, formula: roll.formula, crit, second, types, kind,
@@ -2082,7 +2079,7 @@ async function rerollDamageDie(message, index) {
   const delta = (again.total - pick.result) * (damage.perDie ?? 1), total = Math.max(1, (damage.total ?? 0) + delta);
   await markUsed(actor, [o]);
   const line = game.i18n.format("SAGA.Damage.dieRerolled", { source: o.source, was: pick.result, now: again.total, total });
-  await message.update({ [`flags.${ID}.damage.total`]: total, [`flags.${ID}.damage.dieRerolled`]: line, [`flags.${ID}.damage.area`]: (damage.area ?? []).map(t => ({ ...t, amount: shareOf(total, t.share) })),
+  await message.update({ [`flags.${ID}.damage.total`]: total, [`flags.${ID}.damage.dieRerolled`]: line, [`flags.${ID}.damage.area`]: shareRows(damage.area, total),
     ...(f.roll?.damageRoll ? { [`flags.${ID}.roll.damageRoll.total`]: total, [`flags.${ID}.roll.damageRoll.notes`]: [...(f.roll.damageRoll.notes ?? []), line] } : {}) });
 }
 

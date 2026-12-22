@@ -207,6 +207,10 @@ export async function hurtThing(actor, amount, { ignoreDR = false, lessDR = 0, k
 /** What is said of it, to everyone: that it gives way, takes damage, or does not give. */
 const outcome = (name, r) => O(r.down ? "givesWay" : r.dealt ? "takes" : "holds", { name, dealt: r.dealt });
 
+/** What lowers a thing's damage reduction for now (Cryokinesis), whichever side of it that was done from. */
+const weakened = (scene, thing) => Math.max(0, ...scene.tokens.filter(t => { const o = thingOf(t); return o && (o.kind === thing.kind) && (o.id === thing.id) && (o.i === thing.i); })
+  .map(t => -(t.actor?.system.modifiers?.totals?.dr ?? 0)));
+
 async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, name: who, keep, quiet }) {
   const token = await fromUuid(uuid), thing = thingOf(token), scene = token?.parent, kind = THINGS[thing?.kind];
   if ( !kind ) return;
@@ -216,7 +220,7 @@ async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, nam
     await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: name }, content: `<div class="saga-effect-card"><p>${esc(O(out ? "goesDead" : "holds", { name }))}</p></div>` });
     return quiet ? null : hush(who, name);
   }
-  const state = kind.state(scene, thing), r = blow(state, amount, { ignoreDR, lessDR }), name = token.name;
+  const state = kind.state(scene, thing), r = blow(state, amount, { ignoreDR, lessDR: (lessDR ?? 0) + weakened(scene, thing) }), name = token.name;
   await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: name }, flags: { [ID]: (keep && !r.down) ? { keepAt: { ...keep, token: uuid } } : {} },
     content: `<div class="saga-effect-card"><p>${esc(outcome(name, r))}</p></div>` });
   if ( !quiet ) await hush(who, name);

@@ -21,7 +21,7 @@ import { takeAction } from "./turn.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { immuneTo, immunitiesAgainst, immunityText } from "./immunity.mjs";
-import { areaOutcome } from "./area.mjs";
+import { areaOutcome, shareRows, keepMore, groupDice } from "./area.mjs";
 import { coverForTokens, coverFromPoint, spaceOf, tokensNear } from "./cover.mjs";
 import { EFFECT_DURATIONS, startFor, roundsOf } from "./effects.mjs";
 import { placeArea } from "./placement.mjs";
@@ -680,12 +680,12 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   return message.update({
     [`flags.${ID}.roll.card.outcome`]: [...said, ...lines, ...once],
     // Damage already rolled is shared out again by the new result.
-    ...((rolled && rows) ? { [`flags.${ID}.damage.area`]: rows.map(t => ({ ...t, amount: t.share === "full" ? rolled.total : t.share === "half" ? Math.floor(rolled.total / 2) : 0 })) } : {}),
+    ...((rolled && rows) ? { [`flags.${ID}.damage.area`]: shareRows(keepMore(rows, rolled.area), rolled.total) } : {}),
     [`flags.${ID}.roll.card.text`]: (out.works && out.tier?.text) ? out.tier.text : "",
     [`flags.${ID}.roll.card.special`]: s.special ?? "",
     ...(rows ? { [`flags.${ID}.roll.area`]: rows } : {}),
     [`flags.${ID}.roll.kept`]: maintain,
-    [`flags.${ID}.power`]: { actor: actor.uuid, name: item.name, dice: later ? "" : dice, half: out.half, stun: used.some(o => o.def.asStun), ion: !!s.ion, type: s.damageType ?? "", full: used.some(o => o.def.fullDamage), ignoreDR: used.some(o => o.def.ignoreDR), area: rows ?? [],
+    [`flags.${ID}.power`]: { actor: actor.uuid, name: item.name, dice: later ? "" : dice, half: out.half, stun: used.some(o => o.def.asStun), ion: !!s.ion, type: s.damageType ?? "", full: used.some(o => o.def.fullDamage), ignoreDR: used.some(o => o.def.ignoreDR), area: rows ?? [], areaAttack: !!(s.areaAttack || paid?.def?.asAreaAttack),
       // The attacks it grants, once a result is reached (whether or not a defense was beaten), and how many were made.
       attacks: (s.attacks && (!s.tiers?.length || regimenTier(s.toObject().tiers, total))) ? s.attacks : 0, attacksMade: message.flags?.[ID]?.power?.attacksMade ?? 0,
       base: said, once, ctx: { ...ctx, item: item.uuid }, targets: ctx.targets ?? [] } });
@@ -746,7 +746,7 @@ async function rollPowerDamage(power, how, message) {
     [`flags.${ID}.roll.damageRoll`]: { total: dealt, formula: roll.formula, types: power.stun ? ["stun"] : power.ion ? ["ion"] : [], notes: (how === "half") ? [P("halved", { dealt })] : [] },
     [`flags.${ID}.damage`]: { total: dealt, ignoreDR: !!power.ignoreDR, kind: power.stun ? "stun" : power.ion ? "ion" : "", notHalved: !!power.full, types: power.stun ? ["stun"] : power.ion ? ["ion"] : [power.type || "force"],
       // Each creature it was set against takes its own share: all of it when beaten, half or none when not.
-      area: (power.area ?? []).map(t => ({ ...t, amount: t.share === "full" ? dealt : t.share === "half" ? Math.floor(dealt / 2) : 0 })),
+      area: shareRows(power.areaAttack ? await groupDice(power.area, power.dice) : power.area, dealt),
       actor: actor.uuid, when: [], targets: (power.area ?? []).length ? [] : (power.targets ?? []) } });
 }
 

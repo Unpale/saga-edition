@@ -37,4 +37,8 @@ eq("from the centre: open", coverBetween({ grid: G, attacker: centre, target: sq
 eq("from the centre: behind a wall", coverBetween({ grid: G, attacker: centre, target: sq(4, 3), walls: [{ a: at(4, 0), b: at(4, 6), kind: "wall" }] }).level, "total");
 eq("from the centre: low wall two squares off", coverBetween({ grid: G, attacker: centre, target: sq(5, 3), walls: [{ a: at(5, 0), b: at(5, 6), kind: "low" }] }).level, "cover");
 eq("from the centre: square touching it", coverBetween({ grid: G, attacker: centre, target: sq(3, 3), creatures: [sq(2, 2)] }).level, "none");
+// a group's two dice more: counted in before the share, and kept when it is judged or rolled again
+const { shareRows, keepMore } = await import(pathToFileURL(path.join(sys, "module", "area.mjs")));
+eq("a group's share", shareRows([{ share: "half", more: 7 }, { share: "full" }, { share: "none", more: 7 }], 14).map(r => r.amount).join(), "10,14,0");
+eq("kept when judged again", JSON.stringify(keepMore([{ scene: "s", token: "a", share: "half" }, { scene: "s", token: "b", share: "full" }], [{ scene: "s", token: "a", more: 7 }]).map(r => r.more ?? 0)), "[7,0]");
 console.log(bad ? `area tests: ${bad} FAILED` : "area tests passed");

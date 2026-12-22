@@ -186,7 +186,7 @@ SAGA.consoleWipe = 10;
 SAGA.charges = { set: 10, disarm: 15, easier: 5, setBoom: 10, disarmBoom: 5, disarmChoices: [15, 20, 25, 30], longest: 3600, reach: 30, kit: "Security Kit",
   place: [{ dc: 15, times: 1 }, { dc: 25, times: 2 }, { dc: 35, times: 3 }] };
 /** Cargo: the share of a ship its compartments may take up before anyone sees it, the usual DC to find what is hidden, the disguise's bonus, what a jettison takes to notice, and the seconds a search takes for each point of the ship's cost modifier. */
-SAGA.cargo = { obviousShare: 0.05, findDc: 25, disguised: 5, jettisonDc: 30, routine: 60, detailed: 3600 };
+SAGA.cargo = { jettisonDc: 30 };
 /** The locks a door may have, and the Mechanics DC of each (0: not to be opened that way); and the one it has when nothing is said. */
 SAGA.locks = { mechanical: 15, electronic: 20, complex: 25, none: 0 };
 SAGA.lockUsual = "electronic";

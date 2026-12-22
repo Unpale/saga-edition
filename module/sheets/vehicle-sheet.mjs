@@ -232,11 +232,9 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     const ship = this.actor, hold = el.closest("[data-hold]")?.dataset.hold ?? "", item = ship.items.get(el.closest("[data-cargo-item]")?.dataset.cargoItem);
     switch ( el.dataset.cargoAct ) {
       case "open": return Cargo.toggleOpen(ship);
-      case "search": return Cargo.searchShip(ship);
       case "goods": return Cargo.addGoods(ship);
       case "container": return Cargo.editContainer(ship, el.closest("[data-hold]") ? hold : "");
       case "uncontainer": return Cargo.removeContainer(ship, hold);
-      case "known": return Cargo.toggleKnown(ship, hold);
       case "jettison": return Cargo.jettison(ship, hold);
       case "show": return item?.sheet.render(true);
       case "delete": return item?.deleteDialog();

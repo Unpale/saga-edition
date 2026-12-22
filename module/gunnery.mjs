@@ -15,7 +15,7 @@ import { hasRule } from "./templates.mjs";
 import { rollModifiers, rollOptions } from "./modifiers.mjs";
 import { takeAction } from "./turn.mjs";
 import { rollCheck, rollContext } from "./rolls.mjs";
-import { areaOutcome } from "./area.mjs";
+import { areaOutcome, shareRows, groupDice } from "./area.mjs";
 import { spendItemUse, markUsed } from "./effects.mjs";
 import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -366,7 +366,7 @@ export async function rollShotDamage(shot, how, message) {
   const d = await damageOf(vehicle, weapon, { ...shot, extra }, { crit: how === "crit", margin });
   if ( !d ) return ui.notifications.warn(game.i18n.format("SAGA.Roll.NoDamage", { weapon: weapon.name }));
   // In an area each takes its own share: all of it, half of it, or none.
-  const area = (r?.area ?? shot.shares ?? []).map(t => ({ ...t, amount: (t.share === "full") ? d.total : (t.share === "half") ? Math.floor(d.total / 2) : 0 }));
+  const area = shareRows(await groupDice(r?.area ?? shot.shares, d.dice, d.times), d.total);
   const damageRoll = { total: d.total, formula: d.die.formula, crit: how === "crit", types: d.types, kind: d.kind, notes: d.notes };
   const damage = { total: d.total, ignoreDR: !!shot.ignoreDR, kind: d.kind, types: d.types, area, actor: vehicle.uuid, when: [], targets: area.length ? [] : (shot.targets ?? []) };
   const changes = { [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage, ...(d.drains ? { [`flags.${ID}.vehicleShot.drains`]: d.drains } : {}) };
@@ -467,7 +467,7 @@ export async function fireAll(vehicle, plan) {
       let amount = 0, formula = "";
       if ( share !== "none" ) {
         const d = await damageOf(vehicle, weapon, { dice: shot.dice, bonus: shot.damage, notes: [], extra, critTimes: critTimes(g, weapon, target), bigger: !!under(vehicle, "biggerDice") }, { crit: v.crit && !p.spread });
-        if ( d ) { rolls.push(d.die); amount = (share === "half") ? Math.floor(d.total / 2) : d.total; formula = `(${d.dice}${d.bonus ? ` ${signed(d.bonus)}` : ""}) ×${d.times}`; }
+        if ( d ) { rolls.push(d.die); amount = shareRows(p.spread ? await groupDice([{ ...at(target), share }], d.dice, d.times) : [{ share }], d.total)[0].amount; formula = `(${d.dice}${d.bonus ? ` ${signed(d.bonus)}` : ""}) ×${d.times}`; }
       }
       rows.push({ ...at(target), name: target.name, weapon: weapon.name, weaponId: weapon.id, total: die.total, natural, bonus, defense: v.defense, hit: v.hit, crit: v.crit && !p.spread, extra, share, amount, formula,
         kind: w.ion ? "ion" : "", types: [w.damageType, ...(w.ion ? ["ion"] : [])].filter(Boolean), ignoreDR: isVehicle(target.actor) && !!under(vehicle, "ignoresReduction"), applied: false, negated: false });

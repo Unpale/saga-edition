@@ -19,7 +19,7 @@ import { immuneTo as turnedAway, immunityText } from "./immunity.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { applyDamageTo } from "./damage.mjs";
 import { tokensNear, coverFromPoint, coverForTokens, spaceOf } from "./cover.mjs";
-import { areaOutcome, shareOf, inArea } from "./area.mjs";
+import { areaOutcome, shareOf, inArea, groupDice } from "./area.mjs";
 import { placeArea } from "./placement.mjs";
 import { startFor } from "./effects.mjs";
 import { takeAction } from "./turn.mjs";
@@ -223,7 +223,8 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   const roll = attack ? { natural: attack.dice[0].results[0].result, total: attack.total } : null;
   // (Breakable walls in the area it fills take its damage.)
   if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(at?.scene ?? canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR, near: at?.near ?? null, breach: !!at?.breach }); }
-  const rows = aimed.map(t => { const { entry, ...j } = judgeHazard(h, targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), roll, damage?.total ?? 0); return { scene: t.parent.id, token: t.id, name: t.name, ...j, by: entry ? immunityText(entry) : "" }; });
+  const those = aimed.map(t => ({ scene: t.parent.id, token: t.id, name: t.name })), hurt = (h.area && damage && !again) ? await groupDice(those, h.damage) : those;
+  const rows = aimed.map((t, i) => { const { entry, ...j } = judgeHazard(h, targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), roll, (damage?.total ?? 0) + (hurt[i].more ?? 0)); return { ...hurt[i], ...j, by: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);
   if ( mine ) for ( const [i, r] of rows.entries() ) await applyOne(aimed[i].actor, hazard, r);

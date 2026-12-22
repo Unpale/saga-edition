@@ -56,9 +56,7 @@
     "action": "",
     "actionTimes": 1,
     "description": "<p>Converts 75% of the ship's cargo capacity into a hold reached through a false wall or hidden hatch. A routine inspection (1 minute x the ship's cost modifier) notices an unreachable section with a DC 15 Perception check; finding the way in takes a detailed inspection (1 hour x cost modifier) and DC 25. For 1 more emplacement point the hold is disguised as another system, raising the routine DC to 20.</p>",
-    "hidesShare": 75,
-    "noticeDc": 15,
-    "findDc": 25
+    "hidesShare": 75
   },
   "effects": [],
   "folder": null,

@@ -2,7 +2,7 @@
  * Cargo: what a vehicle carries. The things are items of the vehicle's own (embedded in it), each marked with the hold it is in
  * (flags.saga-edition.hold; nothing: the main hold). The holds are worked out, not kept: the main one from the vehicle's cargo capacity
  * and what its systems add, a hidden one for each system that has one (hidesShare, hidesKg), and the containers put aboard
- * (system.containers). A hidden one the party does not know of is in system.unknownHolds, and is never shown to a player.
+ * (system.containers). A hidden one is the party's own hiding place: marked as hidden, and nothing else about it is different.
  *
  * Anyone in the party may move cargo: whoever has a character aboard, may edit the vehicle, or any player once the GM opened it to the
  * party (system.cargoOpen). A move is always done by the GM's client, by relay, and judged there again.
@@ -26,36 +26,22 @@ export const massText = kg => (kg >= 1000) ? `${Number((kg / 1000).toFixed(2)).t
 /**
  * The holds of a vehicle. Pure.
  * @param {object} v         { cargo: words, mod: the size's cost modifier, containers }
- * @param {object[]} systems { id, name, quantity, cargoAdds, hidesShare, hidesKg, disguised, noticeDc, findDc }
- * @returns {object[]}  { id, name, capacity (kg; null: not known), hidden, noticeDc, findDc, obvious, own }
+ * @param {object[]} systems { id, name, quantity, cargoAdds, hidesShare, hidesKg }
+ * @returns {object[]}  { id, name, capacity (kg; null: not known), hidden, own }
  */
 export function holdsFrom({ cargo, mod = 1, containers = [] }, systems = []) {
   const base = cargoTons(cargo), many = s => Math.max(1, s.quantity ?? 1), out = [];
-  let main = (base ?? 0) * 1000, concealed = 0;
-  for ( const s of systems ) if ( s.hidesKg > 0 ) concealed += s.hidesKg * mod * many(s);
-  // Too much of a ship given to such compartments, and anyone sees there is space missing.
-  const obvious = (base !== null) && (concealed > base * 1000 * SAGA.cargo.obviousShare);
+  let main = (base ?? 0) * 1000;
   for ( const s of systems ) {
     main += (s.cargoAdds ?? 0) * mod * 1000 * many(s);
     const capacity = (s.hidesShare > 0) ? Math.min(1, s.hidesShare * many(s) / 100) * (base ?? 0) * 1000 : (s.hidesKg > 0) ? s.hidesKg * mod * many(s) : 0;
     if ( !(s.hidesShare > 0) && !(s.hidesKg > 0) ) continue;
     main -= capacity;
-    out.push({ id: s.id, name: s.name, capacity, hidden: true, own: false, findDc: s.findDc ?? 0, noticeDc: (s.noticeDc > 0) ? s.noticeDc + (s.disguised ? SAGA.cargo.disguised : 0) : 0, obvious: obvious && (s.hidesKg > 0) });
+    out.push({ id: s.id, name: s.name, capacity, hidden: true, own: false });
   }
   const adds = systems.some(s => s.cargoAdds > 0);
   return [{ id: "", name: "", capacity: ((base === null) && !adds) ? null : Math.max(0, main), hidden: false, own: false }, ...out,
-    ...containers.map(c => ({ id: c.id, name: c.name, capacity: (c.capacity > 0) ? c.capacity : null, hidden: !!c.hidden, own: true, noticeDc: 0, findDc: c.dc || SAGA.cargo.findDc }))];
-}
-
-/**
- * What a look round a vehicle turns up. Pure.
- * @param {object[]} hidden  its hidden holds
- * @param {boolean} detailed  taken apart section by section, not a walk through
- * @returns {{found: object[], noticed: object[]}}  noticed: there is a section nobody can get into
- */
-export function searched(hidden, total, detailed) {
-  const found = hidden.filter(h => h.obvious || (detailed && (total >= h.findDc)));
-  return { found, noticed: hidden.filter(h => !found.includes(h) && (h.noticeDc > 0) && (total >= h.noticeDc)) };
+    ...containers.map(c => ({ id: c.id, name: c.name, capacity: (c.capacity > 0) ? c.capacity : null, hidden: !!c.hidden, own: true }))];
 }
 
 /* -------------------------------------------- */
@@ -64,9 +50,7 @@ const isCraft = actor => actor?.type === "vehicle";
 const modOf = vehicle => SAGA.vehicleCostModifier[vehicle.system.size] ?? 1;
 export function holdsOf(vehicle) {
   const s = vehicle.system;
-  const list = holdsFrom({ cargo: s.cargo, mod: modOf(vehicle), containers: s.containers ?? [] }, (vehicle.itemTypes.vehicleSystem ?? []).map(i => ({ id: i.id, name: i.name, ...Object.fromEntries(["quantity", "cargoAdds", "hidesShare", "hidesKg", "disguised", "noticeDc", "findDc"].map(k => [k, i.system[k]])) })));
-  for ( const h of list ) h.known = !h.hidden || !s.unknownHolds.has(h.id);
-  return list;
+  return holdsFrom({ cargo: s.cargo, mod: modOf(vehicle), containers: s.containers ?? [] }, (vehicle.itemTypes.vehicleSystem ?? []).map(i => ({ id: i.id, name: i.name, ...Object.fromEntries(["quantity", "cargoAdds", "hidesShare", "hidesKg"].map(k => [k, i.system[k]])) })));
 }
 /** The cargo of a vehicle: not what comes built into a thing that is itself there. */
 const cargoOf = vehicle => vehicle.items.filter(i => STOWABLE.includes(i.type) && !(i.system.fittedTo && vehicle.items.has(i.system.fittedTo)) && !vehicle.items.has(i.flags?.[ID]?.givenBy));
@@ -94,10 +78,9 @@ export function cargoView(vehicle) {
   const block = (hold, list) => {
     const mass = massOf(list), cap = hold.capacity, full = (cap !== null) && (mass > cap + 1e-9);
     return { ...hold, name: hold.name || G("main"), rows: list.filter(i => !boxOf(i)).sort((a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name)).map(row),
-      load: (cap === null) ? massText(mass) : `${massText(mass)} / ${massText(cap)}`, part: cap ? Math.min(100, Math.round(mass / cap * 100)) : 0, full,
-      dcs: (gm && hold.hidden) ? (hold.obvious ? G("obvious") : [hold.noticeDc ? G("dcNotice", { dc: hold.noticeDc }) : "", G("dcFind", { dc: hold.findDc })].filter(Boolean).join(", ")) : "" };
+      load: (cap === null) ? massText(mass) : `${massText(mass)} / ${massText(cap)}`, part: cap ? Math.min(100, Math.round(mass / cap * 100)) : 0, full };
   };
-  const shown = holds.filter(h => gm || h.known).map(h => block(h, all.filter(i => holdOf(i, holds) === h.id)));
+  const shown = holds.map(h => block(h, all.filter(i => holdOf(i, holds) === h.id)));
   const lost = all.filter(i => holdOf(i, holds) === ADRIFT);
   if ( gm && lost.length ) shown.push({ ...block({ id: ADRIFT, name: G("adrift"), capacity: null, hidden: false }, lost), adrift: true });
   return { gm, may, open: vehicle.system.cargoOpen, holds: shown, jettison: may && (vehicle.itemTypes.vehicleSystem ?? []).some(i => i.system.jettison) };
@@ -175,10 +158,8 @@ async function move({ item: uuid, to: toUuid, hold = "", box = "", n = 1 }, user
   if ( !item || !to || !from || !STOWABLE.includes(item.type) ) return false;
   const may = actor => isCraft(actor) ? mayUse(actor, user) : actor.testUserPermission(user, "OWNER");
   if ( !may(from) || !may(to) ) return false;
-  // Out of, or into, a hold the party does not know of, or what is drifting outside: the GM's alone.
-  const closed = (craft, id) => !user.isGM && ((id === ADRIFT) || (holdsOf(craft).find(h => h.id === id)?.known === false));
-  if ( isCraft(from) && closed(from, holdOf(item, holdsOf(from))) ) return false;
-  if ( isCraft(to) && closed(to, hold) ) return false;
+  // What is drifting outside is the GM's alone.
+  if ( !user.isGM && ((isCraft(from) && (holdOf(item, holdsOf(from)) === ADRIFT)) || (isCraft(to) && (hold === ADRIFT))) ) return false;
   const count = item.system.quantity ?? 1, some = (n < count), party = some ? [item] : partyOf(item);
   if ( from === to ) {
     if ( some ) return void await place(to, [split(item, n, { hold, box })], [], item, count - n);
@@ -246,30 +227,20 @@ export async function addGoods(vehicle) {
 
 /** A container put aboard, or changed: its name, what it holds and whether it is hidden. */
 export async function editContainer(vehicle, id = "") {
-  const list = vehicle.system.toObject().containers ?? [], one = list.find(c => c.id === id) ?? { name: "", capacity: 1000, hidden: false, dc: SAGA.cargo.findDc };
+  const list = vehicle.system.toObject().containers ?? [], one = list.find(c => c.id === id) ?? { name: "", capacity: 1000, hidden: false };
   const got = await ask(G("container"), line(G("name"), `<input type="text" name="name" value="${esc(one.name)}" autofocus>`)
     + line(G("holds"), `<input type="number" name="mass" min="0" step="any" value="${one.capacity >= 1000 ? one.capacity / 1000 : one.capacity}"><select name="unit"><option value="1">kg</option><option value="1000" ${one.capacity >= 1000 ? "selected" : ""}>${esc(G("tons"))}</option></select>`)
-    + line(G("hidden"), `<select name="hidden"><option value="">${esc(G("inSight"))}</option><option value="1" ${one.hidden ? "selected" : ""}>${esc(G("hiddenYes"))}</option></select>`)
-    + line(G("findDc"), `<input type="number" name="dc" min="0" step="1" value="${one.dc || SAGA.cargo.findDc}">`), G("keep"));
+    + line(G("hidden"), `<select name="hidden"><option value="">${esc(G("inSight"))}</option><option value="1" ${one.hidden ? "selected" : ""}>${esc(G("hiddenYes"))}</option></select>`), G("keep"));
   if ( !got ) return null;
-  const made = { id: one.id ?? foundry.utils.randomID(), name: got.name.trim() || G("container"), capacity: Math.max(0, Number(got.mass) || 0) * Number(got.unit), hidden: !!got.hidden, dc: Math.max(0, Number(got.dc) || 0) };
-  const unknown = new Set(vehicle.system.unknownHolds);
-  if ( made.hidden && !one.hidden && game.user.isGM ) unknown.add(made.id);
-  return vehicle.update({ "system.containers": one.id ? list.map(c => (c.id === id) ? made : c) : [...list, made], "system.unknownHolds": [...unknown] });
+  const made = { id: one.id ?? foundry.utils.randomID(), name: got.name.trim() || G("container"), capacity: Math.max(0, Number(got.mass) || 0) * Number(got.unit), hidden: !!got.hidden };
+  return vehicle.update({ "system.containers": one.id ? list.map(c => (c.id === id) ? made : c) : [...list, made] });
 }
 
 /** Off it goes; what was in it is left in the main hold. */
 export async function removeContainer(vehicle, id) {
   const inside = vehicle.items.filter(i => i.flags?.[ID]?.hold === id);
   if ( inside.length ) await vehicle.updateEmbeddedDocuments("Item", inside.map(i => ({ _id: i.id, [`flags.${ID}.hold`]: "" })));
-  return vehicle.update({ "system.containers": (vehicle.system.toObject().containers ?? []).filter(c => c.id !== id), "system.unknownHolds": [...vehicle.system.unknownHolds].filter(x => x !== id) });
-}
-
-/** Whether the party knows of a hidden hold. */
-export function toggleKnown(vehicle, id) {
-  const unknown = new Set(vehicle.system.unknownHolds);
-  if ( !unknown.delete(id) ) unknown.add(id);
-  return vehicle.update({ "system.unknownHolds": [...unknown] });
+  return vehicle.update({ "system.containers": (vehicle.system.toObject().containers ?? []).filter(c => c.id !== id) });
 }
 
 /** Open to the party, or not: its sheet can then be opened by every player. */
@@ -294,45 +265,6 @@ export async function jettison(vehicle, hold) {
 
 const tell = (content, { gm = false, alias } = {}) => { const C = foundry.documents.ChatMessage.implementation;
   return C.create({ speaker: { alias }, ...(gm ? { whisper: C.getWhisperRecipients("GM").map(u => u.id) } : {}), content: `<div class="saga-effect-card"><p>${esc(content)}</p></div>` }); };
-
-/* -------------------------------------------- */
-/*  Searching a ship                            */
-/* -------------------------------------------- */
-
-const USE = "perception-search";
-
-/** Look the vehicle over for hidden holds: a character of the party's on a strange ship, or the GM's inspector on theirs. */
-export async function searchShip(vehicle) {
-  const { sitter } = await import("./consoles.mjs"), actor = (canvas.ready ? sitter(canvas.scene)?.actor : null) ?? game.user.character;
-  if ( !actor?.system.skills ) return warn(G(game.user.isGM ? "pickInspector" : "pickSearcher"));
-  const { findUse, rollUse } = await import("./skilluse.mjs"), use = findUse(USE, actor), { spanText } = await import("./clock.mjs"), mod = modOf(vehicle);
-  const time = how => SAGA.cargo[how] * mod;
-  const how = await foundry.applications.api.DialogV2.wait({ window: { title: G("search") }, classes: ["saga", "saga-roll-window"], position: { width: 420 }, rejectClose: false, content: `<p>${esc(G("searchAsk", { name: actor.name, ship: vehicle.name }))}</p>`,
-    buttons: ["routine", "detailed"].map(k => ({ action: k, label: `${G(k)} (${spanText(time(k))})` })) });
-  if ( !how || !use ) return null;
-  const { promptCheck } = await import("./rolls.mjs");
-  await rollUse(actor, "perception", use, { prompt: promptCheck, call: { id: `cargo:${vehicle.uuid}:${how}:${actor.hasPlayerOwner ? "party" : "other"}`, dc: SAGA.cargo.findDc, hidden: true } });
-}
-
-/** The totals judged so far: a roll raised afterwards is judged again. */
-const judged = new Map();
-
-async function judge(message, again = false) {
-  const roll = message.flags?.[ID]?.roll, [what, uuid, how, who] = String(roll?.call ?? "").split(":");
-  if ( (what !== "cargo") || !game.users.activeGM?.isSelf || !Number.isFinite(roll.total) || (again && !(roll.total > judged.get(message.id))) ) return;
-  const vehicle = await fromUuid(uuid), name = message.speaker?.alias ?? "";
-  if ( !isCraft(vehicle) ) return;
-  judged.set(message.id, roll.total);
-  const party = who === "party", hidden = holdsOf(vehicle).filter(h => h.hidden && (!party || !h.known)), { found, noticed } = searched(hidden, roll.total, how === "detailed");
-  if ( !again ) relay("clockNote", { actor: roll.actor ?? vehicle.uuid, use: G("search"), seconds: SAGA.cargo[how] * modOf(vehicle), take20: false });
-  // What the party finds it knows of from now on; what an inspector finds is the GM's to play out.
-  if ( found.length ) {
-    if ( party ) await vehicle.update({ "system.unknownHolds": [...vehicle.system.unknownHolds].filter(id => !found.some(h => h.id === id)) });
-    await tell(G("found", { name, what: found.map(h => h.name).join(", ") }), { gm: !party, alias: vehicle.name });
-  }
-  if ( noticed.length ) await tell(G("noticed", { name }), { gm: !party, alias: vehicle.name });
-  if ( !found.length && !noticed.length && !again ) await tell(G("nothing", { name }), { gm: !party, alias: vehicle.name });
-}
 
 /* -------------------------------------------- */
 
@@ -364,6 +296,4 @@ export function registerCargo() {
     fromUuid(data.uuid).then(async item => { if ( item && (item.parent !== vehicle) && (await stow(vehicle, item)) ) ui.notifications.info(G("aboard", { item: item.name, ship: vehicle.name })); });
     return false;
   });
-  Hooks.on("createChatMessage", message => judge(message));
-  Hooks.on("updateChatMessage", message => { if ( judged.has(message.id) ) judge(message, true); });
 }

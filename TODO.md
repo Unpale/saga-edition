@@ -22,14 +22,13 @@ Put here at the owner's word, to be explained later: missiles.
   Foundry's own target tool or key, one 5-foot stretch at a time (a door is one piece), and attacked like anything else (Reflex 5); a Strength check with one
   targeted, within reach, tries to break it. One that cannot break answers as one too hard does, and its figures are the GM's alone. Out
   of a fight a blow's note offers to keep at it, the clock moving on, and the GM is told it can be heard. Not done:
-  a Force power's area, and undoing a blow (mend the wall instead).
+  undoing a blow (mend the wall instead).
 
-## Station dangers and cargo
+## Station dangers
 
 - **Dangers.** Cameras, tripwires, trap rooms, power boxes, secret doors and crushing doors (`module/dangers.mjs`). A camera or a tripwire watches for the players'
   characters only. A trap room strikes by where a token's squares are, not its elevation in stairwells. Not done: heat, sonic and droid sensors (a trap room
   that sets off the alarm stands for them), the power surge of a coupling station, an incinerator's flare every fifth round.
-- **Cargo.** The Cargo tab of every vehicle (`module/cargo.mjs`). An inspection by the GM's own inspector is not tested in play.
 
 ## Lightsabers
 
@@ -37,15 +36,6 @@ Put here at the owner's word, to be explained later: missiles.
 
 ## Workstation: what is still open
 
-- **Stock systems of craft.** 1,545 of 1,796 have the emplacement points and cost of the listed system they
-  are, so taking one off frees its points and gives it a resale value. A weapon was matched from its name and
-  damage (`tools/authoring/vehicles/stock-weapons.json`, each entry with how sure it is and why;
-  `tools/authoring/stock-systems.cjs` applies it). Where a plural name deals a die or two more than any listed
-  weapon it is read as fire-linked: an inference, and a four-gun fighter is priced as a linked pair. 26 more were given
-  the price of a weapon with the same statistics under another name (`tools/authoring/stock-infer.cjs`). Left at nothing:
-  74 weapons with no such twin or twins that disagree (`tools/vehicle-systems-unpriced.md`), and shields and
-  hyperdrives of ratings and classes the list has none of. These cost 0 for the GM to set; their emplacement points are
-  the nearest listed system's (`tools/authoring/stock-points.cjs`).
 - Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.
 - The opening crawl has been run with one player, not with several on separate computers.
 - A craft's maker is not kept, so the rule that one maker's stock craft have five spare emplacement points is
@@ -458,7 +448,7 @@ or a named character's own gear was left out. Still missing, each waiting on som
   already Colossal gets its +8 Strength and Constitution but not its +50 damage threshold; the junker's −5 Initiative;
   a prototype's rolled crew, passenger, cargo, carried-craft and weapon changes (said on its trait); a living craft's
   dovin basals; a dark side spirit's travel and possession; most droid makers' traits (the once-a-day and
-  once-an-encounter ones are Use buttons). Area attacks by Force powers and hazards do not yet add a group's 2 dice.
+  once-an-encounter ones are Use buttons).
 
 ## What the added content leaves in words
 

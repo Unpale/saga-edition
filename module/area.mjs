@@ -156,3 +156,20 @@ export function areaOutcome({ total, natural, reflex, cover = "none", evasion = 
 export function shareOf(damage, share) {
   return share === "full" ? damage : (share === "half" ? Math.floor(damage / 2) : 0);
 }
+
+/** Everyone in an area with what the damage comes to for them: their share of it, with what falls on them alone (`more`) counted in first. */
+export const shareRows = (rows, total) => (rows ?? []).map(t => ({ ...t, amount: shareOf(total + (t.more ?? 0), t.share) }));
+
+/** Rows judged afresh, with what was rolled for each creature before. */
+export const keepMore = (rows, old) => (rows ?? []).map(t => { const more = (old ?? []).find(o => (o.scene === t.scene) && (o.token === t.token))?.more; return more ? { ...t, more } : t; });
+
+/**
+ * A pack, a swarm or a squad takes two dice more from an area attack, of the attack's own kind (and multiplied as it is). Rolled once for all of
+ * them, and kept on their rows, so that it is still there when the attack or its damage is rolled again.
+ */
+export async function groupDice(rows, formula, times = 1) {
+  const tough = (rows ?? []).filter(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.system.rules?.has("areaHurtsMore"));
+  if ( !tough.length ) return rows ?? [];
+  const more = (await new foundry.dice.Roll(`2${/d\d+/.exec(formula ?? "")?.[0] ?? "d6"}`).evaluate()).total * times;
+  return rows.map(t => tough.includes(t) ? { ...t, more } : t);
+}
