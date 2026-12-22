@@ -140,7 +140,10 @@ SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravity
   "openMind", "noBolt", "untrainedKnowledge", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "quickTrigger"];
 
 /** Skill challenges: successes for each complexity, the failures that end one, and the DCs by challenge level. */
-SAGA.challenge = { successes: [5, 8, 11], failures: 3, difficulties: ["easy", "medium", "moderate", "hard", "heroic"],
+SAGA.challenge = { successes: [5, 8, 11], failures: 3, aidDc: 10, aid: 2, aidMost: 10, costs: ["none", "wind", "force", "condition", "damage"],
+  // The effects a challenge may have, and what each is set to when it is put in.
+  fx: { antagonist: { foe: null, skill: "", bonus: 0, how: "medium" }, opposed: { foe: null }, closeCall: {}, catastrophe: {}, extreme: {}, recovery: {}, second: { cost: "condition", dice: "2d6" }, degenerating: { until: "hard" },
+    degreesFail: { line: "", cost: "none", dice: "2d6", whom: "actor" }, degreesWin: { every: 1, line: "" }, restricted: { barred: [], hero: 0, party: 0, closes: false }, individual: {}, initiative: {}, containment: { every: "" }, timed: { rounds: 4, line: "" } }, difficulties: ["easy", "medium", "moderate", "hard", "heroic"],
   dcs: [[1, 13, 18, 23, 26, 31], [2, 14, 19, 24, 27, 32], [4, 16, 21, 26, 29, 34], [6, 17, 22, 27, 30, 35], [8, 18, 23, 28, 32, 37], [10, 19, 24, 29, 33, 38], [12, 21, 26, 31, 35, 40], [14, 22, 27, 32, 36, 41],
     [15, 22, 27, 32, 37, 42], [16, 23, 28, 33, 38, 43], [18, 24, 29, 34, 39, 44], [20, 26, 31, 36, 41, 46]].map(([from, ...dc]) => ({ from, dc })) };
 

@@ -107,10 +107,10 @@ const fresh = () => ({ id: foundry.utils.randomID(8), name: "", foes: [], hazard
 const partyAll = st => [...new Set([...game.actors.filter(a => (a.type === "character") && a.hasPlayerOwner), ...st.more.map(u => fromUuidSync(u)).filter(a => a?.system)])];
 
 /** Give each of them so much experience, and say so. */
-export async function giveXp(actors, xp) {
+export async function giveXp(actors, xp, from = E("title")) {
   if ( !xp || !actors.length ) return;
   for ( const a of actors ) if ( a.system.xp !== undefined ) await a.update({ "system.xp": a.system.xp + xp });
-  await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: E("title") }, content: `<p>${esc(E("gave", { xp: number(xp) }))}</p><p>${esc(actors.map(a => a.name).join(", "))}</p>` });
+  await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: from }, content: `<p>${esc(E("gave", { xp: number(xp) }))}</p><p>${esc(actors.map(a => a.name).join(", "))}</p>` });
 }
 
 /* -------------------------------------------- */

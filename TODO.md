@@ -4,7 +4,7 @@ Things decided on but not built yet.
 
 ## Topics the owner will explain
 
-Put here at the owner's word, to be explained later: missiles; skill challenges.
+Put here at the owner's word, to be explained later: missiles.
 
 ## Rule sets to add
 

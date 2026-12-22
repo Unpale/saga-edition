@@ -444,8 +444,8 @@ A creature with the rule `openMind` is judged with `immunitiesAgainst(them, by)`
 
 The third round added three files. `deeds.mjs`: what an effect does that is more than a number, each a field of the effect and done by `doDeed` once paid for: `blastDamage` and its kin (a blast from the body),
 `hurtsNear`, `redirects` (an attack goes to an ally, an enemy or the mount), `grazes`, `duel`, `startsFight`, `takesWeapon`, `turnsInto`, `setsHazard`, `tramples`, `extendsPower`, `banksAim`, `lowerTier`; add a new one to `DEEDS`.
-`riding.mjs`: who rides what (flag `mount`), the rider carried along, and the way a mount was ridden this turn (`riddenPath`). `challenge.mjs`: skill challenges, started from the GM Tools menu; a card keeps the count, the GM's client does the
-counting, and the rules `challenge*` are what feats and talents do in one. Other effect fields: `sizeStep` (its token too), `eachRound` (given afresh each round, for one attack), `flanksFrom`, `needsEffect`, `triggerFailBy`, `triggerLower`, `damageKind`,
+`riding.mjs`: who rides what (flag `mount`), the rider carried along, and the way a mount was ridden this turn (`riddenPath`). `challenge*.mjs`: skill challenges (section 12), and
+the rules `challenge*` are what feats and talents do in one. Other effect fields: `sizeStep` (its token too), `eachRound` (given afresh each round, for one attack), `flanksFrom`, `needsEffect`, `triggerFailBy`, `triggerLower`, `damageKind`,
 `stepsFormula`, `maintainFor`, `strikeAttack`, `endsTogether`; triggers `landed` (a hit, before its damage) and `destroyed`; grants `mountAttack` and `thrownAttack`; `grantTo: "follower"`. Targets `blast.dice`, `hazard.attack`, `effect.steps`, `use.cone`, `area.squares`,
 `aid.barrage`, `force.reserve`, `weapon.clubEnd|throwRange`, `strike.dieStep`; kind `darkUser`. A Force power's bands may say `rounds` and `size`; `stays` leaves its square on the map as a region tied to the marker on its user, `conceals` makes
 that a concealing one, `damageType` says what it deals. A skill use against a defense made on several creatures is judged for each. Which weapon groups are exotic, or of lightsabers, is read from the weapons there are (`readWeaponGroups` in registry.mjs):
@@ -1415,6 +1415,16 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 
 A window for everybody (d20 in the GM Tools or Party Tools menu): each user's rolls by die, for an evening and for good. Each client counts its own dice
 into the user flag `dice`; blind rolls are not counted, and the GM's own numbers show only to the GM. An evening ends after six hours without a roll.
+
+**Skill challenges.** `challenge.mjs` is the rules, with no Foundry in it: everything that happens is an entry in a log, and `standing(run)` works out from the
+whole log how it stands (score, round, who has acted, scene, what each failure costs), so a reroll or a Force Point put on an old roll changes all that came of it.
+A new effect is a key in `SAGA.challenge.fx` with its usual settings, a line in `step()`, a name and a tip in `SAGA.Challenge.fx`, and its fields in the builder's `F`.
+`odds()` plays it through a few hundred times with the party choosing as players do: strongest skill, help for whoever is up next, a talent or gear every other act,
+Force Points on near misses, their rerolls. `challenge-builder.mjs` is the GM's window and library (setting `challenges`), `challenge-ready.mjs` the ready-made scenes,
+`challenge-run.mjs` the scene everybody plays in (setting `challengeRun`, written only by the GM's client). The table talks: players write
+nothing and are never shown a list of skills, only the picture, the score and the story. The GM clicks the hero who is talking, picks what may be rolled for it, how hard it is
+and a bonus with its reason (a skill that hero has used before is marked), and then a button to roll appears for that player; the roll finds its ask by its call.
+The GM changes the picture at any time (`run.pic`), and a scene may bring its own. In secret only the GM has the panel, and counts rolls made in the chat with "Count a Roll". Tested by `tools/tests/chl.mjs`.
 
 ## 13. Skill uses (`skilluse.mjs`)
 

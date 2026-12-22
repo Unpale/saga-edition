@@ -42,10 +42,8 @@ eq("only against certain classes", [vsFoe(["class:jedi knight"]), vsFoe(["class:
 eq("the classes a creature has", M.classKeys({ items: [{ type: "class", name: "Jedi Knight", system: { levels: 2 } }, { type: "talent", name: "Jedi", system: {} }] }), ["class:jedi knight"]);
 eq("what an action costs", [M.actionFor(rem([{ target: "action.aim", action: "move" }]), "aim", "swift", 2).kind, M.actionFor([], "aim", "swift", 2).times], ["move", 2]);
 eq("a stand-in for one use is kept apart", M.collectModifiers([{ name: "X", system: { modifiers: [{ target: "skill.stealth", useSkill: "deception", skillUse: "stealth-pick-pocket" }] } }]).substitutions[0].use, "stealth-pick-pocket");
-{ const { challengeDc, standingOf, giftsFor } = await import(pathToFileURL(path.join(sys, "module/challenge.mjs"))), act = (actor, skill, ok, more = {}) => ({ actor, skill, ok, ...more });
+{ const { challengeDc, giftsFor } = await import(pathToFileURL(path.join(sys, "module/challenge.mjs"))), act = (actor, skill, ok, more = {}) => ({ actor, skill, ok, ...more });
   eq("a challenge's DCs", [challengeDc(1, "easy"), challengeDc(7, "hard"), challengeDc(20, "heroic")], [13, 30, 46]);
-  eq("how it stands", [standingOf(5, [1, 1, 0, 1].map(x => ({ ok: !!x }))).over, standingOf(5, [0, 0, 0, 1].map(x => ({ ok: !!x }))), standingOf(2, [1, 1].map(x => ({ ok: !!x }))).over], ["", { won: 0, lost: 3, over: "lost" }, "won"]);
-  eq("failures that count as two, and one taken back", [standingOf(5, [{ ok: false, twice: true }, { ok: true, mend: true }, { ok: true }]), standingOf(5, [{ ok: false, twice: true }, { ok: false, twice: true }]).lost], [{ won: 1, lost: 1, over: "" }, 3]);
   eq("what earlier acts give", [giftsFor([act("a", "jump", true, { lead: true })], "a", "climb").bonus, giftsFor([act("a", "jump", true, { lead: true })], "a", "jump").bonus, giftsFor([act("a", "jump", false, { learn: true })], "b", "climb").bonus, giftsFor([act("a", "jump", false, { luck: true })], "b", "jump").twice, giftsFor([act("a", "jump", false, { luck: true }), act("b", "jump", true)], "b", "jump").twice], [2, 0, 2, true, false]); }
 { const { goodsLeft, heroicAt } = await import(pathToFileURL(path.join(sys, "module/features.mjs"))), { parseGoods, goodsText } = await import(pathToFileURL(path.join(sys, "module/prestige.mjs")));
   const rows = [..."aaaaaaabbab"].map(x => ({ classId: x }));

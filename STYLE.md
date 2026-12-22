@@ -69,6 +69,10 @@ command is typed, suggestions open above the field: the command, its argument in
 Looking through a camera (`#saga-camera`), the map is the screen: corner brackets, and one bar at the bottom with the name and the arrows;
 a dead one is a dark screen with "No signal". The Station panel (`#saga-stationpanel`) is a floating panel like the clock.
 
+**Scene** (`.saga-scene`). What everybody looks at while a skill challenge is played: the picture across the top (almost half the window for players, a strip for
+the GM), what the heroes want in the display face at its foot, the score, the portraits, and the story beside them. Players press nothing until the GM calls for a roll.
+People play over voice: a player's screen never asks them to type what they have just said.
+
 **Chip** (`.saga-chip`). Every choice is a chip: a tick, one of a few, an amount. A square box 26px high with two
 corner brackets (top left, bottom right), panel face, faint line border, 12px text, optional dim `small` for a
 figure (`−5`, `2 swift`). This is the **bracket chip**; attack, damage and Use buttons on a sheet share its shape.

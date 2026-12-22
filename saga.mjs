@@ -56,7 +56,7 @@ import { registerDeeds } from "./module/deeds.mjs";
 import { registerFeatures } from "./module/features.mjs";
 import { registerTemplates } from "./module/templates.mjs";
 import { registerRiding } from "./module/riding.mjs";
-import { registerChallenges } from "./module/challenge.mjs";
+import { registerChallenges } from "./module/challenge-builder.mjs";
 import { registerEncounters } from "./module/encounter.mjs";
 import { registerDice } from "./module/dice.mjs";
 import { registerToolbar } from "./module/toolbar.mjs";
