@@ -3820,7 +3820,9 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-builder .skills li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 3px 0; }
 .saga-builder .skills select { width: 150px; flex: 0 1 auto; }
 .saga-builder .skills input:not(.n) { flex: 1 1 100px; }
-.saga-builder .fxset li { margin: 0; padding: 6px 0; border-top: 1px solid var(--saga-line); display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 12px; }
+.saga-builder .fxset li { margin: 0; padding: 9px 0; border-top: 1px solid var(--saga-line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.4; }
+.saga-builder .fxset li > b { font: 12px var(--saga-display); color: var(--saga-text); }
+.saga-builder .fxset p { margin: 0; }
 .saga-builder .each li { grid-template-columns: minmax(0, 1fr) auto 40px; }
 .saga-builder .each .best { color: var(--saga-dim); }
 .saga-builder .toll .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -3904,3 +3906,9 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .sc-given { margin: 0; font-size: 12px; }
 .sc-given b { color: var(--saga-cyan); }
 .application.saga.saga-scene:not(.sheet) .window-content .line > :is(button, small) { margin: 0; flex: none; }
+.saga-scene .step { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.saga-scene footer { display: flex; flex-direction: column; gap: 10px; border-top: 0; }
+.application.saga.saga-scene:not(.sheet) .window-content .who { gap: 10px; }
+.application.saga.saga-scene:not(.sheet) .window-content .who > :is(span, button) { margin-bottom: 18px; overflow: visible; }
+.saga-scene .who .name { position: absolute; top: calc(100% + 3px); left: 50%; width: 58px; transform: translateX(-50%); text-align: center; font: 11px/1.2 var(--saga-body); color: var(--saga-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saga-scene .who .picked .name { color: var(--saga-amber); }

@@ -6230,13 +6230,13 @@
       "getOff": "Dismount {name}"
     },
     "Challenge": {
-      "builder": "Challenge Builder",
-      "now": "The Scene",
-      "title": "Skill challenge",
-      "name": "Name of the challenge",
+      "builder": "Skill Challenges",
+      "now": "Current Skill Challenge",
+      "title": "Skill Challenge",
+      "name": "Name of the skill challenge",
       "unnamed": "Untitled",
       "new": "New",
-      "ready": "Ready-Made Scenes",
+      "ready": "Ready-Made Skill Challenges",
       "copy": "Make a copy",
       "copyOf": "{name} (copy)",
       "remove": "Remove",
@@ -6250,7 +6250,7 @@
       "scenes": "The Scene",
       "scene": "Scene {n}",
       "opening": "Opening",
-      "addScene": "Add a turn of events",
+      "addScene": "Add a change of objectives",
       "takesOver": "Takes over after",
       "orAfter": "successes, or",
       "failuresWord": "failures",
@@ -6275,17 +6275,17 @@
       "noFight": "No fight",
       "worth": "Worth {xp} XP, {each} each, won or lost.",
       "fightXp": "No XP of its own if it is lost: that comes from the fight.",
-      "playersSee": "At the Table",
-      "openGame": "Played in the open",
-      "secret": "In secret",
-      "start": "Begin the scene",
+      "playersSee": "What the Players See",
+      "openGame": "The skill challenge",
+      "secret": "Nothing, it is secret",
+      "start": "Start the skill challenge",
       "ownDc": "A DC of my own",
       "versus": "Against {what}",
       "versusSkill": "Against their check",
       "pickFoe": "Choose the opponent",
       "bonusOf": "With a bonus of",
-      "until": "Over when all is harder than",
-      "priceLine": "What each failure leaves behind",
+      "until": "Lost once even an easy check has become",
+      "priceLine": "What a failure leaves behind",
       "gainLine": "What they get",
       "whoFailed": "Whoever failed",
       "everyone": "Everyone",
@@ -6346,9 +6346,9 @@
         "own": "used up",
         "party": "used up by the party"
       },
-      "learn": "Only to learn something",
-      "auto": "It simply works",
-      "loose": "Count a Roll",
+      "learn": "Does not count, they only want to find something out",
+      "auto": "Success without a roll",
+      "loose": "Rolled Without Being Asked",
       "foeDue": "Everyone has acted. {name} makes a move.",
       "foeRoll": "Roll for them",
       "foeWins": "The opposition gets the better of it: a failure for the heroes.",
@@ -6358,14 +6358,14 @@
       "takes": "{name}: {cost}",
       "noted": "Done",
       "spare": "Let it go",
-      "endRound": "End the round",
+      "endRound": "Start the next round",
       "shows": {
-        "count": "The score",
+        "count": "Successes and failures",
         "fx": "The twists",
-        "dc": "DCs"
+        "dc": "The DC before a roll"
       },
-      "stop": "Break it off",
-      "close": "Close the scene",
+      "stop": "Stop the skill challenge",
+      "close": "Close the skill challenge",
       "breakOff": "Break off here? Nothing is won or lost.",
       "sofar": "The Story So Far",
       "helped": "helps {name}",
@@ -6403,71 +6403,86 @@
       "aided": "Help from the others",
       "fx": {
         "antagonist": {
-          "name": "Opposition",
-          "tip": "A failed check costs nothing. After everyone has acted the other side rolls, and their success is your failure."
+          "name": "Antagonist",
+          "tip": "Somebody is working against the heroes. Their failed checks do not count as failures. Instead, once everyone has acted, the antagonist makes a check, and each success of theirs is a failure for the party.",
+          "use": "Good for a rival, a pursuer, or a lawyer on the other side of the table."
         },
         "opposed": {
-          "name": "Opposed",
-          "tip": "The other side's defences or skill decide how hard it is."
+          "name": "Opposed DC",
+          "tip": "The difficulty comes from an opponent: their Will, Fortitude or Reflex, or a skill check they make each time.",
+          "use": "Good for talking somebody round, or slipping past one watchful guard. Choose the opponent here, then set above which skill is rolled against what."
         },
         "closeCall": {
           "name": "Close Call",
-          "tip": "Missing by less than 5 does not count as a failure."
+          "tip": "Only a check missed by 5 or more counts as a failure. Missing by less brings nothing, good or bad.",
+          "use": "Good for making a hard scene kinder without lowering its DCs."
         },
         "catastrophe": {
-          "name": "Catastrophe",
-          "tip": "Failing by 10 or more counts as two failures."
+          "name": "Catastrophic Failure",
+          "tip": "A check missed by 10 or more counts as two failures instead of one.",
+          "use": "Good when a blunder is dangerous: bombs, minefields, a palace full of guards."
         },
         "extreme": {
-          "name": "Brilliance",
-          "tip": "Succeeding by 10 or more counts as two successes."
+          "name": "Extreme Success",
+          "tip": "Beating the DC by 10 or more counts as two successes instead of one.",
+          "use": "Good for letting the specialists shine, and for scenes that should move fast."
         },
         "recovery": {
           "name": "Recovery",
-          "tip": "Succeed by 5 or more and you may take back a failure instead."
+          "tip": "Whoever beats the DC by 5 or more may remove one of the party's failures instead of adding a success.",
+          "use": "Good for long challenges, where one bad round should not decide everything."
         },
         "second": {
           "name": "Second Effort",
-          "tip": "A failure may be turned into a success, if you pay for it."
+          "tip": "A hero who fails may turn it into a success by paying a price.",
+          "use": "Good for wearing the party down before a fight while they still get through. You choose the price."
         },
         "degenerating": {
-          "name": "Going Downhill",
-          "tip": "Every failure makes everything harder, every success easier."
+          "name": "Degenerating Challenge",
+          "tip": "Three failures do not end it. Each failure makes every check one step harder, and each success makes them one step easier again. It is lost once things have become too hard.",
+          "use": "Good for a burning ship, a sinking wreck, or a crowd turning into a mob. You choose how hard is too hard."
         },
         "degreesFail": {
-          "name": "Lasting Marks",
-          "tip": "Every failure has a price, even if you win."
+          "name": "Degrees of Failure",
+          "tip": "Every failure leaves a mark that stays, even if the party wins in the end.",
+          "use": "Good for making a win cost something: damage, a second wind, a Force Point, a step down the condition track, or whatever you write here."
         },
         "degreesWin": {
-          "name": "Small Victories",
-          "tip": "Successes along the way bring something, even if you lose."
+          "name": "Degrees of Success",
+          "tip": "Every few successes earn the party something they keep, even if they lose in the end.",
+          "use": "Good for investigations and negotiations, where half an answer is still worth having."
         },
         "restricted": {
-          "name": "Off Limits",
-          "tip": "Some skills are ruled out, or can be used only so often."
+          "name": "Restricted Skills",
+          "tip": "Not every skill can be used freely: some may be ruled out, some work only so many times, and some are closed to everyone once they have brought a failure.",
+          "use": "Good for stopping the same skill being rolled over and over."
         },
         "individual": {
-          "name": "Everyone Counts",
-          "tip": "Each hero must have successes of their own before it is won."
+          "name": "Individual Effort",
+          "tip": "The party's total is not enough. Every hero also needs successes of their own: one in a short challenge, two in a long one, three in an epic one.",
+          "use": "Good when everybody has to make it across, not only the best climber."
         },
         "initiative": {
-          "name": "In Order",
-          "tip": "Everyone acts in order of initiative."
+          "name": "Initiative",
+          "tip": "The heroes act in order of initiative instead of whenever they like.",
+          "use": "Good for challenges in the middle of a fight."
         },
         "containment": {
-          "name": "Keep It Contained",
-          "tip": "A failed check costs nothing, but a round without a single success is a failure."
+          "name": "Containment",
+          "tip": "Failed checks do not count as failures. But if a whole round goes by without a single success, that round is one failure.",
+          "use": "Good for holding something back: a fire, a siege, a creature behind a door."
         },
         "timed": {
-          "name": "Against the Clock",
-          "tip": "A failed check costs nothing, but time runs out."
+          "name": "Timed Challenge",
+          "tip": "Failed checks do not count as failures. The heroes must reach the successes they need before the rounds run out, or they lose.",
+          "use": "Good for countdowns: a bomb, a launch, reinforcements on the way."
         }
       },
       "pictures": "Pictures",
       "addPic": "Add a picture",
       "opensWith": "Open this scene with it",
       "showPic": "Show picture {n}",
-      "pickHero": "Click the hero who is talking.",
+      "pickHero": "Click the portrait of whoever is telling you what they do.",
       "sitOut": "Sits this one out",
       "inFavour": "In your favour",
       "against": "Against you",
@@ -6477,9 +6492,28 @@
       "leansOn": "{name} has already used {what} in this challenge.",
       "because": "Because…",
       "helps": "Helping",
-      "note": "A line for the story, if you like",
+      "note": "What they did, for the story (optional)",
       "letRoll": "Let them roll",
-      "noStory": "Nothing has happened yet."
+      "noStory": "Nothing has happened yet.",
+      "addSceneTip": "Changing Objectives: after so many successes or failures the situation turns. The next scene has its own goal, text, picture, skills and twists; the score carries on.",
+      "andThere": "Also show",
+      "moveOn": "Move Things Along",
+      "endRoundTip": "Everyone may act again, even if somebody has not had their turn.",
+      "stopTip": "Ends it here for everyone, neither won nor lost.",
+      "whoTalks": "Who Is Acting?",
+      "askRoll": "They may roll",
+      "askHow": "How hard is it?",
+      "askBonus": "Bonus or penalty",
+      "askHelp": "Helping somebody?",
+      "autoTip": "What they did simply works. It counts as a success.",
+      "learnTip": "The roll brings no success and no failure, and they may still act this round.",
+      "sitOutTip": "The others will not wait for them, and they take no part in the price or the experience.",
+      "sitIn": "Bring them back in",
+      "looseSay": "To count one of these, pick how hard it was.",
+      "takeOne": "Take one away",
+      "addOne": "Add one",
+      "onScreen": "On everyone's screen:",
+      "noPics": "No picture yet."
     },
     "Trigger": {
       "struck": "{name}: {target} takes {n}",
