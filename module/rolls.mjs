@@ -2174,7 +2174,7 @@ function onRenderChatMessage(message, html) {
     // (A vehicle weapon's shot says more of itself: who fired, from what craft, and what its hit does besides.)
     const shot = flags.vehicleShot;
     if ( shot?.negated ) return ui.notifications.info("SAGA.Vehicle.fire.negated", { localize: true });
-    await applyDamageTo(actor, amount, { afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, ...o, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item } : null,
+    await applyDamageTo(actor, amount, { afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, ...o, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
       ...(shot ? { attackers: [shot.vehicle], extraStep: shot.extraStep ?? 0, ignoreShield: !!shot.ignoresShield, drainsShield: shot.drains ?? 0 } : {}) });
     if ( shot ) Hooks.callAll("saga.shotLanded", message, actor);
     if ( ((actor.system.hp?.value ?? 0) + (actor.system.hp?.temp ?? 0)) < was ) { const { ridersAfterDamage } = await import("./hazards.mjs"); await ridersAfterDamage(flags.roll, actor); }

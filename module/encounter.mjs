@@ -312,7 +312,8 @@ export function tallyOf(messages, combat, uuid, attacks) {
     if ( !r || !String(r.round ?? "").startsWith(`${combat.id}.`) || (r.actor !== uuid) ) continue;
     const usual = base(r.item);
     if ( (r.total !== null) && r.natural ) { const bonus = r.total - r.natural; t.attacks++; t.bonus += bonus; if ( usual ) t.edge += bonus - usual.bonus; }
-    if ( f.damage?.total && usual ) { t.hits++; t.damage += f.damage.total; t.expected += F.meanOf(usual) * (r.damageRoll?.crit ? 2 : 1); }
+    // A hit counts for the hit points it took, not for what was rolled past them.
+    if ( usual ) for ( const n of messages ) { const g = n.flags?.[ID]; if ( !g?.undo || g.undone || (g.dealt?.opts?.source?.card !== m.id) || g.wasted ) continue; t.hits++; t.damage += g.lost ?? 0; t.expected += F.meanOf(usual) * (r.damageRoll?.crit ? 2 : 1); }
   }
   return t;
 }
@@ -334,7 +335,7 @@ async function fightOver(combat) {
   // Counted from the notes of damage, or from the hit points themselves where that is more (the chat was cleared, or a number typed).
   let said = "";
   const notes = since.filter(m => m.flags?.[ID]?.undo && !m.flags[ID].undone), began = a => start.hp[a.uuid.replaceAll(".", "_")] ?? [a.system.hp.max, 0, 0];
-  const lostBy = a => Math.max(began(a)[0] - Math.max(0, a.system.hp.value), notes.filter(m => m.flags[ID].undo.actor === a.uuid).reduce((s, m) => s + (m.flags[ID].lost ?? 0), 0));
+  const lostBy = a => { const own = notes.filter(m => m.flags[ID].undo.actor === a.uuid).map(m => m.flags[ID]), sum = k => own.reduce((s, f) => s + (f[k] ?? 0), 0); return Math.max(began(a)[0] - Math.max(0, a.system.hp.value) - sum("wasted"), sum("lost")); };
   const lost = ours.reduce((s, a) => s + lostBy(a), 0), dealt = foes.reduce((s, c) => s + lostBy(c.actor), 0), rounds = Math.max(...notes.map(m => m.flags[ID].round ?? 0)) || combat.round;
   if ( whole && (foes.filter(beaten).length * 2 >= foes.length) ) {
     const mine = ours.map(a => { const [hp, condition, winds] = began(a), x = fighterOf(a, { hero: true }); return { ...x, hp, condition, wind: x.wind ? { ...x.wind, left: Math.max(0, x.wind.left - winds) } : null }; });

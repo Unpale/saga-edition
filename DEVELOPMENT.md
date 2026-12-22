@@ -1405,7 +1405,8 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 - **It learns from play.** When a fight is deleted from the tracker (`fightOver`), the damage is counted where it lands, on the
   enemies' hit points, divided by the rounds. Who dealt it does not matter, so builds, talents, powers and teamwork are all in it.
   `punchFor` finds how much better than its sheets the party must be to do that much (not a plain ratio: who hits harder also stays
-  standing); `wear` is how hard the enemies hit at this table. Older fights fade. On foot and aboard ship are learned apart.
+  standing); `wear` is how hard the enemies hit at this table. Damage past the hit points left,
+  or to somebody already out, counts for nothing (`lostTo` in `damage.mjs`). Older fights fade. On foot and aboard ship are learned apart.
   Only a fight with the whole party in it, and at least half the enemies beaten, counts.
 - A **Battle Report** goes to the GM with a button to award the XP (setting `encounterXp`).
 - A fight made by script must be `activate()`d, or `game.combat` is empty at times and the rounds are not noted.
