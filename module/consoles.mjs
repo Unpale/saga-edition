@@ -17,6 +17,7 @@
  * Shot, a console is dead until somebody mends it. A door panel shot leaves its doors stuck as they are (and the other panels of those doors
  * dead); an ion hit opens them first. A stuck door carries flags.saga-edition.stuck, and no player can move it.
  */
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { VOICES } from "./data/voices.mjs";
@@ -747,9 +748,5 @@ export function registerConsoles() {
     ui.notifications.info(K("doorStuck"));
     if ( !game.user.isGM ) return false;
   });
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls.tokens?.tools;
-    if ( !tools || !game.user.isGM ) return;
-    tools.sagaConsoles = { name: "sagaConsoles", title: "SAGA.Console.station", icon: "fa-solid fa-server", order: Object.keys(tools).length, button: true, visible: true, onChange: () => import("./station.mjs").then(m => m.openStation()) };
-  });
+  addTool("sagaConsoles", { title: "SAGA.Console.station", icon: "fa-solid fa-server", gm: true, open: () => import("./station.mjs").then(m => m.openStation()) });
 }

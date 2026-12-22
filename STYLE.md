@@ -21,6 +21,11 @@ A heading is a real title, one a designer would put there: short, a noun with so
 Never a clause that explains itself ("What it costs them"). Labels are what a player would say aloud ("Health lost", "Biggest threat"). A line of text is one
 natural sentence that tells the reader what it means for them. Buttons say what happens ("Award 400 XP each").
 
+## Toolbar
+
+A button that opens a window goes in the system's own menu in the left toolbar ("GM Tools", "Party Tools" for players) with `addTool` from
+`module/toolbar.mjs`. Never among the token controls: those are for what is done to tokens on the map.
+
 ## Colours and type (CSS variables)
 
 | Variable | Value | Use |

@@ -4,6 +4,7 @@
  * winds, everything limited per day, and the daily Force Points of the optional rule). One card says what happened.
  * Players have no button that moves time: several players resting one after the other would each push the clock on.
  */
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 
 const ID = "saga-edition";
@@ -89,10 +90,7 @@ export async function passTime(how, actors, clears = new Set()) {
   return foundry.documents.ChatMessage.implementation.create({ content: `<div class="saga-effect-card"><p><strong>${escape(head)}</strong></p>${lines.length ? `<ul>${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>` : ""}</div>` });
 }
 
-/** The button: among the token tools, for the GM only. */
+/** The button: in the GM Tools menu. */
 export function registerTime() {
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls?.tokens?.tools;
-    if ( tools && !Array.isArray(tools) ) tools.sagaTime = { name: "sagaTime", title: "SAGA.Time.title", icon: "fa-solid fa-clock", order: Object.keys(tools).length, button: true, visible: game.user.isGM, onChange: () => openTime() };
-  });
+  addTool("sagaTime", { title: "SAGA.Time.title", icon: "fa-solid fa-clock", gm: true, open: () => openTime() });
 }

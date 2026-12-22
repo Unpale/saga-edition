@@ -13,6 +13,7 @@
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
 
+import { addTool } from "./toolbar.mjs";
 import { concealmentForTokens } from "./concealment.mjs";
 import { classKeys, rollModifiers } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
@@ -800,10 +801,5 @@ export function registerSkillUses() {
     // An answer to a use set against this check settles that use against whoever answered.
     if ( asked?.flags?.[ID]?.call?.opposes ) import("./useresults.mjs").then(m => m.answerOpposed(asked.flags[ID].call, message.flags[ID].roll));
   });
-  // The GM's button, with the token tools.
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls.tokens?.tools;
-    if ( !tools || !game.user.isGM ) return;
-    tools.sagaCallCheck = { name: "sagaCallCheck", title: "SAGA.SkillUse.call.title", icon: "fa-solid fa-bullhorn", order: Object.keys(tools).length, button: true, visible: true, onChange: () => openUsePanel(null) };
-  });
+  addTool("sagaCallCheck", { title: "SAGA.SkillUse.call.title", icon: "fa-solid fa-bullhorn", gm: true, open: () => openUsePanel(null) });
 }

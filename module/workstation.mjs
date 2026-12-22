@@ -16,6 +16,7 @@
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
 
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
 import { downtimeOn, stateNow } from "./downtime.mjs";
@@ -911,10 +912,7 @@ export function registerWorkstation() {
     const items = [...game.items, ...game.actors.contents.flatMap(a => [...a.items])].filter(i => i.system?.madeBy === actor.uuid);
     for ( const i of items ) if ( i.system.madeByName !== actor.name ) await i.update({ "system.madeByName": actor.name });
   });
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls?.tokens?.tools;
-    if ( tools && !Array.isArray(tools) ) tools.sagaWorkstation = { name: "sagaWorkstation", title: "SAGA.Station.title", icon: "fa-solid fa-screwdriver-wrench", order: Object.keys(tools).length, button: true, visible: true, onChange: () => openWorkstation() };
-  });
+  addTool("sagaWorkstation", { title: "SAGA.Station.title", icon: "fa-solid fa-screwdriver-wrench", open: () => openWorkstation() });
   onRelay("stationActor", async data => (await foundry.documents.Actor.implementation.create(data))?.id ?? false);
   Hooks.once("ready", async () => {
     // There is one, made by the GM the first time, and everyone owns it.

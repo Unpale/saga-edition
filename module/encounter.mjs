@@ -8,6 +8,7 @@
  *     Actor flag "record": { fights, turns, attacks, bonus, edge, hits, damage, expected }, older fights fading: a hero's own averages, to be read
  *     Combat flag "start": { at, hp: { uuid (its dots as _): [hp, condition, winds] } }, of everyone in it
  */
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import * as F from "./forecast.mjs";
 import { weaponNumbers } from "./rolls.mjs";
@@ -357,11 +358,7 @@ export function registerEncounters() {
   game.settings.register(ID, "encounters", { scope: "world", config: false, type: Object, default: blank() });
   game.settings.register(ID, "encounterLog", { scope: "world", config: false, type: Object, default: {} });
   game.settings.register(ID, "encounterXp", { name: "SAGA.Encounter.setting.name", hint: "SAGA.Encounter.setting.hint", scope: "world", config: true, type: Boolean, default: true });
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls.tokens?.tools;
-    if ( !tools || !game.user.isGM ) return;
-    tools.sagaEncounter = { name: "sagaEncounter", title: "SAGA.Encounter.title", icon: "fa-solid fa-crosshairs", order: Object.keys(tools).length, button: true, visible: true, onChange: () => openEncounters() };
-  });
+  addTool("sagaEncounter", { title: "SAGA.Encounter.title", icon: "fa-solid fa-crosshairs", gm: true, open: () => openEncounters() });
   Hooks.on("combatStart", combat => { if ( game.user.isGM ) combat.setFlag(ID, "start", { at: Date.now(), hp: Object.fromEntries([...new Set([...heroesOf(combat), ...combat.combatants.map(c => c.actor).filter(a => a?.system?.hp)])].map(a => [a.uuid.replaceAll(".", "_"), [a.system.hp.value, a.system.condition ?? 0, a.system.secondWind?.used ?? 0]])) }); });
   Hooks.on("deleteCombat", combat => fightOver(combat).catch(err => console.error(err)));
   Hooks.on("renderChatMessageHTML", (message, html) => {

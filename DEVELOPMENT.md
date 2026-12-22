@@ -444,7 +444,7 @@ A creature with the rule `openMind` is judged with `immunitiesAgainst(them, by)`
 
 The third round added three files. `deeds.mjs`: what an effect does that is more than a number, each a field of the effect and done by `doDeed` once paid for: `blastDamage` and its kin (a blast from the body),
 `hurtsNear`, `redirects` (an attack goes to an ally, an enemy or the mount), `grazes`, `duel`, `startsFight`, `takesWeapon`, `turnsInto`, `setsHazard`, `tramples`, `extendsPower`, `banksAim`, `lowerTier`; add a new one to `DEEDS`.
-`riding.mjs`: who rides what (flag `mount`), the rider carried along, and the way a mount was ridden this turn (`riddenPath`). `challenge.mjs`: skill challenges, started from the token controls; a card keeps the count, the GM's client does the
+`riding.mjs`: who rides what (flag `mount`), the rider carried along, and the way a mount was ridden this turn (`riddenPath`). `challenge.mjs`: skill challenges, started from the GM Tools menu; a card keeps the count, the GM's client does the
 counting, and the rules `challenge*` are what feats and talents do in one. Other effect fields: `sizeStep` (its token too), `eachRound` (given afresh each round, for one attack), `flanksFrom`, `needsEffect`, `triggerFailBy`, `triggerLower`, `damageKind`,
 `stepsFormula`, `maintainFor`, `strikeAttack`, `endsTogether`; triggers `landed` (a hit, before its damage) and `destroyed`; grants `mountAttack` and `thrownAttack`; `grantTo: "follower"`. Targets `blast.dice`, `hazard.attack`, `effect.steps`, `use.cone`, `area.squares`,
 `aid.barrage`, `force.reserve`, `weapon.clubEnd|throwRange`, `strike.dieStep`; kind `darkUser`. A Force power's bands may say `rounds` and `size`; `stays` leaves its square on the map as a region tied to the marker on its user, `conceals` makes
@@ -839,7 +839,7 @@ weapons), and so does a modifier tied to the group (`sameGroup`, read from CONFI
 entry is a name (proficient outright) or "name|group" (the weapon counts as that group's, for proficiency and for what is tied to
 the group); a self-built lightsaber (weapon field `selfBuilt`) gives its wielder +1 on attacks (`SAGA.coreRules`).
 
-Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button among the token tools (GM only).
+Time is moved on only by the GM, for the whole party at once: module/time.mjs, a clock button in the GM Tools menu.
 "Next morning" (to `SAGA.morningHour`) and "24 hours later" advance the world's clock, then give each chosen character (those
 a player owns, and their followers) a night's rest (`restFor`) and a new day (`newDayFor`), with one card for all. Players
 have no button that moves time or rests: several of them resting one after the other would each push the clock on. On a
@@ -1394,7 +1394,7 @@ the first two is built in their modules and wired by `projectsListen` and `bench
 
 ### The Encounter Planner (`encounter.mjs`, `forecast.mjs`)
 
-A GM window (crosshairs in the token tools). Party on the left with enemies and hazards, dragged in, searched for or taken from the
+A GM window (crosshairs in the GM Tools menu). Party on the left with enemies and hazards, dragged in, searched for or taken from the
 map; on the right a forecast, and the book's rating with its XP. Several encounters are kept by name.
 
 - **What the forecast is for.** Heroes have one life: a fight is meant to drain them, not to be a gamble. So it leads with the health a
@@ -1413,7 +1413,7 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 
 ### Dice Records (`dice.mjs`)
 
-A window for everybody (d20 in the token tools): each user's rolls by die, for an evening and for good. Each client counts its own dice
+A window for everybody (d20 in the GM Tools or Party Tools menu): each user's rolls by die, for an evening and for good. Each client counts its own dice
 into the user flag `dice`; blind rolls are not counted, and the GM's own numbers show only to the GM. An evening ends after six hours without a roll.
 
 ## 13. Skill uses (`skilluse.mjs`)

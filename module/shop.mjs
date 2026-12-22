@@ -10,6 +10,7 @@
  *
  * The windows are shop-window.mjs. The pure parts touch nothing of Foundry and can be tested on their own.
  */
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { SERVICES, PACKS } from "./shop-data.mjs";
 import { rollOptions, rollModifiers } from "./modifiers.mjs";
@@ -384,10 +385,7 @@ export function registerShop() {
   }));
   for ( const key of ["vendors", "vendorPacks"] ) game.settings.register(ID, key, { scope: "world", config: false, type: Object, default: { list: [] }, onChange: () => Hooks.callAll("saga.shopChanged") });
   game.settings.register(ID, "vendorsLocked", { scope: "world", config: false, type: Boolean, default: false, onChange: () => { Hooks.callAll("saga.shopChanged"); ui.controls?.render({ reset: true }); for ( const a of game.actors ) if ( a.sheet?.rendered ) a.sheet.render(); } });
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls?.tokens?.tools;
-    if ( tools && !Array.isArray(tools) ) tools.sagaShop = { name: "sagaShop", title: "SAGA.Shop.title", icon: "fa-solid fa-store", order: Object.keys(tools).length, button: true, visible: game.user.isGM || !locked(), onChange: async () => { const W = await import("./shop-window.mjs"); return game.user.isGM ? W.openWorkbench() : W.openMarket(); } };
-  });
+  addTool("sagaShop", { title: "SAGA.Shop.title", icon: "fa-solid fa-store", when: () => game.user.isGM || !locked(), open: async () => { const W = await import("./shop-window.mjs"); return game.user.isGM ? W.openWorkbench() : W.openMarket(); } });
   // The GM calls everyone to the shops, or to one of them.
   Hooks.once("ready", () => game.socket?.on(`system.${ID}`, async ({ shop } = {}) => { if ( shop && !game.user.isGM && !locked() ) (await import("./shop-window.mjs")).openMarket({ vendor: shop.vendor ?? "" }); }));
 }

@@ -4,6 +4,7 @@
  *     User flag "dice": { total: { "20": [how often each face came up] }, sessions: [{ at, last, dice }] }. Each client counts its own.
  *     An evening is over once nothing was rolled for six hours.
  */
+import { addTool } from "./toolbar.mjs";
 const ID = "saga-edition";
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const D = (key, data) => data ? game.i18n.format(`SAGA.Dice.${key}`, data) : game.i18n.localize(`SAGA.Dice.${key}`);
@@ -90,8 +91,5 @@ export function registerDice() {
     note(changes.rolls.slice(message.rolls?.length ?? 0).map(r => { try { return (typeof r === "string") ? foundry.dice.Roll.fromJSON(r) : r?.dice ? r : foundry.dice.Roll.fromData(r); } catch { return null; } }));
   });
   Hooks.on("updateUser", (user, changed) => { if ( app?.rendered && changed.flags?.[ID] ) app.render(); });
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls.tokens?.tools;
-    if ( tools ) tools.sagaDice = { name: "sagaDice", title: "SAGA.Dice.title", icon: "fa-solid fa-dice-d20", order: Object.keys(tools).length, button: true, visible: true, onChange: () => openDice() };
-  });
+  addTool("sagaDice", { title: "SAGA.Dice.title", icon: "fa-solid fa-dice-d20", open: () => openDice() });
 }

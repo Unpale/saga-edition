@@ -245,7 +245,7 @@ Put here at the owner's word, to be explained later: missiles; skill challenges.
   and a bill that is paid or applied. The drawing is one of five outlines by kind of item (pistol, long gun, blade, armor, device),
   not a picture of the item. The older list of upgrades on the Gear tab is still there beside it. A weapon's
   nickname shows on its attack and damage cards; the built name shows on the sheet only.
-- **Workstation.** One shared window (a button in the token tools, and on the Crafting tab) where everything is
+- **Workstation.** One shared window (a button in the GM Tools and Party Tools menu, and on the Crafting tab) where everything is
   built and modified: a project is an item bought, built or brought from a sheet, with the steps the workshop
   plans; a crafter and trained assistants roll; credits and salvage are paid into it; finished things go to a
   shared loot. Players own it, so it works with no GM connected, and credits owed to a character whose owner is

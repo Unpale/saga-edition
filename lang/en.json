@@ -7373,6 +7373,10 @@
       "clear": "Reset records",
       "clearAsk": "This erases every player's dice records from every session. It can't be undone.",
       "evening": "Past sessions"
+    },
+    "Toolbar": {
+      "gm": "GM Tools",
+      "party": "Party Tools"
     }
   }
 }

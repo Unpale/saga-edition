@@ -17,6 +17,7 @@
  *     The state is one world setting. Players change it through the GM's client (see relay.mjs).
  *     The GM may also open a period of days with a name: a hyperspace jump, a week in port.
  */
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -480,10 +481,6 @@ export function registerDowntime() {
     return null;
   }));
 
-  // A button for it among the token tools, for a GM with no sheet open.
-  Hooks.on("getSceneControlButtons", controls => {
-    if ( !downtimeOn() ) return;
-    const tools = controls?.tokens?.tools;
-    if ( tools && !Array.isArray(tools) ) tools.sagaDowntime = { name: "sagaDowntime", title: "SAGA.Downtime.title", icon: "fa-solid fa-calendar-days", order: Object.keys(tools).length, button: true, onChange: () => openDowntime() };
-  });
+  // A button for it in the system's menu, for a GM with no sheet open.
+  addTool("sagaDowntime", { title: "SAGA.Downtime.title", icon: "fa-solid fa-calendar-days", when: downtimeOn, open: () => openDowntime() });
 }

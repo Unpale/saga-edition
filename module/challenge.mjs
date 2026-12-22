@@ -15,6 +15,7 @@
  *
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
+import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -152,9 +153,5 @@ export function registerChallenges() {
   Hooks.on("renderChatMessageHTML", draw);
   Hooks.on("createChatMessage", count);
   Hooks.on("updateChatMessage", count);
-  Hooks.on("getSceneControlButtons", controls => {
-    const tools = controls.tokens?.tools;
-    if ( !tools || !game.user.isGM ) return;
-    tools.sagaChallenge = { name: "sagaChallenge", title: "SAGA.Challenge.start", icon: "fa-solid fa-list-check", order: Object.keys(tools).length, button: true, visible: true, onChange: () => startChallenge() };
-  });
+  addTool("sagaChallenge", { title: "SAGA.Challenge.start", icon: "fa-solid fa-list-check", gm: true, open: () => startChallenge() });
 }

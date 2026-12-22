@@ -59,6 +59,7 @@ import { registerRiding } from "./module/riding.mjs";
 import { registerChallenges } from "./module/challenge.mjs";
 import { registerEncounters } from "./module/encounter.mjs";
 import { registerDice } from "./module/dice.mjs";
+import { registerToolbar } from "./module/toolbar.mjs";
 import { registerSenses } from "./module/senses.mjs";
 import { registerProjects } from "./module/projects.mjs";
 import { registerWorkstation, WorkstationData } from "./module/workstation.mjs";
@@ -176,6 +177,7 @@ Hooks.once("init", () => {
   registerChallenges();
   registerEncounters();
   registerDice();
+  registerToolbar();
   registerSenses();
   registerFireModes();
   // A status the game needs that Foundry does not bring: attacks tied to a flat-footed target look for it.
