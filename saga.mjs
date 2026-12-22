@@ -10,6 +10,7 @@ import { SagaItemSheet } from "./module/sheets/item-sheet.mjs";
 import { configureEffects } from "./module/effects.mjs";
 import { configureRolls } from "./module/rolls.mjs";
 import { configureCover } from "./module/walls.mjs";
+import { configureThings, registerThings } from "./module/objects.mjs";
 import { registerActionHelper } from "./module/actions.mjs";
 import { registerConcealment } from "./module/region-concealment.mjs";
 import { registerForcePoints } from "./module/forcepoints.mjs";
@@ -105,6 +106,8 @@ Hooks.once("init", () => {
   configureEffects();
   configureRolls();
   configureCover();
+  configureThings();
+  registerThings();
   registerActionHelper();
   registerConcealment();
   registerForcePoints();

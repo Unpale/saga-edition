@@ -1,3 +1,4 @@
+import { thingFigures } from "./things.mjs";
 import { applyTraits } from "../traits.mjs";
 import { sensesOf } from "../senses.mjs";
 import { nearOf, besideWall, wallWatched } from "../near.mjs";
@@ -722,5 +723,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       melee: this.bab + mod("str") + this.conditionPenalty + armor.checkPenalty + bonus("attack.melee"),
       ranged: this.bab + mod("dex") + this.conditionPenalty + armor.checkPenalty + bonus("attack.ranged")
     };
+    // No creature, but what stands for a wall that is targeted (module/objects.mjs): a thing's Reflex Defense.
+    if ( this.parent?.token?.flags?.["saga-edition"]?.thing ) thingFigures(this);
   }
 }

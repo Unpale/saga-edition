@@ -12,11 +12,11 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
   metal or blast door), a substance of so many centimetres (glass, wood, metal and the rest), or figures of the GM's own. Area damage
   (area attacks, explosives and mines placed on the map) hurts each square-long stretch it reaches, less its damage reduction (a
   lightsaber ignores it), with threshold steps; a stretch disabled or destroyed opens while the rest stands. Mended from the wall's
-  settings. A character can strike one 5-foot stretch within reach (a scene control shown only where there are breakable walls), with a
-  weapon or unarmed against Reflex 5, or break it by Strength against its Break DC. In a fight it is one blow; out of one, the character keeps at it
-  until it gives way or an hour has gone, and the clock moves on. A weapon that cannot get past the damage reduction says so (out of a
-  fight it cannot be chosen), and out of a fight the GM is told privately that it can be heard. Not done: shooting a wall from farther away,
-  Breaching Explosive, and a Force power's area.
+  settings. Any wall, door or window is targeted with
+  Foundry's own target tool or key, one 5-foot stretch at a time, and attacked like anything else (Reflex 5); a Strength check with one
+  targeted, within reach, tries to break it. One that cannot break answers as one too hard does, and its figures are the GM's alone. Out
+  of a fight a blow's note offers to keep at it, the clock moving on, and the GM is told it can be heard. Not done: Breaching Explosive,
+  a Force power's area, and undoing a blow (mend the wall instead).
 
 ## Lightsabers
 

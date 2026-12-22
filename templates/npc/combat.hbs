@@ -59,10 +59,10 @@
           {{#if riding.may}}<button type="button" class="roll" data-action="mountUp">{{#if riding.on}}{{localize "SAGA.Riding.getOff" name=riding.on}}{{else}}{{localize "SAGA.Riding.getOn"}}{{/if}}</button>{{/if}}
     </div></li>
   </ol>
-  {{#if abilities.length}}
+  {{#if creatureAbilities.length}}
   <div class="block-head sub"><h3>{{localize "SAGA.Trait.block"}}</h3></div>
   <ol class="item-list uses">
-    {{#each abilities}}
+    {{#each creatureAbilities}}
     <li class="item-row" data-item-id="{{id}}"><div class="item-line">
       <a class="item-name" data-action="editItem">{{name}}</a> {{{sagaAction action}}}{{#if note}}<span class="hint">{{note}}</span>{{/if}}
       {{#if used}}<button type="button" class="roll" data-action="resetAbility" data-tooltip="{{localize 'SAGA.Trait.spentTip'}}">{{localize "SAGA.Trait.spent"}}</button>{{else}}{{#if hazard}}<button type="button" class="roll" data-action="useOwnedHazard">{{label}}</button>{{/if}}{{#each effects}}<button type="button" class="roll" data-action="useEffect" data-index="{{index}}">{{label}}</button>{{/each}}{{/if}}

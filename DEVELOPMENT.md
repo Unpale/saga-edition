@@ -1042,10 +1042,13 @@ fitting or removing a part on a lightsaber whose madeBy is the crafter takes a m
 
 Breakable walls (module/walls.mjs): flags.saga-edition.wall = { kind (SAGA.wallKinds key, "substance" with substance and cm, or "custom" with
 hp, dr, threshold; empty: unbreakable), taken[] and steps[] (per square-long stretch), broken (what it blocked) }; `wallStats` reads it,
-`hitStretch` is the pure rule (DR, threshold step, disabled at 0 or 5 steps, destroyed at 0 by threshold damage). `strikeWall()` (scene control
-"sagaStrikeWall", only where a breakable wall stands) picks one stretch in reach (`stretchesInReach`), rolls its own attack against Reflex 5 or a
-Strength check against the Break DC, and has the GM's client apply it (relay "hitOneStretch"): the ordinary attack is not used. Out of a fight it repeats blows (up to 600 rounds) and
-sends the result (`set`), the seconds to advance the clock by, and a GM-only noise note. `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
+`hitStretch` is the pure rule (DR, threshold step, disabled at 0 or 5 steps, destroyed at 0 by threshold damage).
+
+Targeting things (module/objects.mjs): Foundry targets tokens alone, so clicking a wall with the target tool (or the target key over it) has the
+GM's client put a stand-in there: a hidden token with `flags.saga-edition.thing = { kind, id, i }`, unlinked, of the one world actor flagged
+`standIn`, on the attacker's side. Hidden, it is skipped by everything that counts creatures; targets are set by id, which works for players
+too. data/things.mjs gives it Reflex 5; `applyDamageTo` hands its damage to `hurtThing`. THINGS holds the kinds (at, ends, name, state, set):
+a control panel would be another entry. A stand-in goes with its wall, or after 20 minutes untargeted. `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
 and by a placed hazard; the GM's client cuts a wall at broken stretches into runs, the broken ones blocking nothing.
 
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask

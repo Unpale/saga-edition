@@ -406,7 +406,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.combatBlock = !!(context.combatUses.length || context.combatItems.length);
     // What its kind can do: special abilities, and the hazards it owns (a poison, a roar), each with how it comes into play.
     const A = (key, data) => data ? game.i18n.format(`SAGA.Trait.${key}`, data) : game.i18n.localize(`SAGA.Trait.${key}`);
-    context.abilities = [
+    context.creatureAbilities = [
       ...(actor.itemTypes.trait ?? []).map(item => ({ id: item.id, name: item.name, action: item.system.action ?? "", used: !!item.system.used,
         note: item.system.fastHealing ? A("healsNote", { healed: item.system.fastHealing }) : "",
         effects: (item.system.effects ?? []).map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) })),
@@ -519,7 +519,7 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.classPicks = classPicks(this.actor);
     context.suspendedNote = this.actor.system.suspended?.size ? game.i18n.format("SAGA.Class.suspended", { names: this.actor.itemTypes.class.filter(c => this.actor.system.suspended.has(c.id)).map(c => c.name).join(", ") }) : "";
     // On the creature sheet they stand with its other abilities.
-    if ( this.actor.type === "npc" ) context.abilities = [...(context.abilities ?? []), ...context.classUses.map(u => ({ id: u.id, name: u.label, action: this.actor.items.get(u.id)?.system.effects[u.index]?.action ?? "", note: this.actor.items.get(u.id)?.name ?? "", classUse: true, effects: [{ index: u.index, label: game.i18n.localize("SAGA.Trait.use") }] }))];
+    if ( this.actor.type === "npc" ) context.creatureAbilities = [...(context.creatureAbilities ?? []), ...context.classUses.map(u => ({ id: u.id, name: u.label, action: this.actor.items.get(u.id)?.system.effects[u.index]?.action ?? "", note: this.actor.items.get(u.id)?.name ?? "", classUse: true, effects: [{ index: u.index, label: game.i18n.localize("SAGA.Trait.use") }] }))];
     context.load = { ...load, label: G(`state.${load.state}`), warn: load.heavy,
       tip: [G("heavyAt", load), G("lift", load), G("strain", load), ...(load.heavy ? [G("heavyCost", { penalty: SAGA.carry.skillPenalty, skills: SAGA.carry.skills.map(key => game.i18n.localize(`SAGA.Skill.${key}`)).join(", ") })] : []),
         ...(load.overloaded ? [G("overloadedCost")] : []), ...(load.state === "tooMuch" ? [G("tooMuchCost")] : [])].join("<br>") };
@@ -1134,16 +1134,19 @@ export class SagaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return rollUse(this.actor, key, null, { prompt: promptCheck, fast: event.shiftKey });
   }
 
-  static #rollAbility(event, target) {
+  static async #rollAbility(event, target) {
     const key = target.dataset.ability;
     const system = this.actor.system;
-    return promptCheck(this.actor, {
+    const message = await promptCheck(this.actor, {
       mod: system.halfLevel + system.abilities[key].mod + system.conditionPenalty
         + (system.modifiers.totals[`ability.${key}`] ?? 0),
       flavor: game.i18n.format("SAGA.Roll.AbilityCheck", { ability: game.i18n.localize(SAGA.abilities[key]) }),
       targets: [`ability.${key}`],
       fast: event.shiftKey
     });
+    // Strength, with a wall or the like targeted: an attempt to break it.
+    if ( (key === "str") && message ) await (await import("../objects.mjs")).forceThing(this.actor, message);
+    return message;
   }
 
   static #rollAttack(event, target) {
