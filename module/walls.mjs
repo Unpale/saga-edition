@@ -13,6 +13,11 @@
  * stretch a step down its condition track. A stretch at 0 hit points, or 5 steps down, is disabled; at 0 by damage at least its
  * threshold, destroyed. Either way it opens: the wall is cut there, and that stretch stops blocking anything while the rest
  * stands. A broken stretch remembers what it blocked (wall.broken), and the GM can mend it from its settings.
+ *
+ * Striking one. A character may attack one square-long stretch of a breakable wall within their reach (a scene control, shown only
+ * where there are breakable walls): with a weapon they hold or unarmed, against Reflex Defense 5 (an unattended object of a
+ * square's size), as a standard action; or try to break it with a Strength check against its Break DC, less the condition penalty
+ * of the stretch. It is worked out here, by itself, and posted on one card: the ordinary attack is not involved.
  */
 
 import { SAGA } from "./config.mjs";
@@ -26,6 +31,15 @@ const BLOCKS = ["move", "sight", "light", "sound"];
 
 export function configureCover() {
   Hooks.on("renderWallConfig", onRenderWallConfig);
+  onRelay("hitOneStretch", data => hitOne(data));
+  // Striking a wall: a control of its own, only on a scene with a breakable wall.
+  Hooks.on("getSceneControlButtons", controls => {
+    const tools = controls?.tokens?.tools, scene = globalThis.canvas?.scene;
+    const any = !!scene?.walls.some(w => wallStats(w.flags?.[ID]?.wall) && !w.flags[ID].wall.broken);
+    if ( tools && !Array.isArray(tools) && any ) tools.sagaStrikeWall = { name: "sagaStrikeWall", title: "SAGA.Wall.strike", icon: "fa-solid fa-hammer", order: Object.keys(tools).length, button: true, visible: true, onChange: () => strikeWall() };
+  });
+  // (A wall made breakable, or no longer, shows or hides the control.)
+  for ( const hook of ["createWall", "updateWall", "deleteWall"] ) Hooks.on(hook, wall => { if ( wall.parent === globalThis.canvas?.scene ) ui.controls?.render?.({ reset: true }); });
   onRelay("damageWalls", data => damageWalls(data));
   onRelay("mendWall", async ({ scene, wall }) => mend(game.scenes.get(scene)?.walls.get(wall)));
 }
@@ -177,6 +191,94 @@ async function cut(wall, parts, taken, steps, down) {
   });
   await wall.parent.createEmbeddedDocuments("Wall", made);
   await wall.delete();
+}
+
+/* -------------------------------------------- */
+/*  Striking one stretch                        */
+/* -------------------------------------------- */
+
+/** An unattended object of a square's size: its Reflex Defense. */
+const STRETCH_REFLEX = 5;
+
+/** The stretches of breakable walls a token touches, given its reach: { wall, i, a, b } with the stretch's ends. */
+export function stretchesInReach(token, reach = 1) {
+  const scene = token.parent, g = scene.grid.size, me = { x: token._source?.x ?? token.x, y: token._source?.y ?? token.y, w: token.width * g, h: token.height * g };
+  const apart = r => { const gap = Math.max(me.x - (r.x + r.w), r.x - (me.x + me.w), me.y - (r.y + r.h), r.y - (me.y + me.h)); return (gap < 0) ? 0 : Math.round(gap / g) + 1; };
+  const out = [];
+  for ( const wall of scene.walls ) {
+    const w = wall.flags?.[ID]?.wall;
+    if ( !wallStats(w) || w.broken ) continue;
+    const [x1, y1, x2, y2] = wall.c, at = t => ({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t });
+    sections(wall, g).forEach((p, i) => { if ( Math.min(...besides(wall.c, p, g).map(apart)) <= Math.max(0, reach - 1) ) out.push({ wall, i, a: at(p.from), b: at(p.to) }); });
+  }
+  return out;
+}
+
+/** Which stretch: the one nearest the pointer, of those offered, drawn on the map. Null: called off. */
+function pickStretch(list) {
+  if ( list.length === 1 ) return Promise.resolve(list[0]);
+  const stage = canvas.stage, layer = canvas.interface ?? stage, g = new PIXI.Graphics();
+  layer.addChild(g);
+  ui.notifications.info(B("pick"));
+  const near = p => list.reduce((best, s) => { const mx = (s.a.x + s.b.x) / 2, my = (s.a.y + s.b.y) / 2, d = Math.hypot(mx - p.x, my - p.y); return (!best || (d < best.d)) ? { s, d } : best; }, null)?.s;
+  const draw = on => { g.clear(); for ( const s of list ) { g.lineStyle((s === on) ? 10 : 5, (s === on) ? 0xff5a36 : 0xffc857, (s === on) ? 1 : 0.6); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); } };
+  draw(null);
+  return new Promise(resolve => {
+    const finish = r => { stage.off("pointermove", move); stage.off("pointerdown", down); window.removeEventListener("keydown", key, true); g.destroy(); resolve(r); };
+    const move = e => draw(near(e.getLocalPosition(stage)));
+    const down = e => finish((e.button === 2) ? null : near(e.getLocalPosition(stage)));
+    const key = e => { if ( e.key === "Escape" ) { e.stopPropagation(); finish(null); } };
+    stage.on("pointermove", move); stage.on("pointerdown", down); window.addEventListener("keydown", key, true);
+  });
+}
+
+/** Strike a stretch of wall within reach of the token one controls: with a weapon, unarmed, or by Strength. */
+export async function strikeWall() {
+  const token = canvas.tokens?.controlled.find(t => t.actor?.isOwner) ?? null, actor = token?.actor;
+  if ( !actor ) return ui.notifications.warn(B("noToken"));
+  const { reachOf } = await import("./threat.mjs"), list = stretchesInReach(token.document, reachOf(actor));
+  if ( !list.length ) return ui.notifications.warn(B("noneInReach", { name: token.name }));
+  const s = await pickStretch(list);
+  if ( !s ) return;
+  const w = s.wall.flags[ID].wall, stats = wallStats(w), R = await import("./rolls.mjs");
+  const weapons = [...(actor.itemTypes.weapon ?? []).filter(x => x.system.natural || (x.system.carry === "held")), R.unarmedStrike(actor)].filter(Boolean);
+  const steps = (w.steps ?? [])[s.i] ?? 0, dc = stats.breakDc ? stats.breakDc + (SAGA.conditionTrack[Math.min(steps, SAGA.conditionTrack.length - 1)]?.penalty ?? 0) : 0;
+  const how = await foundry.applications.api.DialogV2.wait({ window: { title: B("strikeTitle", { name: wallName(w) }), icon: "fa-solid fa-hammer" }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
+    buttons: [...weapons.map((x, n) => ({ action: `w${n}`, label: x.name })), ...(dc ? [{ action: "str", label: B("byStrength", { dc }) }] : [])] });
+  if ( !how ) return;
+  const { takeAction } = await import("./turn.mjs");
+  if ( !(await takeAction(actor, "standard", { what: B("strikeTitle", { name: wallName(w) }) })) ) return;
+  const speaker = foundry.documents.ChatMessage.implementation.getSpeaker({ token: token.document });
+  if ( how === "str" ) {
+    const roll = await new foundry.dice.Roll("1d20 + @mod", { mod: actor.system.abilities?.str?.mod ?? 0 }).evaluate(), ok = roll.total >= dc;
+    await roll.toMessage({ speaker, flavor: esc(B(ok ? "brokeIt" : "heldFast", { name: wallName(w), dc })) });
+    if ( ok ) await relay("hitOneStretch", { scene: s.wall.parent.id, wall: s.wall.id, i: s.i, broken: true });
+    return;
+  }
+  const weapon = weapons[Number(how.slice(1))], n = R.weaponNumbers(actor, weapon, R.rollContext(actor));
+  const attack = await new foundry.dice.Roll("1d20 + @mod", { mod: n.attack }).evaluate(), natural = attack.dice[0].results[0].result;
+  const hit = (natural === 20) || ((natural !== 1) && (attack.total >= STRETCH_REFLEX));
+  const formula = [R.addDice(n.formula || "1d4", n.damageDice ?? 0), n.damage ? String(n.damage) : ""].filter(Boolean).join(" + ");
+  const damage = hit ? await new foundry.dice.Roll(formula).evaluate() : null;
+  const ignoreDR = !!n.ignoreDR || !!weapon.system?.lightsaber;
+  const r = hit ? hitStretch(stats, { taken: (w.taken ?? [])[s.i] ?? 0, steps }, damage.total, ignoreDR) : null;
+  const line = !hit ? B("missed", { name: wallName(w), total: attack.total, reflex: STRETCH_REFLEX }) : !r.dealt ? B("noDent", { name: wallName(w), damage: damage.total })
+    : B("struck", { name: wallName(w), dealt: r.dealt, left: Math.max(0, stats.hp - r.taken) });
+  await foundry.documents.ChatMessage.implementation.create({ speaker, rolls: [attack, ...(damage ? [damage] : [])],
+    content: `<div class="saga-effect-card"><p><strong>${esc(B("strikeTitle", { name: wallName(w) }))}</strong> ${esc(weapon.name)}</p><p>${esc(B("attackLine", { total: attack.total, reflex: STRETCH_REFLEX }))}${damage ? ` · ${esc(B("damageLine", { total: damage.total }))}` : ""}</p><p>${esc(line)}</p></div>` });
+  if ( hit && r.dealt ) await relay("hitOneStretch", { scene: s.wall.parent.id, wall: s.wall.id, i: s.i, amount: damage.total, ignoreDR });
+}
+
+/** One stretch takes a hit, or is broken outright (by Strength). Done by the GM's client. */
+async function hitOne({ scene: id, wall: wid, i, amount = 0, ignoreDR = false, broken = false }) {
+  const scene = game.scenes.get(id), wall = scene?.walls.get(wid), w = wall?.flags?.[ID]?.wall, stats = wallStats(w);
+  if ( !stats || w.broken ) return;
+  const parts = sections(wall, scene.grid.size), taken = parts.map((p, n) => (w.taken ?? [])[n] ?? 0), steps = parts.map((p, n) => (w.steps ?? [])[n] ?? 0), down = parts.map(() => false);
+  if ( broken ) down[i] = true;
+  else { const r = hitStretch(stats, { taken: taken[i], steps: steps[i] }, amount, ignoreDR); taken[i] = r.taken; steps[i] = r.steps; down[i] = r.down;
+    if ( r.down ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: B("title") }, content: `<div class="saga-effect-card"><p>${esc(B(r.destroyed ? "destroyed" : "disabled", { name: wallName(w), n: 1, dealt: r.dealt }))}</p></div>` }); }
+  if ( !down.some(Boolean) ) return wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps });
+  return cut(wall, parts, taken, steps, down);
 }
 
 /** A broken or worn stretch made whole again. */
