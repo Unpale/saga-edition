@@ -1373,7 +1373,7 @@
           "telekinetic"
         ],
         "form": "",
-        "target": "Everything in a 6-square cone and in line of sight",
+        "target": "All targets in a 6-square cone and in line of sight",
         "versus": "fortitude",
         "tiers": [],
         "damage": "4d6",
