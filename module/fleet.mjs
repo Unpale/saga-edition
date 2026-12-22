@@ -123,7 +123,7 @@ export function around(vehicle, within = Infinity) {
   const mine = craftToken(vehicle);
   if ( !mine?.parent ) return [];
   const here = spaceIn(mine);
-  return mine.parent.tokens.filter(t => (t !== mine) && t.actor && !t.hidden && sameFloor(mine, t))
+  return mine.parent.tokens.filter(t => (t !== mine) && t.actor && !t.hidden && !t.flags?.[ID]?.thing && sameFloor(mine, t))
     .map(t => ({ token: t, actor: t.actor, away: apart(here, spaceIn(t)), ally: t.disposition === mine.disposition })).filter(x => x.away <= within);
 }
 
@@ -327,7 +327,7 @@ export function whoIn(vehicle, item) {
   if ( !mine?.parent ) return [];
   const here = spaceIn(mine);
   return mine.parent.tokens.filter(t => {
-    if ( !t.actor || t.hidden || !sameFloor(mine, t) ) return false;
+    if ( !t.actor || t.hidden || t.flags?.[ID]?.thing || !sameFloor(mine, t) ) return false;
     const self = t === mine, ally = t.disposition === mine.disposition;
     if ( self && !aura.self ) return false;
     if ( (aura.who === "allies") ? !ally : (aura.who === "enemies") ? ally : false ) return false;

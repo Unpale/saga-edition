@@ -2,10 +2,6 @@
 
 Things decided on but not built yet.
 
-## Topics the owner will explain
-
-Put here at the owner's word, to be explained later: missiles.
-
 ## Rule sets to add
 
 - **Chases.** On foot or in speeders: obstacles, and the gap between the two sides kept in view.

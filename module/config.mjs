@@ -181,7 +181,7 @@ SAGA.sounds = {
   force: { power: {}, darkPower: {}, forcePoint: {}, destinyPoint: {} },
   harm: { hurt: { gap: 800 }, shield: { gap: 800 }, condition: { gap: 800 }, down: { gap: 800 }, killed: { gap: 800 }, healed: { gap: 800 }, secondWind: {} },
   explosives: { chargeSet: { gap: 800 }, tick: { gap: 800 }, explosion: { gap: 600 }, trap: { gap: 800 }, wallBroken: { gap: 800 } },
-  ships: { shipLaser: {}, shipTurbolaser: {}, shipBlaster: {}, shipIon: {}, shipMissile: {}, shipTractor: {}, shipShields: { gap: 800 }, shipHurt: { gap: 800 }, systemOut: { gap: 800 }, shipDestroyed: { gap: 800 }, hyperspace: {} },
+  ships: { shipLaser: {}, shipTurbolaser: {}, shipBlaster: {}, shipIon: {}, shipMissile: {}, missileLock: { gap: 800, preset: "systems/saga-edition/sounds/missile-lock.wav" }, shipTractor: {}, shipShields: { gap: 800 }, shipHurt: { gap: 800 }, systemOut: { gap: 800 }, shipDestroyed: { gap: 800 }, hyperspace: {} },
   stations: { alarm: { gap: 2000 }, granted: {}, denied: {}, computer: {}, spotted: { gm: true }, lockOpened: { preset: "sounds/lock.wav" }, activated: {}, wipe: {} },
   table: { natural20: {}, natural1: {}, timeUp: { preset: "sounds/drums.wav" }, won: {}, lost: {}, levelUp: { gap: 2000 }, credits: { gap: 2000 } }
 };
@@ -191,6 +191,8 @@ SAGA.soundSlots = {
   stun: ["stun"], autofire: ["autofire"], hit: ["hit"], reload: ["reload"], empty: ["empty"], ignite: ["ignite"], extinguish: ["extinguish"],
   hurt: ["hurt", "condition", "shipHurt"], down: ["killed", "down", "shipDestroyed"]
 };
+/** A missile or torpedo in flight, to be shot at. */
+SAGA.missile = { reflex: 30, hp: 10 };
 /** The families of weapons that sound alike, and the sounds each can have: [slot, its word]. Which one a weapon is in: soundFamily() in module/sounds.mjs, or what is chosen on its sheet. */
 {
   const gun = [["use", "fire"], ["stun", "stun"], ["autofire", "autofire"], ["hit", "hit"], ["reload", "reload"], ["empty", "empty"]], thrown = [["use", "thrown"], ["hit", "hit"]], swung = [["use", "swing"], ["hit", "hit"]];

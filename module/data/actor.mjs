@@ -724,6 +724,6 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       ranged: this.bab + mod("dex") + this.conditionPenalty + armor.checkPenalty + bonus("attack.ranged")
     };
     // No creature, but what stands for a wall that is targeted (module/objects.mjs): a thing's Reflex Defense.
-    if ( this.parent?.token?.flags?.["saga-edition"]?.thing ) thingFigures(this);
+    if ( this.parent?.token?.flags?.["saga-edition"]?.thing ) thingFigures(this, this.parent.token.flags["saga-edition"].thing.kind);
   }
 }

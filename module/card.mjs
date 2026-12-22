@@ -89,7 +89,7 @@ export function drawCard(message, html) {
   // A vehicle's weapon: its damage, or a tractor beam's hold, from the shot's card.
   const shot = flags.vehicleShot ?? null;
   const shotLabels = { hit: "rollDamage", crit: "rollCrit", half: "rollHalfOnly" };
-  const shotCell = (!d && shot && !shot.negated) ? `<div class="sc-cell sc-todo"><span class="sc-l">${C(shot.tractor ? "tractor" : "damage")}</span>${mine
+  const shotCell = (!d && shot && !shot.negated && (shot.tractor || (shot.kinds ?? ["hit"]).length)) ? `<div class="sc-cell sc-todo"><span class="sc-l">${C(shot.tractor ? "tractor" : "damage")}</span>${mine
     ? (shot.tractor ? `<button type="button" class="sc-roll" data-saga-vehicle-tractor="1">${C("grapple")}</button>`
       : (shot.kinds ?? ["hit"]).map(kind => `<button type="button" class="sc-roll" data-saga-vehicle-damage="${kind}">${C(shotLabels[kind])}</button>`).join(""))
     : `<small>${C("notRolled")}</small>`}</div>` : "";

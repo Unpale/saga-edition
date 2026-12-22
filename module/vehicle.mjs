@@ -188,7 +188,7 @@ export function occupantOf(vehicle, idOrRole) {
 }
 
 /** Everyone aboard: the actors in its stations. */
-const occupantsOf = vehicle => [...new Set(vehicle.system.stations.map(st => lookup(st.actor)).filter(a => a && !isVehicle(a)))];
+export const occupantsOf = vehicle => [...new Set(vehicle.system.stations.map(st => lookup(st.actor)).filter(a => a && !isVehicle(a)))];
 
 /** The vehicle a character is aboard, and the stations they hold in it. */
 export function aboard(actor) {
@@ -1065,12 +1065,6 @@ export function registerVehicle({ applyDamageTo }) {
     const now = combat.combatant?.actor;
     if ( !now ) return;
     for ( const vehicle of game.actors.filter(isVehicle) ) {
-      // A locked missile that missed comes round on its gunner's next turn (the vehicle's, when it has one turn for all).
-      const due = (vehicle.flags?.[ID]?.missiles ?? []).filter(m => (m.round < combat.round) && ((now === vehicle) || (lookup(m.gunner) === now) || (!m.gunner && (occupantOf(vehicle, "pilot") === now))));
-      for ( const m of due ) {
-        await Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(V("fire.reminder", { weapon: vehicle.items.get(m.weapon)?.name ?? "", vehicle: vehicle.name, penalty: R().lockedAgain }))}</p>
-          <div class="saga-card-buttons"><button type="button" data-saga-vehicle-missile="${m.id}">${escape(V("fire.secondPass"))}</button></div>`, flags: { [ID]: { vehicleMissile: vehicle.uuid } } });
-      }
       if ( (now !== vehicle) && (occupantOf(vehicle, "pilot") !== now) ) continue;
       const st = vehicle.system.state;
       await vehicle.update({ "system.state": { movedLast: st.moved, moved: false, allOutLast: st.allOut, allOut: false, attackRun: false, defensive: "", gunnersHindered: false, speedBoost: 0, shotDue: "" } });

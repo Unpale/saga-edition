@@ -45,7 +45,7 @@ function showsHp(entry) {
   return (who === "all") || ((who === "own") && (entry.hasPlayerOwner || ((entry.token?.disposition ?? 0) > 0)));
 }
 
-const sideOf = entry => entry.hasPlayerOwner || ((entry.token?.disposition ?? 0) > 0) ? "pc" : ((entry.token?.disposition ?? -1) === 0) ? "neu" : "foe";
+const sideOf = entry => entry.flags?.[ID]?.missile ? (entry.flags[ID].missile.friend ? "pc" : "foe") : entry.hasPlayerOwner || ((entry.token?.disposition ?? 0) > 0) ? "pc" : ((entry.token?.disposition ?? -1) === 0) ? "neu" : "foe";
 
 /** What somebody was given to do in this very turn, which is another's: squares to move, or an action. */
 function lentTo(entry, combat) {

@@ -124,7 +124,7 @@ export function threateners(token, space = null) {
   if ( !scene ) return [];
   const grid = scene.grid.size;
   const where = space ?? spaceOf(token);
-  const others = scene.tokens.filter(other => (other !== token) && other.actor && !other.hidden && (other.disposition !== token.disposition) && sameFloor(token, other))
+  const others = scene.tokens.filter(other => (other !== token) && other.actor && !other.hidden && !other.flags?.[ID]?.thing && (other.disposition !== token.disposition) && sameFloor(token, other))
     .map(other => ({ id: other.id, space: spaceOf(other), reach: Math.max(reachOf(other.actor), farOf(other.actor)), threatens: actorThreatens(other.actor) }));
   return provokedBy(where, others, grid).map(id => scene.tokens.get(id));
 }

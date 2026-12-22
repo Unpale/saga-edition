@@ -21,6 +21,7 @@ import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { paintLine, paintBlock } from "./paint.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
+import { holdLock, isMissile, quarryOf, fly } from "./missiles.mjs";
 import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName } from "./vehicle.mjs";
 
 const ID = "saga-edition";
@@ -157,9 +158,9 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   if ( !weapon ) return null;
   const s = vehicle.system, w = weapon.system, rule = R(), kind = SAGA.vehicleKinds[s.kind] ?? {};
   const wv = weaponView(vehicle, weapon, view, from), g = wv.gunner;
-  const blocked = (strike || again) && ["dogfight"].includes(wv.blocked) ? "" : wv.blocked;
+  const blocked = (again || (strike && ["dogfight"].includes(wv.blocked))) ? "" : wv.blocked;
   if ( blocked ) { ui.notifications.warn(V(`blocked.${blocked}`)); return null; }
-  let marked = again ? (again.targets ?? []).map(tokenAt).filter(Boolean) : targeted();
+  let marked = again ? (again.targets ?? []).map(tokenAt).filter(Boolean) : targeted().sort((a, b) => isMissile(a) - isMissile(b));
   const mine = craftToken(vehicle);
   let target = marked[0] ?? null;
   const said = [];
@@ -168,9 +169,11 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
     // (The roll is judged against whoever the user targets.)
     drawn.object?.setTarget(true, { releaseOthers: true }); }
   // In a dogfight, only those in it can be shot at.
-  if ( target && s.state.dogfight && s.state.dogfightWith && (target.actor.uuid !== s.state.dogfightWith) ) { ui.notifications.warn(V("refuse.outsideDogfight")); return null; }
+  if ( target && !isMissile(target) && s.state.dogfight && s.state.dogfightWith && (target.actor.uuid !== s.state.dogfightWith) ) { ui.notifications.warn(V("refuse.outsideDogfight")); return null; }
   const onMap = !!(target && mine && (mine.parent === target.parent));
-  const distance = onMap ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...target._source, width: target.width, height: target.height }, mine.parent.grid.size) : null;
+  // (A missile is as far as what it is after.)
+  const there = quarryOf(target) ?? target;
+  const distance = onMap ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...there._source, width: there.width, height: there.height }, mine.parent.grid.size) : null;
   // A tractor beam that already holds its target does not attack again: it is a grapple check to keep hold.
   if ( w.tractor && isVehicle(target?.actor) && (target.actor.system.state.heldBy === vehicle.uuid) ) return tractorGrapple(vehicle, target.actor, true);
   const band = rangeBand(distance, wv.ranges), starship = s.scale === "starship";
@@ -192,7 +195,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
     mayStrafe ? chip("strafe", V("fire.strafe"), { small: `−${rule.strafe.min}…−${rule.strafe.max}`, tip: V("fire.strafeHint", rule.strafe) }) : "",
     (starship && (w.battery > 1 || wv.guns > 1) && !w.tractor) ? chip("spread", V("fire.spread"), { small: `${rule.spread}`, tip: V("fire.spreadHint") }) : "",
     capital ? chip("capital", V("fire.capital"), { checked: small, small: `${rule.capitalPenalty}` }) : "",
-    w.guided ? chip("locked", V("fire.locked"), { small: V("fire.lockedCost"), tip: V("fire.lockedHint", { penalty: rule.lockedAgain }) }) : "",
+    (w.guided && !isMissile(target)) ? chip("locked", V("fire.locked"), { small: V("fire.lockedCost"), tip: V("fire.lockedHint", { penalty: rule.lockedAgain }) }) : "",
     overcharge ? chip("overcharge", V("fire.overcharge"), { small: V("fire.overchargeCost"), tip: V("fire.overchargeHint") }) : "",
     ...[...options.values()].map((o, i) => chip(`option.${i}`, o.source, { small: [o.value ? signed(o.value) : "", o.dice ? `${signed(o.dice)} ${V("fire.diceShort")}` : ""].filter(Boolean).join(" "), tip: o.label }))].filter(Boolean).join("");
   const asks = [(wv.guns > 1) ? `<div class="form-group"><label>${escape(V("fire.battery", { bonus: signed(rule.battery.perGun) }))}</label><div class="form-fields"><input type="number" name="guns" value="${wv.guns}" min="1" max="${wv.guns}"></div></div>` : "",
@@ -298,14 +301,24 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   const lines = [];
   if ( extra ) lines.push(V("fire.batteryHits", { extra }));
   if ( how.line ) lines.push(V("fire.strafed", { squares: how.line }));
-  if ( area || struck.length ) lines.push(V("fire.area"));
-  const shares = (area || (struck.length && !single)) ? struck.map(t => shareFor(t, total, natural)) : [];
+  // (One still on its way, or that destroys itself, does not burst.)
+  const unburst = w.guided && (locked || again) && (v.hit === false);
+  if ( (area || struck.length) && !unburst ) lines.push(V("fire.area"));
+  const shares = unburst ? [] : (area || (struck.length && !single)) ? struck.map(t => shareFor(t, total, natural)) : [];
   // One locked on that missed comes round on the firer's next turn, unless it was shaken off.
-  if ( locked && !again && (v.hit === false) ) {
+  if ( locked && !again && (v.hit === false) && !isMissile(single) ) {
     const shaken = isVehicle(single?.actor) && ((v.defense - total) >= rule.missileMiss) && crewNumbers(single.actor, occupantOf(single.actor, "pilot")).has("missilesMiss");
     lines.push(V(shaken ? "fire.shaken" : "fire.comesRound", { penalty: under(vehicle, "missileSteady") ? 0 : rule.lockedAgain, name: single?.name ?? "" }));
-    if ( !shaken ) await vehicle.setFlag(ID, "missiles", [...(vehicle.flags?.[ID]?.missiles ?? []), { id: foundry.utils.randomID(8), weapon: weapon.id, bonus: total - natural, band: how.band, gunner: g.actor?.uuid ?? "", round: game.combat?.round ?? 0, targets: single ? [at(single)] : [] }]);
+    const from = craftToken(vehicle), pending = { id: foundry.utils.randomID(8), vehicle: vehicle.uuid, weapon: weapon.id, bonus: total - natural, band: how.band, gunner: g.actor?.uuid ?? "", message: message.id, from: from ? at(from) : null, targets: single ? [at(single)] : [] };
+    // In a fight it is on the map and in the turn order until then; out of one, its second attack is a button.
+    if ( shaken ) fly(from, single, false);
+    else if ( !(await holdLock(pending)) ) {
+      await vehicle.setFlag(ID, "missiles", [...(vehicle.flags?.[ID]?.missiles ?? []), pending]);
+      await Msg().create({ speaker: speakerOf(vehicle), content: `<div class="saga-card-buttons"><button type="button" data-saga-vehicle-missile="${pending.id}">${escape(V("fire.secondPass"))}</button></div>`, flags: { [ID]: { vehicleMissile: vehicle.uuid } } });
+    }
   }
+  else if ( w.guided && !again && single ) fly(craftToken(vehicle), single, !!v.hit);
+  if ( again && !v.hit ) lines.push(V("fire.selfDestructs"));
   if ( wv.counted ) lines.push(V("fire.left", { left: weapon.system.ammoLeft, what: w.ammoType || weapon.name }));
   // "I Have You Now": a hit that also beats Fortitude Defense pushes the target down the condition track once it hurts it.
   const eyed = [...vehicle.effects].find(e => e.active && e.flags?.[ID]?.pushes && (e.flags[ID].pushes === single?.actor.uuid));
@@ -321,7 +334,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   const used = [...vehicle.effects].filter(e => (e.flags?.[ID]?.endsOn === "attack") && (!e.flags[ID].aimedAt || (e.flags[ID].aimedAt === single?.actor.uuid))).map(e => e.id);
   if ( used.length ) await vehicle.deleteEmbeddedDocuments("ActiveEffect", used);
   // What the card needs for the damage: which rolls it offers, and who is in the area with what share.
-  const kinds = w.tractor ? [] : ["hit", ...((shares.length || !(v.crit || (single === null && natural === 20))) ? [] : ["crit"])];
+  const kinds = (w.tractor || unburst) ? [] : ["hit", ...((shares.length || !(v.crit || (single === null && natural === 20))) ? [] : ["crit"])];
   const was = message.flags?.[ID]?.roll?.card ?? {};
   await message.update({
     [`flags.${ID}.roll.card.outcome`]: [...(was.outcome ?? []), ...lines], [`flags.${ID}.roll.card.crit`]: single ? v.crit : !!was.crit,

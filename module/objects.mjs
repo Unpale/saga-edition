@@ -18,6 +18,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { THING_REFLEX as REFLEX } from "./data/things.mjs";
 import { wallStats, sections, besides, hitStretch, setStretch } from "./walls.mjs";
 import { consoleThing } from "./consoles.mjs";
+import { missileThing, isMissile } from "./missiles.mjs";
 
 const ID = "saga-edition";
 // (Inside a sentence, a thing's name is an ordinary word: "the door".)
@@ -106,7 +107,9 @@ const THINGS = {
     async set(scene, thing, now) { for ( const s of stretchOf(scene, thing) ) { const w = s.wall.flags?.[ID]?.wall ?? {};
       await setStretch(s.wall, s.i, { taken: Math.max(now.taken, (w.taken ?? [])[s.i] ?? 0), steps: Math.max(now.steps, (w.steps ?? [])[s.i] ?? 0), down: now.down }); } }
   },
-  console: consoleThing
+  console: consoleThing,
+  // (A missile has a token of its own that everyone sees: it is only hurt as a thing is.)
+  missile: missileThing
 };
 
 /* -------------------------------------------- */
@@ -139,7 +142,7 @@ export function targetThingAt(point, { releaseOthers = true, within = 0, toggle 
 }
 
 /** The one actor every stand-in is made from. */
-async function standInActor() {
+export async function standInActor() {
   return game.actors.find(a => a.flags?.[ID]?.standIn) ?? foundry.documents.Actor.implementation.create({ name: O("actor"), type: "npc", img: "icons/svg/door-steel.svg",
     system: { noConstitution: true, hp: { value: 1, max: 1 } }, flags: { [ID]: { standIn: true } } });
 }
@@ -151,7 +154,7 @@ async function standIn({ scene: sid, thing, x, y, level }) {
   const same = scene.tokens.find(t => { const o = thingOf(t); return o && (o.kind === thing.kind) && (o.id === thing.id) && (o.i === thing.i) && (t.x === x) && (t.y === y); });
   if ( same ) return same.id;
   // Those nobody has used for a while are cleared away.
-  const old = scene.tokens.filter(t => thingOf(t) && !t.object?.targeted?.size && ((Date.now() - (t.flags[ID].thingAt ?? 0)) > STALE)).map(t => t.id);
+  const old = scene.tokens.filter(t => thingOf(t) && !isMissile(t) && !t.object?.targeted?.size && ((Date.now() - (t.flags[ID].thingAt ?? 0)) > STALE)).map(t => t.id);
   if ( old.length ) await scene.deleteEmbeddedDocuments("Token", old);
   const actor = await standInActor();
   const [token] = await scene.createEmbeddedDocuments("Token", [{ actorId: actor.id, actorLink: false, name, x, y, width: 1, height: 1, hidden: true, locked: true, alpha: 0, sort: -100000,
@@ -214,6 +217,7 @@ const weakened = (scene, thing) => Math.max(0, ...scene.tokens.filter(t => { con
 async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, name: who, keep, quiet }) {
   const token = await fromUuid(uuid), thing = thingOf(token), scene = token?.parent, kind = THINGS[thing?.kind];
   if ( !kind ) return;
+  if ( kind.hurt ) return kind.hurt(token, amount);
   // (A thing with no hit points of its own says what becomes of it.)
   if ( kind.struck ) {
     const name = token.name, out = await kind.struck(scene, thing, { amount, ion });
@@ -317,7 +321,7 @@ export function registerThings() {
     if ( (on?.tagName === "BUTTON") && on.form ) on.blur();
   }));
   // A stand-in is nothing to the pointer, for the GM who could see it.
-  Hooks.on("refreshToken", token => { if ( thingOf(token.document) ) { token.eventMode = "none"; token.renderable = false; } });
+  Hooks.on("refreshToken", token => { if ( thingOf(token.document) && !isMissile(token.document) ) { token.eventMode = "none"; token.renderable = false; } });
   // A wall changed, cut or gone: what stood for it goes too.
   Hooks.on("deleteWall", wall => { if ( !game.users.activeGM?.isSelf ) return;
     const ids = wall.parent.tokens.filter(t => { const o = thingOf(t); return (o?.kind === "wall") && (o.id === wall.id); }).map(t => t.id); if ( ids.length ) wall.parent.deleteEmbeddedDocuments("Token", ids); });

@@ -5106,7 +5106,7 @@
         "misses": "Misses {name}.",
         "batteryHits": "{extra} more of the battery hit: that many more dice of damage.",
         "area": "An area attack: those it misses take half damage.",
-        "comesRound": "It missed and comes round again on your next turn, at {penalty}.",
+        "comesRound": "It misses but keeps its lock: it strikes again on the gunner's next turn, at {penalty}, unless it is shot down.",
         "left": "{left} left ({what}).",
         "card": "{weapon} – {vehicle}",
         "damage": "Damage",
@@ -5121,9 +5121,9 @@
         "sameBonus": "The same attack bonus {bonus}",
         "shareHit": "hit: full damage",
         "shareMiss": "missed: half damage",
-        "reminder": "{vehicle}: the locked {weapon} that missed comes round again, at {penalty}. No action is needed.",
         "secondPass": "Second pass",
-        "noPending": "That missile has already made its second pass."
+        "noPending": "That missile has already made its second pass.",
+        "selfDestructs": "It misses again and destroys itself."
       },
       "weaponGone": "That weapon is no longer fitted.",
       "destroyed": "{name} is destroyed. Everyone aboard takes {amount} damage: half of what went over its damage threshold. Aboard: {names}.",
@@ -7783,7 +7783,8 @@
         "won": "Skill challenge won",
         "lost": "Skill challenge lost",
         "levelUp": "Level up",
-        "credits": "Credits received"
+        "credits": "Credits received",
+        "missileLock": "Missile lock alarm (that ship's crew)"
       },
       "every": "Every {name}",
       "onlyThis": "Only this one",
@@ -7827,6 +7828,17 @@
     "Toolbar": {
       "gm": "GM Tools",
       "party": "Party Tools"
+    },
+    "Missile": {
+      "name": "Missile",
+      "entry": "Missile after {name}",
+      "warning": "Missile lock!",
+      "coming": "A missile from {from} is on your tail. It strikes again on its gunner's next turn.",
+      "shootIt": "Target it on the map to shoot it down: Reflex Defense {defense}, {hp} hit points.",
+      "down": "The missile after {name} is shot down.",
+      "hurt": "The missile after {name} takes {amount} damage and flies on ({left} hit points left).",
+      "unhurt": "The missile after {name} takes no damage.",
+      "lost": "The missile has lost its target and destroys itself."
     }
   }
 }

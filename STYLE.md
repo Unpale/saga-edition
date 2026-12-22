@@ -293,3 +293,8 @@ field is added to that list.
 
 **Small windows.** A sheet with tabs goes through `ScrollingSheet` (module/sheets/scrolling.mjs): its top stays in view while the open tab still
 has about half the window; in a smaller one the whole sheet scrolls and only the tabs stay.
+
+## On the map
+
+Things drawn over tokens look like projections: thin glowing lines, see-through, scanlines and corner brackets, a slow pulse; the token under them stays in
+sight. Pictures of objects are shaded and realistic, never cartoon icons with outlines. Movement stops for people who ask for less of it.

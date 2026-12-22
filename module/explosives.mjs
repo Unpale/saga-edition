@@ -311,7 +311,7 @@ function inView() {
 }
 
 /** The blast, on everyone's map: a ring that runs out over its squares. */
-function flash({ x, y, size }) {
+export function flash({ x, y, size }) {
   if ( !canvas?.ready ) return;
   const g = canvas.controls.addChild(new PIXI.Graphics()), full = size * canvas.grid.size, start = performance.now(), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const step = () => {

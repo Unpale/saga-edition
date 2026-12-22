@@ -1688,3 +1688,18 @@ of the lightsaber shelf that fit it (`unfitWords`), as many as `accessoryRoom` s
 Work under way is the actor flag `forceWork`: the weapon and its parts as data, the DC, the day it is ready. The crystal leaves the gear when it begins and comes back if it is taken
 apart. With the calendar the check waits for the next day; without it, it comes at once. A failed lightsaber stays, to be rebuilt; a failed crystal is gone. Crystals that
 can be grown have a `growDc`, and need equipment with `growsCrystals` on the character or the workstation. Numbers: `SAGA.saber`. Tested by `tools/tests/sbr.mjs`.
+
+## Missiles in flight
+
+module/missiles.mjs. A locked missile or torpedo that misses in a started fight becomes a token round its target and an entry in the turn order; the rule:
+second attack on the gunner's next turn at -5, then it destroys itself; until then Reflex Defense 30, 10 hit points, in its target's square
+(`SAGA.missile`). Out of a fight the shot's "Second pass" button does it. Readying to shoot one before its first attack is left to the table.
+
+- The entry (flag `missile`) holds the attack to come and strikes by itself on its turn, on the GM's client; the token is a THING of kind "missile"
+  with `hurt` instead of hit points. Deleting either calls it off. The token is saved in the middle of its target; the orbit is only drawn, per client,
+  and stops under the pointer so that it can be clicked. The warning over the target is a see-through hologram (`drawAlert`).
+- Stand-in tokens (flag `thing`) are left out wherever tokens are counted as creatures: cover, flanking, threat, auras. Do so in new code too.
+- Removing an entry from the order: updates to any Combatant carry the turn's number as it was when they were sent, so an entry deleted while the next
+  turn is still beginning makes the order skip one. `remove` waits for that.
+- The alarm is the moment `missileLock` (sounds/missile-lock.wav, made for this system), heard on the locked ship's turn by whoever owns it or its crew.
+- Test: `tools/tests/msl.mjs`.

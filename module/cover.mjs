@@ -201,7 +201,7 @@ function sceneInputs(scene, level, exclude = []) {
     const [x, y, X, Y] = [s.x, s.y, s.x + s.width, s.y + s.height];
     for ( const [a, b, c, d] of [[x, y, X, y], [X, y, X, Y], [X, Y, x, Y], [x, Y, x, y]] ) walls.push({ a: { x: a, y: b }, b: { x: c, y: d }, kind: "low" });
   }
-  const creatures = scene.tokens.filter(t => !exclude.includes(t) && t.actor && !t.hidden && (!t.level || !level || (t.level === level)))
+  const creatures = scene.tokens.filter(t => !exclude.includes(t) && t.actor && !t.hidden && !t.flags?.[ID]?.thing && (!t.level || !level || (t.level === level)))
     .map(t => tokenRect(t, grid));
   return { grid, walls, creatures };
 }
@@ -265,7 +265,7 @@ export function flankedBy(attacker, target) {
   if ( !scene || (target.parent !== scene) ) return false;
   const grid = scene.grid.size;
   const stand = who => flanksFromAfar(who, target) ? sideOf(who, target, grid) : tokenRect(who, grid), a = stand(attacker), t = tokenRect(target, grid);
-  return scene.tokens.some(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden
+  return scene.tokens.some(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden && !other.flags?.[ID]?.thing
     && (other.disposition === attacker.disposition) && !other.actor.system.helpless
     && (!other.level || !attacker.level || (other.level === attacker.level))
     && flanks(a, stand(other), t));
@@ -292,7 +292,7 @@ export function tokensNear(token, squares, { adjacent = false } = {}) {
   // Squares apart along one axis: none when the two spaces share a column or a row.
   const apart = (a0, a1, b0, b1) => ((a0 < b1 - EPS) && (b0 < a1 - EPS)) ? 0 : Math.round(Math.max(a0 - b1, b0 - a1) / grid) + 1;
   return scene.tokens.filter(other => {
-    if ( (other === token) || !other.actor || other.hidden ) return false;
+    if ( (other === token) || !other.actor || other.hidden || other.flags?.[ID]?.thing ) return false;
     if ( other.level && token.level && (other.level !== token.level) ) return false;
     const r = tokenRect(other, grid);
     if ( adjacent ) return gap(r, a) < EPS;
@@ -345,7 +345,7 @@ export function alliesNear(attacker, target) {
   if ( !scene ) return { nearAttacker: false, nearTarget: false, closer: 0, counts: { allyAdjacent: 0, allyNearTarget: 0, nearest: 9999 } };
   const grid = scene.grid.size;
   const a = tokenRect(attacker, grid), t = (target && (target.parent === scene)) ? tokenRect(target, grid) : null;
-  const mates = scene.tokens.filter(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden
+  const mates = scene.tokens.filter(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden && !other.flags?.[ID]?.thing
     && (other.disposition === attacker.disposition) && !other.actor.system.helpless
     && (!other.level || !attacker.level || (other.level === attacker.level)));
   const allies = mates.map(other => tokenRect(other, grid));
