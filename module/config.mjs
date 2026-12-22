@@ -169,6 +169,9 @@ SAGA.consoleBacktrail = 25;
 SAGA.consoleFind = { general: { dc: 15, takes: "1", unit: "minute" }, specific: { dc: 20, takes: "10", unit: "minute" }, private: { dc: 25, takes: "1", unit: "hour" }, secret: { dc: 30, takes: "32", unit: "hour" } };
 /** A system wipe: how many rounds it takes when the GM does not say. */
 SAGA.consoleWipe = 10;
+/** The locks a door may have, and the Mechanics DC of each (0: not to be opened that way); and the one it has when nothing is said. */
+SAGA.locks = { mechanical: 15, electronic: 20, complex: 25, none: 0 };
+SAGA.lockUsual = "electronic";
 /** What a panel or a terminal takes to mend: jury-rigged at once, or repaired. */
 SAGA.consoleMend = { "mechanics-jury-rig": 25, "mechanics-repair": 20 };
 /** A station on alert, and on high alert, counts as so much higher a challenge level for its difficulties. */

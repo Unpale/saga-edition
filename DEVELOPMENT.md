@@ -1055,6 +1055,8 @@ module/station.mjs. A console is an entry of THINGS in objects.mjs with `struck`
 `flags.saga-edition.stuck`, ion opens them first. Files with `rounds` are downloads: so many of `unit` (round, minute, hour; none said is rounds), with a quiet countdown, or `open`, until the GM ends it;
 what happens meanwhile is the GM's, nothing is tied to it;
 `timeIsUp` ends downloads and the wipe as the world's clock moves. An item's `clearance` makes consoles of that level or lower Friendly.
+Locks (module/locks.mjs): a player's click on a locked door offers Disable Device there; the door's `flags.saga-edition.lock` is one of `SAGA.locks`,
+and the GM's client judges the roll by its `call`, `lock:<scene>:<wall>`.
 Cameras (module/cameras.mjs) are entries of the same list with `kind: "camera"` (dir in degrees from east round by south, sees, night, hurt).
 `console.talk.watch` is the one looked through: each player's client makes a PointVisionSource on a token that is never saved, and pans there; the
 GM's map only has its view marked. `/activate` takes any name in a console's `switches`: nothing is worked out, everyone is told, the GM says

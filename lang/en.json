@@ -2984,6 +2984,22 @@
       "endsTime": "For {time}.",
       "endsRemoved": "Until it is removed."
     },
+    "DoorLock": {
+      "title": "Locked door",
+      "lock": "Lock",
+      "door": "the door",
+      "isLocked": "Locked: {door}.",
+      "open": "Work on the lock",
+      "opened": "{name} gets it unlocked: {door}.",
+      "holds": "{name} does not get it open: {door}.",
+      "badly": "{name} failed by 5 or more at the lock: {door}. Something may come of it.",
+      "kinds": {
+        "mechanical": "Basic mechanical lock",
+        "electronic": "Basic electronic lock",
+        "complex": "Complex lock",
+        "none": "Cannot be opened with Mechanics"
+      }
+    },
     "Wall": {
       "title": "Walls",
       "kind": "What it is",

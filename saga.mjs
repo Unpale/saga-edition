@@ -62,6 +62,7 @@ import { registerProjects } from "./module/projects.mjs";
 import { registerWorkstation, WorkstationData } from "./module/workstation.mjs";
 import { registerCrawl } from "./module/crawl.mjs";
 import { registerConsoles } from "./module/consoles.mjs";
+import { registerLocks } from "./module/locks.mjs";
 import { registerStation } from "./module/station.mjs";
 import { registerUnleashed } from "./module/unleashed.mjs";
 import { registerFollowers } from "./module/followers.mjs";
@@ -149,6 +150,7 @@ Hooks.once("init", () => {
   registerWorkstation();
   registerCrawl();
   registerConsoles();
+  registerLocks();
   registerStation();
   registerUnleashed();
   registerFollowers();

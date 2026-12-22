@@ -4,12 +4,7 @@ Things decided on but not built yet.
 
 ## Topics the owner will explain
 
-Put here at the owner's word, to be explained later: missiles; doors; explosives; skill challenges; storage.
-
-## Consoles: what comes after
-
-Offered and not chosen: looping a camera's picture so guards see an empty room, the intercom, false orders. From the rules: being spotted
-by a camera (an Acrobatics check beside its view).
+Put here at the owner's word, to be explained later: missiles; explosives; skill challenges; storage.
 
 ## Walls
 
