@@ -261,6 +261,12 @@ export function registerThings() {
   Hooks.on("targetToken", drawMarks);
   Hooks.on("canvasReady", () => { marks = null; drawMarks(); });
   for ( const hook of ["refreshToken", "deleteToken", "updateWall"] ) Hooks.on(hook, x => { if ( (hook !== "refreshToken") || thingOf(x.document) ) drawMarks(); });
+  // A button pressed on a sheet keeps the keyboard, and Foundry then hears no key meant for the map (T over a wall or a token). With the
+  // pointer back on the map it lets go. (Never a box being typed in.)
+  Hooks.once("canvasReady", () => document.getElementById("board")?.addEventListener("pointermove", () => {
+    const on = document.activeElement;
+    if ( (on?.tagName === "BUTTON") && on.form ) on.blur();
+  }));
   // A stand-in is nothing to the pointer, for the GM who could see it.
   Hooks.on("refreshToken", token => { if ( thingOf(token.document) ) { token.eventMode = "none"; token.renderable = false; } });
   // A wall changed, cut or gone: what stood for it goes too.
