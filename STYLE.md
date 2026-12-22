@@ -15,6 +15,12 @@ gives every dialog the class `saga-dialog`, so a new window or dialog gets the l
 
 The chat follows it too (see "The chat card" below): a roll's card, and a shared shell for every other message.
 
+## Words
+
+A heading is a real title, one a designer would put there: short, a noun with some life in it, Title Case ("Battle Forecast", "The Opposition", "Dice Records").
+Never a clause that explains itself ("What it costs them"). Labels are what a player would say aloud ("Health lost", "Biggest threat"). A line of text is one
+natural sentence that tells the reader what it means for them. Buttons say what happens ("Award 400 XP each").
+
 ## Colours and type (CSS variables)
 
 | Variable | Value | Use |

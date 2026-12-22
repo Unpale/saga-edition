@@ -53,7 +53,7 @@ const stepSize = (actor, size, steps) => {
 const sideOf = (actor, size) => (actor.type === "vehicle") ? (SAGA.vehicleSizes[size]?.space ?? 1) : ({ large: 2, huge: 3, gargantuan: 4, colossal: 6 }[size] ?? 1);
 
 /** The challenge level of an actor as it stands. */
-function clOf(actor) {
+export function clOf(actor) {
   if ( actor.type === "vehicle" ) return actor.system.cl ?? 0;
   const classes = actor.itemTypes.class.map(c => ({ levels: c.system.levels ?? 0, nonheroic: !!c.system.nonheroic, beast: !!c.system.beast }));
   return challengeLevel(classes, actor.system.clManual) ?? (actor.system.level ?? 0);

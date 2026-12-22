@@ -788,6 +788,8 @@ SAGA.crewQuality = {
   untrained: { attack: -5, check: 0 }, normal: { attack: 0, check: 5 }, skilled: { attack: 2, check: 6, vehicularCombat: true }, expert: { attack: 5, check: 8, vehicularCombat: true }, ace: { attack: 10, check: 12, vehicularCombat: true }
 };
 SAGA.crewRoles = ["pilot", "copilot", "gunner", "commander", "systemOperator", "engineer", "passenger"];
+/** The encounter builder: what each reach of a hazard takes off its challenge level and how often it strikes; what cover adds; fights fought over. */
+SAGA.encounter = { heroes: 4, runs: 1000, cover: { cl: 1, reflex: 5 }, reach: { all: { cl: 0, acts: 1 }, part: { cl: -1, acts: 0.35 }, trigger: { cl: -2, acts: 0.15 } } };
 /** Roles a vehicle has one of. */
 SAGA.crewSingleRoles = ["pilot", "copilot", "commander", "systemOperator", "engineer"];
 /** The cover a vehicle gives those aboard: the bonus to Reflex Defense. Null: they cannot be attacked. */

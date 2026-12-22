@@ -3646,7 +3646,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-console .feed { margin: 0; padding: 0; list-style: none; font-size: 12px; }
 .saga-console .feed li { margin: 0; padding: 4px 0; border-bottom: 1px solid var(--saga-line); }
 .saga-console .feed li.none { border: 0; color: var(--saga-dim); }
-.saga-console button.saga-chip.on, .saga-console-settings button.saga-chip.on, #saga-stationpanel button.saga-chip.on {
+.saga-console button.saga-chip.on, .saga-console-settings button.saga-chip.on, #saga-stationpanel button.saga-chip.on, .saga-encounter button.saga-chip.on, .saga-dice button.saga-chip.on {
   --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
 
 #saga-stationpanel { position: fixed; z-index: 70; width: 292px; max-height: calc(100vh - 40px); padding: 8px 12px 12px; overflow-y: auto; background: var(--saga-hull); border: 1px solid var(--saga-line); border-radius: 3px; color: var(--saga-text); font-family: var(--saga-body); font-size: 12px; pointer-events: auto; }
@@ -3733,3 +3733,76 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 #saga-charges .detonate.open { border-color: var(--saga-alert); box-shadow: inset 0 0 12px var(--saga-alert); }
 #saga-charges .detonate:focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { #saga-charges .left.soon { animation: none; } #saga-charges .detonate .lid { transition: none; } }
+
+/* The encounter builder: who is in it on the left, what it costs on the right. */
+.application.saga.saga-encounter .window-content { padding: 0; overflow: hidden; container-type: inline-size; }
+.saga-encounter .enc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); height: 100%; }
+.saga-encounter .left, .saga-encounter .right { min-height: 0; padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.saga-encounter .right { background: var(--saga-well); border-left: 1px solid var(--saga-line); }
+.saga-encounter h4 { margin: 6px 0 0; }
+.saga-encounter .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.saga-encounter .gap { width: 10px; }
+.saga-encounter .nameline { display: flex; gap: 6px; align-items: center; }
+.saga-encounter .nameline input { flex: 1; height: 26px; }
+.saga-encounter button.fold { width: 22px; height: 22px; min-height: 0; padding: 0; border: 0; background: none; color: var(--saga-edge); box-shadow: none; cursor: pointer; flex: none; }
+.saga-encounter button.fold:hover { color: var(--saga-amber); }
+.saga-encounter .none, .saga-encounter .fine { margin: 0; color: var(--saga-dim); font-size: 12px; }
+.saga-encounter .fine { font-size: 11px; }
+.saga-encounter ul { list-style: none; margin: 0; padding: 0; }
+.saga-encounter .foes { flex: 1 1 120px; min-height: 90px; overflow-y: auto; }
+.saga-encounter .foes li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--saga-line); }
+.saga-encounter .foes li.none { border: 1px dashed var(--saga-line); padding: 22px 12px; justify-content: center; }
+.saga-encounter .foes img { width: 28px; height: 28px; object-fit: cover; border: 1px solid var(--saga-line); flex: none; }
+.saga-encounter .foes a { flex: 1 1 60px; min-width: 0; color: var(--saga-text); }
+.saga-encounter .foes a:hover { color: var(--saga-amber); text-shadow: none; }
+.saga-encounter .foes small { color: var(--saga-dim); }
+.saga-encounter .foes .chips { flex-wrap: nowrap; gap: 4px; }
+.saga-encounter .foes li { flex-wrap: nowrap; }
+.saga-encounter .count { display: inline-flex; align-items: center; background: var(--saga-panel); border: 1px solid var(--saga-edge); height: 26px; }
+.saga-encounter .count button { width: 24px; height: 24px; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--saga-text); cursor: pointer; }
+.saga-encounter .count button:hover { color: var(--saga-amber); }
+.saga-encounter .count b { min-width: 20px; text-align: center; }
+.saga-encounter .toll { display: flex; flex-direction: column; gap: 8px; }
+.saga-encounter .says { margin: 0; font: 17px/1.25 var(--saga-display); color: var(--saga-cyan); }
+.saga-encounter :is(.says.heavy, .says.deadly, .tiles b.deadly, .bad b) { color: var(--saga-alert); }
+.saga-encounter .bar { position: relative; height: 10px; background: var(--saga-hull); border: 1px solid var(--saga-line); }
+.saga-encounter .bar i { position: absolute; top: 0; bottom: 0; background: var(--saga-cyan); opacity: .35; }
+.saga-encounter .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--saga-cyan); }
+.saga-encounter .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 6px; }
+.saga-encounter .toll .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.saga-encounter .toll .tiles > div { grid-column: span 2; }
+.saga-encounter .toll .tiles > div:nth-child(n + 4), .saga-encounter .toll .tiles:not(:has(> :nth-child(5))) > div { grid-column: span 3; }
+.saga-encounter .tiles > div { background: var(--saga-hull); border: 1px solid var(--saga-line); padding: 6px; text-align: center; }
+.saga-encounter .tiles > .wide { grid-column: span 2; }
+.saga-encounter .tiles b { display: block; font: 18px/1.2 var(--saga-display); color: var(--saga-cyan); }
+.saga-encounter .tiles .wide b { font-size: 14px; line-height: 22px; }
+.saga-encounter .tiles small { color: var(--saga-dim); font-size: 11px; line-height: 1.25; }
+.saga-encounter .each li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 36px; align-items: center; gap: 2px 8px; margin: 0; padding: 3px 0; font-size: 12px; }
+.saga-encounter .each small { grid-column: 1 / -1; color: var(--saga-alert); font-size: 11px; line-height: 1.1; }
+.saga-encounter .each small:empty { display: none; }
+.saga-encounter .meter { height: 6px; background: var(--saga-hull); border: 1px solid var(--saga-line); }
+.saga-encounter .meter i { display: block; height: 100%; background: var(--saga-cyan); }
+.saga-encounter em { font-style: normal; color: var(--saga-cyan); text-align: right; }
+.saga-encounter .worst { margin: 0; font-size: 12px; }
+.saga-encounter .worst small { color: var(--saga-dim); }
+.saga-encounter .warn li { margin: 0; padding: 2px 0 2px 14px; position: relative; font-size: 12px; color: var(--saga-text); }
+.saga-encounter .warn li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--saga-alert); }
+@container (width < 620px) { .saga-encounter .enc { grid-template-columns: 1fr; height: auto; } .saga-encounter .window-content { overflow-y: auto; } .saga-encounter .right { border-left: 0; border-top: 1px solid var(--saga-line); } }
+
+/* Everybody's dice. */
+.application.saga.saga-dice .window-content { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.saga-dice .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.saga-dice .chips select { height: 26px; width: auto; }
+.saga-dice h4 { margin: 8px 0 0; flex: none; }
+.saga-dice .faces { display: flex; align-items: flex-end; gap: 2px; height: 46px; flex: none; padding: 3px; background: var(--saga-well); border: 1px solid var(--saga-line); }
+.saga-dice .faces i { flex: 1; min-height: 1px; background: var(--saga-cyan); opacity: .55; }
+.saga-dice .faces i.top { background: var(--saga-ok); opacity: 1; }
+.saga-dice .faces i.low { background: var(--saga-alert); opacity: 1; }
+.saga-dice p { margin: 0; font-size: 12px; }
+.saga-dice .nat { display: flex; justify-content: space-between; color: var(--saga-dim); }
+.saga-dice em { font-style: normal; color: var(--saga-cyan); }
+.saga-dice .tiles { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+.saga-dice .tiles > div { min-width: 66px; padding: 5px 8px; text-align: center; background: var(--saga-well); border: 1px solid var(--saga-line); }
+.saga-dice .tiles b, .saga-dice .tiles small { display: block; color: var(--saga-dim); font-size: 11px; font-weight: 400; }
+.saga-dice .tiles em { font: 17px/1.3 var(--saga-display); }
+.saga-dice .none { color: var(--saga-dim); }

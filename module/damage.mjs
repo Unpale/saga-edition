@@ -112,6 +112,8 @@ export function applyShield(amount, rating) {
 export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
+  // The round it happens in, noted before anything it brings about.
+  const inRound = game.combat?.started ? game.combat.round : 0;
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
@@ -271,7 +273,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const escape = foundry.utils.escapeHTML;
   const note = await foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    flags: { "saga-edition": { undo: before, dealt, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
+    flags: { "saga-edition": { undo: before, dealt, lost: Math.max(0, before.hp - (r.hp ?? before.hp)), round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
     content: `<div class="saga-damage-result">${lines.map(line => `<p>${escape(line)}</p>`).join("")}
       ${sacrifice ? `<div class="saga-card-buttons"><button type="button" data-saga-sacrifice="1"><i class="fa-solid fa-hand" inert></i> ${game.i18n.localize("SAGA.Droid.sacrifice")}</button></div>` : ""}
       ${holds.length ? `<div class="saga-card-buttons">${holds.map((h, i) => `<button type="button" data-saga-hold-on="${i}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.ForcePower.holdOn", h))}</button>`).join("")}</div>` : ""}

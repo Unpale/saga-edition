@@ -1392,6 +1392,29 @@ the first two is built in their modules and wired by `projectsListen` and `bench
 
 ---
 
+### The Encounter Planner (`encounter.mjs`, `forecast.mjs`)
+
+A GM window (crosshairs in the token tools). Party on the left with enemies and hazards, dragged in, searched for or taken from the
+map; on the right a forecast, and the book's rating with its XP. Several encounters are kept by name.
+
+- **What the forecast is for.** Heroes have one life: a fight is meant to drain them, not to be a gamble. So it leads with the health a
+  fight costs; deaths are a warning. It never shows a chance of winning. Bands: `toll()` (1 death in 100 is at least "heavy", 5 "deadly").
+- **`forecast.mjs` is pure**: it plays the fight about a thousand times. Fighters are plain objects; `personOf`, `craftOf` and
+  `hazardOf` make them. It leaves out positions, reactions and powers that do no damage.
+- **Ships**: only guns with a hero in the seat fire. Empty seats, a slower ship and heroes without a station are named.
+- **It learns from play.** When a fight is deleted from the tracker (`fightOver`), the damage is counted where it lands, on the
+  enemies' hit points, divided by the rounds. Who dealt it does not matter, so builds, talents, powers and teamwork are all in it.
+  `punchFor` finds how much better than its sheets the party must be to do that much (not a plain ratio: who hits harder also stays
+  standing); `wear` is how hard the enemies hit at this table. Older fights fade. On foot and aboard ship are learned apart.
+  Only a fight with the whole party in it, and at least half the enemies beaten, counts.
+- A **Battle Report** goes to the GM with a button to award the XP (setting `encounterXp`).
+- A fight made by script must be `activate()`d, or `game.combat` is empty at times and the rounds are not noted.
+
+### Dice Records (`dice.mjs`)
+
+A window for everybody (d20 in the token tools): each user's rolls by die, for an evening and for good. Each client counts its own dice
+into the user flag `dice`; blind rolls are not counted, and the GM's own numbers show only to the GM. An evening ends after six hours without a roll.
+
 ## 13. Skill uses (`skilluse.mjs`)
 
 134 uses in the `skill-uses` pack, plus any `skillUse` item in the world's Items (a world item replaces
