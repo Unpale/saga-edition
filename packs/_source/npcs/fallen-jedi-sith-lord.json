@@ -3348,7 +3348,8 @@
         "form": "",
         "stackable": false,
         "quantity": 1,
-        "selfBuilt": true
+        "selfBuilt": true,
+        "bladeColor": "red"
       },
       "effects": [],
       "folder": null,
@@ -3420,7 +3421,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "bladeColor": "red"
       },
       "effects": [],
       "folder": null,

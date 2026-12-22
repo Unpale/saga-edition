@@ -614,6 +614,8 @@
       "primed": "{name} primes {weapon}: ready at the start of the next turn, if no attack is made with it before.",
       "NaturalWeapon": "Grows a natural weapon (its damage)",
       "SelfBuilt": "Built by its wielder",
+      "Lit": "Lit",
+      "BladeColor": "Blade color",
       "Clearance": "Security clearance"
     },
     "Tab": {
@@ -5526,8 +5528,30 @@
       "onVehicle": "The Shield Rating goes on {name}.",
       "priceBoth": "Force Point and Destiny Point"
     },
+    "Blade": {
+      "light": "Ignite",
+      "putOut": "Switch off",
+      "did": "igniting {name}",
+      "out": "{name} is not lit.",
+      "notInHand": "{name} is not in hand.",
+      "fromCrystal": "Its crystal's color",
+      "noColor": "None of its own",
+      "color": {
+        "blue": "Blue",
+        "green": "Green",
+        "red": "Red",
+        "purple": "Purple",
+        "yellow": "Yellow",
+        "orange": "Orange",
+        "cyan": "Cyan",
+        "silver": "Silver",
+        "white": "White",
+        "magenta": "Magenta"
+      }
+    },
     "Upgrade": {
       "heading": "Upgrades",
+      "bladeGlow": "Squares its blade lights (0: as any blade)",
       "add": "Add upgrade",
       "empty": "No upgrades. Add one, or drag one here, then choose the item it is fitted to.",
       "kindField": "Fitted to",

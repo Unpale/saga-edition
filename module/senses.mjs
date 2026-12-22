@@ -18,6 +18,7 @@
  *   thermalVision, sonar   mean something only to a concealing area that lists them
  */
 import { SAGA } from "./config.mjs";
+import { glowOf, shineOn } from "./blades.mjs";
 import { immuneTo } from "./immunity.mjs";
 
 const ID = "saga-edition";
@@ -105,7 +106,7 @@ export function onGround(token) {
 const visionOn = () => { try { return game.settings.get(ID, "senseVision"); } catch { return true; } };
 /** The rules that show on the map while an effect lasts (Sense Surroundings). */
 const MAP_RULES = ["perceiveConcealed", "perceiveThrough", "perceiveForceInvisible", "perceiveForceInvisibleThrough"];
-const signature = actor => [...(actor?.system?.sensed ?? []).map(s => `${s.kind}:${s.range}`), ...MAP_RULES.filter(rule => actor?.system?.rules?.has(rule))].join(",");
+const signature = actor => [Object.values(glowOf(actor) ?? {}).join("/"), ...(actor?.system?.sensed ?? []).map(s => `${s.kind}:${s.range}`), ...MAP_RULES.filter(rule => actor?.system?.rules?.has(rule))].join(",");
 
 /**
  * A token with vision sees the scene as its creature's senses allow: in the dark with Darkvision (in
@@ -183,6 +184,8 @@ function seeAgain(actor, force = false) {
   for ( const token of actor.getActiveTokens(false, true) ) {
     if ( !force && (token._sagaSenses === signature(actor)) ) continue;
     token.reset();
+    // Its light too: a lightsaber lit or put out.
+    token.object?.initializeLightSource();
     changed = true;
   }
   if ( changed ) canvas.perception.update({ initializeVision: true, refreshVision: true, refreshLighting: true });
@@ -197,7 +200,7 @@ export function registerSenses() {
   CONFIG.Token.documentClass = class SagaTokenDocument extends Base {
     /** @override */
     _prepareDetectionModes() {
-      try { seeBySenses(this); } catch ( err ) { /* the actor is not ready yet: it is worked out again when it is */ }
+      try { shineOn(this); seeBySenses(this); } catch ( err ) { /* the actor is not ready yet: it is worked out again when it is */ }
       super._prepareDetectionModes();
       try { feelBySenses(this); } catch ( err ) { /* as above */ }
     }

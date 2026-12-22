@@ -3912,3 +3912,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .application.saga.saga-scene:not(.sheet) .window-content .who > :is(span, button) { margin-bottom: 18px; overflow: visible; }
 .saga-scene .who .name { position: absolute; top: calc(100% + 3px); left: 50%; width: 58px; transform: translateX(-50%); text-align: center; font: 11px/1.2 var(--saga-body); color: var(--saga-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .saga-scene .who .picked .name { color: var(--saga-amber); }
+
+/* A lightsaber's switch: a small blade in its own colour, dark while it is out. */
+.saga.sheet button.roll.blade i { width: 16px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--blade) 30%, transparent); }
+.saga.sheet button.roll.blade.is-lit { border-color: var(--blade); }
+.saga.sheet button.roll.blade.is-lit i { background: #fff; box-shadow: 0 0 5px 2px var(--blade); }

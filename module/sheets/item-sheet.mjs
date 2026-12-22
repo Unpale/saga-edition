@@ -26,12 +26,12 @@ const SECTIONS = {
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "reloadAction", "generator", "onGenerator"],
   protection: ["reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
-  handling: ["carry", "concealed", "hands", "light", "oneHandPenalty", "lightsaber", "selfBuilt", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "attackFixed", "attackDefense", "tags"],
+  handling: ["carry", "concealed", "hands", "light", "oneHandPenalty", "lightsaber", "bladeColor", "selfBuilt", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "attackFixed", "attackDefense", "tags"],
   holds: ["cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
   slots: ["upgradeSlots", "stripped", "enlarged"],
   near: ["aura"],
   making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once"],
-  changes: ["addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "mounts"],
+  changes: ["addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "bladeColor", "bladeGlow", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "mounts"],
   attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "fuse", "placeBonus", "areaAttack", "sizeBonus", "steps", "persistent", "prone", "effect", "missEffect"],
   owned: ["limit", "reach", "aura", "who", "onDamage", "grabs", "statuses", "blocksActions", "lasts", "fastHealing", "crushDamage", "answers", "answersWithin", "answersOnly"],
   comesBack: ["recurs", "recurrence", "initiative", "endsOnMiss", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "special"],
@@ -409,7 +409,9 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !["talent", "feat"].includes(item.type) ) hidden.add("addsClassSkills").add("givesWeapons");
     if ( !["armor", "equipment", "weapon"].includes(item.type) ) hidden.add("givesGear");
     if ( system.rules?.has("weaponProficiency") || system.rules?.has("tripleCrit") ) hidden.delete("weaponGroup");
-    hidden.add("orders");
+    hidden.add("orders").add("lit");
+    // A blade's colour, for lightsabers and what goes into them.
+    if ( (item.type === "weapon") ? !system.lightsaber : (system.shelf !== "lightsaber") ) hidden.add("bladeColor").add("bladeGlow");
     if ( this.isEditable && (item.type === "talent") ) {
       const L = key => game.i18n.localize(key);
       context.orderLists = true;

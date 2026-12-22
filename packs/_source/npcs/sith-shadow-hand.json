@@ -2255,7 +2255,8 @@
         "form": "",
         "stackable": false,
         "quantity": 1,
-        "selfBuilt": true
+        "selfBuilt": true,
+        "bladeColor": "red"
       },
       "effects": [],
       "folder": null,

@@ -501,6 +501,13 @@ SAGA.maimPenalty = -5;
  * What it takes to change where a thing is. "quickDraw" is what drawing or holstering a weapon takes
  * for a character with the quickDraw rule.
  */
+/**
+ * A lightsaber's blade: what lighting it takes, how far it glows (squares, dim; bright to half of it) and how strongly, the
+ * colours there are, and the one it has when neither it nor its crystal says.
+ */
+SAGA.blade = { action: "swift", glow: 2, strength: 0.5, usual: "blue",
+  colors: { blue: "#2f7bff", green: "#35e04a", red: "#ff2a2a", purple: "#a04bff", yellow: "#ffe23d", orange: "#ff8c1a", cyan: "#3df0ff", silver: "#dfe8f5", white: "#ffffff", magenta: "#ff4bd0" } };
+
 SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "move", pickUp: "move", handle: "move", drop: "swift", quickDraw: "swift" };
 
 /**

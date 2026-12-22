@@ -1167,6 +1167,9 @@ export class UpgradeData extends BaseItemData {
       failLoses: new f.BooleanField({ label: "SAGA.Upgrade.failLoses" }),
       // How many times its cost it adds to what the item is worth.
       worthTimes: int("SAGA.Upgrade.worthTimes", 1, { min: 0 }),
+      // A crystal: the colour it gives a lightsaber's blade, and how many squares the blade then lights (0: as any blade).
+      bladeColor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BladeColor", choices: { "": "SAGA.Blade.noColor", ...Object.fromEntries(Object.keys(SAGA.blade.colors).map(key => [key, `SAGA.Blade.color.${key}`])) } }),
+      bladeGlow: int("SAGA.Upgrade.bladeGlow", 0, { min: 0 }),
       // Only one upgrade of the same set on an item; and only one of this very upgrade.
       alone: text("SAGA.Upgrade.alone"),
       // Fitted, it lets its item have one more upgrade of this set.
@@ -1706,6 +1709,9 @@ export class WeaponData extends BaseItemData {
       ranged: new f.BooleanField({ label: "SAGA.Item.Ranged" }),
       // A lightsaber: it counts for whatever is about lightsabers (Ataru, Weapon Finesse), whatever its group is called.
       lightsaber: new f.BooleanField({ label: "SAGA.Item.Lightsaber" }),
+      // Its blade: whether it is lit, and its colour. Empty: its crystal's.
+      lit: new f.BooleanField({ label: "SAGA.Item.Lit" }),
+      bladeColor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BladeColor", choices: { "": "SAGA.Blade.fromCrystal", ...Object.fromEntries(Object.keys(SAGA.blade.colors).map(key => [key, `SAGA.Blade.color.${key}`])) } }),
       // Built by the one who wields it (a lightsaber they made).
       selfBuilt: new f.BooleanField({ label: "SAGA.Item.SelfBuilt" }),
       // A weapon a grab or grapple is begun with, in place of bare hands (a net, a snare, a whip); "always": every attack with it is a grab (a garrote).

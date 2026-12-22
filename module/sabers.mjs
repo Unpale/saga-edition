@@ -2,6 +2,8 @@
  * Optional rule, saber lock. A Block whose check exactly equals the attack it answers negates it and locks the two blades: both
  * make an Initiative check, and the higher may make an unarmed attack on the other at once, as a free action. A tie: neither.
  */
+import { registerBlades } from "./blades.mjs";
+
 const ID = "saga-edition";
 const L = (key, data) => data ? game.i18n.format(`SAGA.SaberLock.${key}`, data) : game.i18n.localize(`SAGA.SaberLock.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -38,6 +40,7 @@ async function strike(message) {
 }
 
 export function registerSabers() {
+  registerBlades();
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const f = message.flags?.[ID]?.saberLock;
     if ( !f ) return;

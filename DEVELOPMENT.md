@@ -1641,3 +1641,11 @@ for crafting.
    telling the owner it works. Say plainly what was and was not tested.
 5. Before a pack rebuild, return the world to Setup yourself; afterwards relaunch it.
 6. Update `TODO.md` and this file when something here stops being true.
+
+## Lightsaber blades
+
+`module/blades.mjs`. A weapon marked as a lightsaber has `lit` and `bladeColor`; a crystal (an upgrade) has `bladeColor` and `bladeGlow`. The weapon's own color
+comes first, then its crystal's, then `SAGA.blade.usual`. Lighting is a swift action (`SAGA.blade.action`), putting out is free. Moving it from carried to held
+lights it for a proficient character, and it goes out when it leaves the hand (a `preUpdateItem` hook). The glow is never stored: `shineOn` sets the token's
+prepared light from `senses.mjs`, `SAGA.blade.glow` squares or the crystal's, and leaves a stronger light of the token's own alone. An attack, Block or Deflect
+with the blade out is only warned about. Tested by `tools/tests/bld.mjs`.

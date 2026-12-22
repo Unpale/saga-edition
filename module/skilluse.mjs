@@ -13,6 +13,7 @@
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
 
+import { isLit, warnOut } from "./blades.mjs";
 import { addTool } from "./toolbar.mjs";
 import { concealmentForTokens } from "./concealment.mjs";
 import { classKeys, rollModifiers } from "./modifiers.mjs";
@@ -457,6 +458,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   if ( use?.trained && !by.trained && !knows && !grantedKeys(actor).has(use.key) ) return ui.notifications.warn(U("trainedOnly", { name: use.name }));
   if ( use && !mayUse(actor, use) && !game.user.isGM ) return ui.notifications.warn(U("notGiven", { name: use.name }));
   if ( use?.onlyWithRule && !SAGA.options?.[use.onlyWithRule] ) return ui.notifications.warn(U("ruleOff", { name: use.name }));
+  // One made with a lightsaber in hand, and every blade held is out.
+  if ( [...(use?.shownWhen ?? [])].some(w => w.startsWith("holding") && w.endsWith("ightsaber")) ) { const held = (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held")); if ( held.length && !held.some(isLit) ) warnOut(held[0]); }
   if ( use ) {
     // What it needs must be to hand. (The GM may roll for a creature whose gear is not listed.)
     const missing = useChange(actor, use, "noNeeds") ? [] : missingItems(actor, use);

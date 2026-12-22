@@ -19,6 +19,7 @@ import { delay, actNow, ready, takeReadied, waitingContext } from "../waiting.mj
 import { toggleProne, toggleSqueeze, movementSkill } from "../conditions.mjs";
 import { reload, toggleStock, countsShots, tracksAmmo, ammoView } from "../ammo.mjs";
 import { modeView, switchMode } from "../firemode.mjs";
+import { bladeView, switchBlade } from "../blades.mjs";
 import { openLedger, ledgerContext } from "../ledger.mjs";
 import { installPart } from "../implants.mjs";
 import { aboardContext, crewAct, shipOrder } from "../vehicle.mjs";
@@ -139,6 +140,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       gainSlot: SagaActorSheet.#gainSlot,
       openVehicle: SagaActorSheet.#openVehicle,
       toggleStock: SagaActorSheet.#toggleStock,
+      switchBlade: SagaActorSheet.#switchBlade,
       tryToWake: SagaActorSheet.#tryToWake,
       endPersistent: SagaActorSheet.#endPersistent,
       rest: SagaActorSheet.#rest,
@@ -423,6 +425,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.attitudes = Object.fromEntries(SAGA.attitudes.map(key => [key, game.i18n.localize(`SAGA.Attitude.${key}`)]));
     context.isGM = game.user.isGM;
     context.attitudesToward = game.user.isGM ? (await import("../attitude.mjs")).attitudesToward(actor) : [];
+    // A lightsaber in hand has its switch beside its name, wherever it is listed.
+    for ( const row of rows.weapon ) if ( row.item.system.lightsaber && (row.item.system.carry === "held") ) row.blade = { lit: row.item.system.lit, color: bladeView(row.item).color };
     context.weapons = rows.weapon.map(row => {
       const kind = row.item.system.ranged ? "ranged" : "melee";
       const w = weaponNumbers(actor, row.item);
@@ -1458,6 +1462,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #gainSlot(event, target) { return gainSlot(this.actor, this.#item(target)); }
 
   static #reloadWeapon(event, target) { const item = this.#item(target); return item ? reload(this.actor, item) : null; }
+
+  /** Light a lightsaber, or put it out. */
+  static #switchBlade(event, target) { const item = this.#item(target); return item ? switchBlade(this.actor, item) : null; }
 
   static #toggleStock(event, target) { const item = this.#item(target); return item ? toggleStock(this.actor, item) : null; }
 

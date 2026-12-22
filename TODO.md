@@ -30,10 +30,6 @@ Put here at the owner's word, to be explained later: missiles.
   characters only. A trap room strikes by where a token's squares are, not its elevation in stairwells. Not done: heat, sonic and droid sensors (a trap room
   that sets off the alarm stands for them), the power surge of a coupling station, an incinerator's flare every fifth round.
 
-## Lightsabers
-
-- Switching a lightsaber on and off, and a lit one giving off light on the map.
-
 ## Workstation: what is still open
 
 - Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.

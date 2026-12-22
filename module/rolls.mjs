@@ -8,6 +8,7 @@
 
 import { penaltiesFor, autofireOf, bandsOf } from "./traits.mjs";
 import { modeView, modePicked } from "./firemode.mjs";
+import { warnOut } from "./blades.mjs";
 import { coverAboard } from "./vehicle.mjs";
 import { againstMe, under } from "./fleet.mjs";
 import { SAGA } from "./config.mjs";
@@ -1357,6 +1358,7 @@ export function rollWeaponAttack(actor, item, { asClub = false, fast = false, th
   if ( (item?.system?.grabsWith === "always") && !granted ) return import("./grapple.mjs").then(m => m.grab(actor, { weapon: item }));
   // A stripping that went badly leaves it not working until it is fixed.
   if ( item?.system?.broken ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: item.name })); return null; }
+  warnOut(item);
   const w = weaponNumbers(actor, item, rollContext(actor), { asClub, thrown });
   // Two or more sizes larger than its wielder: it cannot be used.
   if ( w.handling === "tooLarge" ) {
