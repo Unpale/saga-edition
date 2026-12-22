@@ -77,6 +77,14 @@
     </div>
   </section>
   {{/each}}
+  {{#if hasSound}}
+  <section class="field-card" data-section="sound">
+    <h3>{{localize "SAGA.Sound.own"}}</h3>
+    <div class="field-grid">
+      <div class="form-group"><label>{{localize "SAGA.Sound.ownFire"}}</label><div class="form-fields"><file-picker type="audio" name="flags.saga-edition.sound" value="{{item.flags.saga-edition.sound}}"></file-picker></div></div>
+    </div>
+  </section>
+  {{/if}}
   {{#if isHazard}}
   <section class="field-card alters" data-section="hazardSkills">
     <div class="editor-head"><h3>{{localize "SAGA.Hazard.skillsTitle"}}</h3>

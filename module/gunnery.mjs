@@ -273,7 +273,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
     // The gunner's own roll: their feats with this weapon's group and at this range count by themselves.
     message = await rollCheck(g.actor, { mod: wv.attack.total, flavor, targets: ["attack.ranged"], group: w.group ?? "", attack: true, critRange: shot.critRange,
       choices: { when: shot.when, fixed: shot.fixed, manual: how.other, notes: [breakdown, ...said], distance: how.distance, cover: [], ownArea: !single, confirmed: shot.sources, sources: shot.sources, weaponNames: shot.names,
-        craft: shot.craft, rerolls: offered?.rerolls ?? [] } });
+        craft: shot.craft, ship: weapon.uuid, rerolls: offered?.rerolls ?? [] } });
     total = message?.rolls?.[0]?.total ?? 0;
     natural = message?.flags?.[ID]?.roll?.natural ?? 0;
   }
@@ -284,7 +284,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
     const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital });
     // The same card a character's attack posts (module/card.mjs), made of the crew's own numbers.
     message = await die.toMessage({ speaker: speakerOf(vehicle), flavor: escape(flavor),
-      flags: { [ID]: { roll: { actor: vehicle.uuid, item: null, name: flavor, total, natural, damageKinds: [], history: [],
+      flags: { [ID]: { roll: { actor: vehicle.uuid, item: null, ship: weapon.uuid, name: flavor, total, natural, damageKinds: [], history: [],
         verdict: (single && (v.defense !== null)) ? { kind: "attack", name: single.name, defense: v.defense, target: single.actor.uuid, label: game.i18n.localize("SAGA.Defense.reflex") } : null,
         card: { title: flavor, sub: vehicle.name, banner: "", crit: v.crit, lines: [again ? V("fire.sameBonus", { bonus: signed(again.bonus) }) : breakdown, ...parts.map(p => `${p.label} ${signed(p.value)}`), ...said], notes: [], remember: [], mod: total - natural, dice: "1d20", attack: true, areaKind: "" } } } } });
   }

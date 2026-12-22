@@ -14,6 +14,7 @@
  * trigger is the item's own field (`detonator`), and what a mine reacts to its hazard's (`senses`, `fuse`): no names are known here.
  */
 
+import { sfx, hear, tickDown } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { inArea, areaSquares } from "./area.mjs";
@@ -179,7 +180,7 @@ async function lay({ scene: sceneId, item, detonator, count, explosive: x }, use
   const scene = game.scenes.get(sceneId), who = x.setter ? await fromUuid(x.setter) : null;
   if ( !scene || (!user.isGM && !who?.testUserPermission(user, "OWNER")) ) return false;
   x.gear = [await takeGear(item, count), await takeGear(detonator, 1)].filter(Boolean);
-  if ( x.state === "armed" ) Object.assign(x, started(x));
+  if ( x.state === "armed" ) { Object.assign(x, started(x)); sfx("chargeSet", { scene, gm: !x.seen }); }
   const [region] = await scene.createEmbeddedDocuments("Region", [{ name: x.hazard.name, color: COLOR, visibility: seenAs(x.seen), levels: x.level ? [x.level] : [], shapes: rowsOf(areaSquares(x.area, scene.grid.size), scene.grid.size), flags: { [ID]: { explosive: x } } }]);
   return region.id;
 }
@@ -202,6 +203,8 @@ async function placeWell({ scene: sceneId, id, actor: uuid, how }) {
 
 /** The totals judged, by message: one raised afterwards (a Force Point) is judged again. */
 const judged = new Map();
+/** The time when this client last looked: a stopped clock does not tick. */
+let lastSeen = 0;
 async function judge(message, again = false) {
   const r = message.flags?.[ID]?.roll, [what, sceneId, id, deed] = String(r?.call ?? "").split(":");
   if ( (what !== "explosive") || !game.users.activeGM?.isSelf || !Number.isFinite(r.total) || (again && !(r.total > judged.get(message.id))) ) return;
@@ -211,7 +214,7 @@ async function judge(message, again = false) {
   if ( deed === "set" ) {
     if ( x.state !== "loose" ) return;
     const out = setResult(r.total, x.setDc, x.safe);
-    if ( out === "armed" ) { await change(region, started(x)); return say(X("armed", { name, what: x.hazard.name })); }
+    if ( out === "armed" ) { await change(region, started(x)); sfx("chargeSet", { scene: region.parent, gm: !x.seen }); return say(X("armed", { name, what: x.hazard.name })); }
     if ( out === "boom" ) { await say(X("slipped", { name, what: x.hazard.name })); return explode(region); }
     return again ? null : say(X("notSet", { name, what: x.hazard.name }));
   }
@@ -228,7 +231,7 @@ export async function explode(region, also = "") {
   const x = dataOf(region), scene = region.parent;
   if ( !x || going.has(region.id) ) return;
   going.add(region.id);
-  await region.delete({ sagaBoom: { x: x.centre.x, y: x.centre.y, size: Math.max(2, (x.hazard.system.areaRadius ?? 1) + 1) } });
+  await region.delete({ sagaBoom: { x: x.centre.x, y: x.centre.y, size: Math.max(2, (x.hazard.system.areaRadius ?? 1) + 1), sound: x.hazard.flags?.[ID]?.sound ?? "" } });
   await hazardAttack(x.hazard, { at: { scene, level: x.level, area: x.area, ground: x.ground, also, near: { point: x.centre, ...x.place }, breach: x.breach } });
 }
 
@@ -425,12 +428,13 @@ export function registerExplosives() {
   for ( const hook of ["createRegion", "updateRegion", "deleteRegion"] ) Hooks.on(hook, (region, ...more) => {
     if ( !dataOf(region) ) return;
     const boom = (hook === "deleteRegion") ? more[0]?.sagaBoom : null;
+    if ( boom && ((region.parent === canvas?.scene) || game.user.isGM) ) hear("explosion", { own: boom.sound });
     if ( region.parent === canvas?.scene ) { if ( boom ) flash(boom); clearArea(); draw(); drawBar(); }
   });
   Hooks.on("sightRefresh", inView);
   Hooks.on("updateWorldTime", timersDue);
   Hooks.on("moveToken", (token, movement, options) => { if ( !options?.sagaPushed ) stepped(token, movement); });
-  Hooks.once("ready", () => setInterval(() => { timersDue(); if ( bar ) drawBar(); }, 1000));
+  Hooks.once("ready", () => setInterval(() => { timersDue(); if ( bar ) drawBar(); if ( shownTime() !== lastSeen ) tickDown(chargesOn(canvas?.scene).map(dataOf).filter(x => (x.state === "armed") && Number.isFinite(x.end) && (x.seen || game.user.isGM)).map(x => x.end), lastSeen = shownTime()); }, 1000));
   Hooks.on("createChatMessage", message => judge(message));
   Hooks.on("updateChatMessage", message => { if ( judged.has(message.id) ) judge(message, true); });
   Hooks.on("renderChatMessageHTML", (message, html) => {

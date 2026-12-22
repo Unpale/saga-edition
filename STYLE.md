@@ -72,6 +72,9 @@ a dead one is a dark screen with "No signal". The Station panel (`#saga-stationp
 **Lightsaber Construction** (`.saga-saber`). The one picture in it is the lightsaber itself, drawn above the choices in its own color and length and changing with them; everything below is
 ordinary chips, with the numbers in readout tiles beside the button.
 
+**Sound Effects** (`.saga-sounds`). A row for each moment, one group at a time: its name (dim until it has a sound), its files as sunken tags with a cross, a quiet
+"Add a sound", then volume, "GM only" and a play button once there is something to play.
+
 **Scene** (`.saga-scene`). What everybody looks at while a skill challenge is played: the picture across the top (almost half the window for players, a strip for
 the GM), what the heroes want in the display face at its foot, the score, the portraits, and the story beside them. Players press nothing until the GM calls for a roll.
 People play over voice: a player's screen never asks them to type what they have just said.

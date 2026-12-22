@@ -12,6 +12,7 @@
  * Whoever may slip by is asked for the check on a card; the GM's client judges it, and again when the result is raised.
  */
 
+import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { K, consolesOf, consoleOf, changeConsole, dcOf, stationOf, soundAlarm, silenceAlarm, pickPoint, switchLights, besideConsole, sitter, toGM, toAll } from "./consoles.mjs";
@@ -150,9 +151,9 @@ async function judge(message, again = false) {
 /** What there is no slipping past happens. */
 async function caught(scene, kind, id, tokenId, i, messageId = "") {
   const token = scene.tokens.get(tokenId), name = token?.name ?? "", con = consoleOf(scene, id);
-  if ( kind === "zone" ) { const z = zoneOf(scene, id), h = z ? (await zoneHazards(scene, z))[Number(i)] : null; return (h && token) ? hazardAttack(h, { tokens: [token] }) : null; }
+  if ( kind === "zone" ) { const z = zoneOf(scene, id), h = z ? (await zoneHazards(scene, z))[Number(i)] : null; return (h && token) ? hazardAttack(h, { tokens: [token], trap: true }) : null; }
   const had = stationOf(scene).alarm?.id;
-  if ( kind === "camera" ) { await toGM(D("spotted", { name, what: con?.name ?? "" })); if ( con?.spots === "alarm" ) await soundAlarm(scene, SAGA.camera.alarm); }
+  if ( kind === "camera" ) { sfx("spotted", { gm: true }); await toGM(D("spotted", { name, what: con?.name ?? "" })); if ( con?.spots === "alarm" ) await soundAlarm(scene, SAGA.camera.alarm); }
   if ( kind === "wire" ) await sets(scene, con, name);
   const now = stationOf(scene).alarm?.id;
   if ( failed.has(messageId) && now && (now !== had) && !had ) failed.get(messageId).alarm = now;
@@ -178,6 +179,7 @@ async function sets(scene, wire, name) {
   if ( !wire || wire.broken ) return;
   const [what, id] = String(wire.sets ?? "tell").split(":");
   await changeConsole(scene, wire.id, c => { c.found = true; });
+  sfx("trap", { scene });
   await toAll(D("tripped", { name }));
   if ( what === "alarm" ) return soundAlarm(scene, SAGA.camera.alarm);
   const region = id ? scene.regions.get(id) : null;
@@ -255,7 +257,7 @@ async function strike(scene, region, token, when) {
     if ( h.system.inZone && (h.system.inZone !== when) ) continue;
     const way = h.system.skills.find(s => s.avoids);
     if ( way ) await ask(token, D("zoneNear", { name: token.name, what: h.name }), way.skill, `danger:${scene.id}:zone:${region.id}:${token.id}:${i}`);
-    else await hazardAttack(h, { tokens: [token] });
+    else await hazardAttack(h, { tokens: [token], trap: true });
   }
 }
 

@@ -612,6 +612,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         }
         return [{ field, name: `system.${name}`, value: stored[name] }];
       });
+    context.hasSound = ["weapon", "forcePower", "hazard"].includes(item.type) || ((item.type === "vehicleSystem") && (system.category === "weapon"));
     // The fields in groups, so the sheet reads as a few cards and not one long column.
     // A hazard's fields go in its own two cards, whatever other card has a field of the same name.
     const own = (item.type === "hazard") ? ["attacks", "comesBack"] : [];

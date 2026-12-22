@@ -1427,6 +1427,24 @@ nothing and are never shown a list of skills, only the picture, the score and th
 and a bonus with its reason (a skill that hero has used before is marked), and then a button to roll appears for that player; the roll finds its ask by its call.
 The GM changes the picture at any time (`run.pic`), and a scene may bring its own. In secret only the GM has the panel, and counts rolls made in the chat with "Count a Roll". Tested by `tools/tests/chl.mjs`.
 
+### Sound effects (`sounds.mjs`, `sound-window.mjs`)
+
+GM Tools, Sound Effects. What can have a sound is `SAGA.sounds`, by group; its words are `SAGA.Sound.moment`. The world setting `sounds` holds
+the files, volume and "GM only" of each; an empty one is silent. No sounds are shipped (two moments start with a file of Foundry's own). The client setting
+`soundVolume` is each user's own. A new moment: a key in `SAGA.sounds`, its words, and one of the two ways below.
+
+- What every client learns of anyway (a card in the chat, a changed actor or item) each notices by itself with the hooks in `sounds.mjs`, and only if
+  that user can see the card or the token. `preUpdateActor` and `preUpdateItem` pass the values from before in `options.sagaHeard`; `sagaQuiet` in an
+  update's options keeps it silent (taking damage back).
+- Everything else calls `sfx("moment", { scene, gm, actor, own })` where it happens. It reaches all clients over the socket (`op: "sound"`); each decides whether
+  it hears it. What is secret passes `gm: true`.
+
+One thing makes one sound: a list of moments plays the first that has a file (stun, then autofire, then the weapon's group), what befalls one actor within
+0.3 seconds plays the weightiest, and the same moment within its `gap` plays once. A roll's result follows its shot by 0.45 seconds. A thing's own sound is
+the flag `sound` on a weapon, ship's weapon, Force power or hazard, and `sound` / `soundDown` on an actor: flags, so the packs need no rebuild.
+Silent on purpose: ordinary checks, initiative, damage rolls, moving, shopping, conditions starting and ending. Test: `tools/tests/snd.mjs`. The window is
+a file of its own because the offline tests load `sounds.mjs` without Foundry's application classes.
+
 ## 13. Skill uses (`skilluse.mjs`)
 
 134 uses in the `skill-uses` pack, plus any `skillUse` item in the world's Items (a world item replaces

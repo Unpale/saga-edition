@@ -9,6 +9,7 @@
  * over and takes that from everyone. A use longer than the bank only tells the GM how long it takes, with a button to move
  * the clock that far: who does what meanwhile is the GM's to ask. Banks rest while the clock runs with real time.
  */
+import { sfx, tickDown } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -167,6 +168,7 @@ async function countdownsDue() {
   await game.settings.set(ID, "countdowns", list.filter(c => c.end > now));
   const ChatMessage = foundry.documents.ChatMessage.implementation;
   // (Quiet: whoever started it says what comes of it.)
+  if ( due.some(c => !c.quiet) ) sfx("timeUp", { gm: !due.some(c => !c.quiet && c.shown) });
   for ( const c of due.filter(c => !c.quiet) ) await ChatMessage.create({ ...(c.shown ? {} : { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) }),
     content: `<div class="saga-effect-card"><p><i class="fa-solid fa-hourglass-end" inert></i> <strong>${escape(C("over", { label: c.label }))}</strong></p>`
       + (c.bomb ? `<button type="button" data-saga-bomb="${escape(c.bomb)}"><i class="fa-solid fa-burst" inert></i> ${escape(game.i18n.format("SAGA.Bomb.setOff", { damage: c.bomb }))}</button>` : "") + `</div>` });
@@ -264,12 +266,14 @@ function render() {
 }
 
 /** Each second: only the numbers change. Once a minute the GM's client moves the world's clock along. */
-let lastCommit = Date.now();
+let lastCommit = Date.now(), lastSeen = 0;
 function tick() {
   const line = panel?.querySelector("[data-clock]");
   if ( line ) line.innerHTML = clockLine();
   const now = shownTime();
   for ( const el of panel?.querySelectorAll("[data-left]") ?? [] ) el.textContent = leftText(Number(el.dataset.left) - now);
+  // (A stopped clock does not tick; in a fight each round moves it.)
+  if ( now !== lastSeen ) { lastSeen = now; tickDown(countdowns().filter(c => c.shown || game.user.isGM).map(c => c.end), now); }
   if ( ticking() && game.users.activeGM?.isSelf && (Date.now() - lastCommit >= 60000) ) { lastCommit = Date.now(); commit(); }
 }
 

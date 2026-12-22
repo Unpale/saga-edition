@@ -8,6 +8,7 @@
  *   Arming: 1d6 rounds, rolled for the GM alone, as a secret countdown; it cannot be disarmed. When it runs out the GM sets it
  *   off where it lies: an area attack (SAGA.packBomb.attack), a burst of SAGA.packBomb.radius squares, half damage on a miss.
  */
+import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -77,6 +78,7 @@ export async function armBomb(actor, item) {
 /** Its explosion, as a hazard of the moment, placed where it lies. */
 async function setOff(damage) {
   const { hazardAttack } = await import("./hazards.mjs");
+  sfx("explosion");
   return hazardAttack({ name: B("name"), img: "icons/svg/explosion.svg", uuid: "", owner: "", ownerName: "",
     system: { cl: 0, attack: SAGA.packBomb.attack, defense: "reflex", damage, damageType: "energy", halfOnMiss: true, area: "burst", areaRadius: SAGA.packBomb.radius,
       steps: 0, skills: [], kinds: [], statuses: [], modifiers: [], recurrence: "", special: "" } });

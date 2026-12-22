@@ -1,0 +1,213 @@
+/**
+ * Sounds for what happens in play: a blaster fired, a blade lit, somebody hurt, an alarm. The GM picks the files in the Sound Effects window;
+ * a moment without one is silent. No sounds come with the system.
+ *
+ *     World setting "sounds": { moment: { files: [path], volume: 0 to 1, gm: only the GM hears it } }. What there is to set: SAGA.sounds.
+ *     Client setting "soundVolume": how loud this user has them, 0 for none.
+ *     Flag "sound" on a weapon, a ship's weapon, a Force power, a hazard: its own, in place of its kind's. Flags "sound" (hurt) and "soundDown"
+ *     (brought down) on an actor.
+ *
+ * Two ways a moment is noticed. What everybody's client learns of anyway (a card in the chat, a document changed) each client hears of by itself:
+ * the hooks below. The rest is said by the client it happens on, with sfx(), to all of them:
+ *
+ *     sfx("alarm", { scene })             scene: only those looking at it (the GM always)
+ *     sfx("timeUp", { gm: true })         only the GM
+ *     sfx("trap", { own: path })          its own sound first
+ */
+import { SAGA } from "./config.mjs";
+import { addTool } from "./toolbar.mjs";
+
+const ID = "saga-edition", VOLUME = 0.8;
+
+/* -------------------------------------------- */
+/*  Pure parts                                  */
+/* -------------------------------------------- */
+
+export const momentOf = key => Object.values(SAGA.sounds).find(g => key in g)?.[key] ?? null;
+
+/** What is set for a moment, with what it has when nobody has touched it. */
+export function setFor(key, stored = {}) {
+  const def = momentOf(key) ?? {}, mine = stored?.[key] ?? {};
+  return { files: mine.files ?? (def.preset ? [def.preset] : []), volume: mine.volume ?? VOLUME, gm: !!def.gm || !!mine.gm };
+}
+
+/** The first of some moments that has a sound: { key, src, volume, gm }, or null. own: a file that goes before any. pick: which of so many. */
+export function choose(keys, stored, own = "", pick = n => Math.floor(Math.random() * n)) {
+  const list = [keys].flat().filter(k => k && momentOf(k));
+  if ( own && list.length ) { const { volume, gm } = setFor(list[0], stored); return { key: list[0], src: own, volume, gm }; }
+  for ( const key of list ) { const s = setFor(key, stored); if ( s.files.length ) return { key, src: s.files[pick(s.files.length)], volume: s.volume, gm: s.gm }; }
+  return null;
+}
+
+/** The moments a shot or a blow may be, the most particular first. w: the weapon's fields, if there is one. */
+export function shotKinds(w, { melee = false, stun = false, autofire = false, unarmed = false, group = "" } = {}) {
+  const g = w?.group || group, out = [];
+  if ( unarmed || w?.natural ) return ["unarmed"];
+  if ( w?.lightsaber || (g === "Lightsabers") ) return ["lightsaber"];
+  if ( stun && !melee ) out.push("stun");
+  if ( autofire && !melee ) out.push("autofire");
+  out.push((g === "Grenades") ? "grenades" : melee ? ((g === "Advanced Melee Weapons") ? "advancedMelee" : "melee") : ({ Pistols: "pistols", Rifles: "rifles", "Heavy Weapons": "heavy" }[g] ?? "ranged"));
+  return out;
+}
+
+/** The same for a ship's weapon. */
+export function shipKind(w) {
+  if ( w.tractor || (w.range === "tractorBeam") ) return "shipTractor";
+  if ( w.guided || (w.range === "missile") ) return "shipMissile";
+  if ( w.ion || (w.range === "ionCannon") ) return "shipIon";
+  return { laserCannon: "shipLaser", pointDefense: "shipLaser", turbolaser: "shipTurbolaser" }[w.range] ?? "shipBlaster";
+}
+
+/** How a roll came out: "crit", "hit", "miss", with the natural 20 or 1 where that is all there is to say. */
+export function outcomeKinds(r) {
+  const v = r.verdict, attack = v?.kind === "attack", d20 = !r.card || (r.card.dice !== "");
+  const nat = (d20 && (r.natural === 20)) ? "natural20" : (d20 && (r.natural === 1)) ? "natural1" : "";
+  if ( !attack ) return nat ? [nat] : [];
+  const hit = (r.natural !== 1) && ((r.natural === 20) || (r.total >= v.defense));
+  if ( !hit ) return [nat, "miss"].filter(Boolean);
+  return [r.card?.crit ? "crit" : "", nat, "hit"].filter(Boolean);
+}
+
+/** What a change to an actor sounds like, the weightiest first. was: before it; now: after. */
+export function harmKinds(was, now, vehicle = false) {
+  const out = [];
+  if ( now.condition > was.condition ) out.push(vehicle ? "shipHurt" : "condition");
+  if ( (now.hp < was.hp) || (now.temp < was.temp) ) out.push(vehicle ? "shipHurt" : "hurt");
+  return [...new Set(out)];
+}
+
+/* -------------------------------------------- */
+/*  Playing                                     */
+/* -------------------------------------------- */
+
+export const stored = () => game.settings.get(ID, "sounds") ?? {};
+const last = new Map();
+
+/** Play a moment on this client alone, if it has a sound. Several of the same at once are one. */
+export function hear(keys, { own = "", gm = false, wait = 0 } = {}) {
+  const mine = game.settings.get(ID, "soundVolume") / 100, s = choose(keys, stored(), own);
+  if ( !s || !(mine > 0) || !(s.volume > 0) || game.audio.locked || ((gm || s.gm) && !game.user.isGM) ) return false;
+  const now = Date.now(), gap = momentOf(s.key).gap ?? 150;
+  if ( now - (last.get(s.key) ?? 0) < gap ) return true;
+  last.set(s.key, now);
+  if ( wait ) setTimeout(() => sound(s.src, s.volume * mine), wait); else sound(s.src, s.volume * mine);
+  return true;
+}
+export const sound = (src, volume) => game.audio.play(src, { volume, context: game.audio.interface }).catch(err => { console.warn(`${ID} | sound ${src}`, err); return null; });
+
+const looking = scene => !scene || game.user.isGM || (canvas?.scene?.id === scene);
+/** Say to every client that something happened. actor: only those who can know of it. */
+export function sfx(keys, { own = "", gm = false, scene = null, actor = null } = {}) {
+  if ( !game.ready || !choose(keys, stored(), own) ) return;
+  const data = { keys, own, gm, scene: scene?.id ?? scene ?? null, actor: actor?.uuid ?? null };
+  if ( !gm || !game.user.isGM || (game.users.filter(u => u.active && u.isGM).length > 1) ) game.socket.emit(`system.${ID}`, { op: "sound", data });
+  if ( gm && !game.user.isGM ) return;
+  heardOf(data);
+}
+function heardOf({ keys, own, gm, scene, actor }) {
+  if ( !looking(scene) || (actor && !knows(fromUuidSync(actor))) ) return;
+  hear(keys, { own, gm });
+}
+
+/** Whether this user can know what happens to an actor: theirs, a player's, or one they could see on the map. */
+function knows(actor) {
+  if ( game.user.isGM || actor?.isOwner ) return true;
+  const tokens = actor?.token ? [actor.token] : (actor?.getActiveTokens?.(false, true) ?? []), here = tokens.filter(t => t.parent === canvas?.scene);
+  return here.length ? here.some(t => !t.hidden) : !!actor?.hasPlayerOwner;
+}
+
+/* -------------------------------------------- */
+/*  Noticing                                    */
+/* -------------------------------------------- */
+
+/** What befalls one actor within a moment is one sound: the weightiest that has one. */
+const WEIGHT = ["killed", "shipDestroyed", "down", "condition", "shipHurt", "hurt", "shipShields", "shield"], harmed = new Map();
+function harm(actor, keys) {
+  if ( !keys.length || actor.token?.flags?.[ID]?.thing || !knows(actor) ) return;
+  const waits = harmed.get(actor.uuid);
+  if ( waits ) return keys.forEach(k => waits.add(k));
+  const set = new Set(keys);
+  harmed.set(actor.uuid, set);
+  setTimeout(() => {
+    harmed.delete(actor.uuid);
+    const list = WEIGHT.filter(k => set.has(k)), fell = ["killed", "shipDestroyed", "down"].includes(list[0]), f = actor.flags?.[ID] ?? {};
+    hear(list, { own: fell ? (f.soundDown || f.sound) : ["shield", "shipShields"].includes(list[0]) ? "" : f.sound });
+  }, 300);
+}
+
+/** A card in the chat. */
+function onCard(message) {
+  if ( !message.visible || !message.isContentVisible ) return;
+  const f = message.flags?.[ID] ?? {}, r = f.roll;
+  if ( f.jumped ) hear("hyperspace");
+  if ( f.absorbed ) { const a = fromUuidSync(f.absorbed); if ( a ) harm(a, [(a.type === "vehicle") ? "shipShields" : "shield"]); }
+  if ( !r || r.card?.damageOnly ) return;
+  const actor = r.actor ? fromUuidSync(r.actor) : null;
+  let first = false;
+  if ( r.power ) {
+    const power = fromUuidSync(r.power), kinds = [...(power?.system?.descriptors ?? [])];
+    first = hear([kinds.includes("darkSide") ? "darkPower" : "", "power"], { own: power?.flags?.[ID]?.sound });
+  }
+  else if ( r.ship ) { const w = fromUuidSync(r.ship); if ( w ) first = hear(shipKind(w.system), { own: w.flags?.[ID]?.sound }); }
+  else if ( r.card?.attack && !r.initiative ) {
+    const w = actor?.items?.get(r.item) ?? null, melee = (r.targets ?? []).some(t => t.startsWith("attack.melee")) && !r.thrown;
+    first = hear(shotKinds(w?.system, { melee: melee || r.asClub, stun: r.stun, group: r.group, unarmed: (r.group === "Unarmed") || (r.when ?? []).includes("unarmed"),
+      autofire: (r.areaIn?.kind === "autofire") || (r.when ?? []).includes("autofire") }), { own: w?.flags?.[ID]?.sound });
+  }
+  else {
+    const did = Object.entries(SAGA.soundUses).find(([, uses]) => uses.some(u => (r.tags ?? []).includes(u)))?.[0], v = r.verdict;
+    if ( did && (r.natural !== 1) && (!v || (r.total >= (v.dc ?? v.defense ?? 0))) ) first = hear(did);
+  }
+  hear(outcomeKinds(r), { wait: first ? 450 : 0 });
+}
+
+const BEFORE = { hp: "hp.value", temp: "hp.temp", condition: "condition", forcePoints: "forcePoints.value", destinyPoints: "destinyPoints.value", credits: "credits", level: "forcePoints.grantedLevel", wind: "secondWind.used", spent: "secondWind.spent" };
+const reading = actor => Object.fromEntries(Object.entries(BEFORE).map(([k, path]) => [k, Number(foundry.utils.getProperty(actor.system, path)) || 0]));
+function onActor(actor, changes, options) {
+  const was = options.sagaHeard?.[actor.id];
+  if ( !was || options.sagaQuiet || !knows(actor) ) return;
+  const now = reading(actor), vehicle = actor.type === "vehicle", levels = now.level > was.level;
+  if ( levels ) return hear("levelUp");
+  harm(actor, harmKinds(was, now, vehicle));
+  if ( (now.wind > was.wind) || (now.spent > was.spent) ) hear(["secondWind", "healed"]);
+  else if ( (now.hp > was.hp) && !vehicle ) hear("healed");
+  if ( now.forcePoints < was.forcePoints ) hear("forcePoint");
+  if ( now.destinyPoints < was.destinyPoints ) hear("destinyPoint");
+  if ( now.credits > was.credits ) hear("credits");
+}
+function onItem(item, changes, options) {
+  const was = options.sagaHeard?.[item.id], actor = item.parent;
+  if ( !was || !actor || !knows(actor) ) return;
+  if ( ("lit" in (changes.system ?? {})) && (!!was.lit !== !!item.system.lit) ) hear(item.system.lit ? "ignite" : "extinguish");
+  if ( item.system.ammoLeft > was.ammo ) hear("reload");
+  if ( (item.type === "vehicleSystem") && item.flags?.[ID]?.out && !was.out ) hear("systemOut");
+}
+
+/** The last seconds of something that runs out, on this client. (Real time: module/clock.mjs, module/explosives.mjs.) */
+export function tickDown(ends, now) { if ( ends.some(e => (e > now) && (e - now <= SAGA.soundTicks)) ) hear("tick"); }
+
+/* -------------------------------------------- */
+
+/** Loaded beforehand, so that the first shot is heard when it is fired. */
+async function ahead() {
+  if ( !(game.settings.get(ID, "soundVolume") > 0) ) return;
+  for ( const src of new Set(Object.values(SAGA.sounds).flatMap(g => Object.keys(g)).flatMap(k => setFor(k, stored()).files)) ) await game.audio.preload(src).catch(() => null);
+}
+
+export function registerSounds() {
+  game.settings.register(ID, "sounds", { scope: "world", config: false, type: Object, default: {}, onChange: () => { foundry.applications.instances.get("saga-sounds")?.render(); ahead(); } });
+  game.settings.register(ID, "soundVolume", { name: "SAGA.Sound.mine.name", hint: "SAGA.Sound.mine.hint", scope: "client", config: true, type: Number, default: 100, range: { min: 0, max: 100, step: 5 } });
+  Hooks.on("createChatMessage", onCard);
+  Hooks.on("preUpdateActor", (actor, changes, options) => { if ( changes.system ) (options.sagaHeard ??= {})[actor.id] = reading(actor); });
+  Hooks.on("updateActor", onActor);
+  Hooks.on("preUpdateItem", (item, changes, options) => { if ( item.parent && (changes.system || changes.flags) ) (options.sagaHeard ??= {})[item.id] = { lit: !!item.system.lit, ammo: item.system.ammoLeft ?? Infinity, out: !!item.flags?.[ID]?.out }; });
+  Hooks.on("updateItem", onItem);
+  Hooks.on("createActiveEffect", effect => {
+    const actor = effect.parent, vehicle = actor?.type === "vehicle";
+    if ( !(actor instanceof foundry.documents.Actor) ) return;
+    if ( effect.statuses.has("dead") ) harm(actor, [vehicle ? "shipDestroyed" : "killed"]);
+    else if ( effect.statuses.has("unconscious") && !vehicle ) harm(actor, ["down"]);
+  });
+  Hooks.once("ready", () => { game.socket.on(`system.${ID}`, ({ op, data } = {}) => { if ( op === "sound" ) heardOf(data); }); ahead(); });
+  addTool("sagaSounds", { title: "SAGA.Sound.title", icon: "fa-solid fa-volume-high", gm: true, open: async () => (await import("./sound-window.mjs")).openSounds() });
+}

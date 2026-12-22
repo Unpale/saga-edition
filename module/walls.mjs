@@ -16,6 +16,7 @@
  * One stretch attacked by itself (a wall is a target like any other) is module/objects.mjs.
  */
 
+import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { inArea } from "./area.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -202,8 +203,10 @@ async function cut(wall, parts, taken, steps, down) {
     } else { w.taken = taken.slice(r.from, r.to + 1); w.steps = steps.slice(r.from, r.to + 1); }
     return data;
   });
-  await wall.parent.createEmbeddedDocuments("Wall", made);
+  const scene = wall.parent;
+  await scene.createEmbeddedDocuments("Wall", made);
   await wall.delete();
+  if ( down.some(Boolean) ) sfx("wallBroken", { scene });
 }
 
 /** One stretch of a wall has taken so much now, or given way: { taken, steps, down }. Done by the GM's client. */

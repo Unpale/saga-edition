@@ -6,6 +6,7 @@
  * to say what comes of it. A door stuck by its shot panel (module/consoles.mjs) does not move for a pick: the panel is mended, or the door broken.
  */
 
+import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { besides } from "./walls.mjs";
 import { squaresApart } from "./threat.mjs";
@@ -58,6 +59,7 @@ async function judge(message, again = false) {
   if ( roll.total >= dc ) {
     failed.delete(message.id);
     await wall.update({ ds: CONST.WALL_DOOR_STATES.CLOSED });
+    sfx("lockOpened", { scene: wall.parent });
     return say(L("opened", { name, door: nameOf(wall) }));
   }
   failed.set(message.id, roll.total);

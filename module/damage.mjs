@@ -279,7 +279,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const escape = foundry.utils.escapeHTML;
   const note = await foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    flags: { "saga-edition": { undo: before, dealt, ...lostTo(before, r.hp), round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
+    flags: { "saga-edition": { undo: before, dealt, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
     content: `<div class="saga-damage-result">${lines.map(line => `<p>${escape(line)}</p>`).join("")}
       ${sacrifice ? `<div class="saga-card-buttons"><button type="button" data-saga-sacrifice="1"><i class="fa-solid fa-hand" inert></i> ${game.i18n.localize("SAGA.Droid.sacrifice")}</button></div>` : ""}
       ${holds.length ? `<div class="saga-card-buttons">${holds.map((h, i) => `<button type="button" data-saga-hold-on="${i}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.ForcePower.holdOn", h))}</button>`).join("")}</div>` : ""}
@@ -305,7 +305,7 @@ export async function undoDamage(message, { quiet = false } = {}) {
   const actor = was ? fromUuidSync(was.actor) : null;
   if ( !was || message.flags["saga-edition"].undone ) return;
   if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
-  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy });
+  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy }, { sagaQuiet: true });
   for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) });
   if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": was.shield.rating });
   for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });

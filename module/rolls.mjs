@@ -490,7 +490,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     speaker: speakerFor(actor),
     flavor: escape(flavor),
     flags: { [ID]: { roll: { actor: actor.uuid, round: (attack && game.combat?.started) ? `${game.combat.id}.${game.combat.round}` : "", item: item?.id ?? null, targets, group, weaponNames: choices?.weaponNames ?? [], tags: choices?.tags ?? [], offers, asClub, aimed, stun, thrown, when: [...(choices?.when ?? []), ...(beatBy5 ? ["beatBy5"] : [])], sources: choices?.sources ?? [...new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean))], distance: choices?.distance ?? null, allies: choices?.allies ?? null, damageType: choices?.damageType ?? "", area: struck?.targets ?? null,
-      name: flavor, total: roll.total, natural, verdict, gains: choices?.gains ?? null, fixedDamage: choices?.fixedDamage ?? null, call: choices?.call ?? null, areaIn: area ?? null, damageKinds, initiative, maim: !!choices?.maim, forceDie: choices?.forceDie ?? null, power: choices?.power ?? null,
+      name: flavor, total: roll.total, natural, verdict, gains: choices?.gains ?? null, fixedDamage: choices?.fixedDamage ?? null, call: choices?.call ?? null, areaIn: area ?? null, damageKinds, initiative, maim: !!choices?.maim, forceDie: choices?.forceDie ?? null, power: choices?.power ?? null, ship: choices?.ship ?? null,
       // What an effect used up by this attack said of its damage: the damage roll from this card still has it.
       carried,
       // What the card is drawn from (module/card.mjs). A reroll or a Force Point adds to "history".

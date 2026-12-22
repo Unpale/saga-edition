@@ -17,6 +17,7 @@
  * Shot, a console is dead until somebody mends it. A door panel shot leaves its doors stuck as they are (and the other panels of those doors
  * dead); an ion hit opens them first. A stuck door carries flags.saga-edition.stuck, and no player can move it.
  */
+import { sfx } from "./sounds.mjs";
 import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -200,12 +201,13 @@ const save = (scene, con) => {
 
 const pick = list => Array.isArray(list) ? list[Math.floor(Math.random() * list.length)] : list;
 /** The computer says something: a line of its personality's. */
-function say(con, key, { attitude = 0, x = "" } = {}) {
+function say(con, key, { attitude = 0, x = "", sound = "" } = {}) {
   const voice = VOICES[con.voice] ?? VOICES.regular, talk = con.talk;
   let line = (key === "hi") ? voice.hi[attitude] : (key === "no") ? voice.no[Math.min(FRIENDLY, attitude)] : pick(voice[key]);
   if ( line.includes("{n}") ) { talk.count = Math.max(0, (talk.count ?? 31) - 1); line = line.replaceAll("{n}", talk.count); }
   line = line.replaceAll("{x}", x).replace(/^[^a-z0-9]*[a-z]/i, c => c.toUpperCase());
   talk.log.push({ k: "pc", t: line });
+  sfx([sound || (["no", "out", "fail"].includes(key) ? "denied" : ""), "computer"]);
 }
 const note = (con, text) => { con.feed = [text, ...(con.feed ?? [])]; };
 export const toGM = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
@@ -265,7 +267,7 @@ async function carryOut(scene, con, actor, raw, roll) {
       const r = accessResult(SAGA.consoles[con.kind].way, at, roll.total - (dcOf(scene, con.how || SAGA.consoles[con.kind].how) + harder));
       con.attitudes = { ...(con.attitudes ?? {}), [actor.id]: r.attitude };
       con.locked = r.locked;
-      say(con, r.locked ? "out" : !r.ok ? "fail" : (r.attitude >= FRIENDLY) ? "in" : "hi", { attitude: r.attitude });
+      say(con, r.locked ? "out" : !r.ok ? "fail" : (r.attitude >= FRIENDLY) ? "in" : "hi", { attitude: r.attitude, sound: r.ok ? "granted" : "denied" });
       note(con, r.ok ? K("feed.in", { name: talk.name, attitude: K(`attitude.${r.attitude}`) }) : K(r.locked ? "feed.lockedOut" : r.told ? "feed.told" : "feed.failed", { name: talk.name, what: "/access" }));
       if ( r.told ) await toGM(K("feed.told", { name: talk.name }));
       if ( r.alarm ) await soundAlarm(scene, r.alarm);
@@ -311,6 +313,7 @@ async function carryOut(scene, con, actor, raw, roll) {
     what = w.what; say(con, "activate", { x: what });
     // (A trap room goes on or off; what else comes of it is the GM's to say.)
     const zone = zonesFor(scene, con).find(r => r.name === what), on = zone ? await flipZone(scene, zone) : null;
+    sfx("activated", { scene });
     await toAll(K((on === null) ? "activated" : on ? "switchedOn" : "switchedOff", { what, name: talk.name }));
   }
   else if ( w.cmd === "cameras" ) { con.cameras = !(con.cameras ?? true); what = K(con.cameras ? "on" : "off"); say(con, con.cameras ? "camerasOn" : "cameras"); await toGM(K(con.cameras ? "feed.camerasOn" : "feed.camerasOff", { name: con.name })); }
@@ -425,6 +428,7 @@ export async function startWipe(scene, rounds) {
   const { addCountdown } = await import("./clock.mjs"), id = foundry.utils.randomID(), seconds = Math.max(1, rounds) * 6;
   await addCountdown({ id, label: K("wipe"), seconds, quiet: true });
   await setStation(scene, { wipe: { id, end: game.time.worldTime + seconds } });
+  sfx("wipe", { scene });
   await toAll(K("wipeStarts"));
 }
 export async function stopWipe(scene) {
@@ -463,7 +467,7 @@ export async function soundAlarm(scene, level) {
   if ( st.alarm ) await endCountdown(st.alarm.id);
   await addCountdown({ id, label: K((lv === 1) ? "techniciansCome" : "guardsCome"), seconds, shown: false });
   await setStation(scene, { alarm: { id, level: lv, end: game.time.worldTime + seconds }, alert: alertAfter(lv, st.alert) });
-  if ( !st.alarm ) await toAll(K("alarmSounds"));
+  if ( !st.alarm ) { sfx("alarm", { scene }); await toAll(K("alarmSounds")); }
 }
 
 export async function silenceAlarm(scene) {

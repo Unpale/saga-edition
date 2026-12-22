@@ -59,6 +59,7 @@ import { registerRiding } from "./module/riding.mjs";
 import { registerChallenges } from "./module/challenge-builder.mjs";
 import { registerEncounters } from "./module/encounter.mjs";
 import { registerDice } from "./module/dice.mjs";
+import { registerSounds } from "./module/sounds.mjs";
 import { registerToolbar } from "./module/toolbar.mjs";
 import { registerSenses } from "./module/senses.mjs";
 import { registerProjects } from "./module/projects.mjs";
@@ -177,6 +178,7 @@ Hooks.once("init", () => {
   registerChallenges();
   registerEncounters();
   registerDice();
+  registerSounds();
   registerToolbar();
   registerSenses();
   registerFireModes();

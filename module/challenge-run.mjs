@@ -11,6 +11,7 @@
  *     pic: { src, stage }: the picture the GM has put up, until the next scene brings its own.
  *     A roll belongs to an ask by its call, "challenge:<run>:<ask>:<key>". A roll made without one may be counted by the GM.
  */
+import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { addTool } from "./toolbar.mjs";
@@ -165,6 +166,7 @@ async function foeActs() {
 async function finish() {
   const run = running(), st = C.standing(run);
   if ( !st.over && !(await foundry.applications.api.DialogV2.confirm({ window: { title: run.ch.name }, content: `<p>${esc(T("breakOff"))}</p>`, rejectClose: false })) ) return;
+  if ( st.over ) sfx((st.over === "won") ? "won" : "lost");
   if ( st.over ) await post(`<p><b>${esc(T(st.over))}</b></p>${(st.over === "won" ? run.ch.win.text : run.ch.lose.text) ? `<p>${esc(st.over === "won" ? run.ch.win.text : run.ch.lose.text)}</p>` : ""}`);
   return game.settings.set(ID, "challengeRun", {});
 }

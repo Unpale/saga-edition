@@ -13,6 +13,7 @@
  *
  *     Everything it does comes from its fields. See HazardData in data/item.mjs.
  */
+import { sfx } from "./sounds.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
 import { immuneTo as turnedAway, immunityText } from "./immunity.mjs";
@@ -186,9 +187,9 @@ export async function placeHazard(h, shape, from = null) {
  * @param {object} [o.at]        Where it already lies: { scene, level, area, ground, near, breach, also }. also: a token it hits wherever it is; ground: what becomes of the ground; near: what it does to the
  *                               structure it was put against ({ point, times, ignoreDR }); breach: past the damage threshold of walls and doors
  */
-export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null } = {}) {
+export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null, trap = false } = {}) {
   const hazard = source.system?.toObject || source.uuid ? plain(source) : foundry.utils.deepClone(source);
-  const h = hazard.system;
+  const h = hazard.system, noise = source.flags?.[ID]?.sound ?? hazard.flags?.[ID]?.sound ?? "";
   const covers = new Map();
   let placed = null;
   if ( h.area && !tokens && !again && (at || canvas?.ready) ) {
@@ -217,6 +218,8 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   // Dice that go by the gravity where it happens: that of the scene of whoever it falls on.
   const pull = h.gravityDice ? SAGA.gravity[(aimed[0]?.parent ?? canvas?.scene)?.flags?.[ID]?.gravity]?.die : null;
   if ( pull && h.damage ) h.damage = h.damage.replace(/d6\b/g, pull);
+  // (What explodes on the map is heard as it goes: module/explosives.mjs.)
+  if ( (noise || trap) && !again && !at ) sfx("trap", { own: noise });
   const attacks = (h.attack !== null) && (h.attack !== undefined) && !!h.defense;
   const attack = attacks ? await new foundry.dice.Roll(`1d20 + ${h.attack}`).evaluate() : null;
   const damage = h.damage && foundry.dice.Roll.validate(h.damage) ? await new foundry.dice.Roll(h.damage).evaluate() : null;

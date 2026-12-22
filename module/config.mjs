@@ -171,6 +171,24 @@ SAGA.camera = { sees: 6, angle: 90, hp: 3, alarm: 2 };
  *  look round reaches (squares) and what it costs. The hazard a closing door is. */
 SAGA.wire = { each: 5, most: 15 };
 SAGA.forceUnpowered = 20;
+/**
+ * What can have a sound, by the groups of the Sound Effects window. gap: how long (ms) several of it are one; preset: the file it has until the GM
+ * picks (Foundry's own only); gm: never for the players. The words: SAGA.Sound.moment.   module/sounds.mjs
+ */
+SAGA.sounds = {
+  weapons: { pistols: {}, rifles: {}, heavy: {}, ranged: {}, grenades: {}, melee: {}, advancedMelee: {}, unarmed: {}, stun: {}, autofire: {}, hit: { gap: 300 }, miss: { gap: 300 }, crit: {}, reload: {}, empty: {} },
+  lightsabers: { ignite: {}, extinguish: {}, lightsaber: {}, block: {}, deflect: {} },
+  force: { power: {}, darkPower: {}, forcePoint: {}, destinyPoint: {} },
+  harm: { hurt: { gap: 800 }, shield: { gap: 800 }, condition: { gap: 800 }, down: { gap: 800 }, killed: { gap: 800 }, healed: { gap: 800 }, secondWind: {} },
+  explosives: { chargeSet: { gap: 800 }, tick: { gap: 800 }, explosion: { gap: 600 }, trap: { gap: 800 }, wallBroken: { gap: 800 } },
+  ships: { shipLaser: {}, shipTurbolaser: {}, shipBlaster: {}, shipIon: {}, shipMissile: {}, shipTractor: {}, shipShields: { gap: 800 }, shipHurt: { gap: 800 }, systemOut: { gap: 800 }, shipDestroyed: { gap: 800 }, hyperspace: {} },
+  stations: { alarm: { gap: 2000 }, granted: {}, denied: {}, computer: {}, spotted: { gm: true }, lockOpened: { preset: "sounds/lock.wav" }, activated: {}, wipe: {} },
+  table: { natural20: {}, natural1: {}, timeUp: { preset: "sounds/drums.wav" }, won: {}, lost: {}, levelUp: { gap: 2000 }, credits: { gap: 2000 } }
+};
+/** The skill uses that are Block and Deflect, by their keys. */
+SAGA.soundUses = { block: ["use-the-force-block", "use-the-force-primitive-block"], deflect: ["use-the-force-deflect", "use-the-force-shield-gauntlet-deflect"] };
+/** How many seconds before the end a countdown is heard ticking. */
+SAGA.soundTicks = 10;
 SAGA.searchUse = "perception-search"; SAGA.searchFar = 2; SAGA.searchQuick = 10;
 SAGA.crushedBy = "Crushing Damage";
 /** How far "near" is, in squares; the penalty on a try at access by the computer's attitude; what covering one's tracks adds; what finding something takes. */
