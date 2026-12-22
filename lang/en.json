@@ -3041,7 +3041,7 @@
       "holds": "The {name} does not give.",
       "givesWay": "The {name} gives way.",
       "tooFar": "The {name} is out of reach.",
-      "noise": "{who} is hammering at the {name}: it can be heard nearby.",
+      "noise": "{who} is attacking the {name}: it can be heard nearby.",
       "keepAt": "Keep at it",
       "hopeless": "{who} keeps at the {name} with {weapon} for a minute. It will never give to that.",
       "keptGaveWay": "{who} keeps at the {name} with {weapon}: after {time} it gives way.",

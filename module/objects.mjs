@@ -41,8 +41,8 @@ const wallWord = wall => O((wall.door === CONST.WALL_DOOR_TYPES.DOOR) ? "door" :
 
 const THINGS = {
   wall: {
-    /** The one nearest a point, within a third of a square: { kind, id, i, ends, spots, d }. */
-    at(scene, p) {
+    /** The one nearest a point, no farther than so much: { kind, id, i, spots, d }. */
+    at(scene, p, within) {
       const g = scene.grid.size;
       let best = null;
       for ( const wall of scene.walls ) {
@@ -50,7 +50,7 @@ const THINGS = {
         const [x1, y1, x2, y2] = wall.c, len = Math.hypot(x2 - x1, y2 - y1) || 1;
         const t = Math.clamp(((p.x - x1) * (x2 - x1) + (p.y - y1) * (y2 - y1)) / (len * len), 0, 1);
         const d = Math.hypot(p.x - (x1 + (x2 - x1) * t), p.y - (y1 + (y2 - y1) * t));
-        if ( (d > g / 3) || (best && (best.d <= d)) ) continue;
+        if ( (d > within) || (best && (best.d <= d)) ) continue;
         const parts = sections(wall, g), i = Math.min(parts.length - 1, Math.floor(t * parts.length));
         best = { kind: "wall", id: wall.id, i, d, spots: besides(wall.c, parts[i], g) };
       }
@@ -81,20 +81,20 @@ const THINGS = {
 /** The attacker's token: the one controlled, or else the user's own character's. */
 const attacker = () => (canvas.tokens.controlled[0] ?? game.user.character?.getActiveTokens()[0])?.document ?? null;
 
-/** Target what lies at a point of the map, if anything does. Says whether something did. */
-export function targetThingAt(point, { releaseOthers = true } = {}) {
+/** Target what lies at a point of the map (or no farther from it than `within`), if anything does. Says whether something did. */
+export function targetThingAt(point, { releaseOthers = true, within = 0, toggle = true } = {}) {
   const scene = canvas.scene;
   if ( !scene || !point ) return false;
   // (Nothing out of the user's sight.)
-  if ( !game.user.isGM && canvas.visibility?.tokenVision && !canvas.visibility.testVisibility(point, { tolerance: scene.grid.size / 3 }) ) return false;
-  const found = Object.values(THINGS).map(kind => kind.at(scene, point)).filter(Boolean).sort((a, b) => a.d - b.d)[0];
+  if ( !game.user.isGM && canvas.visibility?.tokenVision && !canvas.visibility.testVisibility(point, { tolerance: within || (scene.grid.size / 3) }) ) return false;
+  const found = Object.values(THINGS).map(kind => kind.at(scene, point, within || (scene.grid.size / 3))).filter(Boolean).sort((a, b) => a.d - b.d)[0];
   if ( !found ) return false;
   const g = scene.grid.size, me = attacker(), from = me ? { x: me.x + me.width * g / 2, y: me.y + me.height * g / 2 } : point;
   const spot = found.spots.reduce((best, s) => { const d = Math.hypot(s.x + s.w / 2 - from.x, s.y + s.h / 2 - from.y); return (!best || (d < best.d)) ? { s, d } : best; }, null).s;
   const thing = { kind: found.kind, id: found.id, i: found.i };
-  // Targeted already: it no longer is.
+  // Targeted already: it no longer is (unless it is dragged over).
   const mine = [...game.user.targets].find(t => { const x = thingOf(t.document); return x && (x.kind === thing.kind) && (x.id === thing.id) && (x.i === thing.i); });
-  if ( mine ) { canvas.tokens.setTargets([mine.id], { mode: "release" }); return true; }
+  if ( mine ) { canvas.tokens.setTargets([mine.id], { mode: toggle ? "release" : releaseOthers ? "replace" : "acquire" }); return true; }
   relay("standIn", { scene: scene.id, thing, x: spot.x, y: spot.y, level: me?.level ?? canvas.level?.id ?? null }).then(async id => {
     // (Made by the GM's client: it is here, and drawn, a moment later.)
     for ( let n = 0; (typeof id === "string") && !canvas.tokens.get(id)?.targetArrows && (n < 40); n++ ) await new Promise(r => setTimeout(r, 50));
@@ -238,6 +238,14 @@ export function configureThings() {
       if ( (game.activeTool === "target") && !this._draggedToken && !canvas.controls.ruler.active && !CONFIG.Canvas.rulerClass.canMeasure
         && targetThingAt(event.getLocalPosition(canvas.stage), { releaseOthers: !event.shiftKey }) ) return;
       return super._onClickLeft(event);
+    }
+
+    /** A box drawn with the target tool takes the tokens in it; with none there, the thing nearest its middle. (A click with an unsteady hand is a small box.) @override */
+    targetObjects({ x, y, width, height }, options = {}) {
+      const box = new PIXI.Rectangle(x, y, width, height);
+      if ( !this.placeables.some(t => t.visible && t.renderable && t.interactive && t._overlapsSelection(box))
+        && targetThingAt({ x: x + width / 2, y: y + height / 2 }, { releaseOthers: options.releaseOthers ?? true, toggle: false, within: Math.max(canvas.grid.size / 3, Math.hypot(width, height) / 2) }) ) return;
+      return super.targetObjects({ x, y, width, height }, options);
     }
   };
   // The target key over a wall: tokens come first, by Foundry's own.
