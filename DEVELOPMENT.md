@@ -1048,7 +1048,9 @@ Targeting things (module/objects.mjs): Foundry targets tokens alone, so clicking
 GM's client put a stand-in there: a hidden token with `flags.saga-edition.thing = { kind, id, i }`, unlinked, of the one world actor flagged
 `standIn`, on the attacker's side. Hidden, it is skipped by everything that counts creatures; targets are set by id, which works for players
 too. data/things.mjs gives it Reflex 5; `applyDamageTo` hands its damage to `hurtThing`. THINGS holds the kinds (at, ends, name, state, set):
-a control panel would be another entry. A stand-in goes with its wall, or after 20 minutes untargeted. `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
+a control panel would be another entry. A stand-in goes with its wall, or after 20 minutes untargeted. A door is one stretch (`sections`) and breaks as one (`cut`);
+short lines joined in a jagged or curved wall are hit together until the way through is a square wide (`stretchOf`). module/keys.mjs names keys
+that arrive without a physical name (another alphabet's layout in an embedded window) before Foundry reads them. `damageArea(scene, area, amount, { ignoreDR })` is called by an area attack's damage roll (once a card, flag `wallsHit`)
 and by a placed hazard; the GM's client cuts a wall at broken stretches into runs, the broken ones blocking nothing.
 
 The attacker's check is a card flagged `grappleAttack` (the ask's id); `settleGrapple(ask, { attack, defense })` keeps both totals on the ask

@@ -13,7 +13,7 @@ Put here at the owner's word, to be explained later: missiles; hacking; doors; e
   (area attacks, explosives and mines placed on the map) hurts each square-long stretch it reaches, less its damage reduction (a
   lightsaber ignores it), with threshold steps; a stretch disabled or destroyed opens while the rest stands. Mended from the wall's
   settings. Any wall, door or window is targeted with
-  Foundry's own target tool or key, one 5-foot stretch at a time, and attacked like anything else (Reflex 5); a Strength check with one
+  Foundry's own target tool or key, one 5-foot stretch at a time (a door is one piece), and attacked like anything else (Reflex 5); a Strength check with one
   targeted, within reach, tries to break it. One that cannot break answers as one too hard does, and its figures are the GM's alone. Out
   of a fight a blow's note offers to keep at it, the clock moving on, and the GM is told it can be heard. Not done: Breaching Explosive,
   a Force power's area, and undoing a blow (mend the wall instead).

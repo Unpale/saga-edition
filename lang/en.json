@@ -3021,7 +3021,7 @@
       "ofSubstance": "{what}, {cm} cm",
       "stats": "DR {dr}; {hp} hit points per square; damage threshold {threshold}.",
       "breakDc": "Break DC {dc}.",
-      "hint": "Area damage hurts each square-long stretch it reaches by itself, less the damage reduction (a lightsaber ignores it). A stretch at 0 hit points, or 5 steps down its condition track, opens; the rest of the wall stands.",
+      "hint": "Area damage hurts each square-long stretch it reaches by itself, less the damage reduction (a lightsaber ignores it). A stretch at 0 hit points, or 5 steps down its condition track, opens; the rest of the wall stands. A door breaks as one: all of it opens.",
       "isBroken": "This stretch is broken: it blocks nothing until mended.",
       "left": "Hit points left, stretch by stretch: {list} (of {hp}).",
       "mend": "Mend it",

@@ -39,6 +39,42 @@ const solid = wall => (wall.move > 0) && !wall.flags?.[ID]?.wall?.broken && !((w
 /** What a wall is called to anyone. A secret door is a wall. */
 const wallWord = wall => O((wall.door === CONST.WALL_DOOR_TYPES.DOOR) ? "door" : (wall.sight === 0) ? "window" : "wall");
 
+/**
+ * The stretch of wall hit, about a square long: { wall, i, a, b }[], end to end. In a jagged or curved wall, drawn as many short lines, one line
+ * is less than that: those joined to it, of the same make, go with it until the way through, straight across, is a square wide.
+ */
+function stretchOf(scene, thing) {
+  const g = scene.grid.size, first = scene.walls.get(thing.id), part = first ? sections(first, g)[thing.i] : null;
+  if ( !part ) return [];
+  const along = (wall, p) => { const [x1, y1, x2, y2] = wall.c; return [p.from, p.to].map(t => ({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t })); };
+  const long = (a, b) => Math.hypot(b.x - a.x, b.y - a.y), make = w => JSON.stringify(wallStats(w.flags?.[ID]?.wall)), like = make(first);
+  const [a, b] = along(first, part), out = [{ wall: first, i: thing.i, a, b }];
+  let path = long(a, b), grew = true;
+  if ( first.door || (path >= g * 0.75) ) return out;
+  const done = () => (long(out[0].a, out.at(-1).b) >= g * 0.95) || (path >= g * 4);
+  const next = p => {
+    for ( const wall of scene.walls ) {
+      if ( wall.door || !solid(wall) || out.some(o => o.wall === wall) || (make(wall) !== like) ) continue;
+      const [c, d] = along(wall, { from: 0, to: 1 });
+      if ( long(c, d) >= g * 0.75 ) continue;
+      if ( long(c, p) <= 2 ) return { wall, i: 0, near: c, far: d };
+      if ( long(d, p) <= 2 ) return { wall, i: 0, near: d, far: c };
+    }
+    return null;
+  };
+  while ( !done() && grew ) {
+    grew = false;
+    for ( const end of ["b", "a"] ) {
+      if ( done() ) break;
+      const n = next((end === "b") ? out.at(-1).b : out[0].a);
+      if ( !n ) continue;
+      if ( end === "b" ) out.push({ wall: n.wall, i: n.i, a: n.near, b: n.far }); else out.unshift({ wall: n.wall, i: n.i, a: n.far, b: n.near });
+      path += long(n.near, n.far); grew = true;
+    }
+  }
+  return out;
+}
+
 const THINGS = {
   wall: {
     /** The one nearest a point, no farther than so much: { kind, id, i, spots, d }. */
@@ -52,17 +88,13 @@ const THINGS = {
         const d = Math.hypot(p.x - (x1 + (x2 - x1) * t), p.y - (y1 + (y2 - y1) * t));
         if ( (d > within) || (best && (best.d <= d)) ) continue;
         const parts = sections(wall, g), i = Math.min(parts.length - 1, Math.floor(t * parts.length));
-        best = { kind: "wall", id: wall.id, i, d, spots: besides(wall.c, parts[i], g) };
+        best = { kind: "wall", id: wall.id, i, d };
       }
+      if ( best ) best.spots = stretchOf(scene, best).flatMap(s => besides(s.wall.c, sections(s.wall, g)[s.i], g));
       return best;
     },
-    /** Its two ends on the map, for the mark. */
-    ends(scene, thing) {
-      const wall = scene.walls.get(thing.id), part = wall ? sections(wall, scene.grid.size)[thing.i] : null;
-      if ( !part ) return null;
-      const [x1, y1, x2, y2] = wall.c;
-      return [part.from, part.to].map(t => ({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t }));
-    },
+    /** Its line on the map, for the mark: { a, b }[], end to end. */
+    line: stretchOf,
     name: (scene, thing) => { const w = scene.walls.get(thing.id); return w ? wallWord(w) : ""; },
     /** Its figures and what it has taken so far. Null: it cannot be broken. */
     state(scene, thing) {
@@ -70,7 +102,8 @@ const THINGS = {
       return stats ? { stats, taken: (w.taken ?? [])[thing.i] ?? 0, steps: (w.steps ?? [])[thing.i] ?? 0 } : null;
     },
     /** It has taken so much now, or given way. */
-    set: (scene, thing, now) => setStretch(scene.walls.get(thing.id), thing.i, now)
+    async set(scene, thing, now) { for ( const s of stretchOf(scene, thing) ) { const w = s.wall.flags?.[ID]?.wall ?? {};
+      await setStretch(s.wall, s.i, { taken: Math.max(now.taken, (w.taken ?? [])[s.i] ?? 0), steps: Math.max(now.steps, (w.steps ?? [])[s.i] ?? 0), down: now.down }); } }
   }
 };
 
@@ -132,14 +165,17 @@ function drawMarks() {
   if ( !marks || marks.destroyed ) { marks = new PIXI.Graphics(); marks.eventMode = "none"; marks.zIndex = 1000; canvas.interface.addChild(marks); }
   marks.clear();
   for ( const token of canvas.tokens.placeables ) {
-    const thing = thingOf(token.document), ends = (thing && token.targeted.size) ? THINGS[thing.kind]?.ends(canvas.scene, thing) : null;
-    if ( !ends ) continue;
-    const [a, b] = ends, s = canvas.dimensions.uiScale ?? 1, dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, w = 14 * s;
-    const mine = token.targeted.has(game.user), color = Number((mine ? game.user : [...token.targeted][0]).color);
-    marks.lineStyle(10 * s, 0x000000, 0.5).moveTo(a.x, a.y).lineTo(b.x, b.y);
-    marks.lineStyle(5 * s, color, mine ? 1 : 0.6).moveTo(a.x, a.y).lineTo(b.x, b.y);
-    for ( const [p, d] of [[a, 1], [b, -1]] ) for ( const side of [1, -1] )
-      marks.moveTo(p.x, p.y).lineTo(p.x + (ux * d * w * 0.4) - (uy * side * w), p.y + (uy * d * w * 0.4) + (ux * side * w));
+    const thing = thingOf(token.document), line = (thing && token.targeted.size) ? (THINGS[thing.kind]?.line(canvas.scene, thing) ?? []) : [];
+    if ( !line.length ) continue;
+    const s = canvas.dimensions.uiScale ?? 1, w = 14 * s, mine = token.targeted.has(game.user), color = Number((mine ? game.user : [...token.targeted][0]).color);
+    const trace = () => { marks.moveTo(line[0].a.x, line[0].a.y); for ( const { b } of line ) marks.lineTo(b.x, b.y); };
+    marks.lineStyle(10 * s, 0x000000, 0.5); trace();
+    marks.lineStyle(5 * s, color, mine ? 1 : 0.6); trace();
+    // A bracket at each end.
+    for ( const [p, q] of [[line[0].a, line[0].b], [line.at(-1).b, line.at(-1).a]] ) {
+      const len = Math.hypot(q.x - p.x, q.y - p.y) || 1, ux = (q.x - p.x) / len, uy = (q.y - p.y) / len;
+      for ( const side of [1, -1] ) marks.moveTo(p.x, p.y).lineTo(p.x + (ux * w * 0.4) - (uy * side * w), p.y + (uy * w * 0.4) + (ux * side * w));
+    }
   }
 }
 

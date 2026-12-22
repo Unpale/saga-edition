@@ -95,17 +95,18 @@ function onRenderWallConfig(app, element) {
   group.querySelector("[data-saga-mend]")?.addEventListener("click", async () => { await mend(doc); app.close(); });
 }
 
-/** The square-long stretches of a wall, as fractions of its length from its first end. */
+/** The stretches of a wall that break by themselves, as fractions of its length from its first end: a square long each. A door is one. */
 export function sections(wall, grid = wall?.parent?.grid?.size ?? 100) {
-  const [x1, y1, x2, y2] = wall.c, length = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(length / grid));
+  const [x1, y1, x2, y2] = wall.c, length = Math.hypot(x2 - x1, y2 - y1), n = (wall.door === CONST.WALL_DOOR_TYPES.DOOR) ? 1 : Math.max(1, Math.round(length / grid));
   return Array.from({ length: n }, (_, i) => ({ from: i / n, to: (i + 1) / n }));
 }
 
-/** The squares on either side of the middle of a stretch, as rectangles. */
+/** The squares on either side of a stretch, as rectangles. */
 export function besides(c, part, grid) {
-  const [x1, y1, x2, y2] = c, t = (part.from + part.to) / 2, mx = x1 + (x2 - x1) * t, my = y1 + (y2 - y1) * t;
-  const len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
-  return [1, -1].map(s => ({ x: Math.floor((mx + nx * s * grid / 2) / grid) * grid, y: Math.floor((my + ny * s * grid / 2) / grid) * grid, w: grid, h: grid }));
+  const [x1, y1, x2, y2] = c, len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+  const n = Math.max(1, Math.round(len * (part.to - part.from) / grid));
+  return Array.from({ length: n }, (_, k) => part.from + (part.to - part.from) * (k + 0.5) / n).flatMap(t => { const mx = x1 + (x2 - x1) * t, my = y1 + (y2 - y1) * t;
+    return [1, -1].map(s => ({ x: Math.floor((mx + nx * s * grid / 2) / grid) * grid, y: Math.floor((my + ny * s * grid / 2) / grid) * grid, w: grid, h: grid })); });
 }
 
 /** The stretches of this wall the area reaches. */
@@ -157,7 +158,7 @@ async function damageWalls({ scene: id, area, amount, ignoreDR, lessDR = 0 }) {
   // (Everyone sees that it gave way. Its figures are the GM's.)
   const card = (list, more = {}) => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: B("title") }, content: `<div class="saga-effect-card">${list.map(l => `<p>${esc(l)}</p>`).join("")}</div>`, ...more });
   if ( open.length ) await card([...new Set(open)]);
-  if ( lines.length ) await card(lines, { whisper: game.users.filter(u => u.isGM).map(u => u.id) });
+  if ( lines.length ) await card([...new Set(lines)], { whisper: game.users.filter(u => u.isGM).map(u => u.id) });
 }
 
 /** What the wall is, in words. */
@@ -167,6 +168,8 @@ const wallName = w => { const kind = w.kind ?? "custom"; return (kind === "subst
 async function cut(wall, parts, taken, steps, down) {
   const [x1, y1, x2, y2] = wall.c, at = t => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t].map(Math.round);
   const base = wall.toObject(); delete base._id;
+  // (A door, a secret one too, is one thing: broken anywhere, all of it is open.)
+  if ( base.door > 0 ) down = parts.map(() => true);
   const runs = [];
   for ( let i = 0; i < parts.length; i++ ) { const last = runs.at(-1); if ( last && (last.down === down[i]) ) last.to = i; else runs.push({ from: i, to: i, down: down[i] }); }
   const made = runs.map(r => {
