@@ -6,7 +6,7 @@
  *   kessel   Kessel Sabacc: one card of each colour, the closest pair wins. Every draw puts a chip at risk, losing costs more, and the last with chips takes it all.
  *   duel     Pazaak: two players, 20 or just under, three sets to win, and four side cards for the whole match.
  */
-import { TABLES, shuffled, valueOf, suitOf, newDeck, sumOf, beats, drawn, dealCard, begin, after, inHand, show, finish, going, rollShift, twoDice, bestTrade, holding, known } from "./gambling.mjs";
+import { TABLES, shuffled, valueOf, suitOf, newDeck, sumOf, beats, drawn, dealCard, begin, after, inHand, show, finish, going, rollShift, twoDice, bestTrade, holding, known, levelOf, pickOf, sizeUp, rivals } from "./gambling.mjs";
 
 /* -------------------------------------------- */
 /*  Classic sabacc                              */
@@ -47,9 +47,9 @@ TABLES.classic = {
     return false;
   },
   choose(pub, hid, s, rng) {
-    const hand = hid.hands[s.id], now = classicFeel(holding(hid, s));
-    if ( (now > 0.55) && hand.length && !s.moved.includes("lock") && (rng() < ((now === 1) ? 0.9 : 0.35)) ) return { do: "lock", card: hand.reduce((best, c, i) => (Math.abs(valueOf(c)) > Math.abs(valueOf(hand[best]))) ? i : best, 0) };
-    return bestTrade(hand, [{ do: "stand" }, { do: "draw" }, ...hand.map((c, i) => ({ do: "swap", card: i }))], { pub, field: s.field, feels: classicFeel, rng });
+    const hand = hid.hands[s.id], now = classicFeel(holding(hid, s)), L = levelOf(pub, s), others = rivals(pub, hid, s.id);
+    if ( (now > 0.55) && hand.length && !s.moved.includes("lock") && (rng() < ((now === 1) ? 0.9 : 0.35) * (1 - L.slip)) ) return { do: "lock", card: hand.reduce((best, c, i) => (Math.abs(valueOf(c)) > Math.abs(valueOf(hand[best]))) ? i : best, 0) };
+    return bestTrade(hand, [{ do: "stand" }, { do: "draw" }, ...hand.map((c, i) => ({ do: "swap", card: i }))], { pub, field: s.field, feels: L.sharp ? sizeUp(holding(hid, s), others, { tries: Math.min(4, 1 + pub.round), rng, pub }) : classicFeel, rng, level: L });
   }
 };
 
@@ -86,8 +86,26 @@ TABLES.shift = {
     hid.hands[s.id] = hand.filter((c, i) => keep[i]); hid.discard.push(...hand.filter((c, i) => !keep[i]));
     return true;
   },
-  choose(pub, hid, s) { const hand = hid.hands[s.id]; return { do: "keep", cards: bestOf(hand.slice(s.kept), pub, hand.slice(0, s.kept)).map(i => i + s.kept) }; }
+  choose(pub, hid, s, rng) {
+    const hand = hid.hands[s.id], L = levelOf(pub, s), kept = hand.slice(0, s.kept), rest = hand.slice(s.kept), keep = at => ({ do: "keep", cards: at.map(i => i + s.kept) });
+    // One who slips overlooks a card.
+    if ( L.slip && (rest.length > 1) && (rng() < L.slip) ) { const not = Math.floor(rng() * rest.length), at = rest.map((c, i) => i).filter(i => i !== not); return keep(bestOf(at.map(i => rest[i]), pub, kept).map(i => at[i])); }
+    if ( !L.sharp || (pub.round > 1) ) return keep(bestOf(rest, pub, kept));
+    // A good player thinks of the cards still to come: what to keep so that these help the most.
+    const win = sizeUp(hand, rivals(pub, hid, s.id), { tries: 2, rng, pub });
+    let best = null;
+    for ( let m = 1; m < (1 << hand.length); m++ ) { const n = shiftHopes(some(hand, m), hand, pub, win, 24, rng); if ( !best || (n > best.n) ) best = { n, m }; }
+    return keep(hand.map((c, i) => i).filter(i => best.m & (1 << i)));
+  },
+  /** The chance to win with what they kept, once the new cards have come. */
+  foresee(pub, hid, s, others, o) { const hand = hid.hands[s.id], win = sizeUp(hand, others, { ...o, tries: (pub.round === 1) ? 2 : 1 }); return (pub.round === 1) ? shiftHopes(hand, hand, pub, win, 60, o.rng) : win(hand); }
 };
+function shiftHopes(kept, seen, pub, win, runs, rng) {
+  if ( kept.length >= 5 ) return win(kept);
+  const rest = newDeck().filter(c => !seen.includes(c)); let sum = 0;
+  for ( let i = 0; i < runs; i++ ) { const more = drawn(rest, 5 - kept.length, rng); sum += win([...kept, ...bestOf(more, pub, kept).map(k => more[k])]); }
+  return sum / runs;
+}
 
 /* -------------------------------------------- */
 /*  Kessel sabacc                               */
@@ -212,7 +230,8 @@ TABLES.kessel = {
     return kesselOn(pub, hid, rng);
   },
   choose(pub, hid, s, rng) {
-    const hand = hid.hands[s.id], others = inHand(pub).filter(o => o !== s).map(o => ({ known: known(hid, s.id, o.id) })), tops = hid.piles.map(p => p.at(-1)), good = h => kesselOdds(h, others, { seen: tops, tries: pub.round, runs: 80, rng }), put = (c, x) => hand.map((h, i) => (i === c) ? x : h);
+    const L = levelOf(pub, s), hand = hid.hands[s.id], others = inHand(pub).filter(o => o !== s).map(o => ({ known: known(hid, s.id, o.id) })), tops = hid.piles.map(p => p.at(-1)), good = h => kesselOdds(h, others, { seen: tops, tries: pub.round, runs: L.sharp ? 200 : 80, rng }) + (L.off * 0.5 * ((rng() * 2) - 1)), put = (c, x) => hand.map((h, i) => (i === c) ? x : h);
+    if ( L.sharp ) return kesselThink(pub, hid, s, good, put);
     if ( pub.phase === "pick" ) return { do: "keep", keep: (good(put(colourOf(hid.drawn.card), hid.drawn.card)) > good(hand)) ? "new" : "old" };
     const now = good(hand), list = [{ act: { do: "stand" }, n: now }];
     if ( s.tokens ) for ( const c of [0, 1] ) {
@@ -222,9 +241,22 @@ TABLES.kessel = {
       const rest = kesselDeck(c).filter(x => !hand.includes(x) && (x !== tops[c])), tries = drawn(rest, 8, rng);
       list.push({ act: { do: "draw", c }, n: (tries.reduce((sum, x) => sum + Math.max(now, good(put(c, x))), 0) / tries.length) - price });
     }
-    return list.sort((a, b) => b.n - a.n)[0].act;
+    return pickOf(list.sort((a, b) => b.n - a.n), L, rng).act;
   }
 };
+/** A good player counts the chips: what each move is likely to cost in the end, the chips at risk and those a lost round takes. */
+function kesselThink(pub, hid, s, good, put) {
+  const hand = hid.hands[s.id], tops = hid.piles.map(p => p.at(-1)), mean = { 0: [2, 5], 1: [2, 5] }, memo = new Map();
+  const loss = (h, staked) => { const key = h.map(kindOf).join(), [p, tax] = memo.get(key) ?? memo.set(key, [1 - good(h), kesselWorth(h, mean).by || 1]).get(key); return p * (staked + tax); };
+  if ( pub.phase === "pick" ) return { do: "keep", keep: (loss(put(colourOf(hid.drawn.card), hid.drawn.card), s.staked) < loss(hand, s.staked)) ? "new" : "old" };
+  const list = [{ act: { do: "stand" }, n: loss(hand, s.staked) }];
+  if ( s.tokens ) for ( const c of [0, 1] ) {
+    if ( tops[c] !== undefined ) list.push({ act: { do: "take", c }, n: loss(put(c, tops[c]), s.staked + 1) });
+    const rest = kesselDeck(c).filter(x => !hand.includes(x) && (x !== tops[c])), stay = loss(hand, s.staked + 1);
+    list.push({ act: { do: "draw", c }, n: rest.reduce((sum, x) => sum + Math.min(stay, loss(put(c, x), s.staked + 1)), 0) / rest.length });
+  }
+  return list.sort((a, b) => a.n - b.n)[0].act;
+}
 
 /* -------------------------------------------- */
 /*  Pazaak                                      */
@@ -280,6 +312,17 @@ export function duelOdds(me, other, hand, act = null, { size = 4, seen = [], poo
   }
   return sum / runs;
 }
+/** A good player tries every move in the mind, and gives up a side card only when it helps enough. */
+function duelThink(pub, hid, s, o, rng) {
+  const hand = hid.hands[s.id], t = totalOf(s), seen = known(hid, s.id, o.id), last = (s.sets === SETS - 1) || (o.sets === SETS - 1), worth = last ? 0.02 : 0.06;
+  const list = [{}, ...hand.flatMap((c, card) => sideOf(c).signs.map(sign => ({ card, sign })))].flatMap(x => {
+    const now = t + ((x.card === undefined) ? 0 : sideOf(hand[x.card]).v * x.sign);
+    return (now > 20) ? [] : (now === 20) ? [{ do: "stand", ...x }] : [{ do: "end", ...x }, ...((now >= 12) ? [{ do: "stand", ...x }] : [])];
+  });
+  // (Early on there is nothing to think about.)
+  if ( !list.length || ((t <= 10) && !o.stood) ) return null;
+  return list.map(act => ({ act, n: duelOdds(s, o, hand, act, { size: hid.hands[o.id].length, seen, pool: pub.side, runs: 160, rng }) - ((act.card === undefined) ? 0 : worth) })).sort((a, b) => b.n - a.n)[0].act;
+}
 function newSet(pub, hid, rng) {
   pub.round++; pub.result = null; hid.deck = shuffled(mainDeck(), rng);
   for ( const s of inHand(pub) ) { s.board = []; s.stood = false; }
@@ -327,5 +370,14 @@ TABLES.duel = {
     return nextCard(pub, hid);
   },
   thrown(pub, hid, s, why) { const other = inHand(pub).find(o => o !== s); s.act = why; s.in = false; delete hid.hands[s.id]; pub.result = null; return matchWon(pub, other); },
-  choose(pub, hid, s) { const o = inHand(pub).find(x => x !== s); return think(totalOf(s), s.board.length, hid.hands[s.id], totalOf(o), o.stood); }
+  choose(pub, hid, s, rng) {
+    const o = inHand(pub).find(x => x !== s), hand = hid.hands[s.id], t = totalOf(s), L = levelOf(pub, s), usual = () => think(t, s.board.length, hand, totalOf(o), o.stood);
+    if ( L.sharp ) return duelThink(pub, hid, s, o, rng) ?? usual();
+    if ( !L.slip || (rng() >= L.slip) ) return usual();
+    // One who slips: overlooks a side card that would save them, wastes one, stands too early or asks for a card too many.
+    if ( t > 20 ) return (rng() < 0.4) ? { do: "end" } : usual();
+    const waste = hand.map((c, card) => ({ card, sign: sideOf(c).signs[0], t: t + (sideOf(c).v * sideOf(c).signs[0]) })).filter(x => (x.t > t) && (x.t <= 20));
+    if ( waste.length && (t >= 9) && (rng() < 0.4) ) { const x = waste[Math.floor(rng() * waste.length)]; return { do: (x.t >= 17) ? "stand" : "end", card: x.card, sign: x.sign }; }
+    return (t >= 14) && (t < 17) ? { do: "stand" } : ((t === 17) || (t === 18)) ? { do: "end" } : usual();
+  }
 };

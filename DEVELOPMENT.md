@@ -1439,6 +1439,10 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 - **The rules window** (`GambleRules`, the "?" in the title bar): every game, starting with the one on the table. The words are `SAGA.Gamble.about`, `rules`, `madeOf` and `rollRule`; a new game needs them.
 - **The card at the side** (`#saga-gametable`, first in Foundry's right column): opens and closes the window for each user. The window opens by itself only when a game begins or is shown again. The GM's switch
   sets `pub.aside`: the players see neither window nor card and cannot act, and NPCs wait. Nothing else of the game changes.
+- **How well an NPC plays** (`seat.level`, `LEVELS`): a beginner misjudges chances and slips, a regular goes by simple rules, an expert (`sharp`) tries each move against
+  random hands of the others (`sizeUp`, `shiftHopes`, `kesselThink`, `duelThink`). None sees a card a player in that seat would not. `gmb.mjs` has experts play beginners at every game: run it after touching any `choose`.
+- **Throwing somebody off** (deed `distract`, `pub.talk`): the better of Deception and Persuasion against Will Defense, once a hand each (pazaak: once a set, `span`). An NPC plays one level lower
+  (a beginner as `LOST`), a player's guide to the chances is one step vaguer (`readsOf`), and nobody is thrown off twice at once. It is no cheating, so it works at every table. The owner's wish, not a rule of the books.
 - NPCs who play by themselves: `choose`, on the GM's client, a moment after their turn comes (`drive`). Their own credits are not touched.
 
 ### Dice Records (`dice.mjs`)

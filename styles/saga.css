@@ -3991,7 +3991,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-gamble .who:not(.on) .face { filter: grayscale(1) brightness(.7); }
 #saga-gamble .window-content .who.on { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 8%, var(--saga-hull)); }
 #saga-gamble .window-content button:is(.who, .seat):hover { border-color: var(--saga-amber); }
-#saga-gamble .window-content .who.on:has(.saga-chip) { width: 160px; }
+#saga-gamble .window-content .who.on:has(.saga-chip) { width: 270px; }
 .saga-gamble .who .chips { justify-content: center; }
 .saga-gamble .who { position: relative; }
 #saga-gamble .window-content .who button.fold { position: absolute; top: 2px; right: 2px; font-size: 16px; line-height: 1; }
@@ -4090,6 +4090,9 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-gamble .aim { display: flex; justify-content: center; align-items: center; gap: 10px; }
 .saga-gamble .aim b { font: 400 26px var(--saga-display); color: var(--saga-amber); }
 .saga-gamble .tint { display: block; } .saga-gamble .tint.sand { border-bottom: 4px solid #c08a2b; } .saga-gamble .tint.blood { border-bottom: 4px solid #a3301f; }
+.saga-gamble .said { margin: 0; padding: 5px 10px; background: var(--saga-panel); border-left: 3px solid var(--saga-edge); } .saga-gamble .said.ok { border-left-color: var(--saga-cyan); }
+.saga-gamble .gmrow .chips + .chips { margin-top: 6px; }
+.saga-gamble .chance.blank b { color: var(--saga-dim); }
 .saga-gamble .rounds .called { color: var(--saga-amber); }
 .saga-gamble .tokens { display: flex; flex-wrap: wrap; gap: 3px; }
 .saga-gamble .tokens i { width: 11px; height: 11px; border-radius: 50%; background: var(--saga-cyan); }

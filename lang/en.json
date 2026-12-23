@@ -8305,7 +8305,7 @@
       "peekRule": {
         "hand": "Once a hand, if you're trained in Deception, you can sneak a peek at one random card in somebody's hand.",
         "round": "Once a round, if you're trained in Deception, you can sneak a peek at one of somebody's two cards.",
-        "set": "Once a set, if you're trained in Deception, you can sneak a peek at one of the other player's side cards."
+        "set": "Once a match, if you're trained in Deception, you can sneak a peek at one of the other player's side cards."
       },
       "peekSeen": "Everybody else rolls Perception. Whoever matches your Deception roll sees you do it, and it's up to them to say so.",
       "rollRule": {
@@ -8330,7 +8330,24 @@
       "cardOpen": "Open",
       "cardClose": "Close",
       "hideAll": "Hide from the players",
-      "showAll": "Show to the players"
+      "showAll": "Show to the players",
+      "level": {
+        "beginner": "Beginner",
+        "regular": "Regular",
+        "expert": "Expert"
+      },
+      "distract": "Throw Them Off",
+      "offGame": "off their game",
+      "threwOff": "{name} throws {of} off their game.",
+      "keptCool": "{name} tries to throw {of} off, but {of} keeps cool.",
+      "againstWill": "against Will {n}",
+      "noIdea": "You can't focus right now",
+      "offRule": {
+        "hand": "Once a hand, you can bluff, joke or threaten to throw somebody off. Your Deception or Persuasion, whichever is better, is rolled against their Will Defense.",
+        "round": "Once a round, you can bluff, joke or threaten to throw somebody off. Your Deception or Persuasion, whichever is better, is rolled against their Will Defense.",
+        "set": "Once a set, you can bluff, joke or threaten to throw the other player off. Your Deception or Persuasion, whichever is better, is rolled against their Will Defense.",
+        "does": "If it works, an NPC plays worse until the cards go down, and a player has a harder time judging their chances. It can't get worse than that by trying again."
+      }
     }
   }
 }

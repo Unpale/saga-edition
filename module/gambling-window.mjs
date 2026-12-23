@@ -44,13 +44,16 @@ async function put(pub, hid) { pub.v = (pub.v ?? 0) + 1; await game.settings.set
 /* -------------------------------------------- */
 
 const more = (s, target) => rollModifiers(s.modifiers?.reminders ?? [], [target].flat(), "", { tags: TAGS, skipPlain: true }).bonus;
-/** Somebody's numbers for it: play (a Wisdom check to gamble), wits (what they read a hand with: no level in it), lie, sees. */
+/** Somebody's numbers for it: play (a Wisdom check to gamble), wits (what they read a hand with: no level in it), lie, sees; talk (the better of two skills, how), will. */
 export function numbersOf(actor) {
   const s = actor?.system;
-  if ( !s?.abilities ) return { play: 0, wits: 0, lie: 0, sees: 0, liar: false };
+  if ( !s?.abilities ) return { play: 0, wits: 0, lie: 0, sees: 0, liar: false, talk: 0, how: "deception", will: 10 };
   const own = (s.modifiers?.totals?.["ability.wis"] ?? 0) + more(s, "ability.wis"), wis = s.abilities.wis.mod;
-  return { play: s.halfLevel + wis + (s.conditionPenalty ?? 0) + own, wits: wis + own, lie: (s.skills?.deception?.total ?? 0) + more(s, ["skill.deception", "skill.all"]), sees: (s.skills?.perception?.total ?? 0) + more(s, ["skill.perception", "skill.all"]), liar: !!s.skills?.deception?.trained };
+  const lie = (s.skills?.deception?.total ?? 0) + more(s, ["skill.deception", "skill.all"]), charm = (s.skills?.persuasion?.total ?? 0) + more(s, ["skill.persuasion", "skill.all"]);
+  return { talk: Math.max(lie, charm), how: (charm > lie) ? "persuasion" : "deception", will: s.defenses?.will?.total ?? 10, play: s.halfLevel + wis + (s.conditionPenalty ?? 0) + own, wits: wis + own, lie, sees: (s.skills?.perception?.total ?? 0) + more(s, ["skill.perception", "skill.all"]), liar: !!s.skills?.deception?.trained };
 }
+/** How well somebody reads the table now: one step less when they were thrown off, and then maybe nothing at all (−1). */
+const readsOf = (pub, seat) => G.readOf(numbers(seat).wits) - (G.shaken(pub, seat.id) ? 1 : 0);
 const actorOf = seat => fromUuidSync(seat?.uuid ?? "");
 const numbers = seat => seat.n ?? numbersOf(actorOf(seat));
 const mine = seat => seat.npc ? game.user.isGM : !!actorOf(seat)?.isOwner;
@@ -98,6 +101,14 @@ const DEEDS = {
     if ( G.peek(pub, hid, seat.id, of, seen.map(s => s.id)) === false ) return false;
     (hid.log ??= []).push({ hand: pub.hand, by: seat.id, of, lie, seen });
   },
+  /* A bluff, a joke, a threat: against Will, and whoever falls for it plays worse for the rest of the hand */
+  distract: async (pub, hid, seat, { of }) => {
+    const them = pub.seats.find(s => s.id === of);
+    if ( (pub.kind !== "table") || !G.mayDistract(pub, seat.id, of) ) return false;
+    const total = (await d20()) + (numbers(seat).talk ?? 0), will = numbers(them).will ?? 10;
+    if ( !G.distract(pub, seat.id, of, total >= will) ) return false;
+    (hid.said ??= []).push({ hand: pub.hand, by: seat.id, of, total, will, how: numbers(seat).how ?? "deception" });
+  },
   /* A quick game */
   stake: (pub, hid, seat, { stake }) => {
     stake = Math.floor(stake);
@@ -110,12 +121,13 @@ const DEEDS = {
   back: (pub, hid, seat) => { if ( seat.state !== "in" ) return false; seat.state = ""; },
   out: async (pub, hid, seat) => { if ( ["done", "rolled"].includes(seat.state) ) return false; seat.state = (seat.state === "out") ? "" : "out"; await reckon(pub, hid); }
 };
-const next = (pub, hid) => { hid.log = []; return G.deal(pub, hid); };
+const next = (pub, hid) => { hid.log = []; hid.said = []; return G.deal(pub, hid); };
 /** The GM's own. */
 const GM = {
   deal: next,
   auto: (pub, hid, seat) => { seat.auto = !seat.auto; },
   sly: (pub, hid, seat) => { seat.sly = !seat.sly; },
+  level: (pub, hid, seat, to) => { if ( !Object.hasOwn(G.LEVELS, to) ) return false; seat.level = to; },
   thrown: async (pub, hid, seat) => {
     if ( pub.kind === "table" ) return G.throwOut(pub, hid, seat.id);
     seat.caught = true; await reckon(pub, hid);
@@ -200,7 +212,7 @@ function drive() {
 
 /** What some seats may see of what is hidden, as words to send. */
 function look(pub, hid, seats, gm = false) {
-  const ids = seats.map(s => s.id), out = { v: pub.v, cards: {}, known: {}, peeked: [], notices: [], log: gm ? (hid.log ?? []) : [] };
+  const ids = seats.map(s => s.id), out = { v: pub.v, cards: {}, known: {}, peeked: [], notices: [], log: gm ? (hid.log ?? []) : [], said: gm ? (hid.said ?? []) : [] };
   if ( pub.kind === "table" ) {
     if ( hid.hand !== pub.hand ) out.gone = true;
     for ( const id of ids ) { out.cards[id] = hid.hands[id] ?? []; out.known[id] = Object.fromEntries(pub.seats.filter(o => o.in).map(o => [o.id, G.known(hid, id, o.id)]).filter(([, l]) => l.length)); if ( hid.peeks.some(p => p.by === id) ) out.peeked.push(id); }
@@ -250,8 +262,9 @@ const DOTS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6,
 const die = n => `<svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="${n ?? ""}"><path d="M5 1h24l4 4v24l-4 4H5l-4-4V5z" fill="${n ? "#e9e4d4" : "#222c3b"}" stroke="#647590"/>${(DOTS[n] ?? []).map(i => `<circle cx="${9 + ((i % 3) * 8)}" cy="${9 + (Math.floor(i / 3) * 8)}" r="2.6" fill="#18202c"/>`).join("")}</svg>`;
 
 /** A chance, as well as they can tell: some marks that are lit, and the words. */
-function guide(chance, wits) {
-  const g = G.vague(chance, G.readOf(wits)), of = g.of ?? 5, lit = g.of ? g.n : ["long", "poor", "even", "good", "strong"].indexOf(g.word) + 1;
+function guide(chance, read) {
+  if ( read < 0 ) return `<span class="chance blank"><b>${esc(T("noIdea"))}</b></span>`;
+  const g = G.vague(chance, read), of = g.of ?? 5, lit = g.of ? g.n : ["long", "poor", "even", "good", "strong"].indexOf(g.word) + 1;
   return `<span class="chance ${g.word}"><span class="marks" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${(i < lit) ? "lit" : ""}"></i>`).join("")}</span><b>${esc(g.of ? oneIn(g) : T(`chance.${g.word}`))}</b></span>`;
 }
 const oneIn = g => !g.n ? T("chance.none") : (g.n === g.of) ? T("chance.sure") : T("chance.in", { n: g.n, of: g.of });
@@ -260,6 +273,8 @@ const oneIn = g => !g.n ? T("chance.none") : (g.n === g.of) ? T("chance.sure") :
 /*  The window                                  */
 /* -------------------------------------------- */
 
+/** How well an NPC plays. */
+const levels = (seat, attrs) => Object.keys(G.LEVELS).map(k => chip((seat.level ?? "regular") === k, attrs(k), esc(T(`level.${k}`)))).join("");
 const everyone = () => game.actors.filter(a => (a.type === "character") && a.hasPlayerOwner);
 class GambleWindow extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-gamble", classes: ["saga", "saga-attack", "saga-gamble"], tag: "div", window: { icon: "fa-solid fa-diamond", resizable: true, title: "SAGA.Gamble.title" }, position: { width: 940, height: "auto" } };
@@ -311,7 +326,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     const many = s.who.size + (npcs ? s.npcs.length : 0), enough = (many >= ((table || (s.vs === "each")) ? 2 : 1)) && (!table || (many <= R.seats[1]));
     return `<div class="gamble"><h4>${esc(T("theGame"))}</h4><div class="pair"><div><small>${esc(T("oneRoll"))}</small><div class="chips">${Object.keys(G.GAMES).map(k => chip(!table && (s.game === k), `data-put="game" data-to="${k}"`, esc(T(`game.${k}`)))).join("")}</div></div><div><small>${esc(T("byCards"))}</small><div class="chips">${Object.keys(G.TABLES).map(k => chip(s.table === k, `data-put="table" data-to="${k}"`, esc(T(`table.${k}`)))).join("")}</div></div></div><p class="none">${esc(T(`about.${s.table ?? s.game}`))}</p>
       ${table ? "" : `<h4>${esc(T("against"))}</h4><div class="pair"><div class="chips">${["house", "each"].map(k => chip(s.vs === k, `data-put="vs" data-to="${k}"`, esc(T(`vs.${k}`)))).join("")}</div>${((s.vs === "house") && !luck) ? `<div class="chips"><small>${esc(T("security"))}</small>${Object.entries(G.SECURITY).map(([k, n]) => chip(s.security === n, `data-put="security" data-to="${n}"`, esc(T(`guard.${k}`)), n)).join("")}</div>` : ""}</div>`}
-      <h4>${esc(T("atTable"))}</h4><div class="chips seats">${everyone().map(a => seat(s.who.has(a.uuid), `data-who="${a.uuid}"`, a, (s.money === "chips") ? "" : cr(a.system.credits ?? 0))).join("")}${npcs ? `${s.npcs.map((n, i) => `<div class="who on">${face(n, 44)}<b>${esc(n.name)}</b><span class="chips">${n.n.liar && !luck && (!table || s.cheat) ? chip(n.sly, `data-sly="${i}"`, esc(T("cheats"))) : ""}</span><button type="button" class="fold" data-drop="${i}" aria-label="${esc(T("sendAway", { name: n.name }))}">×</button></div>`).join("")}<button type="button" class="who add" data-npc><b>+</b><small>${esc(T("seatNpc"))}</small></button>` : ""}</div>
+      <h4>${esc(T("atTable"))}</h4><div class="chips seats">${everyone().map(a => seat(s.who.has(a.uuid), `data-who="${a.uuid}"`, a, (s.money === "chips") ? "" : cr(a.system.credits ?? 0))).join("")}${npcs ? `${s.npcs.map((n, i) => `<div class="who on">${face(n, 44)}<b>${esc(n.name)}</b><span class="chips">${table ? levels(n, k => `data-level="${i}" data-to="${k}"`) : ""}${n.n.liar && !luck && (!table || s.cheat) ? chip(n.sly, `data-sly="${i}"`, esc(T("cheats"))) : ""}</span><button type="button" class="fold" data-drop="${i}" aria-label="${esc(T("sendAway", { name: n.name }))}">×</button></div>`).join("")}<button type="button" class="who add" data-npc><b>+</b><small>${esc(T("seatNpc"))}</small></button>` : ""}</div>
       <div class="pair"><div><h4>${esc(T("playFor"))}</h4><div class="chips">${["credits", "chips"].map(k => chip(s.money === k, `data-put="money" data-to="${k}"`, esc(T(`money.${k}`)))).join("")}</div></div><div><h4>${esc(T(fake ? "chipsEach" : table ? "buyIn" : "limit"))}</h4>${(table || fake) ? amounts("buyIn", [50, 200, 500, 1000]) : amounts("limit", [100, 500, 1000, 5000])}</div></div>${fake ? `<p class="none">${esc(T("chipsAbout"))}</p>` : ""}
       ${table ? `<div class="pair"><div><h4>${esc(T("cheating"))}</h4><div class="chips">${[true, false].map(k => chip(s.cheat === k, `data-put="cheat" data-to="${k}"`, esc(T(k ? "cheatYes" : "cheatNo")))).join("")}</div></div>${(s.table === "duel") ? `<div><h4>${esc(T("sideCards"))}</h4><div class="chips">${["sorts", "starter"].map(k => chip(s.side === k, `data-put="side" data-to="${k}"`, esc(T(`side.${k}`)))).join("")}</div></div>` : ""}</div>` : ""}
       <footer>${(table && (many > R.seats[1])) ? `<small class="refused">${esc(T("onlySo", { n: R.seats[1] }))}</small>` : ""}${main(`data-open${enough ? "" : " disabled"}`, esc(T(table ? "openTable" : "openGame")))}</footer></div>`;
@@ -342,7 +357,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     say.stake = stake; this.now = { stake, how: cheat ? "cheat" : "fair" };
     const o = house ? G.houseOdds(pub.game, bonus, cheat ? pub.security : 0) : null, p = x => `${Math.round(x * 100)}%`, set = me.state === "in";
     const others = house ? [] : pub.seats.filter(s => (s !== me) && (s.state !== "out")).map(s => luck ? 0 : numbers(s).play);
-    const odds = house ? `<div class="odds"><div class="bar" aria-hidden="true">${["ahead", "even", "down", "caught"].map(k => `<i class="${k}" style="flex:${o[k].toFixed(3)}"></i>`).join("")}</div><p>${["ahead", "even", "down"].filter(k => o[k] > 0.001).map(k => `<span class="${k}"><b>${p(o[k])}</b> ${esc(T(`odds.${k}`))}</span>`).join("")}</p>${cheat ? `<small>${esc(T("oddsCheat"))}</small>` : ""}</div>` : `<div class="odds">${guide(G.bestOdds(bonus, others), 9)}<small>${esc(T("toTakeTable"))}</small></div>`;
+    const odds = house ? `<div class="odds"><div class="bar" aria-hidden="true">${["ahead", "even", "down", "caught"].map(k => `<i class="${k}" style="flex:${o[k].toFixed(3)}"></i>`).join("")}</div><p>${["ahead", "even", "down"].filter(k => o[k] > 0.001).map(k => `<span class="${k}"><b>${p(o[k])}</b> ${esc(T(`odds.${k}`))}</span>`).join("")}</p>${cheat ? `<small>${esc(T("oddsCheat"))}</small>` : ""}</div>` : `<div class="odds">${guide(G.bestOdds(bonus, others), 2)}<small>${esc(T("toTakeTable"))}</small></div>`;
     return `<div class="mine"><div><h4>${esc(T("yourStake"))}</h4>${set ? `<p class="big">${cr(me.stake)}</p>` : `<div class="chips">${list.map(x => chip(stake === x, `data-stake="${x}"`, cr(x))).join("")}${chip(stake === has, `data-stake="${has}"`, esc(T((has < pub.limit) ? "allYouHave" : "theLimit")), cr(has))}<input type="number" name="stake" min="1" max="${has}" value="${stake}" aria-label="${esc(T("amount"))}"></div>`}</div>
       ${luck ? "" : `<div><h4>${esc(T("yourPlay"))}</h4><div class="chips">${chip(!cheat, 'data-how="fair"', esc(T("fair")), `${esc(game.i18n.localize(SAGA.abilities.wis))} ${signed(n.play)}`)}${n.liar ? chip(cheat, 'data-how="cheat"', esc(T("cheat")), `${esc(game.i18n.localize("SAGA.Skill.deception"))} ${signed(n.lie)}`) : ""}</div></div>`}
       <div><h4>${esc(T("yourChances"))}</h4>${odds}</div></div>`;
@@ -351,7 +366,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
   /* ---- The sabacc table ---- */
   #table(pub, me) {
     const gm = game.user.isGM, sees = this.sees, up = pub.seats[pub.turn], show = pub.phase === "show", going = G.going(pub), reveal = pub.phase === "reveal", R = G.rulesOf(pub), duel = pub.game === "duel", kessel = pub.game === "kessel", p = G.prices(pub.buyIn, pub.game), gone = gm && G.active(pub) && sees?.gone;
-    const act = s => !s.sat ? T("empty") : (s === up) ? T(s.npc && s.auto ? "thinks" : "turn") : s.act ? T(`act.${(duel && (s.act === "end")) ? "ended" : s.act}`, { n: cr(s.by) }) : !going ? T("ready") : !s.in ? T("notIn") : T("waits");
+    const act = s => `${state(s)}${(G.active(pub) && G.shaken(pub, s.id)) ? ` · ${T("offGame")}` : ""}`, state = s => !s.sat ? T("empty") : (s === up) ? T(s.npc && s.auto ? "thinks" : "turn") : s.act ? T(`act.${(duel && (s.act === "end")) ? "ended" : s.act}`, { n: cr(s.by) }) : !going ? T("ready") : !s.in ? T("notIn") : T("waits");
     const hand = (s, w) => { const cards = sees?.cards?.[s.id], own = gm && s.npc && cards?.length, seen = me ? (sees?.known?.[me.id]?.[s.id] ?? []) : []; const open = (s.field ?? []).map(c => cardIn(pub, c, w + 6)).join(""); return own ? open + cards.map(c => cardIn(pub, c, w + 6)).join("") : `${open}${seen.map(c => cardIn(pub, c, w + 6)).join("")}${Array(Math.max(0, s.cards - seen.length)).fill(cardBack(w)).join("")}`; };
     const others = pub.seats.filter(s => s !== me), back = (c, w) => `<span class="tint ${c ? "blood" : "sand"}">${cardBack(w)}</span>`, felt = kessel ? `<div class="felt kessel"><div class="pot"><small>${esc(T("lastTakes"))}</small><b>${cr(pub.pot)}</b></div>${[0, 1].map(c => `<div class="piles"><div>${back(c, 58)}<small>${esc(T(c ? "blood" : "sand"))}</small></div><div>${(pub.tops?.[c] == null) ? '<span class="gap"></span>' : kesselCard(pub.tops[c], 58)}<small>${esc(T("discard"))}</small></div></div>`).join("")}</div>`
       : ((pub.game === "shift") || duel) ? `<div class="felt two"><div class="pot"><small>${esc(T("pot"))}</small><b>${cr(pub.pot)}</b></div>${pub.target ? `<div class="target"><small>${esc(T("reach"))}</small><b>${said(pub.target.n)}</b></div><div class="target"><small>${esc(T("tieBy"))}</small>${suitShape(pub.target.suit, 46)}</div>` : ""}</div>`
@@ -361,7 +376,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     const rounds = (!going || duel || reveal) ? "" : `<div class="rounds">${Array.from({ length: R.rounds ?? Math.max(R.callFrom, pub.round) }, (_, i) => `<i class="${(i < pub.round) ? "on" : ""}"></i>`).join("")}<span>${esc(R.rounds ? T(kessel ? "drawOf" : "roundOf", { n: pub.round, of: R.rounds }) : T("roundNow", { n: pub.round }))}</span><small>${esc(kessel ? "" : T((pub.game === "shift") && (pub.phase === "trade") ? "phase.keep" : `phase.${pub.phase}`))}</small>${pub.called ? `<small class="called">${esc(T("calledBy", { name: pub.seats.find(s => s.id === pub.called)?.name ?? "" }))}</small>` : pub.round < (R.callFrom ?? 0) ? `<small>${esc(T("callLater", { n: R.callFrom }))}</small>` : ""}</div>`;
     const wealth = s => !s.sat ? "" : (kessel && going) ? this.#chips(s) : (duel && going) ? "" : `<small>${cr(s.chips)}</small>`;
     return `<div class="gamble">${rounds}${duel && (pub.phase !== "seats") ? this.#mats(pub, me, act) : (show || reveal) ? (kessel ? this.#chipsDown(pub) : this.#showdown(pub)) : `<div class="opps">${others.map(s => `<${(holds(s) && !(s.npc && s.auto)) ? `button type="button" data-seat="${s.id}"` : "div"} class="opp${(s === up) ? " now" : ""}${(going && !s.in) ? " out" : ""}"><span class="fan">${hand(s, 38)}</span><span class="nm">${face(s, 42)}<span><b>${esc(s.name)}</b>${wealth(s)}</span></span><em>${esc(act(s))}</em></${(holds(s) && !(s.npc && s.auto)) ? "button" : "div"}>`).join("")}</div>${felt}`}
-      ${this.#notices(pub)}${gone ? `<p class="refused">${esc(T("cardsGone"))}</p>` : ""}
+      ${this.#talked(pub)}${this.#notices(pub)}${gone ? `<p class="refused">${esc(T("cardsGone"))}</p>` : ""}
       ${me && G.active(pub) ? (duel ? this.#side(pub, me, up) : kessel ? this.#pair(pub, me, up) : this.#hand(pub, me, up, p)) : ""}
       ${(reveal && me?.in && !gm) ? `<footer>${main(`data-do="next" data-for="${me.id}"`, esc(T(duel ? "nextSet" : "nextRound")))}</footer>` : ""}
       ${me && !going ? `<div class="chips">${(!me.sat || (me.chips < G.entry(pub))) ? (((purse(pub, me) >= pub.buyIn) || me.npc) ? main(`data-do="sit" data-for="${me.id}"`, esc(T((pub.money === "chips") ? (me.sat ? "anotherStack" : "sitChips") : me.sat ? "buyAgain" : "sitDown", { n: cr(pub.buyIn) }))) : `<p class="refused">${esc(T("broke", { name: me.name }))}</p>`) : `<p>${esc(T("youHave", { n: cr(me.chips) }))}</p>`}${me.sat ? chip(false, `data-do="leave" data-for="${me.id}"`, esc(T("leave")), cr(me.chips)) : ""}</div>` : ""}
@@ -369,7 +384,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
   }
   /** Their own cards, what can be done with them, and how good they look to them. */
   #hand(pub, me, up, p) {
-    const cards = this.sees?.cards?.[me.id] ?? [], say = this.say, R = G.rulesOf(pub), shift = pub.game === "shift", trade = pub.phase === "trade", turn = up === me, field = me.field ?? [], picks = say.cards ?? [], held = (shift && trade && turn) ? cards.filter((x, i) => (i < me.kept) || picks.includes(i)) : [...cards, ...field], w = held.length ? R.worth(held, pub) : { sum: 0, name: "" }, n = numbers(me), readAs = G.readOf(n.wits), known = this.sees?.known?.[me.id] ?? {}, seen = Object.values(known).flat();
+    const cards = this.sees?.cards?.[me.id] ?? [], say = this.say, R = G.rulesOf(pub), shift = pub.game === "shift", trade = pub.phase === "trade", turn = up === me, field = me.field ?? [], picks = say.cards ?? [], held = (shift && trade && turn) ? cards.filter((x, i) => (i < me.kept) || picks.includes(i)) : [...cards, ...field], w = held.length ? R.worth(held, pub) : { sum: 0, name: "" }, readAs = readsOf(pub, me), known = this.sees?.known?.[me.id] ?? {}, seen = Object.values(known).flat();
     if ( !me.in || !(cards.length + field.length) ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
     const others = pub.seats.filter(s => s.in && (s !== me)), of = o => ({ size: o.cards + (o.field?.length ?? 0), known: [...(known[o.id] ?? []), ...(o.field ?? [])] }), key = JSON.stringify([held, pub.top, pub.round, others.map(of)]);
     if ( this.#odds.key !== key ) this.#odds = { key, chance: held.length ? G.handOdds(held, others.map(of), { seen: (pub.top === null) ? [] : [pub.top], tries: Math.min(4, pub.round), runs: shift ? 250 : 500, pub }) : 0 };
@@ -394,20 +409,21 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     const kept = i => i < me.kept, at = i => shift ? (kept(i) || picks.includes(i)) : (c === i);
     return `<div class="hand"><div class="cards${shift ? " apart" : ""}">${field.map(x => `<span class="pick safe">${cardIn(pub, x, shift ? 68 : 88)}<small>${esc(T("inField"))}</small></span>`).join("")}${cards.map((x, i) => (turn && trade && !(shift && kept(i))) ? `<button type="button" class="pick${at(i) ? " up" : ""}" aria-pressed="${at(i)}" data-card="${i}">${cardIn(pub, x, shift ? 68 : 88)}</button>` : `<span class="pick${(shift && turn && trade) ? " up" : ""}">${cardIn(pub, x, shift ? 68 : 88)}</span>`).join("")}</div>
       <div class="sum"><small>${esc(me.npc || game.user.isGM ? T("handOf", { name: me.name }) : T("yourHand"))}</small><b class="${((pub.game === "spike") ? !w.sum : ["hit", "array", "pure", "minus"].includes(w.name)) ? "zero" : w.bust ? "bust" : ""}">${said(w.sum)}</b><span>${esc(!w.name ? "" : (w.name === "off") && shift ? T("awayBy", { n: w.by }) : handName(pub, w.name))}</span><small>${esc(T("left", { n: cr(me.chips) }))}</small></div>
-      <div class="acts"><h4>${esc(T("ifNow"))}</h4>${guide(this.#odds.chance, n.wits)}
+      <div class="acts"><h4>${esc(T("ifNow"))}</h4>${guide(this.#odds.chance, readAs)}
         ${turn ? `<h4>${esc(T(trade ? "yourTurn" : "yourBet"))}</h4>${shift && trade ? `<p>${esc(T((pub.round === 1) ? "keepFirst" : "keepThen"))}</p><div class="chips">${opt({ do: "fold" }, esc(T("do.fold")), 0)}</div>` : `<div class="chips">${acts}</div>`}${(trade && !shift && (c === null)) ? `<p class="none">${esc(T("pickCard"))}</p>` : ""}${main(`data-go="${me.id}"${say.act ? "" : " disabled"}`, esc(go || T("choose")))}` : ""}
         ${this.#peeks(pub, me)}</div></div>`;
   }
   #peeks(pub, me) {
     const n = numbers(me), marks = (pub.cheat && n.liar && !this.sees?.peeked.includes(me.id)) ? pub.seats.filter(o => o.in && (o !== me) && o.cards) : [];
-    return marks.length ? `<h4>${esc(T("peek"))}</h4><div class="chips">${marks.map(o => chip(false, `data-peek="${o.id}" data-for="${me.id}"`, esc(T("peekAt", { name: o.name })))).join("")}<small>${esc(game.i18n.localize("SAGA.Skill.deception"))} ${signed(n.lie)}</small></div>` : "";
+    const off = G.active(pub) ? pub.seats.filter(o => G.mayDistract(pub, me.id, o.id)) : [];
+    return `${off.length ? `<h4>${esc(T("distract"))}</h4><div class="chips">${off.map(o => chip(false, `data-distract="${o.id}" data-for="${me.id}"`, esc(o.name))).join("")}<small>${esc(game.i18n.localize(`SAGA.Skill.${n.how ?? "deception"}`))} ${signed(n.talk ?? 0)}</small></div>` : ""}${marks.length ? `<h4>${esc(T("peek"))}</h4><div class="chips">${marks.map(o => chip(false, `data-peek="${o.id}" data-for="${me.id}"`, esc(T("peekAt", { name: o.name })))).join("")}<small>${esc(game.i18n.localize("SAGA.Skill.deception"))} ${signed(n.lie)}</small></div>` : ""}`;
   }
   #whose = me => esc((me.npc || game.user.isGM) ? T("handOf", { name: me.name }) : T("yourHand"));
 
   /* ---- Kessel Sabacc: a pair of cards and a stack of chips ---- */
   #chips = s => `<span class="tokens" role="img" aria-label="${esc(T("chipsLeft", { n: s.tokens }))}">${Array(s.tokens).fill("<i></i>").join("")}${Array(s.staked).fill('<i class="risk"></i>').join("")}</span>`;
   #pair(pub, me, up) {
-    const cards = this.sees?.cards?.[me.id] ?? [], drawn = (this.sees?.drawn?.id === me.id) ? this.sees.drawn.card : null, turn = up === me, wits = numbers(me).wits, reads = G.readOf(wits), known = this.sees?.known?.[me.id] ?? {}, tops = (pub.tops ?? []).filter(x => x !== null);
+    const cards = this.sees?.cards?.[me.id] ?? [], drawn = (this.sees?.drawn?.id === me.id) ? this.sees.drawn.card : null, turn = up === me, reads = readsOf(pub, me), known = this.sees?.known?.[me.id] ?? {}, tops = (pub.tops ?? []).filter(x => x !== null);
     if ( !me.in || !cards.length ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
     const rivals = pub.seats.filter(s => s.in && (s !== me)).map(o => ({ known: known[o.id] ?? [] })), key = JSON.stringify([cards, pub.round, tops, rivals]), odds = this.#odds.key === key ? this.#odds : (this.#odds = { key, chance: G.handOdds(cards, rivals, { seen: tops, tries: pub.round, pub }) });
     const [a, b] = cards.map(O.kindOf), open = [a, b].includes(7), w = open ? null : O.kesselWorth(cards), helps = c => { if ( reads < 2 ) return ""; const g = G.vague(O.kesselBetter(cards, c, [...tops, ...rivals.flatMap(r => r.known)]), 2); return !g.n ? T("helpsNot") : (g.n === g.of) ? T("helpsSure") : T("helps", { n: g.n, of: g.of }); };
@@ -416,7 +432,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     const go = !act ? T("choose") : (act.do === "stand") ? T("go.stand") : T((act.do === "draw") ? "go.drawOf" : "go.takeOf", { deck: colour(act.c), card: (act.do === "take") ? cardName(pub.tops[act.c]) : "" });
     return `<div class="hand"><div class="cards">${cards.map(x => `<span class="pick">${kesselCard(x, 88)}</span>`).join("")}${(drawn !== null) ? `<span class="pick up fresh">${kesselCard(drawn, 88)}</span>` : ""}</div>
       <div class="sum"><small>${this.#whose(me)}</small><b class="${(w && !w.by) ? "zero" : ""}">${w ? (w.by || "=") : "?"}</b><span>${esc(w ? (w.by ? T("apartBy", { n: w.by }) : handName(pub, w.name)) : T("rollsLater"))}</span>${this.#chips(me)}<small>${esc(T("chipsLeft", { n: me.tokens }))}</small></div>
-      <div class="acts"><h4>${esc(T("ifNow"))}</h4>${guide(odds.chance, wits)}
+      <div class="acts"><h4>${esc(T("ifNow"))}</h4>${guide(odds.chance, reads)}
         ${!turn ? "" : (pub.phase === "pick") ? ((drawn === null) ? "" : `<h4>${esc(T("keepWhich"))}</h4><div class="chips">${main(`data-for="${me.id}" data-foract='{"keep":"new"}'`, esc(T("keepNew", { card: cardName(drawn) })))}${main(`data-for="${me.id}" data-foract='{"keep":"old"}'`, esc(T("keepOld", { card: cardName(cards[O.colourOf(drawn)]) })))}</div>`)
           : `<h4>${esc(T("yourTurn"))}</h4><div class="chips">${list}${does({ do: "stand" }, T("do.stand"))}</div><p class="none">${esc(T(me.tokens ? "drawCosts" : "noChips"))}</p>${main(`data-go="${me.id}"${act ? "" : " disabled"}`, esc(go))}`}
         ${this.#peeks(pub, me)}</div></div>`;
@@ -436,12 +452,12 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     return `<div class="mats">${[first, ...who.filter(s => s !== first)].map(mat).join("")}</div>${r?.why ? `<p class="setover">${esc(T(`setBy.${r.why}`, { name: best?.name ?? "" }))}</p>` : ""}${(r?.champion && (pub.phase === "show")) ? this.#champion(pub, best) : ""}`;
   }
   #side(pub, me, up) {
-    const cards = this.sees?.cards?.[me.id] ?? [], turn = up === me, say = this.say, wits = numbers(me).wits, reads = G.readOf(wits), other = pub.seats.find(s => s.in && (s !== me)), t = O.totalOf(me);
+    const cards = this.sees?.cards?.[me.id] ?? [], turn = up === me, say = this.say, reads = readsOf(pub, me), other = pub.seats.find(s => s.in && (s !== me)), t = O.totalOf(me);
     if ( !me.in || !other ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
     const x = Number.isInteger(say.card) && (cards[say.card] !== undefined) ? O.sideOf(cards[say.card]) : null, sign = x ? (x.signs.includes(say.sign) ? say.sign : (t > 20) ? x.signs.at(-1) : x.signs[0]) : 0, now = t + ((x?.v ?? 0) * sign), extra = x ? { card: say.card, sign } : {}, seen = this.sees?.known?.[me.id]?.[other.id] ?? [], over = now > 20, full = !over && (me.board.length + (x ? 1 : 0) >= 9);
     const key = JSON.stringify([me.board, me.stood, other.board, other.stood, other.cards, cards, extra, seen, turn]), chance = act => O.duelOdds(me, other, cards, act, { size: other.cards, seen, pool: pub.side });
     if ( this.#odds.key !== key ) this.#odds = { key, ...(turn ? { end: chance({ do: "end", ...extra }), stand: chance({ do: "stand", ...extra }) } : {}) };
-    const o = this.#odds, act = (kind, label) => main(`data-for="${me.id}" data-foract='${JSON.stringify({ do: kind, ...extra })}'`, esc(label)), line = (kind, label) => `<div class="way">${act(kind, label)}${guide(o[kind], wits)}</div>`;
+    const o = this.#odds, act = (kind, label) => main(`data-for="${me.id}" data-foract='${JSON.stringify({ do: kind, ...extra })}'`, esc(label)), line = (kind, label) => `<div class="way">${act(kind, label)}${guide(o[kind], reads)}</div>`;
     const choices = over ? line("end", T("bustNow")) : full ? line("end", T("fullNow")) : (now === 20) ? line("stand", T("standOn", { n: now })) : `${line("stand", T("standOn", { n: now }))}${line("end", T(other.stood ? "drawOn" : "endTurn"))}`;
     return `<div class="hand"><div class="cards apart">${cards.map((c, i) => turn ? `<button type="button" class="pick${(say.card === i) ? " up" : ""}" aria-pressed="${say.card === i}" data-card="${i}">${sideCard(c, 76)}</button>` : `<span class="pick">${sideCard(c, 76)}</span>`).join("") || `<p class="none">${esc(T("noSide"))}</p>`}</div>
       <div class="sum"><small>${esc(T(x ? "wouldBe" : "total"))}</small><b class="${over ? "bust" : (now === 20) ? "zero" : ""}">${now}</b></div>
@@ -460,10 +476,16 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     const npcs = pub.seats.filter(s => s.npc), away = (G.active(pub) && up && !up.npc) ? up : null, match = !G.rulesOf(pub).bets, unsat = going ? [] : pub.seats.filter(s => !s.npc && (s !== me) && !s.sat && (purse(pub, s) >= pub.buyIn)), can = pub.seats.filter(s => s.sat && (s.chips >= G.entry(pub))).length;
     const ways = !away ? [] : (pub.phase === "pick") ? [[{ keep: "old" }, "keepFor"]] : (pub.game === "shift") && (pub.phase === "trade") ? [[{ do: "keep", cards: [0, 1, 2, 3, 4] }, "keepAllFor"], [{ do: "fold" }, "foldFor"]] : (pub.phase === "trade") ? [[{ do: "stand" }, "standFor"], ...(match ? [] : [[{ do: "fold" }, "foldFor"]])] : [[{ do: "call" }, G.bets(pub, away).owed ? "callFor" : "checkFor"], [{ do: "fold" }, "foldFor"]];
     const box = (title, inner) => `<div><h4>${esc(title)}</h4><div class="chips">${inner}</div></div>`;
-    return `<div class="gmrow">${npcs.map(s => box(s.name, `${chip(s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("byItself")))}${chip(!s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("iPlay")))}${(pub.cheat && s.n.liar) ? chip(s.sly, `data-gm="sly" data-for="${s.id}"`, esc(T("cheats"))) : ""}`)).join("")}
+    return `<div class="gmrow">${npcs.map(s => box(s.name, `${chip(s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("byItself")))}${chip(!s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("iPlay")))}${s.auto ? `</div><div class="chips">${levels(s, k => `data-gm="level" data-for="${s.id}" data-to="${k}"`)}` : ""}${(pub.cheat && s.n.liar) ? chip(s.sly, `data-gm="sly" data-for="${s.id}"`, esc(T("cheats"))) : ""}`)).join("")}
       ${away ? box(T("turnOf", { name: away.name }), `${ways.map(([o, k]) => chip(false, `data-for="${away.id}" data-foract='${JSON.stringify(o)}'`, esc(T(k, { name: away.name })))).join("")}`) : ""}
       ${unsat.length ? box(T("notSat"), unsat.map(s => chip(false, `data-do="sit" data-for="${s.id}"`, esc(T("sitFor", { name: s.name })))).join("")) : ""}</div>
       <footer>${chip(false, "data-close", esc(T("closeTable")))}${going ? chip(false, 'data-gm="off"', esc(T(match ? "callOffMatch" : "callOff"))) : ""}${(pub.phase === "reveal") ? main('data-gm="deal"', esc(T((pub.game === "duel") ? "nextSet" : "nextRound"))) : going ? "" : main(`data-gm="deal"${(can < 2) ? " disabled" : ""}`, esc(T(!pub.hand ? "deal" : match ? "nextMatch" : "nextHand")))}</footer>`;
+  }
+  /** Who tried to throw whom off, and how it went. The GM sees the numbers too. */
+  #talked(pub) {
+    if ( !G.active(pub) ) return "";
+    const by = id => pub.seats.find(s => s.id === id)?.name ?? "";
+    return G.talk(pub).map(t => { const l = game.user.isGM ? this.sees?.said?.findLast(x => (x.by === t.by) && (x.of === t.of)) : null; return `<p class="said${t.ok ? " ok" : ""}">${esc(T(t.ok ? "threwOff" : "keptCool", { name: by(t.by), of: by(t.of) }))}${l ? ` <small>${esc(game.i18n.localize(`SAGA.Skill.${l.how}`))} ${l.total}, ${esc(T("againstWill", { n: l.will }))}</small>` : ""}</p>`; }).join("");
   }
   /** Who saw whom: for those who saw it, and for the GM. */
   #notices(pub) {
@@ -486,6 +508,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     for ( const k of ["limit", "buyIn"] ) on(`[name=${k}]`, el => { s[k] = Math.max(1, Math.floor(Number(el.value) || 1)); again(); }, "change");
     on("[data-who]", el => { const u = el.dataset.who; if ( !s.who.delete(u) ) s.who.add(u); again(); });
     on("[data-sly]", el => { const n = s.npcs[Number(el.dataset.sly)]; n.sly = !n.sly; again(); });
+    on("[data-level]", el => { s.npcs[Number(el.dataset.level)].level = el.dataset.to; again(); });
     on("[data-drop]", el => { s.npcs.splice(Number(el.dataset.drop), 1); again(); });
     on("[data-npc]", async () => { const n = await pickNpc(); if ( n ) { s.npcs.push(n); again(); } });
     on("[data-open]", el => { el.disabled = true; open(s); });
@@ -501,8 +524,9 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     on("[data-go]", async el => { const act = say.act, got = await ask(el, { do: "play", seat: el.dataset.go, act }); if ( got && ["lock", "free"].includes(act?.do) ) { delete say.act; delete say.card; again(); } });
     on("[data-foract]", el => ask(el, { do: "play", seat: el.dataset.for, act: JSON.parse(el.dataset.foract) }));
     on("[data-peek]", el => ask(el, { do: "peek", seat: el.dataset.for, of: el.dataset.peek }));
+    on("[data-distract]", el => ask(el, { do: "distract", seat: el.dataset.for, of: el.dataset.distract }));
     on("[data-do]", el => ask(el, { do: el.dataset.do, seat: el.dataset.for }));
-    on("[data-gm]", async el => { el.disabled = true; await change((pub, hid) => GM[el.dataset.gm](pub, hid, pub.seats.find(x => x.id === el.dataset.for))); again(); });
+    on("[data-gm]", async el => { el.disabled = true; await change((pub, hid) => GM[el.dataset.gm](pub, hid, pub.seats.find(x => x.id === el.dataset.for), el.dataset.to)); again(); });
     on("[data-close]", () => close());
   }
   /** @override */
@@ -533,7 +557,8 @@ class GambleRules extends foundry.applications.api.ApplicationV2 {
   #cards(k, pub, set) {
     const R = G.TABLES[k], one = pub ? pub.buyIn : set?.buyIn, p = one ? G.prices(one, k) : null, cheat = pub ? pub.cheat !== false : set?.cheat !== false;
     const costs = !p ? "" : this.#part(T("prices"), `<dl>${(R.bets ? ["ante", "sabacc", "draw", "take", "fold"] : ["ante"]).filter(x => p[x]).map(x => `<div><dt>${esc(T(`price.${(x === "ante") && !R.bets ? "match" : x}`))}</dt><dd>${cr(p[x])}</dd></div>`).join("")}</dl>`);
-    return `${this.#list(game.i18n.translations.SAGA.Gamble.rules[k])}${R.hands.length ? this.#part(T("whatBeats"), `<ol>${R.hands.map(h => `<li><b>${esc(handName({ game: k }, h))}</b><small>${esc(madeOf({ game: k }, h))}</small></li>`).join("")}</ol>`) : ""}${costs}${cheat ? this.#part(T("peek"), this.#list([T(`peekRule.${(k === "kessel") ? "round" : (k === "duel") ? "set" : "hand"}`), T("peekSeen")])) : ""}`;
+    const off = this.#part(T("distract"), this.#list([T(`offRule.${(k === "kessel") ? "round" : (k === "duel") ? "set" : "hand"}`), T("offRule.does")]));
+    return `${this.#list(game.i18n.translations.SAGA.Gamble.rules[k])}${R.hands.length ? this.#part(T("whatBeats"), `<ol>${R.hands.map(h => `<li><b>${esc(handName({ game: k }, h))}</b><small>${esc(madeOf({ game: k }, h))}</small></li>`).join("")}</ol>`) : ""}${costs}${off}${cheat ? this.#part(T("peek"), this.#list([T(`peekRule.${(k === "kessel") ? "round" : (k === "duel") ? "set" : "hand"}`), T("peekSeen")])) : ""}`;
   }
   /* One roll each. (Only the way it is being played, when that is known.) */
   #roll(k, pub, set) {
@@ -581,7 +606,7 @@ async function pickNpc() {
   for ( const a of game.actors ) if ( a.system?.skills && !a.hasPlayerOwner ) add(a, T("inWorld"));
   for ( const pack of game.packs ) if ( (pack.documentName === "Actor") && pack.visible ) for ( const e of await pack.getIndex() ) if ( ["npc", "character"].includes(e.type) ) add(e, pack.metadata.label);
   const got = await (await import("./picker.mjs")).pickFrom(list, { title: T("seatNpc") }), a = got ? await fromUuid(got.id) : null;
-  return a ? { id: `npc-${foundry.utils.randomID(8)}`, uuid: a.uuid, name: got.name, img: got.img, npc: true, auto: true, sly: false, n: numbersOf(a) } : null;
+  return a ? { id: `npc-${foundry.utils.randomID(8)}`, uuid: a.uuid, name: got.name, img: got.img, npc: true, auto: true, sly: false, level: "regular", n: numbersOf(a) } : null;
 }
 
 let app = null;

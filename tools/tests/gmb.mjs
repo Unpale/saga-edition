@@ -172,4 +172,19 @@ for ( const [g, sizes, games] of [["classic", [2, 3, 5], 25], ["shift", [2, 4, 6
   }
   console.log(`   ${g}: ${hands} hands, ${(turns / hands).toFixed(1)} turns each, longest ${longest}, ${bust} with somebody bust, ${special} with a special hand ${JSON.stringify(wins)}`);
 });
+ok("throwing somebody off: once a hand each, one level down, gone with the next hand", () => {
+  const [pub, hid] = sit("spike", 3); pub.seats[0].level = "expert"; pub.seats[1].level = "beginner"; assert(!G.distract(pub, "s1", "s0", true)); G.deal(pub, hid, rng);
+  const L = G.LEVELS, of = i => G.levelOf(pub, pub.seats[i]); assert.deepEqual([of(0), of(1), of(2)], [L.expert, L.beginner, L.regular]);
+  assert(!G.mayDistract(pub, "s1", "s1")); assert(G.distract(pub, "s1", "s0", true)); assert.equal(of(0), L.regular); assert(!G.mayDistract(pub, "s2", "s0")); assert(!G.mayDistract(pub, "s1", "s2"));
+  assert(G.distract(pub, "s2", "s1", true)); assert(of(1).slip > L.beginner.slip); assert(G.distract(pub, "s0", "s2", false)); assert.equal(of(2), L.regular); assert.equal(G.talk(pub).length, 3);
+  while ( G.active(pub) ) G.play(pub, hid, pub.seats[pub.turn].id, G.choose(pub, hid, pub.seats[pub.turn].id, rng), rng);
+  G.deal(pub, hid, rng); assert.equal(of(0), L.expert); assert(G.mayDistract(pub, "s1", "s0"));
+});
+/** What the first of two wins from the second in so many hands, both with the same seats in turn. */
+const evening = (g, a, b, hands) => { let won = 0; for ( let h = 0; h < hands; h++ ) {
+  const [pub, hid] = sit(g, 2, 200, { side: (h % 4 < 2) ? "sorts" : "starter" }), me = h % 2; pub.seats[me].level = a; pub.seats[1 - me].level = b; G.deal(pub, hid, rng);
+  while ( pub.phase !== "show" ) { if ( pub.phase === "reveal" ) { G.deal(pub, hid, rng); continue; } const id = pub.seats[pub.turn].id; assert(G.play(pub, hid, id, G.choose(pub, hid, id, rng), rng)); }
+  assert.equal(sum(pub), 400); won += pub.seats[me].chips + (pub.sabacc / 2) - 200;
+} return won / hands; };
+for ( const [g, hands] of [["spike", 1000], ["classic", 2000], ["shift", 400], ["kessel", 150], ["duel", 300]] ) ok(`${g}: an expert beats a beginner`, () => { const by = evening(g, "expert", "beginner", hands); console.log(`   ${g}: an expert wins ${by.toFixed(1)} of 200 a hand from a beginner`); assert(by > 0); });
 console.log(`games of chance: ${n} checks passed`);

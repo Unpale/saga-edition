@@ -132,8 +132,7 @@ export function handOdds(hand, others, { seen = [], tries = 1, runs = 500, rng =
   if ( !others.length ) return 1;
   const R = rulesOf(pub);
   if ( R.odds ) return R.odds(hand, others, { seen, tries, runs, rng });
-  const gone = new Set([...hand, ...seen, ...others.flatMap(o => o.known ?? [])]), rest = R.deck().filter(c => !gone.has(c)), mine = R.worth(hand, pub);
-  const guess = o => { const cards = drawn(rest, Math.max(0, (R.dealt5 ? 5 : o.size) - (o.known?.length ?? 0)), rng).concat(o.known ?? []); return R.worth(R.best ? R.best(cards, pub) : cards, pub); };
+  const mine = R.worth(hand, pub), guess = guesser(hand, others, seen, pub, rng);
   let sum = 0;
   for ( let i = 0; i < runs; i++ ) {
     let ties = 1, beaten = false;
@@ -147,6 +146,19 @@ export function handOdds(hand, others, { seen = [], tries = 1, runs = 500, rng =
     if ( !beaten && !mine.bust ) sum += 1 / ties;
   }
   return sum / runs;
+}
+/** A hand that somebody else may hold, by what is known of it. */
+function guesser(hand, others, seen, pub, rng) {
+  const R = rulesOf(pub), gone = new Set([...hand, ...seen, ...others.flatMap(o => o.known ?? [])]), rest = R.deck().filter(c => !gone.has(c));
+  return o => { const cards = drawn(rest, Math.max(0, (R.dealt5 ? 5 : o.size) - (o.known?.length ?? 0)), rng).concat(o.known ?? []); return R.worth(R.best ? R.best(cards, pub) : cards, pub); };
+}
+/** To weigh many hands against the same others: gives a function that says how likely a hand is to beat them all. */
+export function sizeUp(hand, others, { seen = [], tries = 1, runs = 200, rng = Math.random, pub = null } = {}) {
+  const R = rulesOf(pub), guess = guesser(hand, others, seen, pub, rng), better = (a, b) => (!a || (beats(b, a) > 0)) ? b : a;
+  const tops = Array.from({ length: runs }, () => { let best = null; for ( const o of others ) for ( let k = 0; k < tries; k++ ) best = better(best, guess(o)); return best; }).sort(beats);
+  // (How many of them this one beats, and half of those it only equals.)
+  const below = (w, equal) => { let a = 0, b = tops.length; while ( a < b ) { const m = (a + b) >> 1, by = beats(w, tops[m]); if ( (by > 0) || (equal && !by) ) a = m + 1; else b = m; } return a; };
+  return cards => { const w = R.worth(cards, pub); return w.bust ? 0 : (below(w, false) + below(w, true)) / (2 * runs); };
 }
 export function drawn(rest, n, rng) { const out = []; while ( out.length < n ) { const c = rest[Math.floor(rng() * rest.length)]; if ( !out.includes(c) ) out.push(c); } return out; }
 
@@ -427,27 +439,60 @@ export function peek(pub, hid, by, of, noticed, rng = Math.random) {
 export const known = (hid, by, of) => hid.peeks.filter(p => (p.by === by) && (p.of === of) && (p.card !== null) && hid.hands[of]?.includes(p.card)).map(p => p.card);
 
 /* -------------------------------------------- */
+/*  Throwing somebody off their game            */
+/* -------------------------------------------- */
+
+/** For how long it lasts: this hand, or in pazaak this set. */
+const span = pub => (pub.game === "duel") ? `${pub.hand}.${pub.round}` : `${pub.hand}`;
+/** What was tried in this hand, for everybody to know: { by, of, ok }. */
+export const talk = pub => (pub.talk ?? []).filter(t => t.at === span(pub));
+export const shaken = (pub, id) => talk(pub).some(t => (t.of === id) && t.ok);
+/** Each may try it once a hand, on anybody who is not off their game already. */
+export const mayDistract = (pub, by, of) => active(pub) && (by !== of) && [by, of].every(id => pub.seats.find(s => s.id === id)?.in) && !talk(pub).some(t => t.by === by) && !shaken(pub, of);
+export function distract(pub, by, of, ok) { if ( !mayDistract(pub, by, of) ) return false; pub.talk = [...talk(pub), { at: span(pub), by, of, ok }]; return true; }
+
+/* -------------------------------------------- */
 /*  Those who play by themselves                */
 /* -------------------------------------------- */
+
+/**
+ * How well they play (seat.level). None of them knows more than a player in that seat would.
+ *   off: how far they may misjudge a chance   hope: how much too well they think of it   slip: how often a move is not their best one
+ *   bluff: how often a bad hand is played as a good one   sharp: thinks each move through to who wins, and minds what the others bet
+ */
+export const LEVELS = {
+  beginner: { off: 0.25, hope: 0.12, slip: 0.35, bluff: 0.12, press: 0.45, sharp: false },
+  regular: { off: 0, hope: 0.05, slip: 0, bluff: 0.07, press: 0.6, sharp: false },
+  expert: { off: 0, hope: 0, slip: 0, bluff: 0.1, press: 0.9, sharp: true }
+};
+/** A beginner who has been thrown off. */
+const LOST = { off: 0.4, hope: 0.2, slip: 0.6, bluff: 0.2, press: 0.3, sharp: false };
+export const levelOf = (pub, s) => { const all = [LOST, ...Object.values(LEVELS)], at = Object.hasOwn(LEVELS, s?.level ?? "") ? Object.keys(LEVELS).indexOf(s.level) + 1 : 2; return all[at - (shaken(pub, s.id) ? 1 : 0)]; };
+/** The best of a list, best first; or, when they slip, one of the next. */
+export const pickOf = (list, L, rng) => ((list.length > 1) && L.slip && (rng() < L.slip)) ? list[1 + Math.floor(rng() * Math.min(2, list.length - 1))] : list[0];
 
 /** How good a hand feels: 1 the best there is, 0 hopeless. */
 const feel = hand => { const w = worth(hand); return (w.name === "off") ? 0.55 * Math.exp(-Math.abs(w.sum) / 3) : 0.7 + (0.3 * (1 - (w.place / HANDS.length))); };
 /** The trade that promises most. cost: what somebody minds paying for each. */
-export function bestTrade(hand, list, { top = null, pub = null, field = [], cost = {}, feels = feel, rng = Math.random } = {}) {
+export function bestTrade(hand, list, { top = null, pub = null, field = [], cost = {}, feels = feel, rng = Math.random, level = LEVELS.regular } = {}) {
   const rated = list.map(t => { const all = leadsTo(hand, top, t, [], pub, field); return { t, worth: (all.reduce((sum, h) => sum + feels(h), 0) / all.length) - (cost[t.do] ?? 0) + (rng() * 0.02) }; });
-  return rated.sort((a, b) => b.worth - a.worth)[0].t;
+  return pickOf(rated.sort((a, b) => b.worth - a.worth), level, rng).t;
 }
 /** What they know of the others: how many cards each holds, and which of them. */
 export const rivals = (pub, hid, id) => inHand(pub).filter(o => o.id !== id).map(o => ({ size: (hid.hands[o.id]?.length ?? 0) + o.field.length, known: [...known(hid, id, o.id), ...o.field] }));
 /** What somebody who plays by themselves does now. */
 export function choose(pub, hid, id, rng = Math.random) {
-  const s = pub.seats.find(x => x.id === id), hand = hid.hands[id], R = rulesOf(pub), p = prices(pub.buyIn, pub.game), top = pub.top;
+  const s = pub.seats.find(x => x.id === id), hand = hid.hands[id], R = rulesOf(pub), p = prices(pub.buyIn, pub.game), top = pub.top, L = levelOf(pub, s);
   if ( R.choose && ((pub.phase !== "bet") || !R.bets) ) return R.choose(pub, hid, s, rng);
-  if ( pub.phase === "trade" ) return bestTrade(hand, trades(hand, top).filter(t => s.chips >= ({ draw: p.draw, take: p.take }[t.do] ?? 0)), { top, cost: { draw: 0.02, take: 0.03 }, rng });
-  const others = rivals(pub, hid, id), chance = handOdds(holding(hid, s), others, { seen: (top === null) ? [] : [top], tries: Math.min(4, 1 + pub.round), runs: 200, rng, pub });
+  const others = rivals(pub, hid, id), known = { seen: (top === null) ? [] : [top], tries: Math.min(4, 1 + pub.round), runs: 200, rng, pub };
+  if ( pub.phase === "trade" ) return bestTrade(hand, trades(hand, top).filter(t => s.chips >= ({ draw: p.draw, take: p.take }[t.do] ?? 0)), { top, cost: { draw: 0.02, take: 0.03 }, rng, level: L, ...(L.sharp ? { pub, feels: sizeUp(hand, others, known) } : {}) });
   const b = bets(pub, s), price = b.owed / Math.max(1, pub.pot + b.owed), mood = rng(), fair = 1 / (others.length + 1);
-  if ( mayEnd(pub) && ((chance > fair * 1.3) ? (rng() < 0.7) : (rng() < 0.12 * (pub.round - R.callFrom))) && (chance + 0.05 > price) ) return { do: "end" };
+  let chance = (L.sharp && R.foresee) ? R.foresee(pub, hid, s, others, known) : handOdds(holding(hid, s), others, known);
+  // Whoever raises likely has something: a good player thinks less of their own hand then.
+  if ( L.sharp && b.owed ) chance *= 1 - Math.min(0.3, price * 0.6);
+  chance = Math.min(1, Math.max(0, chance + (L.off * ((rng() * 2) - 1))));
+  if ( mayEnd(pub) && ((chance > fair * 1.3) ? (rng() < 0.7) : !L.sharp && (rng() < 0.12 * (pub.round - R.callFrom))) && (chance + L.hope > price) ) return { do: "end" };
   // A fair share or more is worth a raise; now and then a bad hand is played as a good one.
-  if ( b.raises.length && (s.bet < p.ante * 4) && ((chance > fair * 1.5) ? (mood < 0.6) : (mood < 0.07)) ) return { do: "raise", to: ((chance > 0.8) && (mood < 0.25)) ? b.raises.at(-1) : b.raises[0] };
-  return (!b.owed || (chance + 0.05 > price)) ? { do: "call" } : { do: "fold" };
+  if ( b.raises.length && (s.bet < p.ante * 4) && ((chance > fair * 1.5) ? (mood < L.press) : (mood < L.bluff) && (!L.sharp || (!b.owed && (others.length < 3)))) ) return { do: "raise", to: ((chance > 0.8) && (mood < 0.25)) ? b.raises.at(-1) : b.raises[0] };
+  return (!b.owed || (chance + L.hope > price)) ? { do: "call" } : { do: "fold" };
 }
