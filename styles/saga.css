@@ -4083,9 +4083,6 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-gamble .take { display: grid; justify-items: center; gap: 4px; text-align: center; }
 .saga-gamble .take b { font: 400 32px var(--saga-display); color: var(--saga-cyan); }
 .saga-gamble .ask { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: var(--saga-panel); border-left: 3px solid var(--saga-amber); }
-.saga-gamble .ranks summary { color: var(--saga-dim); font-size: 12px; cursor: pointer; }
-.saga-gamble .ranks ul { margin: 8px 0 0; padding: 0 0 0 18px; }
-.saga-gamble .ranks h4 { margin: 10px 0 0; }
 .saga-gamble .felt.two { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
 .saga-gamble .felt.kessel { grid-template-columns: 1fr auto auto; }
 .saga-gamble .target { display: grid; justify-items: center; gap: 4px; }
@@ -4116,9 +4113,27 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-gamble .mat .fan { min-height: 42px; gap: 4px; } .saga-gamble .mat .fan .card + .card { margin-left: 0; }
 .saga-gamble .setover { font: 400 18px var(--saga-display); text-align: center; }
 .saga-gamble .way { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-.saga-gamble .ranks ol { columns: 2; column-gap: 26px; margin: 8px 0 0; padding: 0 0 0 26px; }
+.saga-gamble .window-header button.ask-rules { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0 6px 0 auto; padding: 0; border: 1px solid var(--saga-amber); border-radius: 0; background: none; color: var(--saga-amber); font: 400 14px/22px var(--saga-display); text-align: center; cursor: pointer; }
+.saga-gamble .window-header button.ask-rules:is(:hover, :focus-visible) { background: var(--saga-amber); color: #1a1205; }
+.saga-gamble .ranks :is(ul, ol) { margin: 0; padding: 0 0 0 20px; }
+#saga-gamble-rules .ranks h3 { margin: 8px 0 0; padding: 0; border: 0; font: 400 22px var(--saga-display); letter-spacing: 0; text-transform: none; color: var(--saga-text); }
+#saga-gamble-rules .ranks h3::before, #saga-gamble-rules .ranks h3::after { display: none; }
+.saga-gamble .ranks > h4 { margin-bottom: 0; }
+.saga-gamble .ranks dl { display: grid; gap: 0; margin: 0; }
+.saga-gamble .ranks dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 4px 0; border-bottom: 1px solid var(--saga-line); }
+.saga-gamble .ranks dt { font-weight: 400; } .saga-gamble .ranks dd { margin: 0; font-weight: 600; }
 .saga-gamble .ranks li { margin: 0; padding: 2px 0; break-inside: avoid; font-size: 13px; }
 .saga-gamble .ranks b { margin-right: 7px; font-weight: 600; }
+/* The game that is on, at the side of the screen (module/gambling-window.mjs). */
+#saga-gametable { flex: none; box-sizing: border-box; overflow: hidden; min-height: 0; height: auto; align-self: flex-end; width: 250px; margin: 8px 8px 0 0; padding: 0; background: var(--saga-hull); border: 1px solid var(--saga-line); border-left: 3px solid var(--saga-cyan); border-radius: 0; color: var(--saga-text); font-family: var(--saga-body); font-size: 13px; pointer-events: auto; }
+#saga-gametable.now { border-color: var(--saga-amber); } #saga-gametable.now small { color: var(--saga-amber); }
+#saga-gametable.aside { border-left-color: var(--saga-dim); }
+#saga-gametable button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: auto; min-height: 30px; margin: 0; padding: 4px 10px; background: none; border: 0; border-radius: 0; box-shadow: none; color: inherit; font: inherit; cursor: pointer; }
+#saga-gametable button[data-t="open"] { padding: 8px 10px; text-align: left; }
+#saga-gametable button[data-t="aside"] { border-top: 1px solid var(--saga-line); }
+#saga-gametable button:is(:hover, :focus-visible) { background: var(--saga-panel); }
+#saga-gametable i { color: var(--saga-cyan); } #saga-gametable span { flex: 1; min-width: 0; } #saga-gametable :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#saga-gametable b { font-weight: 600; } #saga-gametable small { color: var(--saga-dim); font-size: 12px; } #saga-gametable em { color: var(--saga-dim); font-size: 12px; font-style: normal; }
 .saga-winnings { margin: 0; padding: 0; list-style: none; }
 .saga-winnings li { display: flex; justify-content: space-between; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .saga-gamble button.pick { transition: none; } }

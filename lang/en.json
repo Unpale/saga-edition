@@ -7956,7 +7956,7 @@
         "free": "Took a card out of the field",
         "end": "Called the hand",
         "keep": "Chose their cards",
-        "broke": "Out of chips",
+        "broke": "Out of counters",
         "gaveUp": "Gave up the match",
         "ended": "Ended the turn"
       },
@@ -8124,8 +8124,13 @@
         "spike": "Three rounds of cards and bets. The hand closest to zero wins.",
         "classic": "Reach 23 without going over, before the cards change in your hand. A long game with big pots.",
         "shift": "The dice name a number, and everybody builds it from their cards. A quick hand with two rounds of bets.",
-        "kessel": "Two cards each, and the closest pair wins. Whoever loses pays in chips, until one player is left.",
-        "duel": "Two players race to 20. Three sets win the match."
+        "kessel": "Two cards each, and the closest pair wins. Whoever loses pays in counters, until one player is left.",
+        "duel": "Two players race to 20. Three sets win the match.",
+        "sabacc": "An evening of sabacc, settled with one roll.",
+        "pazaak": "A game of pazaak, settled with one roll.",
+        "wheel": "Place your bet and watch the wheel spin.",
+        "cubes": "Throw the cubes. You either win or you lose.",
+        "race": "Bet on a race. Someone who knows the odds does better."
       },
       "rules": {
         "spike": [
@@ -8149,11 +8154,11 @@
           "The closest hand takes the pot."
         ],
         "kessel": [
-          "Everybody pays the buy-in and gets six chips. The last player with chips takes all the credits.",
+          "Everybody pays the buy-in and gets six counters. The last player with counters takes the whole pot.",
           "You hold one sand card and one blood card. A round is three turns, or fewer if nobody draws.",
-          "On your turn, stand, or put a chip at risk to draw a card or take a discard. You keep one card of each colour.",
+          "On your turn, stand, or put a counter at risk to draw a card or take a discard. You keep one card of each colour.",
           "The sylop copies your other card. For an impostor, two dice are rolled at the end, and the better one counts.",
-          "The best hand gets its chips back. Everybody else loses theirs, and one more for a pair, or as many as their cards are apart."
+          "The best hand gets its counters back. Everybody else loses theirs, and one more for a pair, or as many as their cards are apart."
         ],
         "duel": [
           "At the start of your turn you get a card. Then you can play one side card, and end your turn or stand.",
@@ -8234,12 +8239,12 @@
       "keepWhich": "Keep Which One?",
       "keepNew": "The new {card}",
       "keepOld": "The old {card}",
-      "drawCosts": "Drawing or taking puts one chip at risk.",
-      "noChips": "You have no chips left to draw with.",
-      "chipsLeft": "Chips left: {n}",
-      "chipsBack": "Gets the chips back",
-      "chipsLost": "Chips lost: {n}",
-      "chipsOut": "Out of chips",
+      "drawCosts": "Drawing or taking puts one counter at risk.",
+      "noChips": "You have no counters left to draw with.",
+      "chipsLeft": "Counters left: {n}",
+      "chipsBack": "Gets the counters back",
+      "chipsLost": "Counters lost: {n}",
+      "chipsOut": "Out of counters",
       "lastChips": "{name} is the last one left",
       "winsMatch": "{name} wins the match",
       "setsWon": "Sets won: {n}",
@@ -8275,7 +8280,57 @@
       "keepFor": "Keep the old card for {name}",
       "keepAllFor": "Keep every card for {name}",
       "nextMatchSoon": "The next match starts when the GM is ready.",
-      "throwOutMatch": "Throw {name} out of the match"
+      "throwOutMatch": "Throw {name} out of the match",
+      "chip": "{n} chip",
+      "chips": "{n} chips",
+      "playFor": "Playing For",
+      "money": {
+        "credits": "Credits",
+        "chips": "Casino chips"
+      },
+      "chipsEach": "Chips Each",
+      "chipsAbout": "Nobody's credits change. Everybody starts with the same stack, and can take another one if they lose it all.",
+      "noStack": "{name} is out of chips.",
+      "anotherStack": "Take another {n}",
+      "sitChips": "Sit down with {n}",
+      "prices": "Prices at This Table",
+      "price": {
+        "ante": "To be dealt in",
+        "match": "To play a match",
+        "sabacc": "Into the sabacc pot, every hand",
+        "draw": "To draw a card",
+        "take": "To take the discard",
+        "fold": "To fold"
+      },
+      "peekRule": {
+        "hand": "Once a hand, if you're trained in Deception, you can sneak a peek at one random card in somebody's hand.",
+        "round": "Once a round, if you're trained in Deception, you can sneak a peek at one of somebody's two cards.",
+        "set": "Once a set, if you're trained in Deception, you can sneak a peek at one of the other player's side cards."
+      },
+      "peekSeen": "Everybody else rolls Perception. Whoever matches your Deception roll sees you do it, and it's up to them to say so.",
+      "rollRule": {
+        "houseTitle": "Against the House",
+        "eachTitle": "Against Each Other",
+        "stake": "Put down a stake. Everybody plays for themselves, against the house.",
+        "all": "Everybody puts down a stake and rolls.",
+        "skill": "Roll a d20 and add half your level and your Wisdom modifier. Talents that help you gamble count too.",
+        "luck": "Roll a d20 and add nothing. It's pure luck.",
+        "gets": "What Your Roll Gets You",
+        "even": "With 11 or more you win as much as you staked. With 10 or less you lose the stake.",
+        "best": "The highest result wins what the others lose. If it's a tie, they share it.",
+        "behind": "If you're less than 5 behind the winner, you keep your stake. From 5 behind you pay half of it, and from 10 behind all of it.",
+        "cheat": "If you're trained in Deception, you can roll that instead.",
+        "caught": "You have to beat the house's security, or you're caught and lose the stake.",
+        "spotted": "The others roll Perception. Whoever matches your roll sees you cheat, and it's up to them to say so."
+      },
+      "hiddenNow": "Hidden from the players",
+      "betweenHands": "Waiting for the next deal",
+      "placingStakes": "Placing stakes",
+      "roundOver": "Round over",
+      "cardOpen": "Open",
+      "cardClose": "Close",
+      "hideAll": "Hide from the players",
+      "showAll": "Show to the players"
     }
   }
 }

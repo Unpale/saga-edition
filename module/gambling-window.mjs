@@ -6,6 +6,10 @@
  *   the GM's own browser. A player's client asks for the cards of its own characters (relay "gamble", do: "look") and is sent no others.
  *   Credits: at the sabacc table they are paid in with the seat and back when it is left; in a quick game each round is settled as it
  *   ends, and settled again by the difference when a roll changes afterwards (a reroll, a Force Point).
+ *   Played for casino chips (pub.money "chips") nobody's credits change: a seat at the card table is given its buy-in, and in a quick game
+ *   everybody has a stack of their own (seat.stack), with another one for the asking when it is gone.
+ *   A small card at the side of the screen (#saga-gametable) opens and closes the window for each user. With pub.aside the GM has hidden the
+ *   game from the players: nothing of it is lost, nobody can act in it, and those who play by themselves wait.
  */
 import { SAGA, creditText } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -18,7 +22,7 @@ import * as O from "./gambling-games.mjs";
 const ID = "saga-edition", TAGS = ["gambling"];
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const T = (key, data) => data ? game.i18n.format(`SAGA.Gamble.${key}`, data) : game.i18n.localize(`SAGA.Gamble.${key}`);
-const num = n => Math.round(n).toLocaleString("en-US"), cr = n => creditText(num(n)), minus = n => (n < 0) ? `−${Math.abs(n)}` : `${n}`, signed = n => (n < 0) ? `−${Math.abs(n)}` : `+${n}`;
+const num = n => Math.round(n).toLocaleString("en-US"), cr = n => inChips() ? T((Math.round(n) === 1) ? "chip" : "chips", { n: num(n) }) : creditText(num(n)), minus = n => (n < 0) ? `−${Math.abs(n)}` : `${n}`, signed = n => (n < 0) ? `−${Math.abs(n)}` : `+${n}`;
 const net = n => (n < 0) ? `−${cr(-n)}` : n ? `+${cr(n)}` : cr(0);
 const chip = (on, attrs, label, small = "") => `<button type="button" class="saga-chip${on ? " on" : ""}" aria-pressed="${!!on}" ${attrs}><span>${label}</span>${small ? ` <small>${small}</small>` : ""}</button>`;
 const main = (attrs, label) => `<button type="button" class="primary" ${attrs}>${label}</button>`;
@@ -26,6 +30,8 @@ const copy = o => foundry.utils.deepClone(o);
 
 const read = key => { try { const r = game.settings.get(ID, key); return r?.id ? copy(r) : null; } catch { return null; } };
 export const playing = () => read("gamble");
+/** Whether amounts are casino chips: at the game that is on, or in the one being set up. */
+const inChips = () => { const pub = game.settings.get(ID, "gamble"); return (pub?.id ? pub.money : app?.set.money) === "chips"; };
 const hidden = pub => { const h = read("gambleHidden"); return (h?.id === pub.id) ? h : { ...G.newHidden(pub.id), rolls: {}, log: [] }; };
 let queue = Promise.resolve();
 /** Change the game, one change after another. fn(pub, hid): false leaves it as it was. Only on the GM's client. */
@@ -51,13 +57,19 @@ const mine = seat => seat.npc ? game.user.isGM : !!actorOf(seat)?.isOwner;
 /** Whose cards this user may look at. (The GM plays the NPCs, and leaves the players' cards to them.) */
 const holds = seat => mine(seat) && (seat.npc || !game.user.isGM);
 const d20 = async () => (await new foundry.dice.Roll("1d20").evaluate()).total;
-const purse = seat => actorOf(seat)?.system.credits ?? 0;
+/** What somebody can still put down. (At the card table chips are for the asking.) */
+const purse = (pub, seat) => (pub.money !== "chips") ? (actorOf(seat)?.system.credits ?? 0) : (pub.kind === "table") ? Infinity : (seat.stack ?? 0);
 
 /* -------------------------------------------- */
 /*  The GM's side                               */
 /* -------------------------------------------- */
 
-const settle = (seat, by, why) => (!seat.npc && by) ? changeCredits(actorOf(seat), by, why) : null;
+const settle = (pub, seat, by, why) => {
+  if ( seat.npc || !by ) return null;
+  if ( pub.money !== "chips" ) return changeCredits(actorOf(seat), by, why);
+  if ( pub.kind === "quick" ) seat.stack = Math.max(0, (seat.stack ?? 0) + by);
+  return null;
+};
 const gameName = pub => T(`${(pub.kind === "table") ? "table" : "game"}.${pub.game}`);
 
 /** What a player may ask for, or the GM do for them. The seat is theirs. */
@@ -65,15 +77,15 @@ const DEEDS = {
   /* The sabacc table */
   sit: (pub, hid, seat) => {
     if ( (pub.kind !== "table") || G.going(pub) ) return false;
-    if ( !seat.npc && (purse(seat) < pub.buyIn) ) return "poor";
+    if ( !seat.npc && (purse(pub, seat) < pub.buyIn) ) return "poor";
     seat.sat = true; seat.chips += pub.buyIn; seat.bought = (seat.bought ?? 0) + pub.buyIn;
-    return settle(seat, -pub.buyIn, T("why.in", { game: gameName(pub) }));
+    return settle(pub, seat, -pub.buyIn, T("why.in", { game: gameName(pub) }));
   },
   leave: (pub, hid, seat) => {
     if ( pub.kind !== "table" ) return DEEDS.out(pub, hid, seat);
     if ( seat.put && G.going(pub) ) return false;
     const back = seat.chips; seat.took = (seat.took ?? 0) + back; Object.assign(seat, { sat: false, chips: 0, act: "" });
-    return settle(seat, back, T("why.out", { game: gameName(pub) }));
+    return settle(pub, seat, back, T("why.out", { game: gameName(pub) }));
   },
   /* The next round of a match under way */
   next: (pub, hid, seat) => (pub.kind === "table") && (pub.phase === "reveal") && seat.in && next(pub, hid),
@@ -90,9 +102,11 @@ const DEEDS = {
   stake: (pub, hid, seat, { stake }) => {
     stake = Math.floor(stake);
     if ( (pub.kind !== "quick") || !(stake > 0) || (stake > pub.limit) || ["done", "rolled"].includes(seat.state) ) return false;
-    if ( !seat.npc && (purse(seat) < stake) ) return "poor";
+    if ( !seat.npc && (purse(pub, seat) < stake) ) return "poor";
     seat.stake = stake; seat.state = "in";
   },
+  /* Another stack of chips for whoever has lost theirs */
+  more: (pub, hid, seat) => { if ( (pub.kind !== "quick") || (pub.money !== "chips") || seat.npc || (seat.stack >= 1) || (seat.state !== "") ) return false; seat.stack = pub.start; },
   back: (pub, hid, seat) => { if ( seat.state !== "in" ) return false; seat.state = ""; },
   out: async (pub, hid, seat) => { if ( ["done", "rolled"].includes(seat.state) ) return false; seat.state = (seat.state === "out") ? "" : "out"; await reckon(pub, hid); }
 };
@@ -106,6 +120,7 @@ const GM = {
     if ( pub.kind === "table" ) return G.throwOut(pub, hid, seat.id);
     seat.caught = true; await reckon(pub, hid);
   },
+  aside: pub => { pub.aside = !pub.aside; },
   off: (pub, hid) => G.callOff(pub, hid),
   again: (pub, hid) => { pub.n++; pub.open = false; hid.rolls = {}; for ( const s of pub.seats ) Object.assign(s, { state: (s.state === "out") ? "out" : "", total: null, net: 0, paid: 0, part: 0, won: false, caught: false }); }
 };
@@ -132,7 +147,7 @@ async function reckon(pub, hid) {
       for ( const row of G.versus(all.map(s => ({ id: s.id, stake: s.stake, total: rolls[s.id].total, out: s.caught }))) ) { const s = pub.seats.find(x => x.id === row.id); Object.assign(s, { state: "done", total: row.total, won: row.won, part: row.part }); sums.push([s, row.net]); }
     }
   }
-  for ( const [s, now] of sums ) { const by = now - (s.paid ?? 0); s.net = s.paid = now; s.sum = (s.sum ?? 0) + by; await settle(s, by, gameName(pub)); }
+  for ( const [s, now] of sums ) { const by = now - (s.paid ?? 0); s.net = s.paid = now; s.sum = (s.sum ?? 0) + by; await settle(pub, s, by, gameName(pub)); }
 }
 /** A roll was made for a quick game, or its result changed. */
 async function count(message) {
@@ -151,19 +166,19 @@ async function open(set) {
   const seats = [...set.who].map(uuid => { const a = fromUuidSync(uuid); return { id: uuid, uuid, name: a.name, img: a.img, npc: false }; }), npcs = (set.table || (set.vs === "each")) ? set.npcs : [];
   const all = [...seats, ...npcs.map(n => copy(n))], id = foundry.utils.randomID(8);
   if ( set.table ) {
-    const pub = G.newTable({ id, game: set.table, buyIn: set.buyIn, cheat: set.cheat, side: set.side, seats: all });
+    const pub = { ...G.newTable({ id, game: set.table, buyIn: set.buyIn, cheat: set.cheat, side: set.side, seats: all }), money: set.money };
     for ( const s of pub.seats ) if ( s.npc ) DEEDS.sit(pub, null, s);
     return put(pub, G.newHidden(id));
   }
-  return put({ id, kind: "quick", game: set.game, vs: set.vs, security: set.security, limit: set.limit, n: 1, open: false, seats: all.map(s => ({ ...s, state: "", stake: 0, total: null, net: 0, paid: 0, part: 0, sum: 0 })) }, { ...G.newHidden(id), rolls: {} });
+  return put({ id, kind: "quick", game: set.game, vs: set.vs, security: set.security, money: set.money, start: set.buyIn, limit: (set.money === "chips") ? 1e9 : set.limit, n: 1, open: false, seats: all.map(s => ({ ...s, state: "", stake: 0, total: null, net: 0, paid: 0, part: 0, sum: 0, stack: (set.money === "chips") ? set.buyIn : 0 })) }, { ...G.newHidden(id), rolls: {} });
 }
 async function close() {
   const pub = playing(), hid = hidden(pub), going = (pub.kind === "table") && G.going(pub);
   if ( going && !(await foundry.applications.api.DialogV2.confirm({ window: { title: gameName(pub) }, content: `<p>${esc(T("closeAsk"))}</p>`, rejectClose: false })) ) return;
   if ( pub.kind === "table" ) { G.closing(pub, hid); for ( const s of pub.seats ) if ( s.sat ) await DEEDS.leave(pub, hid, s); }
-  const lines = pub.seats.filter(s => !s.npc).map(s => [s, (pub.kind === "table") ? (s.took ?? 0) - (s.bought ?? 0) : s.sum]).filter(([s, n]) => n || s.bought || s.stake);
+  const lines = pub.seats.filter(s => !s.npc).map(s => [s, (pub.kind === "table") ? (s.took ?? 0) - (s.bought ?? 0) : s.sum]).filter(([s, n]) => n || s.bought || s.stake).map(([s, n]) => `<li><b>${esc(s.name)}</b> <span>${net(n)}</span></li>`);
   await game.settings.set(ID, "gamble", {}); await game.settings.set(ID, "gambleHidden", {});
-  if ( lines.length ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: gameName(pub) }, content: `<ul class="saga-winnings">${lines.map(([s, n]) => `<li><b>${esc(s.name)}</b> <span>${net(n)}</span></li>`).join("")}</ul>` });
+  if ( lines.length ) await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: gameName(pub) }, content: `<ul class="saga-winnings">${lines.join("")}</ul>` });
 }
 
 /** Those who play by themselves take their turn, after a moment. */
@@ -171,9 +186,9 @@ let clock = null;
 function drive() {
   clearTimeout(clock);
   const pub = playing(), s = pub?.seats[pub.turn];
-  if ( !game.users.activeGM?.isSelf || (pub?.kind !== "table") || !s?.npc || !s.auto || (hidden(pub).hand !== pub.hand) ) return;
+  if ( !game.users.activeGM?.isSelf || (pub?.kind !== "table") || pub.aside || !s?.npc || !s.auto || (hidden(pub).hand !== pub.hand) ) return;
   clock = setTimeout(async () => {
-    const at = pub.v, still = p => (p.v === at) && (p.seats[p.turn]?.id === s.id) && p.seats[p.turn].auto;
+    const at = pub.v, still = p => (p.v === at) && !p.aside && (p.seats[p.turn]?.id === s.id) && p.seats[p.turn].auto;
     // One who peeks does so in some hands, before betting.
     if ( s.sly && (!G.rulesOf(pub).bets || (pub.phase === "bet")) && (Math.random() < 0.25) && G.mayPeek(pub, hidden(pub), s.id) && s.n.liar ) {
       const marks = pub.seats.filter(o => o.in && (o.id !== s.id));
@@ -248,10 +263,19 @@ const oneIn = g => !g.n ? T("chance.none") : (g.n === g.of) ? T("chance.sure") :
 const everyone = () => game.actors.filter(a => (a.type === "character") && a.hasPlayerOwner);
 class GambleWindow extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-gamble", classes: ["saga", "saga-attack", "saga-gamble"], tag: "div", window: { icon: "fa-solid fa-diamond", resizable: true, title: "SAGA.Gamble.title" }, position: { width: 940, height: "auto" } };
-  set = { game: "pazaak", table: null, side: "sorts", vs: "house", security: G.SECURITY.common, who: null, npcs: [], limit: 500, buyIn: 200, cheat: true };
+  set = { game: "pazaak", table: null, side: "sorts", vs: "house", security: G.SECURITY.common, who: null, npcs: [], limit: 500, buyIn: 200, cheat: true, money: "credits" };
   /** What this user picked and has not said yet; the seat they look through. */
   say = {}; seat = null; #at = ""; #odds = {}; sees = null;
   get title() { const pub = playing(); return pub ? gameName(pub) : T("title"); }
+
+  /** @override The "?" stands in the bar of the window, for everybody and at any moment. */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options), b = document.createElement("button");
+    b.type = "button"; b.className = "ask-rules"; b.textContent = "?"; b.dataset.tooltip = T("howPlayed"); b.setAttribute("aria-label", T("howPlayed"));
+    b.addEventListener("click", () => openRules());
+    this.window.title.after(b);
+    return frame;
+  }
 
   /** Ask for what this user's own seats may see. */
   async #look(pub) {
@@ -265,6 +289,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
   /** @override */
   async _renderHTML() {
     const pub = playing();
+    if ( pub && !inSight(pub) ) return "";
     if ( !pub ) return game.user.isGM ? this.#setup() : `<p class="none">${esc(T("nothing"))}</p>`;
     await this.#look(pub);
     const seated = (pub.kind === "table") ? s => holds(s) && !(s.npc && s.auto) : mine, own = pub.seats.filter(seated), up = pub.seats[pub.turn];
@@ -279,15 +304,16 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
 
   /* ---- What the GM sets up ---- */
   #setup() {
-    const s = this.set, table = !!s.table, R = G.TABLES[s.table], luck = !table && G.GAMES[s.game]?.luck, npcs = table || (s.vs === "each");
+    const s = this.set, table = !!s.table, fake = s.money === "chips", R = G.TABLES[s.table], luck = !table && G.GAMES[s.game]?.luck, npcs = table || (s.vs === "each");
     s.who ??= new Set(everyone().filter(a => game.users.some(u => u.active && !u.isGM && a.testUserPermission(u, "OWNER"))).map(a => a.uuid));
     const seat = (on, attrs, a, sub) => `<button type="button" class="who${on ? " on" : ""}" aria-pressed="${on}" ${attrs}>${face(a, 44)}<b>${esc(a.name)}</b><small>${sub}</small></button>`;
     const amounts = (key, list) => `<div class="chips">${list.map(n => chip(s[key] === n, `data-put="${key}" data-to="${n}"`, cr(n))).join("")}<input type="number" min="1" name="${key}" value="${s[key]}" aria-label="${esc(T("amount"))}"></div>`;
     const many = s.who.size + (npcs ? s.npcs.length : 0), enough = (many >= ((table || (s.vs === "each")) ? 2 : 1)) && (!table || (many <= R.seats[1]));
-    return `<div class="gamble"><h4>${esc(T("theGame"))}</h4><div class="pair"><div><small>${esc(T("oneRoll"))}</small><div class="chips">${Object.keys(G.GAMES).map(k => chip(!table && (s.game === k), `data-put="game" data-to="${k}"`, esc(T(`game.${k}`)))).join("")}</div></div><div><small>${esc(T("byCards"))}</small><div class="chips">${Object.keys(G.TABLES).map(k => chip(s.table === k, `data-put="table" data-to="${k}"`, esc(T(`table.${k}`)))).join("")}</div></div></div>${table ? `<p class="none">${esc(T(`about.${s.table}`))}</p>` : ""}
+    return `<div class="gamble"><h4>${esc(T("theGame"))}</h4><div class="pair"><div><small>${esc(T("oneRoll"))}</small><div class="chips">${Object.keys(G.GAMES).map(k => chip(!table && (s.game === k), `data-put="game" data-to="${k}"`, esc(T(`game.${k}`)))).join("")}</div></div><div><small>${esc(T("byCards"))}</small><div class="chips">${Object.keys(G.TABLES).map(k => chip(s.table === k, `data-put="table" data-to="${k}"`, esc(T(`table.${k}`)))).join("")}</div></div></div><p class="none">${esc(T(`about.${s.table ?? s.game}`))}</p>
       ${table ? "" : `<h4>${esc(T("against"))}</h4><div class="pair"><div class="chips">${["house", "each"].map(k => chip(s.vs === k, `data-put="vs" data-to="${k}"`, esc(T(`vs.${k}`)))).join("")}</div>${((s.vs === "house") && !luck) ? `<div class="chips"><small>${esc(T("security"))}</small>${Object.entries(G.SECURITY).map(([k, n]) => chip(s.security === n, `data-put="security" data-to="${n}"`, esc(T(`guard.${k}`)), n)).join("")}</div>` : ""}</div>`}
-      <h4>${esc(T("atTable"))}</h4><div class="chips seats">${everyone().map(a => seat(s.who.has(a.uuid), `data-who="${a.uuid}"`, a, cr(a.system.credits ?? 0))).join("")}${npcs ? `${s.npcs.map((n, i) => `<div class="who on">${face(n, 44)}<b>${esc(n.name)}</b><span class="chips">${n.n.liar && !luck && (!table || s.cheat) ? chip(n.sly, `data-sly="${i}"`, esc(T("cheats"))) : ""}</span><button type="button" class="fold" data-drop="${i}" aria-label="${esc(T("sendAway", { name: n.name }))}">×</button></div>`).join("")}<button type="button" class="who add" data-npc><b>+</b><small>${esc(T("seatNpc"))}</small></button>` : ""}</div>
-      ${table ? `<div class="pair"><div><h4>${esc(T("buyIn"))}</h4>${amounts("buyIn", [50, 200, 500, 1000])}</div><div><h4>${esc(T("cheating"))}</h4><div class="chips">${[true, false].map(k => chip(s.cheat === k, `data-put="cheat" data-to="${k}"`, esc(T(k ? "cheatYes" : "cheatNo")))).join("")}</div></div>${(s.table === "duel") ? `<div><h4>${esc(T("sideCards"))}</h4><div class="chips">${["sorts", "starter"].map(k => chip(s.side === k, `data-put="side" data-to="${k}"`, esc(T(`side.${k}`)))).join("")}</div></div>` : ""}</div>` : `<h4>${esc(T("limit"))}</h4>${amounts("limit", [100, 500, 1000, 5000])}`}
+      <h4>${esc(T("atTable"))}</h4><div class="chips seats">${everyone().map(a => seat(s.who.has(a.uuid), `data-who="${a.uuid}"`, a, (s.money === "chips") ? "" : cr(a.system.credits ?? 0))).join("")}${npcs ? `${s.npcs.map((n, i) => `<div class="who on">${face(n, 44)}<b>${esc(n.name)}</b><span class="chips">${n.n.liar && !luck && (!table || s.cheat) ? chip(n.sly, `data-sly="${i}"`, esc(T("cheats"))) : ""}</span><button type="button" class="fold" data-drop="${i}" aria-label="${esc(T("sendAway", { name: n.name }))}">×</button></div>`).join("")}<button type="button" class="who add" data-npc><b>+</b><small>${esc(T("seatNpc"))}</small></button>` : ""}</div>
+      <div class="pair"><div><h4>${esc(T("playFor"))}</h4><div class="chips">${["credits", "chips"].map(k => chip(s.money === k, `data-put="money" data-to="${k}"`, esc(T(`money.${k}`)))).join("")}</div></div><div><h4>${esc(T(fake ? "chipsEach" : table ? "buyIn" : "limit"))}</h4>${(table || fake) ? amounts("buyIn", [50, 200, 500, 1000]) : amounts("limit", [100, 500, 1000, 5000])}</div></div>${fake ? `<p class="none">${esc(T("chipsAbout"))}</p>` : ""}
+      ${table ? `<div class="pair"><div><h4>${esc(T("cheating"))}</h4><div class="chips">${[true, false].map(k => chip(s.cheat === k, `data-put="cheat" data-to="${k}"`, esc(T(k ? "cheatYes" : "cheatNo")))).join("")}</div></div>${(s.table === "duel") ? `<div><h4>${esc(T("sideCards"))}</h4><div class="chips">${["sorts", "starter"].map(k => chip(s.side === k, `data-put="side" data-to="${k}"`, esc(T(`side.${k}`)))).join("")}</div></div>` : ""}</div>` : ""}
       <footer>${(table && (many > R.seats[1])) ? `<small class="refused">${esc(T("onlySo", { n: R.seats[1] }))}</small>` : ""}${main(`data-open${enough ? "" : " disabled"}`, esc(T(table ? "openTable" : "openGame")))}</footer></div>`;
   }
 
@@ -295,13 +321,13 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
   #quick(pub, me) {
     const luck = G.GAMES[pub.game].luck, house = pub.vs === "house", over = pub.seats.filter(s => s.state === "done"), gm = game.user.isGM;
     const state = s => (s.state === "done") ? (s.caught ? T("caught") : net(s.net)) : (s.state === "out") ? T("sitsOut") : (s.state === "rolled") ? T("hasPlayed") : (s.state === "in") ? T("down", { n: cr(s.stake) }) : s.npc ? T("matches") : T("choosing");
-    const row = pub.open ? "" : `<div class="chips seats row">${pub.seats.map(s => `<${mine(s) && !s.npc ? `button type="button" data-seat="${s.id}"` : "div"} class="seat${(s === me) ? " me" : ""}${(s.state === "out") ? " out" : ""}">${face(s, 44)}<span><b>${esc(s.name)}</b><small>${esc(state(s))}</small></span></${mine(s) && !s.npc ? "button" : "div"}>`).join("")}</div>`;
+    const row = pub.open ? "" : `<div class="chips seats row">${pub.seats.map(s => `<${mine(s) && !s.npc ? `button type="button" data-seat="${s.id}"` : "div"} class="seat${(s === me) ? " me" : ""}${(s.state === "out") ? " out" : ""}">${face(s, 44)}<span><b>${esc(s.name)}</b><small>${esc(state(s))}</small>${((pub.money === "chips") && !s.npc) ? `<small>${cr(s.stack)}</small>` : ""}</span></${mine(s) && !s.npc ? "button" : "div"}>`).join("")}</div>`;
     const ladder = (house && !G.GAMES[pub.game].even) ? `<div class="ladder">${G.RUNGS.map((r, i) => { const here = over.filter(s => !s.caught && (G.rungOf(s.total) === i)); return `<div class="rung ${(r.times > 1) ? "good" : (r.times < 1) ? "bad" : ""}"><div class="land">${here.map(s => `<div class="won">${face(s, 44)}<b>${s.total}</b><span>${net(s.net)}</span></div>`).join("")}</div><strong>${esc(T(`rung.${i}`))}</strong><small>${esc(i ? (G.RUNGS[i + 1] ? `${r.from}–${G.RUNGS[i + 1].from - 1}` : `${r.from}+`) : T("under", { n: G.RUNGS[1].from }))}</small></div>`; }).join("")}</div>` : "";
     const cubes = (house && G.GAMES[pub.game].even && over.length) ? `<div class="chips seats row">${over.map(s => `<div class="throw ${(s.net > 0) ? "good" : "bad"}">${face(s, 60)}<b>${esc(T((s.net > 0) ? "cubesWon" : "cubesLost"))}</b><span>${net(s.net)}</span></div>`).join("")}</div>` : "";
     const caught = (house && over.some(s => s.caught)) ? over.filter(s => s.caught).map(s => `<p class="refused">${esc(T("houseCaught", { name: s.name }))}</p>`).join("") : "";
     return `<div class="gamble">${row}${ladder}${cubes}${caught}${pub.open ? this.#duel(over) : ""}${this.#notices(pub)}
       ${(me && ["", "in"].includes(me.state)) ? this.#stake(pub, me, luck, house) : ""}
-      <footer>${(me && ["", "out"].includes(me.state) && !pub.open) ? chip(false, `data-do="out" data-for="${me.id}"`, esc((me.state === "out") ? T("joinIn") : gm ? T("sitOutFor", { name: me.name }) : T("sitOut"))) : ""}${gm ? `${chip(false, "data-close", esc(T("closeGame")))}${over.length ? main('data-gm="again"', esc(T("another"))) : ""}` : ""}${(me && ["", "in"].includes(me.state) && (Math.min(pub.limit, purse(me)) >= 1)) ? main(`data-place="${me.id}"`, esc((me.state === "in") ? T("rollNow") : T("place", { n: cr(this.now.stake) }))) : ""}</footer></div>`;
+      <footer>${(me && ["", "out"].includes(me.state) && !pub.open) ? chip(false, `data-do="out" data-for="${me.id}"`, esc((me.state === "out") ? T("joinIn") : gm ? T("sitOutFor", { name: me.name }) : T("sitOut"))) : ""}${gm ? `${chip(false, "data-close", esc(T("closeGame")))}${over.length ? main('data-gm="again"', esc(T("another"))) : ""}` : ""}${(me && ["", "in"].includes(me.state) && (Math.min(pub.limit, purse(pub, me)) >= 1)) ? main(`data-place="${me.id}"`, esc((me.state === "in") ? T("rollNow") : T("place", { n: cr(this.now.stake) }))) : ""}</footer></div>`;
   }
   #duel(over) {
     const won = over.filter(s => s.won), rest = over.filter(s => !s.won).sort((a, b) => b.total - a.total);
@@ -309,9 +335,10 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
   }
   /** What they put down, how they play, and what they may hope for. */
   #stake(pub, me, luck, house) {
-    const has = Math.min(pub.limit, purse(me)), actor = actorOf(me), n = numbersOf(actor), say = this.say;
+    const has = Math.min(pub.limit, purse(pub, me)), actor = actorOf(me), n = numbersOf(actor), say = this.say;
+    if ( (has < 1) && (pub.money === "chips") ) return `<div class="chips"><p>${esc(T("noStack", { name: me.name }))}</p>${main(`data-do="more" data-for="${me.id}"`, esc(T("anotherStack", { n: cr(pub.start) })))}</div>`;
     if ( has < 1 ) return `<p class="refused">${esc(T("broke", { name: me.name }))}</p>`;
-    const list = [...new Set([0.1, 0.2, 0.5].map(p => Math.max(1, Math.round(pub.limit * p))))].filter(x => x < has), stake = Math.min(has, Math.max(1, say.stake || list[0] || has)), cheat = !luck && n.liar && (say.how === "cheat"), bonus = luck ? 0 : cheat ? n.lie : n.play;
+    const list = [...new Set([0.1, 0.2, 0.5].map(p => Math.max(1, Math.round(((pub.money === "chips") ? pub.start : pub.limit) * p))))].filter(x => x < has), stake = Math.min(has, Math.max(1, say.stake || list[0] || has)), cheat = !luck && n.liar && (say.how === "cheat"), bonus = luck ? 0 : cheat ? n.lie : n.play;
     say.stake = stake; this.now = { stake, how: cheat ? "cheat" : "fair" };
     const o = house ? G.houseOdds(pub.game, bonus, cheat ? pub.security : 0) : null, p = x => `${Math.round(x * 100)}%`, set = me.state === "in";
     const others = house ? [] : pub.seats.filter(s => (s !== me) && (s.state !== "out")).map(s => luck ? 0 : numbers(s).play);
@@ -337,9 +364,8 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
       ${this.#notices(pub)}${gone ? `<p class="refused">${esc(T("cardsGone"))}</p>` : ""}
       ${me && G.active(pub) ? (duel ? this.#side(pub, me, up) : kessel ? this.#pair(pub, me, up) : this.#hand(pub, me, up, p)) : ""}
       ${(reveal && me?.in && !gm) ? `<footer>${main(`data-do="next" data-for="${me.id}"`, esc(T(duel ? "nextSet" : "nextRound")))}</footer>` : ""}
-      ${me && !going ? `<div class="chips">${(!me.sat || (me.chips < G.entry(pub))) ? (((purse(me) >= pub.buyIn) || me.npc) ? main(`data-do="sit" data-for="${me.id}"`, esc(T(me.sat ? "buyAgain" : "sitDown", { n: cr(pub.buyIn) }))) : `<p class="refused">${esc(T("broke", { name: me.name }))}</p>`) : `<p>${esc(T("youHave", { n: cr(me.chips) }))}</p>`}${me.sat ? chip(false, `data-do="leave" data-for="${me.id}"`, esc(T("leave")), cr(me.chips)) : ""}</div>` : ""}
-      ${gm ? this.#dealer(pub, me, up, going, p) : (!going && me?.sat) ? `<p class="none">${esc(T(R.bets ? "nextSoon" : "nextMatchSoon"))}</p>` : ""}
-      ${(me || gm) ? `<details class="ranks"${this.ranks ? " open" : ""}><summary>${esc(T("howPlayed"))}</summary><ul>${game.i18n.translations.SAGA.Gamble.rules[pub.game].map(x => `<li>${esc(x)}</li>`).join("")}</ul>${R.hands.length ? `<h4>${esc(T("whatBeats"))}</h4><ol>${R.hands.map(k => `<li><b>${esc(handName(pub, k))}</b><small>${esc(madeOf(pub, k))}</small></li>`).join("")}</ol>` : ""}</details>` : ""}</div>`;
+      ${me && !going ? `<div class="chips">${(!me.sat || (me.chips < G.entry(pub))) ? (((purse(pub, me) >= pub.buyIn) || me.npc) ? main(`data-do="sit" data-for="${me.id}"`, esc(T((pub.money === "chips") ? (me.sat ? "anotherStack" : "sitChips") : me.sat ? "buyAgain" : "sitDown", { n: cr(pub.buyIn) }))) : `<p class="refused">${esc(T("broke", { name: me.name }))}</p>`) : `<p>${esc(T("youHave", { n: cr(me.chips) }))}</p>`}${me.sat ? chip(false, `data-do="leave" data-for="${me.id}"`, esc(T("leave")), cr(me.chips)) : ""}</div>` : ""}
+      ${gm ? this.#dealer(pub, me, up, going, p) : (!going && me?.sat) ? `<p class="none">${esc(T(R.bets ? "nextSoon" : "nextMatchSoon"))}</p>` : ""}</div>`;
   }
   /** Their own cards, what can be done with them, and how good they look to them. */
   #hand(pub, me, up, p) {
@@ -431,7 +457,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
   }
   /** What the GM has besides: those who play by themselves, those who are away, the next hand. */
   #dealer(pub, me, up, going, p) {
-    const npcs = pub.seats.filter(s => s.npc), away = (G.active(pub) && up && !up.npc) ? up : null, match = !G.rulesOf(pub).bets, unsat = going ? [] : pub.seats.filter(s => !s.npc && (s !== me) && !s.sat && (purse(s) >= pub.buyIn)), can = pub.seats.filter(s => s.sat && (s.chips >= G.entry(pub))).length;
+    const npcs = pub.seats.filter(s => s.npc), away = (G.active(pub) && up && !up.npc) ? up : null, match = !G.rulesOf(pub).bets, unsat = going ? [] : pub.seats.filter(s => !s.npc && (s !== me) && !s.sat && (purse(pub, s) >= pub.buyIn)), can = pub.seats.filter(s => s.sat && (s.chips >= G.entry(pub))).length;
     const ways = !away ? [] : (pub.phase === "pick") ? [[{ keep: "old" }, "keepFor"]] : (pub.game === "shift") && (pub.phase === "trade") ? [[{ do: "keep", cards: [0, 1, 2, 3, 4] }, "keepAllFor"], [{ do: "fold" }, "foldFor"]] : (pub.phase === "trade") ? [[{ do: "stand" }, "standFor"], ...(match ? [] : [[{ do: "fold" }, "foldFor"]])] : [[{ do: "call" }, G.bets(pub, away).owed ? "callFor" : "checkFor"], [{ do: "fold" }, "foldFor"]];
     const box = (title, inner) => `<div><h4>${esc(title)}</h4><div class="chips">${inner}</div></div>`;
     return `<div class="gmrow">${npcs.map(s => box(s.name, `${chip(s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("byItself")))}${chip(!s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("iPlay")))}${(pub.cheat && s.n.liar) ? chip(s.sly, `data-gm="sly" data-for="${s.id}"`, esc(T("cheats"))) : ""}`)).join("")}
@@ -453,7 +479,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     content.innerHTML = result; content.scrollTop = top;
     if ( at ) content.querySelector(at)?.focus({ preventScroll: true });
     if ( this.window.title ) this.window.title.textContent = this.title;
-    const on = (sel, fn, type = "click") => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el))), s = this.set, say = this.say, again = () => this.render();
+    const on = (sel, fn, type = "click") => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el))), s = this.set, say = this.say, again = () => { this.render(); rules?.render(); };
     const ask = async (el, what) => { el.disabled = true; const got = await relay("gamble", what); if ( got === "poor" ) ui.notifications.warn(T("tooPoor")); if ( [false, "poor"].includes(got) ) el.disabled = false; return got; };
     // Setting up
     on("[data-put]", el => { const v = el.dataset.to; if ( el.dataset.put === "game" ) s.table = null; s[el.dataset.put] = /^\d+$/.test(v) ? Number(v) : (v === "true") ? true : (v === "false") ? false : v; again(); });
@@ -476,12 +502,61 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     on("[data-foract]", el => ask(el, { do: "play", seat: el.dataset.for, act: JSON.parse(el.dataset.foract) }));
     on("[data-peek]", el => ask(el, { do: "peek", seat: el.dataset.for, of: el.dataset.peek }));
     on("[data-do]", el => ask(el, { do: el.dataset.do, seat: el.dataset.for }));
-    on("details.ranks", el => { this.ranks = el.open; }, "toggle");
     on("[data-gm]", async el => { el.disabled = true; await change((pub, hid) => GM[el.dataset.gm](pub, hid, pub.seats.find(x => x.id === el.dataset.for))); again(); });
     on("[data-close]", () => close());
   }
   /** @override */
-  _onClose(options) { super._onClose?.(options); app = null; }
+  _onClose(options) { super._onClose?.(options); app = null; tableCard(); }
+  /** @override */
+  async _onRender(context, options) { await super._onRender?.(context, options); tableCard(); }
+}
+
+/* -------------------------------------------- */
+/*  The rules of every game                     */
+/* -------------------------------------------- */
+
+/** How each game is played: the one on the table first, and any other for the asking. It stays open beside the game. */
+class GambleRules extends foundry.applications.api.ApplicationV2 {
+  static DEFAULT_OPTIONS = { id: "saga-gamble-rules", classes: ["saga", "saga-attack", "saga-gamble"], tag: "div", window: { icon: "fa-solid fa-circle-question", resizable: true, title: "SAGA.Gamble.howPlayed" }, position: { width: 600, height: "auto" } };
+  /** What was picked here, and what was being played or set up then: another game there, and this follows. */
+  pick = null; #on = "";
+  /** @override */
+  async _renderHTML() {
+    const pub = playing(), set = app?.set, now = (pub ? pub.kind === "table" : set?.table) ? `table.${pub?.game ?? set.table}` : `game.${pub?.game ?? set?.game ?? "pazaak"}`;
+    if ( now !== this.#on ) { this.#on = now; this.pick = null; }
+    const at = this.pick ?? now, [kind, k] = at.split("."), list = (key, name) => `<div><small>${esc(T(name))}</small><div class="chips">${Object.keys((key === "table") ? G.TABLES : G.GAMES).map(x => chip(at === `${key}.${x}`, `data-rules="${key}.${x}"`, esc(T(`${key}.${x}`)))).join("")}</div></div>`;
+    return `<div class="gamble ranks"><div class="pair">${list("game", "oneRoll")}${list("table", "byCards")}</div><h3>${esc(T(at))}</h3><p>${esc(T(`about.${k}`))}</p>${(kind === "table") ? this.#cards(k, pub, set) : this.#roll(k, pub, set)}</div>`;
+  }
+  #list = lines => `<ul>${lines.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  #part = (title, inner) => `<h4>${esc(title)}</h4>${inner}`;
+  /* Card by card */
+  #cards(k, pub, set) {
+    const R = G.TABLES[k], one = pub ? pub.buyIn : set?.buyIn, p = one ? G.prices(one, k) : null, cheat = pub ? pub.cheat !== false : set?.cheat !== false;
+    const costs = !p ? "" : this.#part(T("prices"), `<dl>${(R.bets ? ["ante", "sabacc", "draw", "take", "fold"] : ["ante"]).filter(x => p[x]).map(x => `<div><dt>${esc(T(`price.${(x === "ante") && !R.bets ? "match" : x}`))}</dt><dd>${cr(p[x])}</dd></div>`).join("")}</dl>`);
+    return `${this.#list(game.i18n.translations.SAGA.Gamble.rules[k])}${R.hands.length ? this.#part(T("whatBeats"), `<ol>${R.hands.map(h => `<li><b>${esc(handName({ game: k }, h))}</b><small>${esc(madeOf({ game: k }, h))}</small></li>`).join("")}</ol>`) : ""}${costs}${cheat ? this.#part(T("peek"), this.#list([T(`peekRule.${(k === "kessel") ? "round" : (k === "duel") ? "set" : "hand"}`), T("peekSeen")])) : ""}`;
+  }
+  /* One roll each. (Only the way it is being played, when that is known.) */
+  #roll(k, pub, set) {
+    const { luck, even } = G.GAMES[k], vs = pub ? pub.vs : set?.vs, roll = T(luck ? "rollRule.luck" : "rollRule.skill"), cheat = way => luck ? "" : this.#part(T("cheating"), this.#list([T("rollRule.cheat"), T(`rollRule.${way}`)]));
+    const ladder = even ? this.#list([T("rollRule.even")]) : `<dl>${G.RUNGS.map((r, i) => `<div><dt>${esc(i ? (G.RUNGS[i + 1] ? `${r.from}–${G.RUNGS[i + 1].from - 1}` : `${r.from}+`) : T("under", { n: G.RUNGS[1].from }))}</dt><dd>${esc(T(`rung.${i}`))}</dd></div>`).join("")}</dl>`;
+    const ways = { house: () => `${this.#list([T("rollRule.stake"), roll])}${this.#part(T("rollRule.gets"), ladder)}${cheat("caught")}`, each: () => `${this.#list([T("rollRule.all"), roll, T("rollRule.best"), T("rollRule.behind")])}${cheat("spotted")}` };
+    return vs ? ways[vs]() : Object.entries(ways).map(([w, fn]) => `<h3>${esc(T(`rollRule.${w}Title`))}</h3>${fn()}`).join("");
+  }
+  /** @override */
+  _replaceHTML(result, content) {
+    content.innerHTML = result;
+    content.querySelectorAll("[data-rules]").forEach(el => el.addEventListener("click", async () => { this.pick = el.dataset.rules; await this.render(); content.querySelector(`[data-rules="${this.pick}"]`)?.focus({ preventScroll: true }); content.scrollTop = 0; }));
+  }
+  /** @override */
+  _onClose(options) { super._onClose?.(options); rules = null; }
+}
+let rules = null;
+/** Beside the game when there is room for it. */
+function openRules() {
+  if ( rules ) return rules.close();
+  const at = app?.position, right = at ? at.left + at.width + 10 : null, width = 600;
+  rules = new GambleRules(right && (right + width < window.innerWidth) ? { position: { left: right, top: at.top } } : {});
+  rules.render({ force: true });
 }
 
 /** Put a stake down and roll for it. Called off, the stake comes back. */
@@ -510,17 +585,43 @@ async function pickNpc() {
 }
 
 let app = null;
-export function openGamble() { if ( !game.user.isGM && !playing() ) return null; app ??= new GambleWindow(); app.render({ force: true }); return app; }
+/** Whether this user may see the game that is on. */
+const inSight = pub => !!pub && (game.user.isGM || !pub.aside);
+export function openGamble() { if ( !game.user.isGM && !inSight(playing()) ) return null; app ??= new GambleWindow(); app.render({ force: true }); return app; }
 
-/** The game has changed: everybody's window follows, and opens for whoever's turn it is. */
-let shown = "";
+/** The card at the side of the screen while a game is on: what is happening there, a click to open or close the window, and the GM's switch. */
+let card = null;
+function tableCard() {
+  const pub = playing(), gm = game.user.isGM;
+  if ( !inSight(pub) ) { card?.remove(); card = null; return; }
+  if ( !card ) {
+    card = document.createElement("section"); card.id = "saga-gametable"; card.className = "saga saga-dialog";
+    card.addEventListener("click", async e => {
+      const b = e.target.closest("button");
+      if ( !b ) return;
+      if ( b.dataset.t === "aside" ) { b.disabled = true; await change(GM.aside); b.disabled = false; }
+      else if ( app?.rendered ) app.close(); else openGamble();
+    });
+  }
+  const spot = document.getElementById("ui-right-column-1") ?? document.body;
+  if ( card.parentElement !== spot ) spot.prepend(card);
+  const table = pub.kind === "table", up = pub.seats[pub.turn], own = table ? (G.active(pub) && up && mine(up) && !(up.npc && up.auto)) : pub.seats.some(s => !s.npc && !gm && mine(s) && (s.state === ""));
+  const says = pub.aside ? T("hiddenNow") : (own && !gm) ? T("yourTurn") : (table && G.active(pub) && up) ? T("turnOf", { name: up.name }) : table ? T("betweenHands") : undecided(pub).length ? T("placingStakes") : T("roundOver");
+  card.classList.toggle("now", !!own && !pub.aside); card.classList.toggle("aside", !!pub.aside);
+  card.innerHTML = `<button type="button" data-t="open" aria-expanded="${!!app?.rendered}"><i class="fa-solid fa-diamond" inert></i><span><b>${esc(gameName(pub))}</b><small>${esc(says)}</small></span><em>${esc(T(app?.rendered ? "cardClose" : "cardOpen"))}</em></button>${gm ? `<button type="button" data-t="aside" aria-pressed="${!!pub.aside}">${esc(T(pub.aside ? "showAll" : "hideAll"))}</button>` : ""}`;
+}
+
+/** The game has changed: everybody's window follows. It opens by itself when a game begins or comes back; after that each opens it when they like. */
+let shown = "", away = false;
 function follow() {
-  const pub = playing(), now = pub?.id ?? "", up = pub?.seats[pub.turn];
-  if ( !now ) { if ( shown ) app?.close(); }
-  else if ( (now !== shown) || (up && !app && !up.npc && mine(up) && !game.user.isGM) ) openGamble();
+  const pub = playing(), now = pub?.id ?? "", aside = !!pub?.aside;
+  if ( !now || (aside && !away) ) { if ( shown || aside ) { app?.close(); rules?.close(); } }
+  else if ( !aside && ((now !== shown) || away) ) openGamble();
   else app?.render();
-  if ( now !== shown ) ui.controls?.render({ reset: true });
-  shown = now;
+  rules?.render();
+  if ( (now !== shown) || (aside !== away) ) ui.controls?.render({ reset: true });
+  shown = now; away = aside;
+  tableCard();
   drive();
 }
 
@@ -529,7 +630,7 @@ export function registerGamble() {
   game.settings.register(ID, "gambleHidden", { scope: "client", config: false, type: Object, default: {} });
   onRelay("gamble", async (data, user) => {
     if ( data.do === "look" ) { const pub = playing(); return pub ? look(pub, hidden(pub), pub.seats.filter(s => !s.npc && actorOf(s)?.testUserPermission(user, "OWNER"))) : false; }
-    if ( !Object.hasOwn(DEEDS, data.do) ) return false;
+    if ( !Object.hasOwn(DEEDS, data.do) || (!user.isGM && playing()?.aside) ) return false;
     return change(async (pub, hid) => {
       const seat = pub.seats.find(s => s.id === data.seat);
       if ( !seat || !(user.isGM || (!seat.npc && actorOf(seat)?.testUserPermission(user, "OWNER"))) ) return false;
@@ -540,7 +641,7 @@ export function registerGamble() {
   Hooks.on("createChatMessage", count);
   Hooks.on("updateChatMessage", count);
   Hooks.once("ready", follow);
-  addTool("sagaGamble", { title: "SAGA.Gamble.title", icon: "fa-solid fa-diamond", when: () => game.user.isGM || !!playing(), open: () => openGamble() });
+  addTool("sagaGamble", { title: "SAGA.Gamble.title", icon: "fa-solid fa-diamond", when: () => game.user.isGM || inSight(playing()), open: () => openGamble() });
 }
 /** Nothing is changed, and whoever asked hears why. */
 const stay = why => { throw Object.assign(new Error(why), { stay: why }); };

@@ -1434,6 +1434,11 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
   one peek a hand: Deception against everyone's Perception, rolled on the GM's client; whoever sees it is told alone, and only the GM's button throws the cheat out.
 - **The guide to one's chances.** Against the house the exact chances (`houseOdds`). At the sabacc table an estimate by random hands (`handOdds`), told as precisely as
   Wisdom with gambling bonuses allows (`readOf`: a word below +2, quarters from +2, tenths and what each card would do from +5). This is the owner's wish, not a rule of the books.
+- **Casino chips** (`pub.money` "chips"): nobody's credits change. `purse` and `settle` are the only places that touch credits, and `cr` writes amounts as chips or credits.
+  At the card table the buy-in is given; in a quick game each seat has a `stack`, with another one (deed `more`) when it is gone. The markers of Kessel Sabacc are called counters, so as not to be mixed up with them.
+- **The rules window** (`GambleRules`, the "?" in the title bar): every game, starting with the one on the table. The words are `SAGA.Gamble.about`, `rules`, `madeOf` and `rollRule`; a new game needs them.
+- **The card at the side** (`#saga-gametable`, first in Foundry's right column): opens and closes the window for each user. The window opens by itself only when a game begins or is shown again. The GM's switch
+  sets `pub.aside`: the players see neither window nor card and cannot act, and NPCs wait. Nothing else of the game changes.
 - NPCs who play by themselves: `choose`, on the GM's client, a moment after their turn comes (`drive`). Their own credits are not touched.
 
 ### Dice Records (`dice.mjs`)
