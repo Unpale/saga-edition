@@ -18,7 +18,7 @@
       {
         "target": "ability.wis",
         "value": 2,
-        "condition": "when gambling, each time this talent is taken",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -33,12 +33,15 @@
         "used": 0,
         "when": [],
         "action": "",
-        "confirm": true
+        "confirm": false,
+        "onlyFor": [
+          "gambling"
+        ]
       }
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+2 on Wisdom checks made to gamble. Can be taken more than once; the bonus grows by 2 each time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 on Wisdom checks made to gamble. Can be taken more than once; the bonus grows by 2 each time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

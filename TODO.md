@@ -6,7 +6,6 @@ Things decided on but not built yet.
 
 - **Chases.** On foot or in speeders: obstacles, and the gap between the two sides kept in view.
 - **Organizations.** The party's standing with factions, and what it earns them.
-- **Gambling.** A quick game at the table by the Gamble rules.
 
 ## Walls
 

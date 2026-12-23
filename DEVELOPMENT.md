@@ -1412,6 +1412,23 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 - A **Battle Report** goes to the GM with a button to award the XP (setting `encounterXp`).
 - A fight made by script must be `activate()`d, or `game.combat` is empty at times and the rounds are not noted.
 
+### Games of chance (`gambling.mjs`, `gambling-window.mjs`)
+
+`gambling.mjs` is the rules, with no Foundry in it (tested by `tools/tests/gmb.mjs`, which also plays whole evenings and counts every credit and card);
+`gambling-window.mjs` is the window and the GM's client's part. One game at a time.
+
+- **What is kept where.** Public: world setting `gamble`. The deck, the hands, the peeks and who rolled what: **client** setting `gambleHidden`, in the GM's
+  own browser. Never put a hand in the public one: every client receives world settings. A player's client asks for its own seats' cards with
+  `relay("gamble", { do: "look" })`. The GM's window shows the NPCs' cards, never the players'. With the hidden part gone (another GM's browser) the hand can be called off, which gives the bets back.
+- **A quick game**: the roll is a Wisdom check, or trained Deception, through `promptCheck` with the tag `gambling` (a modifier with `onlyFor: ["gambling"]` counts by itself: the
+  Gambler talent) and `use.private`, which whispers the card to the GM so nobody sees which of the two it was. `count()` reads the message;
+  `reckon()` settles, and settles the difference when the roll changes later. `GAMES` says which games are pure luck.
+- **The sabacc table** (Corellian Spike): prices follow the buy-in (`prices`). Betting more than another can match makes side pots, by `staked`. The only cheat is
+  one peek a hand: Deception against everyone's Perception, rolled on the GM's client; whoever sees it is told alone, and only the GM's button throws the cheat out.
+- **The guide to one's chances.** Against the house the exact chances (`houseOdds`). At the sabacc table an estimate by random hands (`handOdds`), told as precisely as
+  Wisdom with gambling bonuses allows (`readOf`: a word below +2, quarters from +2, tenths and what each card would do from +5). This is the owner's wish, not a rule of the books.
+- NPCs who play by themselves: `choose`, on the GM's client, a moment after their turn comes (`drive`). Their own credits are not touched.
+
 ### Dice Records (`dice.mjs`)
 
 A window for everybody (d20 in the GM Tools or Party Tools menu): each user's rolls by die, for an evening and for good. Each client counts its own dice

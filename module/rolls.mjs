@@ -498,7 +498,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
         remember: choices?.remember ?? [], mod: finalMod, dice, attack: !!attack, areaKind: area?.kind ?? "" },
       history: [],
       check: rerolls.length ? { name: flavor, mod: finalMod, natural, total: roll.total, rerolls, rerolled: "", floor: choices?.floor ?? null } : null } } }
-  });
+  }, choices?.private ? { messageMode: "gm" } : {});
 }
 
 /* -------------------------------------------- */
@@ -586,7 +586,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     const outOfReach = (melee && (melee.away !== null) && (melee.away > melee.reach)) ? [game.i18n.format("SAGA.Range.reachOut", melee)] : [];
     return rollCheck(actor, { mod, flavor, targets, ...pass, area, stun: firing.stun,
       choices: { mode: tied ? "twice" : "roll", twice: tied, rerolls: options.rerolls, floor: options.floor, cover: area ? [] : covers, notes: [...reach.notes, ...outOfReach, ...(plainUse?.notes ?? [])],
-        dc: plainUse?.dc ?? null, outcome: plainUse?.outcome ?? null, gains: plainUse?.gains ?? null, call: use?.call ?? null, power: use?.power ?? null, tags, kinds: use?.kinds ?? [], versus: (use?.versus && !attack) ? { defense: use.versus, kinds: use.kinds ?? [], extra: use?.versusExtra ?? null } : null,
+        dc: plainUse?.dc ?? null, outcome: plainUse?.outcome ?? null, gains: plainUse?.gains ?? null, call: use?.call ?? null, private: !!use?.private, power: use?.power ?? null, tags, kinds: use?.kinds ?? [], versus: (use?.versus && !attack) ? { defense: use.versus, kinds: use.kinds ?? [], extra: use?.versusExtra ?? null } : null,
         distance: placedDistance(actor, area) ?? range?.distance ?? null, weaponNames: attack?.names ?? [], allies: situation?.allies ?? null,
         twoWeaponPenalty: twoOn ? SAGA.twoWeaponPenalty : 0,
         when: attack ? circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : covers, firing, area, props, situation, twoWeapons: twoOn }) : (use?.when ?? []),
@@ -1130,7 +1130,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
       ...(picked["sit.maim"] ? [{ value: SAGA.maimPenalty, label: game.i18n.localize("SAGA.Situation.maimed") }] : []),
       ...(picked["sit.charge"] ? [{ value: SAGA.charge.attack, label: game.i18n.localize("SAGA.Situation.charge") }] : []), ...reach.fixed,
       ...(notice ? noticeFixed(picked.notice, picked.notice === notice.level ? notice.why : "") : []), ...(usePicked?.fixed ?? [])],
-    dc: usePicked?.dc ?? null, outcome: usePicked?.outcome ?? null, gains: usePicked?.gains ?? null, call: use?.call ?? null, power: use?.power ?? null, tags,
+    dc: usePicked?.dc ?? null, outcome: usePicked?.outcome ?? null, gains: usePicked?.gains ?? null, call: use?.call ?? null, private: !!use?.private, power: use?.power ?? null, tags,
     charged: !!picked["sit.charge"],
     maim: !!picked["sit.maim"],
     kinds: use?.kinds ?? [],

@@ -276,6 +276,12 @@ These are requirements, checked the same way as the rest.
   thing are named by its plural ("3 Medpacs"), not "3 × Medpac" where a plural exists.
 - A question asks only what is new: not what the user knows will follow ("Sell Medpac for ⁊50?", not "…? It is gone").
 
+## At a gaming table
+
+The parts of `.saga-gamble`. **Playing card**: a cut-corner card in the light text colour, green for plus and red for minus with the sign always written; face down it is panel coloured. A picked card
+stands up with an amber outline. **Payout stairs**: six steps, higher for a better result, with portraits standing on the one they reached. **Chance**: small marks that are lit, always
+with the words beside them. **Portrait card** (`.who`): who takes part, amber when in. The best hand or the winner is the one large amber box.
+
 ## Choosing a thing
 
 Anything that is in the compendiums or the world (a vehicle, a droid, a tradition, a feat, an item) is chosen by
