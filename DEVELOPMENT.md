@@ -1699,6 +1699,8 @@ fight the shot's "Second pass" button does it. Readying to shoot one before its 
   with `hurt` instead of hit points. Deleting either calls it off. The token is saved in the middle of its target; where it flies is only drawn, per
   client: over the target and round (`loop`), then three squares off at a right angle to the shot (`standoff`, `place`), correcting its aim every second
   (`calibrate`: from the clock, so it is the same on every screen). The warning over the target is a see-through hologram (`drawAlert`).
+- No two missiles take the same way: `manner` (from the id, so alike on every screen) bends the way in, sizes the loop and moves the point struck; `place` and
+  `fan` keep those waiting or holding round one target apart by their angles on the map, whoever fired them.
 - A hit waits for its answers: the missile holds just short of its target until the card says what became of it (`stands`: damage rolled, or negated).
   A first shot's is a picture on each client (`approach`, by `vehicleShot.flight` on the card); a token's has `closing`, and its entry `struck`, the card's id.
   So the second attack does not roll its own damage: the turn stays with the missile until someone does. A turn that passes on sends it in.
