@@ -27,7 +27,7 @@ import { turnOf, giveExtra, owe } from "./turn.mjs";
 import { largerDice } from "./traits.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { isDeed, doDeed, followersBeside } from "./deeds.mjs";
-import { mountOf } from "./riding.mjs";
+import { mountOf, mountFor } from "./riding.mjs";
 import { crewOf } from "./leading.mjs";
 
 const ID = "saga-edition";

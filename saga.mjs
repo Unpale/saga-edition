@@ -40,6 +40,9 @@ import { registerLedger } from "./module/ledger.mjs";
 import { registerSelling } from "./module/selling.mjs";
 import { registerSabers } from "./module/sabers.mjs";
 import { registerShop } from "./module/shop.mjs";
+import { registerOrganizations } from "./module/organizations.mjs";
+import { registerMissions } from "./module/missions.mjs";
+import { registerOrganizationWindow } from "./module/organization-window.mjs";
 import { registerNear } from "./module/near.mjs";
 import { configureGround, registerGround } from "./module/ground.mjs";
 import { registerTriggers } from "./module/triggers.mjs";
@@ -149,6 +152,9 @@ Hooks.once("init", () => {
   registerSelling();
   registerSabers();
   registerShop();
+  registerOrganizations();
+  registerMissions();
+  registerOrganizationWindow();
   registerNear();
   configureGround();
   // Everything the lists and windows read of a compendium's items, so that each is asked for once.

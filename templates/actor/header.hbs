@@ -8,6 +8,7 @@
       <span>{{xp.value}}{{#if xp.next}} / {{xp.next}}{{/if}} {{localize "SAGA.XP.short"}}</span>
       {{#if xp.ready}}<span class="level-up">{{localize "SAGA.XP.ready"}}</span>{{/if}}
       <span>{{#if system.speciesName}}{{system.speciesName}}{{else}}{{localize "SAGA.Header.noSpecies"}}{{/if}}</span>
+      {{#if organization}}<span class="org"><a role="button" tabindex="0" data-action="openOrganization" data-tooltip="{{organization.next}}">{{organization.title}}, {{organization.name}} <b>{{organization.score}}</b></a></span>{{/if}}
     </p>
     <p class="classes">{{#if system.classSummary}}{{system.classSummary}}{{else}}{{localize "SAGA.Header.noClass"}}{{/if}}</p>
     <div class="traits">

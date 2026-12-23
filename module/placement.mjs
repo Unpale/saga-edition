@@ -70,7 +70,7 @@ export function placeArea({ kind, radius, token = null, hint = "" }) {
     let current = null;
     const finish = result => {
       stage.off("pointermove", onMove);
-      stage.off("pointerdown", onDown);
+      stage.off("pointerdowncapture", onDown);
       window.removeEventListener("keydown", onKey, true);
       if ( result ) clearArea(LINGER); else clearArea();
       resolve(result);
@@ -80,6 +80,7 @@ export function placeArea({ kind, radius, token = null, hint = "" }) {
       showArea(current);
     };
     const onDown = event => {
+      event.stopPropagation();
       if ( event.button === 2 ) return finish(null);
       current = areaAt(event.getLocalPosition(stage));
       showArea(current);
@@ -91,7 +92,8 @@ export function placeArea({ kind, radius, token = null, hint = "" }) {
       finish(null);
     };
     stage.on("pointermove", onMove);
-    stage.on("pointerdown", onDown);
+    // (Before the tokens hear of it: an area may be put down on top of one.)
+    stage.on("pointerdowncapture", onDown);
     window.addEventListener("keydown", onKey, true);
   });
 }

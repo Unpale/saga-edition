@@ -19,8 +19,10 @@
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
-    "rules": [],
-    "description": "<p>Gain a +2 bonus to your Rank and Privilege organization score.</p><p><em>Not automated.</em></p>",
+    "rules": [
+      "officerTraining"
+    ],
+    "description": "<p>Gain a +2 bonus to your score in a military organization, and rise past the enlisted ranks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -1,3 +1,4 @@
+import { sheetView } from "../organizations.mjs";
 import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA, hpMode } from "../config.mjs";
 import { rollModifiers, actionFor } from "../modifiers.mjs";
@@ -61,6 +62,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     form: { submitOnChange: true },
     actions: {
       showPortrait: SagaActorSheet.#showPortrait,
+      openOrganization: async function() { (await import("../organization-window.mjs")).openOrganizations({ id: sheetView(this.document)?.id, tab: "members" }); },
       rollSkill: SagaActorSheet.#rollSkill,
       skillUses: SagaActorSheet.#skillUses,
       rollAbility: SagaActorSheet.#rollAbility,
@@ -430,6 +432,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       text: game.i18n.format("SAGA.Settings.standIn", { skill: game.i18n.localize(`SAGA.Skill.${sub.skill}`), by: game.i18n.localize(`SAGA.Skill.${sub.from}`), source: sub.source }) }));
     context.attitudes = Object.fromEntries(SAGA.attitudes.map(key => [key, game.i18n.localize(`SAGA.Attitude.${key}`)]));
     context.isGM = game.user.isGM;
+    context.organization = sheetView(actor);
     context.attitudesToward = game.user.isGM ? (await import("../attitude.mjs")).attitudesToward(actor) : [];
     // A lightsaber in hand has its switch beside its name, wherever it is listed.
     for ( const row of rows.weapon ) if ( row.item.system.lightsaber && (row.item.system.carry === "held") ) row.blade = { lit: row.item.system.lit, color: bladeView(row.item).color };

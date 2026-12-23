@@ -1561,7 +1561,9 @@
       "concealedThreatens": "Threatens with a concealed melee weapon",
       "noOpportunity": "Moving provokes no attacks of opportunity",
       "cyborgHybrid": "Total-replacement cyborg: droid systems count, all but processors",
-      "untrainedKnowledge": "Makes any Knowledge check untrained"
+      "untrainedKnowledge": "Makes any Knowledge check untrained",
+      "foundsOrganization": "Founds an organization that grows with them, and starts at a score of 10 in it",
+      "officerTraining": "+2 score in a military organization, and no limit to how high they rise"
     },
     "Armor": {
       "worn": "Worn",
@@ -6920,7 +6922,11 @@
         "on": "Available",
         "off": "Unavailable",
         "all": "Everything there is"
-      }
+      },
+      "ships": "Starships",
+      "toDraw": "left to draw",
+      "shipsToDraw": "left for starships",
+      "take": "Take it"
     },
     "Stack": {
       "tip": "How many you carry. Shift-click: five at a time.",
@@ -8348,6 +8354,661 @@
         "set": "Once a set, you can bluff, joke or threaten to throw the other player off. Your Deception or Persuasion, whichever is better, is rolled against their Will Defense.",
         "does": "If it works, an NPC plays worse until the cards go down, and a player has a harder time judging their chances. It can't get worse than that by trying again."
       }
+    },
+    "Org": {
+      "title": "Organizations",
+      "unnamed": "Unnamed organization",
+      "new": "New organization",
+      "name": "Name",
+      "picture": "Change picture",
+      "firstTitle": "Who do they answer to?",
+      "firstText": "Pick a kind and it comes with ranks, rewards and rules of its own. All of it can be changed.",
+      "none": "None of your characters belong to an organization.",
+      "tab": {
+        "members": "Members",
+        "mission": "Mission",
+        "setup": "Set-up",
+        "standing": "Standing"
+      },
+      "type": {
+        "business": "Business",
+        "tribe": "Clan or tribe",
+        "crime": "Criminal syndicate",
+        "enforcement": "Law enforcement",
+        "force": "Force tradition",
+        "government": "Government",
+        "military": "Military",
+        "noble": "Noble house",
+        "religion": "Religion"
+      },
+      "kind": "Kind",
+      "knownBy": "Known through {skill}",
+      "scale": "Size",
+      "counts": "Criteria count",
+      "step": {
+        "1": "In full",
+        "2": "Half",
+        "4": "A quarter"
+      },
+      "size": {
+        "1": "a small local group",
+        "2": "a larger local group",
+        "3": "part of a city",
+        "4": "a small city faction",
+        "5": "a larger city faction",
+        "6": "citywide",
+        "7": "a citywide power",
+        "8": "a region or nation",
+        "9": "a planet",
+        "10": "several planets",
+        "11": "a star system",
+        "12": "several systems",
+        "13": "a sector",
+        "14": "several sectors",
+        "15": "a galactic region",
+        "16": "several regions",
+        "17": "a good part of the galaxy",
+        "18": "the galaxy",
+        "19": "beyond the galaxy",
+        "20": "everywhere"
+      },
+      "shown": "Players can see it",
+      "officers": "Officers by class start as lieutenants",
+      "aboutHint": "What the players know about it",
+      "members": "Members",
+      "noMembers": "Nobody belongs yet. Add a character, or drag one here.",
+      "addMember": "Add member",
+      "player": "Player character",
+      "removeMember": "Remove from organization",
+      "noRank": "No rank",
+      "toNext": "{n} more to {title}",
+      "record": "Record",
+      "close": "Close",
+      "start": "Starting score",
+      "base": "Starting score",
+      "onTop": "{n} from feats",
+      "enlisted": "Enlisted",
+      "founder": "Founder",
+      "takeOff": "Take this off their record",
+      "payStipends": "Pay this month's stipends",
+      "stipendFrom": "Stipend from {name}",
+      "deeds": "Write it on their record",
+      "chooseFirst": "Choose who took part, then what they did.",
+      "perCl": "by enemy CL",
+      "perCredits": "+1 per {n}",
+      "putDown": "Write it down",
+      "sizeAsk": {
+        "cl": "Challenge Level of the enemy",
+        "credits": "Credits",
+        "ask": "How much it costs them"
+      },
+      "takeCredits": "Take the credits from each of them",
+      "cannotGive": "Not enough credits: {names}",
+      "donated": "Donation to {name}",
+      "tooSmall": "Too small to change the score of {names}.",
+      "score": "Score",
+      "rewards": "Rewards",
+      "duties": "Duties",
+      "bonusName": "{bonus} Persuasion",
+      "bonusText": "{bonus} on Persuasion checks with other members of {name}.",
+      "ask": "Ask",
+      "asked": "Your request is with the GM.",
+      "spendForce": "Spend a Force Point",
+      "stores": "Open the stores",
+      "forceSkill": "Force Points on",
+      "chooseSkill": "Choose a skill",
+      "ranks": "Ranks",
+      "rankTitle": "Title",
+      "rankBonus": "Persuasion",
+      "addRank": "Add rank",
+      "newRank": "New rank",
+      "addReward": "Add reward",
+      "fitFor": "Fits a score of {n}",
+      "fitArmy": "Military rank",
+      "owesDuties": "Each tier has one free reward. For the others, choose {n} more.",
+      "criteria": "What earns a place here",
+      "owesCriteria": "More than ten ways to rise: add {n} more that lower the score to balance them.",
+      "fromSheet": "Read from the character sheet",
+      "fromDeeds": "Written down by you",
+      "choose": "Choose",
+      "notChosen": "not chosen",
+      "worth": "Worth",
+      "addCriterion": "Add criterion",
+      "remove": "Remove",
+      "friendly": "Friendly shops",
+      "removeOrg": "Delete organization",
+      "removeAsk": "Delete {name} and everybody's record in it?",
+      "leavesOther": "{name} belongs to {org}. Joining here means leaving it, record and all.",
+      "promoted": "{name} is now {title} of {org}",
+      "thrownOut": "{name} has no standing left in {org}",
+      "when": {
+        "member": "with members of {name}",
+        "foe": "against enemies of {name}"
+      },
+      "action": {
+        "standard": "Give a standard action",
+        "move": "Give a move action"
+      },
+      "whoGoes": "Who is going?",
+      "level": "level {n}",
+      "startMission": "Start the mission",
+      "endMission": "End the mission",
+      "leader": "Leader",
+      "ledBy": "Led by {name}.",
+      "orders": "Special orders",
+      "ordersLeft": "{n} of {of} left",
+      "noOrders": "The leader's rank gives no special orders.",
+      "tier": {
+        "minor": "Minor",
+        "major": "Major",
+        "command": "Command"
+      },
+      "used": "used {n}×",
+      "requisition": "Requisition",
+      "poolGear": "left of {of} for gear",
+      "poolShips": "left of {of} for starships",
+      "upTo": "Licences up to",
+      "anyLegal": "No licence needed",
+      "withShips": "Starships too",
+      "freeArmor": "Armor is free",
+      "openStores": "Players can draw",
+      "storesShut": "The stores are not open yet.",
+      "kit": {
+        "onFoot": "Kit for four, on foot",
+        "mounted": "Kit for four, with vehicles"
+      },
+      "kitTooDear": "The kit costs more than what is left.",
+      "halfPay": "Issued gear goes back when the mission ends, and credit rewards for it are halved.",
+      "issueText": "Issued for this mission. It goes back afterwards.",
+      "orderText": "Ordered for a Force Point. It is yours to keep.",
+      "issued": "{name} draws gear",
+      "ordered": "{name} has gear sent over",
+      "calls": "{name} calls in: {what}",
+      "carryOut": "Carry it out",
+      "turnDown": "Turn it down",
+      "refused": "Request denied: {what}",
+      "granted": "Request granted to {name}: {what}",
+      "grant": "Grant it",
+      "asks": "{name} asks for: {what}",
+      "calledOff": "{what}: called off, the order is not used.",
+      "intelFlavor": "Intelligence report: Knowledge check",
+      "dropped": "Supplies dropped for {name}",
+      "onTheWay": "{what}: {n} minutes out",
+      "placeThem": "Put them on the map",
+      "placeHint": "Choose where {name} arrives.",
+      "cl": "CL {n}",
+      "rationsOne": "a day of rations each",
+      "rations": "{n} days of rations each",
+      "nextShell": "{what}: next salvo",
+      "nextInOne": "{what}: next salvo next round",
+      "nextIn": "{what}: next salvo in {n} rounds",
+      "lastShell": "{what}: that was the last salvo",
+      "fireAgain": "Fire the next salvo",
+      "ceaseFire": "Cease fire",
+      "noDeed": "Not on the record",
+      "goesBack": "Goes back to the stores: {list}.",
+      "isMissing": "Used up or missing: {list}.",
+      "order": {
+        "mortar": {
+          "name": "Mortar fire",
+          "text": "{bonus} to hit, {damage} damage in a 2-square burst, every round or two until called off."
+        },
+        "airstrike": {
+          "name": "Air strike",
+          "text": "{bonus} to hit, {damage} damage within 4 squares, every round or two for 10 rounds."
+        },
+        "orbital": {
+          "name": "Orbital strike",
+          "text": "{bonus} to hit, {damage} damage within 4 squares, every round or two for 10 rounds."
+        },
+        "basicIntel": {
+          "name": "Basic intelligence",
+          "text": "An analyst makes one Knowledge check for you at {bonus}."
+        },
+        "detailedIntel": {
+          "name": "Detailed intelligence",
+          "text": "An analyst makes one Knowledge check for you at {bonus}."
+        },
+        "sensitiveIntel": {
+          "name": "Classified intelligence",
+          "text": "An analyst makes one Knowledge check for you at {bonus}."
+        },
+        "groundRide": {
+          "name": "Ground transport",
+          "text": "A ground vehicle of CL {cl} or lower in 2d10 minutes."
+        },
+        "shuttle": {
+          "name": "Shuttle",
+          "text": "A space transport of CL {cl} or lower in 2d10 minutes."
+        },
+        "starship": {
+          "name": "Starship",
+          "text": "A starship of CL {cl} or lower in 2d10 minutes."
+        },
+        "squad": {
+          "name": "Squad",
+          "text": "{n} CL {cl} troopers in 2d10 minutes."
+        },
+        "veterans": {
+          "name": "Veteran squad",
+          "text": "{n} CL {cl} troopers in 2d10 minutes."
+        },
+        "company": {
+          "name": "Heavy reinforcements",
+          "text": "{n} CL {cl} troopers in 2d10 minutes."
+        },
+        "override1": {
+          "name": "Remote override",
+          "text": "A slicer makes one Use Computer check for you at {bonus}. You need a datapad or computer there."
+        },
+        "override2": {
+          "name": "Priority override",
+          "text": "A slicer makes one Use Computer check for you at {bonus}. You need a datapad or computer there."
+        },
+        "override3": {
+          "name": "Command override",
+          "text": "A slicer makes one Use Computer check for you at {bonus}. You need a datapad or computer there."
+        },
+        "drop1": {
+          "name": "Supply drop",
+          "text": "Medical supplies, or a tool kit and rations."
+        },
+        "drop2": {
+          "name": "Large supply drop",
+          "text": "A surgery kit, or tools, medpacs and rations."
+        },
+        "drop3": {
+          "name": "Full resupply",
+          "text": "A medical droid, medpacs, tool kits and a month of rations."
+        }
+      },
+      "gain": {
+        "aid": {
+          "name": "Lending a hand",
+          "text": "When you aid another member of {name}, use this first: the bonus you give is 2 higher."
+        },
+        "will": {
+          "name": "Conviction",
+          "text": "+2 Will Defense against enemies of {name}."
+        },
+        "forceSkill": {
+          "name": "Focused training",
+          "text": "A Force Point spent on your chosen skill rolls one more die, and the highest counts."
+        },
+        "stipend": {
+          "name": "Stipend",
+          "text": "100 credits a month for each point of your score."
+        },
+        "droid": {
+          "name": "Droid on loan",
+          "text": "An astromech or protocol droid of up to 3rd nonheroic level."
+        },
+        "safehouse": {
+          "name": "Safe house",
+          "text": "A place to lie low in a city where they have people."
+        },
+        "starfighter": {
+          "name": "Starfighter for a week",
+          "text": "One starfighter on loan."
+        },
+        "agent4": {
+          "name": "Specialist",
+          "text": "The services of a 4th-level specialist."
+        },
+        "order1000": {
+          "name": "Small requisition",
+          "text": "A Force Point gets you up to 1,000 credits of gear that needs no licence."
+        },
+        "travel": {
+          "name": "Free travel",
+          "text": "A seat on their ships, wherever those are going."
+        },
+        "freeLicensed": {
+          "name": "Licensed gear",
+          "text": "No fees on Licensed goods."
+        },
+        "attack": {
+          "name": "Sworn enemies",
+          "text": "+1 on attack rolls against enemies of {name}."
+        },
+        "discount": {
+          "name": "Member's discount",
+          "text": "10% off at shops friendly to {name}."
+        },
+        "meeting": {
+          "name": "Audience",
+          "text": "A meeting with one of their leaders within 1d4 days."
+        },
+        "persuade": {
+          "name": "Among friends",
+          "text": "Members' attitudes give no penalty to your Persuasion."
+        },
+        "informant": {
+          "name": "Ear to the ground",
+          "text": "Gather Information from anywhere, through their contacts."
+        },
+        "helpers": {
+          "name": "Four helpers",
+          "text": "Four helpers of up to 8th nonheroic level."
+        },
+        "agent8": {
+          "name": "Senior specialist",
+          "text": "The services of an 8th-level specialist."
+        },
+        "transport": {
+          "name": "Transport for a week",
+          "text": "One space transport on loan."
+        },
+        "starfighters4": {
+          "name": "Four starfighters for a week",
+          "text": "Four starfighters on loan."
+        },
+        "modify": {
+          "name": "Workshop",
+          "text": "Once a week, a Tech Specialist modification at no cost."
+        },
+        "medical": {
+          "name": "Medical care",
+          "text": "Treatment at their facilities, free of charge."
+        },
+        "freeRestricted": {
+          "name": "Restricted gear",
+          "text": "No fees on Restricted goods."
+        },
+        "capitalShip": {
+          "name": "Capital ship for a week",
+          "text": "One capital ship on loan, with its crew."
+        },
+        "ownTransport": {
+          "name": "A ship of your own",
+          "text": "A space transport, yours for as long as you belong."
+        },
+        "starfighters12": {
+          "name": "Starfighter squadron",
+          "text": "Twelve starfighters with pilots for a week."
+        },
+        "aide": {
+          "name": "Personal aide",
+          "text": "An aide three heroic levels below you."
+        },
+        "order10000": {
+          "name": "Large requisition",
+          "text": "A Force Point gets you up to 10,000 credits of gear of any kind."
+        },
+        "rival": {
+          "name": "Across the table",
+          "text": "Once in three months, a meeting with a rival's leader within 1d4 days."
+        },
+        "agent12": {
+          "name": "Master specialist",
+          "text": "The services of a 12th-level specialist."
+        },
+        "freeMilitary": {
+          "name": "Military gear",
+          "text": "No fees on Military goods."
+        },
+        "forward": {
+          "name": "Forward!",
+          "text": "Your allies in sight each get a move action."
+        },
+        "insight": {
+          "name": "Field expertise",
+          "text": "+5 on your next Intelligence-based skill check."
+        },
+        "fieldDroid": {
+          "name": "Field droid",
+          "text": "A droid of up to 3rd nonheroic level for the mission."
+        },
+        "teamwork": {
+          "name": "Work together",
+          "text": "Until your next turn, your allies' aid another gives 5 more."
+        },
+        "steady": {
+          "name": "Steady aim",
+          "text": "Until your next turn, your allies have +1 on attack rolls."
+        },
+        "press": {
+          "name": "Press the attack",
+          "text": "Until your next turn, your allies have +2 on attack rolls."
+        },
+        "seize": {
+          "name": "Seize the moment",
+          "text": "One ally gets an extra standard or move action on their next turn."
+        }
+      },
+      "duty": {
+        "danger": "Take on a dangerous mission when asked.",
+        "hunt": "Bring down or bring in an enemy of CL {n}.",
+        "tithe": "Donate {n} credits.",
+        "supplies": "Get them supplies worth {n} credits.",
+        "sabotage": "Destroy enemy supplies worth {n} credits.",
+        "fight": "Fight in a battle at their side.",
+        "bringIn": "Recruit a new member, or rescue one.",
+        "teach": "Train another member.",
+        "treasure": "Find them a rare object."
+      },
+      "dutyShort": {
+        "danger": "Dangerous mission",
+        "hunt": "Hunt an enemy",
+        "tithe": "Donation",
+        "supplies": "Bring supplies",
+        "sabotage": "Sabotage",
+        "fight": "Fight a battle",
+        "bringIn": "Recruit or rescue",
+        "teach": "Train a member",
+        "treasure": "Rare object"
+      },
+      "titles": {
+        "business": {
+          "0": "Associate",
+          "1": "Manager",
+          "2": "Director",
+          "3": "Board member"
+        },
+        "tribe": {
+          "0": "Kin",
+          "1": "Hunter",
+          "2": "Elder",
+          "3": "Chief's voice"
+        },
+        "crime": {
+          "0": "Runner",
+          "1": "Enforcer",
+          "2": "Lieutenant",
+          "3": "Underboss"
+        },
+        "enforcement": {
+          "0": "Deputy",
+          "1": "Investigator",
+          "2": "Inspector",
+          "3": "Commissioner"
+        },
+        "force": {
+          "0": "Initiate",
+          "1": "Adept",
+          "2": "Mentor",
+          "3": "Council member"
+        },
+        "government": {
+          "0": "Clerk",
+          "1": "Envoy",
+          "2": "Minister",
+          "3": "High councilor"
+        },
+        "noble": {
+          "0": "Retainer",
+          "1": "Courtier",
+          "2": "Advisor",
+          "3": "Right hand"
+        },
+        "religion": {
+          "0": "Follower",
+          "1": "Acolyte",
+          "2": "Priest",
+          "3": "High priest"
+        }
+      },
+      "army": {
+        "recruit": "Recruit",
+        "private": "Private",
+        "corporal": "Corporal",
+        "sergeant": "Sergeant",
+        "warrant": "Warrant Officer",
+        "chief": "Chief Warrant Officer",
+        "master": "Master Warrant Officer",
+        "second": "Second Lieutenant",
+        "first": "First Lieutenant",
+        "captain": "Captain",
+        "commander": "Commander",
+        "major": "Major",
+        "colonel": "Colonel",
+        "general": "General"
+      },
+      "short": {
+        "level": "Half their level",
+        "species": "Species",
+        "class": "Class",
+        "charisma": "Charisma 13 or higher",
+        "bab": "Base attack bonus",
+        "skill": "Trained skill",
+        "focus": "Skill Focus",
+        "feat": "Feat",
+        "talent": "Talent",
+        "forceful": "Force Sensitivity",
+        "power": "Force power",
+        "knight": "Knight or apprentice of the Force",
+        "prestige": "Prestige class",
+        "dark": "Dark Side Score",
+        "wealth": "Wealth, per 50,000 credits",
+        "item": "Prized possession",
+        "destiny": "Shares their destiny",
+        "planet": "From the right planet",
+        "family": "Family among them",
+        "years10": "10 years of service",
+        "years30": "30 years of service",
+        "years100": "100 years of service",
+        "recommended": "Recommended by a leader",
+        "partner": "Works with a member",
+        "mission": "Mission accomplished",
+        "discovery": "Made a discovery",
+        "defeats": "Defeated an enemy",
+        "justice": "Brought an enemy to justice",
+        "battle": "Won a battle",
+        "razes": "Razed an enemy stronghold",
+        "saves": "Saved a leader",
+        "recruits": "Recruited a member",
+        "donation": "Donated credits",
+        "ritual": "Performed a ritual",
+        "hated": "Hated species",
+        "charismaLow": "Charisma 8 or lower",
+        "lacksBab": "Base attack bonus below 5",
+        "untrained": "Lacks a trained skill",
+        "lacksFeat": "Lacks a feat",
+        "lacksTalent": "Lacks a talent",
+        "noForce": "No Force Sensitivity",
+        "darkBad": "Dark Side Score, frowned upon",
+        "company": "Bad company",
+        "foeFriend": "Friend of an enemy",
+        "wanted": "Wanted by the law",
+        "deathMark": "Death mark",
+        "failed": "Mission failed",
+        "beaten": "Beaten by an enemy",
+        "loses": "Lost supplies",
+        "steals": "Stole from them",
+        "informs": "Informed on them",
+        "bounty": "Took a bounty on a member",
+        "kills": "Killed a member",
+        "officer": "Officer levels",
+        "specialist": "Intelligence skill at +15",
+        "tree": "Talent tree",
+        "majorFoe": "Took down a major enemy",
+        "valor": "Act of valor",
+        "veteran": "Veteran of a conflict",
+        "captured": "Was captured",
+        "record": "Criminal past",
+        "badClass": "Distrusted class",
+        "missionLost": "Mission failed",
+        "minor": "Minor infraction",
+        "gearLost": "Lost issued gear",
+        "fled": "Fled from battle",
+        "major": "Major infraction",
+        "comrades": "Threw away comrades' lives",
+        "secrets": "Betrayed secrets",
+        "grievous": "Grievous infraction"
+      },
+      "criterion": {
+        "level": "Half their level",
+        "species": "Species: {what}",
+        "class": "Class: {what}",
+        "charisma": "Charisma 13 or higher",
+        "bab": "Base attack bonus",
+        "skill": "Trained in {what}",
+        "focus": "Skill Focus: {what}",
+        "feat": "Feat: {what}",
+        "talent": "Talent: {what}",
+        "forceful": "Force Sensitivity",
+        "power": "Force power: {what}",
+        "knight": "Class: {what}",
+        "prestige": "Prestige class: {what}",
+        "dark": "Dark Side Score",
+        "wealth": "Wealth, per 50,000 credits",
+        "item": "Owns {what}",
+        "destiny": "Shares their destiny",
+        "planet": "From the right planet",
+        "family": "Family among them",
+        "years10": "10 years of service",
+        "years30": "30 years of service",
+        "years100": "100 years of service",
+        "recommended": "Recommended by a leader",
+        "partner": "Works with a member",
+        "mission": "Mission accomplished",
+        "discovery": "Made a discovery",
+        "defeats": "Defeated an enemy",
+        "justice": "Brought an enemy to justice",
+        "battle": "Won a battle",
+        "razes": "Razed an enemy stronghold",
+        "saves": "Saved a leader",
+        "recruits": "Recruited a member",
+        "donation": "Donated credits",
+        "ritual": "Performed a ritual",
+        "hated": "Species: {what}",
+        "charismaLow": "Charisma 8 or lower",
+        "lacksBab": "Base attack bonus below 5",
+        "untrained": "Not trained in {what}",
+        "lacksFeat": "Lacks feat: {what}",
+        "lacksTalent": "Lacks talent: {what}",
+        "noForce": "No Force Sensitivity",
+        "darkBad": "Dark Side Score, frowned upon",
+        "company": "Bad company",
+        "foeFriend": "Friend of an enemy",
+        "wanted": "Wanted by the law",
+        "deathMark": "Death mark",
+        "failed": "Mission failed",
+        "beaten": "Beaten by an enemy",
+        "loses": "Lost supplies",
+        "steals": "Stole from them",
+        "informs": "Informed on them",
+        "bounty": "Took a bounty on a member",
+        "kills": "Killed a member",
+        "officer": "Levels as {what}",
+        "specialist": "Intelligence skill at +15",
+        "tree": "Talent from {what}",
+        "majorFoe": "Took down a major enemy",
+        "valor": "Act of valor",
+        "veteran": "Veteran of a conflict",
+        "captured": "Was captured",
+        "record": "Criminal past",
+        "badClass": "Class: {what}",
+        "missionLost": "Mission failed",
+        "minor": "Minor infraction",
+        "gearLost": "Lost issued gear",
+        "fled": "Fled from battle",
+        "major": "Major infraction",
+        "comrades": "Threw away comrades' lives",
+        "secrets": "Betrayed secrets",
+        "grievous": "Grievous infraction"
+      },
+      "ledWith": "with {names}"
     }
   }
 }

@@ -86,7 +86,7 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["foundsOrganization", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.

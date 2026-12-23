@@ -1612,7 +1612,7 @@ generator's tables so a later `--overwrite` does not lose the change (see how `I
 `maiming`, `proneTotalCover`, `sacrificialAppendage`, `droidQuirks`. Each is an optional rule.
 `actionTracking`, `tracker` (cards, list, timeline, none), `trackerLook` (plate, glass), `actionBar` (keys, plasma, blades) and `trackerHp`
 (all, own, none) are how a fight is shown. `senseVision` (on by default) is not a rule: it lets senses set what tokens see. Read through `SAGA.options.<key>`.
-`vendors`, `vendorPacks` and `vendorsLocked` hold the shops and have no row in the settings window.
+`vendors`, `vendorPacks` and `vendorsLocked` hold the shops and have no row in the settings window; `organizations` holds the organizations, the same way.
 
 ### Flags (scope `saga-edition`)
 
@@ -1624,8 +1624,8 @@ generator's tables so a later `--overwrite` does not lose the change (see how `I
 | User | `favourites` (the answers they want first) |
 | Combatant | `lent`, `actions`, `moved`, `movedRound`, `delaying`, `readied`, `aware`, `acted`, `log`, `turns`, `aoo`, `provoked`, `tie`, `joined` |
 | Scene | `crawl` (what an opening crawl shows), `crawlRun` (where its showing stands) |
-| Item | `order` (work order), `undo` (what an upgrade changed on its host), `retry` (a fitting failed) |
-| Chat message | `roll` (the state of a roll's card) |
+| Item | `org` (a special ability that comes from a rank: { id, key, stamp }), `issued` (gear drawn for a mission; also on a vehicle or droid actor), `order` (work order), `undo` (what an upgrade changed on its host), `retry` (a fitting failed) |
+| Chat message | `roll` (the state of a roll's card), `orgCard` (what the GM may press on a special order or a request) |
 | Wall | the cover kind |
 
 ### Update and create options the system uses
@@ -1744,3 +1744,20 @@ fight the shot's "Second pass" button does it. Readying to shoot one before its 
 - A hit explodes on the target (`burst`, module/blast.mjs) with the moment `explosion`: the first shot, the one that comes round, and the "Second pass" button
   alike. `fly` draws those with no token; taking a token off with how "hit" draws the rest. One shot down goes up in a smaller one.
 - Test: `tools/tests/msl.mjs`.
+
+## Organizations
+
+`organization-data.mjs` has the tables (kinds, criteria, rewards, army ranks, duties, special orders, kits), `organizations.mjs` the rules and the
+state, `organization-window.mjs` the window (GM Tools and, for members, Party Tools), `missions.mjs` special orders and issued gear. Words are under `SAGA.Org`.
+Test: `tools/tests/org.mjs`, which also checks that every criterion, reward, order, kit item and word exists.
+
+- **Standing** is never stored. `standingOf(org, member, factsOf(actor))` adds the starting score, what the sheet says now, and the member's log of deeds.
+  A criterion counts for `step` times less in a larger organization (1, 2 or 4, never less than 1). An army starts at 1: its own table is already what its deeds are worth.
+- **Rewards with numbers** are special abilities (item type `trait`) put on the member's sheet by `settle()` on the GM's client whenever the organization or the
+  sheet changes. They are described in `GAINS[key].item` in the usual modifier and effect fields. Anything else is `do: "ask"` (a card to the GM), `"stipend"` or `"order"`.
+  `discount` and `fees` are read by `costTo` in `shop.mjs` through `favorAt`.
+- **A new reward or order**: a row in the table and its words. No code, unless an order does something new (`does`, carried out in `carryOut`).
+- **Issued gear** uses the shops' market window. `vendor("issue:m:<org>")` answers with a vendor that has `issue`: what is left to draw, the licences allowed and for whom.
+  `checkout` then goes to `onIssue` on the GM's client. `endMission` takes back what is flagged, never more than was issued.
+- The feats that touch it do so by rule flags: `foundsOrganization` and `officerTraining`.
+- `placeArea` listens before the tokens do, so an area can be put down on top of one.

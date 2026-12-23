@@ -3,7 +3,8 @@
  * where vendors and packs of stock are made. What they show and do is in shop.mjs.
  */
 import { SAGA } from "./config.mjs";
-import { T, escape, cr, products, productOf, vendors, vendor, changeVendors, changeVendor, blankVendor, packs, packStock, savePack, dropPack, withStock, filtered, drawn, licenceOf, priceFor, costTo, forSale,
+import { STARSHIPS } from "./organization-data.mjs";
+import { T, escape, cr, products, productOf, vendors, vendor, changeVendors, changeVendor, blankVendor, packs, packStock, savePack, dropPack, withStock, filtered, drawn, licenceOf, priceFor, costTo, waiveFees, forSale,
   haggle, haggleBonus, mayHaggle, haggleDc, bargainOf, haggledBy, clearHaggling, sizeName, snapshot, docOf, checkout, callPlayers, locked, setLocked, mayDeal } from "./shop.mjs";
 
 const ID = "saga-edition", SHOWN = 400;
@@ -87,13 +88,16 @@ class Market extends ShopWindow {
 
   /** The characters this user can shop for. */
   get buyers() {
+    const issue = this.vendor?.issue;
+    if ( issue ) return game.actors.filter(a => a.isOwner && issue.for.includes(a.uuid));
     const mine = game.actors.filter(a => (a.type === "character") && a.isOwner), led = game.user.isGM ? mine.filter(a => a.hasPlayerOwner) : mine;
     return led.length ? led : mine;
   }
   get actor() {
-    const own = game.actors.get(this.who);
-    if ( own?.isOwner ) return own;
-    const list = this.buyers, mine = game.user.character;
+    const own = game.actors.get(this.who), list = this.buyers;
+    if ( own?.isOwner && (!this.vendor?.issue || list.includes(own)) ) return own;
+    if ( this.vendor?.issue ) return list.find(a => a === game.user.character) ?? list[0] ?? null;
+    const mine = game.user.character;
     return (mine?.isOwner && (mine.type === "character")) ? mine : (list[0] ?? null);
   }
   /** The vendor that is open; the GM may look into one that is hidden. */
@@ -103,7 +107,7 @@ class Market extends ShopWindow {
   /** @override */
   async _renderHTML() {
     const all = await products(), v = this.vendor, actor = this.actor;
-    const buyers = this.buyers, purse = actor ? `<div class="purse"><span>${escape(cr(actor.system.credits ?? 0))}</span><small>${escape(game.i18n.localize("SAGA.Credits"))}</small></div>` : "";
+    const buyers = this.buyers, purse = v?.issue ? `<div class="purse"><span>${escape(cr(v.issue.left.gear))}</span><small>${escape(T("toDraw"))}</small></div>${(v.issue.left.ships !== undefined) ? `<div class="purse"><span>${escape(cr(v.issue.left.ships))}</span><small>${escape(T("shipsToDraw"))}</small></div>` : ""}` : actor ? `<div class="purse"><span>${escape(cr(actor.system.credits ?? 0))}</span><small>${escape(game.i18n.localize("SAGA.Credits"))}</small></div>` : "";
     const who = (buyers.length > 1) ? `<label class="who">${escape(T("buyer"))} <select data-f="who">${option(buyers.map(a => [a.id, a.name]), actor?.id)}</select></label>` : `<span class="who">${escape(actor?.name ?? "")}</span>`;
     const bar = inner => `<header class="sh-bar">${inner}<span class="grow"></span>${who}${purse}</header>`;
     if ( !v ) {
@@ -119,7 +123,7 @@ class Market extends ShopWindow {
     return `<div class="sh shop">${bar(`<button type="button" data-do="leave"><i class="fa-solid fa-chevron-left" inert></i> ${escape(T("allVendors"))}</button><b>${escape(v.name)}</b>${v.discount > 0 ? `<em class="off">${escape(T("off", { n: v.discount }))}</em>` : ""}`)}
       <div class="sh-cols">
         <aside class="keeper scrolls" data-keep="keeper"><img src="${escape(v.img)}" alt="">${v.keeper ? `<strong>${escape(v.keeper)}</strong>` : ""}<p>${escape(v.text)}</p>
-          ${mayHaggle(v) ? `<p class="mood ${v.mood}">${escape(T(`mood.${v.mood}`))}</p>` : `<p class="mood">${escape(T("noHaggling"))}</p>`}
+          ${mayHaggle(v) ? `<p class="mood ${v.mood}">${escape(T(`mood.${v.mood}`))}</p>` : v.issue ? "" : `<p class="mood">${escape(T("noHaggling"))}</p>`}
           <nav>${[["", T("everything"), wares.length], ...shelves.map(s => [s, s, wares.filter(p => p.shelf === s).length])].map(([k, label, n]) => `<button type="button" class="line${this.shelf === k ? " on" : ""}" data-do="shelf" data-k="${escape(k)}"><span>${escape(label)}</span><small>${n}</small></button>`).join("")}</nav></aside>
         <section class="wares"><div class="seek"><input type="search" data-f="find" value="${escape(this.find)}" placeholder="${escape(T("search"))}" autocomplete="off"></div><ul class="scrolls" data-keep="wares">${this.#rows(v, wares, actor)}</ul></section>
         <aside class="slip">${this.#bill(v, all, actor)}</aside>
@@ -143,7 +147,8 @@ class Market extends ShopWindow {
   #bill(v, all, actor) {
     const lines = this.#lines(v, all).map(l => ({ ...l, ...costTo(actor, v, l.product, l.size) }));
     if ( actor ) waiveFees(actor, lines);
-    const total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0), have = actor?.system.credits ?? 0;
+    const ships = v.issue && (v.issue.left.ships !== undefined), space = l => ships && STARSHIPS.includes(l.product.shelf), total = lines.filter(l => !space(l)).reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0), have = v.issue ? v.issue.left.gear : (actor?.system.credits ?? 0);
+    const fleet = lines.filter(space).reduce((sum, l) => sum + (l.price * l.n), 0), over = ships && (fleet > v.issue.left.ships);
     return `<h4>${escape(v.name)}</h4><div class="lines scrolls" data-keep="bill">${lines.map(l => {
       const bonus = actor ? haggleBonus(actor, l.product) : 0, b = actor ? bargainOf(actor, v, l.product.key) : null, k = escape(l.product.key);
       return `<div class="li"><div class="top"><span>${escape(l.product.name)}</span><span>${b?.ok ? `<s>${escape(cr(l.full * l.n))}</s> ` : ""}${escape(cr(l.price * l.n))}</span></div>
@@ -154,8 +159,9 @@ class Market extends ShopWindow {
         <div class="count"><button type="button" data-do="less" data-k="${k}" aria-label="${escape(T("oneLess", { name: l.product.name }))}">−</button><b>${l.n}</b><button type="button" data-do="add" data-k="${k}" aria-label="${escape(T("addOne", { name: l.product.name }))}">+</button><button type="button" class="rm" data-do="drop" data-k="${k}">${escape(T("remove"))}</button></div></div>`;
     }).join("") || `<p class="empty">${escape(T("emptyBill"))}</p>`}</div>
       <div class="total"><span>${escape(T("total"))}</span><b>${escape(cr(total))}</b></div>
+      ${ships ? `<div class="total"><span>${escape(T("ships"))}</span><b>${escape(cr(fleet))}</b></div><p class="${over ? "short" : "left"}">${escape(T(over ? "short" : "leaves", { n: cr(Math.abs(v.issue.left.ships - fleet)) }))}</p>` : ""}
       ${total > have ? `<p class="short">${escape(T("short", { n: cr(total - have) }))}</p>` : lines.length ? `<p class="left">${escape(T("leaves", { n: cr(have - total) }))}</p>` : ""}
-      <button type="button" class="pay" data-do="pay" ${!lines.length || (total > have) || !actor ? "disabled" : ""}>${escape(T("pay"))}</button>`;
+      <button type="button" class="pay" data-do="pay" ${!lines.length || (total > have) || over || !actor ? "disabled" : ""}>${escape(T(v.issue ? "take" : "pay"))}</button>`;
   }
 
   /** Typing narrows the list where it stands. */
@@ -178,7 +184,7 @@ class Market extends ShopWindow {
       case "less": this.cart[k] = Math.max(0, (this.cart[k] ?? 0) - 1); break;
       case "drop": delete this.cart[k]; break;
       case "haggle": case "calm": if ( v && actor ) { const b = await haggle(actor, v, productOf(all, v, k), { calm: what === "calm" }); if ( !b ) return; this.fresh = k; await this.render(); this.fresh = ""; return; } break;
-      case "pay": if ( v && actor && await checkout(actor, v, this.#lines(v, all)) ) { this.carts[`${v.id}|${actor.id}`] = {}; ui.notifications.info(T("thanks", { name: v.keeper || v.name })); } break;
+      case "pay": if ( v && actor && await checkout(actor, v, this.#lines(v, all)) ) { this.carts[`${v.id}|${actor.id}`] = {}; if ( !v.issue ) ui.notifications.info(T("thanks", { name: v.keeper || v.name })); } break;
     }
     return this.render();
   }
@@ -439,6 +445,7 @@ export function openWorkbench() {
 let soon = null;
 const redraw = () => { clearTimeout(soon); soon = setTimeout(() => { for ( const w of [market, bench] ) if ( w?.rendered ) w.render(); }, 30); };
 Hooks.on("saga.shopChanged", redraw);
+Hooks.on("saga.orgChanged", redraw);
 Hooks.on("updateActor", (actor, changed) => { if ( (changed.system?.credits !== undefined) || changed.system?.skills || changed.flags?.[ID] ) redraw(); });
 
 /** priceFor is offered here for macros and tests. */

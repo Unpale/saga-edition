@@ -16,6 +16,8 @@ import { SERVICES, PACKS } from "./shop-data.mjs";
 import { rollOptions, rollModifiers } from "./modifiers.mjs";
 import { speedFor } from "./droid.mjs";
 import { relay, onRelay } from "./relay.mjs";
+import { STARSHIPS } from "./organization-data.mjs";
+import { favorAt } from "./organizations.mjs";
 
 const ID = "saga-edition";
 
@@ -179,14 +181,17 @@ export async function docOf(p) {
 
 const copy = x => foundry.utils.deepClone(x);
 export const vendors = () => copy(game.settings.get(ID, "vendors")?.list ?? []);
-export const vendor = id => vendors().find(v => v.id === id) ?? null;
+/** A store that is no vendor: gear issued to a mission, or asked of an organization (missions.mjs). Its vendor has `issue`: { of, left: { gear, ships }, allows, free }. */
+let depot = null;
+export const setDepot = fn => { depot = fn; };
+export const vendor = id => String(id).startsWith("issue:") ? (depot?.(id) ?? null) : (vendors().find(v => v.id === id) ?? null);
 const ownPacks = () => copy(game.settings.get(ID, "vendorPacks")?.list ?? []);
 
 /** The GM's lock on the whole of it: while it is on, no player sees, haggles or buys anything anywhere. */
 export const locked = () => !!game.settings.get(ID, "vendorsLocked");
 export const setLocked = on => game.settings.set(ID, "vendorsLocked", !!on);
 /** Whether this user may deal with a vendor now. */
-export const mayDeal = v => game.user.isGM || (!locked() && !!vendor(v?.id)?.open);
+export const mayDeal = v => game.user.isGM || !!v?.issue || (!locked() && !!vendor(v?.id)?.open);
 
 /** One change at a time: what is stored is read again just before each is written. */
 let queue = Promise.resolve();
@@ -286,12 +291,16 @@ export function waiveFees(actor, lines) {
 
 /** The price of a product for a character at a vendor. */
 export function costTo(actor, v, product, size = "") {
+  if ( v.issue ) { const price = (v.issue.free && / armor$/.test(product.shelf)) ? 0 : Math.round(product.price * (product.sizes?.[size || product.size] ?? 1)); return { was: price, full: price, price, fee: 0 }; }
   const s = v.stock.find(x => x.k === product.key);
-  return priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: actor?.system?.modifiers?.totals?.["market.less"] ?? 0, discount: v.discount, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
+  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: actor?.system?.modifiers?.totals?.["market.less"] ?? 0, discount: v.discount + favor.discount, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
+  if ( favor.free.includes(licenceOf(product.av)) ) out.fee = 0;
+  return out;
 }
 
 /** Whether something is for sale: on the shelves, switched on, and with a price. */
-export const forSale = (v, all) => v.stock.filter(s => s.on).map(s => productOf(all, v, s.k)).filter(p => p && ((v.stock.find(s => s.k === p.key).price ?? p.price) > 0));
+const ISSUED = new Set(["weapons", "armor", "equipment", "upgrades", "vehicles", "droids"]);
+export const forSale = (v, all) => v.issue ? [...all.values()].filter(p => ISSUED.has(p.from) && (p.price > 0) && v.issue.allows.includes(licenceOf(p.av)) && (v.issue.left.ships !== undefined || !STARSHIPS.includes(p.shelf)) && (p.used || !all.has(`${p.key}#used`))) : v.stock.filter(s => s.on).map(s => productOf(all, v, s.k)).filter(p => p && ((v.stock.find(s => s.k === p.key).price ?? p.price) > 0));
 
 /** A part of a droid or a ship is carried home as a thing in a bag; dropped on a droid or a ship it becomes what it is. */
 export const sizeName = size => game.i18n.localize((SAGA.sizes[size] ?? SAGA.sizes[String(size).replace(/(Frigate|Cruiser|Station)$/, "")])?.label ?? "") + (/(Frigate|Cruiser|Station)$/.exec(size ?? "") ? ` (${/(Frigate|Cruiser|Station)$/.exec(size)[1].toLowerCase()})` : "");
@@ -314,17 +323,8 @@ async function takeOnly(v, keys, actor) {
   return false;
 }
 
-/**
- * Pay for a cart and hand the things over.
- * @param {{product: object, n: number, size: string}[]} cart
- */
-export async function checkout(actor, v, cart) {
-  if ( !mayDeal(v) ) { ui.notifications.warn(T("closed")); return false; }
-  const lines = cart.map(c => ({ ...c, ...costTo(actor, v, c.product, c.size) })), waived = waiveFees(actor, lines), total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0);
-  const have = actor.system.credits ?? 0;
-  if ( total > have ) { ui.notifications.warn(T("tooDear", { total: cr(total), have: cr(have) })); return false; }
-  // A droid or a ship is a sheet of its own, which a player may need the GM's client for.
-  if ( lines.some(l => l.product.actor) && !game.user.can("ACTOR_CREATE") && !game.users.activeGM ) { ui.notifications.warn(T("needsGM")); return false; }
+/** The things in a cart, ready to be made: items, items kept whole, and droids and ships. Null: something of it is gone. */
+export async function goodsOf(lines) {
   const items = [], crafts = [], whole = [];
   for ( const l of lines ) {
     if ( l.product.service ) continue;
@@ -339,7 +339,7 @@ export async function checkout(actor, v, cart) {
     // The GM's own product, with nothing behind it but its name and description: a piece of gear.
     if ( !l.product.uuid ) { items.push({ name: l.product.name, type: "equipment", img: l.product.img, system: { category: l.product.shelf, cost: l.product.price, availability: l.product.av ?? [], quantity: l.n, description: l.product.text ? `<p>${escape(l.product.text)}</p>` : "" } }); continue; }
     const source = await fromUuid(l.product.uuid);
-    if ( !source ) { ui.notifications.warn(T("gone", { name: l.product.name })); return false; }
+    if ( !source ) { ui.notifications.warn(T("gone", { name: l.product.name })); return null; }
     if ( source.documentName === "Actor" ) { for ( let i = 0; i < l.n; i++ ) crafts.push(source); continue; }
     let data = ["droidSystem", "vehicleSystem"].includes(source.type) ? loosePart(l.product, source, l.size) : source.toObject();
     delete data._id; delete data.folder; delete data.ownership;
@@ -347,6 +347,24 @@ export async function checkout(actor, v, cart) {
     if ( ("quantity" in (data.system ?? {})) && ((data.type === "equipment") || data.system.stackable) ) { data.system.quantity = Math.max(1, data.system.quantity ?? 1) * l.n; items.push(data); }
     else for ( let i = 0; i < l.n; i++ ) items.push(foundry.utils.deepClone(data));
   }
+  return { items, crafts, whole };
+}
+
+/**
+ * Pay for a cart and hand the things over.
+ * @param {{product: object, n: number, size: string}[]} cart
+ */
+export async function checkout(actor, v, cart) {
+  if ( !mayDeal(v) ) { ui.notifications.warn(T("closed")); return false; }
+  if ( v.issue ) return relay("missionIssue", { depot: v.id, actor: actor.uuid, cart: cart.map(c => ({ k: c.product.key, n: c.n, size: c.size })) });
+  const lines = cart.map(c => ({ ...c, ...costTo(actor, v, c.product, c.size) })), waived = waiveFees(actor, lines), total = lines.reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0);
+  const have = actor.system.credits ?? 0;
+  if ( total > have ) { ui.notifications.warn(T("tooDear", { total: cr(total), have: cr(have) })); return false; }
+  // A droid or a ship is a sheet of its own, which a player may need the GM's client for.
+  if ( lines.some(l => l.product.actor) && !game.user.can("ACTOR_CREATE") && !game.users.activeGM ) { ui.notifications.warn(T("needsGM")); return false; }
+  const goods = await goodsOf(lines);
+  if ( !goods ) return false;
+  const { items, crafts, whole } = goods;
   const only = lines.filter(l => l.product.one).map(l => l.product.key);
   if ( only.length && !(await takeOnly(v, only, actor)) ) return false;
   const say = l => `${(l.n > 1) ? (l.product.plural ? `${l.n} ${l.product.plural}` : `${l.n} × ${l.product.name}`) : l.product.name}${l.product.sizes ? ` (${sizeName(l.size || l.product.size)})` : ""}`;
