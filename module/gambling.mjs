@@ -126,25 +126,29 @@ export function beats(a, b) {
 /**
  * How likely a hand is the best one if the cards went down now, as far as its holder can know.
  * others: for each of them { size, known: [cards of theirs that were seen] }; tries: how often they have been able to make their hand better.
+ * pub: the table, when it is another game than Corellian Spike.
  */
-export function handOdds(hand, others, { seen = [], tries = 1, runs = 500, rng = Math.random } = {}) {
+export function handOdds(hand, others, { seen = [], tries = 1, runs = 500, rng = Math.random, pub = null } = {}) {
   if ( !others.length ) return 1;
-  const gone = new Set([...hand, ...seen, ...others.flatMap(o => o.known ?? [])]), rest = newDeck().filter(c => !gone.has(c)), mine = worth(hand);
+  const R = rulesOf(pub);
+  if ( R.odds ) return R.odds(hand, others, { seen, tries, runs, rng });
+  const gone = new Set([...hand, ...seen, ...others.flatMap(o => o.known ?? [])]), rest = R.deck().filter(c => !gone.has(c)), mine = R.worth(hand, pub);
+  const guess = o => { const cards = drawn(rest, Math.max(0, (R.dealt5 ? 5 : o.size) - (o.known?.length ?? 0)), rng).concat(o.known ?? []); return R.worth(R.best ? R.best(cards, pub) : cards, pub); };
   let sum = 0;
   for ( let i = 0; i < runs; i++ ) {
     let ties = 1, beaten = false;
     for ( const o of others ) {
       let best = null;
-      for ( let k = 0; k < tries; k++ ) { const w = worth(drawn(rest, o.size - (o.known?.length ?? 0), rng).concat(o.known ?? [])); if ( !best || (beats(w, best) > 0) ) best = w; }
+      for ( let k = 0; k < tries; k++ ) { const w = guess(o); if ( !best || (beats(w, best) > 0) ) best = w; }
       const by = beats(mine, best);
       if ( by < 0 ) { beaten = true; break; }
       if ( !by ) ties++;
     }
-    if ( !beaten ) sum += 1 / ties;
+    if ( !beaten && !mine.bust ) sum += 1 / ties;
   }
   return sum / runs;
 }
-function drawn(rest, n, rng) { const out = []; while ( out.length < n ) { const c = rest[Math.floor(rng() * rest.length)]; if ( !out.includes(c) ) out.push(c); } return out; }
+export function drawn(rest, n, rng) { const out = []; while ( out.length < n ) { const c = rest[Math.floor(rng() * rest.length)]; if ( !out.includes(c) ) out.push(c); } return out; }
 
 /** What could be done on one's turn with the cards, each with the hand it makes: the new card is any not seen yet. */
 export function trades(hand, top) {
@@ -153,32 +157,48 @@ export function trades(hand, top) {
   hand.forEach((c, i) => { out.push({ do: "swap", card: i }); if ( top != null ) out.push({ do: "swapTop", card: i }); });
   return out;
 }
-/** Every hand that a trade may lead to. */
-export function leadsTo(hand, top, act, seen = []) {
-  const without = hand.filter((c, i) => i !== act.card), rest = () => { const gone = new Set([...hand, ...seen, top]); return newDeck().filter(c => !gone.has(c)); };
+/** Every hand that a trade may lead to. field: cards of theirs that stay whatever happens. */
+export function leadsTo(hand, top, act, seen = [], pub = null, field = []) {
+  const without = [...hand.filter((c, i) => i !== act.card), ...field], whole = [...hand, ...field], rest = () => { const gone = new Set([...whole, ...seen, top]); return rulesOf(pub).deck().filter(c => !gone.has(c)); };
   switch ( act.do ) {
-    case "draw": return rest().map(c => [...hand, c]);
+    case "draw": return rest().map(c => [...whole, c]);
     case "swap": return rest().map(c => [...without, c]);
-    case "take": return [[...hand, top]];
+    case "take": return [[...whole, top]];
     case "swapTop": return [[...without, top]];
-    default: return [hand];
+    default: return [whole];
   }
 }
 /** The chance that a trade makes the hand a better one. */
-export function betterOdds(hand, top, act, seen = []) { const now = worth(hand), all = leadsTo(hand, top, act, seen); return all.filter(h => beats(worth(h), now) > 0).length / all.length; }
+export function betterOdds(hand, top, act, seen = [], pub = null, field = []) { const R = rulesOf(pub), now = R.worth([...hand, ...field], pub), all = leadsTo(hand, top, act, seen, pub, field); return all.filter(h => beats(R.worth(h, pub), now) > 0).length / all.length; }
 
 /* -------------------------------------------- */
-/*  The sabacc table                            */
+/*  The card table                              */
 /* -------------------------------------------- */
 
+/**
+ * The games played card by card. Corellian Spike is here, the others in gambling-games.mjs, which adds itself.
+ *   seats: [least, most]   hands: the names of its hands, best first   deck()   worth(cards, pub): { name, place, sum, keys, bust }
+ *   Those with bets (bets: true) share the engine below and say: dealt, open (a discard lies face up), prices(one), trade(), after() each trade,
+ *   round() when a round's bets are in, over(), takes(worth) the sabacc pot, demise (a tie draws one more card each).
+ *   The others have a deal(), play(), thrown() and choose() of their own.
+ */
+export const TABLES = {};
+export const rulesOf = pub => TABLES[pub?.game ?? "spike"];
 export const ROUNDS = 3;
+/** Whether a hand (or a match) is under way, and whether somebody may act in it now. */
+export const going = pub => !["seats", "show"].includes(pub.phase);
+export const active = pub => ["trade", "bet", "pick"].includes(pub.phase);
 /** What things cost at a table with this buy-in. */
-export function prices(buyIn) { const one = Math.max(1, Math.round(buyIn / 20)); return { one, ante: one * 2, sabacc: one, draw: one, take: one * 2, fold: one }; }
-export const newTable = ({ id, buyIn, seats, cheat = true }) => ({ id, kind: "table", buyIn, cheat, hand: 0, first: -1, round: 0, phase: "seats", turn: -1, call: 0, pot: 0, sabacc: 0, top: null, deck: 0, dice: null, result: null, v: 0,
-  seats: seats.map(s => ({ npc: false, auto: false, sly: false, ...s, chips: 0, in: false, sat: false, bet: 0, staked: 0, put: 0, cards: 0, act: "", by: 0, done: false })) });
+export function prices(buyIn, game = "spike") { const one = Math.max(1, Math.round(buyIn / 20)), R = TABLES[game]; return { one, ante: buyIn, sabacc: 0, draw: 0, take: 0, fold: 0, ...R.prices?.(one) }; }
+/** What somebody must have on the table to be dealt in. */
+export const entry = pub => { const p = prices(pub.buyIn, pub.game); return p.ante + p.sabacc; };
+export const newTable = ({ id, game = "spike", buyIn, seats, cheat = true, side = "sorts" }) => ({ id, kind: "table", game, buyIn, cheat, side, hand: 0, first: -1, round: 0, phase: "seats", turn: -1, call: 0, pot: 0, sabacc: 0, top: null, deck: 0, dice: null, result: null, called: "", target: null, v: 0,
+  seats: seats.map(s => ({ npc: false, auto: false, sly: false, ...s, chips: 0, in: false, sat: false, bet: 0, staked: 0, put: 0, cards: 0, act: "", by: 0, done: false, field: [] })) });
 export const newHidden = id => ({ id, hand: 0, deck: [], discard: [], hands: {}, peeks: [], notices: [] });
 
-const inHand = pub => pub.seats.filter(s => s.in);
+export const inHand = pub => pub.seats.filter(s => s.in);
+/** Everything somebody holds: the hand and what lies open before them. */
+export const holding = (hid, s) => [...(hid.hands[s.id] ?? []), ...(s.field ?? [])];
 /** Credits from a seat into the pot. */
 function pay(pub, s, amount, { bet = false } = {}) {
   const n = Math.min(s.chips, Math.max(0, amount));
@@ -186,66 +206,70 @@ function pay(pub, s, amount, { bet = false } = {}) {
   if ( bet ) { s.bet += n; s.staked += n; }
   return n;
 }
-function dealCard(pub, hid, rng) {
-  if ( !hid.deck.length ) { const top = hid.discard.pop(); hid.deck = shuffled(hid.discard, rng); hid.discard = (top === undefined) ? [] : [top]; }
+export function dealCard(pub, hid, rng) {
+  if ( !hid.deck.length ) { const top = hid.discard.pop(); hid.deck = shuffled(hid.discard, rng); hid.discard = (top === undefined) ? [] : [top]; if ( !hid.deck.length ) hid.deck = hid.discard.splice(0); }
   return hid.deck.pop();
 }
-const show = (pub, hid) => { pub.top = hid.discard.at(-1) ?? null; pub.deck = hid.deck.length; for ( const s of pub.seats ) s.cards = s.in ? (hid.hands[s.id]?.length ?? 0) : 0; };
+export const show = (pub, hid) => { pub.top = rulesOf(pub).open ? (hid.discard.at(-1) ?? null) : null; pub.deck = hid.deck.length; for ( const s of pub.seats ) s.cards = s.in ? (hid.hands[s.id]?.length ?? 0) : 0; };
+export const twoDice = rng => [1, 2].map(() => 1 + Math.floor(rng() * 6));
 
 /** Deal a hand to everybody who sits and can pay to be in it. */
 export function deal(pub, hid, rng = Math.random) {
-  const p = prices(pub.buyIn), can = pub.seats.filter(s => s.sat && (s.chips >= p.ante + p.sabacc));
-  if ( !["seats", "show"].includes(pub.phase) || (can.length < 2) ) return false;
-  Object.assign(pub, { hand: pub.hand + 1, round: 1, pot: 0, dice: null, result: null });
-  Object.assign(hid, { id: pub.id, hand: pub.hand, deck: shuffled(newDeck(), rng), discard: [], hands: {}, peeks: [], notices: [] });
+  const R = rulesOf(pub);
+  if ( R.deal ) return R.deal(pub, hid, rng);
+  const p = prices(pub.buyIn, pub.game), can = pub.seats.filter(s => s.sat && (s.chips >= p.ante + p.sabacc));
+  if ( going(pub) || (can.length < 2) ) return false;
+  Object.assign(pub, { hand: pub.hand + 1, round: 1, pot: 0, dice: null, result: null, called: "", target: null });
+  Object.assign(hid, { id: pub.id, hand: pub.hand, deck: shuffled(R.deck(), rng), discard: [], hands: {}, peeks: [], notices: [] });
   for ( const s of pub.seats ) {
-    Object.assign(s, { in: can.includes(s), bet: 0, staked: 0, put: 0, act: "", by: 0, done: false });
+    Object.assign(s, { in: can.includes(s), bet: 0, staked: 0, put: 0, act: "", by: 0, done: false, field: [], kept: 0, moved: "" });
     if ( !s.in ) continue;
     pay(pub, s, p.ante); s.chips -= p.sabacc; pub.sabacc += p.sabacc;
   }
-  for ( let i = 0; i < 2; i++ ) for ( const s of can ) (hid.hands[s.id] ??= []).push(dealCard(pub, hid, rng));
-  hid.discard.push(dealCard(pub, hid, rng));
+  for ( let i = 0; i < R.dealt; i++ ) for ( const s of can ) (hid.hands[s.id] ??= []).push(dealCard(pub, hid, rng));
+  if ( R.open ) hid.discard.push(dealCard(pub, hid, rng));
+  R.start?.(pub, hid, rng);
   pub.first = after(pub, pub.first);
   begin(pub, "trade"); show(pub, hid);
   return true;
 }
 /** The next seat still in the hand after this one. */
-function after(pub, i) { const n = pub.seats.length; for ( let k = 1; k <= n; k++ ) { const j = (((i + k) % n) + n) % n; if ( pub.seats[j].in ) return j; } return -1; }
-function begin(pub, phase) {
+export function after(pub, i) { const n = pub.seats.length; for ( let k = 1; k <= n; k++ ) { const j = (((i + k) % n) + n) % n; if ( pub.seats[j].in ) return j; } return -1; }
+export function begin(pub, phase) {
   pub.phase = phase; pub.call = 0;
-  for ( const s of pub.seats ) { s.done = false; s.bet = 0; if ( s.in ) { s.act = ""; s.by = 0; } }
+  for ( const s of pub.seats ) { s.done = false; s.bet = 0; s.moved = ""; if ( s.in ) { s.act = ""; s.by = 0; } }
   pub.turn = pub.seats[pub.first]?.in ? pub.first : after(pub, pub.first);
 }
 
 /** What may be bet: to call, the raises worth offering, and everything. */
 export function bets(pub, s) {
-  const owed = Math.max(0, pub.call - s.bet), all = s.bet + s.chips, step = Math.max(pub.call, prices(pub.buyIn).ante), others = Math.max(0, ...pub.seats.filter(o => o.in && (o !== s)).map(o => o.bet + o.chips));
+  const owed = Math.max(0, pub.call - s.bet), all = s.bet + s.chips, step = Math.max(pub.call, prices(pub.buyIn, pub.game).ante), others = Math.max(0, ...pub.seats.filter(o => o.in && (o !== s)).map(o => o.bet + o.chips));
   // (More than anybody else can meet is a bet with nobody.)
   const most = Math.min(all, others);
   return { owed: Math.min(owed, s.chips), short: s.chips < owed, raises: [...new Set([pub.call + step, pub.call + (step * 3)])].filter(n => n < most), all: (most > pub.call) ? most : 0 };
 }
+/** Whether somebody may call the hand: one more round of bets, and the cards go down. */
+export const mayEnd = pub => !!rulesOf(pub).callFrom && (pub.phase === "bet") && !pub.called && (pub.round >= rulesOf(pub).callFrom);
 
 /** One does something. act: { do, card, to }. False: not now, or not with so few credits. */
 export function play(pub, hid, id, act, rng = Math.random) {
-  const s = pub.seats[pub.turn];
-  if ( !s || (s.id !== id) || !["trade", "bet"].includes(pub.phase) || (hid.hand !== pub.hand) ) return false;
-  const p = prices(pub.buyIn), hand = hid.hands[id];
+  const s = pub.seats[pub.turn], R = rulesOf(pub);
+  if ( !s || (s.id !== id) || !active(pub) || (hid.hand !== pub.hand) ) return false;
+  if ( R.play ) return R.play(pub, hid, s, act, rng);
+  const p = prices(pub.buyIn, pub.game), trade = pub.phase === "trade";
   if ( act.do === "fold" ) { s.act = "fold"; s.by = pay(pub, s, p.fold); leave(pub, hid, s); return onward(pub, hid, rng); }
-  if ( pub.phase === "trade" ) {
-    const has = Number.isInteger(act.card) && (act.card >= 0) && (act.card < hand.length), top = hid.discard.at(-1), cost = { draw: p.draw, take: p.take }[act.do] ?? 0;
+  if ( trade ) {
+    const cost = { draw: p.draw, take: p.take }[act.do] ?? 0;
     if ( s.chips < cost ) return false;
-    switch ( act.do ) {
-      case "stand": break;
-      case "draw": hand.push(dealCard(pub, hid, rng)); break;
-      case "take": if ( top === undefined ) return false; hand.push(hid.discard.pop()); break;
-      case "swap": { if ( !has ) return false; const got = dealCard(pub, hid, rng); hid.discard.push(hand.splice(act.card, 1, got)[0]); break; }
-      case "swapTop": if ( !has || (top === undefined) ) return false; hid.discard.pop(); hid.discard.push(hand.splice(act.card, 1, top)[0]); break;
-      default: return false;
-    }
+    const did = R.trade(pub, hid, s, act, rng);
+    if ( !did ) return false;
+    // (Something done besides, and it is still their turn.)
+    if ( did === "more" ) { show(pub, hid); return true; }
     pay(pub, s, cost);
   } else {
     const b = bets(pub, s);
-    if ( act.do === "call" ) act = { do: (b.owed || b.short) ? "call" : "check" }, pay(pub, s, b.owed, { bet: true });
+    if ( act.do === "end" ) { if ( !mayEnd(pub) ) return false; pub.called = s.id; pay(pub, s, b.owed, { bet: true }); }
+    else if ( act.do === "call" ) act = { do: (b.owed || b.short) ? "call" : "check" }, pay(pub, s, b.owed, { bet: true });
     else if ( act.do === "raise" ) {
       const to = Math.floor(act.to);
       if ( !(to > pub.call) || (to > s.bet + s.chips) || (to > Math.max(b.all, ...b.raises)) ) return false;
@@ -253,15 +277,17 @@ export function play(pub, hid, id, act, rng = Math.random) {
       for ( const o of pub.seats ) if ( o !== s ) o.done = false;
     } else return false;
   }
-  s.act = act.do; s.by = (pub.phase === "bet") ? s.bet : 0; s.done = true;
+  s.act = act.do; s.by = trade ? 0 : s.bet; s.done = true;
+  if ( trade ) R.after?.(pub, hid, rng);
   return onward(pub, hid, rng);
 }
 /** Out of this hand: the cards go under the discards. What was put in the pot stays there. */
-function leave(pub, hid, s) { s.in = false; hid.discard.unshift(...(hid.hands[s.id] ?? [])); delete hid.hands[s.id]; }
+export function leave(pub, hid, s) { s.in = false; hid.discard.unshift(...holding(hid, s)); s.field = []; delete hid.hands[s.id]; }
 /** The GM takes someone out of the hand: caught cheating, or gone. */
 export function throwOut(pub, hid, id, why = "thrown", rng = Math.random) {
-  const s = pub.seats.find(x => x.id === id);
-  if ( !s?.in || !["trade", "bet"].includes(pub.phase) ) return false;
+  const s = pub.seats.find(x => x.id === id), R = rulesOf(pub);
+  if ( !s?.in || !active(pub) ) return false;
+  if ( R.thrown ) return R.thrown(pub, hid, s, why, rng);
   const turn = pub.seats[pub.turn] === s;
   s.act = why; s.by = 0; leave(pub, hid, s);
   if ( turn || (inHand(pub).length < 2) ) return onward(pub, hid, rng);
@@ -284,59 +310,78 @@ function onward(pub, hid, rng) {
   if ( pub.phase === "trade" ) {
     begin(pub, "bet");
     // (With one or none who has credits left, there is nothing to bet.)
-    if ( here.filter(s => s.chips).length < 2 ) return roll(pub, hid, rng);
+    if ( here.filter(s => s.chips).length < 2 ) return nextRound(pub, hid, rng);
     if ( !pub.seats[pub.turn].chips ) { let i = pub.turn; do i = after(pub, i); while ( !pub.seats[i].chips ); pub.turn = i; }
     show(pub, hid); return true;
   }
-  return roll(pub, hid, rng);
+  return nextRound(pub, hid, rng);
 }
-/** The dice end a round: two alike, and every hand is dealt again at its size. */
-function roll(pub, hid, rng) {
-  const d = [1, 2].map(() => 1 + Math.floor(rng() * 6)), again = d[0] === d[1];
-  pub.dice = { round: pub.round, d, again };
-  if ( again ) {
-    const size = Object.fromEntries(Object.entries(hid.hands).map(([k, h]) => [k, h.length]));
-    hid.deck = shuffled([...hid.deck, ...hid.discard, ...Object.values(hid.hands).flat()], rng); hid.discard = []; hid.peeks = hid.peeks.map(x => ({ ...x, card: null }));
-    for ( const k of Object.keys(size) ) hid.hands[k] = Array.from({ length: size[k] }, () => dealCard(pub, hid, rng));
-    hid.discard.push(dealCard(pub, hid, rng));
-  }
-  if ( pub.round >= ROUNDS ) return end(pub, hid, rng);
+function nextRound(pub, hid, rng) {
+  const R = rulesOf(pub);
+  R.round(pub, hid, rng);
+  if ( R.over(pub) ) return end(pub, hid, rng);
   pub.round++; begin(pub, "trade"); show(pub, hid);
   return true;
+}
+/** Two dice: alike, and every hand is dealt again at its size. (What lies in somebody's field stays.) */
+export function rollShift(pub, hid, rng) {
+  const d = twoDice(rng), again = d[0] === d[1];
+  pub.dice = { round: pub.round, d, again };
+  if ( !again ) return;
+  const size = Object.fromEntries(Object.entries(hid.hands).map(([k, h]) => [k, h.length]));
+  hid.deck = shuffled([...hid.deck, ...hid.discard, ...Object.values(hid.hands).flat()], rng); hid.discard = []; hid.peeks = hid.peeks.map(x => ({ ...x, card: null }));
+  for ( const k of Object.keys(size) ) hid.hands[k] = Array.from({ length: size[k] }, () => dealCard(pub, hid, rng));
+  if ( rulesOf(pub).open ) hid.discard.push(dealCard(pub, hid, rng));
 }
 
 /** Somebody wins: the last one left, or the best hand of those who show theirs. */
 function end(pub, hid, rng) {
-  const here = inHand(pub), won = {}, give = (list, amount) => { const each = Math.floor(amount / list.length); let odd = amount - (each * list.length); for ( const s of list ) won[s.id] = (won[s.id] ?? 0) + each + ((odd-- > 0) ? 1 : 0); };
+  const R = rulesOf(pub), here = inHand(pub), won = {}, give = (list, amount) => { const each = Math.floor(amount / list.length); let odd = amount - (each * list.length); for ( const s of list ) won[s.id] = (won[s.id] ?? 0) + each + ((odd-- > 0) ? 1 : 0); };
   show(pub, hid);
   if ( here.length === 1 ) { give(here, pub.pot); pub.result = { shown: [], won, sabacc: 0, best: [here[0].id] }; }
   else {
-    const rows = here.map(s => ({ s, w: worth(hid.hands[s.id]), luck: rng() })), order = (a, b) => beats(b.w, a.w) || (b.luck - a.luck);
-    rows.sort(order);
-    // Nothing between the two best: each draws a card.
-    const blind = (rows.length > 1) && !beats(rows[0].w, rows[1].w), best = rows[0];
-    // Who bet less than others wins from each no more than they bet themselves. What is no bet goes to the best hand.
-    const bettors = pub.seats.filter(s => s.staked), steps = [...new Set(here.map(s => s.staked))].filter(Boolean).sort((a, b) => a - b);
-    let below = 0, left = pub.pot;
-    for ( const step of steps ) {
-      const layer = bettors.reduce((sum, s) => sum + Math.max(0, Math.min(s.staked, step) - below), 0), who = rows.find(r => r.s.staked >= step);
-      give([who.s], layer); left -= layer; below = step;
+    let rows = here.map(s => { const cards = holding(hid, s); return { s, cards, w: R.worth(cards, pub), luck: rng() }; });
+    rows.sort((a, b) => beats(b.w, a.w) || (b.luck - a.luck));
+    // Nothing between the best: each draws a card.
+    const tied = rows.filter(r => !beats(r.w, rows[0].w));
+    let blind = tied.length > 1;
+    if ( blind && R.demise && !rows[0].w.bust ) {
+      for ( const r of tied ) { r.extra = dealCard(pub, hid, rng); r.now = R.worth([...r.cards, r.extra], pub); }
+      const live = tied.filter(r => !r.now.bust).sort((a, b) => beats(b.now, a.now) || (b.luck - a.luck)), dead = tied.filter(r => r.now.bust), rest = rows.slice(tied.length);
+      rows = live.length ? [...live, ...dead, ...rest] : [...rest.filter(r => !r.w.bust), ...dead, ...rest.filter(r => r.w.bust)];
     }
-    give([best.s], left);
+    const best = rows[0], none = !!best.w.bust, paid = {}, pot = pub.pot;
     let sabacc = 0;
-    if ( !best.w.sum ) { sabacc = pub.sabacc; pub.sabacc = 0; won[best.s.id] += sabacc; }
-    pub.result = { shown: rows.map(r => ({ id: r.s.id, cards: hid.hands[r.s.id], sum: r.w.sum, name: r.w.name })), won, sabacc, best: [best.s.id], blind };
+    if ( none ) { pub.sabacc += pub.pot; blind = false; }
+    else {
+      // Who bet less than others wins from each no more than they bet themselves. What is no bet goes to the best hand.
+      const bettors = pub.seats.filter(s => s.staked), steps = [...new Set(here.map(s => s.staked))].filter(Boolean).sort((a, b) => a - b);
+      let below = 0, left = pub.pot;
+      for ( const step of steps ) {
+        const share = s => Math.max(0, Math.min(s.staked, step) - below), layer = bettors.reduce((sum, s) => sum + share(s), 0), who = rows.find(r => !r.w.bust && (r.s.staked >= step));
+        // (Nobody who met this bet has a hand that can win it.)
+        if ( who ) give([who.s], layer); else for ( const s of bettors ) if ( share(s) ) give([s], share(s));
+        left -= layer; below = step;
+      }
+      give([best.s], left);
+      if ( R.takes?.(best.w) ) { sabacc = pub.sabacc; pub.sabacc = 0; won[best.s.id] += sabacc; }
+    }
+    pub.result = { shown: rows.map(r => ({ id: r.s.id, cards: r.cards, sum: r.w.sum, name: r.w.name, extra: r.extra ?? null })), won, sabacc, best: none ? [] : [best.s.id], blind, paid, none, target: pub.target };
+    for ( const s of pub.seats ) s.chips += won[s.id] ?? 0;
+    // Whoever went bust pays as much as was in the pot, or all they have.
+    if ( !none ) for ( const r of rows ) if ( r.w.bust ) { const n = Math.min(r.s.chips, pot); r.s.chips -= n; pub.sabacc += n; paid[r.s.id] = n; }
+    return finish(pub);
   }
   for ( const s of pub.seats ) s.chips += won[s.id] ?? 0;
-  pub.pot = 0; pub.phase = "show"; pub.turn = -1; pub.call = 0;
-  return true;
+  return finish(pub);
 }
+export function finish(pub) { pub.pot = 0; pub.phase = "show"; pub.turn = -1; pub.call = 0; return true; }
 
 /** The hand is called off: everybody has back what they put in. */
 export function callOff(pub, hid) {
-  if ( !["trade", "bet"].includes(pub.phase) ) return false;
-  for ( const s of pub.seats ) { s.chips += s.put; s.put = 0; s.in = false; s.act = ""; s.cards = 0; }
-  Object.assign(pub, { pot: 0, phase: "seats", turn: -1, call: 0, top: null, dice: null, result: null }); hid.hands = {};
+  if ( !going(pub) ) return false;
+  for ( const s of pub.seats ) { s.chips += s.put; s.put = 0; s.in = false; s.act = ""; s.cards = 0; s.field = []; }
+  Object.assign(pub, { pot: 0, phase: "seats", turn: -1, call: 0, top: null, dice: null, result: null, target: null, called: "" }); hid.hands = {};
   return true;
 }
 /** The table closes: what is in the sabacc pot is shared by those who sit. */
@@ -347,11 +392,29 @@ export function closing(pub, hid) {
   pub.sabacc = 0;
 }
 
+TABLES.spike = {
+  seats: [2, 8], bets: true, dealt: 2, open: true, hands: HANDS, deck: newDeck, worth: hand => worth(hand), rounds: ROUNDS,
+  prices: one => ({ ante: one * 2, sabacc: one, draw: one, take: one * 2, fold: one }),
+  takes: w => !w.sum, round: rollShift, over: pub => pub.round >= ROUNDS,
+  trade(pub, hid, s, act, rng) {
+    const hand = hid.hands[s.id], has = Number.isInteger(act.card) && (act.card >= 0) && (act.card < hand.length), top = hid.discard.at(-1);
+    switch ( act.do ) {
+      case "stand": break;
+      case "draw": hand.push(dealCard(pub, hid, rng)); break;
+      case "take": if ( top === undefined ) return false; hand.push(hid.discard.pop()); break;
+      case "swap": { if ( !has ) return false; const got = dealCard(pub, hid, rng); hid.discard.push(hand.splice(act.card, 1, got)[0]); break; }
+      case "swapTop": if ( !has || (top === undefined) ) return false; hid.discard.pop(); hid.discard.push(hand.splice(act.card, 1, top)[0]); break;
+      default: return false;
+    }
+    return true;
+  }
+};
+
 /* -------------------------------------------- */
 /*  A look at somebody's cards                  */
 /* -------------------------------------------- */
 
-export const mayPeek = (pub, hid, id) => pub.cheat && ["trade", "bet"].includes(pub.phase) && !!pub.seats.find(s => s.id === id)?.in && !hid.peeks.some(p => p.by === id);
+export const mayPeek = (pub, hid, id) => pub.cheat && active(pub) && !!pub.seats.find(s => s.id === id)?.in && !hid.peeks.some(p => p.by === id);
 /** by looks at one card of of's. noticed: whoever saw it. */
 export function peek(pub, hid, by, of, noticed, rng = Math.random) {
   if ( !mayPeek(pub, hid, by) || (by === of) || !hid.hands[of]?.length ) return false;
@@ -369,15 +432,21 @@ export const known = (hid, by, of) => hid.peeks.filter(p => (p.by === by) && (p.
 
 /** How good a hand feels: 1 the best there is, 0 hopeless. */
 const feel = hand => { const w = worth(hand); return (w.name === "off") ? 0.55 * Math.exp(-Math.abs(w.sum) / 3) : 0.7 + (0.3 * (1 - (w.place / HANDS.length))); };
+/** The trade that promises most. cost: what somebody minds paying for each. */
+export function bestTrade(hand, list, { top = null, pub = null, field = [], cost = {}, feels = feel, rng = Math.random } = {}) {
+  const rated = list.map(t => { const all = leadsTo(hand, top, t, [], pub, field); return { t, worth: (all.reduce((sum, h) => sum + feels(h), 0) / all.length) - (cost[t.do] ?? 0) + (rng() * 0.02) }; });
+  return rated.sort((a, b) => b.worth - a.worth)[0].t;
+}
+/** What they know of the others: how many cards each holds, and which of them. */
+export const rivals = (pub, hid, id) => inHand(pub).filter(o => o.id !== id).map(o => ({ size: (hid.hands[o.id]?.length ?? 0) + o.field.length, known: [...known(hid, id, o.id), ...o.field] }));
 /** What somebody who plays by themselves does now. */
 export function choose(pub, hid, id, rng = Math.random) {
-  const s = pub.seats.find(x => x.id === id), hand = hid.hands[id], p = prices(pub.buyIn), top = hid.discard.at(-1) ?? null;
-  if ( pub.phase === "trade" ) {
-    const cost = { draw: 0.02, take: 0.03 }, rated = trades(hand, top).filter(t => s.chips >= ({ draw: p.draw, take: p.take }[t.do] ?? 0)).map(t => { const all = leadsTo(hand, top, t); return { t, worth: (all.reduce((sum, h) => sum + feel(h), 0) / all.length) - (cost[t.do] ?? 0) + (rng() * 0.02) }; });
-    return rated.sort((a, b) => b.worth - a.worth)[0].t;
-  }
-  const others = inHand(pub).filter(o => o !== s).map(o => ({ size: hid.hands[o.id].length, known: known(hid, id, o.id) })), chance = handOdds(hand, others, { seen: (top === null) ? [] : [top], tries: 1 + pub.round, runs: 200, rng });
+  const s = pub.seats.find(x => x.id === id), hand = hid.hands[id], R = rulesOf(pub), p = prices(pub.buyIn, pub.game), top = pub.top;
+  if ( R.choose && ((pub.phase !== "bet") || !R.bets) ) return R.choose(pub, hid, s, rng);
+  if ( pub.phase === "trade" ) return bestTrade(hand, trades(hand, top).filter(t => s.chips >= ({ draw: p.draw, take: p.take }[t.do] ?? 0)), { top, cost: { draw: 0.02, take: 0.03 }, rng });
+  const others = rivals(pub, hid, id), chance = handOdds(holding(hid, s), others, { seen: (top === null) ? [] : [top], tries: Math.min(4, 1 + pub.round), runs: 200, rng, pub });
   const b = bets(pub, s), price = b.owed / Math.max(1, pub.pot + b.owed), mood = rng(), fair = 1 / (others.length + 1);
+  if ( mayEnd(pub) && ((chance > fair * 1.3) ? (rng() < 0.7) : (rng() < 0.12 * (pub.round - R.callFrom))) && (chance + 0.05 > price) ) return { do: "end" };
   // A fair share or more is worth a raise; now and then a bad hand is played as a good one.
   if ( b.raises.length && (s.bet < p.ante * 4) && ((chance > fair * 1.5) ? (mood < 0.6) : (mood < 0.07)) ) return { do: "raise", to: ((chance > 0.8) && (mood < 0.25)) ? b.raises.at(-1) : b.raises[0] };
   return (!b.owed || (chance + 0.05 > price)) ? { do: "call" } : { do: "fold" };

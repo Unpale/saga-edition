@@ -279,7 +279,8 @@ These are requirements, checked the same way as the rest.
 ## At a gaming table
 
 The parts of `.saga-gamble`. **Playing card**: a cut-corner card in the light text colour, green for plus and red for minus with the sign always written; face down it is panel coloured. A picked card
-stands up with an amber outline. **Payout stairs**: six steps, higher for a better result, with portraits standing on the one they reached. **Chance**: small marks that are lit, always
+stands up with an amber outline. A card with only a number (Kessel Sabacc, pazaak) has a
+coloured band on top that says its deck or its sign. Chips are small round dots, one at risk only a ring; sets won are small diamonds. **Payout stairs**: six steps, higher for a better result, with portraits standing on the one they reached. **Chance**: small marks that are lit, always
 with the words beside them. **Portrait card** (`.who`): who takes part, amber when in. The best hand or the winner is the one large amber box.
 
 ## Choosing a thing

@@ -13,6 +13,7 @@ import { addTool } from "./toolbar.mjs";
 import { changeCredits } from "./ledger.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import * as G from "./gambling.mjs";
+import * as O from "./gambling-games.mjs";
 
 const ID = "saga-edition", TAGS = ["gambling"];
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -57,23 +58,25 @@ const purse = seat => actorOf(seat)?.system.credits ?? 0;
 /* -------------------------------------------- */
 
 const settle = (seat, by, why) => (!seat.npc && by) ? changeCredits(actorOf(seat), by, why) : null;
-const gameName = pub => T(`game.${pub.kind === "table" ? "table" : pub.game}`);
+const gameName = pub => T(`${(pub.kind === "table") ? "table" : "game"}.${pub.game}`);
 
 /** What a player may ask for, or the GM do for them. The seat is theirs. */
 const DEEDS = {
   /* The sabacc table */
   sit: (pub, hid, seat) => {
-    if ( (pub.kind !== "table") || !["seats", "show"].includes(pub.phase) ) return false;
+    if ( (pub.kind !== "table") || G.going(pub) ) return false;
     if ( !seat.npc && (purse(seat) < pub.buyIn) ) return "poor";
     seat.sat = true; seat.chips += pub.buyIn; seat.bought = (seat.bought ?? 0) + pub.buyIn;
     return settle(seat, -pub.buyIn, T("why.in", { game: gameName(pub) }));
   },
   leave: (pub, hid, seat) => {
     if ( pub.kind !== "table" ) return DEEDS.out(pub, hid, seat);
-    if ( seat.in && ["trade", "bet"].includes(pub.phase) ) return false;
+    if ( seat.put && G.going(pub) ) return false;
     const back = seat.chips; seat.took = (seat.took ?? 0) + back; Object.assign(seat, { sat: false, chips: 0, act: "" });
     return settle(seat, back, T("why.out", { game: gameName(pub) }));
   },
+  /* The next round of a match under way */
+  next: (pub, hid, seat) => (pub.kind === "table") && (pub.phase === "reveal") && seat.in && next(pub, hid),
   play: (pub, hid, seat, { act }) => (pub.kind === "table") && G.play(pub, hid, seat.id, act),
   peek: async (pub, hid, seat, { of }) => {
     const n = numbers(seat);
@@ -93,9 +96,10 @@ const DEEDS = {
   back: (pub, hid, seat) => { if ( seat.state !== "in" ) return false; seat.state = ""; },
   out: async (pub, hid, seat) => { if ( ["done", "rolled"].includes(seat.state) ) return false; seat.state = (seat.state === "out") ? "" : "out"; await reckon(pub, hid); }
 };
+const next = (pub, hid) => { hid.log = []; return G.deal(pub, hid); };
 /** The GM's own. */
 const GM = {
-  deal: (pub, hid) => { hid.log = []; return G.deal(pub, hid); },
+  deal: next,
   auto: (pub, hid, seat) => { seat.auto = !seat.auto; },
   sly: (pub, hid, seat) => { seat.sly = !seat.sly; },
   thrown: async (pub, hid, seat) => {
@@ -144,17 +148,17 @@ async function count(message) {
 }
 
 async function open(set) {
-  const seats = [...set.who].map(uuid => { const a = fromUuidSync(uuid); return { id: uuid, uuid, name: a.name, img: a.img, npc: false }; }), npcs = ((set.game === "table") || (set.vs === "each")) ? set.npcs : [];
+  const seats = [...set.who].map(uuid => { const a = fromUuidSync(uuid); return { id: uuid, uuid, name: a.name, img: a.img, npc: false }; }), npcs = (set.table || (set.vs === "each")) ? set.npcs : [];
   const all = [...seats, ...npcs.map(n => copy(n))], id = foundry.utils.randomID(8);
-  if ( set.game === "table" ) {
-    const pub = G.newTable({ id, buyIn: set.buyIn, cheat: set.cheat, seats: all });
+  if ( set.table ) {
+    const pub = G.newTable({ id, game: set.table, buyIn: set.buyIn, cheat: set.cheat, side: set.side, seats: all });
     for ( const s of pub.seats ) if ( s.npc ) DEEDS.sit(pub, null, s);
     return put(pub, G.newHidden(id));
   }
   return put({ id, kind: "quick", game: set.game, vs: set.vs, security: set.security, limit: set.limit, n: 1, open: false, seats: all.map(s => ({ ...s, state: "", stake: 0, total: null, net: 0, paid: 0, part: 0, sum: 0 })) }, { ...G.newHidden(id), rolls: {} });
 }
 async function close() {
-  const pub = playing(), hid = hidden(pub), going = (pub.kind === "table") && ["trade", "bet"].includes(pub.phase);
+  const pub = playing(), hid = hidden(pub), going = (pub.kind === "table") && G.going(pub);
   if ( going && !(await foundry.applications.api.DialogV2.confirm({ window: { title: gameName(pub) }, content: `<p>${esc(T("closeAsk"))}</p>`, rejectClose: false })) ) return;
   if ( pub.kind === "table" ) { G.closing(pub, hid); for ( const s of pub.seats ) if ( s.sat ) await DEEDS.leave(pub, hid, s); }
   const lines = pub.seats.filter(s => !s.npc).map(s => [s, (pub.kind === "table") ? (s.took ?? 0) - (s.bought ?? 0) : s.sum]).filter(([s, n]) => n || s.bought || s.stake);
@@ -171,7 +175,7 @@ function drive() {
   clock = setTimeout(async () => {
     const at = pub.v, still = p => (p.v === at) && (p.seats[p.turn]?.id === s.id) && p.seats[p.turn].auto;
     // One who peeks does so in some hands, before betting.
-    if ( s.sly && (pub.phase === "bet") && (Math.random() < 0.25) && G.mayPeek(pub, hidden(pub), s.id) && s.n.liar ) {
+    if ( s.sly && (!G.rulesOf(pub).bets || (pub.phase === "bet")) && (Math.random() < 0.25) && G.mayPeek(pub, hidden(pub), s.id) && s.n.liar ) {
       const marks = pub.seats.filter(o => o.in && (o.id !== s.id));
       return change((p, h) => still(p) ? DEEDS.peek(p, h, p.seats[p.turn], { of: marks[Math.floor(Math.random() * marks.length)].id }) : false);
     }
@@ -185,6 +189,7 @@ function look(pub, hid, seats, gm = false) {
   if ( pub.kind === "table" ) {
     if ( hid.hand !== pub.hand ) out.gone = true;
     for ( const id of ids ) { out.cards[id] = hid.hands[id] ?? []; out.known[id] = Object.fromEntries(pub.seats.filter(o => o.in).map(o => [o.id, G.known(hid, id, o.id)]).filter(([, l]) => l.length)); if ( hid.peeks.some(p => p.by === id) ) out.peeked.push(id); }
+    if ( hid.drawn && ids.includes(hid.drawn.id) ) out.drawn = hid.drawn;
     out.notices = (hid.notices ?? []).filter(n => ids.includes(n.to));
   } else if ( pub.open ) for ( const [by, r] of Object.entries(hid.rolls ?? {}) ) if ( r.cheat ) {
     const seen = Object.entries(r.spot ?? {}).filter(([, total]) => total >= r.total).map(([id, total]) => ({ id, total }));
@@ -200,8 +205,10 @@ function look(pub, hid, seats, gm = false) {
 
 const face = (s, size = 44) => `<img class="face" src="${esc(s.img || "icons/svg/mystery-man.svg")}" alt="" width="${size}" height="${size}">`;
 const EDGE = "M8 1h54l7 9v84l-7 9H8l-7-9V10z";
+const SHAPE = ["M35 34a18 18 0 1 0 .1 0z", "M19 36h32v32H19z", "M35 32l20 36H15z", "M35 30l17 22-17 22-17-22z", "M35 28l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"];
 function pips(v, suit) {
   const n = Math.abs(v), col = (v > 0) ? "#1f7a63" : "#b23a2a", two = n > 5, rows = Math.ceil(n / (two ? 2 : 1));
+  if ( (n > 10) || (suit > 2) ) return `<path d="${SHAPE[suit]}" fill="${col}"/>`;
   if ( !n ) return '<circle cx="35" cy="52" r="15" fill="none" stroke="#4b5568" stroke-width="3"/><circle cx="35" cy="52" r="6" fill="#4b5568"/>';
   return Array.from({ length: n }, (_, i) => {
     const x = (!two || ((n % 2) && (i === n - 1))) ? 35 : 25 + ((i % 2) * 20), y = 52 + (((two ? Math.floor(i / 2) : i) - ((rows - 1) / 2)) * 11);
@@ -209,10 +216,20 @@ function pips(v, suit) {
   }).join("");
 }
 const said = v => v ? `${(v > 0) ? "+" : "−"}${Math.abs(v)}` : "0";
-function cardOf(c, w = 70) {
+function cardOf(c, w = 70, suit = G.suitOf(c)) {
   const v = G.valueOf(c), col = (v > 0) ? "#1f7a63" : (v < 0) ? "#b23a2a" : "#4b5568", t = said(v);
-  return `<svg class="card" width="${w}" height="${Math.round(w * 104 / 70)}" viewBox="0 0 70 104" role="img" aria-label="${esc(v ? t : T("sylop"))}"><path d="${EDGE}" fill="#e9e4d4" stroke="#0b0f16"/><path d="M11 5h48l6 7v80l-6 7H11l-6-7V12z" fill="none" stroke="${col}" opacity=".5"/>${pips(v, G.suitOf(c))}<text x="10" y="21" font-size="14" fill="${col}">${t}</text><text x="60" y="94" text-anchor="end" font-size="14" fill="${col}">${t}</text></svg>`;
+  return `<svg class="card" width="${w}" height="${Math.round(w * 104 / 70)}" viewBox="0 0 70 104" role="img" aria-label="${esc(v ? t : T("sylop"))}"><path d="${EDGE}" fill="#e9e4d4" stroke="#0b0f16"/><path d="M11 5h48l6 7v80l-6 7H11l-6-7V12z" fill="none" stroke="${col}" opacity=".5"/>${pips(v, suit)}<text x="10" y="21" font-size="14" fill="${col}">${t}</text><text x="60" y="94" text-anchor="end" font-size="14" fill="${col}">${t}</text></svg>`;
 }
+/** A card with one thing on it: the number, and what is written small under it. */
+const plain = (w, col, big, small, label, two = "") => `<svg class="card" width="${w}" height="${Math.round(w * 104 / 70)}" viewBox="0 0 70 104" role="img" aria-label="${esc(label)}"><path d="${EDGE}" fill="#e9e4d4" stroke="#0b0f16"/><path d="M8 1h54l7 9v13H1V10z" fill="${col}"/>${two ? `<path d="M35 1h27l7 9v13H35z" fill="${two}"/>` : ""}<path d="M1 23h68" stroke="#0b0f16"/><text x="35" y="${small ? 64 : 69}" text-anchor="middle" font-size="${(big.length > 2) ? 24 : 32}" fill="#18202c">${esc(big)}</text>${small ? `<text x="35" y="86" text-anchor="middle" font-size="10" fill="#3a4456">${esc(small)}</text>` : ""}</svg>`;
+/** Kessel Sabacc: one of the sand or the blood deck. */
+function kesselCard(c, w = 70) { const k = O.kindOf(c), at = O.colourOf(c), name = k ? (k === 7) ? T("impostor") : "" : T("sylopCard"); return plain(w, at ? "#a3301f" : "#c08a2b", (k === 7) ? "?" : k ? String(k) : "◎", name, `${T(at ? "blood" : "sand")} ${name || k}`); }
+/** Pazaak: a card of the main deck, or one from a hand. */
+const mainCard = (c, w = 52) => plain(w, c.side ? ((c.v > 0) ? "#1f7a63" : "#b23a2a") : "#4b5568", c.side ? said(c.v) : String(c.v), "", c.side ? said(c.v) : String(c.v));
+function sideCard(c, w = 70) { const x = O.sideOf(c), both = x.signs.length > 1, t = both ? `±${x.v}` : said(x.v * x.signs[0]); return plain(w, (x.signs[0] > 0) ? "#1f7a63" : "#b23a2a", t, "", t, both ? "#b23a2a" : ""); }
+const cardIn = (pub, c, w) => (pub.game === "kessel") ? kesselCard(c, w) : (pub.game === "duel") ? sideCard(c, w) : ((pub.game === "classic") && (G.valueOf(c) < 0)) ? cardOf(c, w, 4) : cardOf(c, w);
+const suitShape = (suit, w = 34) => `<svg width="${w}" height="${w}" viewBox="13 28 44 46" role="img" aria-label="${esc(T(`suit.${suit}`))}"><path d="${SHAPE[suit]}" fill="#6ad3e6"/></svg>`;
+const handName = (pub, k) => T((pub.game === "spike") ? `hand.${k}` : `hands.${pub.game}.${k}`), madeOf = (pub, k) => T((pub.game === "spike") ? `made.${k}` : `madeOf.${pub.game}.${k}`);
 const cardBack = (w = 38) => `<svg class="card" width="${w}" height="${Math.round(w * 104 / 70)}" viewBox="0 0 70 104" role="img" aria-label="${esc(T("faceDown"))}"><path d="${EDGE}" fill="#222c3b" stroke="#647590"/><path d="M35 22l16 30-16 30-16-30zM35 36l8 16-8 16-8-16z" fill="none" stroke="#9eabbf" stroke-width="1.5"/><path d="M11 5h48l6 7v80l-6 7H11l-6-7V12z" fill="none" stroke="#36435a"/></svg>`;
 const DOTS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const die = n => `<svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="${n ?? ""}"><path d="M5 1h24l4 4v24l-4 4H5l-4-4V5z" fill="${n ? "#e9e4d4" : "#222c3b"}" stroke="#647590"/>${(DOTS[n] ?? []).map(i => `<circle cx="${9 + ((i % 3) * 8)}" cy="${9 + (Math.floor(i / 3) * 8)}" r="2.6" fill="#18202c"/>`).join("")}</svg>`;
@@ -231,7 +248,7 @@ const oneIn = g => !g.n ? T("chance.none") : (g.n === g.of) ? T("chance.sure") :
 const everyone = () => game.actors.filter(a => (a.type === "character") && a.hasPlayerOwner);
 class GambleWindow extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-gamble", classes: ["saga", "saga-attack", "saga-gamble"], tag: "div", window: { icon: "fa-solid fa-diamond", resizable: true, title: "SAGA.Gamble.title" }, position: { width: 940, height: "auto" } };
-  set = { game: "pazaak", vs: "house", security: G.SECURITY.common, who: null, npcs: [], limit: 500, buyIn: 200, cheat: true };
+  set = { game: "pazaak", table: null, side: "sorts", vs: "house", security: G.SECURITY.common, who: null, npcs: [], limit: 500, buyIn: 200, cheat: true };
   /** What this user picked and has not said yet; the seat they look through. */
   say = {}; seat = null; #at = ""; #odds = {}; sees = null;
   get title() { const pub = playing(); return pub ? gameName(pub) : T("title"); }
@@ -252,7 +269,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     await this.#look(pub);
     const seated = (pub.kind === "table") ? s => holds(s) && !(s.npc && s.auto) : mine, own = pub.seats.filter(seated), up = pub.seats[pub.turn];
     // Another turn, another choice.
-    const at = `${pub.id}|${pub.hand ?? pub.n}|${pub.phase ?? ""}|${pub.turn ?? ""}`;
+    const at = `${pub.id}|${pub.hand ?? pub.n}|${pub.round ?? ""}|${pub.phase ?? ""}|${pub.turn ?? ""}|${pub.seats[pub.turn]?.board?.length ?? ""}`;
     if ( at !== this.#at ) { this.#at = at; this.say = { stake: this.say.stake, how: this.say.how }; if ( own.includes(up) ) this.seat = up.id; }
     const me = own.find(s => s.id === this.seat) ?? (game.user.isGM ? (own.includes(up) ? up : null) : own[0]) ?? null;
     if ( pub.kind === "table" ) return this.#table(pub, me);
@@ -262,16 +279,16 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
 
   /* ---- What the GM sets up ---- */
   #setup() {
-    const s = this.set, table = s.game === "table", luck = G.GAMES[s.game]?.luck, npcs = table || (s.vs === "each");
+    const s = this.set, table = !!s.table, R = G.TABLES[s.table], luck = !table && G.GAMES[s.game]?.luck, npcs = table || (s.vs === "each");
     s.who ??= new Set(everyone().filter(a => game.users.some(u => u.active && !u.isGM && a.testUserPermission(u, "OWNER"))).map(a => a.uuid));
     const seat = (on, attrs, a, sub) => `<button type="button" class="who${on ? " on" : ""}" aria-pressed="${on}" ${attrs}>${face(a, 44)}<b>${esc(a.name)}</b><small>${sub}</small></button>`;
     const amounts = (key, list) => `<div class="chips">${list.map(n => chip(s[key] === n, `data-put="${key}" data-to="${n}"`, cr(n))).join("")}<input type="number" min="1" name="${key}" value="${s[key]}" aria-label="${esc(T("amount"))}"></div>`;
-    const enough = s.who.size + (npcs ? s.npcs.length : 0) >= ((table || (s.vs === "each")) ? 2 : 1);
-    return `<div class="gamble"><h4>${esc(T("theGame"))}</h4><div class="pair"><div><small>${esc(T("oneRoll"))}</small><div class="chips">${Object.keys(G.GAMES).map(k => chip(s.game === k, `data-put="game" data-to="${k}"`, esc(T(`game.${k}`)))).join("")}</div></div><div><small>${esc(T("byCards"))}</small><div class="chips">${chip(table, 'data-put="game" data-to="table"', esc(T("game.table")))}</div></div></div>
+    const many = s.who.size + (npcs ? s.npcs.length : 0), enough = (many >= ((table || (s.vs === "each")) ? 2 : 1)) && (!table || (many <= R.seats[1]));
+    return `<div class="gamble"><h4>${esc(T("theGame"))}</h4><div class="pair"><div><small>${esc(T("oneRoll"))}</small><div class="chips">${Object.keys(G.GAMES).map(k => chip(!table && (s.game === k), `data-put="game" data-to="${k}"`, esc(T(`game.${k}`)))).join("")}</div></div><div><small>${esc(T("byCards"))}</small><div class="chips">${Object.keys(G.TABLES).map(k => chip(s.table === k, `data-put="table" data-to="${k}"`, esc(T(`table.${k}`)))).join("")}</div></div></div>${table ? `<p class="none">${esc(T(`about.${s.table}`))}</p>` : ""}
       ${table ? "" : `<h4>${esc(T("against"))}</h4><div class="pair"><div class="chips">${["house", "each"].map(k => chip(s.vs === k, `data-put="vs" data-to="${k}"`, esc(T(`vs.${k}`)))).join("")}</div>${((s.vs === "house") && !luck) ? `<div class="chips"><small>${esc(T("security"))}</small>${Object.entries(G.SECURITY).map(([k, n]) => chip(s.security === n, `data-put="security" data-to="${n}"`, esc(T(`guard.${k}`)), n)).join("")}</div>` : ""}</div>`}
       <h4>${esc(T("atTable"))}</h4><div class="chips seats">${everyone().map(a => seat(s.who.has(a.uuid), `data-who="${a.uuid}"`, a, cr(a.system.credits ?? 0))).join("")}${npcs ? `${s.npcs.map((n, i) => `<div class="who on">${face(n, 44)}<b>${esc(n.name)}</b><span class="chips">${n.n.liar && !luck && (!table || s.cheat) ? chip(n.sly, `data-sly="${i}"`, esc(T("cheats"))) : ""}</span><button type="button" class="fold" data-drop="${i}" aria-label="${esc(T("sendAway", { name: n.name }))}">×</button></div>`).join("")}<button type="button" class="who add" data-npc><b>+</b><small>${esc(T("seatNpc"))}</small></button>` : ""}</div>
-      ${table ? `<div class="pair"><div><h4>${esc(T("buyIn"))}</h4>${amounts("buyIn", [50, 200, 500, 1000])}</div><div><h4>${esc(T("cheating"))}</h4><div class="chips">${[true, false].map(k => chip(s.cheat === k, `data-put="cheat" data-to="${k}"`, esc(T(k ? "cheatYes" : "cheatNo")))).join("")}</div></div></div>` : `<h4>${esc(T("limit"))}</h4>${amounts("limit", [100, 500, 1000, 5000])}`}
-      <footer>${main(`data-open${enough ? "" : " disabled"}`, esc(T(table ? "openTable" : "openGame")))}</footer></div>`;
+      ${table ? `<div class="pair"><div><h4>${esc(T("buyIn"))}</h4>${amounts("buyIn", [50, 200, 500, 1000])}</div><div><h4>${esc(T("cheating"))}</h4><div class="chips">${[true, false].map(k => chip(s.cheat === k, `data-put="cheat" data-to="${k}"`, esc(T(k ? "cheatYes" : "cheatNo")))).join("")}</div></div>${(s.table === "duel") ? `<div><h4>${esc(T("sideCards"))}</h4><div class="chips">${["sorts", "starter"].map(k => chip(s.side === k, `data-put="side" data-to="${k}"`, esc(T(`side.${k}`)))).join("")}</div></div>` : ""}</div>` : `<h4>${esc(T("limit"))}</h4>${amounts("limit", [100, 500, 1000, 5000])}`}
+      <footer>${(table && (many > R.seats[1])) ? `<small class="refused">${esc(T("onlySo", { n: R.seats[1] }))}</small>` : ""}${main(`data-open${enough ? "" : " disabled"}`, esc(T(table ? "openTable" : "openGame")))}</footer></div>`;
   }
 
   /* ---- One roll each ---- */
@@ -306,66 +323,127 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
 
   /* ---- The sabacc table ---- */
   #table(pub, me) {
-    const gm = game.user.isGM, sees = this.sees, up = pub.seats[pub.turn], show = pub.phase === "show", going = ["trade", "bet"].includes(pub.phase), p = G.prices(pub.buyIn), gone = gm && going && sees?.gone;
-    const act = s => !s.sat ? T("empty") : (s === up) ? T(s.npc && s.auto ? "thinks" : "turn") : s.act ? T(`act.${s.act}`, { n: cr(s.by) }) : !going ? T("ready") : !s.in ? T("notIn") : T("waits");
-    const hand = (s, w) => { const cards = sees?.cards?.[s.id], own = gm && s.npc && cards?.length, seen = me ? (sees?.known?.[me.id]?.[s.id] ?? []) : []; return own ? cards.map(c => cardOf(c, w + 6)).join("") : `${seen.map(c => cardOf(c, w + 6)).join("")}${Array(Math.max(0, s.cards - seen.length)).fill(cardBack(w)).join("")}`; };
-    const others = pub.seats.filter(s => s !== me), felt = `<div class="felt"><div class="pot"><small>${esc(T("pot"))}</small><b>${cr(pub.pot)}</b></div>
-      <div class="piles"><div>${cardBack(58)}<small>${esc(T("deck"))}</small></div><div>${(pub.top === null) ? '<span class="gap"></span>' : cardOf(pub.top, 58)}<small>${esc(T("discard"))}</small></div></div>
-      <div class="dice"><div>${die(pub.dice?.d[0])}${die(pub.dice?.d[1])}</div><small>${esc(pub.dice ? T(pub.dice.again ? "diceAgain" : "diceStay") : T("dice"))}</small></div><div class="pot"><small>${esc(T("sabaccPot"))}</small><b>${cr(pub.sabacc)}</b></div></div>`;
-    const rounds = going ? `<div class="rounds">${Array.from({ length: G.ROUNDS }, (_, i) => `<i class="${(i < pub.round) ? "on" : ""}"></i>`).join("")}<span>${esc(T("roundOf", { n: pub.round, of: G.ROUNDS }))}</span><small>${esc(T(`phase.${pub.phase}`))}</small></div>` : "";
-    return `<div class="gamble">${rounds}${show ? this.#showdown(pub) : `<div class="opps">${others.map(s => `<${(holds(s) && !(s.npc && s.auto)) ? `button type="button" data-seat="${s.id}"` : "div"} class="opp${(s === up) ? " now" : ""}${(going && !s.in) ? " out" : ""}"><span class="fan">${hand(s, 38)}</span><span class="nm">${face(s, 42)}<span><b>${esc(s.name)}</b><small>${s.sat ? cr(s.chips) : ""}</small></span></span><em>${esc(act(s))}</em></${(holds(s) && !(s.npc && s.auto)) ? "button" : "div"}>`).join("")}</div>${felt}`}
+    const gm = game.user.isGM, sees = this.sees, up = pub.seats[pub.turn], show = pub.phase === "show", going = G.going(pub), reveal = pub.phase === "reveal", R = G.rulesOf(pub), duel = pub.game === "duel", kessel = pub.game === "kessel", p = G.prices(pub.buyIn, pub.game), gone = gm && G.active(pub) && sees?.gone;
+    const act = s => !s.sat ? T("empty") : (s === up) ? T(s.npc && s.auto ? "thinks" : "turn") : s.act ? T(`act.${(duel && (s.act === "end")) ? "ended" : s.act}`, { n: cr(s.by) }) : !going ? T("ready") : !s.in ? T("notIn") : T("waits");
+    const hand = (s, w) => { const cards = sees?.cards?.[s.id], own = gm && s.npc && cards?.length, seen = me ? (sees?.known?.[me.id]?.[s.id] ?? []) : []; const open = (s.field ?? []).map(c => cardIn(pub, c, w + 6)).join(""); return own ? open + cards.map(c => cardIn(pub, c, w + 6)).join("") : `${open}${seen.map(c => cardIn(pub, c, w + 6)).join("")}${Array(Math.max(0, s.cards - seen.length)).fill(cardBack(w)).join("")}`; };
+    const others = pub.seats.filter(s => s !== me), back = (c, w) => `<span class="tint ${c ? "blood" : "sand"}">${cardBack(w)}</span>`, felt = kessel ? `<div class="felt kessel"><div class="pot"><small>${esc(T("lastTakes"))}</small><b>${cr(pub.pot)}</b></div>${[0, 1].map(c => `<div class="piles"><div>${back(c, 58)}<small>${esc(T(c ? "blood" : "sand"))}</small></div><div>${(pub.tops?.[c] == null) ? '<span class="gap"></span>' : kesselCard(pub.tops[c], 58)}<small>${esc(T("discard"))}</small></div></div>`).join("")}</div>`
+      : ((pub.game === "shift") || duel) ? `<div class="felt two"><div class="pot"><small>${esc(T("pot"))}</small><b>${cr(pub.pot)}</b></div>${pub.target ? `<div class="target"><small>${esc(T("reach"))}</small><b>${said(pub.target.n)}</b></div><div class="target"><small>${esc(T("tieBy"))}</small>${suitShape(pub.target.suit, 46)}</div>` : ""}</div>`
+      : `<div class="felt"><div class="pot"><small>${esc(T("pot"))}</small><b>${cr(pub.pot)}</b></div>
+      <div class="piles"><div>${cardBack(58)}<small>${esc(T("deck"))}</small></div><div>${!R.open ? "" : `</div><div>${(pub.top === null) ? '<span class="gap"></span>' : cardOf(pub.top, 58)}<small>${esc(T("discard"))}</small>`}</div></div>
+      <div class="dice"><div>${die(pub.dice?.d[0])}${die(pub.dice?.d[1])}</div><small>${esc(pub.dice ? T(!pub.dice.again ? "diceStay" : (pub.game === "classic") ? "diceShift" : "diceAgain") : T("dice"))}</small></div><div class="pot"><small>${esc(T("sabaccPot"))}</small><b>${cr(pub.sabacc)}</b></div></div>`;
+    const rounds = (!going || duel || reveal) ? "" : `<div class="rounds">${Array.from({ length: R.rounds ?? Math.max(R.callFrom, pub.round) }, (_, i) => `<i class="${(i < pub.round) ? "on" : ""}"></i>`).join("")}<span>${esc(R.rounds ? T(kessel ? "drawOf" : "roundOf", { n: pub.round, of: R.rounds }) : T("roundNow", { n: pub.round }))}</span><small>${esc(kessel ? "" : T((pub.game === "shift") && (pub.phase === "trade") ? "phase.keep" : `phase.${pub.phase}`))}</small>${pub.called ? `<small class="called">${esc(T("calledBy", { name: pub.seats.find(s => s.id === pub.called)?.name ?? "" }))}</small>` : pub.round < (R.callFrom ?? 0) ? `<small>${esc(T("callLater", { n: R.callFrom }))}</small>` : ""}</div>`;
+    const wealth = s => !s.sat ? "" : (kessel && going) ? this.#chips(s) : (duel && going) ? "" : `<small>${cr(s.chips)}</small>`;
+    return `<div class="gamble">${rounds}${duel && (pub.phase !== "seats") ? this.#mats(pub, me, act) : (show || reveal) ? (kessel ? this.#chipsDown(pub) : this.#showdown(pub)) : `<div class="opps">${others.map(s => `<${(holds(s) && !(s.npc && s.auto)) ? `button type="button" data-seat="${s.id}"` : "div"} class="opp${(s === up) ? " now" : ""}${(going && !s.in) ? " out" : ""}"><span class="fan">${hand(s, 38)}</span><span class="nm">${face(s, 42)}<span><b>${esc(s.name)}</b>${wealth(s)}</span></span><em>${esc(act(s))}</em></${(holds(s) && !(s.npc && s.auto)) ? "button" : "div"}>`).join("")}</div>${felt}`}
       ${this.#notices(pub)}${gone ? `<p class="refused">${esc(T("cardsGone"))}</p>` : ""}
-      ${me && going ? this.#hand(pub, me, up, p) : ""}
-      ${me && !going ? `<div class="chips">${(!me.sat || (me.chips < p.ante + p.sabacc)) ? (((purse(me) >= pub.buyIn) || me.npc) ? main(`data-do="sit" data-for="${me.id}"`, esc(T(me.sat ? "buyAgain" : "sitDown", { n: cr(pub.buyIn) }))) : `<p class="refused">${esc(T("broke", { name: me.name }))}</p>`) : `<p>${esc(T("youHave", { n: cr(me.chips) }))}</p>`}${me.sat ? chip(false, `data-do="leave" data-for="${me.id}"`, esc(T("leave")), cr(me.chips)) : ""}</div>` : ""}
-      ${gm ? this.#dealer(pub, me, up, going, p) : (!going && me?.sat) ? `<p class="none">${esc(T("nextSoon"))}</p>` : ""}
-      ${(me || gm) ? `<details class="ranks"${this.ranks ? " open" : ""}><summary>${esc(T("whatBeats"))}</summary><ol>${G.HANDS.map(k => `<li><b>${esc(T(`hand.${k}`))}</b><small>${esc(T(`made.${k}`))}</small></li>`).join("")}</ol></details>` : ""}</div>`;
+      ${me && G.active(pub) ? (duel ? this.#side(pub, me, up) : kessel ? this.#pair(pub, me, up) : this.#hand(pub, me, up, p)) : ""}
+      ${(reveal && me?.in && !gm) ? `<footer>${main(`data-do="next" data-for="${me.id}"`, esc(T(duel ? "nextSet" : "nextRound")))}</footer>` : ""}
+      ${me && !going ? `<div class="chips">${(!me.sat || (me.chips < G.entry(pub))) ? (((purse(me) >= pub.buyIn) || me.npc) ? main(`data-do="sit" data-for="${me.id}"`, esc(T(me.sat ? "buyAgain" : "sitDown", { n: cr(pub.buyIn) }))) : `<p class="refused">${esc(T("broke", { name: me.name }))}</p>`) : `<p>${esc(T("youHave", { n: cr(me.chips) }))}</p>`}${me.sat ? chip(false, `data-do="leave" data-for="${me.id}"`, esc(T("leave")), cr(me.chips)) : ""}</div>` : ""}
+      ${gm ? this.#dealer(pub, me, up, going, p) : (!going && me?.sat) ? `<p class="none">${esc(T(R.bets ? "nextSoon" : "nextMatchSoon"))}</p>` : ""}
+      ${(me || gm) ? `<details class="ranks"${this.ranks ? " open" : ""}><summary>${esc(T("howPlayed"))}</summary><ul>${game.i18n.translations.SAGA.Gamble.rules[pub.game].map(x => `<li>${esc(x)}</li>`).join("")}</ul>${R.hands.length ? `<h4>${esc(T("whatBeats"))}</h4><ol>${R.hands.map(k => `<li><b>${esc(handName(pub, k))}</b><small>${esc(madeOf(pub, k))}</small></li>`).join("")}</ol>` : ""}</details>` : ""}</div>`;
   }
   /** Their own cards, what can be done with them, and how good they look to them. */
   #hand(pub, me, up, p) {
-    const cards = this.sees?.cards?.[me.id] ?? [], say = this.say, w = G.worth(cards), n = numbers(me), readAs = G.readOf(n.wits), known = this.sees?.known?.[me.id] ?? {}, seen = Object.values(known).flat();
-    if ( !me.in || !cards.length ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
-    const others = pub.seats.filter(s => s.in && (s !== me)), key = JSON.stringify([cards, pub.top, pub.round, others.map(o => o.cards), known]);
-    if ( this.#odds.key !== key ) this.#odds = { key, chance: G.handOdds(cards, others.map(o => ({ size: o.cards, known: known[o.id] ?? [] })), { seen: (pub.top === null) ? [] : [pub.top], tries: pub.round }) };
-    const turn = up === me, trade = pub.phase === "trade", c = Number.isInteger(say.card) ? say.card : null, val = i => said(G.valueOf(cards[i])), topVal = (pub.top === null) ? "" : said(G.valueOf(pub.top));
+    const cards = this.sees?.cards?.[me.id] ?? [], say = this.say, R = G.rulesOf(pub), shift = pub.game === "shift", trade = pub.phase === "trade", turn = up === me, field = me.field ?? [], picks = say.cards ?? [], held = (shift && trade && turn) ? cards.filter((x, i) => (i < me.kept) || picks.includes(i)) : [...cards, ...field], w = held.length ? R.worth(held, pub) : { sum: 0, name: "" }, n = numbers(me), readAs = G.readOf(n.wits), known = this.sees?.known?.[me.id] ?? {}, seen = Object.values(known).flat();
+    if ( !me.in || !(cards.length + field.length) ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
+    const others = pub.seats.filter(s => s.in && (s !== me)), of = o => ({ size: o.cards + (o.field?.length ?? 0), known: [...(known[o.id] ?? []), ...(o.field ?? [])] }), key = JSON.stringify([held, pub.top, pub.round, others.map(of)]);
+    if ( this.#odds.key !== key ) this.#odds = { key, chance: held.length ? G.handOdds(held, others.map(of), { seen: (pub.top === null) ? [] : [pub.top], tries: Math.min(4, pub.round), runs: shift ? 250 : 500, pub }) : 0 };
+    const c = Number.isInteger(say.card) ? say.card : null, val = i => said(G.valueOf(cards[i])), topVal = (pub.top === null) ? "" : said(G.valueOf(pub.top));
     // Only a good player sees what a card would likely do for them.
-    const does = act => { if ( readAs < 2 ) return ""; const g = G.vague(G.betterOdds(cards, pub.top, act, seen), 2); return !g.n ? T("helpsNot") : (g.n === g.of) ? T("helpsSure") : T("helps", { n: g.n, of: g.of }); };
+    const does = act => { if ( readAs < 2 ) return ""; const g = G.vague(G.betterOdds(cards, pub.top, act, [...seen, ...others.flatMap(o => o.field ?? [])], pub, field), 2); return !g.n ? T("helpsNot") : (g.n === g.of) ? T("helpsSure") : T("helps", { n: g.n, of: g.of }); };
     const opt = (o, label, cost, why = "") => chip(foundry.utils.objectsEqual(say.act ?? {}, o), `data-act='${JSON.stringify(o)}'${(cost > me.chips) ? " disabled" : ""}`, label, [cost ? cr(cost) : "", why ? esc(why) : ""].filter(Boolean).join(" · "));
     let acts = "", go = "", b = null;
-    if ( turn && trade ) {
+    if ( turn && trade && shift && (say.act?.do === "fold") ) go = T("go.fold");
+    else if ( turn && trade && shift ) { go = held.length ? T((held.length === 5) ? "go.keepAll" : (held.length === 1) ? "go.keepOne" : "go.keep", { n: held.length }) : T("pickKeep"); say.act = held.length ? { do: "keep", cards: picks } : null; }
+    else if ( turn && trade ) {
       const list = [[{ do: "draw" }, T("do.draw"), p.draw], ...((pub.top === null) ? [] : [[{ do: "take" }, T("do.take", { card: topVal }), p.take]]), ...((c === null) ? [] : [[{ do: "swap", card: c }, T("do.swap", { card: val(c) }), 0], ...((pub.top === null) ? [] : [[{ do: "swapTop", card: c }, T("do.swapTop", { card: val(c), top: topVal }), 0]])])];
-      acts = `${list.map(([o, l, cost]) => opt(o, esc(l), cost, does(o))).join("")}${opt({ do: "stand" }, esc(T("do.stand")), 0)}${opt({ do: "fold" }, esc(T("do.fold")), Math.min(p.fold, me.chips))}`;
-      go = say.act ? T(`go.${say.act.do}`, { card: (say.act.card === undefined) ? topVal : val(say.act.card), top: topVal }) : "";
+      if ( R.field && (c !== null) && !me.moved?.includes("lock") ) list.push([{ do: "lock", card: c }, T("do.lock", { card: val(c) }), 0]);
+      if ( R.field && !me.moved?.includes("free") ) field.forEach((x, i) => list.push([{ do: "free", card: i }, T("do.free", { card: said(G.valueOf(x)) }), 0]));
+      acts = `${list.map(([o, l, cost]) => opt(o, esc(l), cost, ["lock", "free"].includes(o.do) ? "" : does(o))).join("")}${opt({ do: "stand" }, esc(T("do.stand")), 0)}${opt({ do: "fold" }, esc(T("do.fold")), Math.min(p.fold, me.chips))}`;
+      go = say.act ? T(`go.${say.act.do}`, { card: (say.act.do === "free") ? said(G.valueOf(field[say.act.card])) : (say.act.card === undefined) ? topVal : val(say.act.card), top: topVal }) : "";
     } else if ( turn ) {
       b = G.bets(pub, me);
-      acts = `${opt({ do: "call" }, esc(T(b.owed ? (b.short ? "do.callShort" : "do.call") : "do.check")), b.owed)}${b.raises.map(to => opt({ do: "raise", to }, esc(T(pub.call ? "do.raise" : "do.bet", { n: cr(to) })), 0)).join("")}${b.all ? opt({ do: "raise", to: b.all }, esc(T((b.all === me.bet + me.chips) ? "do.all" : "do.most")), b.all) : ""}${opt({ do: "fold" }, esc(T("do.fold")), Math.min(p.fold, me.chips))}`;
-      go = say.act ? ((say.act.do === "raise") ? T(pub.call ? "go.raise" : "go.bet", { n: cr(say.act.to) }) : (say.act.do === "call") ? T(b.owed ? "go.call" : "go.check", { n: cr(b.owed) }) : T("go.fold")) : "";
+      acts = `${opt({ do: "call" }, esc(T(b.owed ? (b.short ? "do.callShort" : "do.call") : "do.check")), b.owed)}${b.raises.map(to => opt({ do: "raise", to }, esc(T(pub.call ? "do.raise" : "do.bet", { n: cr(to) })), 0)).join("")}${b.all ? opt({ do: "raise", to: b.all }, esc(T((b.all === me.bet + me.chips) ? "do.all" : "do.most")), b.all) : ""}${G.mayEnd(pub) ? opt({ do: "end" }, esc(T("do.end")), b.owed) : ""}${opt({ do: "fold" }, esc(T("do.fold")), Math.min(p.fold, me.chips))}`;
+      go = say.act ? ((say.act.do === "raise") ? T(pub.call ? "go.raise" : "go.bet", { n: cr(say.act.to) }) : (say.act.do === "call") ? T(b.owed ? "go.call" : "go.check", { n: cr(b.owed) }) : T((say.act.do === "end") ? "go.end" : "go.fold")) : "";
     }
-    const marks = (pub.cheat && n.liar && !this.sees.peeked.includes(me.id)) ? others.filter(o => o.cards) : [];
-    return `<div class="hand"><div class="cards">${cards.map((x, i) => (turn && trade) ? `<button type="button" class="pick${(c === i) ? " up" : ""}" aria-pressed="${c === i}" data-card="${i}">${cardOf(x, 88)}</button>` : `<span class="pick">${cardOf(x, 88)}</span>`).join("")}</div>
-      <div class="sum"><small>${esc(me.npc || game.user.isGM ? T("handOf", { name: me.name }) : T("yourHand"))}</small><b class="${w.sum ? "" : "zero"}">${said(w.sum)}</b><span>${esc(T(`hand.${w.name}`))}</span><small>${esc(T("left", { n: cr(me.chips) }))}</small></div>
+    const kept = i => i < me.kept, at = i => shift ? (kept(i) || picks.includes(i)) : (c === i);
+    return `<div class="hand"><div class="cards${shift ? " apart" : ""}">${field.map(x => `<span class="pick safe">${cardIn(pub, x, shift ? 68 : 88)}<small>${esc(T("inField"))}</small></span>`).join("")}${cards.map((x, i) => (turn && trade && !(shift && kept(i))) ? `<button type="button" class="pick${at(i) ? " up" : ""}" aria-pressed="${at(i)}" data-card="${i}">${cardIn(pub, x, shift ? 68 : 88)}</button>` : `<span class="pick${(shift && turn && trade) ? " up" : ""}">${cardIn(pub, x, shift ? 68 : 88)}</span>`).join("")}</div>
+      <div class="sum"><small>${esc(me.npc || game.user.isGM ? T("handOf", { name: me.name }) : T("yourHand"))}</small><b class="${((pub.game === "spike") ? !w.sum : ["hit", "array", "pure", "minus"].includes(w.name)) ? "zero" : w.bust ? "bust" : ""}">${said(w.sum)}</b><span>${esc(!w.name ? "" : (w.name === "off") && shift ? T("awayBy", { n: w.by }) : handName(pub, w.name))}</span><small>${esc(T("left", { n: cr(me.chips) }))}</small></div>
       <div class="acts"><h4>${esc(T("ifNow"))}</h4>${guide(this.#odds.chance, n.wits)}
-        ${turn ? `<h4>${esc(T(trade ? "yourTurn" : "yourBet"))}</h4><div class="chips">${acts}</div>${(trade && (c === null)) ? `<p class="none">${esc(T("pickCard"))}</p>` : ""}${main(`data-go="${me.id}"${say.act ? "" : " disabled"}`, esc(go || T("choose")))}` : ""}
-        ${marks.length ? `<h4>${esc(T("peek"))}</h4><div class="chips">${marks.map(o => chip(false, `data-peek="${o.id}" data-for="${me.id}"`, esc(T("peekAt", { name: o.name })))).join("")}<small>${esc(game.i18n.localize("SAGA.Skill.deception"))} ${signed(n.lie)}</small></div>` : ""}</div></div>`;
+        ${turn ? `<h4>${esc(T(trade ? "yourTurn" : "yourBet"))}</h4>${shift && trade ? `<p>${esc(T((pub.round === 1) ? "keepFirst" : "keepThen"))}</p><div class="chips">${opt({ do: "fold" }, esc(T("do.fold")), 0)}</div>` : `<div class="chips">${acts}</div>`}${(trade && !shift && (c === null)) ? `<p class="none">${esc(T("pickCard"))}</p>` : ""}${main(`data-go="${me.id}"${say.act ? "" : " disabled"}`, esc(go || T("choose")))}` : ""}
+        ${this.#peeks(pub, me)}</div></div>`;
   }
+  #peeks(pub, me) {
+    const n = numbers(me), marks = (pub.cheat && n.liar && !this.sees?.peeked.includes(me.id)) ? pub.seats.filter(o => o.in && (o !== me) && o.cards) : [];
+    return marks.length ? `<h4>${esc(T("peek"))}</h4><div class="chips">${marks.map(o => chip(false, `data-peek="${o.id}" data-for="${me.id}"`, esc(T("peekAt", { name: o.name })))).join("")}<small>${esc(game.i18n.localize("SAGA.Skill.deception"))} ${signed(n.lie)}</small></div>` : "";
+  }
+  #whose = me => esc((me.npc || game.user.isGM) ? T("handOf", { name: me.name }) : T("yourHand"));
+
+  /* ---- Kessel Sabacc: a pair of cards and a stack of chips ---- */
+  #chips = s => `<span class="tokens" role="img" aria-label="${esc(T("chipsLeft", { n: s.tokens }))}">${Array(s.tokens).fill("<i></i>").join("")}${Array(s.staked).fill('<i class="risk"></i>').join("")}</span>`;
+  #pair(pub, me, up) {
+    const cards = this.sees?.cards?.[me.id] ?? [], drawn = (this.sees?.drawn?.id === me.id) ? this.sees.drawn.card : null, turn = up === me, wits = numbers(me).wits, reads = G.readOf(wits), known = this.sees?.known?.[me.id] ?? {}, tops = (pub.tops ?? []).filter(x => x !== null);
+    if ( !me.in || !cards.length ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
+    const rivals = pub.seats.filter(s => s.in && (s !== me)).map(o => ({ known: known[o.id] ?? [] })), key = JSON.stringify([cards, pub.round, tops, rivals]), odds = this.#odds.key === key ? this.#odds : (this.#odds = { key, chance: G.handOdds(cards, rivals, { seen: tops, tries: pub.round, pub }) });
+    const [a, b] = cards.map(O.kindOf), open = [a, b].includes(7), w = open ? null : O.kesselWorth(cards), helps = c => { if ( reads < 2 ) return ""; const g = G.vague(O.kesselBetter(cards, c, [...tops, ...rivals.flatMap(r => r.known)]), 2); return !g.n ? T("helpsNot") : (g.n === g.of) ? T("helpsSure") : T("helps", { n: g.n, of: g.of }); };
+    const does = (o, label, why = "") => chip(foundry.utils.objectsEqual(this.say.act ?? {}, o), `data-act='${JSON.stringify(o)}'${(o.do !== "stand") && !me.tokens ? " disabled" : ""}`, esc(label), esc(why)), colour = c => T(c ? "blood" : "sand"), cardName = c => { const k = O.kindOf(c); return !k ? T("sylopCard") : (k === 7) ? T("impostor") : String(k); };
+    const act = this.say.act, list = [0, 1].map(c => `${does({ do: "draw", c }, T("do.drawOf", { deck: colour(c) }), helps(c))}${(pub.tops[c] === null) ? "" : does({ do: "take", c }, T("do.takeOf", { deck: colour(c), card: cardName(pub.tops[c]) }))}`).join("");
+    const go = !act ? T("choose") : (act.do === "stand") ? T("go.stand") : T((act.do === "draw") ? "go.drawOf" : "go.takeOf", { deck: colour(act.c), card: (act.do === "take") ? cardName(pub.tops[act.c]) : "" });
+    return `<div class="hand"><div class="cards">${cards.map(x => `<span class="pick">${kesselCard(x, 88)}</span>`).join("")}${(drawn !== null) ? `<span class="pick up fresh">${kesselCard(drawn, 88)}</span>` : ""}</div>
+      <div class="sum"><small>${this.#whose(me)}</small><b class="${(w && !w.by) ? "zero" : ""}">${w ? (w.by || "=") : "?"}</b><span>${esc(w ? (w.by ? T("apartBy", { n: w.by }) : handName(pub, w.name)) : T("rollsLater"))}</span>${this.#chips(me)}<small>${esc(T("chipsLeft", { n: me.tokens }))}</small></div>
+      <div class="acts"><h4>${esc(T("ifNow"))}</h4>${guide(odds.chance, wits)}
+        ${!turn ? "" : (pub.phase === "pick") ? ((drawn === null) ? "" : `<h4>${esc(T("keepWhich"))}</h4><div class="chips">${main(`data-for="${me.id}" data-foract='{"keep":"new"}'`, esc(T("keepNew", { card: cardName(drawn) })))}${main(`data-for="${me.id}" data-foract='{"keep":"old"}'`, esc(T("keepOld", { card: cardName(cards[O.colourOf(drawn)]) })))}</div>`)
+          : `<h4>${esc(T("yourTurn"))}</h4><div class="chips">${list}${does({ do: "stand" }, T("do.stand"))}</div><p class="none">${esc(T(me.tokens ? "drawCosts" : "noChips"))}</p>${main(`data-go="${me.id}"${act ? "" : " disabled"}`, esc(go))}`}
+        ${this.#peeks(pub, me)}</div></div>`;
+  }
+  #chipsDown(pub) {
+    const r = pub.result, by = id => pub.seats.find(s => s.id === id), top = r.champion ? by(r.champion) : null;
+    return `${r.shown.length ? `<div class="shows">${r.shown.map(x => { const s = by(x.id), rolled = Object.values(x.dice); return `<div class="show${x.won ? " best" : ""}"><div class="cards apart">${x.cards.map(c => kesselCard(c, x.won ? 76 : 56)).join("")}</div>${rolled.length ? `<div class="rolled">${rolled.map(d => `<span>${d.map(n => die(n)).join("")}</span>`).join("")}</div>` : ""}${face(s, x.won ? 54 : 42)}<b>${esc(s.name)}</b><strong>${(x.name === "pure") ? "◎ ◎" : x.values.join(" · ")}</strong><small>${esc(x.by ? T("apartBy", { n: x.by }) : handName(pub, x.name))}</small><small>${esc(x.won ? T("chipsBack") : T(x.left ? "chipsLost" : "chipsOut", { n: x.lost }))}</small>${x.left ? this.#chips({ tokens: x.left, staked: 0 }) : ""}</div>`; }).join("")}</div>` : ""}${this.#champion(pub, top)}`;
+  }
+  #champion = (pub, s) => s ? `<div class="take">${pub.result.shown.length ? "" : face(s, 76)}<small>${esc(T((pub.game === "duel") ? "winsMatch" : "lastChips", { name: s.name }))}</small><b>+${cr(pub.result.won[s.id])}</b></div>` : "";
+
+  /* ---- Pazaak: two mats, and the side cards ---- */
+  #mats(pub, me, act) {
+    const r = pub.result, who = pub.seats.filter(s => s.board), first = who.includes(me) ? me : who[0], up = pub.seats[pub.turn], known = s => me ? (this.sees?.known?.[me.id]?.[s.id] ?? []) : [], own = s => game.user.isGM && s.npc ? (this.sees?.cards?.[s.id] ?? []) : null;
+    const mat = s => { const t = O.totalOf(s), seen = own(s) ?? known(s), won = r?.best.includes(s.id); return `<div class="mat${(s === up) ? " now" : ""}${won ? " taken" : ""}"><header>${face(s, 42)}<span><b>${esc(s.name)}</b><small>${esc(r ? "" : act(s))}</small></span><span class="sets" role="img" aria-label="${esc(T("setsWon", { n: s.sets }))}">${[0, 1, 2].map(i => `<i class="${(i < s.sets) ? "on" : ""}"></i>`).join("")}</span><strong class="${(t > 20) ? "bust" : (t === 20) ? "zero" : ""}">${t}</strong></header>
+      <div class="grid">${Array.from({ length: 9 }, (_, i) => s.board[i] ? mainCard(s.board[i], 42) : '<span class="gap"></span>').join("")}</div>${((s === me) || !s.in) ? "" : `<div class="fan">${seen.map(c => sideCard(c, 34)).join("")}${Array(Math.max(0, s.cards - seen.length)).fill(cardBack(28)).join("")}</div>`}</div>`; };
+    const best = r && pub.seats.find(s => s.id === r.best[0]);
+    return `<div class="mats">${[first, ...who.filter(s => s !== first)].map(mat).join("")}</div>${r?.why ? `<p class="setover">${esc(T(`setBy.${r.why}`, { name: best?.name ?? "" }))}</p>` : ""}${(r?.champion && (pub.phase === "show")) ? this.#champion(pub, best) : ""}`;
+  }
+  #side(pub, me, up) {
+    const cards = this.sees?.cards?.[me.id] ?? [], turn = up === me, say = this.say, wits = numbers(me).wits, reads = G.readOf(wits), other = pub.seats.find(s => s.in && (s !== me)), t = O.totalOf(me);
+    if ( !me.in || !other ) return `<p class="none">${esc(T(me.sat ? "outOfHand" : "watching"))}</p>`;
+    const x = Number.isInteger(say.card) && (cards[say.card] !== undefined) ? O.sideOf(cards[say.card]) : null, sign = x ? (x.signs.includes(say.sign) ? say.sign : (t > 20) ? x.signs.at(-1) : x.signs[0]) : 0, now = t + ((x?.v ?? 0) * sign), extra = x ? { card: say.card, sign } : {}, seen = this.sees?.known?.[me.id]?.[other.id] ?? [], over = now > 20, full = !over && (me.board.length + (x ? 1 : 0) >= 9);
+    const key = JSON.stringify([me.board, me.stood, other.board, other.stood, other.cards, cards, extra, seen, turn]), chance = act => O.duelOdds(me, other, cards, act, { size: other.cards, seen, pool: pub.side });
+    if ( this.#odds.key !== key ) this.#odds = { key, ...(turn ? { end: chance({ do: "end", ...extra }), stand: chance({ do: "stand", ...extra }) } : {}) };
+    const o = this.#odds, act = (kind, label) => main(`data-for="${me.id}" data-foract='${JSON.stringify({ do: kind, ...extra })}'`, esc(label)), line = (kind, label) => `<div class="way">${act(kind, label)}${guide(o[kind], wits)}</div>`;
+    const choices = over ? line("end", T("bustNow")) : full ? line("end", T("fullNow")) : (now === 20) ? line("stand", T("standOn", { n: now })) : `${line("stand", T("standOn", { n: now }))}${line("end", T(other.stood ? "drawOn" : "endTurn"))}`;
+    return `<div class="hand"><div class="cards apart">${cards.map((c, i) => turn ? `<button type="button" class="pick${(say.card === i) ? " up" : ""}" aria-pressed="${say.card === i}" data-card="${i}">${sideCard(c, 76)}</button>` : `<span class="pick">${sideCard(c, 76)}</span>`).join("") || `<p class="none">${esc(T("noSide"))}</p>`}</div>
+      <div class="sum"><small>${esc(T(x ? "wouldBe" : "total"))}</small><b class="${over ? "bust" : (now === 20) ? "zero" : ""}">${now}</b></div>
+      <div class="acts">${turn ? `<h4>${esc(T("winSet"))}</h4>${(x && (x.signs.length > 1)) ? `<div class="chips">${[1, -1].map(k => chip(sign === k, `data-sign="${k}"`, esc(T("playAs", { card: said(x.v * k) })))).join("")}</div>` : ""}${choices}${(cards.length && !x) ? `<p class="none">${esc(T((over) ? "saveIt" : "maySide"))}</p>` : ""}` : `<p class="none">${esc(T(me.stood ? "youStand" : "waitFor", { name: other.name }))}</p>`}
+        ${this.#peeks(pub, me)}${turn ? `<div class="chips">${chip(false, `data-for="${me.id}" data-foract='{"do":"fold"}'`, esc(T("giveUp")))}</div>` : ""}</div></div>`;
+  }
+
+  /* ---- The end of a hand with bets ---- */
   #showdown(pub) {
-    const r = pub.result, by = id => pub.seats.find(s => s.id === id), best = by(r.best[0]), side = Object.entries(r.won).filter(([id, n]) => (id !== best.id) && n);
-    return `${r.shown.length ? `<div class="shows">${r.shown.map((x, i) => { const s = by(x.id); return `<div class="show${i ? "" : " best"}"><div class="cards">${x.cards.map(c => cardOf(c, i ? 56 : 76)).join("")}</div>${face(s, i ? 42 : 54)}<b>${esc(s.name)}</b><strong>${said(x.sum)}</strong><small>${esc(T(`hand.${x.name}`))}</small></div>`; }).join("")}</div>` : ""}
-      <div class="take">${r.shown.length ? "" : face(best, 76)}<small>${esc(T(r.shown.length ? (r.sabacc ? "takesBoth" : "takesPot") : "lastOne", { name: best.name }))}${r.blind ? ` ${esc(T("blind"))}` : ""}</small><b>+${cr(r.won[best.id])}</b>${side.map(([id, n]) => `<p>${esc(T("getsSide", { name: by(id).name, n: cr(n) }))}</p>`).join("")}${(!r.sabacc && pub.sabacc) ? `<p class="none">${esc(T("sabaccStays", { n: cr(pub.sabacc) }))}</p>` : ""}</div>`;
+    const r = pub.result, by = id => pub.seats.find(s => s.id === id), best = by(r.best[0]), side = Object.entries(r.won).filter(([id, n]) => (id !== best?.id) && n), paid = Object.entries(r.paid ?? {}).filter(([, n]) => n).map(([id, n]) => `<p>${esc(T("bustPays", { name: by(id).name, n: cr(n) }))}</p>`).join(""), aim = r.target ? `<div class="aim"><small>${esc(T("reach"))}</small><b>${said(r.target.n)}</b>${suitShape(r.target.suit, 26)}</div>` : "";
+    return `${aim}${r.shown.length ? `<div class="shows">${r.shown.map((x, n) => { const s = by(x.id), i = r.none ? 1 : n; return `<div class="show${i ? "" : " best"}"><div class="cards">${x.cards.map(c => cardIn(pub, c, i ? 56 : 76)).join("")}</div>${face(s, i ? 42 : 54)}<b>${esc(s.name)}</b><strong>${said(x.sum)}</strong><small>${esc((r.target && (x.name === "off")) ? T("awayBy", { n: Math.abs(x.sum - r.target.n) }) : handName(pub, x.name))}</small>${(x.extra !== null) && (x.extra !== undefined) ? `<div class="demise"><small>${esc(T("demise"))}</small>${cardIn(pub, x.extra, 40)}</div>` : ""}</div>`; }).join("")}</div>` : ""}
+      <div class="take">${r.none ? `<small>${esc(T("allBust", { n: cr(pub.sabacc) }))}</small>` : `${r.shown.length ? "" : face(best, 76)}<small>${esc(T(r.shown.length ? (r.sabacc ? "takesBoth" : "takesPot") : "lastOne", { name: best.name }))}${r.blind ? ` ${esc(T("blind"))}` : ""}</small><b>+${cr(r.won[best.id])}</b>`}${paid}${side.map(([id, n]) => `<p>${esc(T("getsSide", { name: by(id).name, n: cr(n) }))}</p>`).join("")}${(!r.sabacc && !r.none && pub.sabacc) ? `<p class="none">${esc(T((pub.game === "classic") ? "sabaccWaits" : "sabaccStays", { n: cr(pub.sabacc) }))}</p>` : ""}</div>`;
   }
   /** What the GM has besides: those who play by themselves, those who are away, the next hand. */
   #dealer(pub, me, up, going, p) {
-    const npcs = pub.seats.filter(s => s.npc), away = (going && up && !up.npc) ? up : null, unsat = going ? [] : pub.seats.filter(s => !s.npc && (s !== me) && !s.sat && (purse(s) >= pub.buyIn)), can = pub.seats.filter(s => s.sat && (s.chips >= p.ante + p.sabacc)).length;
+    const npcs = pub.seats.filter(s => s.npc), away = (G.active(pub) && up && !up.npc) ? up : null, match = !G.rulesOf(pub).bets, unsat = going ? [] : pub.seats.filter(s => !s.npc && (s !== me) && !s.sat && (purse(s) >= pub.buyIn)), can = pub.seats.filter(s => s.sat && (s.chips >= G.entry(pub))).length;
+    const ways = !away ? [] : (pub.phase === "pick") ? [[{ keep: "old" }, "keepFor"]] : (pub.game === "shift") && (pub.phase === "trade") ? [[{ do: "keep", cards: [0, 1, 2, 3, 4] }, "keepAllFor"], [{ do: "fold" }, "foldFor"]] : (pub.phase === "trade") ? [[{ do: "stand" }, "standFor"], ...(match ? [] : [[{ do: "fold" }, "foldFor"]])] : [[{ do: "call" }, G.bets(pub, away).owed ? "callFor" : "checkFor"], [{ do: "fold" }, "foldFor"]];
     const box = (title, inner) => `<div><h4>${esc(title)}</h4><div class="chips">${inner}</div></div>`;
     return `<div class="gmrow">${npcs.map(s => box(s.name, `${chip(s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("byItself")))}${chip(!s.auto, `data-gm="auto" data-for="${s.id}"`, esc(T("iPlay")))}${(pub.cheat && s.n.liar) ? chip(s.sly, `data-gm="sly" data-for="${s.id}"`, esc(T("cheats"))) : ""}`)).join("")}
-      ${away ? box(T("turnOf", { name: away.name }), `${chip(false, `data-for="${away.id}" data-foract='{"do":"${(pub.phase === "trade") ? "stand" : "call"}"}'`, esc(T((pub.phase === "trade") ? "standFor" : G.bets(pub, away).owed ? "callFor" : "checkFor", { name: away.name })))}${chip(false, `data-for="${away.id}" data-foract='{"do":"fold"}'`, esc(T("foldFor", { name: away.name })))}`) : ""}
+      ${away ? box(T("turnOf", { name: away.name }), `${ways.map(([o, k]) => chip(false, `data-for="${away.id}" data-foract='${JSON.stringify(o)}'`, esc(T(k, { name: away.name })))).join("")}`) : ""}
       ${unsat.length ? box(T("notSat"), unsat.map(s => chip(false, `data-do="sit" data-for="${s.id}"`, esc(T("sitFor", { name: s.name })))).join("")) : ""}</div>
-      <footer>${chip(false, "data-close", esc(T("closeTable")))}${going ? chip(false, 'data-gm="off"', esc(T("callOff"))) : main(`data-gm="deal"${(can < 2) ? " disabled" : ""}`, esc(T(pub.hand ? "nextHand" : "deal")))}</footer>`;
+      <footer>${chip(false, "data-close", esc(T("closeTable")))}${going ? chip(false, 'data-gm="off"', esc(T(match ? "callOffMatch" : "callOff"))) : ""}${(pub.phase === "reveal") ? main('data-gm="deal"', esc(T((pub.game === "duel") ? "nextSet" : "nextRound"))) : going ? "" : main(`data-gm="deal"${(can < 2) ? " disabled" : ""}`, esc(T(!pub.hand ? "deal" : match ? "nextMatch" : "nextHand")))}</footer>`;
   }
   /** Who saw whom: for those who saw it, and for the GM. */
   #notices(pub) {
-    const by = id => pub.seats.find(s => s.id === id), table = pub.kind === "table", live = s => table ? (s?.in && ["trade", "bet"].includes(pub.phase)) : (s && !s.caught);
+    const by = id => pub.seats.find(s => s.id === id), table = pub.kind === "table", live = s => table ? (s?.in && G.active(pub)) : (s && !s.caught);
     if ( !this.sees ) return "";
-    if ( game.user.isGM ) return this.sees.log.filter(l => by(l.by)).map(l => `<div class="ask"><p><b>${esc(T(table ? "gmPeek" : "gmCheat", { name: by(l.by).name, of: by(l.of)?.name ?? "" }))}</b> ${esc(game.i18n.localize("SAGA.Skill.deception"))} ${minus(l.lie)}. ${esc(l.seen.length ? T("seenBy", { names: l.seen.map(x => `${by(x.id)?.name} (${x.total})`).join(", ") }) : T("seenByNone"))}</p>${live(by(l.by)) ? `<div class="chips">${chip(false, `data-gm="thrown" data-for="${l.by}"`, esc(T(table ? "throwOut" : "loseStake", { name: by(l.by).name })))}</div>` : ""}</div>`).join("");
+    if ( game.user.isGM ) return this.sees.log.filter(l => by(l.by)).map(l => `<div class="ask"><p><b>${esc(T(table ? "gmPeek" : "gmCheat", { name: by(l.by).name, of: by(l.of)?.name ?? "" }))}</b> ${esc(game.i18n.localize("SAGA.Skill.deception"))} ${minus(l.lie)}. ${esc(l.seen.length ? T("seenBy", { names: l.seen.map(x => `${by(x.id)?.name} (${x.total})`).join(", ") }) : T("seenByNone"))}</p>${live(by(l.by)) ? `<div class="chips">${chip(false, `data-gm="thrown" data-for="${l.by}"`, esc(T(!table ? "loseStake" : G.rulesOf(pub).bets ? "throwOut" : "throwOutMatch", { name: by(l.by).name })))}</div>` : ""}</div>`).join("");
     return this.sees.notices.filter(n => by(n.by)).map(n => `<div class="ask"><p><b>${esc(T(table ? "youSawPeek" : "youSawCheat", { name: by(n.by).name, of: (this.sees.cards?.[n.of] ? T("yourCards") : by(n.of) ? T("cardsOf", { name: by(n.of).name }) : "") }))}</b> ${esc(T("onlyYou"))}</p></div>`).join("");
   }
 
@@ -378,7 +456,7 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     const on = (sel, fn, type = "click") => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el))), s = this.set, say = this.say, again = () => this.render();
     const ask = async (el, what) => { el.disabled = true; const got = await relay("gamble", what); if ( got === "poor" ) ui.notifications.warn(T("tooPoor")); if ( [false, "poor"].includes(got) ) el.disabled = false; return got; };
     // Setting up
-    on("[data-put]", el => { const v = el.dataset.to; s[el.dataset.put] = /^\d+$/.test(v) ? Number(v) : (v === "true") ? true : (v === "false") ? false : v; again(); });
+    on("[data-put]", el => { const v = el.dataset.to; if ( el.dataset.put === "game" ) s.table = null; s[el.dataset.put] = /^\d+$/.test(v) ? Number(v) : (v === "true") ? true : (v === "false") ? false : v; again(); });
     for ( const k of ["limit", "buyIn"] ) on(`[name=${k}]`, el => { s[k] = Math.max(1, Math.floor(Number(el.value) || 1)); again(); }, "change");
     on("[data-who]", el => { const u = el.dataset.who; if ( !s.who.delete(u) ) s.who.add(u); again(); });
     on("[data-sly]", el => { const n = s.npcs[Number(el.dataset.sly)]; n.sly = !n.sly; again(); });
@@ -386,14 +464,15 @@ class GambleWindow extends foundry.applications.api.ApplicationV2 {
     on("[data-npc]", async () => { const n = await pickNpc(); if ( n ) { s.npcs.push(n); again(); } });
     on("[data-open]", el => { el.disabled = true; open(s); });
     // Playing
-    on("[data-seat]", el => { this.seat = (this.seat === el.dataset.seat) ? null : el.dataset.seat; delete say.act; delete say.card; again(); });
+    on("[data-seat]", el => { this.seat = (this.seat === el.dataset.seat) ? null : el.dataset.seat; delete say.act; delete say.card; delete say.cards; delete say.sign; again(); });
     on("[data-stake]", el => { say.stake = Number(el.dataset.stake); again(); });
     on("[name=stake]", el => { say.stake = Math.max(1, Math.floor(Number(el.value) || 1)); again(); }, "change");
     on("[data-how]", el => { say.how = el.dataset.how; again(); });
     on("[data-place]", async el => { el.disabled = true; await place(el.dataset.place, this.now); again(); });
-    on("[data-card]", el => { const c = Number(el.dataset.card); say.card = (say.card === c) ? null : c; if ( say.card === null ) { if ( say.act?.card !== undefined ) delete say.act; } else say.act = { do: "swap", card: c }; again(); });
+    on("[data-sign]", el => { say.sign = Number(el.dataset.sign); again(); });
+    on("[data-card]", el => { const c = Number(el.dataset.card), g = playing()?.game; if ( g === "shift" ) { const l = new Set(say.cards ?? []); if ( !l.delete(c) ) l.add(c); say.cards = [...l].sort(); delete say.act; return again(); } if ( g === "duel" ) { say.card = (say.card === c) ? null : c; delete say.sign; return again(); } say.card = (say.card === c) ? null : c; if ( say.card === null ) { if ( say.act?.card !== undefined ) delete say.act; } else say.act = { do: "swap", card: c }; again(); });
     on("[data-act]", el => { say.act = JSON.parse(el.dataset.act); again(); });
-    on("[data-go]", el => ask(el, { do: "play", seat: el.dataset.go, act: say.act }));
+    on("[data-go]", async el => { const act = say.act, got = await ask(el, { do: "play", seat: el.dataset.go, act }); if ( got && ["lock", "free"].includes(act?.do) ) { delete say.act; delete say.card; again(); } });
     on("[data-foract]", el => ask(el, { do: "play", seat: el.dataset.for, act: JSON.parse(el.dataset.foract) }));
     on("[data-peek]", el => ask(el, { do: "peek", seat: el.dataset.for, of: el.dataset.peek }));
     on("[data-do]", el => ask(el, { do: el.dataset.do, seat: el.dataset.for }));

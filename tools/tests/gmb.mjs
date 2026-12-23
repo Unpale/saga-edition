@@ -1,6 +1,6 @@
-/** Games of chance: the ladder, the odds, the hands and whole evenings of sabacc. node tools/tests/gmb.mjs */
+/** Games of chance: the ladder, the odds, the hands and whole evenings of every game at the card table. node tools/tests/gmb.mjs */
 import assert from "node:assert";
-const G = await import("../../module/gambling.mjs");
+const G = await import("../../module/gambling.mjs"), O = await import("../../module/gambling-games.mjs");
 let n = 0; const ok = (what, fn) => { try { fn(); n++; } catch ( err ) { console.log("FAIL", what, err.message); process.exitCode = 1; } };
 const near = (a, b, by = 1e-9) => assert(Math.abs(a - b) <= by, `${a} is not ${b}`);
 let seed = 7; const rng = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -77,5 +77,99 @@ ok("evenings: no credit appears or is lost, every card is somewhere, and it ends
     }
   }
   console.log(`   ${hands} hands: ${zero} won with a zero, ${folds} with everybody else out, ${raises} raises, ${blind} by a blind draw`);
+});
+
+/* ---- The other games of the card table ---- */
+const sit = (game, k, chips = 200, more = {}) => { const pub = G.newTable({ id: "t", game, buyIn: 200, seats: Array.from({ length: k }, (_, i) => ({ id: `s${i}` })), ...more }); for ( const s of pub.seats ) { s.sat = true; s.chips = chips; } return [pub, G.newHidden("t")]; };
+const sum = pub => pub.seats.reduce((x, y) => x + y.chips, pub.pot + pub.sabacc);
+ok("classic: the deck and the hands", () => {
+  const d = O.classicDeck(); assert.equal(d.length, 76); assert.equal(new Set(d).size, 76); assert.equal(G.sumOf(d), (120 * 4) - (80 * 2));
+  const w = (...v) => O.classicWorth(cards(...v)), b = (x, y) => G.beats(w(...x), w(...y));
+  assert.deepEqual([w(0, 2, 3), w(11, 12), w(-8, -15), w(10, 9), w(12, 13), w(-11, -13), w(2, -2), w(0, 2, 3, 5)].map(x => x.name), ["array", "pure", "minus", "near", "bomb", "bomb", "bomb", "near"]);
+  assert(b([0, 2, 3], [11, 12]) > 0); assert(b([11, 12], [-8, -15]) > 0); assert(b([11, 11], [10, 11]) > 0); assert(b([11, 11], [-11, -11]) > 0); assert(b([-11, -11], [10, 11]) > 0); assert(b([1, 2], [12, 13]) > 0);
+});
+ok("classic: the field is safe from the shift, one in and one out a turn, and calling waits for the fourth round", () => {
+  const [pub, hid] = sit("classic", 2); assert(G.deal(pub, hid, rng)); assert.deepEqual([pub.pot, pub.sabacc], [20, 20]);
+  const [a, c] = hid.hands.s0; assert(G.play(pub, hid, "s0", { do: "lock", card: 0 }, rng)); assert.equal(pub.turn, 0); assert.deepEqual(pub.seats[0].field, [a]); assert(!G.play(pub, hid, "s0", { do: "lock", card: 0 }, rng));
+  assert(!G.play(pub, hid, "s0", { do: "take" }, rng)); assert(G.play(pub, hid, "s0", { do: "stand" }, () => 0.01)); assert(pub.dice.again); assert.deepEqual(pub.seats[0].field, [a]); assert.equal(hid.hands.s0.length, 1);
+  let i = 0; const odd = () => (i++ % 2) ? 0.1 : 0.9;
+  for ( let r = 1; r < 4; r++ ) { while ( pub.round === r ) { if ( pub.phase === "bet" ) assert(!G.play(pub, hid, pub.seats[pub.turn].id, { do: "end" }, odd)); G.play(pub, hid, pub.seats[pub.turn].id, { do: (pub.phase === "trade") ? "stand" : "call" }, odd); } }
+  while ( pub.phase === "trade" ) G.play(pub, hid, pub.seats[pub.turn].id, { do: "stand" }, odd);
+  hid.hands.s0 = [c]; pub.seats[0].field = []; hid.hands.s0 = cards(11, 12); hid.hands.s1 = cards(12, 13);
+  assert(G.play(pub, hid, pub.seats[pub.turn].id, { do: "end" }, odd)); assert(!G.mayEnd(pub)); assert(G.play(pub, hid, pub.seats[pub.turn].id, { do: "call" }, odd));
+  // Both pots to the pure sabacc; the one who went bust pays what was in the pot into the next sabacc pot.
+  assert.equal(pub.phase, "show"); assert.deepEqual([pub.result.won.s0, pub.result.sabacc, pub.result.paid.s1, pub.sabacc], [40, 20, 20, 20]); assert.equal(sum(pub), 400);
+});
+const classicEnd = (h0, h1, next, third) => { const [pub, hid] = sit("classic", third ? 3 : 2); G.deal(pub, hid, rng); let i = 0; const odd = () => (i++ % 2) ? 0.1 : 0.9; while ( pub.phase !== "show" ) { hid.hands.s0 = cards(...h0); hid.hands.s1 = cards(...h1); if ( third ) hid.hands.s2 = cards(...third); hid.deck.push(...[...next].reverse().map(v => v * 10)); G.play(pub, hid, pub.seats[pub.turn].id, { do: (pub.phase === "trade") ? "stand" : G.mayEnd(pub) ? "end" : "call" }, odd); } return pub; };
+ok("classic: a tie draws a card, and everybody bust feeds the sabacc pot", () => {
+  const p = classicEnd([10, 9], [12, 7], [3, 3]); assert.equal(p.result.best.length, 1); assert(p.result.shown.every(x => x.extra !== null)); assert.equal(sum(p), 400);
+  const q = classicEnd([10, 10, 10], [12, 12, 12], []); assert(q.result.none); assert.deepEqual([q.sabacc, q.result.best], [40, []]); assert.equal(sum(q), 400);
+  const r = classicEnd([10, 12], [11, 11], [15, 15], [9, 9]); assert.deepEqual(r.result.best, ["s2"]); assert.deepEqual(r.result.paid, {});
+});
+ok("shift: closest to the dice, then their suit", () => {
+  const pub = { target: { n: -5, suit: 1 } }, w = (...c) => O.shiftWorth(c, pub);
+  assert.equal(w(-51).name, "hit"); assert(G.beats(w(-51), w(-52)) > 0); assert(G.beats(w(-21, -31), w(-51)) > 0); assert(G.beats(w(0, -51), w(-51)) > 0); assert(G.beats(w(-52), w(-41)) > 0); assert.equal(G.beats(w(-40), w(-60)), 0);
+});
+ok("shift: keep some, change the rest once, what was kept stays", () => {
+  const [pub, hid] = sit("shift", 2); assert(G.deal(pub, hid, rng)); assert.equal(pub.pot, 40); assert([0, 5, -5, 10, -10].includes(pub.target.n)); assert.equal(hid.hands.s0.length, 5);
+  assert(!G.play(pub, hid, "s0", { do: "keep", cards: [] }, rng)); const want = [hid.hands.s0[1], hid.hands.s0[3]]; assert(G.play(pub, hid, "s0", { do: "keep", cards: [1, 3] }, rng)); assert.deepEqual(hid.hands.s0, want);
+  G.play(pub, hid, "s1", G.choose(pub, hid, "s1", rng), rng); G.play(pub, hid, "s0", { do: "call" }, rng); G.play(pub, hid, "s1", { do: "call" }, rng);
+  assert.equal(pub.round, 2); assert.equal(hid.hands.s0.length, 5); assert.equal(pub.seats[0].kept, 2); assert(G.play(pub, hid, "s0", { do: "keep", cards: [4] }, rng)); assert.deepEqual(hid.hands.s0.slice(0, 2), want); assert.equal(hid.hands.s0.length, 3);
+});
+const K = (c, k, copy = 0) => ((c + 1) * 100) + (k * 10) + copy;
+ok("kessel: the decks and the hands", () => {
+  assert.equal(new Set([...O.kesselDeck(0), ...O.kesselDeck(1)]).size, 44);
+  const w = (a, b, dice) => O.kesselWorth([K(0, a), K(1, b)], dice), b = (x, y) => G.beats(w(...x), w(...y));
+  assert.equal(w(0, 0).name, "pure"); assert.deepEqual(w(0, 4).values, [4, 4]); assert(b([2, 2], [4, 4]) > 0); assert(b([6, 6], [1, 2]) > 0); assert(b([5, 2], [6, 1]) > 0); assert(b([1, 2], [5, 6]) > 0); assert.equal(b([1, 2], [2, 1]), 0);
+  assert.deepEqual(w(7, 3, { 0: [6, 3] }).values, [3, 3]); assert.deepEqual(w(7, 0, { 0: [6, 2] }).values, [2, 2]); assert.deepEqual(w(7, 7, { 0: [6, 2], 1: [6, 4] }).values, [6, 6]);
+});
+ok("kessel: drawing costs a chip, losing costs more, and the last one takes it all", () => {
+  const [pub, hid] = sit("kessel", 2); assert(G.deal(pub, hid, rng)); assert.deepEqual([pub.pot, pub.seats[0].tokens, pub.seats[0].chips], [400, 6, 0]);
+  assert(G.play(pub, hid, "s0", { do: "draw", c: 1 }, rng)); assert.equal(pub.phase, "pick"); assert(!G.play(pub, hid, "s0", { do: "stand" }, rng)); const d = hid.drawn.card; assert.equal(O.colourOf(d), 1); assert(G.play(pub, hid, "s0", { do: "keep", keep: "new" }, rng)); assert.equal(hid.hands.s0[1], d); assert.equal(pub.seats[0].tokens, 5);
+  assert(G.play(pub, hid, "s1", { do: "stand" }, rng)); assert.equal(pub.round, 2); hid.hands.s0 = [K(0, 2), K(1, 2)]; hid.hands.s1 = [K(0, 6), K(1, 1)];
+  G.play(pub, hid, "s0", { do: "stand" }, rng); G.play(pub, hid, "s1", { do: "stand" }, rng);
+  assert.equal(pub.phase, "reveal"); assert.deepEqual(pub.seats.map(s => s.tokens), [6, 1]); assert(G.deal(pub, hid, rng)); hid.hands.s0 = [K(0, 2), K(1, 2)]; hid.hands.s1 = [K(0, 3), K(1, 3)];
+  for ( let i = 0; i < 2; i++ ) G.play(pub, hid, pub.seats[pub.turn].id, { do: "stand" }, rng);
+  assert.equal(pub.phase, "show"); assert.equal(pub.result.champion, "s0"); assert.equal(pub.seats[0].chips, 400);
+});
+ok("pazaak: side cards", () => { assert.equal(O.SIDES.starter().length, 10); assert.equal(new Set(O.SIDES.sorts()).size, 18); assert.deepEqual(O.sideOf(1240), { v: 4, signs: [1, -1] }); assert.deepEqual(O.sideOf(1130), { v: 3, signs: [-1] }); });
+ok("pazaak: a set and a match", () => {
+  const [pub, hid] = sit("duel", 2); assert(G.deal(pub, hid, rng)); assert.equal(pub.pot, 400); assert.equal(pub.seats[0].board.length, 1); assert.equal(hid.hands.s0.length, 4);
+  pub.seats[0].board = [{ v: 10 }, { v: 10 }, { v: 3 }]; hid.hands.s0 = [1240, 1010]; assert(!G.play(pub, hid, "s0", { do: "end", card: 1, sign: -1 }, rng)); assert(G.play(pub, hid, "s0", { do: "stand", card: 0, sign: -1 }, rng)); assert.equal(O.totalOf(pub.seats[0]), 19); assert.deepEqual(hid.hands.s0, [1010]);
+  pub.seats[1].board = [{ v: 9 }]; hid.deck.push(10); assert(G.play(pub, hid, "s1", { do: "end" }, rng)); assert.equal(pub.turn, 1); assert(G.play(pub, hid, "s1", { do: "stand" }, rng)); assert.equal(pub.phase, "reveal"); assert.equal(pub.result.why, "tie"); assert.deepEqual(pub.seats.map(s => s.sets), [0, 0]);
+  G.deal(pub, hid, rng); assert.equal(pub.turn, 1); pub.seats[1].board = [{ v: 10 }, { v: 10 }, { v: 5 }]; assert(G.play(pub, hid, "s1", { do: "end" }, rng)); assert.equal(pub.result.why, "bust"); assert.equal(pub.seats[0].sets, 1); assert.deepEqual(hid.hands.s0, [1010]);
+  G.deal(pub, hid, rng); pub.seats[0].board = Array(9).fill({ v: 1 }); assert(G.play(pub, hid, "s0", { do: "end" }, rng)); assert.equal(pub.result.why, "full"); G.deal(pub, hid, rng); assert(G.play(pub, hid, "s1", { do: "fold" }, rng)); assert.equal(pub.seats[0].chips, 400);
+  const [three] = sit("duel", 3); assert(!G.deal(three, G.newHidden("t"), rng));
+});
+ok("pazaak: the chances", () => {
+  const at = (v, stood = false) => ({ board: v.map(x => ({ v: x })), stood }), odds = (a, b, h, act, more) => O.duelOdds(at(a), at(b.v, b.stood), h, act, { rng, runs: 1500, ...more });
+  near(odds([10, 9], { v: [10, 8], stood: true }, [], { do: "stand" }), 1); near(odds([10, 9], { v: [10, 9], stood: true }, [], { do: "stand" }), 0.5); near(odds([10, 10, 5], { v: [5] }, [], { do: "end" }), 0);
+  assert(odds([10, 10], { v: [10] }, [], { do: "stand" }) > odds([10, 3], { v: [10] }, [], { do: "stand" })); assert(Math.abs(odds([5], { v: [5] }, [], null, { size: 0 }) - 0.5) < 0.12);
+});
+ok("nobody's cards are in what everybody may know", () => { for ( const g of ["classic", "shift", "kessel", "duel"] ) { const [pub, hid] = sit(g, 2); G.deal(pub, hid, rng); const flat = JSON.stringify(pub); for ( const c of Object.values(hid.hands).flat() ) assert(!new RegExp(`[\\[,]${c}[,\\]]`).test(flat.replace(/"(tops|board)":\[[^\]]*\]/g, "")), `${g} ${c}`); } });
+ok("called off or thrown out in the middle, no credit is lost", () => { for ( const g of ["classic", "shift", "kessel", "duel"] ) for ( let t = 0; t < 40; t++ ) {
+  const k = (g === "duel") ? 2 : 3, [pub, hid] = sit(g, k); G.deal(pub, hid, rng); for ( let i = 0; (i < t % 9) && G.active(pub); i++ ) G.play(pub, hid, pub.seats[pub.turn].id, G.choose(pub, hid, pub.seats[pub.turn].id, rng), rng);
+  if ( (t % 2) && G.active(pub) ) { const who = pub.seats.filter(s => s.in)[t % 2]; assert(G.throwOut(pub, hid, who.id, "thrown", rng)); assert(!who.in); assert.equal(sum(pub), 200 * k); for ( let i = 0; (i < 400) && G.active(pub); i++ ) assert(G.play(pub, hid, pub.seats[pub.turn].id, G.choose(pub, hid, pub.seats[pub.turn].id, rng), rng)); }
+  assert.equal(sum(pub), 200 * k); G.closing(pub, hid); assert.equal(sum(pub), 200 * k); assert.equal(pub.pot + pub.sabacc, 0);
+} });
+for ( const [g, sizes, games] of [["classic", [2, 3, 5], 25], ["shift", [2, 4, 6, 8], 40], ["kessel", [2, 3, 4], 25], ["duel", [2], 60]] ) ok(`evenings of ${g}`, () => {
+  let hands = 0, turns = 0, longest = 0, alone = 0, bust = 0, special = 0; const wins = {};
+  for ( let t = 0; t < games; t++ ) {
+    const k = sizes[t % sizes.length], [pub, hid] = sit(g, k, 200, { side: (t % 2) ? "starter" : "sorts" }), all = 200 * k;
+    for ( let h = 0; (h < ((g === "kessel") || (g === "duel") ? 40 : 8)) && G.deal(pub, hid, rng); h++ ) {
+      let n = 0;
+      while ( G.active(pub) ) {
+        const s = pub.seats[pub.turn], act = G.choose(pub, hid, s.id, rng); assert(G.play(pub, hid, s.id, act, rng), `${s.id} ${JSON.stringify(act)}`); assert(++n < 600, "goes on for ever");
+        assert.equal(sum(pub), all); assert(pub.seats.every(x => (x.chips >= 0) && !(x.tokens < 0)));
+        const held = [...(hid.decks ?? []).flat(), ...(hid.piles ?? []).flat(), ...((g === "kessel") ? (hid.drawn ? [hid.drawn.card] : []) : (g === "duel") ? [] : [...hid.deck, ...hid.discard]), ...pub.seats.filter(x => x.in).flatMap(x => G.holding(hid, x))];
+        if ( (g !== "duel") && G.active(pub) ) assert.equal(new Set(held).size, { classic: 76, shift: 62, kessel: 44 }[g]); if ( G.active(pub) && (g !== "duel") ) assert.equal(held.length, new Set(held).size);
+      }
+      hands++; turns += n; longest = Math.max(longest, n); const r = pub.result; if ( r.shown.length < 1 ) alone++; if ( r.none || Object.keys(r.paid ?? {}).length ) bust++; if ( r.sabacc || ["pure", "array", "hit", "sabacc"].includes(r.shown[0]?.name) ) special++;
+      if ( r.why ) wins[r.why] = (wins[r.why] ?? 0) + 1;
+      if ( (pub.phase === "show") && ((g === "kessel") || (g === "duel")) ) break;
+    }
+    if ( (g === "kessel") || (g === "duel") ) assert.equal(pub.phase, "show");
+  }
+  console.log(`   ${g}: ${hands} hands, ${(turns / hands).toFixed(1)} turns each, longest ${longest}, ${bust} with somebody bust, ${special} with a special hand ${JSON.stringify(wins)}`);
 });
 console.log(`games of chance: ${n} checks passed`);

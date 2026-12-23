@@ -7851,8 +7851,7 @@
         "pazaak": "Pazaak",
         "wheel": "Jubilee Wheel",
         "cubes": "Chance Cubes",
-        "race": "A Race",
-        "table": "Sabacc Table"
+        "race": "A Race"
       },
       "against": "Playing Against",
       "vs": {
@@ -7952,7 +7951,14 @@
         "check": "Checked",
         "call": "Called {n}",
         "raise": "Raised to {n}",
-        "thrown": "Thrown out of the hand"
+        "thrown": "Thrown out of the hand",
+        "lock": "Put a card in the field",
+        "free": "Took a card out of the field",
+        "end": "Called the hand",
+        "keep": "Chose their cards",
+        "broke": "Out of chips",
+        "gaveUp": "Gave up the match",
+        "ended": "Ended the turn"
       },
       "pot": "The pot",
       "sabaccPot": "Sabacc pot",
@@ -7966,7 +7972,8 @@
       "roundOf": "Round {n} of {of}",
       "phase": {
         "trade": "Cards",
-        "bet": "Bets"
+        "bet": "Bets",
+        "keep": "Choosing cards"
       },
       "yourHand": "Your hand",
       "handOf": "{name}'s hand",
@@ -7990,7 +7997,12 @@
         "bet": "Bet {n}",
         "raise": "Raise to {n}",
         "all": "Everything",
-        "most": "As much as they can match"
+        "most": "As much as they can match",
+        "lock": "Put the {card} in your field",
+        "free": "Take the {card} out of your field",
+        "end": "Call the hand",
+        "drawOf": "Draw a {deck} card",
+        "takeOf": "Take the {deck} discard, {card}"
       },
       "go": {
         "draw": "Draw a card",
@@ -8002,7 +8014,15 @@
         "check": "Check",
         "call": "Call {n}",
         "bet": "Bet {n}",
-        "raise": "Raise to {n}"
+        "raise": "Raise to {n}",
+        "lock": "Put the {card} in the field",
+        "free": "Take the {card} back",
+        "end": "Call the hand",
+        "keep": "Keep these {n} cards",
+        "keepOne": "Keep this card",
+        "keepAll": "Keep all five",
+        "drawOf": "Draw a {deck} card",
+        "takeOf": "Take the {deck} {card}"
       },
       "peek": "Sneak a Peek",
       "peekAt": "At {name}'s cards",
@@ -8092,7 +8112,170 @@
       },
       "knack": "From what you know about gambling",
       "helpsNot": "hardly ever helps",
-      "helpsSure": "sure to help"
+      "helpsSure": "sure to help",
+      "table": {
+        "spike": "Corellian Spike",
+        "classic": "Classic Sabacc",
+        "shift": "Coruscant Shift",
+        "kessel": "Kessel Sabacc",
+        "duel": "Pazaak"
+      },
+      "about": {
+        "spike": "Three rounds of cards and bets. The hand closest to zero wins.",
+        "classic": "Reach 23 without going over, before the cards change in your hand. A long game with big pots.",
+        "shift": "The dice name a number, and everybody builds it from their cards. A quick hand with two rounds of bets.",
+        "kessel": "Two cards each, and the closest pair wins. Whoever loses pays in chips, until one player is left.",
+        "duel": "Two players race to 20. Three sets win the match."
+      },
+      "rules": {
+        "spike": [
+          "Everybody gets two cards. Each of the three rounds is one move with the cards, then bets.",
+          "On your turn, draw a card, take the discard, swap a card or stand.",
+          "Two dice end each round. If they match, everybody gets new cards.",
+          "The best hand takes the pot. If it's worth zero, it takes the sabacc pot too."
+        ],
+        "classic": [
+          "Everybody gets two cards. In each round you draw, swap a card or stand, and then everybody bets.",
+          "Two dice are rolled after every move and after the bets. If they match, the cards shift: everybody gets new ones.",
+          "A card in your field is safe from the shift, but everybody can see it. Each turn you can put one card in and take one out.",
+          "From the fourth round on, anybody can call the hand when they bet. The bets are finished and the cards go down.",
+          "Over 23 or at exactly zero, you're bust, and you pay as much as is in the pot into the sabacc pot.",
+          "The best hand takes the pot. An Idiot's Array or a Pure Sabacc takes the sabacc pot too."
+        ],
+        "shift": [
+          "Everybody gets five cards. The dice give the number to reach and the suit that settles ties.",
+          "Keep the cards that come closest, then bet.",
+          "The cards you didn't keep are swapped for new ones, once. Add any that help, then bet again.",
+          "The closest hand takes the pot."
+        ],
+        "kessel": [
+          "Everybody pays the buy-in and gets six chips. The last player with chips takes all the credits.",
+          "You hold one sand card and one blood card. A round is three turns, or fewer if nobody draws.",
+          "On your turn, stand, or put a chip at risk to draw a card or take a discard. You keep one card of each colour.",
+          "The sylop copies your other card. For an impostor, two dice are rolled at the end, and the better one counts.",
+          "The best hand gets its chips back. Everybody else loses theirs, and one more for a pair, or as many as their cards are apart."
+        ],
+        "duel": [
+          "At the start of your turn you get a card. Then you can play one side card, and end your turn or stand.",
+          "Over 20 at the end of your turn, you lose the set. At exactly 20 you stand.",
+          "The highest total wins the set. A tie counts for nobody.",
+          "Nine cards on the table without going over 20 win the set at once.",
+          "Your four side cards have to last the whole match. Three sets win it."
+        ]
+      },
+      "hands": {
+        "classic": {
+          "array": "Idiot's Array",
+          "pure": "Pure Sabacc",
+          "minus": "Pure Sabacc below zero",
+          "near": "Plain hand",
+          "bomb": "Bust"
+        },
+        "shift": {
+          "hit": "Right on the number",
+          "off": "Close to it"
+        },
+        "kessel": {
+          "pure": "Pure Sabacc",
+          "sabacc": "Sabacc",
+          "off": "No pair"
+        }
+      },
+      "madeOf": {
+        "classic": {
+          "array": "The Idiot, a 2 and a 3, and nothing else",
+          "pure": "Exactly 23",
+          "minus": "Exactly −23",
+          "near": "The closest to 23 or −23 wins, plus before minus. A tie draws one more card each",
+          "bomb": "Over 23, under −23 or exactly zero"
+        },
+        "shift": {
+          "hit": "The number the dice gave",
+          "off": "The closest wins. In a tie, the most cards of the suit, and zeros count as any suit"
+        },
+        "kessel": {
+          "pure": "Both sylops",
+          "sabacc": "Two of the same number. Low pairs beat high ones",
+          "off": "The closer the two numbers, the better. Then the lower ones"
+        }
+      },
+      "suit": [
+        "Circles",
+        "Squares",
+        "Triangles",
+        "Diamonds"
+      ],
+      "side": {
+        "sorts": "All sorts",
+        "starter": "Only +1 to +5"
+      },
+      "sideCards": "Side Cards",
+      "onlySo": "At most {n} can play this one.",
+      "sand": "Sand",
+      "blood": "Blood",
+      "impostor": "Impostor",
+      "sylopCard": "Sylop",
+      "howPlayed": "How it's played",
+      "lastTakes": "Last one left takes",
+      "reach": "Reach",
+      "tieBy": "Settles ties",
+      "diceShift": "Doubles: the cards shift!",
+      "drawOf": "Turn {n} of {of}",
+      "roundNow": "Round {n}",
+      "calledBy": "{name} has called the hand",
+      "callLater": "The hand can be called from round {n}",
+      "awayBy": "{n} away",
+      "apartBy": "{n} apart",
+      "rollsLater": "The dice decide",
+      "inField": "In the field",
+      "pickKeep": "Pick the cards to keep",
+      "keepFirst": "Click the cards you want to keep. The others are swapped for new ones after the bets.",
+      "keepThen": "Click the new cards you want to add.",
+      "keepWhich": "Keep Which One?",
+      "keepNew": "The new {card}",
+      "keepOld": "The old {card}",
+      "drawCosts": "Drawing or taking puts one chip at risk.",
+      "noChips": "You have no chips left to draw with.",
+      "chipsLeft": "Chips left: {n}",
+      "chipsBack": "Gets the chips back",
+      "chipsLost": "Chips lost: {n}",
+      "chipsOut": "Out of chips",
+      "lastChips": "{name} is the last one left",
+      "winsMatch": "{name} wins the match",
+      "setsWon": "Sets won: {n}",
+      "setBy": {
+        "bust": "The set goes to {name}: the other went over 20.",
+        "higher": "The set goes to {name}.",
+        "full": "The set goes to {name}, with nine cards on the table.",
+        "tie": "A tie. The set counts for nobody."
+      },
+      "total": "Total",
+      "wouldBe": "With this card",
+      "winSet": "Winning This Set",
+      "playAs": "Play it as {card}",
+      "standOn": "Stand on {n}",
+      "endTurn": "End the turn",
+      "drawOn": "Draw another card",
+      "bustNow": "Over 20: lose the set",
+      "fullNow": "Nine cards: win the set",
+      "saveIt": "A minus card can still save you.",
+      "maySide": "To play a side card first, click it.",
+      "noSide": "You've played all your side cards.",
+      "youStand": "You stand. {name} is still playing.",
+      "waitFor": "It's {name}'s turn.",
+      "giveUp": "Give up the match",
+      "nextSet": "Next set",
+      "nextRound": "Next round",
+      "nextMatch": "Another match",
+      "callOffMatch": "Call the match off",
+      "bustPays": "{name} went bust and pays {n} into the sabacc pot",
+      "allBust": "Everybody went bust. The sabacc pot grows to {n}",
+      "sabaccWaits": "{n} stay in the sabacc pot.",
+      "demise": "Draws",
+      "keepFor": "Keep the old card for {name}",
+      "keepAllFor": "Keep every card for {name}",
+      "nextMatchSoon": "The next match starts when the GM is ready.",
+      "throwOutMatch": "Throw {name} out of the match"
     }
   }
 }

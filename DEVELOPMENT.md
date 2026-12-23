@@ -1412,7 +1412,7 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 - A **Battle Report** goes to the GM with a button to award the XP (setting `encounterXp`).
 - A fight made by script must be `activate()`d, or `game.combat` is empty at times and the rounds are not noted.
 
-### Games of chance (`gambling.mjs`, `gambling-window.mjs`)
+### Games of chance (`gambling.mjs`, `gambling-games.mjs`, `gambling-window.mjs`)
 
 `gambling.mjs` is the rules, with no Foundry in it (tested by `tools/tests/gmb.mjs`, which also plays whole evenings and counts every credit and card);
 `gambling-window.mjs` is the window and the GM's client's part. One game at a time.
@@ -1423,7 +1423,14 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
 - **A quick game**: the roll is a Wisdom check, or trained Deception, through `promptCheck` with the tag `gambling` (a modifier with `onlyFor: ["gambling"]` counts by itself: the
   Gambler talent) and `use.private`, which whispers the card to the GM so nobody sees which of the two it was. `count()` reads the message;
   `reckon()` settles, and settles the difference when the roll changes later. `GAMES` says which games are pure luck.
-- **The sabacc table** (Corellian Spike): prices follow the buy-in (`prices`). Betting more than another can match makes side pots, by `staked`. The only cheat is
+- **The card table** has five games, listed in `TABLES` (`pub.game`): `spike` in `gambling.mjs`, and `classic`, `shift`, `kessel`, `duel` (pazaak) in `gambling-games.mjs`.
+  The first three have bets and share one engine (`deal`, `play`, `onward`, `end`), each with its own hooks; the comment at `TABLES` says which. Kessel Sabacc and pazaak are matches:
+  the buy-in is the stake, they have a `deal`, `play`, `thrown` and `choose` of their own, and rest in the phase `reveal` between rounds or sets, which any player still in may end (deed `next`).
+  Ask `going(pub)` whether a hand or match is under way and `active(pub)` whether somebody may act in it.
+- **Where the rules were unclear** and what was chosen. Classic: no official rules exist; plain hands go by how close they are to 23 or −23, plus before minus; when everybody goes bust nobody pays
+  besides the pot. Shift: at least one card has to be kept; a last tie goes to a drawn card. Kessel: six chips each; equal differences go to the lower cards; the impostor's better die is taken by itself; no shift tokens.
+  Pazaak: side cards are drawn from a set the GM picks, not from decks of the players' own; who starts a set alternates; nine cards without going over win the set.
+- **The Corellian Spike table**: prices follow the buy-in (`prices`). Betting more than another can match makes side pots, by `staked`. The only cheat is
   one peek a hand: Deception against everyone's Perception, rolled on the GM's client; whoever sees it is told alone, and only the GM's button throws the cheat out.
 - **The guide to one's chances.** Against the house the exact chances (`houseOdds`). At the sabacc table an estimate by random hands (`handOdds`), told as precisely as
   Wisdom with gambling bonuses allows (`readOf`: a word below +2, quarters from +2, tenths and what each card would do from +5). This is the owner's wish, not a rule of the books.
