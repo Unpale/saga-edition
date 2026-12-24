@@ -956,6 +956,7 @@
       "levelWealth": "Wealth, for the level",
       "lowerSlow": "After a full day of meditation, once at each level",
       "lowerDone": "Already done at this level",
+      "lowerLost": "Lost to the dark side: only a truly heroic act can lower it now",
       "atoning": "Atonement",
       "didAtone": "{name} spends a day in meditation and a Force Point: Dark Side Score lowered to {score}."
     },

@@ -1900,4 +1900,5 @@ Four optional rules, each a world setting and off by default (`RULES` in `forcep
 - **Borrowing** (`borrowDarkness`) puts copies on the character flagged `borrowed`; the actor's flag `borrowed` counts the talents to be paid for. `endBorrowed` runs when the fight ends, on a new day, or from the Force tab. Powers cost nothing more at the end: using one raises the score already. Trees: `SAGA.temptingTrees`. Prerequisite talents are checked, other requirements are shown in the list.
 - **A helping hand** (`helpingHand`) is the skill use `persuasion-turn-from-the-dark`, with the fields `lowersDarkSide` and `oncePerLevel` (kept on the target, flag `levelUse`).
 - **Slow atonement** (`slowAtonement`) changes what lowering the score with a Force Point takes. The GM is offered the day on the clock.
+- Not optional: once the score has reached Wisdom, a Force Point no longer lowers it (`lostToDark` in `forcepoints.mjs`). The heroic act is the GM changing the score.
 - A skill use with `onlyWithRule` is left out of the lists while its rule is off.

@@ -28,6 +28,9 @@ export function mayCallDarkSide(darkSide, wisdom) {
   return darkSide <= Math.floor(wisdom / 2);
 }
 
+/** Whether a character is lost to the dark side: a Force Point no longer lowers their score, only a truly heroic act does. */
+export const lostToDark = (darkSide, wisdom) => (darkSide > 0) && (darkSide >= wisdom);
+
 /**
  * What completing levels gives. "before" is how many levels were complete already.
  * @returns {{levels: number, destiny: number}}
@@ -231,11 +234,11 @@ export async function useForcePoint(actor) {
   const escape = foundry.utils.escapeHTML;
   const powers = (actor.itemTypes.forcePower ?? []).filter(item => item.system.spent && !item.flags?.[ID]?.borrowed);
   // Optional rule: atoning takes a day, once at each level.
-  const slow = !!SAGA.options?.slowAtonement, atoned = slow && !thisLevel(actor.getFlag(ID, "atoned"), s.level);
+  const slow = !!SAGA.options?.slowAtonement, atoned = slow && !thisLevel(actor.getFlag(ID, "atoned"), s.level), lost = lostToDark(s.darkSide ?? 0, s.abilities.wis.value);
   const option = (value, label, hint, off = false) => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${label}<small>${hint}</small></span></label>`;
   const content = `<div class="saga-roll-dialog">
     <p class="hint">${F("useHint")}</p>
-    ${option("darkSide", F("lower"), F(atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint"), !(s.darkSide > 0) || atoned || (slow && !!combatantOf(actor)))}
+    ${option("darkSide", F("lower"), F(lost ? "lowerLost" : atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint"), !(s.darkSide > 0) || lost || atoned || (slow && !!combatantOf(actor)))}
     ${option("death", F("death"), F("deathHint"))}
     ${option("power", F("power"), F("powerHint"), !powers.length)}
     ${powers.length ? `<div class="form-group"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
