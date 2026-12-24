@@ -6,7 +6,7 @@
  *         gm: only the GM has it; when: asked each time the toolbar is made, false leaves it out
  */
 const MENU = "saga";
-const ORDER = ["sagaEncounter", "sagaCallCheck", "sagaChallenge", "sagaChallengeNow", "sagaConsoles", "sagaTime", "sagaDowntime", "sagaShop", "sagaOrg", "sagaWorkstation", "sagaGamble", "sagaDice"];
+const ORDER = ["sagaEncounter", "sagaCallCheck", "sagaChallenge", "sagaChallengeNow", "sagaIdeas", "sagaConsoles", "sagaTime", "sagaDowntime", "sagaShop", "sagaOrg", "sagaWorkstation", "sagaGamble", "sagaDice"];
 const added = new Map();
 
 export function addTool(name, { title, icon, open, gm = false, when = null }) { added.set(name, { title, icon, open, gm, when }); }

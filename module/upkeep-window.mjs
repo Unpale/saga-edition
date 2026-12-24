@@ -1,5 +1,6 @@
 /** A ship's two windows: the bill it settles in port, and the loan it was bought on. What they reckon with is in upkeep.mjs. */
 import { SAGA, creditText } from "./config.mjs";
+import { portNow } from "./ideas-window.mjs";
 import { billFor, billTotal, settled, shares, owing, mouths, destroyed, replacePart, loanTerms, priceIn, sizeFactor, seatedIn } from "./upkeep.mjs";
 
 const U = (key, data) => data ? game.i18n.format(`SAGA.Upkeep.${key}`, data) : game.i18n.localize(`SAGA.Upkeep.${key}`);
@@ -25,18 +26,19 @@ class PortWindow extends foundry.applications.api.ApplicationV2 {
     this.#fill();
   }
 
-  get title() { return U("port", { name: this.ship.name }); }
+  get title() { const at = portNow()?.name; return at ? U("portAt", { name: this.ship.name, at }) : U("port", { name: this.ship.name }); }
 
   #fill() {
     const s = this.ship.system;
-    this.rows = billFor({ size: s.size, upkeep: s.upkeep, people: mouths(this.ship), due: owing(s.upkeep.loan, game.time.worldTime).due, monthly: this.monthly });
+    this.rows = billFor({ size: s.size, upkeep: s.upkeep, people: mouths(this.ship), due: owing(s.upkeep.loan, game.time.worldTime).due, monthly: this.monthly, port: portNow() });
     this.rows.push(...destroyed(this.ship).map(d => ({ id: `part.${d.id}`, part: d.id, name: d.name, n: 0, each: d.each })));
   }
 
   /** @override */
   async _renderHTML() {
     const ship = this.ship, u = ship.system.upkeep, total = billTotal(this.rows), pays = split(this.payers, total), { who, poor } = pays, mine = purses(ship), gm = game.user.isGM;
-    const note = r => ({ fuel: U("note.fuel"), supplies: U("note.supplies", { people: mouths(ship) }), maintenance: U("note.maintenance", { n: u.jumps, every: SAGA.upkeep.jumps }),
+    const out = portNow()?.out ?? [];
+    const note = r => (out.includes(r.id) && !this.monthly) ? U("noneToday") : ({ fuel: U("note.fuel"), supplies: U("note.supplies", { people: mouths(ship) }), maintenance: U("note.maintenance", { n: u.jumps, every: SAGA.upkeep.jumps }),
       loan: U("note.loan", { left: u.loan.left }), month: U("note.month") })[r.id] ?? "";
     const name = r => r.name ? U("replace", { name: r.name }) : (r.id === "loan") ? U("row.loanTo", { lender: u.loan.lender || U(`lender.${u.loan.kind}`) }) : U(`row.${r.id}`);
     return `<div class="port">

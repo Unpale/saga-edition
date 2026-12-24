@@ -1880,3 +1880,14 @@ A droid run as equipment: it keeps its sheet, has no turn, and is given orders t
 - **Limits** are kept in the droid's `ordered` flag, one record for the last turn it was ordered on. Someone else may order it only once a turn of theirs has ended since. A player is refused; the GM is warned and goes on.
 - **Condition only**: `applyDamageTo` leaves hit points alone; a hit is one step, one that meets the threshold five. A hit fully stopped by a shield or damage reduction moves nothing. A successful repair clears the track.
 - **Handing it over** (`setProtocol`) links its token, makes it friendly, puts its attack weapon in hand, and makes the commanders' players owners. What they could do before is in the `protocolGave` flag and is put back on release.
+
+## Adventure Ideas
+
+The GM's generators, in one window (GM Tools). `module/ideas-data.mjs` holds the tables, `module/ideas.mjs` the reckoning (pure, except `creatureItems`), `module/ideas-window.mjs` the window. Test: `tools/tests/ideas.mjs`.
+
+- **Tables** are lists of `[highest roll, what it is]`; the last number is the die. Job texts carry their numbers as `{cl+2}`, `{moderate}` (a DC at that level) and `{credits:300}`, filled in by `fill()`.
+- **Kept where.** Jobs, bounties, contacts, docking bays and planets go to the journal, in a GM-only folder flagged `ideas`. A beast becomes an NPC and a hazard an item. The battle and the docking bay the heroes are in are the world setting `ideas`: `{ battle, port }`.
+- **Docking.** With ship upkeep on, "The heroes dock here" makes that bay's prices the ones `billFor` starts from, and what it is out of today counts as 0. Better fuel and food are only named: the GM changes the price on the bill.
+- **Beasts.** Feats, habitat and most qualities are copied by name from the compendiums. Poison, Constrict and Devour are put together for the beast, as the stock ones are.
+- **The law.** The defense's Persuasion result is typed in, the prosecution is rolled. The court moves one step when either side wins by 5.
+- **Readings.** A Friendly contact asks a small favor instead of money, a Helpful one a big favor. A contact's skill check counts as trained.

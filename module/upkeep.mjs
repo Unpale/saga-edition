@@ -56,13 +56,14 @@ export function paidOff(loan, n) {
 
 /**
  * The bill in port, line by line: { id, n, each }. By the month, one sum covers docking, fuel and maintenance, and more while there is a loan.
- * @param {object} o   size, upkeep (the ship's counts), people aboard, payments due, whether it is by the month
+ * @param {object} o   size, upkeep (the ship's counts), people aboard, payments due, whether it is by the month, and the docking bay it is in (its
+ *                     own prices, and what it is out of: see ideas.mjs)
  */
-export function billFor({ size, upkeep, people = 1, due = 0, monthly = false }) {
-  const x = sizeFactor(size), p = R().prices, loan = upkeep.loan?.kind ? upkeep.loan : null;
+export function billFor({ size, upkeep, people = 1, due = 0, monthly = false, port = null }) {
+  const x = sizeFactor(size), p = { ...R().prices, ...port }, out = id => port?.out?.includes(id), loan = upkeep.loan?.kind ? upkeep.loan : null;
   if ( monthly ) return [{ id: "month", n: 1, each: loan ? p.monthOwing : p.month }];
-  return [{ id: "docking", n: 1, each: p.docking }, { id: "storage", n: 0, each: p.storage }, { id: "fuel", n: upkeep.fuel, each: p.fuel * x }, { id: "supplies", n: people * upkeep.days, each: p.supplies },
-    { id: "maintenance", n: (upkeep.jumps >= R().jumps) ? 1 : 0, each: p.maintenance * x }, ...(loan ? [{ id: "loan", n: due, each: loan.monthly }] : [])];
+  return [{ id: "docking", n: 1, each: p.docking }, { id: "storage", n: 0, each: p.storage }, { id: "fuel", n: out("fuel") ? 0 : upkeep.fuel, each: p.fuel * x }, { id: "supplies", n: out("supplies") ? 0 : people * upkeep.days, each: p.supplies },
+    { id: "maintenance", n: ((upkeep.jumps >= R().jumps) && !out("maintenance")) ? 1 : 0, each: p.maintenance * x }, ...(loan ? [{ id: "loan", n: due, each: loan.monthly }] : [])];
 }
 export const billTotal = rows => rows.reduce((sum, r) => sum + (Math.max(0, r.n) * Math.max(0, r.each)), 0);
 

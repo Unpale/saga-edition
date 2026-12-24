@@ -2,15 +2,6 @@
 
 Things decided on but not built yet.
 
-## Rule sets to add
-
-
-## Helpers for the GM
-
-- **Fringe life.** Generators for jobs, allies and contacts, and docking bays; bounties; crimes, sentencing.
-- **New worlds.** Generators for planets and beasts, and the steps for designing a hazard.
-- **War stories.** A mission generator, and victory points for how the heroes' missions sway a battle.
-
 ## Optional dark side rules
 
 - A Wisdom check to resist a Dark Side point; talking somebody back from the dark side; borrowing a dark side power or talent for a Force

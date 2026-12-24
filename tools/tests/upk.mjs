@@ -14,6 +14,7 @@ eq("not due", R.owing(loan, 88 * D), { due: 0, days: 12 }); eq("due", R.owing(lo
 eq("two paid", R.paidOff(loan, 2), { ...loan, left: 58, due: 170 * D }); eq("paid off", R.paidOff({ ...loan, left: 1 }, 1).kind, "");
 const up = { jumps: 20, fuel: 9, days: 7, loan }, rows = R.billFor({ size: "colossal", upkeep: up, people: 4, due: 1 });
 eq("a bill", rows.map(r => [r.id, r.n, r.each]), [["docking", 1, 20], ["storage", 0, 200], ["fuel", 9, 50], ["supplies", 28, 10], ["maintenance", 1, 200], ["loan", 1, 2000]]);
+eq("in a bay of its own prices", R.billFor({ size: "colossal", upkeep: { ...up, loan: { kind: "" } }, port: { docking: 50, storage: 500, fuel: 75, supplies: 15, maintenance: 300, out: ["fuel"] } }).map(r => [r.n, r.each]), [[1, 50], [0, 500], [0, 75], [7, 15], [1, 300]]);
 eq("its total", R.billTotal(rows), 2950);
 eq("a bigger ship", R.billFor({ size: "colossalFrigate", upkeep: { ...up, jumps: 3, loan: { kind: "" } } }).map(r => [r.n, r.each]), [[1, 20], [0, 200], [9, 5000], [7, 10], [0, 20000]]);
 eq("settled", R.settled(up, rows), { jumps: 0, fuel: 0, days: 0, loan: { ...loan, left: 59, due: 135 * D } });
