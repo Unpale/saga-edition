@@ -12,7 +12,8 @@
   ],
   "styles": [
     "styles/saga.css",
-    "styles/hud.css"
+    "styles/hud.css",
+    "styles/session.css"
   ],
   "languages": [
     {

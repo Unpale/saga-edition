@@ -62,7 +62,7 @@ async function pay(actors, cost, dice) {
   for ( const a of actors ) {
     const s = a.system;
     if ( cost === "wind" ) { if ( s.secondWind.used < s.secondWind.max ) await a.update({ "system.secondWind.used": s.secondWind.used + 1 }); }
-    else if ( cost === "force" ) await a.update({ "system.forcePoints.value": Math.max(0, s.forcePoints.value - 1) });
+    else if ( cost === "force" ) await a.update({ "system.forcePoints.value": Math.max(0, s.forcePoints.value - 1) }, { sagaSpent: true });
     else if ( cost === "condition" ) await a.update({ "system.condition": Math.min(SAGA.conditionTrack.length - 1, s.condition + 1) });
     else if ( cost === "damage" ) {
       const roll = await new foundry.dice.Roll(foundry.dice.Roll.validate(dice) ? dice : "2d6").evaluate();
