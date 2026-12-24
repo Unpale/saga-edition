@@ -10,10 +10,12 @@
     </div>
     {{#if leader}}<a class="follows" data-action="openLeader"><img src="{{leader.img}}" alt=""> {{localize "SAGA.Follower.follows" leader=leader.name}}</a>{{/if}}
     {{#if bond}}<a class="follows" data-action="apprenticeDo" data-do="master"><img src="{{bond.masterImg}}" alt=""> {{bond.follows}}</a>{{/if}}
+    {{#if commander}}<a class="follows" data-action="openCommander"><img src="{{commander.img}}" alt=""> {{localize "SAGA.Protocol.belongs" name=commander.name}}</a>{{/if}}
     <label class="cl" data-tooltip="{{localize (ifThen hasClasses 'SAGA.Npc.clTip' 'SAGA.Npc.clTypeTip')}}">
       <span>{{localize "SAGA.Npc.cl"}}</span>
       <input type="number" name="system.clManual" value="{{clTyped}}" placeholder="{{cl}}" min="0">
     </label>
+    {{#if maySimplify}}<button type="button" class="build" data-action="openProtocol" data-tooltip="{{localize 'SAGA.Protocol.openTip'}}" aria-label="{{localize 'SAGA.Protocol.open'}}"><i class="fa-solid fa-robot" inert></i></button>{{/if}}
     <button type="button" class="build" data-action="openBuild" data-tooltip="{{localize 'SAGA.Npc.buildTip'}}"><i class="fa-solid fa-wrench" inert></i></button>
   </div>
 

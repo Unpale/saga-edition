@@ -14,7 +14,7 @@
  */
 import { squaresOf } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
-import { leaderOf, followersOf, ledOf, setLed, orderNeed, noteOrder, unwalk, movesFor, mayOrder } from "./leading.mjs";
+import { leaderOf, followersOf, ledOf, setLed, orderNeed, noteOrder, unwalk, movesFor, mayOrder, commandersOf, swiftsFor } from "./leading.mjs";
 
 const ID = "saga-edition";
 export const SLOTS = ["standard", "move", "swift"];
@@ -322,6 +322,8 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
     if ( !game.user.isGM ) return false;
   }
   const entry = turnOf(actor);
+  // A simple droid has no actions: whatever it does besides what it was ordered to costs whoever has it on their turn.
+  if ( !entry && ["standard", "move", "swift", "fullRound"].includes(kind) ) { const boss = commandersOf(actor).find(a => turnOf(a)); if ( boss ) return takeAction(boss, "swift", { times: swiftsFor(kind, times), what: what ? `${actor.name}: ${what}` : actor.name }); }
   if ( !tracking() || !entry || !entry.isOwner || !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
   const squad = squadOf(entry, actor);
   let led = squad ? ledOf(squad.base, squad.leader) : null;

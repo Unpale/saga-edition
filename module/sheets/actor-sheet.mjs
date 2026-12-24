@@ -37,6 +37,8 @@ import { stepCount } from "../stacks.mjs";
 import { performRegimen, useSecret, mayJoinTradition, regimenContext, usePower, traditionWarning } from "../force.mjs";
 import { unleashedContext, useUnleashed } from "../unleashed.mjs";
 import { followersContext, followerAct } from "../followers.mjs";
+import { droidsContext, droidAct, openProtocol } from "../protocol.mjs";
+import { commanderOf } from "../leading.mjs";
 import { apprenticesContext, apprenticeAct } from "../apprentice.mjs";
 import { isDroid, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck } from "../droid.mjs";
 import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
@@ -105,6 +107,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       removeImmunity: SagaActorSheet.#removeImmunity,
       useCharge: SagaActorSheet.#useCharge,
       followerDo: SagaActorSheet.#followerDo,
+      droidDo: SagaActorSheet.#droidDo,
+      openProtocol: SagaActorSheet.#openProtocol,
+      openCommander: SagaActorSheet.#openCommander,
       apprenticeDo: SagaActorSheet.#apprenticeDo,
       openDowntime: () => openDowntime(),
       secondWind: SagaActorSheet.#secondWind,
@@ -255,7 +260,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       if ( this.tabGroups.primary === "destiny" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
     }
     // Followers have a tab where there are any, or something that brings them.
-    if ( (group === "primary") && tabs.followers && !followersContext(this.actor, weaponNumbers) && !apprenticesContext(this.actor) ) {
+    if ( (group === "primary") && tabs.followers && !followersContext(this.actor, weaponNumbers) && !apprenticesContext(this.actor) && !droidsContext(this.actor) ) {
       delete tabs.followers;
       if ( this.tabGroups.primary === "followers" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
     }
@@ -286,6 +291,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.unleashed = unleashedContext(actor);
     context.followers = followersContext(actor, weaponNumbers);
     context.apprentices = apprenticesContext(actor);
+    context.commanded = droidsContext(actor);
+    const commander = commanderOf(actor);
+    context.commander = commander ? { name: commander.name, img: commander.img } : null;
+    context.maySimplify = game.user.isGM && !!system.hasDroidSystems && !actor.pack && (actor.type !== "vehicle");
     context.destiniesOn = SAGA.options?.destinies !== false;
     context.grapple = grappleContext(actor);
     context.riding = ridingContext(actor);
@@ -1448,6 +1457,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
 
   /** A follower's card or an order on the Followers tab. */
   static #apprenticeDo(event, target) { return apprenticeAct(target.dataset.apprentice ? game.actors.get(target.dataset.apprentice) : this.actor, target.dataset.do); }
+  static #droidDo(event, target) { return droidAct(this.actor, target.dataset, event); }
+  static #openProtocol() { return openProtocol(this.actor); }
+  static #openCommander() { return commanderOf(this.actor)?.sheet.render({ force: true }); }
   static #followerDo(event, target) { return followerAct(this.actor, target.dataset, event); }
 
   static #recover() { return recover(this.actor); }

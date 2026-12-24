@@ -77,6 +77,11 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       droid: new f.SchemaField({ degree: int(1, { min: 1, max: 5 }), runSince: new f.NumberField({ required: true, nullable: true, initial: null }) }),
       // A follower: whom it follows, and the talent of theirs that brought it. Released: it follows nobody any more.
       follower: new f.SchemaField({ leader: new f.StringField({ required: true, blank: true, initial: "" }), talent: new f.StringField({ required: true, blank: true, initial: "" }), released: new f.BooleanField() }),
+      // A simple droid, run as a piece of equipment (protocol.mjs): whose it is, who else may order it about, and its orders.
+      protocol: new f.SchemaField({ on: new f.BooleanField(), master: new f.StringField({ required: true, blank: true, initial: "" }), also: new f.ArrayField(new f.StringField()),
+        damage: new f.StringField({ required: true, initial: "hp", choices: ["hp", "track"] }),
+        orders: new f.ArrayField(new f.SchemaField({ id: new f.StringField({ required: true, blank: true }), does: new f.StringField({ required: true, initial: "check", choices: Object.keys(SAGA.protocol.costs) }),
+          what: new f.StringField({ required: true, blank: true, initial: "" }), label: new f.StringField({ required: true, blank: true, initial: "" }), text: new f.StringField({ required: true, blank: true, initial: "" }), swift: int(1, { min: 0 }), per: int(1, { min: 0 }) })) }),
       // An apprentice: whom it is trained by, and what it is called. Knighted: its training is over (its master is still on record).
       apprentice: new f.SchemaField({ master: new f.StringField({ required: true, blank: true, initial: "" }), title: new f.StringField({ required: true, initial: "padawan", choices: ["padawan", "apprentice"] }), knighted: new f.BooleanField() }),
       credits: int(0, { min: 0 }),

@@ -13,7 +13,7 @@
  */
 
 import { SAGA } from "./config.mjs";
-import { leaderOf, followersOf, entryFor, vehicleOf } from "./leading.mjs";
+import { leaderOf, followersOf, commanderOf, commandedBy, entryFor, vehicleOf } from "./leading.mjs";
 import { pilotOf } from "./fleet.mjs";
 
 const ID = "saga-edition";
@@ -79,7 +79,7 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
   getCombatantsByActor(actor) {
     const own = super.getCombatantsByActor(actor);
     if ( own.length ) return own;
-    const who = (typeof actor === "string") ? game.actors.get(actor) : actor, leader = leaderOf(who);
+    const who = (typeof actor === "string") ? game.actors.get(actor) : actor, leader = leaderOf(who) ?? commanderOf(who);
     if ( leader ) return super.getCombatantsByActor(leader);
     // Aboard a vehicle that has the turn for all of them, or a vehicle that moves on its pilot's.
     const craft = vehicleOf(who), other = craft ?? ((who?.type === "vehicle") ? pilotOf(who) : null);
@@ -215,7 +215,7 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
 /** The followers who act on a combatant's turn, as small pictures in its row. */
 function followersInTracker(combat, root) {
   for ( const row of root?.querySelectorAll("[data-combatant-id]") ?? [] ) {
-    const actor = combat?.combatants.get(row.dataset.combatantId)?.actor, led = followersOf(actor).filter(a => !a.statuses.has("dead"));
+    const actor = combat?.combatants.get(row.dataset.combatantId)?.actor, led = [...followersOf(actor), ...commandedBy(actor, { own: true })].filter(a => !a.statuses.has("dead"));
     if ( !led.length || row.querySelector(".saga-led") ) continue;
     const strip = document.createElement("div");
     strip.className = "saga-led";
@@ -226,7 +226,7 @@ function followersInTracker(combat, root) {
 
 /** A follower is not put in the order: it acts on its leader's turn. */
 function keepOut(combatant) {
-  const leader = leaderOf(combatant.actor);
+  const leader = leaderOf(combatant.actor) ?? commanderOf(combatant.actor);
   if ( !leader || (!combatant.parent?.combatants.some(c => c.actor === leader) && !leader.getActiveTokens(false, true).length) ) return;
   ui.notifications.info(L("followerActs", { name: combatant.name, leader: leader.name }));
   return false;

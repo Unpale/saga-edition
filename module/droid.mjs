@@ -96,6 +96,9 @@ export function droidImmuneTo(kinds = []) {
   return kinds.filter(kind => SAGA.droidImmune.includes(kind));
 }
 
+/** Whether hits only wear a droid down the condition track (protocol.mjs). */
+const plain = actor => !!actor.system.protocol?.on && (actor.system.protocol.damage === "track");
+
 /** What a repair does: hit points equal to the droid's level, and persistent conditions gone. */
 export function repairOutcome({ hp, hpMax, level, total, dc = SAGA.droidRepair.dc }) {
   if ( total < dc ) return { ok: false, hp, healed: 0 };
@@ -170,7 +173,7 @@ export async function repairDroid(actor) {
   const s = actor.system;
   const able = game.actors.filter(other => other.isOwner && other.system.skills?.mechanics?.trained);
   if ( !able.length ) return ui.notifications.warn("SAGA.Droid.noMechanic", { localize: true });
-  const content = `<div class="saga-roll-dialog"><p class="hint">${escape(D("repairHint", { dc: SAGA.droidRepair.dc, level: s.level }))}</p>
+  const content = `<div class="saga-roll-dialog"><p class="hint">${escape(D(plain(actor) ? "repairPlain" : "repairHint", { dc: SAGA.droidRepair.dc, level: s.level }))}</p>
     <div class="form-group"><label>${escape(D("repairer"))}</label><div class="form-fields"><select name="who">
       ${able.map(other => `<option value="${other.id}">${escape(other.name)} (${other.system.skills.mechanics.total + (other === actor ? SAGA.droidRepair.self : 0) >= 0 ? "+" : ""}${other.system.skills.mechanics.total + (other === actor ? SAGA.droidRepair.self : 0)})${other === actor ? ` – ${escape(D("itself"))}` : ""}</option>`).join("")}
     </select></div></div></div>`;
@@ -184,11 +187,14 @@ export async function repairDroid(actor) {
   const roll = await new foundry.dice.Roll("1d20 + @mod", { mod }).evaluate();
   const out = repairOutcome({ hp: s.hp.value, hpMax: s.hp.max, level: s.level, total: roll.total });
   await roll.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: who }),
-    flavor: `${escape(D("repairCheck", { name: actor.name, dc: SAGA.droidRepair.dc }))}<p class="saga-banner">${escape(D(out.ok ? "repaired" : "notRepaired", { name: actor.name, healed: out.healed }))}</p>` });
+    flavor: `${escape(D("repairCheck", { name: actor.name, dc: SAGA.droidRepair.dc }))}<p class="saga-banner">${escape(D(out.ok ? (plain(actor) ? "goodAsNew" : "repaired") : "notRepaired", { name: actor.name, healed: out.healed }))}</p>` });
   if ( !out.ok ) return;
+  // One with no hit points to lose is as it was before it was hit. (Leaving the bottom of the track is what wakes it: see registerRecovery.)
+  if ( plain(actor) ) { await actor.update({ "system.condition": 0, "system.conditionPersistent": false }); if ( actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: false }); return; }
   // Hit points going up from 0 is what brings a disabled droid back: see wakeOnHealing.
+  const was = s.condition;
   await actor.update({ "system.hp.value": out.hp, "system.conditionPersistent": false });
-  if ( actor.statuses.has("unconscious") && (actor.system.condition < SAGA.conditionTrack.length - 1) ) await actor.toggleStatusEffect("unconscious", { active: false });
+  if ( (was === actor.system.condition) && actor.statuses.has("unconscious") && (actor.system.condition < SAGA.conditionTrack.length - 1) ) await actor.toggleStatusEffect("unconscious", { active: false });
 }
 
 /** Shut a willing droid down (a standard action), or start it up again. */
@@ -321,7 +327,7 @@ export function droidContext(actor) {
     heuristic: !!s.rules?.has("heuristicProcessor"),
     inhibited: s.droid.degree !== 4,
     shutDown: actor.statuses.has("shutDown"),
-    damaged: (s.hp.value < s.hp.max) || !!s.conditionPersistent,
+    damaged: (s.hp.value < s.hp.max) || !!s.conditionPersistent || (plain(actor) && (s.condition > 0)),
     custom: !s.droidChassis,
     cost: (() => {
       const c = droidCost((actor.itemTypes.droidSystem ?? []).map(item => ({ name: item.name, ...item.system })), s.size);

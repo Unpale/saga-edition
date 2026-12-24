@@ -229,6 +229,12 @@ SAGA.heirlooms = {
   darkSide: { modifiers: [steepedIn("attack.all"), steepedIn("skill.all")] },
   lightSide: { effects: ["attacked", "allyAttacked", "foeCheck"].map(symbolOf) }
 };
+/**
+ * Simple droids (protocol.mjs): what each kind of order costs whoever gives it, in swift actions, and how often in a turn (0: as often as they like);
+ * how many orders a droid that simple should have; what its help is worth; and what telling it to recover takes.
+ */
+SAGA.protocol = { most: 5, aid: 2, recover: { swift: 2, per: 1 },
+  costs: { move: { swift: 1, per: 2 }, attack: { swift: 1, per: 1 }, full: { swift: 2, per: 1 }, aidAttack: { swift: 1, per: 1 }, check: { swift: 1, per: 1 }, aidSkill: { swift: 1, per: 1 }, other: { swift: 1, per: 1 } } };
 SAGA.darkSideTrees = ["Dark Side", "Dark Side Devotee", "Sith", "Sith Alchemy", "Sith Commander", "Krath"];
 /** An artillery strike called in: the check, and the points over it that are worth +1 on its attack. */
 SAGA.artillery = { dc: 15, per: 2 };

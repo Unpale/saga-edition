@@ -85,4 +85,30 @@
   </div>
   {{/if}}
   {{/if}}
+  {{#if commanded}}
+  <div class="block-head"><h3>{{localize "SAGA.Protocol.title"}}</h3></div>
+  <ul class="saga-roster">
+    {{#each commanded.rows}}
+    <li class="{{#if dead}}dead{{/if}}{{#if down}} down{{/if}}">
+      {{#if open}}<a class="face" data-action="droidDo" data-do="open" data-droid="{{id}}" data-tooltip="{{localize 'SAGA.Follower.sheet' name=name}}"><img src="{{img}}" alt=""></a>{{else}}<span class="face"><img src="{{img}}" alt=""></span>{{/if}}
+      <div class="who">
+        <span class="name">{{name}}</span>
+        {{#if line}}<small>{{line}}</small>{{/if}}
+        {{#if stateLabel}}<span class="state {{state}}">{{stateLabel}}</span>{{/if}}
+      </div>
+      <div class="life">{{#if track}}<span class="pips">{{#each steps}}<i class="{{#if on}}on{{/if}}"></i>{{/each}}</span>{{else}}<span class="bar"><i style="width: {{pct}}%"></i></span><b>{{hp}}</b> / {{hpMax}}{{/if}}{{#if penalty}}<span class="worse" data-tooltip="{{localize 'SAGA.Condition.label'}}">{{penalty}}</span>{{/if}}</div>
+      <div class="figures three">{{#each figures}}<span><b>{{value}}</b>{{localize label}}</span>{{/each}}</div>
+      <div class="bids">
+        {{#each orders}}<button type="button" class="spend apply" data-action="droidDo" data-do="order" data-droid="{{../id}}" data-order="{{id}}" {{#if tip}}data-tooltip="{{tip}}"{{/if}} {{#if off}}disabled{{/if}}><span>{{name}}</span>{{#if left}} <small>{{left}}</small>{{/if}} {{#if swift}}{{{sagaAction "swift" swift}}}{{else}}<small>{{localize "SAGA.Action.free"}}</small>{{/if}}</button>{{/each}}
+        {{#if recover}}<button type="button" class="spend apply" data-action="droidDo" data-do="recover" data-droid="{{id}}"><span>{{localize "SAGA.Follower.recover"}}</span> {{{sagaAction "swift" recoverSwift}}}</button>{{/if}}
+      </div>
+      {{#if (or canPlace canRepair isGM)}}<div class="foot">
+        {{#if canPlace}}<button type="button" class="regain" data-action="droidDo" data-do="place" data-droid="{{id}}" data-tooltip="{{localize 'SAGA.Follower.placeTip' name=name}}"><i class="fa-solid fa-location-dot" inert></i> {{localize "SAGA.Follower.place"}}</button>{{/if}}
+        {{#if canRepair}}<button type="button" class="regain" data-action="droidDo" data-do="repair" data-droid="{{id}}"><i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "SAGA.Droid.repairButton"}}</button>{{/if}}
+        {{#if isGM}}<button type="button" class="regain" data-action="droidDo" data-do="setup" data-droid="{{id}}">{{localize "SAGA.Protocol.change"}}</button>{{/if}}
+      </div>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
 </section>

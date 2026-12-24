@@ -6,7 +6,7 @@
  *     can be switched on again. Out of combat nothing is counted: the time left is a field of the upgrade.
  *     A shield generator has no switch of its own: it runs while the armor's shield is up.
  */
-import { followersOf } from "./leading.mjs";
+import { followersOf, commandedBy } from "./leading.mjs";
 
 const ID = "saga-edition";
 const R = (key, data) => data ? game.i18n.format(`SAGA.Run.${key}`, data) : game.i18n.localize(`SAGA.Run.${key}`);
@@ -112,6 +112,6 @@ export function registerRunning() {
     if ( !(("turn" in changed) || ("round" in changed)) || (options?.direction === -1) || !combat.started ) return;
     if ( !game.users.activeGM?.isSelf ) return;
     const actor = combat.combatant?.actor;
-    for ( const a of [actor, ...followersOf(actor)] ) if ( a ) tickRunning(a);
+    for ( const a of [actor, ...followersOf(actor), ...commandedBy(actor, { own: true })] ) if ( a ) tickRunning(a);
   });
 }

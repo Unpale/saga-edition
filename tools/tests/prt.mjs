@@ -1,0 +1,25 @@
+// Simple droids: who may order one and how often, what its orders cost, the orders it starts with, and damage that only wears down its condition.
+import { pathToFileURL } from "node:url";
+globalThis.foundry = { utils: { deepClone: structuredClone, escapeHTML: s => s } }; globalThis.Hooks = { on() {}, once() {} };
+const load = m => import(pathToFileURL(`${process.argv[2]}/module/${m}.mjs`));
+const R = await load("protocol"), { SAGA } = await load("config");
+let pass = 0, fail = 0; const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
+const at = (round, turn, combat = "c") => ({ combat, round, turn }), last = { ...at(2, 3), by: "ann", n: { move: 1 } };
+eq("the same one goes on", R.mayCommand(last, "ann", at(2, 3)), true);
+eq("another later that round", R.mayCommand(last, "bob", at(2, 5)), false);
+eq("another before its next turn", R.mayCommand(last, "bob", at(3, 1)), false);
+eq("another whose last turn came after it", R.mayCommand(last, "bob", at(3, 5)), true);
+eq("a round and more later", R.mayCommand(last, "bob", at(4, 0)), true);
+eq("another fight, or none", [R.mayCommand(last, "bob", at(2, 5, "d")), R.mayCommand(last, "bob", null)], [true, true]);
+const twice = R.noteGiven(last, "ann", at(2, 3), "move"), next = R.noteGiven(twice, "ann", at(3, 3), "aid");
+eq("counted on the turn", [R.givenNow(twice, at(2, 3), "move"), R.givenNow(twice, at(3, 3), "move"), next.n], [2, 0, { aid: 1 }]);
+const { swiftsFor } = await load("leading");
+eq("what its own actions cost another", [swiftsFor("swift"), swiftsFor("swift", 2), swiftsFor("swift", 3), swiftsFor("move"), swiftsFor("standard"), swiftsFor("fullRound")], [1, 1, 2, 1, 1, 2]);
+const c = SAGA.protocol.costs;
+eq("what orders cost", ["move", "attack", "full", "aidAttack", "check"].map(k => [c[k].swift, c[k].per]), [[1, 2], [1, 1], [2, 1], [1, 1], [1, 1]]);
+eq("a fighter's orders", R.startingOrders({ weapon: "w", skills: 2 }).map(o => o.does), ["move", "attack", "aidAttack", "check", "aidSkill"]);
+eq("a helper's orders", R.startingOrders({ skills: 3 }).map(o => o.does), ["move", "check", "aidSkill"]);
+const d = (full, condition, threshold = 15) => { const r = R.trackDamage({ full, threshold, condition }); return [r.condition, r.steps, r.outcome]; };
+eq("a hit", d(3, 0), [1, 1, ""]); eq("over the threshold", d(15, 0), [5, 5, "disabled"]); eq("over it, hurt already", d(20, 3), [5, 2, "disabled"]);
+eq("the last step", d(1, 4), [5, 1, "disabled"]); eq("nothing gets through", d(0, 2), [2, 0, ""]);
+console.log(`${pass} pass, ${fail} fail`);

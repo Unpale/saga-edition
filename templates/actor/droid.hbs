@@ -7,6 +7,7 @@
     <span class="hint" {{#if droid.cost.uncounted}}data-tooltip="{{localize 'SAGA.Droid.costUncounted'}}: {{droid.cost.uncounted}}"{{/if}}>{{localize "SAGA.Droid.systemsCost"}}: {{droid.cost.total}}{{#if droid.cost.uncounted}} +{{/if}}</span>
     {{#if droid.custom}}{{#if droid.abilities}}<span class="hint">{{localize "SAGA.Droid.fromDegree"}}: {{droid.abilities}}</span>{{/if}}{{else}}<span class="hint">{{localize "SAGA.Droid.fromChassis"}}</span>{{/if}}
     <span class="head-actions">
+      {{#if maySimplify}}<button type="button" class="add" data-action="openProtocol"><i class="fa-solid fa-robot" inert></i> {{localize "SAGA.Protocol.open"}}</button>{{/if}}
       <button type="button" class="add" data-action="repairDroid" data-tooltip="{{localize 'SAGA.Droid.repairTip'}}" {{#unless droid.damaged}}disabled{{/unless}}><i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "SAGA.Droid.repairTitle"}}</button>
       <button type="button" class="add" data-action="rechargeDroid" data-tooltip="{{localize 'SAGA.Droid.rechargeTip'}}"><i class="fa-solid fa-battery-full" inert></i> {{localize "SAGA.Droid.recharge"}}</button>
       <button type="button" class="add" data-action="toggleShutDown" data-tooltip="{{localize 'SAGA.Droid.shutDownTip'}}"><i class="fa-solid fa-power-off" inert></i> {{localize (ifThen droid.shutDown "SAGA.Droid.startUp" "SAGA.Droid.shutDown")}}</button>

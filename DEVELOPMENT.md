@@ -1860,3 +1860,13 @@ The figures are `SAGA.darkSites`; words under `SAGA.DarkSite`. Test: `tools/test
   count for every roll (not only those with that weapon) and share one count of uses; a `darkSide` amount on any option raises the score when it is used (`markUsed`).
 - `triggerOtherDark` on an effect: only for a creature with a Dark Side Score. `roomFor` is the one modification more, in the shape `clashes` takes.
 - **A lightsaber** that is one can be attuned to by any Force-sensitive (`inherits` in `blades.mjs`); they then count as its builder. The 24 hours are said, not counted.
+
+## Simple droids
+
+A droid run as equipment: it keeps its sheet, has no turn, and is given orders that cost its commander swift actions. `module/protocol.mjs` does the work, `module/protocol-window.mjs` is the GM's window (kept apart so that damage.mjs, which needs `trackDamage`, loads offline), `tools/tests/prt.mjs` tests the pure parts.
+
+- **On the actor**, `system.protocol`: `on`, `master` and `also` (uuids of who may order it), `damage` (`hp` or `track`), and `orders`, each `{ id, does, what, label, text, swift, per }`. `what` is a weapon id, melee/ranged, or a skill key; empty means it is chosen when the order is given. `per` 0 is no limit. Usual costs are in `SAGA.protocol`.
+- **Whose turn**: `commanderOf`, `commandersOf` and `commandedBy` in leading.mjs. The droid is kept out of initiative and shown under its owner's portrait. Whatever else it does on that turn (aiming, drawing) goes through `takeAction`, which charges its commander by `swiftsFor`.
+- **Limits** are kept in the droid's `ordered` flag, one record for the last turn it was ordered on. Someone else may order it only once a turn of theirs has ended since. A player is refused; the GM is warned and goes on.
+- **Condition only**: `applyDamageTo` leaves hit points alone; a hit is one step, one that meets the threshold five. A hit fully stopped by a shield or damage reduction moves nothing. A successful repair clears the track.
+- **Handing it over** (`setProtocol`) links its token, makes it friendly, puts its attack weapon in hand, and makes the commanders' players owners. What they could do before is in the `protocolGave` flag and is put back on release.

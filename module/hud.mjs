@@ -16,7 +16,7 @@ import { SAGA } from "./config.mjs";
 import { turnOf, cellsFor, toggleCell, undoLast, tracking, giveExtra } from "./turn.mjs";
 import { delay, ready, actNow, takeReadied, passTurn } from "./waiting.mjs";
 import { opportunitiesOf } from "./threat.mjs";
-import { followersOf, crewOf } from "./leading.mjs";
+import { followersOf, commandedBy, crewOf } from "./leading.mjs";
 import { runs, waiting, turnAside, takeAnswer, favourites, toggleFavourite, GROUPS, anyTime } from "./reactions.mjs";
 import { onRelay, relay } from "./relay.mjs";
 
@@ -108,7 +108,7 @@ function card({ entry, n = 1, now = false }, combat, { lent = null, held = false
   const word = entry.isDefeated ? H("out") : unaware ? H("unaware") : readied ? game.i18n.localize("SAGA.Waiting.readied") : "";
   const doer = (now && (entry.actor?.type === "vehicle")) ? (focus(entry).actor ?? crewOf(entry.actor)[0] ?? entry.actor) : entry.actor;
   const cells = lent ?? ((now && tracking() && entry.actor) ? cellsFor(doer) : null);
-  const led = now ? [...followersOf(entry.actor).filter(a => !a.statuses.has("dead")), ...crewOf(entry.actor)].slice(0, 6) : [];
+  const led = now ? [...[...followersOf(entry.actor), ...commandedBy(entry.actor, { own: true })].filter(a => !a.statuses.has("dead")), ...crewOf(entry.actor)].slice(0, 6) : [];
   const figure = hp ? `<span class="hpn">${(now || list) ? `${hp.value}/${hp.max}` : hp.value}</span>` : "";
   const bar = hp ? `<span class="hp">${Array.fromRange(10).map(i => `<i class="${(i < Math.ceil(share * 10)) ? ((share <= 0.3) ? "l" : "f") : ""}"></i>`).join("")}</span>` : "";
   const name = `<span class="nm">${esc(lent ? `${entry.name}: ${lent.map(c => c.label).join(", ")}` : entry.name)}</span>`;

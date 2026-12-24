@@ -1164,7 +1164,9 @@
       "quirkRoll": "Roll on the quirk table",
       "quirkPick": "Choose a quirk",
       "quirkGiven": "{name} now has the quirk {quirk}.",
-      "quirksWiped": "The memory wipe takes away {name}'s quirks: {quirks}."
+      "quirksWiped": "The memory wipe takes away {name}'s quirks: {quirks}.",
+      "goodAsNew": "{name} is repaired and back in working order.",
+      "repairPlain": "One hour of work and a Mechanics check against DC {dc} puts it back in working order. A droid repairing itself takes -5."
     },
     "DroidSystem": {
       "locomotion": "Locomotion",
@@ -9462,6 +9464,96 @@
         "died": "{name} died pursuing their destiny with it"
       },
       "make": "An heirloom instead: {type}"
+    },
+    "Protocol": {
+      "title": "Droids",
+      "open": "Run as equipment",
+      "openTip": "Hand this droid to a player as equipment, with a few simple orders",
+      "window": "{name}: Droid Orders",
+      "belongs": "{name}'s droid",
+      "change": "Change its orders",
+      "owner": "Belongs To",
+      "others": "Also Takes Orders From",
+      "noHeroes": "There is no character to give it to yet.",
+      "damage": "Damage",
+      "damageBy": {
+        "hp": "Hit points",
+        "track": "Condition only"
+      },
+      "trackTip": "Its hit points are not counted. Each hit moves it one step down the condition track; a hit that meets its damage threshold moves it five.",
+      "orders": "Orders",
+      "about": "With what",
+      "add": "Add an order",
+      "tooMany": "A droid this simple should have no more than {n} orders.",
+      "start": "Hand it over",
+      "save": "Save orders",
+      "stop": "Run it as a character again",
+      "started": "{name} is now on {master}'s Followers tab, ready for orders.",
+      "bringIn": "Bring the droid into the world first, then set it up from there.",
+      "head": {
+        "does": "Order",
+        "label": "Name",
+        "swift": "Swift",
+        "per": "Per turn"
+      },
+      "does": {
+        "move": "Move",
+        "attack": "Attack",
+        "full": "Full attack",
+        "aidAttack": "Help an attack",
+        "check": "Skill check",
+        "aidSkill": "Help a skill check",
+        "other": "Something else"
+      },
+      "kind": {
+        "all": "Any attack",
+        "melee": "Melee attack",
+        "ranged": "Ranged attack"
+      },
+      "anyWeapon": "Any weapon",
+      "anyTrained": "Any trained skill",
+      "whatItDoes": "What it does",
+      "say": {
+        "move": "Move {n} squares",
+        "attack": "Attack: {weapon}",
+        "full": "Full attack: {weapon}",
+        "aidAttack": {
+          "all": "Help an attack",
+          "melee": "Help a melee attack",
+          "ranged": "Help a ranged attack"
+        },
+        "aidSkill": "Help with {skill}",
+        "aidAnySkill": "Help with a skill",
+        "anySkill": "Skill check"
+      },
+      "aidTip": "+2 for you, or for the one ally you have targeted",
+      "moves": "{name} may move up to {squares} squares now.",
+      "helps": "{name} helps {whom}: +{amount} on {what}.",
+      "helpOf": "{name}'s help",
+      "next": {
+        "all": "the next attack",
+        "melee": "the next melee attack",
+        "ranged": "the next ranged attack",
+        "skill": "the next {skill} check"
+      },
+      "recovers": "{name} recovers a step on the condition track.",
+      "noWeapon": "{name} has no weapon to attack with.",
+      "cannot": "{name} is in no state to take orders.",
+      "needsRepair": "{name} needs repairs before it can recover.",
+      "helpless": "{name} is in no state to give orders.",
+      "notNow": "{name} can give orders only on their own turn.",
+      "taken": "{name} is still busy with {by}'s orders.",
+      "often": "\"{order}\" can be given only {n} time(s) a turn.",
+      "lentBy": "{name}'s droid",
+      "off": "Shut down",
+      "disabled": "Disabled",
+      "busy": "Busy with {by}'s orders",
+      "hit": {
+        "nothing": "{name} is hit, but nothing gets through.",
+        "step": "{name} is hit: 1 step down the condition track.",
+        "worn": "{name} is hit and has had enough: it is disabled at the bottom of the condition track.",
+        "wrecked": "The hit met {name}'s damage threshold ({threshold}): 5 steps down the condition track. It is disabled."
+      }
     }
   }
 }

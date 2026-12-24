@@ -4,7 +4,7 @@
  * when there is something to say; of a creature no player runs, to the GM alone.
  */
 import { roundsOf } from "./effects.mjs";
-import { followersOf, tokenOn } from "./leading.mjs";
+import { followersOf, commandedBy, tokenOn } from "./leading.mjs";
 
 const ID = "saga-edition";
 const R = (key, data) => data ? game.i18n.format(`SAGA.Remind.${key}`, data) : game.i18n.localize(`SAGA.Remind.${key}`);
@@ -28,7 +28,7 @@ export async function remindTurn(combat) {
   if ( !acting || !game.users.activeGM?.isSelf ) return;
   await remind(combat, acting, combat.combatant.name, combat.combatant.token);
   // The followers who act on this turn, each for itself.
-  for ( const follower of followersOf(acting) ) if ( !follower.statuses.has("dead") ) await remind(combat, follower, follower.name, tokenOn(follower, combat.combatant.token?.parent));
+  for ( const follower of [...followersOf(acting), ...commandedBy(acting, { own: true })] ) if ( !follower.statuses.has("dead") ) await remind(combat, follower, follower.name, tokenOn(follower, combat.combatant.token?.parent));
 }
 
 async function remind(combat, actor, called, token) {

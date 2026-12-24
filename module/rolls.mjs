@@ -830,10 +830,12 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     // What kind of attack it is: one of these, and what a full attack may add.
     const kinds = [chip("kind", AD("standard"), { radio: true, value: "standard", on: !use?.kind }),
       ...(attack.kind === "melee" ? [chip("kind", S("short.charge"), { radio: true, value: "charge", tip: S("charge") })] : []),
-      chip("kind", S("short.fullAttack"), { radio: true, value: "fullAttack", tip: AD("fullTip") }),
+      chip("kind", S("short.fullAttack"), { radio: true, value: "fullAttack", tip: AD("fullTip"), on: use?.kind === "fullAttack" }),
       chip("kind", S("short.opportunity"), { radio: true, value: "opportunity", tip: S("opportunity"), on: use?.kind === "opportunity" }),
       // Against a helpless creature: a coup de grace.
-      ...((situation?.fixed ?? []).includes("targetHelpless") ? [chip("kind", S("short.coupDeGrace"), { radio: true, value: "coupDeGrace", tip: S("coupDeGrace") })] : [])];
+      ...((situation?.fixed ?? []).includes("targetHelpless") ? [chip("kind", S("short.coupDeGrace"), { radio: true, value: "coupDeGrace", tip: S("coupDeGrace") })] : [])]
+      // (Ordered as one kind of attack, it is that kind.)
+      .filter((k, i, all) => !use?.only || (k === all.find(x => x.includes(`value="${use.kind || "standard"}"`))));
     const adds = [
       ...options.bonuses.map((b, i) => b.attacks ? chip(`bonus.${i}`, b.short, { cls: (b.action === "standard") ? "" : "needs-full", small: amount(b), tip: `${b.label}${isSpent(b) ? ` ${L(`used.${b.span || "encounter"}`)}` : ""}`, off: isSpent(b) }) : ""),
       ...(canTwo ? [chip("twoWeapons", Ar("twoWeapons"), { cls: "needs-full", small: otherWeapon.id === it.id ? AD("bothEnds") : otherWeapon.name, tip: Ar("twoWeaponsTip", { penalty: SAGA.twoWeaponPenalty }) })] : [])
@@ -1382,7 +1384,7 @@ export function rollWeaponAttack(actor, item, { asClub = false, fast = false, th
       + w.attackWarnings.map(text => ` \u2013 ${text}`).join(""),
     targets: w.fixed ? [] : [`attack.${w.kind}`],
     // An attack something else grants (a Force power): its tags, and no action of its own.
-    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null } : null
+    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", only: !!granted.only, sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null } : null
   }).then(made => made);
 }
 

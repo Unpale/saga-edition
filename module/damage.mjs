@@ -8,6 +8,7 @@ import { immuneTo } from "./immunity.mjs";
 import { takeAction } from "./turn.mjs";
 import { SAGA } from "./config.mjs";
 import { leaderOf, masterOf } from "./leading.mjs";
+import { trackDamage } from "./protocol.mjs";
 import { angledShield, under } from "./fleet.mjs";
 import { isUnit, wornBy, unitDown } from "./battalion.mjs";
 
@@ -210,6 +211,12 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     // Half of anything but an area attack is lost on a battalion; a natural 20 is not.
     massed: isUnit(actor) && !inArea && !whole
   });
+  // A simple droid may have only its condition to lose: a step for a hit, five for one that meets its threshold.
+  const plain = !!(s.protocol?.on && (s.protocol.damage === "track") && (r.outcome !== "immune"));
+  if ( plain ) {
+    const full = Math.max(0, amount - r.reduced);
+    Object.assign(r, trackDamage({ full, threshold: noThreshold ? Infinity : thresholdWas, condition: s.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1 }), { taken: full, fromTemp: 0, hp: s.hp.value, temp: s.hp.temp ?? 0 });
+  }
   // Its hit points falling below an attrition number wear it down for good.
   const worn = isUnit(actor) ? wornBy({ hp: r.hp, max: s.hp.max, lost: s.unit.lost, condition: r.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1 }) : null;
   if ( worn ) { r.condition = worn.condition; r.steps = worn.condition - s.condition; }
@@ -249,7 +256,9 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( isUnit(actor) && !inArea && (r.taken > 0) ) lines.push(game.i18n.localize(whole ? "SAGA.Unit.notHalved" : "SAGA.Unit.halved"));
   if ( worn?.more && (r.hp > 0) ) lines.push(game.i18n.format("SAGA.Unit.wears", { n: worn.more }));
   if ( worn && !r.outcome && r.overThreshold ) lines.push(t("threshold", { threshold: thresholdWas }));
-  if ( (r.outcome === "immune") || worn ) { /* nothing more to say */ }
+  if ( plain ) { lines.length = 0; if ( shielded?.absorbed ) lines.push(t("shield", { absorbed: shielded.absorbed, rating: shielded.rating })); if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
+    lines.push(game.i18n.format(`SAGA.Protocol.hit.${!r.taken ? "nothing" : r.outcome ? (r.overThreshold ? "wrecked" : "worn") : "step"}`, { name: actor.name, threshold: thresholdWas })); }
+  else if ( (r.outcome === "immune") || worn ) { /* nothing more to say */ }
   else if ( r.outcome ) lines.push(t(r.outcome, { threshold: thresholdWas }));
   else if ( kind && r.steps ) lines.push(t("thresholdTwo", { threshold: thresholdWas }));
   else if ( r.steps ) lines.push(t("threshold", { threshold: thresholdWas }));
@@ -285,7 +294,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     if ( quirk.total > fort ) await actor.setFlag("saga-edition", "quirkDue", true);
   }
   // Optional rule: a droid brought to 0 hit points may lose a limb instead and keep going on 1 hit point.
-  const sacrifice = SAGA.options?.sacrificialAppendage && s.hasDroidSystems && (down || (r.outcome === "dead"))
+  const sacrifice = SAGA.options?.sacrificialAppendage && !plain && s.hasDroidSystems && (down || (r.outcome === "dead"))
     && (actor.itemTypes.droidSystem ?? []).some(item => item.system.appendage);
   // Killed, with a Force Point to spend: death can be avoided at once, even if one was spent earlier in the round.
   // (A follower is saved by a Force Point of its leader's.)

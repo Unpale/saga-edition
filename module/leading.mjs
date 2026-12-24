@@ -94,6 +94,29 @@ export function followersOf(actor) {
   return game.actors.filter(a => (a.type === "npc") && a.system.follower?.leader && !a.system.follower.released && (a.system.follower.leader === actor.uuid));
 }
 
+/** Whoever owns a droid that is run as a piece of equipment (protocol.mjs). Null: it is nobody's, or a character of its own. */
+export function commanderOf(actor) {
+  const p = actor?.system?.protocol;
+  if ( !p?.on || !p.master ) return null;
+  try { return fromUuidSync(p.master) ?? null; } catch { return null; }
+}
+
+/** What an action of a simple droid's own costs whoever orders it, in swift actions: up to two swift, a move or a standard action one, more than that two. */
+export const swiftsFor = (kind, times = 1) => (kind === "swift") ? ((times > 2) ? 2 : 1) : (kind === "fullRound") ? 2 : Math.max(1, times);
+
+/** Everyone who may order a simple droid about, its owner first. */
+export function commandersOf(actor) {
+  const p = actor?.system?.protocol;
+  if ( !p?.on ) return [];
+  return [p.master, ...p.also].map(uuid => { try { return uuid ? fromUuidSync(uuid) : null; } catch { return null; } }).filter(Boolean);
+}
+
+/** The simple droids an actor may give orders to; with `own`, only those that are its own. */
+export function commandedBy(actor, { own = false } = {}) {
+  if ( !actor || !globalThis.game?.actors ) return [];
+  return game.actors.filter(a => a.system.protocol?.on && ((a.system.protocol.master === actor.uuid) || (!own && a.system.protocol.also.includes(actor.uuid))));
+}
+
 /** Whoever trains an apprentice (a Padawan). Null: nobody, or it has been knighted. */
 export function masterOf(actor) {
   const a = actor?.system?.apprentice;
@@ -126,7 +149,7 @@ export function groupOn(actor) {
   if ( !actor ) return [];
   const craft = craftOf(actor);
   const flies = craft?.system.stations.some(st => (st.role === "pilot") && (st.actor === actor.uuid)) ? [craft] : [];
-  return [...new Set([actor, ...followersOf(actor), ...crewOf(actor), ...flies])];
+  return [...new Set([actor, ...followersOf(actor), ...commandedBy(actor, { own: true }), ...crewOf(actor), ...flies])];
 }
 
 /** An actor's combatant in a combat: its own, or its leader's when it is a follower. */
@@ -134,7 +157,7 @@ export function entryFor(combat, actor) {
   if ( !combat || !actor ) return null;
   const own = combat.combatants.find(c => c.actor === actor);
   if ( own ) return own;
-  const leader = leaderOf(actor);
+  const leader = leaderOf(actor) ?? commanderOf(actor);
   return leader ? (combat.combatants.find(c => c.actor === leader) ?? null) : null;
 }
 
