@@ -22,7 +22,8 @@
     {
       "src": "styles/theme.css",
       "layer": null
-    }
+    },
+    "styles/galaxy.css"
   ],
   "languages": [
     {
