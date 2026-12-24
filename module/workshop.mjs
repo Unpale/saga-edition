@@ -18,6 +18,7 @@ import { ammoView, ammoGaugeHTML, reload } from "./ammo.mjs";
 import { weaponNumbers, rollContext } from "./rolls.mjs";
 import { describeModifier } from "./modifiers.mjs";
 import { logHistory } from "./history.mjs";
+import { roomFor } from "./heirloom.mjs";
 import { SAGA } from "./config.mjs";
 
 const ID = "saga-edition";
@@ -257,7 +258,7 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
     const words = this.query.toLowerCase().split(/\s+/).filter(Boolean);
     // What does not go on this item is left out, unless it is asked for.
     // What is on the item, and in the basket for it, that another upgrade might not sit beside.
-    const beside = key => [...fitted.map(u => ({ name: u.name, alone: u.system.alone, oneMoreOf: u.system.oneMoreOf })), ...this.basket.filter(e => e.key !== key).map(e => ({ name: e.name, alone: e.alone, oneMoreOf: e.oneMoreOf }))];
+    const beside = key => [...roomFor(item), ...fitted.map(u => ({ name: u.name, alone: u.system.alone, oneMoreOf: u.system.oneMoreOf })), ...this.basket.filter(e => e.key !== key).map(e => ({ name: e.name, alone: e.alone, oneMoreOf: e.oneMoreOf }))];
     const whyNot = (limits, name, key) => [...unfitWords(limits, planned), ...clashes({ ...limits, name }, beside(key)).map(r => game.i18n.format(`SAGA.Upgrade.unfit.${r.key}`, r.data))];
     const goesOn = (limits, name, key) => this.misfits || !whyNot(limits, name, key).length;
     // At the workstation, a part a project holds (one being built, or waiting for its fitting to be tried again) is not loose.

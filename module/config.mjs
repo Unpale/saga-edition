@@ -217,6 +217,18 @@ SAGA.consoleFind = { general: { dc: 15, takes: "1", unit: "minute" }, specific: 
 SAGA.consoleWipe = 10;
 /** Dark side sites: what each adds to dark side powers. The talent trees whose Force Points such a place pays for the dark. */
 SAGA.darkSites = { minor: 1, major: 2, extreme: 5 };
+/**
+ * What an heirloom item can give whoever has it (heirloom.mjs): modifiers and effects of the item, their words under SAGA.Heirloom.line, and
+ * "oneMoreOf", a set of upgrades of which one more goes on it. Favourable circumstances are a +2.
+ */
+const symbolOf = trigger => ({ label: "light", applies: "self", duration: "manual", action: "reaction", uses: "1", usesPer: "encounter", usesKey: "heirloom", trigger, triggerOtherDark: true, addsToRoll: "-@target.darkSide" });
+const steepedIn = target => ({ target, formula: "floor(@darkSide / 2)", type: "destiny", condition: "dark", confirm: true, per: "encounter", darkSide: 1 });
+SAGA.heirlooms = {
+  extraModification: { oneMoreOf: "modification" },
+  legendaryIcon: { modifiers: ["deception", "gatherInformation", "persuasion"].map(k => ({ target: `skill.${k}`, value: 2, type: "circumstance" })) },
+  darkSide: { modifiers: [steepedIn("attack.all"), steepedIn("skill.all")] },
+  lightSide: { effects: ["attacked", "allyAttacked", "foeCheck"].map(symbolOf) }
+};
 SAGA.darkSideTrees = ["Dark Side", "Dark Side Devotee", "Sith", "Sith Alchemy", "Sith Commander", "Krath"];
 /** An artillery strike called in: the check, and the points over it that are worth +1 on its attack. */
 SAGA.artillery = { dc: 15, per: 2 };

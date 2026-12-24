@@ -17,6 +17,7 @@ import { creditText } from "./config.mjs";
 import { logHistory } from "./history.mjs";
 import { promptCheck, forceOnCard } from "./rolls.mjs";
 import { downtimeOn } from "./downtime.mjs";
+import { roomFor } from "./heirloom.mjs";
 
 const ID = "saga-edition";
 
@@ -488,7 +489,7 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   const why = unfitWords(s, host);
   if ( why.length ) return refused(U("doesNotFit", { name: upgrade.name, item: host.name, why: why.join("; ") }));
   const others = fittedTo(actor, host).filter(u => u !== upgrade);
-  const clash = clashes({ ...s.toObject(), name: upgrade.name }, others.map(u => ({ name: u.name, alone: u.system.alone, oneMoreOf: u.system.oneMoreOf })));
+  const clash = clashes({ ...s.toObject(), name: upgrade.name }, [...others.map(u => ({ name: u.name, alone: u.system.alone, oneMoreOf: u.system.oneMoreOf })), ...roomFor(host)]);
   if ( clash.length ) return refused(U("doesNotFit", { name: upgrade.name, item: host.name, why: clash.map(r => U(`unfit.${r.key}`, r.data)).join("; ") }));
   // Work that takes a feat is for whoever has it; done for the character by someone else, nothing is asked.
   if ( !byHand && s.needsRule && !actor.system.rules?.has(s.needsRule) ) return refused(U("needsFeat", { name: upgrade.name, rule: game.i18n.localize(`SAGA.Rule.${s.needsRule}`) }));

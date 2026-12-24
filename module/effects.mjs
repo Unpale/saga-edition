@@ -931,7 +931,8 @@ function inCombat(actor) {
 
 /** Count one use of each of these options. Those with no limit are ignored. */
 export async function markUsed(actor, options) {
-  const byItem = new Map();
+  const byItem = new Map(), dark = options.reduce((n, o) => n + (o?.raisesDark ?? 0), 0);
+  if ( dark ) await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + dark });
   for ( const o of options ) {
     if ( !o?.per ) continue;
     const item = actor.items.get(o.item);
@@ -941,7 +942,7 @@ export async function markUsed(actor, options) {
     if ( ["round", "turn"].includes(o.per) && !inCombat(actor) ) continue;
     if ( !byItem.has(item) ) byItem.set(item, item.system.toObject().modifiers);
     const modifier = byItem.get(item)[o.index];
-    if ( modifier ) modifier.used = (modifier.used ?? 0) + 1;
+    if ( modifier ) for ( const m of modifier.heirloom ? byItem.get(item).filter(x => x.heirloom && x.per) : [modifier] ) m.used = (m.used ?? 0) + 1;
   }
   for ( const [item, modifiers] of byItem ) await item.update({ "system.modifiers": modifiers });
 }

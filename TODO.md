@@ -4,8 +4,6 @@ Things decided on but not built yet.
 
 ## Rule sets to add
 
-- **Heirloom items.** Gear present when the Legacy destiny is fulfilled (or its owner dies pursuing a destiny) keeps one of four benefits;
-  an heirloom lightsaber can be attuned to by another.
 - **Simple droids.** A droid as equipment with a few orders that take swift actions, and the shorter way of counting damage to it.
 - **Ship upkeep.** Docking, fuel, supplies, servicing after twenty jumps, financing and loans, and what breaks when a ship is disabled.
 

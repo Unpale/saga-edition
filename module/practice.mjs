@@ -17,7 +17,7 @@ import { downtimeOn, stateNow } from "./downtime.mjs";
 import { promptCheck } from "./rolls.mjs";
 import { settle, fitUpgrade, unfitWords } from "./upgrades.mjs";
 import { changeCredits } from "./ledger.mjs";
-import { mayAttune, bladeOf } from "./blades.mjs";
+import { mayAttune, inherits, bladeOf } from "./blades.mjs";
 import { pickFrom } from "./picker.mjs";
 import { finishStudy } from "./holocron.mjs";
 
@@ -72,7 +72,7 @@ export function practiceContext(actor) {
     const early = tracked && (w.ready > today());
     return { ...w, title: P(`under.${w.kind}`, { name: w.name, old: w.fromName }), tags: [...(w.dc ? [P("dc", { dc: w.dc })] : []), ...w.parts.map(p => p.name), ...(early ? [P("readyDay", { day: w.ready })] : [])], button: P(w.tries ? "again" : "finish"), early: early && !game.user.isGM };
   });
-  return { build: sensitive, lacks, barred: !!lacks && !game.user.isGM, grow: sensitive && hasGrower(actor), work, attune: (actor.itemTypes.weapon ?? []).filter(i => mayAttune(actor, i)).map(i => ({ id: i.id, name: i.name })) };
+  return { build: sensitive, lacks, barred: !!lacks && !game.user.isGM, grow: sensitive && hasGrower(actor), work, attune: (actor.itemTypes.weapon ?? []).filter(i => mayAttune(actor, i)).map(i => ({ id: i.id, name: i.name, action: inherits(actor, i) ? "" : "fullRound" })) };
 }
 
 const save = (actor, list) => list.length ? actor.setFlag(ID, "forceWork", list) : actor.unsetFlag(ID, "forceWork");

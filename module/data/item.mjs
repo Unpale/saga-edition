@@ -70,6 +70,10 @@ const physical = (carry = "carried") => ({
   // then, for when they are gone. Empty: made by nobody known (bought, found, or made by the GM).
   madeBy: new f.StringField({ required: true, blank: true, initial: "" }),
   madeByName: new f.StringField({ required: true, blank: true, initial: "" }),
+  // Kept from a destiny (heirloom.mjs): what it gives, and whose it was.
+  heirloom: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Heirloom.field",
+    choices: { "": "SAGA.Heirloom.kind.none", ...Object.fromEntries(Object.keys(SAGA.heirlooms).map(key => [key, `SAGA.Heirloom.kind.${key}`])) } }),
+  heirloomOf: text("SAGA.Heirloom.of"),
   availability: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.availabilities.map(key => [key, `SAGA.Availability.${key}`])) }),
     { label: "SAGA.Item.Availability" })
 });
@@ -201,6 +205,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   confirm: new f.BooleanField(),
   // An option of a full attack that adds this many attacks with the weapon (Double Attack: 1).
   attacks: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  // Here because its item is an heirloom (heirloom.mjs): said of every roll, not only those with this weapon, and all such lines of an item share their uses.
+  heirloom: new f.BooleanField(),
   // Using it raises the Dark Side Score by this much.
   darkSide: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // For damage: extra dice of the weapon's own kind ("+1 die of damage").
@@ -596,6 +602,10 @@ export const automation = () => ({
     shoves: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     triggerFailBy: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     triggerLower: new f.BooleanField(),
+    // ... or only for a creature with a Dark Side Score of 1 or more.
+    triggerOtherDark: new f.BooleanField(),
+    // Here because its item is an heirloom (heirloom.mjs).
+    heirloom: new f.BooleanField(),
     // What its own damage is ("stun", "ion"); its steps as a formula; on a way of keeping a power going: for how many rounds.
     damageKind: new f.StringField({ required: true, blank: true }),
     stepsFormula: new f.StringField({ required: true, blank: true }),
@@ -1016,6 +1026,8 @@ export class DestinyData extends BaseItemData {
       fulfilledForcePoints: int("SAGA.Destiny.fulfilledForcePoints", 0, { min: 0 }),
       fulfilledDarkSide: new f.BooleanField({ label: "SAGA.Destiny.fulfilledDarkSide" }),
       fulfilledText: text("SAGA.Destiny.fulfilledText"),
+      // The item made an heirloom in place of all that (heirloom.mjs), by the name it had.
+      heirloom: new f.StringField({ required: true, blank: true, initial: "" }),
       ...automation(),
       ...super.defineSchema()
     };

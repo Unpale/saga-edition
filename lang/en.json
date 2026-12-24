@@ -809,7 +809,8 @@
       "shipHead": "For {ship}:",
       "shipNoHit": "Nothing has damaged {ship} yet.",
       "shipNoOther": "No other ship was picked.",
-      "shipRedirected": "The {amount} damage {ship} took goes to {other} instead."
+      "shipRedirected": "The {amount} damage {ship} took goes to {other} instead.",
+      "ownReward": "What the destiny gives"
     },
     "Combat": {
       "followerActs": "{name} follows {leader} and acts on their turn, so it has no place of its own in the order.",
@@ -2452,7 +2453,8 @@
       "grantCostThreatened": "On the move it grants, threatened or enemy squares cost",
       "ownRough": "The difficult ground it makes is plain ground to its maker",
       "onTheirTurn": "{action}, on their next turn",
-      "theyPay": "Its receiver spends a Force Point for it, as a reaction"
+      "theyPay": "Its receiver spends a Force Point for it, as a reaction",
+      "triggerOtherDark": "Only one with a Dark Side Score"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -5644,7 +5646,9 @@
         "silver": "Silver",
         "white": "White",
         "magenta": "Magenta"
-      }
+      },
+      "attuneHeir": "You meditate over it for 24 hours, and it answers to you as it did to the one who built it.",
+      "attunedTo": "{name} attuned to it"
     },
     "Upgrade": {
       "heading": "Upgrades",
@@ -9423,6 +9427,41 @@
       "sheet": "{name}. Every Force Point spent here costs 1 darkness or a step down the condition track; a Destiny Point costs 2.",
       "sheetDark": "{name}: +{n} to activate dark side powers. Every Force Point spent here costs 1 darkness or a step down the condition track; a Destiny Point costs 2.",
       "price": "power has its price here, and {name} must pay it."
+    },
+    "Heirloom": {
+      "field": "Heirloom",
+      "of": "Once belonged to",
+      "insteadOf": "Reward",
+      "which": "Heirloom",
+      "benefit": "What it keeps",
+      "kind": {
+        "none": "Not an heirloom",
+        "extraModification": "Extra Modification",
+        "legendaryIcon": "Legendary Icon",
+        "darkSide": "Steeped in the Dark Side",
+        "lightSide": "Symbol of the Light"
+      },
+      "does": {
+        "extraModification": "It can take one more Tech Specialist modification than other gear.",
+        "legendaryIcon": "Carried in plain sight, it gives +2 on Deception, Gather Information and Persuasion checks.",
+        "darkSide": "Once per encounter, add half your Dark Side Score to one attack roll or skill check. Your Dark Side Score then rises by 1.",
+        "lightSide": "Once per encounter, as a reaction, lower one attack roll or skill check of somebody with a Dark Side Score by that score."
+      },
+      "line": {
+        "dark": "Steeped in the Dark Side (Dark Side Score +1)",
+        "light": "Symbol of the Light"
+      },
+      "card": "{item} becomes an heirloom: {kind}",
+      "kept": "Made {item} an heirloom",
+      "leave": "Leave an heirloom",
+      "leaveHint": "Something of {name}'s keeps a part of who they were, in place of a noble sacrifice, vengeance or a spirit.",
+      "leaveButton": "Leave it behind",
+      "nothing": "{name} carries nothing that could become an heirloom.",
+      "history": {
+        "fulfilled": "{name} fulfilled their destiny with it",
+        "died": "{name} died pursuing their destiny with it"
+      },
+      "make": "An heirloom instead: {type}"
     }
   }
 }

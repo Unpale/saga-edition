@@ -1849,3 +1849,14 @@ The figures are `SAGA.darkSites`; words under `SAGA.DarkSite`. Test: `tools/test
   test for whether it can be used at all. A talent only takes a point where its effect has `cost: "forcePoint"` (or its modifier `costsForce`).
   Where the check itself takes the point, whatever it comes to, the skill use has `costsForce`, and the talent's own effect has no cost.
   `tools/tests/fpcost.mjs` finds any talent or feat that asks for a point and takes none, and lists those settled in code or with nothing to press.
+
+## Heirloom items
+
+`heirloom.mjs`: a weapon, armor or piece of equipment whose `system.heirloom` names one of `SAGA.heirlooms`. Words under `SAGA.Heirloom`. Test: `tools/tests/hrl.mjs`.
+
+- **Made** in place of a destiny's whole reward (`fulfilDestiny`), by the GM when a character dies pursuing one (`leaveHeirloom`, Destiny tab), or by hand with the
+  field on the item's sheet. Not offered: natural weapons, stacks, use-only gear, what is dropped.
+- **What it does** is ordinary modifiers and effects marked `heirloom`, put on the item and taken off by the `preUpdateItem` hook when the field changes. Marked modifiers
+  count for every roll (not only those with that weapon) and share one count of uses; a `darkSide` amount on any option raises the score when it is used (`markUsed`).
+- `triggerOtherDark` on an effect: only for a creature with a Dark Side Score. `roomFor` is the one modification more, in the shape `clashes` takes.
+- **A lightsaber** that is one can be attuned to by any Force-sensitive (`inherits` in `blades.mjs`); they then count as its builder. The 24 hours are said, not counted.

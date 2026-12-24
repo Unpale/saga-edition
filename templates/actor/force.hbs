@@ -66,7 +66,7 @@
     </div></li>
     {{/each}}
     {{#each practice.attune}}
-    <li class="item-row" data-item-id="{{id}}"><div class="item-line"><span class="item-name plain">{{name}}</span><button type="button" class="spend apply" data-action="attuneBlade">{{localize "SAGA.Blade.attune"}} {{{sagaAction "fullRound"}}}</button></div></li>
+    <li class="item-row" data-item-id="{{id}}"><div class="item-line"><span class="item-name plain">{{name}}</span><button type="button" class="spend apply" data-action="attuneBlade">{{localize "SAGA.Blade.attune"}}{{#if action}} {{{sagaAction action}}}{{/if}}</button></div></li>
     {{/each}}
     {{#if practice.build}}
     <li class="item-row"><div class="item-line"><span class="item-name plain">{{localize "SAGA.Practice.buildSaber"}}</span>{{#if practice.lacks}}<span class="hint">{{practice.lacks}}</span>{{/if}}

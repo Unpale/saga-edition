@@ -73,7 +73,7 @@ export function destinyContext(actor) {
   const isGM = game.user.isGM;
   const s = actor.system;
   const fp = n => n ? [D("forcePoints", { points: `${n > 0 ? "+" : ""}${n}` })] : [];
-  const fulfilledLines = item => [item.system.fulfilledText, ...(item.system.modifiers ?? []).map(m => describeModifier(
+  const fulfilledLines = item => item.system.heirloom ? [game.i18n.format("SAGA.Heirloom.kept", { item: item.system.heirloom })] : [item.system.fulfilledText, ...(item.system.modifiers ?? []).map(m => describeModifier(
     (m.target === "skill.@chosen" && item.system.chosenSkill) ? { ...m, target: `skill.${item.system.chosenSkill}` } : m, labelFor)),
     ...fp(item.system.fulfilledForcePoints), ...(item.system.fulfilledDarkSide ? [D("darkSideRises")] : [])].filter(Boolean);
   const running = role => actor.effects.some(effect => effect.active && (effect.flags?.[ID]?.destiny === role));
@@ -191,36 +191,40 @@ export async function fulfilDestiny(actor) {
   const scores = (sys.modifiers ?? []).map((m, index) => ({ m, index })).filter(({ m }) => m.target.startsWith("score."));
   const needsSkill = (sys.modifiers ?? []).some(m => m.target === "skill.@chosen");
   const points = actor.system.destinyPoints?.value ?? 0;
+  const { heirloomFields, wireHeirloomFields, makeHeirloom, heirloomCard } = await import("./heirloom.mjs");
   const allies = points ? game.actors.filter(other => (other !== actor) && (other.type === "character") && other.hasPlayerOwner) : [];
   const content = `<div class="saga-roll-dialog">
-    <p class="hint">${escape(D("fulfilHint", { name: active.name }))}</p>
-    ${scores.map(({ m, index }) => `<div class="form-group"><label>${escape(D("pickAbility", { value: `${m.value > 0 ? "+" : ""}${m.value}` }))}</label><div class="form-fields">
+    <p class="hint" data-reward>${escape(D("fulfilHint", { name: active.name }))}</p>
+    ${heirloomFields(actor, D("ownReward"))}
+    <div data-reward>${scores.map(({ m, index }) => `<div class="form-group"><label>${escape(D("pickAbility", { value: `${m.value > 0 ? "+" : ""}${m.value}` }))}</label><div class="form-fields">
       <select name="score.${index}">${abilities.map(a => `<option value="${a.key}"${m.target === `score.${a.key}` ? " selected" : ""}>${escape(a.label)}</option>`).join("")}</select></div></div>`).join("")}
     ${needsSkill ? `<div class="form-group"><label>${escape(D("pickSkill"))}</label><div class="form-fields">
       <select name="skill">${Object.keys(SAGA.skills).map(key => `<option value="${key}"${sys.chosenSkill === key ? " selected" : ""}>${escape(game.i18n.localize(`SAGA.Skill.${key}`))}</option>`).join("")}</select></div></div>` : ""}
-    ${sys.fulfilledForcePoints ? `<div class="form-group"><label>${escape(D("pickForcePoints"))}</label><div class="form-fields"><input type="number" name="fp" value="${sys.fulfilledForcePoints}" step="1"></div></div>` : ""}
+    ${sys.fulfilledForcePoints ? `<div class="form-group"><label>${escape(D("pickForcePoints"))}</label><div class="form-fields"><input type="number" name="fp" value="${sys.fulfilledForcePoints}" step="1"></div></div>` : ""}</div>
     ${allies.length ? `<fieldset><legend>${escape(D("handOver", { points }))}</legend>
       ${allies.map(a => `<label class="saga-tick"><input type="checkbox" name="give.${a.id}"><span>${escape(a.name)}</span></label>`).join("")}</fieldset>` : ""}
   </div>`;
   const picked = await foundry.applications.api.DialogV2.prompt({
-    window: { title: D("fulfilTitle"), icon: "fa-solid fa-star" }, classes: ["saga", "saga-roll-window"], position: { width: 420 }, content,
+    window: { title: D("fulfilTitle"), icon: "fa-solid fa-star" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, content, render: (event, dialog) => wireHeirloomFields(dialog.element),
     ok: { label: D("fulfilButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
     rejectClose: false
   });
   if ( !picked ) return;
   const given = allies.filter(a => picked[`give.${a.id}`]).slice(0, points);
-  const modifiers = active.system.toObject().modifiers;
-  for ( const { index } of scores ) if ( picked[`score.${index}`] ) modifiers[index].target = `score.${picked[`score.${index}`]}`;
-  await active.update({ "system.status": "fulfilled", "system.secret": false, "system.modifiers": modifiers, ...(needsSkill ? { "system.chosenSkill": picked.skill } : {}) });
+  // An heirloom takes the place of everything the destiny would have given.
+  const heirloom = await makeHeirloom(actor, actor.items.get(picked.heirloom), picked.heirloomKind);
+  const modifiers = heirloom ? [] : active.system.toObject().modifiers;
+  if ( !heirloom ) for ( const { index } of scores ) if ( picked[`score.${index}`] ) modifiers[index].target = `score.${picked[`score.${index}`]}`;
+  await active.update({ "system.status": "fulfilled", "system.secret": false, "system.modifiers": modifiers, ...(heirloom ? { "system.heirloom": heirloom.system.nickname || heirloom.name } : {}), ...((needsSkill && !heirloom) ? { "system.chosenSkill": picked.skill } : {}) });
   // The short-term sides of a destiny end with it.
   const old = actor.effects.filter(effect => effect.flags?.[ID]?.destiny).map(effect => effect.id);
   if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
-  const lines = [...(sys.fulfilledText ? [sys.fulfilledText] : []), ...modifiers.map(m => describeModifier(
+  const lines = heirloom ? [] : [...(sys.fulfilledText ? [sys.fulfilledText] : []), ...modifiers.map(m => describeModifier(
     (m.target === "skill.@chosen") ? { ...m, target: `skill.${picked.skill}` } : m, labelFor))];
   const changes = {};
-  const fp = sys.fulfilledForcePoints ? (Number(picked.fp) || 0) : 0;
+  const fp = (sys.fulfilledForcePoints && !heirloom) ? (Number(picked.fp) || 0) : 0;
   if ( fp ) { changes["system.forcePoints.value"] = (actor.system.forcePoints?.value ?? 0) + fp; lines.push(D("forcePoints", { points: `+${fp}` })); }
-  if ( sys.fulfilledDarkSide ) {
+  if ( sys.fulfilledDarkSide && !heirloom ) {
     const wisdom = actor.system.abilities?.wis?.value ?? 10;
     if ( (actor.system.darkSide ?? 0) < wisdom ) { changes["system.darkSide"] = wisdom; lines.push(D("darkSideNow", { score: wisdom })); }
   }
@@ -232,7 +236,7 @@ export async function fulfilDestiny(actor) {
   if ( Object.keys(changes).length ) await actor.update(changes, { sagaTempted: true });  // (Points handed on are not spent.)
   ui.notifications.info(D("fulfilledNote", { name: actor.name, destiny: active.name }));
   return say(actor, `<p><strong>${escape(D("fulfilledCard", { name: actor.name, destiny: active.name }))}</strong></p>
-    <ul>${lines.map(line => `<li>${escape(line)}</li>`).join("")}</ul>`);
+    ${heirloom ? heirloomCard(heirloom) : ""}${lines.length ? `<ul>${lines.map(line => `<li>${escape(line)}</li>`).join("")}</ul>` : ""}`);
 }
 
 /* -------------------------------------------- */

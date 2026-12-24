@@ -22,7 +22,8 @@ import { reload, toggleStock, countsShots, tracksAmmo, ammoView } from "../ammo.
 import { modeView, switchMode } from "../firemode.mjs";
 import { holocronContext, holocronAct, mayLearn } from "../holocron.mjs";
 import { practiceContext, openSaber, growCrystal, finishWork, abandonWork } from "../practice.mjs";
-import { bladeView, switchBlade, attune, mayAttune, crystalIn } from "../blades.mjs";
+import { bladeView, switchBlade, attune, mayAttune, inherits, crystalIn } from "../blades.mjs";
+import { leaveHeirloom } from "../heirloom.mjs";
 import { openLedger, ledgerContext } from "../ledger.mjs";
 import { installPart } from "../implants.mjs";
 import { aboardContext, crewAct, shipOrder } from "../vehicle.mjs";
@@ -149,6 +150,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       toggleStock: SagaActorSheet.#toggleStock,
       switchBlade: SagaActorSheet.#switchBlade,
       attuneBlade: SagaActorSheet.#attuneBlade,
+      destinyHeirloom: SagaActorSheet.#destinyHeirloom,
       buildSaber: SagaActorSheet.#buildSaber,
       growCrystal: SagaActorSheet.#growCrystal,
       finishWork: SagaActorSheet.#finishWork,
@@ -442,7 +444,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.attitudesToward = game.user.isGM ? (await import("../attitude.mjs")).attitudesToward(actor) : [];
     // A lightsaber in hand has its switch beside its name, wherever it is listed.
     for ( const row of rows.weapon ) if ( row.item.system.lightsaber && (row.item.system.carry === "held") ) row.blade = { lit: row.item.system.lit, color: bladeView(row.item).color };
-    for ( const row of rows.weapon ) row.attune = mayAttune(actor, row.item);
+    for ( const row of rows.weapon ) if ( (row.attune = mayAttune(actor, row.item)) ) row.attuneAction = inherits(actor, row.item) ? "" : "fullRound";
     context.weapons = rows.weapon.map(row => {
       const kind = row.item.system.ranged ? "ranged" : "melee";
       const w = weaponNumbers(actor, row.item);
@@ -1433,6 +1435,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #destinyFulfil() { return fulfilDestiny(this.actor); }
 
   static #destinySacrifice() { return nobleSacrifice(this.actor); }
+
+  static #destinyHeirloom() { return leaveHeirloom(this.actor); }
 
   static #destinyVengeance() { return offerVengeance(this.actor); }
 

@@ -351,7 +351,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const ownLines = item => !(item.system.modifiers ?? []).length ? item : {
       id: item.id, name: item.name, type: item.type,
       system: Object.create(item.system, { modifiers: { value: item.system.modifiers.map(m =>
-        (/^(attack|damage)\.|^critRange$/.test(m.target ?? "") && ![...(m.weaponNames ?? [])].length && !m.group) ? { ...m, weaponNames: new Set([`id:${item.id}`.toLowerCase()]) } : m) } })
+        (/^(attack|damage)\.|^critRange$/.test(m.target ?? "") && ![...(m.weaponNames ?? [])].length && !m.group && !m.heirloom) ? { ...m, weaponNames: new Set([`id:${item.id}`.toLowerCase()]) } : m) } })
     };
     // What the armor worn gives, for formulas that read it.
     const suitNow = (itemTypes.armor ?? []).find(item => item.system.equipped && proficientIn(item) && (item.system.armorType !== "shield"));
@@ -360,7 +360,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       ...(itemTypes.equipment ?? []).filter(item => onBody(item) && !item.system.rejected),
       ...(this.hasDroidSystems ? (itemTypes.droidSystem ?? [])
         // A total-replacement cyborg: any droid system but a processor.
-        : (itemTypes.trait ?? []).some(t => t.system.rules?.has?.("cyborgHybrid")) ? (itemTypes.droidSystem ?? []).filter(i => i.system.category !== "processor") : [])].filter(item => item.system.modifiers);
+        : (itemTypes.trait ?? []).some(t => t.system.rules?.has?.("cyborgHybrid")) ? (itemTypes.droidSystem ?? []).filter(i => i.system.category !== "processor") : [])].filter(item => item.system.modifiers).map(item =>
+      // (An heirloom known on sight does nothing hidden.)
+      ((item.system.heirloom === "legendaryIcon") && item.system.concealed) ? { id: item.id, name: item.name, type: item.type, system: Object.create(item.system, { modifiers: { value: [...item.system.modifiers].filter(m => !m.heirloom) } }) } : item);
     // Bonuses to an ability score itself (a powered suit's Strength), from anything owned. They are worked
     // out ahead of everything else, since every other number rests on the scores. A formula cannot be
     // used for one: formulas read the scores.

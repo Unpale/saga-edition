@@ -37,20 +37,26 @@ const crystalOf = item => fittedTo(item).find(u => u.system.alone === "crystal")
 export const attuned = (actor, item) => !!(item?.system?.lightsaber && item.system.selfBuilt && (!item.system.attunedTo || (item.system.attunedTo === actor?.uuid)));
 /** ... and has the ordinary +1 of it: a crystal fitted gives what it gives in place of that. */
 export const attunedBonus = (actor, item) => attuned(actor, item) && !crystalOf(item);
-/** Whether to offer it: one of their own making, not attuned yet. */
-export const mayAttune = (actor, item) => !!(item?.system?.lightsaber && item.system.madeBy && (item.system.madeBy === actor?.uuid) && !attuned(actor, item));
+/** An heirloom somebody else built, in the hands of one who feels the Force: theirs to attune to, with a day's meditation. */
+export const inherits = (actor, item) => !!(item?.system?.lightsaber && item.system.heirloom && (item.system.madeBy !== actor?.uuid) && actor?.system.rules?.has("forceSensitivity"));
+/** Whether to offer it: one of their own making, or an heirloom, not attuned yet. */
+export const mayAttune = (actor, item) => !!(item?.system?.lightsaber && ((item.system.madeBy && (item.system.madeBy === actor?.uuid)) || inherits(actor, item)) && !attuned(actor, item));
 
 /** Attune to a lightsaber of one's own making: a Force Point and a full-round action. Its crystal's benefit begins with it. */
 export async function attune(actor, item) {
   const s = item?.system;
   if ( !s?.lightsaber ) return;
-  if ( s.madeBy && (s.madeBy !== actor.uuid) ) { ui.notifications.warn(B("notMaker", { name: item.name })); if ( !game.user.isGM ) return; }
+  const heir = inherits(actor, item);
+  if ( s.madeBy && (s.madeBy !== actor.uuid) && !heir ) { ui.notifications.warn(B("notMaker", { name: item.name })); if ( !game.user.isGM ) return; }
   if ( (actor.system.forcePoints?.value ?? 0) < 1 ) return ui.notifications.warn("SAGA.Force.none", { localize: true });
   const crystal = crystalOf(item), text = foundry.utils.escapeHTML(crystal ? B("attuneCrystal", { name: item.name, crystal: crystal.name }) : B("attunePlain", { name: item.name }));
-  if ( !(await foundry.applications.api.DialogV2.confirm({ window: { title: B("attune") }, rejectClose: false, content: `<p>${text}</p>` })) ) return;
+  if ( !(await foundry.applications.api.DialogV2.confirm({ window: { title: B("attune") }, rejectClose: false, content: `${heir ? `<p>${B("attuneHeir")}</p>` : ""}<p>${text}</p>` })) ) return;
   const { takeAction } = await import("./turn.mjs"), { spendForcePoint } = await import("./forcepoints.mjs");
-  if ( !(await takeAction(actor, SAGA.blade.attune, { what: B("attuning", { name: item.name }) })) || !(await spendForcePoint(actor)) ) return;
-  const updates = [{ _id: item.id, "system.selfBuilt": true, "system.attunedTo": actor.uuid }];
+  if ( (!heir && !(await takeAction(actor, SAGA.blade.attune, { what: B("attuning", { name: item.name }) }))) || !(await spendForcePoint(actor)) ) return;
+  const updates = [{ _id: item.id, "system.selfBuilt": true, "system.attunedTo": actor.uuid,
+    // (From then on it counts as theirs in every way: quick modifications, a crystal's benefit.)
+    ...(heir ? { "system.madeBy": actor.uuid, "system.madeByName": actor.name } : {}) }];
+  if ( heir ) await (await import("./history.mjs")).logHistory(item, B("attunedTo", { name: actor.name }));
   if ( crystal?.system.activatable ) updates.push({ _id: crystal.id, "system.active": true });
   return actor.updateEmbeddedDocuments("Item", updates);
 }

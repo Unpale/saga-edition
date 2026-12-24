@@ -57,6 +57,7 @@ export function setsOff(def, ev, chosen = "", power = "", special = "") {
   if ( def.triggerDefense && !ev.beats?.[def.triggerDefense] ) return false;
   if ( def.triggerVersus && (ev.versus !== def.triggerVersus) ) return false;
   if ( (def.triggerFailBy > 0) && !((ev.dc ?? 0) - (ev.total ?? 0) <= def.triggerFailBy) ) return false;
+  if ( def.triggerOtherDark && !((ev.otherDark ?? 0) > 0) ) return false;
   if ( def.triggerLower && !((ev.levelDiff ?? 0) < 0) ) return false;
   if ( def.triggerNotLower && ((ev.levelDiff ?? 0) < 0) ) return false;
   // One thing alone (a use, a power, a descriptor): any of those named.
@@ -97,7 +98,7 @@ export const listenersOf = t => (t?.actor?.type === "vehicle") ? crewOf(t.actor)
 const hears = (actor, keys) => !!actor?.items?.some(i => (i.system.effects ?? []).some(e => keys.includes(e.trigger)));
 /** What an effect may read of the other creature: its defenses, and the effects it carries. */
 const defensesOf = a => ({ will: a?.system?.defenses?.will?.total ?? 0, reflex: a?.system?.defenses?.reflex?.total ?? 0, fortitude: a?.system?.defenses?.fortitude?.total ?? 0 });
-const aboutOther = other => ({ foe: defensesOf(other), otherHas: [...(other?.effects ?? [])].filter(e => e.active).map(e => e.name) });
+const aboutOther = other => ({ foe: defensesOf(other), otherDark: other?.system?.darkSide ?? 0, otherHas: [...(other?.effects ?? [])].filter(e => e.active).map(e => e.name) });
 /** A creature's mount, when it rides a living one (not a vehicle it is aboard). */
 const steedOf = actor => { try { const u = actor?.flags?.[ID]?.mount; return u ? fromUuidSync(u) : null; } catch { return null; } };
 /** A creature in the shape the effects take their targets in, whether or not its scene is the one in view. */

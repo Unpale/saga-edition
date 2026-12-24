@@ -1,0 +1,23 @@
+// Heirloom items: what each gives, setting and clearing one, the room for one modification more, who may attune to a blade, and what sets the symbol of the light off.
+import { pathToFileURL } from "node:url";
+globalThis.foundry = { utils: { deepClone: structuredClone, escapeHTML: s => s } }; globalThis.Hooks = { on() {}, once() {} };
+const load = m => import(pathToFileURL(`${process.argv[2]}/module/${m}.mjs`));
+const H = await load("heirloom"), B = await load("blades"), { SAGA } = await load("config"), { collectModifiers, rollOptions } = await load("modifiers");
+let pass = 0, fail = 0; const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
+const own = { modifiers: [{ target: "speed", value: 1 }], effects: [{ label: "its own" }] };
+const icon = H.heirloomLines(own, "legendaryIcon"), light = H.heirloomLines(own, "lightSide"), dark = H.heirloomLines(own, "darkSide");
+eq("its own lines stay", [icon.modifiers.length, icon.effects.length, light.modifiers.length, light.effects.length], [4, 1, 1, 4]);
+eq("changed for another", [H.heirloomLines(icon, "darkSide").modifiers.length, H.heirloomLines(light, "darkSide").effects.length], [3, 1]);
+eq("and cleared", H.heirloomLines(dark, ""), own);
+eq("an icon's skills", collectModifiers([{ id: "a", name: "x", system: icon }]).totals["skill.persuasion"], 2);
+eq("not Use the Force", collectModifiers([{ id: "a", name: "x", system: icon }]).totals["skill.useTheForce"] ?? 0, 0);
+eq("the light shares one use", new Set(light.effects.slice(1).map(e => e.usesKey)).size, 1);
+eq("one more modification", [H.roomFor({ system: { heirloom: "extraModification" } }).map(x => x.oneMoreOf), H.roomFor({ system: { heirloom: "darkSide" } }), H.roomFor({ system: {} })], [["modification"], [], []]);
+const r = collectModifiers([{ id: "a", name: "x", system: dark }], () => 3).reminders;
+const o = rollOptions(r, ["attack.melee", "attack.all"], "", { when: [] }).bonuses.concat(rollOptions(r, ["attack.melee", "attack.all"], "", { when: [] }).notes ?? []);
+eq("the dark on an attack", o.map(x => [x.raisesDark, x.per]), [[1, "encounter"]]);
+const actor = (uuid, force) => ({ uuid, system: { rules: new Set(force ? ["forceSensitivity"] : []) } }), blade = s => ({ system: { lightsaber: true, madeBy: "old", selfBuilt: true, attunedTo: "old", heirloom: "", ...s } });
+eq("whose blade it may be", [B.mayAttune(actor("new", true), blade({ heirloom: "darkSide" })), B.mayAttune(actor("new", false), blade({ heirloom: "darkSide" })), B.mayAttune(actor("new", true), blade({})), B.mayAttune(actor("new", true), blade({ heirloom: "darkSide", attunedTo: "new" }))], [true, false, false, false]);
+eq("its builder needs no meditation", B.inherits(actor("old", true), blade({ heirloom: "darkSide" })), false);
+eq("every kind does something", Object.values(SAGA.heirlooms).every(k => k.oneMoreOf || k.modifiers?.length || k.effects?.length), true);
+console.log(`${pass} pass, ${fail} fail`);
