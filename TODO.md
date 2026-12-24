@@ -415,6 +415,17 @@ Not wanted: a fleet engagement in the far distance; light from the scenery on th
 surroundings, lasting wreckage, depth when panning, engine trails, a drifting battle, arrival streaks, slow changes over
 a fight, sounds for each scenery, saved presets, a random scenery.
 
+## Around the table
+
+- **Mission briefing table.** A holographic display of a picture the GM chooses (a base, a planet, a ship), with markers
+  the GM drops on it while the plan is talked through.
+- **Galaxy map with a route.** The GM clicks the destination; the astrogation check is rolled, and the route is drawn
+  with the time the journey takes. A failed check shows where the ship really came out.
+- **Start-of-session screen.** Shown when a session begins: what the party did last time (enemies defeated, critical
+  hits, Force Points spent, credits earned, experience awarded), gathered by itself during that session.
+- **Looting the dead.** On any dead enemy's token: take what it was carrying, by what is on its sheet. A weapon taken
+  this way brings no licence with it: whoever takes one of a kind they hold no licence for carries it unlicensed.
+
 ## The Force
 
 - **Force powers.** 89 powers. Using one rolls Use the Force, sets it against the target's defense where the
