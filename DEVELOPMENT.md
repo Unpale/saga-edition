@@ -401,6 +401,8 @@ in actor.mjs).
 - `grantMost` also caps an effect that simply applies to allies or enemies: picked by name when more are near.
 - `initiative` carries `surpriseRound` when the fight opens with one. `lorePaid` is told when a Force Point goes into a technique or a secret.
 - `use.sure` (a use that cannot fail) knows whom it is made on, so `unless: ["unwilling"]` works; its card says Success.
+- `retryWait` on a skill use remembers failures; with `retryCounts` a success is remembered too ("once per encounter", "once per round"), for the use as a whole with `retryPer: "use"`.
+- A hazard's `bottomBlocks`, beside `bottomStatus`: conscious at the bottom of the track, but no actions until it moves up a step (`endsOnStepUp`).
 - A hazard's `againDamage` is the damage it deals only from its first return on (a spirit that has entered a body).
 
 ### What an attack sets off (`triggers.mjs`)

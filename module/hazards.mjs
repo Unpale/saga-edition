@@ -158,6 +158,9 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
   if ( Object.keys(update).length ) await actor.update(update);
   if ( h.prone && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) { await actor.toggleStatusEffect("prone", { active: true }); (await import("./effects.mjs")).tellFallen(actor); }
   if ( bottomed && !actor.statuses?.has(h.bottomStatus) ) { await actor.toggleStatusEffect(h.bottomStatus, { active: true }); await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("bottomed", { name: actor.name, what: hazard.name }))}</p>` }); }
+  // (Conscious there, but good for nothing until it is a step better.)
+  if ( bottomed && h.bottomBlocks && !actor.effects.some(e => e.flags?.[ID]?.endsOnStepUp && (e.flags[ID].of === hazard.name)) ) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: H("noActions"),
+    flags: { [ID]: { of: hazard.name, from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target", rules: [], modifiers: [], blocksActions: ["standard", "move", "swift"], endsOnStepUp: true } } }]);
   // It kills whatever it leaves with no hit points: a Force Point may still save it.
   if ( h.killsAtZero && actor.system.hp && (actor.system.hp.value <= 0) && !actor.statuses?.has("dead") ) await kills(actor, hazard);
   // Another hazard comes with it, as if that one had hit.

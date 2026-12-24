@@ -67,6 +67,7 @@
       }
     ],
     "targetKind": "droid",
-    "reach": 1
+    "reach": 1,
+    "retryCounts": true
   }
 }

@@ -83,6 +83,7 @@
     "effectKinds": [
       "mindAffecting"
     ],
-    "inSight": true
+    "inSight": true,
+    "retryCounts": true
   }
 }

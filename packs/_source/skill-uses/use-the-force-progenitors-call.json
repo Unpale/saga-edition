@@ -36,7 +36,7 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "encounter",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
     "effects": [
       {
@@ -66,6 +66,7 @@
         "blocksUse": false,
         "losesAction": "standard"
       }
-    ]
+    ],
+    "retryCounts": true
   }
 }

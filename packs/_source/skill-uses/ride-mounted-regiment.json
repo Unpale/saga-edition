@@ -36,7 +36,7 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "round",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
     "effects": [],
     "answers": [
@@ -44,6 +44,7 @@
     ],
     "shownWhen": [
       "mounted"
-    ]
+    ],
+    "retryCounts": true
   }
 }

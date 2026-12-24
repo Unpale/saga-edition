@@ -78,6 +78,7 @@
     "effectKinds": [
       "mindAffecting",
       "fear"
-    ]
+    ],
+    "retryCounts": true
   }
 }

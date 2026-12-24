@@ -1067,7 +1067,7 @@ export function registerTriggers() {
       if ( healed.length ) actor.deleteEmbeddedDocuments("ActiveEffect", healed);
     }
     if ( options.sagaStepUp && (userId === game.user.id) ) {
-      const over = (actor.system.condition === 0) ? actor.effects.filter(e => e.flags?.[ID]?.endsAtTop).map(e => e.id) : [];
+      const over = actor.effects.filter(e => e.flags?.[ID]?.endsOnStepUp || ((actor.system.condition === 0) && e.flags?.[ID]?.endsAtTop)).map(e => e.id);
       if ( over.length ) actor.deleteEmbeddedDocuments("ActiveEffect", over);
       if ( hears(actor, ["conditionUp"]) ) tell(actor, null, ["conditionUp"], { damage: options.sagaStepUp });
     }

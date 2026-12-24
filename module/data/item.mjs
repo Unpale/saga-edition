@@ -1746,6 +1746,8 @@ export class HazardData extends BaseItemData {
       burnsAway: new f.StringField({ required: true, blank: true, label: "SAGA.Hazard.field.burnsAway" }),
       // Brought to the bottom of the condition track by it: this condition, one step short of unconscious.
       bottomStatus: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.bottomStatus" }),
+      // ... and it takes no actions either, until it moves up the track again.
+      bottomBlocks: new f.BooleanField({ label: "SAGA.Hazard.field.bottomBlocks" }),
       // The skills suggested against it: the check, what it needs, what success does, and whether success ends it.
       // ("strength" is a plain Strength check. An action is charged as the check is made.)
       skills: new f.ArrayField(new f.SchemaField({
@@ -1847,6 +1849,8 @@ export class SkillUseData extends BaseItemData {
       retryWait: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.retryWait",
         choices: Object.fromEntries(["", "round", "encounter", "day", "never"].map(key => [key, `SAGA.SkillUse.retryKind.${key || "free"}`])) }),
       retryPer: new f.StringField({ required: true, initial: "target", label: "SAGA.SkillUse.retryPer", choices: { target: "SAGA.SkillUse.retryPerKind.target", use: "SAGA.SkillUse.retryPerKind.use" } }),
+      // Spent by a success as much as by a failure: once an encounter, or once a round, whatever came of it.
+      retryCounts: new f.BooleanField({ label: "SAGA.SkillUse.retryCounts" }),
       // Items one of which is used up each time (by name).
       consumes: new f.SetField(new f.StringField(), { label: "SAGA.SkillUse.consumes" }),
       // Made only while this optional rule is on (its setting's key). Credits paid for it when it is made (a formula: @cost is

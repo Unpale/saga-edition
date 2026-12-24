@@ -81,6 +81,7 @@
     ],
     "effectKinds": [
       "mindAffecting"
-    ]
+    ],
+    "retryCounts": true
   }
 }

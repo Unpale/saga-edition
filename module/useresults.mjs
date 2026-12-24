@@ -166,8 +166,8 @@ async function rememberTry(actor, system, tokens, success) {
   const key = system.key;
   for ( const token of (tokens.length ? tokens : [null]) ) {
     const path = `failed.${key}.${tryKey(system, token)}`;
-    if ( success ) { if ( actor.getFlag(ID, path) ) await actor.unsetFlag(ID, path); }
-    else await actor.setFlag(ID, path, { n: (((actor.getFlag(ID, path)?.combat ?? "") === (game.combat?.id ?? "")) ? (actor.getFlag(ID, path)?.n ?? 0) : 0) + 1, time: game.time.worldTime, combat: game.combat?.id ?? "", round: game.combat?.round ?? 0, wait: system.retryWait });
+    if ( success && !system.retryCounts ) { if ( actor.getFlag(ID, path) ) await actor.unsetFlag(ID, path); }
+    else await actor.setFlag(ID, path, { n: (((actor.getFlag(ID, path)?.combat ?? "") === (game.combat?.id ?? "")) ? (actor.getFlag(ID, path)?.n ?? 0) : 0) + 1, time: game.time.worldTime, combat: game.combat?.id ?? "", round: game.combat?.round ?? 0, wait: system.retryWait, ...(system.retryCounts ? { spent: true } : {}) });
   }
 }
 
@@ -185,8 +185,8 @@ export function refusedRetry(actor, use, tokens, more = 0) {
     const who = token ? { name: token.name } : { name: "" };
     if ( use.retryWait === "never" ) return U(token ? "noRetryOn" : "noRetry", who);
     if ( (use.retryWait === "day") && (game.time.worldTime < was.time + 86400) ) return U(token ? "noRetryDayOn" : "noRetryDay", who);
-    if ( (use.retryWait === "encounter") && was.combat && (game.combat?.id === was.combat) ) return U("noRetryEncounter");
-    if ( (use.retryWait === "round") && was.combat && (game.combat?.id === was.combat) && (game.combat.round === was.round) ) return U("noRetryRound");
+    if ( (use.retryWait === "encounter") && was.combat && (game.combat?.id === was.combat) ) return U(was.spent ? "spentEncounter" : "noRetryEncounter");
+    if ( (use.retryWait === "round") && was.combat && (game.combat?.id === was.combat) && (game.combat.round === was.round) ) return U(was.spent ? "spentRound" : "noRetryRound");
   }
   return "";
 }

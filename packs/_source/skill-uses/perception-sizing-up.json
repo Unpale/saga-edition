@@ -40,6 +40,7 @@
     "consumes": [],
     "effects": [],
     "reach": 6,
-    "inSight": true
+    "inSight": true,
+    "retryCounts": true
   }
 }

@@ -17,27 +17,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.persuasion",
-        "value": 0,
-        "condition": "Temporary Allies: turn an unfriendly or indifferent GM character into an ally for the encounter",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Directed Attack",
@@ -84,26 +64,6 @@
         "within": 12
       },
       {
-        "label": "Temporary Ally",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Temporarily allied with {source} and following their direction.",
-        "modifiers": [],
-        "action": "",
-        "uses": "1",
-        "usesPer": "encounter",
-        "usesKey": "allies",
-        "strikeKinds": [
-          "mindAffecting"
-        ]
-      },
-      {
         "label": "Directed Attack (allies)",
         "applies": "allies",
         "duration": "turnEnd",
@@ -132,7 +92,10 @@
     "openTo": "",
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "grantsUses": [
+      "persuasion-temporary-allies"
+    ]
   },
   "effects": [],
   "folder": null,

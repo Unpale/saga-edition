@@ -36,7 +36,7 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "encounter",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
     "effects": [
       {
@@ -50,6 +50,7 @@
     "reach": 12,
     "inSight": true,
     "everyEnemy": true,
-    "notFirstRound": true
+    "notFirstRound": true,
+    "retryCounts": true
   }
 }

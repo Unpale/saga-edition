@@ -4837,6 +4837,7 @@
       },
       "waiting": "{name} attacks at the start of this creature's next turn.",
       "tooFar": "{name} is placed {n} squares away; it reaches {most}.",
+      "noActions": "Can take no actions until it moves up the condition track.",
       "bottomed": "{name} is at the end of its strength from {what}: {what} leaves it held fast, not unconscious.",
       "use": "Use",
       "useTip": "It attacks whoever is in its area, which you place on the map. With no area: the creatures targeted, or else those selected",
@@ -4968,6 +4969,7 @@
         "waits": "Attacks at the start of the creature's next turn",
         "areaWithin": "Its area no farther from the creature than (squares; 0: anywhere)",
         "bottomStatus": "At the bottom of the track: this condition instead of unconscious",
+        "bottomBlocks": "At the bottom of the track: it can take no actions",
         "ignoresSR": "Ignores shields",
         "special": "Special",
         "reach": "Used, it is set against all within (squares; 0: whoever is targeted)",
@@ -6563,6 +6565,8 @@
       "noRetryDay": "It failed less than 24 hours ago.",
       "noRetryDayOn": "It failed against {name} less than 24 hours ago.",
       "noRetryEncounter": "It failed already in this encounter.",
+      "spentEncounter": "It was used already in this encounter.",
+      "spentRound": "It was used already this round.",
       "noRetryRound": "It failed this round: try again next round.",
       "standIn": "{skill} ({by})",
       "dcIs": "DC {dc}",
@@ -6600,6 +6604,7 @@
         "never": "never"
       },
       "retryPer": "Counted",
+      "retryCounts": "A success counts too",
       "retryPerKind": {
         "target": "for each target",
         "use": "for the use"

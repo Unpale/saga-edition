@@ -38,6 +38,7 @@
     "retryWait": "encounter",
     "retryPer": "use",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "retryCounts": true
   }
 }

@@ -1,0 +1,88 @@
+{
+  "_id": "sagaKf4e42c48108",
+  "name": "Temporary Allies",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "persuasion"
+    ],
+    "key": "persuasion-temporary-allies",
+    "trained": false,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "A GM character that is unfriendly or indifferent to you",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "Target is Unfriendly",
+        "value": -5,
+        "to": "check",
+        "auto": "attitude:unfriendly"
+      },
+      {
+        "label": "Target is Indifferent",
+        "value": -2,
+        "to": "check",
+        "auto": "attitude:indifferent"
+      }
+    ],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "It is your ally for the encounter. As a swift action you direct it to attack, aid someone or use a skill.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Turns an unfriendly or indifferent GM character into an ally for the encounter. As a swift action you direct it to attack a target, aid someone, or use a skill for you.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "combat",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "encounter",
+    "retryPer": "use",
+    "consumes": [],
+    "effects": [
+      {
+        "label": "Temporary Ally",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Allied with {source} for the encounter and following their direction.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ],
+    "targetKind": "",
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "retryCounts": true
+  }
+}
