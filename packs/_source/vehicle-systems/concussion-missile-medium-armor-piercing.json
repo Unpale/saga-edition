@@ -63,7 +63,9 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Ammunition for a medium concussion missile launcher. Explodes with a 4-square splash radius. It has Penetration 10 (ignores the first 10 points of damage reduction or Shield Rating) but takes -5 on the attack roll.</p>"
+    "description": "<p>Ammunition for a medium concussion missile launcher. Explodes with a 4-square splash radius. It has Penetration 10 (ignores the first 10 points of damage reduction or Shield Rating) but takes -5 on the attack roll.</p>",
+    "weaponKind": "missile",
+    "builtIn": []
   },
   "effects": [],
   "folder": null,

@@ -86,7 +86,9 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

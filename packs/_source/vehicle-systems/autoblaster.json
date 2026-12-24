@@ -55,7 +55,15 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An upgrade that gives a blaster cannon a higher rate of fire. Normally applied only to a single-mounted blaster cannon, not to double, quad or fire-linked ones. The source states no further game effect.</p>"
+    "description": "<p>An upgrade that gives a blaster cannon a higher rate of fire: it can fire on autofire, switched on or off as a swift action. Only a single-mounted blaster cannon is normally made into one, not a double, quad or fire-linked one.</p>",
+    "refit": "rapid",
+    "fits": [
+      "blasterCannon"
+    ],
+    "autofireFor": [
+      "blasterCannon"
+    ],
+    "costTimes": 2
   },
   "effects": [],
   "folder": null,

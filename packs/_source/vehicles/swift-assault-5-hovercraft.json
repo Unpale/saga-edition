@@ -110,7 +110,11 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 7500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "blasterCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -141,7 +145,11 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 12000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -174,7 +182,9 @@
         "ammoType": "Concussion Missiles",
         "ammoCapacity": 16,
         "ammoLeft": 16,
-        "emplacementPoints": 2
+        "emplacementPoints": 2,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

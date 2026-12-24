@@ -4413,7 +4413,8 @@
         "trait": "Modify: {name}",
         "custom": "Customize: {name}",
         "design": "Design {name}",
-        "designIt": "Draw up the design"
+        "designIt": "Draw up the design",
+        "vfitOn": "Install {name} on {host}"
       },
       "trait": {
         "str": "Enhanced Strength",
@@ -4447,7 +4448,9 @@
       "nearMiss": "It can be tried again for half the time and cost, with +{bonus}.",
       "allLost": "The time and credits are lost.",
       "creditsLost": "The credits are lost.",
-      "customAgain": "The next try has +{bonus}."
+      "customAgain": "The next try has +{bonus}.",
+      "hostGone": "The weapon it goes on is not aboard yet.",
+      "times": "Weapon ×{n}"
     },
     "Station": {
       "go": "Do it",
@@ -5613,7 +5616,7 @@
         "outOfRange": "The target is beyond long range.",
         "shot": "The shot",
         "autofire": "Autofire",
-        "autofireHint": "At character scale an area of 2 by 2 squares: everyone targeted is hit, or takes half on a miss. At starship scale one target.",
+        "autofireHint": "At character scale an area of 2 by 2 squares: everyone targeted is hit, or takes half on a miss. At starship scale one target. Switching it on or off is a swift action.",
         "capital": "Target smaller than Colossal",
         "locked": "Lock on",
         "lockedHint": "If it misses, it attacks again next turn at {penalty}.",
@@ -5648,7 +5651,10 @@
         "selfDestructs": "It misses again and destroys itself.",
         "offered": "{name}: fire now",
         "wornShield": "{name}: Shield Rating worn down to {rating}.",
-        "heldShield": "{name}: its Shield Rating of {rating} holds."
+        "heldShield": "{name}: its Shield Rating of {rating} holds.",
+        "link": "Fire-link",
+        "linkHint": "All its launchers or barrels at once, for more damage and more ammunition. Switching it on or off is a swift action.",
+        "tooFew": "{what}: an attack uses {uses}, and only {left} left."
       },
       "weaponGone": "That weapon is no longer fitted.",
       "destroyed": "{name} is destroyed. Everyone aboard takes {amount} damage: half of what went over its damage threshold. Aboard: {names}.",
@@ -10780,6 +10786,52 @@
       "used": "The squadron has had its maneuver this encounter.",
       "noPilots": "No craft of the squadron has another pilot aboard.",
       "passed": "The squadron may use {name}, each once on its next turn: {who}."
+    },
+    "Refit": {
+      "field": {
+        "shotsEach": "Rounds each attack uses",
+        "weaponKind": "Kind of weapon",
+        "builtIn": "Already counted in its numbers",
+        "refit": "Kind of upgrade",
+        "fits": "Goes on (none marked: any weapon)",
+        "autofireFor": "Gives autofire to",
+        "addsDice": "Damage dice it adds",
+        "costTimes": "Multiplies the weapon's price by"
+      },
+      "kinds": {
+        "none": "Another kind",
+        "blasterCannon": "Blaster cannon",
+        "laserCannon": "Laser cannon",
+        "lightIonCannon": "Light ion cannon",
+        "ionCannon": "Medium or heavy ion cannon",
+        "lightTurbolaser": "Light turbolaser",
+        "turbolaser": "Medium or heavy turbolaser",
+        "missile": "Missile or torpedo"
+      },
+      "refits": {
+        "none": "Not an upgrade",
+        "barrels": "Double or quad mount",
+        "link": "Fire-link",
+        "linkSwitch": "Fire-link that can be switched off",
+        "boost": "Cannon enhancement",
+        "rapid": "Autoblaster",
+        "pointDefense": "Point-defense"
+      },
+      "why": {
+        "kind": "Not made for this kind of weapon.",
+        "taken": "It has one already.",
+        "noLink": "It has no fire-link to switch.",
+        "single": "An autoblaster is a single weapon, neither doubled nor fire-linked."
+      },
+      "choose": "{name}: Which Weapon?",
+      "fit": "Fit It",
+      "price": "{price} credits",
+      "noWeapon": "{name}: no weapon aboard can take it.",
+      "loose": "On no weapon",
+      "on": "The weapon it is on",
+      "dice": "+{n} dice",
+      "die": "+1 die",
+      "rounds": "{n} rounds"
     }
   }
 }

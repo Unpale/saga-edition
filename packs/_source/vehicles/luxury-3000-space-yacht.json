@@ -92,7 +92,9 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -123,7 +125,11 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 12000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,

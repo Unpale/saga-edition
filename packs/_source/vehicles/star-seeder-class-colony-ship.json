@@ -149,7 +149,9 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 5000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "lightTurbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

@@ -129,7 +129,11 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 20000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -160,7 +164,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 4500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

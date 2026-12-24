@@ -149,7 +149,9 @@
         "damageType": "energy",
         "emplacementPoints": 3,
         "costBase": 10000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -180,7 +182,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 5500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

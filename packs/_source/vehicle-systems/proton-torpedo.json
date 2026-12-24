@@ -55,7 +55,9 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Ammunition for a proton torpedo launcher. Explodes with a 4-square splash radius.</p>"
+    "description": "<p>Ammunition for a proton torpedo launcher. Explodes with a 4-square splash radius.</p>",
+    "weaponKind": "missile",
+    "builtIn": []
   },
   "effects": [],
   "folder": null,

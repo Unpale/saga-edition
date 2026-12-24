@@ -122,7 +122,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>"
+        "description": "<p>A direct-fire energy cannon that uses the blaster cannon range table, which is shorter than a laser cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements, autoblaster or point-defense.</p>",
+        "weaponKind": "blasterCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -189,7 +191,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. On its own it cannot autofire, but it is the only ion cannon that gains an autofire mode when double, quad or fire-linked. It can be made a point-defense weapon.</p>"
+        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. On its own it cannot autofire, but it is the only ion cannon that gains an autofire mode when double, quad or fire-linked. It can be made a point-defense weapon.</p>",
+        "weaponKind": "lightIonCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

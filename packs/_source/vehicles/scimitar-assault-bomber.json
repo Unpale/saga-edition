@@ -129,7 +129,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>",
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -204,7 +206,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 16 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>"
+        "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 16 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>",
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

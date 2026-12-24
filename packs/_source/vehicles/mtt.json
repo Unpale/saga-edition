@@ -104,7 +104,11 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "weaponKind": "blasterCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,

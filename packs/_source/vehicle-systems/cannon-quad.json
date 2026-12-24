@@ -51,19 +51,28 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "Quad cannon: can switch between single shots and autofire as a swift action if the weapon is a blaster cannon, laser cannon, light ion cannon or light turbolaser",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An upgrade for a blaster cannon, laser cannon, ion cannon or turbolaser: add 2 dice to that weapon's damage. A quad blaster cannon, laser cannon, light ion cannon or light turbolaser also gains an autofire mode, switched on or off as a swift action. Availability is the more restrictive of this upgrade's and the base weapon's.</p><p><em>Damage: +2d10.</em></p>"
+    "description": "<p>An upgrade for a blaster cannon, laser cannon, ion cannon or turbolaser: add 2 dice to that weapon's damage. A quad blaster cannon, laser cannon, light ion cannon or light turbolaser also gains an autofire mode, switched on or off as a swift action. Availability is the more restrictive of this upgrade's and the base weapon's.</p>",
+    "refit": "barrels",
+    "fits": [
+      "blasterCannon",
+      "laserCannon",
+      "lightIonCannon",
+      "ionCannon",
+      "lightTurbolaser",
+      "turbolaser"
+    ],
+    "autofireFor": [
+      "blasterCannon",
+      "laserCannon",
+      "lightIonCannon",
+      "lightTurbolaser"
+    ],
+    "addsDice": 2,
+    "costTimes": 5
   },
   "effects": [],
   "folder": null,

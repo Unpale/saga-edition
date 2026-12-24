@@ -26,6 +26,7 @@ import { isSpent, spendItemUse } from "./effects.mjs";
 import { craftTotals, craftRoll, craftRules, craftWhen, craftToken, around, wingmates, sizeRank, under, fittedNumbers, holdsFire, tacticOn, tacticOptions, startTactic, stopTactic, tacticsAtTurn, clearSquares, putOn, craftEffect, plainText } from "./fleet.mjs";
 import { tractorPull } from "./gunnery.mjs";
 import { fireWeapon, rollShotDamage, tractorGrapple, secondPass, openBroadside, focusedFire, endInFocus, answerHit, ruleItem, ruleReady, crewWeapons, targeted } from "./gunnery.mjs";
+import { armed, isRefit } from "./refit.mjs";
 import { dogfight, useManeuver } from "./maneuvers.mjs";
 import { isUnit, isTroops, troopView, troopWeapon, troopStation, unitAct, lend, bombard, unitOrders } from "./battalion.mjs";
 
@@ -209,9 +210,9 @@ const meanOf = formula => { try { const lo = new foundry.dice.Roll(formula).eval
  * (a craft without the weapon does not count).
  */
 export function groupDamage(vehicle, weapon) {
-  const own = weapon.system.damage ?? "", group = groupOf(vehicle);
+  const own = armed(weapon).damage ?? "", group = groupOf(vehicle);
   if ( !group.length || !own ) return own;
-  const theirs = group.map(v => v.items.find(i => (i.type === weapon.type) && (i.name === weapon.name))?.system.damage).filter(Boolean);
+  const theirs = group.map(v => v.items.find(i => (i.type === weapon.type) && (i.name === weapon.name))).filter(Boolean).map(i => armed(i).damage).filter(Boolean);
   return [own, ...theirs].reduce((worst, d) => (meanOf(d) < meanOf(worst)) ? d : worst, own);
 }
 
@@ -351,7 +352,7 @@ export function shotsLeft(weapon, always = false) {
 /** A weapon system's numbers as it would be fired now, from the station it belongs to. */
 export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = null) {
   if ( isTroops(vehicle) ) return troopWeapon(vehicle, weapon, view);
-  const s = vehicle.system, w = weapon.system;
+  const s = vehicle.system, w = armed(weapon);
   // Fired from the seat it was asked from, where that seat is one of the weapon's.
   const station = (from && firesFrom(vehicle, weapon, from) ? from : null) ?? stationOf(vehicle, w.station) ?? stationByRole(vehicle, "pilot") ?? null;
   const gunner = crewNumbers(vehicle, lookup(station?.actor));
@@ -370,7 +371,7 @@ export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = 
   const shots = shotsLeft(weapon);
   const held = holdsFire(vehicle), mayOne = (vehicle.flags?.[ID]?.holdFire !== "spent") && occupantOf(vehicle, "commander")?.system.rules?.has("combinedFire");
   const reeling = [...vehicle.effects].some(e => e.active && e.flags?.[ID]?.noFire);
-  const blocked = (isOut(weapon) || isDisabled(vehicle, "weapon", weapon.id)) ? "out" : reeling ? "reeling" : (held && !mayOne) ? "holdFire" : (pilotWeapon && s.state.dogfight && (s.state.shotDue !== "swift")) ? "dogfight" : view.disabled ? "disabled" : !s.state.powered ? "unpowered" : s.state.allOut ? "allOut" : (counted && (w.ammoLeft <= 0)) ? "empty" : (shots === 0) ? "allFired" : "";
+  const blocked = (isOut(weapon) || isDisabled(vehicle, "weapon", weapon.id)) ? "out" : reeling ? "reeling" : (held && !mayOne) ? "holdFire" : (pilotWeapon && s.state.dogfight && (s.state.shotDue !== "swift")) ? "dogfight" : view.disabled ? "disabled" : !s.state.powered ? "unpowered" : s.state.allOut ? "allOut" : (counted && (w.ammoLeft < w.least)) ? "empty" : (shots === 0) ? "allFired" : "";
   const bonus = Math.floor((view.legend ? Math.max(view.legend, view.pilot.level, gunner.level) : view.pilot.level) / 2) + w.damageBonus + (view.mods["damage.ranged"] ?? 0) + (view.mods["damage.all"] ?? 0);
   return {
     id: weapon.id, name: weapon.name, img: weapon.img, station, gunner, pilotWeapon, attack, blocked, counted, bonus, proficient,
@@ -484,7 +485,7 @@ export function stationView(vehicle, station, view = vehicleView(vehicle), { own
     ...a, label: V(`act.${a.id}`), tip: V(`actTip.${a.id}`), on: !!on[a.id], cost: a.kind,
     costLabel: ["reaction", "free"].includes(a.kind) ? V(`cost.${a.kind}`) : `${times > 1 ? `${times} × ` : ""}${game.i18n.localize(`SAGA.Action.${a.kind}`)}`
   }; });
-  const weapons = systemsOf(vehicle).filter(item => (item.system.category === "weapon") && firesFrom(vehicle, item, station))
+  const weapons = systemsOf(vehicle).filter(item => (item.system.category === "weapon") && !isRefit(item.system) && firesFrom(vehicle, item, station))
     .map(item => { const w = weaponView(vehicle, item, view, station); return { ...w, attackText: signed(w.attack.total), blockedText: w.blocked ? V(`blocked.${w.blocked}`) : "",
       ammo: w.counted ? `${item.system.ammoLeft} / ${item.system.ammoCapacity}` : "", battery: w.guns > 1 ? w.guns : 0, unskilled: !w.proficient,
       severalText: (w.several > 1) ? ((w.shots === null) ? V("several", { n: w.several }) : V("severalLeft", { left: w.shots, n: w.several })) : "" }; });

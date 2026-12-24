@@ -226,7 +226,9 @@
         "damageType": "energy",
         "emplacementPoints": 11,
         "costBase": 40000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -256,7 +258,9 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -323,7 +327,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>",
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

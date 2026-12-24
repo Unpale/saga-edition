@@ -63,7 +63,9 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A capital ship's turbolaser turned on a place on the ground. The shot is always at long range (-10 on the attack roll), strikes an 8x8-square area, and arrives 10 rounds after it is called. It cannot be bought.</p>"
+    "description": "<p>A capital ship's turbolaser turned on a place on the ground. The shot is always at long range (-10 on the attack roll), strikes an 8x8-square area, and arrives 10 rounds after it is called. It cannot be bought.</p>",
+    "weaponKind": "turbolaser",
+    "builtIn": []
   },
   "effects": [],
   "folder": null,

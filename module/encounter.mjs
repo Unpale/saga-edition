@@ -14,6 +14,7 @@ import { masterOf, apprenticesOf } from "./leading.mjs";
 import * as F from "./forecast.mjs";
 import { weaponNumbers } from "./rolls.mjs";
 import { vehicleView, weaponView, systemsOf, occupantOf, isVehicle, aboard, groupDamage } from "./vehicle.mjs";
+import { armed } from "./refit.mjs";
 import { secondWindHealing } from "./damage.mjs";
 import { clOf } from "./templates.mjs";
 
@@ -66,10 +67,10 @@ export function personOf(actor, { hero = false, rested = true, cover = false } =
 export function craftOf(vehicle, { hero = false, rested = true, cover = false } = {}) {
   const s = vehicle.system, view = vehicleView(vehicle), off = F.PENALTY[Math.min(4, s.condition ?? 0)] ?? 0, seats = new Map(); let empty = 0;
   for ( const w of systemsOf(vehicle).filter(i => (i.system.category === "weapon") && !i.system.tractor) ) {
-    const q = w.system, x = weaponView(vehicle, w, view), { dice, flat } = F.readDice(groupDamage(vehicle, w));
+    const q = armed(w), x = weaponView(vehicle, w, view), { dice, flat } = F.readDice(groupDamage(vehicle, w));
     if ( !dice.length ) continue;
     if ( hero && !(x.station && occupantOf(vehicle, x.station.id)) ) { empty += Math.max(1, q.quantity ?? 1); continue; }
-    const key = x.station?.id ?? "pilot", a = { item: w.id, name: w.name, bonus: x.attack.total - off, against: "reflex", dice, flat: flat + x.bonus, times: (q.multiplier || 1) * (q.ion ? 0.5 : 1), crit: 20, half: !!q.area, ...(q.ammoCapacity > 0 ? { uses: rested ? q.ammoCapacity : q.ammoLeft } : {}) };
+    const key = x.station?.id ?? "pilot", a = { item: w.id, name: w.name, bonus: x.attack.total - off, against: "reflex", dice, flat: flat + x.bonus, times: (q.multiplier || 1) * (q.ion ? 0.5 : 1), crit: 20, half: !!q.area, ...(q.ammoCapacity > 0 ? { uses: Math.floor((rested ? q.ammoCapacity : q.ammoLeft) / q.shotsEach) } : {}) };
     if ( !seats.has(key) ) seats.set(key, []);
     // Several of the same gun each fire once a round, where there is a crew for them; one hero fires one.
     seats.get(key).push([a, hero ? 1 : Math.max(1, q.quantity ?? 1)]);

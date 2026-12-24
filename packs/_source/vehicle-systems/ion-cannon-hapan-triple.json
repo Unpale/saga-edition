@@ -63,7 +63,11 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A capital-ship ion cannon, only for vehicles of Colossal (Frigate) size or larger, that works as a point-defense weapon: it uses point-defense ranges and takes no penalty against targets smaller than Colossal. It can fire on autofire but cannot make starship-scale area attacks.</p>"
+    "description": "<p>A capital-ship ion cannon, only for vehicles of Colossal (Frigate) size or larger, that works as a point-defense weapon: it uses point-defense ranges and takes no penalty against targets smaller than Colossal. It can fire on autofire but cannot make starship-scale area attacks.</p>",
+    "weaponKind": "ionCannon",
+    "builtIn": [
+      "barrels"
+    ]
   },
   "effects": [],
   "folder": null,

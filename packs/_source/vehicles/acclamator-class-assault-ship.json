@@ -184,7 +184,11 @@
         "damageType": "energy",
         "emplacementPoints": 4,
         "costBase": 50000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -251,7 +255,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>",
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -318,7 +324,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>",
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

@@ -8,6 +8,7 @@ import { weaponNumbers, rollContext, unarmedStrike } from "./rolls.mjs";
 import { rollOptions } from "./modifiers.mjs";
 import { weaponHandling } from "./range.mjs";
 import { moreDice, vehicleView, weaponView } from "./vehicle.mjs";
+import { armed } from "./refit.mjs";
 import { clOf, kindOf } from "./templates.mjs";
 import { pickFrom } from "./picker.mjs";
 
@@ -140,7 +141,7 @@ class BattalionMaker extends foundry.applications.api.ApplicationV2 {
     const one = await pickFrom(await actorsFor(a => (a.type === "vehicle") && !a.system?.unit?.kind && ((a.system?.cl ?? 0) <= most), a => `CL ${a.system?.cl ?? 0}`), { title: U("chooseVehicle") });
     const v = one ? await fromUuid(one.id) : null;
     if ( !v ) return;
-    const view = vehicleView(v), lines = v.itemTypes.vehicleSystem.filter(i => (i.system.category === "weapon") && i.system.damage && !i.system.tractor).map(i => { const n = weaponView(v, i, view), w = i.system;
+    const view = vehicleView(v), lines = v.itemTypes.vehicleSystem.filter(i => (i.system.category === "weapon") && i.system.damage && !i.system.tractor).map(i => { const n = weaponView(v, i, view), w = armed(i);
       return { name: `${v.name}: ${i.name}`, img: i.img, attack: n.attack.total, damage: w.damage, more: n.bonus, times: w.multiplier, range: w.range, autofire: w.autofire, area: w.area, type: w.damageType, ion: w.ion }; });
     if ( !lines.length ) return ui.notifications.warn(U("noGuns", { name: v.name }));
     this.c.contingent = { name: v.name, lines, line: lines[0] };

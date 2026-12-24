@@ -184,7 +184,11 @@
         "damageType": "energy",
         "emplacementPoints": 6,
         "costBase": 50000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -214,7 +218,11 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 18000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -281,7 +289,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. Only for vehicles of Colossal (Frigate) size or larger. It cannot autofire, even in a double, quad or fire-linked mount.</p>"
+        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. Only for vehicles of Colossal (Frigate) size or larger. It cannot autofire, even in a double, quad or fire-linked mount.</p>",
+        "weaponKind": "ionCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -313,7 +323,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 6000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "lightIonCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -380,7 +392,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>",
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

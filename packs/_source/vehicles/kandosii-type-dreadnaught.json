@@ -229,7 +229,11 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>"
+        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>",
+        "weaponKind": "turbolaser",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -261,7 +265,11 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 22000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -294,7 +302,9 @@
         "ammoType": "Super-Heavy Concussion Missiles",
         "ammoCapacity": 120,
         "ammoLeft": 120,
-        "emplacementPoints": 20
+        "emplacementPoints": 20,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

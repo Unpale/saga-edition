@@ -205,6 +205,21 @@ export class VehicleSystemData extends BaseItemData {
       ammoType: text("SAGA.Item.AmmoType"),
       ammoCapacity: int("SAGA.Item.AmmoCapacity", 0, { min: 0 }),
       ammoLeft: int("SAGA.Item.AmmoLeft", 0, { min: 0 }),
+      // How many of them an attack uses.
+      shotsEach: int("SAGA.Refit.field.shotsEach", 1, { min: 1 }),
+      // What kind of weapon it is, and which upgrades its numbers count already (module/refit.mjs).
+      weaponKind: choice("SAGA.Refit.field.weaponKind", ["", ...SAGA.vehicleWeaponKinds], "SAGA.Refit.kinds"),
+      builtIn: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.refits.map(key => [key, `SAGA.Refit.refits.${key}`])) }), { label: "SAGA.Refit.field.builtIn" }),
+      // The settings it is on: autofire, and a link that can be switched off.
+      autofireOn: new f.BooleanField(), linkOff: new f.BooleanField(),
+      // An upgrade of another weapon: what it is, the weapon it is on, what it may go on, what gains autofire from it, the dice it adds,
+      // and what it multiplies the weapon's price by (what it adds besides is its cost).
+      refit: choice("SAGA.Refit.field.refit", ["", ...SAGA.refits], "SAGA.Refit.refits"),
+      fittedTo: new f.StringField({ required: true, blank: true, initial: "" }),
+      fits: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.vehicleWeaponKinds.map(key => [key, `SAGA.Refit.kinds.${key}`])) }), { label: "SAGA.Refit.field.fits" }),
+      autofireFor: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.vehicleWeaponKinds.map(key => [key, `SAGA.Refit.kinds.${key}`])) }), { label: "SAGA.Refit.field.autofireFor" }),
+      addsDice: int("SAGA.Refit.field.addsDice", 0, { min: 0 }),
+      costTimes: int("SAGA.Refit.field.costTimes", 1, { min: 1 }),
       // A shield generator: its rating, and what is left of it.
       shieldRating: int("SAGA.Item.ShieldRating", 0, { min: 0 }),
       shieldCurrent: int("SAGA.Item.ShieldCurrent", 0, { min: 0 }),

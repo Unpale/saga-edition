@@ -7,7 +7,7 @@
     "category": "weapon",
     "quantity": 1,
     "cost": "+4000",
-    "costBase": 0,
+    "costBase": 4000,
     "costBySize": false,
     "stock": false,
     "emplacementPoints": 0,
@@ -55,7 +55,13 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An upgrade that turns one weapon into a point-defense weapon: that weapon takes no penalty for attacking targets smaller than Colossal. Normally only blaster cannons, laser cannons and light ion cannons qualify. Paid for each weapon converted; it needs no emplacement points beyond the weapon's own.</p>"
+    "description": "<p>An upgrade that turns one weapon into a point-defense weapon: it takes no penalty for attacking targets smaller than Colossal, and uses the ranges of a point-defense weapon. Normally only blaster cannons, laser cannons and light ion cannons qualify, on ships of Colossal (frigate) size or larger. Paid for each weapon converted; it needs no emplacement points beyond the weapon's own.</p>",
+    "refit": "pointDefense",
+    "fits": [
+      "blasterCannon",
+      "laserCannon",
+      "lightIonCannon"
+    ]
   },
   "effects": [],
   "folder": null,

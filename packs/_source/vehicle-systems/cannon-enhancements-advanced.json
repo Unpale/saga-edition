@@ -55,7 +55,16 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An upgrade for a blaster cannon, laser cannon or ion cannon (not a turbolaser): add 2 dice to that weapon's damage.</p><p><em>Damage: +2d10.</em></p>"
+    "description": "<p>An upgrade for a blaster cannon, laser cannon or ion cannon (not a turbolaser): add 2 dice to that weapon's damage.</p>",
+    "refit": "boost",
+    "fits": [
+      "blasterCannon",
+      "laserCannon",
+      "lightIonCannon",
+      "ionCannon"
+    ],
+    "addsDice": 2,
+    "costTimes": 5
   },
   "effects": [],
   "folder": null,

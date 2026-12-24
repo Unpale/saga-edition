@@ -226,7 +226,9 @@
         "damageType": "energy",
         "emplacementPoints": 5,
         "costBase": 10000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -257,7 +259,9 @@
         "damageType": "energy",
         "emplacementPoints": 5,
         "costBase": 6000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "ionCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -286,7 +290,9 @@
         "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

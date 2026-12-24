@@ -193,7 +193,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger.</p>"
+        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger.</p>",
+        "weaponKind": "lightTurbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -225,7 +227,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 8500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

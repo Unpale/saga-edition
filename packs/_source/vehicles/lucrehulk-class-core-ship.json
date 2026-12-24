@@ -149,7 +149,9 @@
         "damageType": "energy",
         "emplacementPoints": 5,
         "costBase": 10000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -224,7 +226,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>The largest capital ship energy cannon, using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>"
+        "description": "<p>The largest capital ship energy cannon, using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>",
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -256,7 +260,11 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 5500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,

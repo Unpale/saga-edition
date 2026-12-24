@@ -86,7 +86,11 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 4500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -153,7 +157,11 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Launches proton grenades, which detonate on impact. The shot is an area attack: one attack roll compared to the Reflex Defense of every target in a 3-square burst. Targets hit take full damage, targets missed take half.</p>"
+        "description": "<p>Launches proton grenades, which detonate on impact. The shot is an area attack: one attack roll compared to the Reflex Defense of every target in a 3-square burst. Targets hit take full damage, targets missed take half.</p>",
+        "weaponKind": "",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,

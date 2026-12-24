@@ -86,7 +86,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 4500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -153,7 +155,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>",
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -188,7 +192,9 @@
         "ammoLeft": 6,
         "emplacementPoints": 3,
         "costBase": 4000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

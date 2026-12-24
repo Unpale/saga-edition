@@ -5,6 +5,7 @@
  * Step kinds:
  *   dfit, dremove   a droid system put on or taken off: a check by the kind of system
  *   vfit, vremove   a vehicle system: emplacement points, a cost by the vehicle's size, days by its work force
+ *                   (one that changes a weapon names it: `host` is the weapon's id, or "plan:" and the tag of the step that installs it)
  *   vgain           emplacement points had by giving up cargo, or escape pods on the largest craft
  *   trait           a Tech Specialist modification of the droid or vehicle itself
  *   custom          a Starship Designer customization of a system, the hull or the emplacement points
@@ -16,6 +17,7 @@
 import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
 import { droidCost } from "./droid.mjs";
+import { isRefit, isHost, hostOf, refitsOn, refitPrice, countOf, systemCost, hostsFor, askHost } from "./refit.mjs";
 
 const ID = "saga-edition";
 const Y = (key, data) => data ? game.i18n.format(`SAGA.Yard.${key}`, data) : game.i18n.localize(`SAGA.Yard.${key}`);
@@ -88,7 +90,7 @@ const podsOf = actor => { const out = actor.getFlag(ID, "gained")?.podsOut ?? 0,
 export const yardSubject = actor => isVehicle(actor) || isDroidActor(actor);
 const costMod = actor => SAGA.vehicleCostModifier[actor.system.size] ?? 1;
 const systemsOf = actor => actor.items.filter(i => i.type === (isVehicle(actor) ? "vehicleSystem" : "droidSystem"));
-const usedPoints = actor => systemsOf(actor).filter(i => !i.system.stock).reduce((sum, i) => sum + (i.system.emplacementPoints ?? 0) * Math.max(1, i.system.quantity ?? 1), 0);
+const usedPoints = actor => systemsOf(actor).filter(i => !i.system.stock).reduce((sum, i) => sum + (i.system.emplacementPoints ?? 0) * countOf(i), 0);
 const baseCost = (actor, s) => (s.costBase ?? 0) * (s.costBySize ? costMod(actor) : 1);
 const droidPartCost = (actor, s, name = "") => { const have = actor.itemTypes.droidSystem.map(i => ({ name: i.name, ...i.system })); return Math.max(0, droidCost([...have, { name, ...s }], actor.system.size).total - droidCost(have, actor.system.size).total); };
 const worthOf = actor => isVehicle(actor) ? costOf(actor.system.cost) : droidCost(actor.itemTypes.droidSystem.map(i => ({ name: i.name, ...i.system })), actor.system.size).total;
@@ -99,6 +101,11 @@ export function workForce(p, actor) {
   const min = SAGA.yard.workForce[actor.system.size] ?? 1, max = min * SAGA.yard.workForceMax;
   return { min, max, n: Math.min(max, Math.max(1, p.workers ?? Math.max(min, 1 + (p.helpers?.length ?? 0)))) };
 }
+
+/** What a step's upgrade goes on: the weapon aboard, once it is. */
+const stepHost = (p, step, actor) => { const tag = String(step.host ?? "").startsWith("plan:") ? step.host.slice(5) : ""; return actor?.items.get(tag ? (p.steps?.find(s => s.tag === tag)?.made ?? "") : (step.host ?? "")) ?? null; };
+/** The fields of a weapon, or of an upgrade of one, that choosing and pricing go by. */
+const gist = s => ({ ...Object.fromEntries(["category", "damage", "multiplier", "weaponKind", "costBase", "costTimes", "quantity", "battery", "availability", "pointDefense", "shotsEach", "tractor", "refit", "addsDice"].map(k => [k, s[k]])), builtIn: [...(s.builtIn ?? [])], fits: [...(s.fits ?? [])] });
 
 /** How many customizations a system, or the vehicle itself, has had. */
 const customCount = (actor, step) => step.target ? (actor.items.get(step.target)?.getFlag(ID, "custom") ?? 0) : (actor.getFlag(ID, "custom")?.[step.type] ?? 0);
@@ -127,7 +134,9 @@ function freeFor(p, step, actor, crafter) {
     if ( s.kind === "vfit" ) free -= s.ep * ((s.nonstandard && !has(crafter, "starshipDesigner")) ? SAGA.yard.nonstandard.points : 1);
     if ( (s.kind === "custom") && (s.type === "emplacement") ) free += 1;
     if ( s.kind === "vgain" ) free += s.n ?? 0;
-    if ( (s.kind === "vremove") && actor.items.get(s.part)?.system.stock ) free += s.ep ?? 0;
+    // (One that was added gives back what it takes now; with a weapon goes what is on it.)
+    const gone = (s.kind === "vremove") ? actor.items.get(s.part) : null;
+    if ( gone ) free += (gone.system.stock ? (s.ep ?? 0) : (gone.system.emplacementPoints ?? 0) * countOf(gone)) + (s.more ?? 0);
   }
   return free;
 }
@@ -139,7 +148,7 @@ const vfitNeed = (p, step, actor, crafter) => installNeed({ ep: step.ep, base: s
 /*  What a step asks, costs and does            */
 /* -------------------------------------------- */
 
-export const yardLabel = step => (step.kind === "vgain") ? step.name : (step.kind === "design") ? Y("step.designIt") : Y(`step.${step.kind}`, { name: step.name });
+export const yardLabel = step => (step.kind === "vgain") ? step.name : (step.kind === "design") ? Y("step.designIt") : step.hostName ? Y("step.vfitOn", { name: step.name, host: step.hostName }) : Y(`step.${step.kind}`, { name: step.name });
 
 /** What the next try at a step costs. */
 export function yardPrice(W, p, step, actor, crafter) {
@@ -159,6 +168,7 @@ export function yardRefusal(p, step, actor, crafter) {
   if ( (step.kind === "custom") && (customPrior(p, step, actor) >= SAGA.yard.custom.max) ) return Y("customMax", { max: SAGA.yard.custom.max });
   if ( (step.kind === "trait") && actor.getFlag(ID, "trait") ) return Y("traitHas");
   if ( ["dfit", "dremove"].includes(step.kind) && (step.category === "processor") && crafter && (crafter.uuid === actor.uuid) ) return Y("ownProcessor");
+  if ( step.host && !stepHost(p, step, actor) && (step.state !== "done") && !p.steps.some(s => s.tag && (step.host === `plan:${s.tag}`) && (s.state !== "done")) ) return Y("hostGone");
   if ( (step.kind === "vgain") && (step.how === "cargo") ) { const tons = cargoTons(actor.system.cargo); if ( (tons === null) || (tons < step.n * costMod(actor)) ) return Y("noCargo"); }
   if ( (step.kind === "vgain") && (step.how === "pods") ) { const pods = podsOf(actor); if ( !pods.had || ((pods.each * step.n) > pods.left) || (((actor.getFlag(ID, "gained")?.pods ?? 0) + step.n) > SAGA.yard.pods.max) ) return Y("noPods"); }
   if ( isVehicle(actor) && ["vfit", "vremove", "custom"].includes(step.kind) ) { const w = workForce(p, actor); if ( (p.workers ?? w.n) < w.min ) return Y("tooFew", { min: w.min }); }
@@ -197,7 +207,7 @@ export function yardNeed(p, step, actor, crafter) {
     return { dc: row.dc + own + weapon, hours: row.hours, take10: true, shared: false, skills: row.skills ?? ["mechanics"] };
   }
   if ( step.kind === "vfit" ) { const n = vfitNeed(p, step, actor, crafter); return { dc: n.dc, hours: Math.max(1, Math.round(n.days * day * (1 - Math.min(90, crafter?.system.modifiers?.totals?.["install.time"] ?? 0) / 100))), take10: true, shared: false }; }
-  if ( step.kind === "vremove" ) { const n = installNeed({ ep: step.ep, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.ep }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
+  if ( step.kind === "vremove" ) { const n = installNeed({ ep: step.ep + (step.more ?? 0), costMod: costMod(actor), workers: workForce(p, actor).n, free: step.ep + (step.more ?? 0) }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
   // Giving up cargo or pods is taking something out: half as long as fitting what it frees would take, with no check and no cost.
   if ( step.kind === "vgain" ) { const n = installNeed({ ep: step.n ?? 0, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.n ?? 0 }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
   if ( step.kind === "trait" ) { const n = traitNeed(worthOf(actor)); return { dc: n.dc, hours: n.days * day, take10: false, shared: true }; }
@@ -213,6 +223,7 @@ export function yardNeed(p, step, actor, crafter) {
 /** Move a system between an actor and the workstation's shelf. */
 async function carry(item, to, flags = {}) {
   const data = item.toObject(); delete data._id;
+  if ( isRefit(data.system) ) data.system.fittedTo = "";
   const own = { ...(data.flags?.[ID] ?? {}) }; for ( const key of ["held", "new", "lock", "sale"] ) delete own[key];
   data.flags = { ...(data.flags ?? {}), [ID]: { ...own, ...flags } };
   const [made] = await to.createEmbeddedDocuments("Item", [data]);
@@ -230,20 +241,23 @@ export async function yardSettle(W, p, step, actor, made, { total = 0, dc = 0, c
   if ( kind === "dfit" || kind === "vfit" ) {
     if ( !made && (kind === "dfit") ) return { state: "failed", extra: {}, tail: "" };
     if ( !made ) { const m = installMiss(total, dc); return { state: m.state, extra: { bonus: m.bonus, half: m.half }, tail: m.half ? Y("nearMiss", { bonus: m.bonus }) : Y("allLost") }; }
+    const host = step.host ? stepHost(p, step, actor) : null;
+    if ( step.host && !host ) return { state: "todo", extra: {}, tail: Y("hostGone") };
     const spare = yardSpare(W, step), source = spare ?? await fromUuid(step.uuid);
     if ( !source ) return { state: "todo", extra: {}, tail: Y("gone") };
     const data = source.toObject(); delete data._id;
     if ( kind === "vfit" ) {
       const n = vfitNeed(p, step, actor, crafter);
-      Object.assign(data.system, { stock: false, emplacementPoints: n.points });
+      // (An upgrade's points are for each of the weapons it is on.)
+      Object.assign(data.system, { stock: false, emplacementPoints: Math.round(n.points / Math.max(1, step.many ?? 1)), ...(host ? { fittedTo: host.id } : {}) });
       // Fitted with too few points to spare, the craft counts as used and the system does not survive its being disabled.
       if ( n.short ) data.flags = { ...(data.flags ?? {}), [ID]: { ...(data.flags?.[ID] ?? {}), crammed: true } };
     }
     if ( data.flags?.[ID] ) for ( const key of ["held", "new", "lock", "sale"] ) delete data.flags[ID][key];
-    await actor.createEmbeddedDocuments("Item", [data]);
+    const [fitted] = await actor.createEmbeddedDocuments("Item", [data]);
     if ( (kind === "vfit") && actor.getFlag(ID, "frame") ) await actor.update({ "system.cost": String(costOf(actor.system.cost) + (step.base ?? 0)) });
     if ( spare ) await spare.delete();
-    return { state: "done", extra: {}, tail: "" };
+    return { state: "done", extra: step.tag ? { made: fitted?.id ?? "" } : {}, tail: "" };
   }
   if ( kind === "dremove" || kind === "vremove" ) {
     if ( !made ) return { state: "failed", extra: {}, tail: "" };
@@ -254,6 +268,8 @@ export async function yardSettle(W, p, step, actor, made, { total = 0, dc = 0, c
       // A droid system is worth what the droid costs more with it: one priced on the droid's locomotion is worth nothing on its own.
       const all = (actor.itemTypes.droidSystem ?? []).map(i => ({ id: i.id, name: i.name, ...i.system })), cost = list => droidCost(list, actor.system.size).total;
       const worth = (kind === "vremove") ? (step.worth ?? baseCost(actor, part.system)) : Math.max(0, cost(all) - cost(all.filter(x => x.id !== part.id)));
+      // What was on a weapon comes off with it.
+      for ( const [r, cost] of refitsOn(part).map(r => [r, systemCost(r)]) ) await carry(r, W, { sale: Math.round(cost * R.resale) });
       await carry(part, W, { sale: Math.round(worth * R.resale) });
     }
     return { state: "done", extra: {}, tail: "" };
@@ -403,6 +419,38 @@ class Yard extends foundry.applications.api.ApplicationV2 {
     this.plan = this.plan.map((s, i) => [s, i]).sort((a, b) => (first(a[0]) - first(b[0])) || (a[1] - b[1])).map(x => x[0]);
   }
 
+  /** Every upgrade of a weapon in the plan costs by its weapon and by what is on that already; one whose weapon has left the plan goes too. */
+  #refits(leaving) {
+    const steps = () => [...(this.project?.steps ?? []).filter(s => s.state !== "done"), ...this.plan], actor = this.actor;
+    this.plan = this.plan.filter(s => !s.host || (s.host.startsWith("plan:") ? steps().some(x => `plan:${x.tag}` === s.host) || !!stepHost(this.project ?? {}, s, actor) : (actor.items.has(s.host) && !leaving.has(s.host))));
+    const before = {};
+    for ( const s of steps() ) {
+      if ( !s.host || !s.change ) continue;
+      const own = stepHost(this.project ?? {}, s, actor), gun = own?.system ?? steps().find(x => `plan:${x.tag}` === s.host)?.gun;
+      const others = [...(own ? refitsOn(own).filter(i => !leaving.has(i.id)).map(i => i.system) : []), ...(before[s.host] ?? [])];
+      if ( gun && this.plan.includes(s) ) s.base = refitPrice(s.change, gun.costBase ?? 0, others) * (s.many ?? 1);
+      (before[s.host] ??= []).push(s.change);
+    }
+    return before;
+  }
+
+  /** What leaves the craft by the plan: with a weapon, what is on it. */
+  #leaving() {
+    const ids = new Set(this.plan.filter(x => x.kind.endsWith("remove")).map(x => x.part));
+    for ( const id of [...ids] ) { const i = this.actor.items.get(id); if ( i ) for ( const r of refitsOn(i) ) ids.add(r.id); }
+    return ids;
+  }
+
+  /** The step that fits an upgrade to a weapon aboard or in the plan, once it is chosen which. */
+  async #refitStep(e) {
+    const leaving = this.#leaving(), planned = this.#refits(leaving), waiting = [...(this.project?.steps ?? []).filter(s => s.state !== "done"), ...this.plan];
+    const extra = waiting.filter(s => s.tag && s.gun).map(s => ({ id: `plan:${s.tag}`, name: s.name, system: s.gun, others: [] })), hosts = hostsFor(this.actor, e.system, { extra, leaving, planned });
+    const id = await askHost({ name: e.name, system: e.system }, hosts), on = hosts.find(h => h.id === id);
+    if ( !on ) return null;
+    const many = Math.max(1, on.system.quantity ?? 1) * Math.max(1, on.system.battery ?? 1);
+    return { id: foundry.utils.randomID(), kind: "vfit", uuid: e.uuid, name: e.name, ep: (e.system.emplacementPoints ?? 0) * many, base: 0, nonstandard: false, host: on.id, hostName: on.name, many, change: gist(e.system) };
+  }
+
   /** The project as it would be with this plan added: what each planned step would ask and cost in its turn. */
   #worked() {
     const p = { ...(this.project ?? {}), helpers: this.project?.helpers ?? [], steps: [...(this.project?.steps ?? []), ...this.plan] };
@@ -414,7 +462,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
   async _renderHTML() {
     const actor = this.actor, v = this.vehicle, s = actor.system, list = await loadCatalog(v ? "vehicle-systems" : "droid-systems");
     const worked = this.#worked(), day = SAGA.station.perDay, R = SAGA.yard;
-    const leaving = new Set(this.plan.filter(x => x.kind.endsWith("remove")).map(x => x.part));
+    const leaving = this.#leaving();
     const price = e => v ? baseCost(actor, e.system) : droidPartCost(actor, e.system, e.name);
     const total = worked.reduce((sum, w) => sum + w.price, 0), hours = worked.reduce((sum, w) => sum + (w.need.hours ?? 0), 0), hardest = Math.max(0, ...worked.map(w => w.need.noCheck ? 0 : w.need.dc));
     const station = game.actors.find(a => a.type === "workstation"), maker = this.project?.crafter ? fromUuidSync(this.project.crafter) : null;
@@ -430,7 +478,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       const gained = this.plan.filter(x => x.kind === "vgain").reduce((sum, x) => sum + x.n, 0) + this.plan.filter(x => (x.kind === "custom") && (x.type === "emplacement")).length
         + this.plan.filter(x => x.kind === "vremove").reduce((sum, x) => sum + ((actor.items.get(x.part)?.system.stock) ? (x.ep ?? 0) : 0), 0);
       const cap = (s.emplacement ?? 0) + gained;
-      const on = systemsOf(actor).filter(i => !i.system.stock && (i.system.emplacementPoints > 0) && !leaving.has(i.id)).map(i => ({ name: i.name, n: i.system.emplacementPoints * Math.max(1, i.system.quantity ?? 1), cls: "on" }));
+      const on = systemsOf(actor).filter(i => !i.system.stock && (i.system.emplacementPoints > 0) && !leaving.has(i.id)).map(i => ({ name: i.name, n: i.system.emplacementPoints * countOf(i), cls: "on" }));
       const add = worked.filter(w => w.step.kind === "vfit").map(w => ({ name: w.step.name, n: w.step.ep * ((w.step.nonstandard && !has(this.project?.crafter ? fromUuidSync(this.project.crafter) : null, "starshipDesigner")) ? R.nonstandard.points : 1), cls: "new" }));
       const used = [...on, ...add].reduce((sum, c) => sum + c.n, 0), free = Math.max(0, cap - used), over = Math.max(0, used - cap);
       const cell = c => `<span class="cell ${c.cls}" style="flex:${Math.max(1, c.n)} 1 0" data-tooltip="${escape(c.name)}: ${c.n} EP"><b>${c.n}</b><small>${escape(c.name)}</small></span>`;
@@ -485,8 +533,8 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       return `<button type="button" data-custom="${type}" data-target="${target}" data-name="${escape(name)}" ${(designer && !full) ? "" : "disabled"} data-tooltip="${escape(!designer ? Y("customNeeds") : full ? Y("customMax", { max: R.custom.max }) : Y(`customTip.${type}`))}"><i class="fa-solid fa-star" inert></i>${target ? "" : ` ${escape(Y(`customShort.${type}`))}`} <small>${n}/${R.custom.max}</small></button>`; };
     const fitted = systemsOf(actor).filter(i => i.system.category !== "quirk").map(i => {
       const x = i.system, c = (i.getFlag(ID, "custom") ?? 0) + this.plan.filter(p => (p.kind === "custom") && (p.target === i.id)).length;
-      const tools = v ? [x.hyperdriveClass > 0 ? custom("hyperdrive", i.id, i.name) : "", x.shieldRating > 0 ? custom("shields", i.id, i.name) : "", (x.category === "weapon") ? custom("weapon", i.id, i.name) : ""].join("") : "";
-      return `<li class="${leaving.has(i.id) ? "leaving" : ""}"><span class="n">${escape(i.name)}${c ? ` <i class="stars" data-tooltip="${escape(Y("customized", { n: c }))}">${"★".repeat(Math.min(3, c))}</i>` : ""}</span>
+      const tools = v ? [x.hyperdriveClass > 0 ? custom("hyperdrive", i.id, i.name) : "", x.shieldRating > 0 ? custom("shields", i.id, i.name) : "", ((x.category === "weapon") && !x.refit) ? custom("weapon", i.id, i.name) : ""].join("") : "";
+      return `<li class="${leaving.has(i.id) ? "leaving" : ""}"><span class="n">${escape(i.name)}${hostOf(i) ? ` <small>${escape(hostOf(i).name)}</small>` : ""}${c ? ` <i class="stars" data-tooltip="${escape(Y("customized", { n: c }))}">${"★".repeat(Math.min(3, c))}</i>` : ""}</span>
         <span class="t">${tools}<button type="button" data-remove="${i.id}" ${leaving.has(i.id) ? "disabled" : ""} data-tooltip="${escape(Y("removeTip"))}"><i class="fa-solid fa-minus" inert></i></button></span></li>`;
     }).join("");
     const traits = v ? ["dex", "shields", "speed"] : ["str", "dex", "int"], hasTrait = !!actor.getFlag(ID, "trait") || this.plan.some(x => x.kind === "trait") || (this.project?.steps ?? []).some(x => x.kind === "trait");
@@ -513,7 +561,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       return `<article class="ware${n ? " in" : ""}"><img src="${escape(e.img || "icons/svg/item-bag.svg")}" alt=""><div class="what"><h4>${escape(e.name)}</h4>
         <p class="meta">${v ? `<span class="pips" data-tooltip="${ep} EP">${ep ? (ep <= 6 ? "■".repeat(ep) : `${ep} EP`) : "□"}</span>` : ""}<span>${escape(catName(e.system.category))}</span><span>DC ${dcOf(e)}</span></p>
         ${e.text ? `<p class="text">${escape(e.text)}</p>` : ""}</div>
-        <div class="buy"><span class="price">${cost ? `${creditText(cr(cost))}` : escape(e.system.costText || "–")}</span><button type="button" data-add="${escape(e.uuid)}"><i class="fa-solid fa-plus" inert></i> ${escape(Y("add"))}${n ? ` <small>${n}</small>` : ""}</button></div></article>`; }).join("");
+        <div class="buy"><span class="price">${(v && (e.system.costTimes > 1)) ? escape(Y("times", { n: e.system.costTimes })) : cost ? `${creditText(cr(cost))}` : escape(e.system.costText || "–")}</span><button type="button" data-add="${escape(e.uuid)}"><i class="fa-solid fa-plus" inert></i> ${escape(Y("add"))}${n ? ` <small>${n}</small>` : ""}</button></div></article>`; }).join("");
     const frames = !this.designing ? "" : Object.entries(SAGA.yard.frames).map(([key, f]) => { const mine = actor.getFlag(ID, "frame")?.key === key;
       return `<article class="ware frame${mine ? " in" : ""}"><div class="what"><h4>${escape(Y(`frame.${key}`))}</h4>
         <p class="meta"><span>${escape(game.i18n.localize(`SAGA.Vehicle.sizes.${f.size}`))}</span><span>${escape(Y("frameLine", { hp: f.hp, speed: f.speed[1], str: f.str, dex: f.dex, int: f.int }))}</span></p>
@@ -561,7 +609,8 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       const at = sel => event.target.closest(sel), v = this.vehicle, actor = this.actor, id = () => foundry.utils.randomID();
       if ( at("[data-add]") ) {
         const e = (await loadCatalog(v ? "vehicle-systems" : "droid-systems")).find(x => x.uuid === at("[data-add]").dataset.add);
-        if ( e ) this.plan.push(v ? { id: id(), kind: "vfit", uuid: e.uuid, name: e.name, ep: e.system.emplacementPoints ?? 0, base: baseCost(actor, e.system), nonstandard: false }
+        if ( e && v && isRefit(e.system) ) { const step = await this.#refitStep(e); if ( !step ) return; this.plan.push(step); }
+        else if ( e ) this.plan.push(v ? { id: id(), kind: "vfit", uuid: e.uuid, name: e.name, ep: e.system.emplacementPoints ?? 0, base: baseCost(actor, e.system), nonstandard: false, ...(isHost(e.system) ? { tag: id(), gun: gist(e.system) } : {}) }
           : { id: id(), kind: "dfit", uuid: e.uuid, name: e.name, category: e.system.category, base: droidPartCost(actor, e.system, e.name), tool: false, weapon: false });
       }
       else if ( at("[data-remove]") ) {
@@ -569,7 +618,8 @@ class Yard extends foundry.applications.api.ApplicationV2 {
         // What a system takes and is worth is on the system itself (a stock one was given the figures of the listed system it is);
         // a battery is so many of the weapon.
         const like = (v && i) ? (await loadCatalog("vehicle-systems")).find(x => x.name === i.name)?.system : null;
-        if ( i ) this.plan.push(v ? { id: id(), kind: "vremove", part: i.id, name: i.name, ep: (i.system.emplacementPoints || like?.emplacementPoints || 0) * Math.max(1, i.system.battery ?? 1), worth: baseCost(actor, i.system.costBase ? i.system : (like ?? {})) * Math.max(1, i.system.battery ?? 1) } : { id: id(), kind: "dremove", part: i.id, name: i.name, category: i.system.category });
+        if ( i && v && isRefit(i.system) ) this.plan.push({ id: id(), kind: "vremove", part: i.id, name: i.name, ep: (i.system.emplacementPoints ?? 0) * countOf(i), worth: systemCost(i) });
+        else if ( i ) this.plan.push(v ? { id: id(), kind: "vremove", more: refitsOn(i).reduce((sum, r) => sum + ((r.system.emplacementPoints ?? 0) * countOf(r)), 0), part: i.id, name: i.name, ep: (i.system.emplacementPoints || like?.emplacementPoints || 0) * Math.max(1, i.system.battery ?? 1), worth: baseCost(actor, i.system.costBase ? i.system : (like ?? {})) * Math.max(1, i.system.battery ?? 1) } : { id: id(), kind: "dremove", part: i.id, name: i.name, category: i.system.category });
       }
       else if ( at("[data-trait]") ) { const t = at("[data-trait]").dataset.trait; this.plan.push({ id: id(), kind: "trait", trait: t, name: Y(`trait.${t}`) }); }
       else if ( at("[data-custom]") ) { const b = at("[data-custom]"); this.plan.push({ id: id(), kind: "custom", type: b.dataset.custom, target: b.dataset.target, name: b.dataset.name ? `${Y(`custom.${b.dataset.custom}`)} (${b.dataset.name})` : Y(`custom.${b.dataset.custom}`) }); }
@@ -590,12 +640,13 @@ class Yard extends foundry.applications.api.ApplicationV2 {
         const d = frameData(key, worse);
         await actor.update({ system: d.system, [`flags.${ID}.frame`]: { key, worse } });
         // What does not fit the new frame's size or points is seen at once on the rail; the plan is kept.
-        for ( const x of this.plan ) if ( x.kind === "vfit" ) { const e = (await loadCatalog("vehicle-systems")).find(c => c.uuid === x.uuid); if ( e ) x.base = baseCost(actor, e.system); }
+        for ( const x of this.plan ) if ( (x.kind === "vfit") && !x.host ) { const e = (await loadCatalog("vehicle-systems")).find(c => c.uuid === x.uuid); if ( e ) x.base = baseCost(actor, e.system); }
         await this.onFrame?.(key);
       }
       else if ( at("[data-send]") ) { await this.onPlan?.(this.plan.map(({ id: _, ...s }) => s)); return this.close(); }
       else return;
       this.#order();
+      this.#refits(this.#leaving());
       this.render();
     };
   }

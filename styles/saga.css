@@ -4376,3 +4376,18 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 
 .saga-ideas .line > small { margin: 0; color: var(--saga-dim); }
 .saga-ideas .line > small.warn { color: var(--saga-alert); }
+
+/* Which weapon an upgrade goes on (module/refit.mjs): a row for each, with what it becomes. */
+.saga-picks { display: grid; gap: 6px; }
+.saga-pick { display: block; cursor: pointer; }
+.saga-pick input { position: absolute; opacity: 0; width: 0; height: 0; }
+.saga-pick > span { display: grid; gap: 3px; padding: 8px 10px; border: 1px solid var(--saga-line); background: var(--saga-panel); }
+.saga-pick small { font-size: 12px; color: var(--saga-dim); }
+.saga-pick small.overdue { color: var(--saga-amber); }
+.saga-pick:hover > span { border-color: var(--saga-amber); }
+.saga-pick input:checked + span { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 16%, var(--saga-panel)); box-shadow: inset 3px 0 0 var(--saga-amber); }
+.saga-pick input:focus-visible + span { outline: 2px solid var(--saga-amber); outline-offset: 2px; }
+.saga-pick input:disabled + span { opacity: 0.55; cursor: default; }
+/* An upgrade stands in under its weapon. */
+.saga .vehicle-systems .is-refit { margin-left: 28px; }
+.saga .vehicle-systems select[data-item-field="fittedTo"] { width: 200px; }

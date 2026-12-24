@@ -994,6 +994,9 @@ SAGA.crewSingleRoles = ["pilot", "copilot", "commander", "systemOperator", "engi
 /** The cover a vehicle gives those aboard: the bonus to Reflex Defense. Null: they cannot be attacked. */
 SAGA.crewCover = { none: 0, cover: 5, improved: 10, total: null };
 // (A "tactic" is nothing fitted: it is what the craft can do to everyone near it. See fleet.mjs.)
+/** What kind of vehicle weapon one is, for the upgrades that go on some kinds only; and what such an upgrade is (one of each to a weapon). */
+SAGA.vehicleWeaponKinds = ["blasterCannon", "laserCannon", "lightIonCannon", "ionCannon", "lightTurbolaser", "turbolaser", "missile"];
+SAGA.refits = ["barrels", "link", "linkSwitch", "boost", "rapid", "pointDefense"];
 SAGA.vehicleSystemCategories = ["weapon", "shield", "armor", "engine", "hyperdrive", "sensor", "other", "tactic"];
 /** What a system's base cost is multiplied by on a vehicle of each size. Sizes not listed: 1. */
 SAGA.vehicleCostModifier = { gargantuan: 2, colossal: 5, colossalFrigate: 50, colossalCruiser: 500, colossalStation: 5000 };

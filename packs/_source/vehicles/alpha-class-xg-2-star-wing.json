@@ -122,7 +122,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>",
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -157,7 +159,9 @@
         "ammoLeft": 20,
         "emplacementPoints": 5,
         "costBase": 3500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -190,7 +194,9 @@
         "ammoType": "Advanced Concussion Missiles",
         "ammoCapacity": 20,
         "ammoLeft": 20,
-        "emplacementPoints": 3
+        "emplacementPoints": 3,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

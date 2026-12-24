@@ -93,7 +93,9 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 18000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -124,7 +126,9 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 18000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -159,7 +163,9 @@
         "ammoLeft": 6,
         "emplacementPoints": 2,
         "costBase": 2000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

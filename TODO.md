@@ -350,8 +350,8 @@ Things decided on but not built yet.
 
 - **Mounts.** A character can get on a beast, is carried along and gets off again; in a fight the mount takes its turn right
   after its rider's.
-- **Vehicle Systems compendium.** 186 systems. Upgrades that change another weapon (double, quad,
-  fire-linked, enhancements, point-defense) say what to change and are applied to the weapon by hand.
+- **Vehicle Systems compendium.** 186 systems. 47 ready-made ships have a fire-link that can be switched off:
+  their printed damage does not say whether the link is counted in it, so it is only in their description.
   Percentages (reinforced bulkheads, atmospheric thrusters), penetration, mines and jamming are reminders.
   Weapons whose source names no range table have none set.
 - **Starship maneuvers.** 27 in their compendium, kept on the Starship tab and used from a seat. What each does is a field, and it is

@@ -9,6 +9,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
+import { isRefit, refitsOn, systemCost } from "./refit.mjs";
 
 const ID = "saga-edition";
 const U = (key, data) => data ? game.i18n.format(`SAGA.Upkeep.${key}`, data) : game.i18n.localize(`SAGA.Upkeep.${key}`);
@@ -116,7 +117,7 @@ export function mouths(ship) {
 /** What is destroyed aboard and has to be replaced: systems of the ship, and what it has no system for. */
 export function destroyed(ship) {
   const x = SAGA.vehicleCostModifier[ship.system.size] ?? 1;
-  return [...ship.itemTypes.vehicleSystem.filter(i => i.flags?.[ID]?.out?.until === "destroyed").map(i => ({ id: i.id, item: true, name: i.name, each: (i.system.costBase ?? 0) * (i.system.costBySize ? x : 1) * Math.max(1, i.system.quantity ?? 1) })),
+  return [...ship.itemTypes.vehicleSystem.filter(i => i.flags?.[ID]?.out?.until === "destroyed").map(i => ({ id: i.id, item: true, name: i.name, each: systemCost(i, x) + refitsOn(i).reduce((sum, r) => sum + systemCost(r, x), 0) })),
     ...ship.effects.filter(e => e.flags?.[ID]?.broken).map(e => ({ id: e.id, item: false, name: U(`part.${e.flags[ID].broken}`), each: 0 }))];
 }
 
@@ -137,7 +138,7 @@ export function upkeepContext(ship) {
 function partsOf(ship, what) {
   const whole = ship.itemTypes.vehicleSystem.filter(i => i.flags?.[ID]?.out?.until !== "destroyed");
   if ( what === "hyperdrive" ) return whole.filter(i => i.system.hyperdriveClass > 0).sort((a, b) => a.system.hyperdriveClass - b.system.hyperdriveClass).slice(0, 1);
-  return whole.filter(i => i.system.category === { sensors: "sensor", weapons: "weapon" }[what]);
+  return whole.filter(i => (i.system.category === { sensors: "sensor", weapons: "weapon" }[what]) && !isRefit(i.system));
 }
 const has = (ship, what) => ship.effects.some(e => e.flags?.[ID]?.broken === what);
 

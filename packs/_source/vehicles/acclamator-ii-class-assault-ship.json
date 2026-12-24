@@ -156,7 +156,9 @@
         "damageType": "energy",
         "emplacementPoints": 6,
         "costBase": 20000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -188,7 +190,9 @@
         "damageType": "energy",
         "emplacementPoints": 20,
         "costBase": 30000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

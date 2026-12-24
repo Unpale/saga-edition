@@ -5,6 +5,7 @@ import { browseCompendium } from "../browse.mjs";
 import * as Cargo from "../cargo.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
 import { isUnit, isTroops, attrition } from "../battalion.mjs";
+import { isRefit, refitsOn, hostOf, hostsFor, askHost, moveRefit, countOf, systemCost } from "../refit.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -144,22 +145,24 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     const stationChoices = { "": V("pilotStation"), ...Object.fromEntries(system.stations.filter(s => s.role !== "passenger").map(s => [s.id, s.label?.trim() || V(`roles.${s.role}`)])) };
     context.systems = SAGA.vehicleSystemCategories.map(category => ({
       category, label: `SAGA.VehicleSystem.categories.${category}`,
-      rows: systemsOf(vehicle).filter(item => item.system.category === category).map(item => {
-        const s = item.system, w = (category === "weapon") ? weaponView(vehicle, item, view) : null;
+      // An upgrade of a weapon stands under the weapon it is on.
+      rows: systemsOf(vehicle).filter(item => (item.system.category === category) && !hostOf(item)).flatMap(item => [item, ...refitsOn(item)]).map(item => {
+        const s = item.system, refit = isRefit(s), w = ((category === "weapon") && !refit) ? weaponView(vehicle, item, view) : null;
         return { id: item.id, name: item.name, img: item.img, quantity: s.quantity > 1 ? s.quantity : 0, isWeapon: !!w, station: s.station, stationChoices,
+          refit, fitted: refit && !!hostOf(item), fittedTo: hostOf(item)?.id ?? "", hosts: refit ? { "": game.i18n.localize("SAGA.Refit.loose"), ...Object.fromEntries(hostsFor(vehicle, s, { but: item.id }).filter(h => game.user.isGM || !h.why || (h.id === s.fittedTo)).map(h => [h.id, h.name])) } : null,
           facts: [w ? `${signed(w.attack.total)}` : "", w ? w.damageText : "", s.shieldRating ? `${V("shieldShort")} ${s.shieldCurrent} / ${s.shieldRating}` : "",
-            s.armorBonus ? `${V("armorShort")} +${s.armorBonus}` : "", s.battery > 1 ? `${V("batteryShort")} ${s.battery}` : "", s.emplacementPoints ? `${s.emplacementPoints} EP` : ""].filter(Boolean).join(" · "),
+            s.armorBonus ? `${V("armorShort")} +${s.armorBonus}` : "", s.battery > 1 ? `${V("batteryShort")} ${s.battery}` : "", s.emplacementPoints ? `${s.emplacementPoints * (refit ? countOf(item) : 1)} EP` : ""].filter(Boolean).join(" · "),
           ammo: (s.ammoCapacity > 0) ? { left: s.ammoLeft, capacity: s.ammoCapacity, type: s.ammoType } : null,
           isShield: s.shieldRating > 0, active: s.active, stock: s.stock, out: !!item.flags?.["saga-edition"]?.out };
       })
     }));
     // What has been added to the stock design: the emplacement points it takes against those the design leaves spare, and what it cost.
     const added = systemsOf(vehicle).filter(item => !item.system.stock);
-    const used = added.reduce((sum, item) => sum + (item.system.emplacementPoints ?? 0) * Math.max(1, item.system.quantity), 0);
+    const used = added.reduce((sum, item) => sum + (item.system.emplacementPoints ?? 0) * countOf(item), 0);
     const short = Math.max(0, used - system.emplacement), rule = SAGA.emplacementShort, bySize = SAGA.vehicleCostModifier[system.size] ?? 1;
     context.emplacement = { used, spare: system.emplacement, short, costModifier: bySize,
       shortText: short ? game.i18n.format("SAGA.Vehicle.emplacementShort", { short, days: short * rule.days, dc: short * rule.dc, cost: short * rule.cost }) : "",
-      cost: added.reduce((sum, item) => sum + (item.system.costBase ?? 0) * (item.system.costBySize ? bySize : 1) * Math.max(1, item.system.quantity), 0).toLocaleString() };
+      cost: added.reduce((sum, item) => sum + systemCost(item, bySize), 0).toLocaleString() };
     context.notes = { field: system.schema.fields.notes, value: system.notes,
       enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.notes ?? "", { relativeTo: vehicle }) };
     context.cargo = Cargo.cargoView(vehicle);
@@ -190,6 +193,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       input.addEventListener("change", event => {
         event.stopPropagation();
         const value = (input.type === "number") ? Number(input.value) : input.value;
+        if ( input.dataset.itemField === "fittedTo" ) return moveRefit(this.actor.items.get(input.closest("[data-item-id]").dataset.itemId), value).then(done => done || this.render());
         this.actor.items.get(input.closest("[data-item-id]").dataset.itemId)?.update({ [`system.${input.dataset.itemField}`]: value });
       });
     }
@@ -210,10 +214,20 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   async _onDropItem(event, item) {
     // A ship's part bought in a shop becomes the system it is.
     const { partOf, usePart } = await import("../shop.mjs"), part = await partOf(item, "vehicleSystem");
-    if ( part ) { const made = await super._onDropItem(event, part); if ( made ) await usePart(item); return made; }
+    if ( part ) { const made = await this.#fit(event, part); if ( made ) await usePart(item); return made; }
     if ( Cargo.STOWABLE.includes(item.type) ) return Cargo.stow(this.actor, item);
     if ( item.type !== "vehicleSystem" ) { ui.notifications.warn(V("onlySystems")); return null; }
-    return super._onDropItem(event, item);
+    return this.#fit(event, item);
+  }
+
+  /** A system dropped here is fitted: one that changes a weapon, to the weapon chosen for it. */
+  async #fit(event, item) {
+    if ( !isRefit(item.system) || (item.parent === this.actor) ) return super._onDropItem(event, item);
+    const hosts = hostsFor(this.actor, item.system), host = await askHost(item, hosts);
+    if ( !host && hosts.length ) return null;
+    const made = await super._onDropItem(event, item), doc = [made].flat()[0];
+    if ( doc?.update ) await doc.update({ "system.fittedTo": host });
+    return made;
   }
 
   /** The Cargo tab answers to everyone who may move cargo, whether or not they may edit the vehicle. */

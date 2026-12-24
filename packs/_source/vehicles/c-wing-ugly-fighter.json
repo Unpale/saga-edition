@@ -99,7 +99,9 @@
         "damageType": "energy",
         "emplacementPoints": 4,
         "costBase": 30000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -166,7 +168,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. On its own it cannot autofire, but it is the only ion cannon that gains an autofire mode when double, quad or fire-linked. It can be made a point-defense weapon.</p>"
+        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. On its own it cannot autofire, but it is the only ion cannon that gains an autofire mode when double, quad or fire-linked. It can be made a point-defense weapon.</p>",
+        "weaponKind": "lightIonCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -233,7 +237,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>"
+        "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>",
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

@@ -7,6 +7,7 @@ import { SAGA } from "./config.mjs";
 import { crewWeapons, fireAll, shotNumbers, targeted } from "./gunnery.mjs";
 import { vehicleView, rangeBand, squaresApart } from "./vehicle.mjs";
 import { craftToken } from "./fleet.mjs";
+import { armed } from "./refit.mjs";
 
 const V = (key, data) => data ? game.i18n.format(`SAGA.Vehicle.${key}`, data) : game.i18n.localize(`SAGA.Vehicle.${key}`);
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -38,7 +39,7 @@ export class BroadsideWindow extends foundry.applications.api.ApplicationV2 {
     const used = id => [...this.#plan].filter(([key]) => key.startsWith(`${id}|`)).reduce((sum, [, n]) => sum + n, 0);
     const total = [...this.#plan.values()].reduce((sum, n) => sum + n, 0);
     const cell = (x, t) => {
-      const w = x.weapon.system, distance = (mine?.parent === t.parent) ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...t._source, width: t.width, height: t.height }, mine.parent.grid.size) : null;
+      const w = armed(x.weapon), distance = (mine?.parent === t.parent) ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...t._source, width: t.width, height: t.height }, mine.parent.grid.size) : null;
       const band = rangeBand(distance, x.wv.ranges);
       if ( band === -1 ) return `<td class="beyond">${escape(V("broadside.far"))}</td>`;
       const small = !!view.size.capital && !w.pointDefense && !(SAGA.vehicleSizes[t.actor.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold);

@@ -23,10 +23,10 @@ const { ItemSheetV2 } = foundry.applications.sheets;
  * Only where a field is shown: nothing reads this to decide what an item does.
  */
 const SECTIONS = {
-  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix"],
-  damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius"],
+  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix", "weaponKind", "builtIn", "refit", "fits", "costTimes"],
+  damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius", "addsDice", "autofireFor"],
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
-  ammo: ["ammoType", "ammoCapacity", "ammoLeft", "reloadAction", "generator", "onGenerator"],
+  ammo: ["ammoType", "ammoCapacity", "ammoLeft", "shotsEach", "reloadAction", "generator", "onGenerator"],
   protection: ["reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
   handling: ["heirloom", "heirloomOf", "carry", "concealed", "hands", "light", "oneHandPenalty", "lightsaber", "bladeColor", "selfBuilt", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "attackFixed", "attackDefense", "tags"],
   holds: ["cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
@@ -443,6 +443,12 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( item.type === "maneuver" ) for ( const name of ["grantsFeats", "requirements", "repeatable", "limit", "maxUses", "weaponGroup", "chosenDefense", "chosenSkill", "activatable"] ) hidden.add(name);
     if ( item.type === "vehicleSystem" ) {
       for ( const name of ["grantsFeats", "requirements", "repeatable", "limit", "maxUses", "action", "actionTimes", "weaponGroup", "chosenDefense", "chosenSkill", "activatable"] ) hidden.add(name);
+      hidden.add("fittedTo").add("autofireOn").add("linkOff");
+      // An upgrade of a weapon shows what it does to one; a weapon, what it is.
+      const REFIT = ["fits", "autofireFor", "addsDice", "costTimes"];
+      if ( system.category !== "weapon" ) for ( const name of ["refit", "weaponKind", "builtIn", "shotsEach", ...REFIT] ) hidden.add(name);
+      else if ( system.refit ) for ( const name of ["station", "damage", "multiplier", "damageType", "ion", "attackBonus", "damageBonus", "range", "rangesCharacter", "rangesStarship", "autofire", "autofireOnly", "area", "areaRadius", "battery", "pointDefense", "guided", "group", "tractor", "wearsShield", "ammoType", "ammoCapacity", "ammoLeft", "weaponKind", "builtIn", "quantity"] ) hidden.add(name);
+      else { for ( const name of REFIT ) hidden.add(name); if ( system.damage ) hidden.add("refit"); if ( !(system.ammoCapacity > 0) ) hidden.add("shotsEach"); }
       if ( system.category !== "weapon" ) for ( const name of ["station", "damage", "multiplier", "damageType", "ion", "attackBonus", "damageBonus", "range", "rangesCharacter", "rangesStarship", "autofire", "autofireOnly", "area", "areaRadius", "battery", "pointDefense", "guided", "group", "tractor", "wearsShield", "ammoType", "ammoCapacity", "ammoLeft"] ) hidden.add(name);
       if ( system.category !== "tactic" ) hidden.add("aura");
       else for ( const name of ["quantity", "cost", "costBase", "costBySize", "emplacementPoints", "stock", "availability"] ) hidden.add(name);

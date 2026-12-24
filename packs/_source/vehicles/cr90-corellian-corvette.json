@@ -129,7 +129,9 @@
         "damageType": "energy",
         "emplacementPoints": 5,
         "costBase": 10000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

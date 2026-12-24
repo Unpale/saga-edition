@@ -1965,3 +1965,14 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - `alongside` also works on `applies: "target"`: one press puts the item's own effect and the target's in place.
 - An asked effect with `applies: "target"` whose trigger has no other creature (`initiative`) goes on whoever is targeted, or is picked on the map (`take`, triggers.mjs).
 - Rule `clearsPath` sits beside `disablingFire` and `coveringFire`: buttons on the card of a vehicle's hit (gunnery.mjs), once an encounter each.
+
+### Upgrades of ship weapons (`module/refit.mjs`, tests `rft.mjs`)
+
+- A double or quad mount, a fire-link (and its switch), an enhancement, an autoblaster and point-defense are systems of their own with `refit` (what it is) and
+  `fittedTo` (the weapon's id). What one does is in its fields: `addsDice`, `shotsEach`, `autofireFor`, `fits`, `costTimes` (and `costBase` for what is added flat).
+- A weapon is never written to. Read its numbers through `armed(weapon)`, not `weapon.system`, wherever damage, autofire, range, point-defense or rounds used count.
+- A weapon says its `weaponKind` and what its printed numbers count already (`builtIn`), so a stock quad cannon cannot be doubled again. New stock weapons get both from
+  `node tools/weapon-kinds.cjs --write` (fills in only what is empty).
+- Prices multiply (a quad with enhancements: x5, x2); flat costs come on top. An upgrade is paid for, and takes its points, for every weapon of the system it is on (`countOf`, `systemCost`).
+- In the yard a step's `host` is the weapon's id, or `plan:` and the `tag` of the step that installs it; that step keeps the made item's id as `made`.
+- Autofire and the link are settings of the weapon (`autofireOn`, `linkOff`), changed in the attack window for a swift action.

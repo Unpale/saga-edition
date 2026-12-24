@@ -88,7 +88,11 @@
         "range": "blasterCannon",
         "emplacementPoints": 1,
         "costBase": 3600,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "blasterCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -115,7 +119,11 @@
         "autofire": true,
         "emplacementPoints": 1,
         "costBase": 3600,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "blasterCannon",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,

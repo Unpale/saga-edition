@@ -23,6 +23,7 @@ import { paintLine, paintBlock } from "./paint.mjs";
 import { isUnit, unitDistance, sameSquare, waiting } from "./battalion.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
 import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
+import { armed, isRefit, switched, shotsWith, linkWords } from "./refit.mjs";
 import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
 
 const ID = "saga-edition";
@@ -69,7 +70,7 @@ function redirected(mine, target) {
  * @param {object} how       band, guns, capital, autofire, line (squares strafed), spread, again, sources (options ticked), strike (a maneuver's), attack, dice, other
  */
 export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
-  const rule = R(), w = weapon.system, them = target?.actor ?? null, g = wv.gunner, role = wv.station?.role ?? "gunner";
+  const rule = R(), w = armed(weapon), them = target?.actor ?? null, g = wv.gunner, role = wv.station?.role ?? "gunner";
   const band = Math.max(0, how.band ?? 0);
   // Great Shot: the target counts as one range category closer.
   const near = (g.has("greatShot") && (band > 0)) ? band - 1 : band;
@@ -161,7 +162,7 @@ const chip = (name, label, { checked = false, small = "", tip = "", value = "" }
  */
 export async function fireWeapon(vehicle, weapon, view, { again = null, from = null, strike = null } = {}) {
   if ( !weapon ) return null;
-  const s = vehicle.system, w = weapon.system, rule = R(), kind = SAGA.vehicleKinds[s.kind] ?? {};
+  const s = vehicle.system, w = armed(weapon), rule = R(), kind = SAGA.vehicleKinds[s.kind] ?? {};
   const wv = weaponView(vehicle, weapon, view, from), g = wv.gunner;
   const blocked = (again || (strike && ["dogfight"].includes(wv.blocked))) ? "" : wv.blocked;
   if ( blocked ) { ui.notifications.warn(V(`blocked.${blocked}`)); return null; }
@@ -197,7 +198,8 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   if ( overcharge ) options.delete(ruleItem(g.actor, "overcharge")?.name);
   // Overwhelming Assault: so much off every attack for twice as much damage on the craft it is set on.
   const assault = (vehicle.flags?.[ID]?.maneuvers ?? []).find(m => m.does === "focus"), assaultSet = vehicle.flags?.[ID]?.assault ?? null;
-  const loose = [w.autofire ? chip("autofire", V("fire.autofire"), { checked: w.autofireOnly, small: `${rule.autofire}`, tip: V("fire.autofireHint") }) : "",
+  const loose = [w.autofire ? chip("autofire", V("fire.autofire"), { checked: w.autofireOnly || w.autofireOn, small: `${rule.autofire}`, tip: V("fire.autofireHint") }) : "",
+    w.canUnlink ? chip("link", V("fire.link"), { checked: w.linked, small: linkWords(weapon), tip: V("fire.linkHint") }) : "",
     mayStrafe ? chip("strafe", V("fire.strafe"), { small: `−${rule.strafe.min}…−${rule.strafe.max}`, tip: V("fire.strafeHint", rule.strafe) }) : "",
     (starship && (w.battery > 1 || wv.guns > 1) && !w.tractor) ? chip("spread", V("fire.spread"), { small: `${rule.spread}`, tip: V("fire.spreadHint") }) : "",
     capital ? chip("capital", V("fire.capital"), { checked: small, small: `${rule.capitalPenalty}` }) : "",
@@ -225,6 +227,10 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   if ( !picked ) return null;
   const ticked = [...options.values()].filter((o, i) => picked[`option.${i}`]);
   const burst = ticked.some(o => o.shots > 1), extra = ticked.reduce((sum, o) => sum + (o.attacks ?? 0), 0);
+  // Its settings (autofire, a fire-link): changing one is a swift action. A burst or a strafing run is autofire.
+  const settings = (again || strike) ? {} : switched(w, { ...picked, autofire: picked.autofire || (mayStrafe && picked.strafe) || (burst && w.autofireOn) });
+  const uses = shotsWith(weapon, settings);
+  if ( wv.counted && !again && (w.ammoLeft < uses) ) { ui.notifications.warn(V("fire.tooFew", { left: w.ammoLeft, uses, what: w.ammoType || weapon.name })); return null; }
   // A strafing run: the line it flies over is painted on the map before anything is spent.
   let squares = null;
   if ( mayStrafe && picked.strafe ) {
@@ -237,6 +243,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   const quick = (extra > 0) && g.has("fastAttack") && wv.pilotWeapon && !view.size.capital && (s.size !== "colossal") && ruleReady(g.actor, "fastAttack");
   const cost = (again || strike?.free || (due === "free")) ? "" : (due === "swift") ? "swift" : ((extra > 0) && !quick) ? "fullRound" : "standard";
   if ( g.actor ) {
+    for ( const key of Object.keys(settings) ) if ( !(await takeAction(g.actor, "swift", { what: V((key === "system.linkOff") ? "fire.link" : "fire.autofire") })) ) return null;
     if ( picked.locked && !(await takeAction(g.actor, "swift", { times: 2, what: V("fire.locked") })) ) return null;
     if ( picked.overcharge && !(await takeAction(g.actor, "swift", { what: V("fire.overcharge") })) ) return null;
     for ( const o of ticked ) if ( ["swift", "move"].includes(o.action) && !(await takeAction(g.actor, o.action, { what: o.source })) ) return null;
@@ -244,6 +251,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
     if ( quick ) await useRule(g.actor, "fastAttack");
     await markUsed(g.actor, ticked);
   }
+  if ( Object.keys(settings).length ) await weapon.update(settings);
   if ( due ) await vehicle.update({ "system.state.shotDue": "" });
   if ( holdsFire(vehicle) && !again ) await vehicle.setFlag(ID, "holdFire", "spent");
   if ( aid ) await vehicle.unsetFlag(ID, "aid");
@@ -278,7 +286,7 @@ export async function noteFired(weapon, n) {
 
 /** One attack roll and its card. */
 async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, again, trade, focus, locked, strike, name }) {
-  const w = weapon.system, g = wv.gunner, rule = R(), area = struck.length > 1 || !!how.line || !!how.spread || (struck.length && ((how.autofire && !how.burst) || (w.area && isUnit(target?.actor))));
+  const w = armed(weapon), g = wv.gunner, rule = R(), area = struck.length > 1 || !!how.line || !!how.spread || (struck.length && ((how.autofire && !how.burst) || (w.area && isUnit(target?.actor))));
   const single = area ? null : target;
   const shot = shotNumbers(vehicle, weapon, wv, target, how), flavor = V("fire.card", { weapon: weapon.name, vehicle: vehicle.name }) + name;
   const breakdown = wv.attack.parts.map(([key, value]) => `${V(`part.${key}`)} ${signed(value)}`).join(", ");
@@ -308,7 +316,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   if ( single && hasRule(vehicle, "archaic") && !hasRule(single.actor, "archaic") ) v.crit = false;
   // A battery brackets its target: another of its weapons hits for every few points over the defense.
   const extra = (v.hit && single) ? batteryHits(total, v.defense, how.guns, everyFor(single)) : 0;
-  if ( wv.counted && !again ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - (how.burst ? Math.min(5, w.ammoLeft) : 1)) });
+  if ( wv.counted && !again ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - ((how.burst ? 5 : 1) * w.shotsEach)) });
   const lines = [];
   if ( extra ) lines.push(V("fire.batteryHits", { extra }));
   if ( how.line ) lines.push(V("fire.strafed", { squares: how.line }));
@@ -369,7 +377,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
 
 /** The damage of a shot: its roll, and the words of what made it. */
 async function damageOf(vehicle, weapon, shot, { crit = false, margin = null } = {}) {
-  const w = weapon.system, wv = weaponView(vehicle, weapon);
+  const w = armed(weapon), wv = weaponView(vehicle, weapon);
   // By how far it beat the defense: what a gunner's maneuver adds, and Heavy Hitter's.
   const tier = (shot.strike && (margin !== null)) ? tierAt(shot.strike.tiers, margin) : null;
   const heavy = (shot.heavy && (margin > 0)) ? Math.floor(margin / R().heavyHitter) : 0;
@@ -548,12 +556,14 @@ export async function fireAll(vehicle, plan) {
   for ( const p of plan ) {
     const entry = list.find(x => x.weapon.id === p.weapon), target = tokenAt(p.target);
     if ( !entry || !target || entry.wv.blocked ) continue;
-    const { weapon, wv } = entry, w = weapon.system, g = wv.gunner;
+    const { weapon, wv } = entry, w = armed(weapon), g = wv.gunner;
+    // No more of them than there are rounds for.
+    const shots = Math.min(p.n, entry.left, wv.counted ? Math.floor(w.ammoLeft / w.shotsEach) : Infinity);
     const distance = (mine?.parent === target.parent) ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...target._source, width: target.width, height: target.height }, mine.parent.grid.size) : null;
     const reached = rangeBand(distance, wv.ranges);
     const capital = !!view.size.capital && !w.pointDefense && (isUnit(target.actor) || !(SAGA.vehicleSizes[target.actor.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold));
     const how = { band: (reached === null) ? 0 : (reached < 0) ? 3 : reached, guns: wv.guns, capital, spread: p.spread, distance, aid };
-    for ( let k = 0; k < Math.min(p.n, entry.left); k++ ) {
+    for ( let k = 0; k < shots; k++ ) {
       const shot = shotNumbers(vehicle, weapon, wv, target, how), bonus = wv.attack.total + shot.fixed.reduce((sum, f) => sum + f.value, 0);
       const die = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate(), natural = die.dice[0]?.total ?? 0;
       rolls.push(die);
@@ -568,8 +578,8 @@ export async function fireAll(vehicle, plan) {
       rows.push({ ...at(target), name: target.name, weapon: weapon.name, weaponId: weapon.id, total: die.total, natural, bonus, defense: v.defense, hit: v.hit, crit: v.crit && !p.spread, extra, share, amount, formula, area: !!p.spread,
         kind: w.ion ? "ion" : "", types: [w.damageType, ...(w.ion ? ["ion"] : [])].filter(Boolean), ignoreDR: isVehicle(target.actor) && !!under(vehicle, "ignoresReduction"), applied: false, negated: false });
     }
-    await noteFired(weapon, Math.min(p.n, entry.left));
-    if ( wv.counted ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - Math.min(p.n, entry.left)) });
+    if ( shots ) await noteFired(weapon, shots);
+    if ( wv.counted ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - (shots * w.shotsEach)) });
   }
   if ( !rows.length ) return null;
   if ( aid ) await vehicle.unsetFlag(ID, "aid");
@@ -708,7 +718,7 @@ export async function answerHit(vehicle, crew, act, role) {
 /* -------------------------------------------- */
 
 /** What can be out of order on a craft: its systems, and its engines. */
-const breakable = vehicle => systemsOf(vehicle).filter(i => ["weapon", "shield", "hyperdrive", "sensor"].includes(i.system.category) && !i.flags?.[ID]?.out);
+const breakable = vehicle => systemsOf(vehicle).filter(i => ["weapon", "shield", "hyperdrive", "sensor"].includes(i.system.category) && !isRefit(i.system) && !i.flags?.[ID]?.out);
 
 /** Knock a system out until the craft is back at the top of the condition track ("normal"), until it is repaired ("repair"), or for a while ("turn"). */
 export const knockOut = (item, until) => relay("systemOut", { vehicle: item.parent.uuid, item: item.id, until });
@@ -795,7 +805,7 @@ async function answerHurt(message, key) {
     }
     case "disablingFire": {
       const { pickFrom } = await import("./picker.mjs"), { DISABLES } = await import("./vehicle.mjs"), view = vehicleView(vehicle), img = "icons/svg/hazard.svg", what = [
-        ...systemsOf(vehicle).filter(i => (i.system.category === "weapon") && !i.flags?.[ID]?.out).map(i => ({ id: `weapon.${i.id}`, name: i.name, img: i.img, words: V("hurt.down.weapon") })),
+        ...systemsOf(vehicle).filter(i => (i.system.category === "weapon") && !isRefit(i.system) && !i.flags?.[ID]?.out).map(i => ({ id: `weapon.${i.id}`, name: i.name, img: i.img, words: V("hurt.down.weapon") })),
         ...DISABLES.filter(k => (k === "speed") ? view.speed > 0 : (k === "shields") ? !!view.shield : !!view.hyperdrive).map(k => ({ id: k, name: V(`hurt.down.${k}`), img, words: "" }))];
       const got = await pickFrom(what, { title: ruleItem(gunner, "disablingFire").name });
       if ( !got ) return;

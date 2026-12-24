@@ -118,7 +118,9 @@
         "ammoLeft": 10,
         "emplacementPoints": 5,
         "costBase": 3500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

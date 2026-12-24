@@ -55,7 +55,9 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Ammunition for a shieldbuster torpedo launcher. Deals half damage to anything but a Shield Rating. If its attack exceeds the target's Shield Rating, the rating drops by 10 instead of the usual 5; the shields can be recharged normally.</p>"
+    "description": "<p>Ammunition for a shieldbuster torpedo launcher. Deals half damage to anything but a Shield Rating. If its attack exceeds the target's Shield Rating, the rating drops by 10 instead of the usual 5; the shields can be recharged normally.</p>",
+    "weaponKind": "missile",
+    "builtIn": []
   },
   "effects": [],
   "folder": null,

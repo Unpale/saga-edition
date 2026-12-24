@@ -86,7 +86,9 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 4000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "lightIonCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -117,7 +119,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 2400,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "blasterCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -150,7 +154,9 @@
         "ammoType": "Concussion Missiles",
         "ammoCapacity": 12,
         "ammoLeft": 12,
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

@@ -114,7 +114,9 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 3000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -181,7 +183,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>"
+        "description": "<p>A direct-fire energy cannon that uses the laser cannon range table, which is longer than a blaster cannon's. It can be upgraded with double or quad mounts, fire-linking, cannon enhancements or point-defense.</p>",
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -214,7 +218,9 @@
         "ammoType": "Interceptor Missiles",
         "ammoCapacity": 10,
         "ammoLeft": 10,
-        "emplacementPoints": 2
+        "emplacementPoints": 2,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -247,7 +253,9 @@
         "ammoType": "Proton Torpedo Salvos",
         "ammoCapacity": 2,
         "ammoLeft": 2,
-        "emplacementPoints": 3
+        "emplacementPoints": 3,
+        "weaponKind": "missile",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,

@@ -14,7 +14,7 @@
   {{#if rows.length}}
   <ol class="item-list vehicle-systems">
     {{#each rows}}
-    <li class="item-row" data-item-id="{{id}}">
+    <li class="item-row{{#if fitted}} is-refit{{/if}}" data-item-id="{{id}}">
       <div class="item-line">
         {{#if isShield}}<button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleShield" aria-pressed="{{active}}">{{localize (ifThen active "SAGA.Vehicle.shieldsUp" "SAGA.Vehicle.shieldsDown")}}</button>{{/if}}
         <img src="{{img}}" alt="">
@@ -26,6 +26,7 @@
         <button type="button" class="icon" data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Vehicle.restock'}}"><i class="fa-solid fa-rotate" inert></i></button>
         {{/if}}
         {{#if isWeapon}}<select data-item-field="station" data-tooltip="{{localize 'SAGA.VehicleSystem.station'}}">{{selectOptions stationChoices selected=station}}</select>{{/if}}
+        {{#if refit}}<select data-item-field="fittedTo" data-tooltip="{{localize 'SAGA.Refit.on'}}" aria-label="{{localize 'SAGA.Refit.on'}}">{{selectOptions hosts selected=fittedTo}}</select>{{/if}}
         <span class="controls">
           <button type="button" class="icon" data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen" inert></i></button>
           <button type="button" class="icon" data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>

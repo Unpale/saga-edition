@@ -198,7 +198,11 @@
         "damageType": "energy",
         "emplacementPoints": 2,
         "costBase": 15000,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "lightTurbolaser",
+        "builtIn": [
+          "barrels"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -265,7 +269,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger.</p>"
+        "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger.</p>",
+        "weaponKind": "lightTurbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -296,7 +302,9 @@
         "damageType": "energy",
         "emplacementPoints": 1,
         "costBase": 5500,
-        "costBySize": false
+        "costBySize": false,
+        "weaponKind": "laserCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -371,7 +379,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>The largest capital ship energy cannon, using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>"
+        "description": "<p>The largest capital ship energy cannon, using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>",
+        "weaponKind": "turbolaser",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
@@ -438,7 +448,9 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. It cannot autofire, even in a double, quad or fire-linked mount.</p>"
+        "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. It cannot autofire, even in a double, quad or fire-linked mount.</p>",
+        "weaponKind": "ionCannon",
+        "builtIn": []
       },
       "effects": [],
       "folder": null,
