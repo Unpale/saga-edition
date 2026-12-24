@@ -2212,3 +2212,73 @@ unless the scene is "Sealed off from the air outside". Atmosphere and climate as
 Toxic Atmosphere as its air), choose the party's ship, mark "The Party Is Here" on the first, set course for the second, plot the jump, use the
 clock's button on the card, confirm the arrival; then tie a scene to the second world and start a fight on it. The look can be judged without the
 game from `zzdemo/` (not in git): a page that runs the real window over the least of Foundry, with a drawn placeholder galaxy.
+## Space backdrops
+
+Animated scenery for starship scenes, drawn by code under the tokens and the grid: no picture, sound or font is shipped
+for it. Scenery only; no game rule hangs on it.
+
+**Files.** `module/backdrop.mjs` is the framework (the list of looks, the scene's flag, drawing on the map, the tab in the
+scene's configuration, the client setting). `module/backdrop-parts.mjs` holds the pieces looks are made of and knows nothing
+of Foundry. `module/backdrop-looks.mjs` holds the 25 looks that come with the system. `styles/backdrop.css` styles the tab.
+Words are under `SAGA.Backdrop`. Tests: `tools/tests/bkd.mjs`.
+
+**Data.** A scene's flag `backdrop` is `{ kind, seed, options }`; `kind: ""` is none. `backdropOf(scene)` reads it whole,
+`setBackdrop(scene, { kind, seed, options })` writes it (GM only, replacing the old one). The client setting `backdropStill`
+gives a player a still picture. Nothing goes over the socket: every client draws its own picture from the flag, and the seed
+makes them the same.
+
+**The contract for a look.** `registerBackdrop(key, def)`, `def = { label: "<i18n key>", make({ width, height, seed, options, PIXI }) }`;
+`make` returns `{ view: PIXI.Container, tick?(dtSeconds, tSeconds), destroy?() }`. `width` and `height` are the scene's size in
+pixels. Beyond the contract a look may use: `renderer` among what `make` is handed (to draw parts once into a texture); `group`
+(one of `GROUPS`, its place in the list); `fields` (its settings, see "FIELD TYPES" in `backdrop.mjs`: range, bool, tint, image,
+choice, with `when` to show one only while another has a value); and `ready` on what it returns (a promise kept when its
+pictures have loaded). A look without `fields` is handed whatever is stored in `options`.
+
+**On the map.** On `canvasReady`, and whenever the flag of the viewed scene changes, the look is built at the size of
+`canvas.dimensions.sceneRect` and put into `canvas.primary` with `elevation` and `sort` of minus infinity, cut off at the
+scene's edges: below the scene's own background picture (which hides it unless it is transparent or absent), the tiles and
+the tokens; the grid is drawn over all of these. It is taken down on `canvasTearDown`. Being part of the primary group it is
+lit and hidden like a background picture: darkness, vision and fog apply to it. `tick` runs from `canvas.app.ticker` with the
+seconds since the look was built on this client. With the still setting the look is ticked once at `STILL_AT` seconds, drawn
+into one texture (4096 pixels at most on its longer side) and destroyed; only that texture is shown, which costs next to
+nothing and is the way out for a slow computer.
+
+**The set-up.** `renderSceneConfig` adds a tab "Backdrop" to the scene's configuration with ordinary form controls named
+`flags.saga-edition.backdrop.*`, so the window's own "Save Changes" stores them: the look (from a list in groups), the seed
+with a button for another one, and the look's own fields. A small preview under the seed is drawn with the map's renderer
+each time a control changes. Field keys must not contain "color": the scene's configuration previews the lighting whenever
+a control with that word in its name changes.
+
+**How it stays fast.** What does not change is drawn once into a texture (`Stage.bake`): clouds of gas, the surface of a world
+made by code (only the part that is on the map, so a world far larger than the map keeps its detail), sheets of rocks,
+crystals and hardware (heights first, then which way the surface faces, in two small shaders, because one large one took the
+graphics driver most of a minute to compile). What moves is moved by the graphics card from `uTime` alone: `swarm` draws
+hundreds of lit, turning, drifting things in one step, `points` every small light. Stars are worked out for each pixel
+(`stars`), so they are sharp at any zoom; seen from far off a layer fades into an even haze instead of sparkling. A frame is
+a handful of drawing steps whatever the size of the map.
+
+**The pieces** (`backdrop-parts.mjs`): `rng`/`seedOf` (numbers from the seed, one run per part of a look), `Stage` (layers from
+back to front, one clock, clean-up), `stars`, `cloud` (colour, shape, dust lanes, drift, a pulse, a glow from inside), `sun`,
+`planet` (a picture or one of `WORLD_KINDS`; day and night from the suns' directions, air glowing on the lit edge and reddening
+at dusk, drifting clouds, towns on the night side; two suns add up), `lightFrom` (the direction of the light from where a sun
+stands on the map and how far behind or before it), `rockAtlas`, `hardwareAtlas` (hulls, stations, mines from lists of boxes,
+ovals and rings), `swarm`, `points`, `flashes`. A look that has a world takes its settings from `worldFields()` and reads them
+with `worldOf()` (in `backdrop-looks.mjs`).
+
+**To test.** `node tools/tests/bkd.mjs .` for the pure parts. In a world: open a scene's configuration, tab "Backdrop",
+choose a look, save. To look at the looks outside Foundry, serve the system folder and load a page that imports
+`module/backdrop.mjs`, calls `registerLooks(registerBackdrop)` and `makeBackdrop(data, { width, height, PIXI, renderer })`
+with PIXI 7 from Foundry's own `node_modules`.
+
+**Brightness.** The flag also carries `brightness` (10 to 100, hundredths; `brightnessOf` holds it there): a black veil over the
+whole backdrop, so it works for any look, with a slider in the tab and in the preview. It only dims.
+
+**Moving it by hand.** A look may name parts that can be dragged: `handles: [{ id, x, y, label, when? }]`, `x` and `y` being the keys
+of two range fields holding a place in hundredths of the map (`worldHandles()` gives the world and its suns; every look built on
+`worldFields()` has them). The GM Tools entry "Move the Backdrop" (`addTool`, shown only while the viewed scene has such a look)
+switches the handles on and off for that GM; `addTool` makes plain buttons, so the same press does both and a notice says which.
+The handles are faint rings in `canvas.controls`, the only things that take the pointer, and the press does not reach the map
+(`stopPropagation`, as doors do). A drag works by how far the pointer went, not where it is, so a handle shown at the map's edge
+for a sun far outside moves without a jump. While dragging, the look is rebuilt locally a few times a second with the place as
+it stands (`draw(over)`); on release there is one `setBackdrop`. A look with the same seed keeps its clock through a redraw.
+The sums are `handlesOf`, `movedValue`, `moveHandle`, `shownAt`, `hasHandles`, tested in `bkd.mjs`.

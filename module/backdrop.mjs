@@ -1,0 +1,480 @@
+/**
+ * Space backdrops: animated scenery for starship scenes, drawn by code under the tokens and the grid.
+ *
+ * A scene carries the flag `backdrop`: `{ kind, seed, options }`. `kind` names a look, `seed` makes the same scene look
+ * the same every time and for everybody, `options` are the look's own settings. Every client draws its own picture
+ * out of those three, so nothing is sent while it plays.
+ *
+ * A look is anything given to `registerBackdrop(key, def)`:
+ *
+ *     def = { label: "<i18n key>", make({ width, height, seed, options, PIXI }) }
+ *     make returns { view: PIXI.Container, tick?(dtSeconds, tSeconds), destroy?() }
+ *
+ * `width` and `height` are the scene's size in pixels; the view is placed on the scene's top left corner and cut off
+ * at its edges. `make` is also handed `renderer`, for looks that draw parts of themselves once into a texture. A look
+ * may add `group` (where it stands in the list) and `fields` (its settings, see FIELD TYPES below), and what it makes
+ * may carry `ready`, a promise kept once the pictures it waits for have loaded; none of the three is needed.
+ *
+ * A player who asks for a still picture gets one: the look is drawn once into a texture and only that is shown, which
+ * costs next to nothing each frame. That is also the way out for a slow computer.
+ *
+ * The looks that come with the system are in backdrop-looks.mjs, the pieces they are made of in backdrop-parts.mjs.
+ */
+import { registerLooks } from "./backdrop-looks.mjs";
+import { addTool } from "./toolbar.mjs";
+
+const ID = "saga-edition";
+const B = (key, data) => data ? game.i18n.format(`SAGA.Backdrop.${key}`, data) : game.i18n.localize(`SAGA.Backdrop.${key}`);
+const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
+
+/* ---------- The pure parts ---------- */
+
+const REGISTRY = new Map();
+
+/** The groups of the list, in the order they are shown. A look without one comes last. */
+export const GROUPS = ["quiet", "huge", "cloud", "danger", "others", "motion", "strange"];
+
+/** Add a look to the list. */
+export function registerBackdrop(key, def) {
+  if ( !key || (typeof def?.make !== "function") ) throw new Error("A backdrop needs a key and a make function.");
+  REGISTRY.set(String(key), def);
+}
+
+/** Every look: `{ key, label, group, fields, make }`, in the order of the list. */
+export function backdrops() {
+  const place = d => { const i = GROUPS.indexOf(d.group); return i < 0 ? GROUPS.length : i; };
+  return [...REGISTRY].map(([key, def]) => ({ fields: [], group: "", ...def, key })).sort((a, b) => place(a) - place(b));
+}
+
+/** A flag's content made whole: an unknown or missing look is no backdrop. */
+export function cleanBackdrop(raw) {
+  const kind = REGISTRY.has(raw?.kind) ? raw.kind : "";
+  const seed = Number.isFinite(Number(raw?.seed)) ? Math.trunc(Number(raw.seed)) : 1;
+  return { kind, seed, options: (raw?.options && (typeof raw.options === "object")) ? { ...raw.options } : {}, brightness: brightnessOf(raw?.brightness) };
+}
+
+/** How bright the whole backdrop is shown, in hundredths: 100 as it was made, down to 10. Dimmer scenery leaves the tokens easier to read. */
+export function brightnessOf(value) {
+  const n = (value === "" || value === null || value === undefined) ? NaN : Number(value);
+  return Number.isFinite(n) ? Math.min(100, Math.max(10, Math.round(n))) : 100;
+}
+
+/** A scene's backdrop: `{ kind, seed, options, brightness }`; `kind: ""` is none. */
+export function backdropOf(scene) {
+  return cleanBackdrop(scene?.flags?.[ID]?.backdrop);
+}
+
+/*
+ * FIELD TYPES. A look's settings are a list of fields: `{ key, type, label, initial, group?, when? }`.
+ *   range   a number between `min` and `max` in steps of `step`
+ *   bool    yes or no
+ *   tint    a colour, "#rrggbb"
+ *   image   a picture file, chosen with the file picker
+ *   choice  one of `choices`: `{ value: "<i18n key>" }`
+ * `group` is the i18n key of the heading it stands under; `when: { key, is }` shows it only while another field has that value.
+ */
+
+/** A look's options made whole: every field has a value of its kind, within its limits; a look without fields gets what was stored. */
+export function optionsFor(def, raw = {}) {
+  if ( !def?.fields?.length ) return { ...(raw ?? {}) };
+  const out = {};
+  for ( const f of def.fields ) {
+    const v = raw?.[f.key];
+    if ( f.type === "range" ) {
+      const n = (v === "" || v === null || v === undefined) ? NaN : Number(v);
+      out[f.key] = Number.isFinite(n) ? Math.min(f.max ?? Infinity, Math.max(f.min ?? -Infinity, n)) : (f.initial ?? 0);
+    }
+    else if ( f.type === "bool" ) out[f.key] = (v === undefined || v === null) ? !!f.initial : (v === true || v === "true" || v === 1 || v === "on");
+    else if ( f.type === "tint" ) out[f.key] = /^#[0-9a-f]{6}$/i.test(String(v ?? "")) ? String(v).toLowerCase() : (f.initial ?? "#ffffff");
+    else if ( f.type === "choice" ) out[f.key] = Object.keys(f.choices ?? {}).includes(String(v)) ? String(v) : String(f.initial ?? Object.keys(f.choices ?? {})[0] ?? "");
+    else out[f.key] = (typeof v === "string") ? v : (f.initial ?? "");
+  }
+  return out;
+}
+
+/** Whether a field is shown, given the values of the others. */
+export function fieldShown(field, values) {
+  if ( !field.when ) return true;
+  return String(values?.[field.when.key] ?? "") === String(field.when.is);
+}
+
+/*
+ * HANDLES. A look whose parts can be put in place by hand names them: `handles: [{ id, x, y, label, when? }]`, where `x` and `y`
+ * are the keys of two range fields that hold a place in hundredths of the map's width and height.
+ */
+
+/** The handles of a look as they stand with these options: `{ id, label, xKey, yKey, x, y }`, in pixels from the scene's corner. */
+export function handlesOf(def, options, width, height) {
+  return (def?.handles ?? []).filter(h => fieldShown(h, options)).map(h => ({ id: h.id, label: h.label, xKey: h.x, yKey: h.y, x: width * Number(options[h.x] ?? 0) / 100, y: height * Number(options[h.y] ?? 0) / 100 }));
+}
+
+/** A place in hundredths after its handle was dragged `delta` pixels along a side of `size` pixels: in the field's steps, within its limits. */
+export function movedValue(start, delta, size, field = {}) {
+  const step = field.step || 1, raw = Number(start) + (size ? delta / size * 100 : 0);
+  const stepped = Math.round(raw / step) * step;
+  return Math.min(field.max ?? Infinity, Math.max(field.min ?? -Infinity, Number(stepped.toFixed(6))));
+}
+
+/** The options after one handle was dragged by `dx`, `dy` pixels. The options handed in are left as they were. */
+export function moveHandle(def, options, handle, dx, dy, width, height) {
+  const field = key => def?.fields?.find(f => f.key === key);
+  return { ...options, [handle.xKey]: movedValue(options[handle.xKey], dx, width, field(handle.xKey)), [handle.yKey]: movedValue(options[handle.yKey], dy, height, field(handle.yKey)) };
+}
+
+/** Where a handle is shown: in its own place, or at the nearest point inside `bounds` when that place is off the map. */
+export function shownAt(x, y, bounds, inset = 0) {
+  return { x: Math.min(bounds.x + bounds.width - inset, Math.max(bounds.x + inset, x)), y: Math.min(bounds.y + bounds.height - inset, Math.max(bounds.y + inset, y)) };
+}
+
+/** Whether a backdrop has anything to move by hand. */
+export function hasHandles(data) {
+  const { kind, options } = cleanBackdrop(data), def = REGISTRY.get(kind);
+  return !!def && handlesOf(def, optionsFor(def, options), 1, 1).length > 0;
+}
+
+/** Build a backdrop's picture. Null when there is none to build. */
+export function makeBackdrop(data, { width, height, PIXI, renderer = null }) {
+  const { kind, seed, options } = cleanBackdrop(data), def = REGISTRY.get(kind);
+  if ( !def ) return null;
+  const made = def.make({ width, height, seed, options: optionsFor(def, options), PIXI, renderer });
+  return made?.view ? made : null;
+}
+
+/** The moment a still picture shows: far enough in for everything to be on its way. */
+export const STILL_AT = 40;
+/** The longer side of a still picture, in pixels, at most. */
+const STILL_MOST = 4096;
+
+/* ---------- On the map ---------- */
+
+let live = null;   // { made, holder, time, still, drawn }
+
+function clear() {
+  if ( !live ) return;
+  try { canvas.app?.ticker?.remove(onTick); } catch ( err ) { /* the ticker is gone with the map */ }
+  try { live.made.destroy?.(); } catch ( err ) { console.error(err); }
+  try { if ( !live.holder.destroyed ) live.holder.destroy({ children: true }); } catch ( err ) { console.error(err); }
+  live = null;
+}
+
+function onTick() {
+  if ( !live?.made.tick ) return;
+  const dt = Math.min(0.1, (canvas.app.ticker.deltaMS ?? 16) / 1000);
+  if ( live.still ) {
+    if ( !live.drawn ) { live.made.tick(0, STILL_AT); live.drawn = true; }
+    return;
+  }
+  live.time += dt;
+  live.made.tick(dt, live.time);
+}
+
+/**
+ * Draw the viewed scene's backdrop anew: under everything else on the map, cut off at the scene's edges.
+ * `over` draws other data than the scene holds (a part being dragged, not yet stored) and keeps the look's clock running.
+ */
+function draw(over = null) {
+  const before = live;
+  clear();
+  if ( !drag ) clearHandles();
+  if ( !canvas?.ready || !canvas.scene || !canvas.primary ) return;
+  const data = over?.kind ? cleanBackdrop(over) : backdropOf(canvas.scene);
+  if ( !data.kind ) return;
+  // The same look with the same seed goes on from where its clock stood: moving a sun does not send a comet back to its start.
+  const key = `${canvas.scene.id}|${data.kind}|${data.seed}`, was = (before?.key === key) ? before.time : 0;
+  const rect = canvas.dimensions.sceneRect;
+  let made = null;
+  try { made = makeBackdrop(data, { width: rect.width, height: rect.height, PIXI, renderer: canvas.app.renderer }); }
+  catch ( err ) { console.error("Saga Edition | The backdrop could not be drawn.", err); return; }
+  if ( !made ) return;
+  const holder = new PIXI.Container();
+  holder.eventMode = "none";
+  holder.position.set(rect.x, rect.y);
+  const edge = new PIXI.Graphics().beginFill(0xffffff, 1).drawRect(0, 0, rect.width, rect.height).endFill();
+  // The brightness is a veil of black over the whole of it, so it works for any look.
+  const veil = new PIXI.Graphics().beginFill(0x000000, 1).drawRect(0, 0, rect.width, rect.height).endFill();
+  veil.alpha = 1 - data.brightness / 100;
+  holder.addChild(made.view, edge, veil);
+  made.view.mask = edge;
+  // Below the scene's own picture, the tiles and the tokens; the grid is drawn over all of those.
+  holder.elevation = -Infinity; holder.sort = -Infinity; holder.zIndex = -1;
+  canvas.primary.addChild(holder);
+  canvas.primary.sortDirty = true;
+  const mine = live = { made, holder, key, time: was, still: !over && !!game.settings.get(ID, "backdropStill"), drawn: false };
+  if ( !drag ) drawHandles();
+  if ( !live.still ) {
+    if ( made.tick ) { made.tick(0, was); canvas.app.ticker.add(onTick); }
+    return;
+  }
+  made.tick?.(0, STILL_AT);
+  live.drawn = true;
+  // A still picture: once its own pictures have come, the look is drawn into one texture and then let go.
+  const freeze = () => {
+    if ( (live !== mine) || holder.destroyed ) return;
+    try {
+      const k = Math.min(1, STILL_MOST / Math.max(rect.width, rect.height)), hold = new PIXI.Container();
+      const texture = PIXI.RenderTexture.create({ width: Math.ceil(rect.width * k), height: Math.ceil(rect.height * k), resolution: 1, scaleMode: PIXI.SCALE_MODES.LINEAR, mipmap: PIXI.MIPMAP_MODES.ON });
+      made.view.mask = null;
+      holder.removeChild(made.view);
+      hold.addChild(made.view); hold.scale.set(k);
+      canvas.app.renderer.render(hold, { renderTexture: texture, clear: true });
+      hold.removeChild(made.view); hold.destroy();
+      // Smaller copies of the picture, so that it does not sparkle when the map is seen from far off.
+      try { const gl = canvas.app.renderer.gl; canvas.app.renderer.texture.bind(texture.baseTexture, 0); gl.generateMipmap(gl.TEXTURE_2D); } catch ( err ) { /* it only sparkles a little */ }
+      const picture = new PIXI.Sprite(texture);
+      picture.width = rect.width; picture.height = rect.height;
+      holder.addChildAt(picture, 0);
+      picture.mask = edge;
+      try { made.destroy?.(); } catch ( err ) { console.error(err); }
+      if ( !made.view.destroyed ) made.view.destroy({ children: true });
+      mine.made = { view: picture, destroy: () => texture.destroy(true) };
+    } catch ( err ) { console.error("Saga Edition | The backdrop's still picture could not be made.", err); }
+  };
+  Promise.race([Promise.resolve(made.ready), new Promise(done => setTimeout(done, 8000))]).then(freeze, freeze);
+}
+
+/** Set a scene's backdrop. Only a GM can; everybody looking at the scene sees it change. */
+export async function setBackdrop(scene, { kind = "", seed = 1, options = {}, brightness = 100 } = {}) {
+  if ( !scene ) return null;
+  if ( !game.user.isGM ) { ui.notifications.warn(B("gmOnly")); return null; }
+  const data = cleanBackdrop({ kind, seed, options, brightness });
+  const whole = foundry.data?.operators?.ForcedReplacement?.create;
+  return scene.update({ [`flags.${ID}.backdrop`]: whole ? whole(data) : data });
+}
+
+/* ---------- Moving its parts by hand ---------- */
+
+let moving = false;    // the GM has switched "Move the Backdrop" on
+let handles = null;    // the handles on the map
+let drag = null;       // the handle being dragged
+let offered = false;   // whether the toolbar shows the entry
+
+function clearHandles() {
+  if ( handles && !handles.destroyed ) handles.destroy({ children: true });
+  handles = null;
+}
+
+/** A faint ring with four ticks and its name: the world's a little larger than a sun's. */
+function handleShape(h, size) {
+  const g = new PIXI.Graphics(), r = h.id === "world" ? size : size * 0.7, tone = 0x6ad3e6;
+  g.lineStyle({ width: Math.max(1.5, size / 14), color: tone, alpha: 0.55 }).drawCircle(0, 0, r);
+  g.lineStyle({ width: Math.max(1, size / 20), color: tone, alpha: 0.35 }).drawCircle(0, 0, r * 0.2);
+  for ( let i = 0; i < 4; i++ ) { const c = Math.cos(i * Math.PI / 2), s = Math.sin(i * Math.PI / 2); g.moveTo(c * r * 0.72, s * r * 0.72).lineTo(c * r * 1.25, s * r * 1.25); }
+  const Text = foundry.canvas?.containers?.PreciseText ?? PIXI.Text;
+  const name = new Text(game.i18n.localize(h.label), { fontFamily: "Signika", fontSize: Math.round(size * 0.55), fill: tone });
+  name.anchor.set(0.5, 0); name.position.set(0, r * 1.35); name.alpha = 0.7; name.eventMode = "none";
+  g.addChild(name);
+  g.hitArea = new PIXI.Circle(0, 0, r * 1.25);
+  return g;
+}
+
+/** Put the handles of the viewed scene's backdrop on the map. Only they take the pointer; everything else stays as it is. */
+function drawHandles() {
+  clearHandles();
+  if ( !moving || !game.user.isGM || !canvas?.ready || !canvas.scene || !canvas.controls ) return;
+  const data = backdropOf(canvas.scene), def = REGISTRY.get(data.kind), rect = canvas.dimensions.sceneRect;
+  if ( !def ) return;
+  const options = optionsFor(def, data.options), list = handlesOf(def, options, rect.width, rect.height);
+  if ( !list.length ) return;
+  // The same size on the screen at any zoom.
+  const zoom = Math.max(0.01, canvas.stage?.scale?.x ?? 1), size = 24 / zoom;
+  handles = new PIXI.Container();
+  handles.zoom = zoom;
+  handles.eventMode = "passive";
+  for ( const h of list ) {
+    const g = handleShape(h, size), at = shownAt(rect.x + h.x, rect.y + h.y, canvas.dimensions.rect ?? rect, size * 1.5);
+    g.position.set(at.x, at.y);
+    g.eventMode = "static"; g.cursor = "grab";
+    let from = null, home = null, next = null, last = 0;
+    const onMove = event => {
+      if ( drag !== g ) return;
+      const p = event.getLocalPosition(canvas.stage), dx = p.x - from.x, dy = p.y - from.y;
+      g.position.set(home.x + dx, home.y + dy);
+      next = moveHandle(def, options, h, dx, dy, rect.width, rect.height);
+      // The backdrop follows, a few times a second: each time it is built anew with the place as it stands.
+      const now = Date.now();
+      if ( now - last > 90 ) { last = now; draw({ ...data, options: next }); }
+    };
+    const onUp = event => {
+      if ( drag !== g ) return;
+      event.stopPropagation();
+      drag = null; g.cursor = "grab";
+      g.off("globalpointermove", onMove);
+      // One update for the whole drag; everybody looking at the scene sees the new place.
+      if ( next ) Promise.resolve(setBackdrop(canvas.scene, { ...data, options: next })).finally(() => draw()); else drawHandles();
+    };
+    g.on("pointerdown", event => {
+      if ( (event.button !== 0) || drag ) return;
+      event.stopPropagation();
+      drag = g; g.cursor = "grabbing";
+      const p = event.getLocalPosition(canvas.stage);
+      from = { x: p.x, y: p.y }; home = { x: g.x, y: g.y }; next = null;
+      g.on("globalpointermove", onMove);
+    });
+    g.on("pointerup", onUp).on("pointerupoutside", onUp);
+    handles.addChild(g);
+  }
+  canvas.controls.addChild(handles);
+}
+
+/** The GM Tools entry: the same press switches it on and off. */
+function toggleMoving() {
+  moving = !moving; drag = null;
+  ui.notifications.info(B(moving ? "move.on" : "move.off"));
+  drawHandles();
+}
+
+/** Show or hide the entry when the viewed scene gains or loses a backdrop with parts to move. */
+function offerMoving() {
+  const now = !!game.user?.isGM && !!canvas?.scene && hasHandles(backdropOf(canvas.scene));
+  if ( !now && moving ) { moving = false; drag = null; clearHandles(); }
+  if ( now === offered ) return;
+  offered = now;
+  try { ui.controls?.render({ reset: true }); } catch ( err ) { /* the toolbar draws itself soon enough */ }
+}
+
+/* ---------- In the scene's configuration ---------- */
+
+const NAME = `flags.${ID}.backdrop`;
+
+function fieldHTML(f, value) {
+  const name = `${NAME}.options.${f.key}`, label = escape(game.i18n.localize(f.label));
+  let input;
+  if ( f.type === "range" ) input = `<range-picker name="${name}" min="${f.min}" max="${f.max}" step="${f.step ?? 1}" value="${escape(value)}"></range-picker>`;
+  else if ( f.type === "bool" ) input = `<input type="checkbox" name="${name}" ${value ? "checked" : ""}>`;
+  else if ( f.type === "tint" ) input = `<color-picker name="${name}" value="${escape(value)}"></color-picker>`;
+  else if ( f.type === "image" ) input = `<file-picker type="image" name="${name}" value="${escape(value)}"></file-picker>`;
+  else if ( f.type === "choice" ) input = `<select name="${name}">${Object.entries(f.choices).map(([k, l]) => `<option value="${escape(k)}" ${String(value) === k ? "selected" : ""}>${escape(game.i18n.localize(l))}</option>`).join("")}</select>`;
+  else input = `<input type="text" name="${name}" value="${escape(value)}">`;
+  return `<div class="form-group" data-field="${escape(f.key)}"><label>${label}</label><div class="form-fields">${input}</div></div>`;
+}
+
+/** The fields of a look, under their headings. */
+function optionsHTML(def, values) {
+  const groups = [];
+  for ( const f of def?.fields ?? [] ) {
+    let g = groups.find(x => x.label === (f.group ?? ""));
+    if ( !g ) groups.push(g = { label: f.group ?? "", rows: [] });
+    g.rows.push(fieldHTML(f, values[f.key]));
+  }
+  return groups.map(g => `<fieldset>${g.label ? `<legend>${escape(game.i18n.localize(g.label))}</legend>` : ""}${g.rows.join("")}</fieldset>`).join("");
+}
+
+function tabHTML(scene, active) {
+  const data = backdropOf(scene), all = backdrops(), def = all.find(d => d.key === data.kind);
+  const option = d => `<option value="${escape(d.key)}" ${d.key === data.kind ? "selected" : ""}>${escape(game.i18n.localize(d.label))}</option>`;
+  const lists = [...GROUPS, ""].map(g => {
+    const mine = all.filter(d => (GROUPS.includes(d.group) ? d.group : "") === g);
+    if ( !mine.length ) return "";
+    return g ? `<optgroup label="${escape(B(`group.${g}`))}">${mine.map(option).join("")}</optgroup>` : mine.map(option).join("");
+  }).join("");
+  return `<section class="tab scrollable saga-backdrop${active ? " active" : ""}" data-group="sheet" data-tab="sagaBackdrop">
+    <fieldset>
+      <legend>${escape(B("title"))}</legend>
+      <div class="form-group"><label>${escape(B("look"))}</label><div class="form-fields">
+        <select name="${NAME}.kind"><option value="">${escape(B("none"))}</option>${lists}</select></div></div>
+      <div class="form-group"><label>${escape(B("seed"))}</label><div class="form-fields">
+        <input type="number" step="1" name="${NAME}.seed" value="${data.seed}">
+        <button type="button" data-backdrop-reseed>${escape(B("reseed"))}</button></div></div>
+      <div class="form-group"><label>${escape(B("brightness"))}</label><div class="form-fields">
+        <range-picker name="${NAME}.brightness" min="10" max="100" step="5" value="${data.brightness}"></range-picker></div></div>
+      <canvas class="saga-backdrop-preview" width="560" height="315"></canvas>
+    </fieldset>
+    <div data-backdrop-options>${def ? optionsHTML(def, optionsFor(def, data.options)) : ""}</div>
+  </section>`;
+}
+
+/** What the tab's controls say right now. */
+function readTab(section) {
+  const options = {};
+  for ( const el of section.querySelectorAll(`[name^="${NAME}.options."]`) ) {
+    options[el.name.slice(NAME.length + 9)] = (el.type === "checkbox") ? el.checked : el.value;
+  }
+  return { kind: section.querySelector(`[name="${NAME}.kind"]`)?.value ?? "", seed: Number(section.querySelector(`[name="${NAME}.seed"]`)?.value) || 1, options,
+    brightness: brightnessOf(section.querySelector(`[name="${NAME}.brightness"]`)?.value) };
+}
+
+/** Hide the fields that do not matter with the choices made. */
+function showFields(section, def, values) {
+  for ( const f of def?.fields ?? [] ) {
+    const row = section.querySelector(`[data-field="${f.key}"]`);
+    if ( row ) row.hidden = !fieldShown(f, values);
+  }
+  for ( const set of section.querySelectorAll("[data-backdrop-options] fieldset") ) set.hidden = ![...set.querySelectorAll(".form-group")].some(r => !r.hidden);
+}
+
+/** A small picture of what the controls describe, drawn with the map's own renderer. */
+function preview(section, scene) {
+  const target = section.querySelector("canvas.saga-backdrop-preview"), renderer = globalThis.canvas?.app?.renderer;
+  if ( !target || !renderer ) { if ( target ) target.hidden = true; return; }
+  const data = readTab(section), ctx = target.getContext("2d");
+  const size = scene.dimensions ?? {}, width = size.sceneWidth || scene.width || 4000, height = size.sceneHeight || scene.height || 3000;
+  target.height = Math.round(target.width * height / width);
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, target.width, target.height);
+  let made = null, texture = null;
+  try {
+    made = makeBackdrop(data, { width, height, PIXI, renderer });
+    if ( !made ) return;
+    made.tick?.(0, STILL_AT);
+    const k = target.width / width, hold = new PIXI.Container();
+    hold.addChild(made.view); hold.scale.set(k);
+    texture = PIXI.RenderTexture.create({ width: target.width, height: target.height, resolution: 1 });
+    renderer.render(hold, { renderTexture: texture, clear: true });
+    ctx.drawImage(renderer.extract.canvas(texture), 0, 0, target.width, target.height);
+    ctx.fillStyle = `rgba(0, 0, 0, ${1 - data.brightness / 100})`; ctx.fillRect(0, 0, target.width, target.height);
+    hold.removeChild(made.view); hold.destroy();
+  } catch ( err ) { console.error("Saga Edition | The backdrop's preview could not be drawn.", err); }
+  finally { try { made?.destroy?.(); made?.view?.destroy?.({ children: true }); } catch ( err ) { /* already gone */ } texture?.destroy(true); }
+}
+
+function onRenderSceneConfig(app, element) {
+  const scene = app.document, root = element instanceof HTMLElement ? element : element?.[0];
+  if ( !root || !scene || !game.user.isGM ) return;
+  const nav = root.querySelector("nav.sheet-tabs, nav.tabs"), form = root.querySelector(".window-content") ?? root;
+  const active = app.tabGroups?.sheet === "sagaBackdrop";
+  if ( nav && !nav.querySelector('[data-tab="sagaBackdrop"]') ) {
+    nav.insertAdjacentHTML("beforeend", `<a data-action="tab" data-group="sheet" data-tab="sagaBackdrop"${active ? ' class="active"' : ""}><i class="fa-solid fa-meteor" inert></i><span>${escape(B("tab"))}</span></a>`);
+  }
+  if ( root.querySelector("section.saga-backdrop") ) return;
+  const footer = form.querySelector(":scope > footer, :scope > .form-footer");
+  const html = tabHTML(scene, active || !nav);
+  if ( footer ) footer.insertAdjacentHTML("beforebegin", html); else form.insertAdjacentHTML("beforeend", html);
+  const section = root.querySelector("section.saga-backdrop");
+  let wait = null;
+  const defNow = () => backdrops().find(d => d.key === readTab(section).kind);
+  const refresh = () => {
+    const def = defNow(), now = readTab(section);
+    showFields(section, def, def ? optionsFor(def, now.options) : {});
+    clearTimeout(wait);
+    wait = setTimeout(() => { preview(section, scene); if ( now.options.picture ) setTimeout(() => section.isConnected && preview(section, scene), 900); }, 200);
+  };
+  section.addEventListener("change", event => {
+    if ( event.target.name === `${NAME}.kind` ) {
+      const def = defNow();
+      section.querySelector("[data-backdrop-options]").innerHTML = def ? optionsHTML(def, optionsFor(def, backdropOf(scene).options)) : "";
+    }
+    refresh();
+  });
+  section.addEventListener("click", event => {
+    if ( !event.target.closest("[data-backdrop-reseed]") ) return;
+    section.querySelector(`[name="${NAME}.seed"]`).value = Math.floor(Math.random() * 100000);
+    refresh();
+  });
+  refresh();
+}
+
+export function registerBackdrops() {
+  registerLooks(registerBackdrop);
+  game.settings.register(ID, "backdropStill", { name: "SAGA.Backdrop.still.name", hint: "SAGA.Backdrop.still.hint", scope: "client", config: true, type: Boolean, default: false, onChange: () => draw() });
+  addTool("sagaBackdropMove", { title: "SAGA.Backdrop.move.title", icon: "fa-solid fa-arrows-up-down-left-right", gm: true, when: () => !!canvas?.scene && hasHandles(backdropOf(canvas.scene)), open: () => toggleMoving() });
+  Hooks.on("canvasReady", () => { draw(); offerMoving(); });
+  Hooks.on("canvasTearDown", () => { moving = false; drag = null; clearHandles(); clear(); });
+  Hooks.on("updateScene", (scene, changed) => {
+    if ( !scene.isView || !foundry.utils.hasProperty(changed, `flags.${ID}.backdrop`) ) return;
+    draw(); offerMoving();
+  });
+  Hooks.on("canvasPan", () => {
+    const zoom = canvas.stage?.scale?.x ?? 1;
+    if ( handles && !drag && (Math.abs(zoom / handles.zoom - 1) > 0.08) ) drawHandles();
+  });
+  Hooks.on("renderSceneConfig", onRenderSceneConfig);
+}

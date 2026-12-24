@@ -11237,6 +11237,101 @@
         "add": "One more",
         "tell": "Tell the Players"
       }
+    },
+    "Backdrop": {
+      "title": "Space Backdrop",
+      "tab": "Backdrop",
+      "look": "Look",
+      "none": "None",
+      "seed": "Seed",
+      "reseed": "Another",
+      "gmOnly": "Only the GM can change a scene's backdrop.",
+      "still": {
+        "name": "Space backdrops as still pictures",
+        "hint": "The scenery behind a starship scene is shown as a picture that does not move. Easier on a slow computer."
+      },
+      "group": {
+        "quiet": "Quiet and Vast",
+        "huge": "Close to Something Huge",
+        "cloud": "Colour and Cloud",
+        "danger": "Dangerous Places",
+        "others": "Signs of Others",
+        "motion": "In Motion",
+        "strange": "Strange and Rare"
+      },
+      "heading": {
+        "world": "The World",
+        "suns": "Its Suns"
+      },
+      "field": {
+        "picture": "Picture of the world",
+        "kind": "Kind of world",
+        "size": "Size (% of the map's height)",
+        "x": "From the left (%)",
+        "y": "From the top (%)",
+        "air": "Atmosphere",
+        "airTint": "Colour of the air",
+        "clouds": "Clouds",
+        "suns": "Suns",
+        "sun1x": "First sun, from the left (%)",
+        "sun1y": "First sun, from the top (%)",
+        "sun1z": "First sun, behind the map (−) or before it (+)",
+        "sun1Tint": "First sun's light",
+        "sun2x": "Second sun, from the left (%)",
+        "sun2y": "Second sun, from the top (%)",
+        "sun2z": "Second sun, behind the map (−) or before it (+)",
+        "sun2Tint": "Second sun's light"
+      },
+      "kind": {
+        "rocky": "Rock",
+        "desert": "Desert",
+        "ice": "Ice",
+        "ocean": "Ocean",
+        "jungle": "Jungle",
+        "gas": "Gas giant"
+      },
+      "suns": {
+        "one": "One",
+        "two": "Two"
+      },
+      "looks": {
+        "deepField": "Deep Field",
+        "galacticRim": "Galactic Rim",
+        "binarySunrise": "Binary Sunrise",
+        "planet": "Lone World",
+        "lowOrbit": "Low Orbit",
+        "gasGiant": "Gas Giant",
+        "ringPlane": "Ring Plane",
+        "shatteredMoon": "Shattered Moon",
+        "emissionNebula": "Emission Nebula",
+        "reflectionNebula": "Blue Reflection Nebula",
+        "darkNebula": "Dark Nebula",
+        "supernovaRemnant": "Supernova Remnant",
+        "asteroidField": "Asteroid Field",
+        "ionStorm": "Ion Storm",
+        "blackHole": "Black Hole",
+        "pulsar": "Pulsar",
+        "comet": "Comet",
+        "battleGraveyard": "Battle Graveyard",
+        "shipyard": "Shipyard and Station",
+        "minedApproach": "Mined Approach",
+        "atmosphericEntry": "Atmospheric Entry",
+        "solarFlare": "Solar Flare",
+        "crystalField": "Crystal Field",
+        "breathingNebula": "Breathing Nebula",
+        "twinWorlds": "Twin Worlds"
+      },
+      "brightness": "Brightness (%)",
+      "move": {
+        "title": "Move the Backdrop",
+        "on": "Drag the world and its suns on the map. Press Move the Backdrop again when they stand right.",
+        "off": "The backdrop stays where it is."
+      },
+      "handle": {
+        "world": "World",
+        "sun1": "First sun",
+        "sun2": "Second sun"
+      }
     }
   }
 }

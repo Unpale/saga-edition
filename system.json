@@ -23,7 +23,8 @@
       "src": "styles/theme.css",
       "layer": null
     },
-    "styles/galaxy.css"
+    "styles/galaxy.css",
+    "styles/backdrop.css"
   ],
   "languages": [
     {
