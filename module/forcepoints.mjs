@@ -7,8 +7,11 @@ import { SAGA } from "./config.mjs";
 import { sitePays, whoPays } from "./darksite.mjs";
 import { destinyGain, sortDestinies } from "./destiny.mjs";
 import { takeAction } from "./turn.mjs";
+import { thisLevel } from "./temptation.mjs";
 
 const ID = "saga-edition";
+/** The optional rules of this section of the settings. */
+const RULES = ["dailyForcePoints", "darkSideTemptation", "resistDarkSide", "borrowDarkness", "helpingHand", "slowAtonement"];
 
 /** Dice rolled for a Force Point spent on a roll; only the best one counts. */
 export function forceDice(level) {
@@ -62,10 +65,10 @@ export function registerForcePoints() {
   registerRecoveryAtEnd();
   SAGA.options ??= {};
   const refresh = () => {
-    for ( const key of ["dailyForcePoints", "darkSideTemptation"] ) SAGA.options[key] = !!game.settings.get(ID, key);
+    for ( const key of RULES ) SAGA.options[key] = !!game.settings.get(ID, key);
     for ( const actor of (game.actors ?? []) ) { actor.reset(); actor.sheet?.rendered && actor.sheet.render(); }
   };
-  for ( const key of ["dailyForcePoints", "darkSideTemptation"] ) {
+  for ( const key of RULES ) {
     game.settings.register(ID, key, {
       name: `SAGA.Settings.${key}.name`, hint: `SAGA.Settings.${key}.hint`,
       scope: "world", config: true, type: Boolean, default: false, onChange: refresh
@@ -226,11 +229,13 @@ export async function useForcePoint(actor) {
   if ( (s.forcePoints?.value ?? 0) < 1 ) return ui.notifications.warn("SAGA.Force.none", { localize: true });
   const F = key => game.i18n.localize(`SAGA.Force.${key}`);
   const escape = foundry.utils.escapeHTML;
-  const powers = (actor.itemTypes.forcePower ?? []).filter(item => item.system.spent);
+  const powers = (actor.itemTypes.forcePower ?? []).filter(item => item.system.spent && !item.flags?.[ID]?.borrowed);
+  // Optional rule: atoning takes a day, once at each level.
+  const slow = !!SAGA.options?.slowAtonement, atoned = slow && !thisLevel(actor.getFlag(ID, "atoned"), s.level);
   const option = (value, label, hint, off = false) => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${label}<small>${hint}</small></span></label>`;
   const content = `<div class="saga-roll-dialog">
     <p class="hint">${F("useHint")}</p>
-    ${option("darkSide", F("lower"), F("lowerHint"), !(s.darkSide > 0))}
+    ${option("darkSide", F("lower"), F(atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint"), !(s.darkSide > 0) || atoned || (slow && !!combatantOf(actor)))}
     ${option("death", F("death"), F("deathHint"))}
     ${option("power", F("power"), F("powerHint"), !powers.length)}
     ${powers.length ? `<div class="form-group"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
@@ -245,11 +250,12 @@ export async function useForcePoint(actor) {
   });
   if ( !picked?.use ) return;
   // Lowering the Dark Side Score is a swift action; the other two are reactions.
-  if ( (picked.use === "darkSide") && !(await takeAction(actor, "swift", { what: F("lower") })) ) return;
+  if ( (picked.use === "darkSide") && !slow && !(await takeAction(actor, "swift", { what: F("lower") })) ) return;
   if ( !(await spendForcePoint(actor, { ask: false })) ) return;
   if ( picked.use === "darkSide" ) {
     await actor.update({ "system.darkSide": Math.max(0, (s.darkSide ?? 0) - 1) });
-    return say(actor, game.i18n.format("SAGA.Force.didLower", { name: actor.name, score: Math.max(0, (s.darkSide ?? 0) - 1) }));
+    if ( slow ) { await actor.setFlag(ID, "atoned", s.level); await (await import("./clock.mjs")).spendTime(actor, { name: F("atoning"), takes: "1", takesUnit: "day" }); }
+    return say(actor, game.i18n.format(slow ? "SAGA.Force.didAtone" : "SAGA.Force.didLower", { name: actor.name, score: Math.max(0, (s.darkSide ?? 0) - 1) }));
   }
   if ( picked.use === "death" ) return say(actor, game.i18n.format("SAGA.Force.didDeath", { name: actor.name }));
   const power = actor.items.get(picked.power);

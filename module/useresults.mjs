@@ -85,6 +85,11 @@ export async function settleUse(actor, message, total, first = true) {
   if ( first && success && item.system.lockOnTie && SAGA.options?.saberLock && (against !== null) && (total === against) && ctx.attacker ) import("./sabers.mjs").then(m => m.saberLock(actor, fromUuidSync(ctx.attacker)));
   // Optional rule, droid quirks: a quirk waiting on a droid comes with its repair; a memory wipe takes its software quirks.
   if ( first && success && (item.system.bringsQuirk || item.system.wipesQuirks) ) import("./droid.mjs").then(m => m.quirksAfter(item.system, tokens.map(t => t.actor)));
+  // A plea to turn from the dark side: remembered as it is made, and heard once it succeeds.
+  if ( (item.system.lowersDarkSide || item.system.oncePerLevel) && tokens.length && (first || (success && !ctx.heard)) ) {
+    if ( success ) ctx.heard = true;
+    import("./temptation.mjs").then(m => m.afterPlea(item.system, tokens.map(t => t.actor), { made: first, success: !!success }));
+  }
   // Made on several creatures, it is judged against each one's own defense.
   if ( (item.system.against === "defense") && (tokens.length > 1) ) {
     const lines = [], { tell } = await import("./triggers.mjs");

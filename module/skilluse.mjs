@@ -136,6 +136,9 @@ export function allUses(actor = null) {
   return [packUses, game.items.filter(item => item.type === "skillUse").map(plain), actor ? (actor.itemTypes?.skillUse ?? []).map(plain) : []];
 }
 
+/** Those uses without the ones of an optional rule that is off. */
+const played = lists => lists.map(list => list.filter(u => !u.onlyWithRule || SAGA.options?.[u.onlyWithRule]));
+
 export function findUse(key, actor = null) {
   let found = null;
   for ( const list of allUses(actor) ) for ( const use of list ) if ( use.key === key ) found = use;
@@ -319,7 +322,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const heldDc = (use?.dcFrom === "grapple") ? Math.max(0, ...actor.effects.map(e => e.flags?.[ID]?.hold).filter(h => h && (h.kind !== "grab")).map(h => h.check ?? 0)) : 0;
   const worked = (use?.dcFrom === "formula" && use.dcFormula) ? evalFormula(use.dcFormula, { ...formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: [] }),
     target: them ? { level: them.system.level, halfLevel: them.system.halfLevel, threshold: them.system.threshold?.total ?? 0, conMod: them.system.abilities?.con?.mod ?? 0, intMod: them.system.abilities?.int?.mod ?? 0,
-      will: them.system.defenses?.will?.total ?? 0, reflex: them.system.defenses?.reflex?.total ?? 0, fortitude: them.system.defenses?.fortitude?.total ?? 0 } : {} }) : null;
+      will: them.system.defenses?.will?.total ?? 0, reflex: them.system.defenses?.reflex?.total ?? 0, fortitude: them.system.defenses?.fortitude?.total ?? 0, darkSide: them.system.darkSide ?? 0 } : {} }) : null;
   const dcRows = (use && !given && (worked === null)) ? (use.dcs ?? []) : [];
   // A row that holds by itself is not asked about: it counts, or it is left out.
   const every = use ? (use.adjust ?? []).map((a, i) => ({ ...a, i, holds: autoHolds(a.auto, actor, them) })).filter(a => !(given && a.to === "dc") && !((a.value < 0) && (a.to !== "dc") && (change("noAdjust") || ((a.auto === "self") && change("noSelf"))))) : [];
@@ -375,7 +378,8 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       const tag = others[Number(picked["use.action"])] ? tagOf(others[Number(picked["use.action"])]) : "";
       return (tag !== (last ?? "")) ? actor.setFlag(ID, `useActions.${use.key}`, tag) : null;
     }, take10: use ? use.take10 !== false : true, take20: use ? use.take20 !== false : true,
-    versus: (use?.against === "defense") ? use.defense : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null,
+    // (One with a DC of its own is set against no defense: false. Null leaves it to what is usual for the skill.)
+    versus: (use?.against === "defense") ? use.defense : (use?.against === "dc") ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null,
     resolve: (picked = {}) => {
       const ticked = [...adjust.filter(a => picked[`use.adjust.${a.i}`]).map(a => a.i), ...sure.map(a => a.i)];
       const d = use ? useDifficulty(use, { row: (worked !== null) ? "" : (picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : "")), typed: (worked !== null) ? worked : (picked["use.typed"] ?? (asksDc ? offered : "")), adjust: ticked }) : { dc: null, label: "", check: [] };
@@ -466,6 +470,11 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   if ( use?.onlyWithRule && !SAGA.options?.[use.onlyWithRule] ) return ui.notifications.warn(U("ruleOff", { name: use.name }));
   // One made with a lightsaber in hand, and every blade held is out.
   if ( [...(use?.shownWhen ?? [])].some(w => w.startsWith("holding") && w.endsWith("ightsaber")) ) { const held = (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held")); if ( held.length && !held.some(isLit) ) warnOut(held[0]); }
+  if ( use?.lowersDarkSide || use?.oncePerLevel ) {
+    const why = (await import("./temptation.mjs")).refusedPlea(use, them);
+    if ( why ) ui.notifications.warn(why);
+    if ( why && (!game.user.isGM || !them) ) return;
+  }
   if ( use ) {
     // What it needs must be to hand. (The GM may roll for a creature whose gear is not listed.)
     const missing = useChange(actor, use, "noNeeds") ? [] : missingItems(actor, use);
@@ -579,7 +588,7 @@ class SkillUsePanel extends foundry.applications.api.ApplicationV2 {
 
   /** @override */
   async _renderHTML() {
-    const actor = this.actor, lists = allUses(actor);
+    const actor = this.actor, lists = played(allUses(actor));
     const signed = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
     const skills = Object.keys(SAGA.skills);
     const rail = skills.map(key => {
@@ -711,7 +720,7 @@ export async function callForCheck({ skill: firstSkill = null, use: firstUse = "
   const everyone = chosen.length ? chosen : players.length ? players : actor ? [actor] : [];
   const who = [...new Map(everyone.map(a => [a.uuid, a])).values()];
   if ( !who.length ) return ui.notifications.warn(C("nobody"));
-  const lists = allUses();
+  const lists = played(allUses());
   const skills = Object.keys(SAGA.skills);
   const options = (skill, on = "") => `<option value="">${escape(U("plain"))}</option>` + usesOf(lists, skill).map(use => `<option value="${escape(use.key)}"${use.key === on ? " selected" : ""}>${escape(use.name)}</option>`).join("");
   const content = `<div class="saga-roll-dialog">

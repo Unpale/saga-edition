@@ -1510,6 +1510,9 @@ export class SkillUseData extends BaseItemData {
       lockOnTie: new f.BooleanField({ label: "SAGA.SkillUse.lockOnTie" }),
       bringsQuirk: new f.BooleanField({ label: "SAGA.SkillUse.bringsQuirk" }),
       wipesQuirks: new f.BooleanField({ label: "SAGA.SkillUse.wipesQuirks" }),
+      // A success lowers the Dark Side Score of whoever it is made on by so much. Made on somebody once at each of their levels.
+      lowersDarkSide: int("SAGA.SkillUse.lowersDarkSide", 0, { min: 0 }),
+      oncePerLevel: new f.BooleanField({ label: "SAGA.SkillUse.oncePerLevel" }),
       // What its result does: see module/effects.mjs. Tied to the result by atResult, atMargin, atFailBy.
       effects: automation().effects,
       // The skills it may be rolled with.

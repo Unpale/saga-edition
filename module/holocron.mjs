@@ -114,7 +114,7 @@ async function ask(actor, item) {
 }
 
 /** Every item of a type, from the system's compendium and the world: { id, name, img, system }. */
-async function every(type, pack, fields) {
+export async function every(type, pack, fields) {
   const at = game.packs.get(`${ID}.${pack}`), index = at ? [...await at.getIndex({ fields: ["type", "img", ...fields] })] : [];
   return [...index.filter(e => e.type === type).map(e => ({ id: e.uuid, name: e.name, img: e.img, system: e.system ?? {} })),
     ...game.items.filter(i => (i.type === type) && i.testUserPermission(game.user, "LIMITED")).map(i => ({ id: i.uuid, name: i.name, img: i.img, system: i.system }))];

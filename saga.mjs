@@ -76,6 +76,7 @@ import { registerLocks } from "./module/locks.mjs";
 import { registerExplosives } from "./module/explosives.mjs";
 import { registerArtillery } from "./module/artillery.mjs";
 import { registerDarkSites } from "./module/darksite.mjs";
+import { registerTemptation } from "./module/temptation.mjs";
 import { registerHeirlooms } from "./module/heirloom.mjs";
 import { registerProtocol } from "./module/protocol.mjs";
 import { registerUpkeep } from "./module/upkeep.mjs";
@@ -180,6 +181,7 @@ Hooks.once("init", () => {
   registerExplosives();
   registerArtillery();
   registerDarkSites();
+  registerTemptation();
   registerHeirlooms();
   registerProtocol();
   registerUpkeep();

@@ -30,6 +30,14 @@
     {{/each}}
   </ol>
   {{/if}}
+  {{#with borrowed}}
+  <div class="block-head"><h3>{{localize "SAGA.Temptation.title"}}</h3>
+    {{#if on}}<button type="button" class="add" data-action="borrowDo" data-do="borrow"><i class="fa-solid fa-fire-flame-curved" inert></i> {{localize "SAGA.Temptation.borrow"}}</button>{{/if}}
+    {{#if end}}<button type="button" class="add" data-action="borrowDo" data-do="end"><i class="fa-solid fa-hand" inert></i> {{localize "SAGA.Temptation.end"}}</button>{{/if}}</div>
+  {{#if list.length}}<ol class="item-list uses">
+    {{#each list}}<li class="item-row"><div class="item-line"><img src="{{img}}" alt=""><span class="item-name plain">{{name}}</span><span class="tags"><span class="tag">{{kind}}</span>{{#if used}}<span class="tag">{{localize "SAGA.Temptation.used"}}</span>{{/if}}</span></div></li>{{/each}}
+  </ol>{{/if}}
+  {{/with}}
   {{#with holocrons}}
   <div class="block-head"><h3>{{localize "SAGA.Holocron.title"}}</h3></div>
   <ol class="item-list uses holocrons">

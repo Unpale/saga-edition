@@ -953,7 +953,11 @@
       "add": "Add Force power",
       "inSuite": "Powers in suite",
       "recovered": "{name} recovers a Force Point spent in the encounter: now {points}.",
-      "levelWealth": "Wealth, for the level"
+      "levelWealth": "Wealth, for the level",
+      "lowerSlow": "After a full day of meditation, once at each level",
+      "lowerDone": "Already done at this level",
+      "atoning": "Atonement",
+      "didAtone": "{name} spends a day in meditation and a Force Point: Dark Side Score lowered to {score}."
     },
     "Starship": {
       "maneuvers": "Starship maneuvers",
@@ -1330,6 +1334,22 @@
       "shipSystemDamage": {
         "name": "Optional rule: system damage",
         "hint": "When a starship is disabled, the GM is offered a roll for what broke: it may lose its sensors, weapons, hyperdrive, engines or life support until they are replaced."
+      },
+      "resistDarkSide": {
+        "name": "Optional rule: resisting the dark side",
+        "hint": "When the Dark Side Score of a character goes up and was already more than half their Wisdom score, they may make a Wisdom check to stop it. The DC is 5 + the score."
+      },
+      "borrowDarkness": {
+        "name": "Optional rule: borrowing dark powers",
+        "hint": "A Force-sensitive character may spend a Force Point to have a dark side power, or a talent from the Dark Side, Dark Side Devotee or Sith tree, until the encounter ends. A power works once. Each talent raises their Dark Side Score by 1 when the encounter ends."
+      },
+      "helpingHand": {
+        "name": "Optional rule: a helping hand",
+        "hint": "Somebody close to a character touched by the dark side may try to turn them back with Persuasion, against their Will Defense plus their Dark Side Score. It can be tried once at each of that character's levels. A success lowers the score by 1."
+      },
+      "slowAtonement": {
+        "name": "Optional rule: slow atonement",
+        "hint": "Spending a Force Point to lower a Dark Side Score takes a full day of meditation, and can be done once at each level."
       }
     },
     "Progress": {
@@ -6131,7 +6151,9 @@
       "takesUnit": "Unit",
       "takesNone": "None (an action, or the GM says)",
       "shownWhen": "On the combat block only while",
-      "or": "or"
+      "or": "or",
+      "lowersDarkSide": "Lowers the target's Dark Side Score by",
+      "oncePerLevel": "Once at each of the target's levels"
     },
     "Load": {
       "state": {
@@ -9934,6 +9956,23 @@
         "new": "New battle",
         "sure": "This clears the battle you have now."
       }
+    },
+    "Temptation": {
+      "title": "Borrowed Darkness",
+      "borrow": "Call on the dark side",
+      "end": "Let it go",
+      "used": "used",
+      "pull": "The dark side pulls at {name}: their Dark Side Score rises to {score}.",
+      "resist": "Resist: Wisdom DC {dc}",
+      "resisted": "{name} holds on. Their Dark Side Score stays at {score}.",
+      "tookPower": "{name} reaches into the dark side for {what}. It can be used once, before the encounter ends.",
+      "tookTalent": "{name} reaches into the dark side for {what}. It lasts until the encounter ends, and then the dark side takes its price.",
+      "paid": "The dark side takes its price: {name}'s Dark Side Score rises by {n}, to {score}.",
+      "gone": "What {name} borrowed from the dark side is gone.",
+      "noRegain": "{name} was borrowed from the dark side, and cannot be regained.",
+      "nobody": "Target somebody who has a Dark Side Score.",
+      "notAgain": "Somebody has already tried to turn {name} at this level.",
+      "turned": "{name} hears the plea. Their Dark Side Score falls to {score}."
     }
   }
 }

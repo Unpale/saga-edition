@@ -41,6 +41,7 @@ export async function newDayFor(actor, { quiet = false } = {}) {
   const { onNewDay } = await import("./forcepoints.mjs"), { endSpan, refreshUses } = await import("./effects.mjs");
   const said = await onNewDay(actor, { quiet });
   await endSpan(actor, "day");
+  await (await import("./temptation.mjs")).endBorrowed(actor);
   await refreshUses(actor, "day");
   return said ?? "";
 }

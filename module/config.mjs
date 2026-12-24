@@ -244,6 +244,8 @@ SAGA.upkeep = { kinds: ["starfighter", "spaceTransport", "capitalShip"], jumps: 
  */
 SAGA.protocol = { most: 5, aid: 2, recover: { swift: 2, per: 1 },
   costs: { move: { swift: 1, per: 2 }, attack: { swift: 1, per: 1 }, full: { swift: 2, per: 1 }, aidAttack: { swift: 1, per: 1 }, check: { swift: 1, per: 1 }, aidSkill: { swift: 1, per: 1 }, other: { swift: 1, per: 1 } } };
+/** The talent trees a character may borrow from for a Force Point, under the optional rule (temptation.mjs). */
+SAGA.temptingTrees = ["Dark Side", "Dark Side Devotee", "Sith"];
 SAGA.darkSideTrees = ["Dark Side", "Dark Side Devotee", "Sith", "Sith Alchemy", "Sith Commander", "Krath"];
 /** An artillery strike called in: the check, and the points over it that are worth +1 on its attack. */
 SAGA.artillery = { dc: 15, per: 2 };

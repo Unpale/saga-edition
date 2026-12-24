@@ -2,11 +2,6 @@
 
 Things decided on but not built yet.
 
-## Optional dark side rules
-
-- A Wisdom check to resist a Dark Side point; talking somebody back from the dark side; borrowing a dark side power or talent for a Force
-  Point; atonement that takes a day and works once a level.
-
 ## Walls
 
 - **Breakable walls.** Only a wall the GM says what it is can break: one of the rules' barriers (bars, permacrete, hull, wooden,

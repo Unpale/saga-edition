@@ -233,7 +233,7 @@ export async function fulfilDestiny(actor) {
     for ( const ally of given ) await ally.update({ "system.destinyPoints.value": (ally.system.destinyPoints?.value ?? 0) + 1 });
     lines.push(D("handed", { names: given.map(a => a.name).join(", ") }));
   }
-  if ( Object.keys(changes).length ) await actor.update(changes, { sagaTempted: true });  // (Points handed on are not spent.)
+  if ( Object.keys(changes).length ) await actor.update(changes, { sagaTempted: true, sagaFated: true });  // (Points handed on are not spent.)
   ui.notifications.info(D("fulfilledNote", { name: actor.name, destiny: active.name }));
   return say(actor, `<p><strong>${escape(D("fulfilledCard", { name: actor.name, destiny: active.name }))}</strong></p>
     ${heirloom ? heirloomCard(heirloom) : ""}${lines.length ? `<ul>${lines.map(line => `<li>${escape(line)}</li>`).join("")}</ul>` : ""}`);

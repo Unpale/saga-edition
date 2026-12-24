@@ -1925,7 +1925,7 @@ const skillOf = targets => (targets.find(t => t.startsWith("skill.") && !["skill
  * and the kinds of effect this is, which its defenses may be better or worse against.
  */
 function versusFieldset(targets, forUse = null) {
-  if ( game.user.targets.size !== 1 ) return "";
+  if ( (forUse === false) || (game.user.targets.size !== 1) ) return "";
   const skill = skillOf(targets);
   if ( !skill ) return "";
   const V = key => game.i18n.localize(`SAGA.Versus.${key}`);

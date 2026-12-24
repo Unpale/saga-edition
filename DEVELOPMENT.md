@@ -1891,3 +1891,13 @@ The GM's generators, in one window (GM Tools). `module/ideas-data.mjs` holds the
 - **Beasts.** Feats, habitat and most qualities are copied by name from the compendiums. Poison, Constrict and Devour are put together for the beast, as the stock ones are.
 - **The law.** The defense's Persuasion result is typed in, the prosecution is rolled. The court moves one step when either side wins by 5.
 - **Readings.** A Friendly contact asks a small favor instead of money, a Helpful one a big favor. A contact's skill check counts as trained.
+
+## The pull of the dark side
+
+Four optional rules, each a world setting and off by default (`RULES` in `forcepoints.mjs`). `module/temptation.mjs` does the work, words under `SAGA.Temptation`. Test: `tools/tests/tempt.mjs`.
+
+- **Resisting** (`resistDarkSide`) listens for any rise of `system.darkSide` on an actor a player owns, so whatever raises it needs to do nothing. The score rises first; a card offers the Wisdom check that takes it back, also after a Force Point or a reroll. No card once the score has reached Wisdom. Pass `sagaFated` with an update that is not to be resisted.
+- **Borrowing** (`borrowDarkness`) puts copies on the character flagged `borrowed`; the actor's flag `borrowed` counts the talents to be paid for. `endBorrowed` runs when the fight ends, on a new day, or from the Force tab. Powers cost nothing more at the end: using one raises the score already. Trees: `SAGA.temptingTrees`. Prerequisite talents are checked, other requirements are shown in the list.
+- **A helping hand** (`helpingHand`) is the skill use `persuasion-turn-from-the-dark`, with the fields `lowersDarkSide` and `oncePerLevel` (kept on the target, flag `levelUse`).
+- **Slow atonement** (`slowAtonement`) changes what lowering the score with a Force Point takes. The GM is offered the day on the clock.
+- A skill use with `onlyWithRule` is left out of the lists while its rule is off.
