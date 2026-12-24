@@ -23,7 +23,7 @@
 <div class="station-actions">
   {{#each actions}}
   <button type="button" class="turn-slot{{#if on}} is-on{{/if}}" data-action="crewAct" data-act="{{id}}" data-tooltip="{{tip}}<br><em>{{costLabel}}</em>" aria-pressed="{{on}}">
-    <i class="fa-solid {{icon}}" inert></i> {{label}}</button>
+    <i class="fa-solid {{icon}}" inert></i> {{label}} {{{sagaAction cost times}}}</button>
   {{/each}}
 </div>
 {{/if}}

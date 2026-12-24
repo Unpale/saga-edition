@@ -46,12 +46,19 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [
+      {
+        "target": "sensorDc",
+        "value": 10,
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
       {
         "target": "skill.stealth",
         "value": 0,

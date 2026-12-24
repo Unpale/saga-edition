@@ -17,7 +17,8 @@
     "styles/contacts.css",
     "styles/briefing.css",
     "styles/loot.css",
-    "styles/session.css"
+    "styles/session.css",
+    "styles/crew-display.css"
   ],
   "languages": [
     {

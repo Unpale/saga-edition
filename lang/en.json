@@ -1932,7 +1932,8 @@
       "use.dcHalfFor": "Half the DC of a use a friend makes on them",
       "use.several": "Creatures one check of a use may be made on",
       "suite.dark": "Force powers that must be of the dark side",
-      "suite.notLight": "Force powers that must not be of the light side"
+      "suite.notLight": "Force powers that must not be of the light side",
+      "sensorDc": "DC to find it with sensors"
     },
     "SkillVia": "via",
     "Effect": {
@@ -10972,6 +10973,88 @@
       "againAsk": "Session {n} has only just begun and nothing has happened in it. Begin session {next}?",
       "older": "Earlier session",
       "newer": "Later session"
+    },
+    "Bridge": {
+      "scan": {
+        "title": {
+          "detect": "Sensor Sweep",
+          "search": "Ship Scan"
+        },
+        "verdict": {
+          "contact": "Contact",
+          "noContact": "No Contact",
+          "identified": "Identified",
+          "partial": "Partial",
+          "noReading": "No Reading"
+        },
+        "find": {
+          "size": "Size",
+          "shields": "Shields",
+          "make": "Make",
+          "weapons": "Weapon Systems"
+        },
+        "shields": {
+          "up": "Raised",
+          "down": "Not raised"
+        },
+        "unknownMake": "Unknown manufacture",
+        "nextAt": "A result of {dc} would tell more.",
+        "working": "{total} against {need}",
+        "part": {
+          "stealth": "Its Stealth check",
+          "size": "Size",
+          "fitted": "Fitted against sensors",
+          "poweredDown": "Powered down",
+          "dex": "Dexterity",
+          "untrained": "Not trained in Pilot"
+        },
+        "line": {
+          "range": "{squares} squares away: {penalty}",
+          "near": "{squares} squares away"
+        },
+        "pickTarget": "Target the ship to read first.",
+        "noSensors": "{name} has no working sensors.",
+        "refuse": {
+          "tried": "{name} was read on its approach already: another search takes a move action.",
+          "far": "{name} is more than {squares} squares away."
+        },
+        "hide": {
+          "again": "Roll Stealth again",
+          "stop": "Stop hiding",
+          "ended": "{name} is no longer hiding.",
+          "needs": "Needs cover or concealment."
+        }
+      },
+      "sheet": {
+        "shields": "Shields",
+        "bonusHp": "bonus hit points",
+        "setup": "Set Up Stations",
+        "yours": "Your Station",
+        "on": "On",
+        "off": "Off",
+        "profile": "Sensor Profile",
+        "make": "Make",
+        "makeTip": "What a search with sensors names this ship as. Left empty, its own name.",
+        "unknownMake": "Unknown Manufacture",
+        "unknownMakeTip": "A search cannot name its make.",
+        "hiding": "Hiding: Stealth Result",
+        "hidingTip": "The Stealth check it hides with, which sensors have to reach. Empty: it is not hiding.",
+        "hidingState": "Hiding (Stealth {total})",
+        "stepsDown": "{n} down",
+        "stepsUp": "{n} up"
+      },
+      "elsewhere": {
+        "Vehicle": {
+          "act": {
+            "identifyShip": "Read an approaching ship",
+            "starshipStealth": "Hide the ship"
+          },
+          "actTip": {
+            "identifyShip": "The first time a craft comes within 30 squares: a Use Computer check to learn about it, as a reaction. DC 10 its size and whether its shields are up, DC 15 its make and number of weapon systems.",
+            "starshipStealth": "A Stealth check with the ship's size and Dexterity, −5 if not trained in Pilot. Sensors have to reach the result to find the ship. It needs cover or concealment."
+          }
+        }
+      }
     }
   }
 }

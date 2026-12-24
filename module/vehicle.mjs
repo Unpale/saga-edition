@@ -421,7 +421,8 @@ export async function editStation(vehicle, id, changes) {
 async function tidyFlag(vehicle, actor) {
   if ( !actor?.isOwner ) return;
   const still = vehicle.system.stations.some(st => st.actor === actor.uuid);
-  if ( isUnit(vehicle) ) await lend(vehicle, actor, still);
+  // Whoever sits in a station may work it: their players have the craft while they are aboard.
+  await lend(vehicle, actor, still);
   if ( still ) { if ( actor.flags?.[ID]?.vehicle !== vehicle.uuid ) await actor.setFlag(ID, "vehicle", vehicle.uuid); }
   else if ( actor.flags?.[ID]?.vehicle === vehicle.uuid ) await actor.unsetFlag(ID, "vehicle");
 }
@@ -482,7 +483,7 @@ export function stationView(vehicle, station, view = vehicleView(vehicle), { own
     power: s.state.powered, shields: !!view.shieldInfo?.up, move: s.state.moved
   };
   const actions = (SAGA.crewActions[station.role] ?? []).filter(a => (!a.only || kind[a.only]) && (!a.needs || crew.has(a.needs)) && ((a.when !== "hurtSystems") || toRepair(vehicle).length)).map(a => { const times = timesOf(vehicle, crew, a); return {
-    ...a, label: V(`act.${a.id}`), tip: V(`actTip.${a.id}`), on: !!on[a.id], cost: a.kind,
+    ...a, times, label: V(`act.${a.id}`), tip: V(`actTip.${a.id}`), on: !!on[a.id], cost: a.kind,
     costLabel: ["reaction", "free"].includes(a.kind) ? V(`cost.${a.kind}`) : `${times > 1 ? `${times} × ` : ""}${game.i18n.localize(`SAGA.Action.${a.kind}`)}`
   }; });
   const weapons = systemsOf(vehicle).filter(item => (item.system.category === "weapon") && !isRefit(item.system) && firesFrom(vehicle, item, station))
@@ -748,6 +749,9 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   // Plotting a jump and reading sensors: some pilots do it by feel for the craft, or by the Force.
   const piloting = crew.actor && (occupantOf(vehicle, "pilot") === crew.actor);
   const byHand = ["useComputer", ...((piloting && crew.has("hyperspacePilot")) ? ["pilot"] : []), ...((piloting && crew.has("hyperspaceForce")) ? ["useTheForce"] : [])].reduce((best, key) => (crew.skill(key) > crew.skill(best)) ? key : best);
+
+  // Sensors aimed at a craft, and hiding from them: module/scan.mjs. (With no craft targeted, the plain checks below.)
+  if ( ["useSensors", "searchShip", "identifyShip", "starshipStealth"].includes(act) ) { const done = await (await import("./scan.mjs")).sensorAct(vehicle, crew, act, { role, skill: byHand, together, label }); if ( done !== undefined ) return done; }
 
   switch ( act ) {
     case "initiative": {

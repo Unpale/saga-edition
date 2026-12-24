@@ -17,6 +17,7 @@
     <li class="item-row{{#if fitted}} is-refit{{/if}}" data-item-id="{{id}}">
       <div class="item-line">
         {{#if isShield}}<button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleShield" aria-pressed="{{active}}">{{localize (ifThen active "SAGA.Vehicle.shieldsUp" "SAGA.Vehicle.shieldsDown")}}</button>{{/if}}
+        {{#if switchable}}<button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleSystem" aria-pressed="{{active}}">{{localize (ifThen active "SAGA.Bridge.sheet.on" "SAGA.Bridge.sheet.off")}}</button>{{/if}}
         <img src="{{img}}" alt="">
         <a class="item-name" data-action="editItem">{{name}}{{#if quantity}} ×{{quantity}}{{/if}}{{#if stock}} <small class="hint">{{localize "SAGA.Vehicle.stockShort"}}</small>{{/if}}</a>
         {{#if out}}<button type="button" class="tag fault" data-action="mendSystem" data-tooltip="{{localize 'SAGA.Vehicle.systemWorks'}}">{{localize "SAGA.Vehicle.systemOut"}}</button>{{/if}}

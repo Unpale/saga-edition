@@ -62,9 +62,10 @@
       {
         "target": "skill.useComputer",
         "value": 5,
-        "condition": "to use sensors",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "skillUse": "use-computer-use-sensors"
       }
     ],
     "effects": [],

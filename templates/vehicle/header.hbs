@@ -23,7 +23,7 @@
   </div>
 
   <div class="vitals">
-    <div class="hp">
+    <div class="hp" data-vital="hp">
       <span class="eyebrow">{{localize "SAGA.HP"}}</span>
       <span class="hp-fields">
         <input type="number" name="system.hp.value" value="{{system.hp.value}}" aria-label="{{localize 'SAGA.HPCurrent'}}">
@@ -32,14 +32,16 @@
       </span>
       <span class="hp-bar"><span style="width: {{hpPercent}}%"></span></span>
       {{#if unit}}<span class="attrition"><span class="eyebrow">{{localize "SAGA.Unit.attrition"}}</span>{{#each unit.marks}}<b class="{{#if passed}}passed{{/if}}">{{n}}</b>{{/each}}</span>{{/if}}
-      {{#if shield}}
-      <span class="hp-extras">
-        <span class="shield-line{{#if shield.up}} is-up{{/if}}"><i class="fa-solid fa-shield" inert></i> {{localize "SAGA.Vehicle.shieldShort"}} {{shield.current}} / {{shield.max}}
-          <small>{{localize (ifThen shield.up "SAGA.Vehicle.shieldsUp" "SAGA.Vehicle.shieldsDown")}}</small></span>
-      </span>
-      {{/if}}
+      {{#if tempHp}}<span class="hp-extras"><span class="bonus-hp">+{{tempHp}} {{localize "SAGA.Bridge.sheet.bonusHp"}}</span></span>{{/if}}
     </div>
-    <div class="condition" data-step="{{system.condition}}">
+    {{#if shield}}
+    <div class="hp shields{{#if shield.up}} is-up{{/if}}" data-vital="shield">
+      <span class="eyebrow">{{localize "SAGA.Bridge.sheet.shields"}} <span class="tag">{{localize (ifThen shield.up "SAGA.Vehicle.shieldsUp" "SAGA.Vehicle.shieldsDown")}}</span></span>
+      <span class="hp-fields shield-figures"><b class="now">{{shield.current}}</b><span class="slash">/</span><b class="most">{{shield.max}}</b></span>
+      <span class="hp-bar"><span style="width: {{shieldPercent}}%"></span></span>
+    </div>
+    {{/if}}
+    <div class="condition" data-step="{{system.condition}}" data-vital="condition">
       <span class="eyebrow">{{localize "SAGA.Condition.label"}}</span>
       <div class="track" role="group" aria-label="{{localize 'SAGA.Condition.label'}}">
         {{#each conditionSteps}}

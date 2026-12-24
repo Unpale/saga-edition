@@ -44,6 +44,14 @@
     {{#if ship}}<label data-tooltip="{{localize 'SAGA.Upkeep.usedTip'}}">{{localize "SAGA.Upkeep.used"}} <input type="checkbox" name="system.used" {{checked system.used}}></label>{{/if}}
     <label>{{localize "SAGA.Vehicle.computerFriendly"}} <input type="checkbox" name="system.computerFriendly" {{checked system.computerFriendly}}></label>
   </div>
+  {{#if isStarship}}
+  <div class="block-head"><h3>{{localize "SAGA.Bridge.sheet.profile"}}</h3></div>
+  <div class="vehicle-grid">
+    <label data-tooltip="{{localize 'SAGA.Bridge.sheet.makeTip'}}">{{localize "SAGA.Bridge.sheet.make"}} <input type="text" name="flags.saga-edition.make" value="{{profile.make}}" placeholder="{{profile.makeDefault}}"></label>
+    <label data-tooltip="{{localize 'SAGA.Bridge.sheet.unknownMakeTip'}}">{{localize "SAGA.Bridge.sheet.unknownMake"}} <input type="checkbox" name="flags.saga-edition.unknownMake" {{checked profile.unknownMake}}></label>
+    <label data-tooltip="{{localize 'SAGA.Bridge.sheet.hidingTip'}}">{{localize "SAGA.Bridge.sheet.hiding"}} <input type="number" name="flags.saga-edition.hiding" value="{{profile.hiding}}" min="0" placeholder="–"></label>
+  </div>
+  {{/if}}
   <div class="block-head"><h3>{{localize "SAGA.Vehicle.otherSpeeds"}}</h3><button type="button" class="icon" data-action="addSpeed" data-tooltip="{{localize 'SAGA.Vehicle.addSpeed'}}"><i class="fa-solid fa-plus" inert></i></button></div>
   {{#if otherSpeeds.length}}<div class="vehicle-grid">{{#each otherSpeeds}}
     <label><select name="system.speeds.{{i}}.mode">{{selectOptions ../speedModes selected=mode}}</select> <input type="number" name="system.speeds.{{i}}.squares" value="{{squares}}" min="0"> <span class="unit">{{localize "SAGA.Vehicle.squares"}}</span>

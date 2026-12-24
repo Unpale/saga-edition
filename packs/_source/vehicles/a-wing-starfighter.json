@@ -474,9 +474,17 @@
               {
                 "target": "skill.useComputer",
                 "value": -4,
-                "condition": "to use communications or sensors while jammed by {source} (starfighter)",
+                "condition": "to use communications while jammed by {source} (starfighter)",
                 "group": "",
                 "useSkill": ""
+              },
+              {
+                "target": "skill.useComputer",
+                "value": -4,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "skillUse": "use-computer-use-sensors"
               },
               {
                 "target": "attack.ranged",
@@ -509,9 +517,17 @@
               {
                 "target": "skill.useComputer",
                 "value": -2,
-                "condition": "to use communications or sensors while jammed by {source} (space transport)",
+                "condition": "to use communications while jammed by {source} (space transport)",
                 "group": "",
                 "useSkill": ""
+              },
+              {
+                "target": "skill.useComputer",
+                "value": -2,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "skillUse": "use-computer-use-sensors"
               },
               {
                 "target": "attack.ranged",

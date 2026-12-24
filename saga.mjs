@@ -26,6 +26,7 @@ import { registerWaiting } from "./module/waiting.mjs";
 import { registerConditions } from "./module/conditions.mjs";
 import { registerDroid } from "./module/droid.mjs";
 import { registerVehicle } from "./module/vehicle.mjs";
+import { registerScan } from "./module/scan.mjs";
 import { registerFleet } from "./module/fleet.mjs";
 import { registerBattalions } from "./module/battalion.mjs";
 import { registerGunnery } from "./module/gunnery.mjs";
@@ -168,6 +169,7 @@ Hooks.once("init", () => {
   registerConditions();
   registerDroid();
   registerVehicle({ applyDamageTo });
+  registerScan();
   registerFleet();
   registerBattalions();
   registerGunnery();
