@@ -121,7 +121,7 @@ export function chartHTML(data, ui, env) {
 /* -------------------------------------------- */
 
 class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
-  static DEFAULT_OPTIONS = { id: "saga-galaxy", classes: ["saga", "saga-attack", "saga-galaxy"], tag: "div", window: { icon: "fa-solid fa-route", resizable: true }, position: { width: 1160, height: 640 } };
+  static DEFAULT_OPTIONS = { id: "saga-galaxy", classes: ["saga", "saga-attack", "saga-galaxy"], tag: "div", window: { icon: "fa-solid fa-route", resizable: true }, position: { width: 1180, height: 700 } };
 
   ui = { sel: "", out: "", edit: false, adding: false };
 
