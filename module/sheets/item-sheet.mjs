@@ -10,6 +10,7 @@ import { featuresText, goodsText, parseFeatures, parseGoods } from "../prestige.
 import { describeModifier, modifierTags } from "../modifiers.mjs";
 import { SAGA } from "../config.mjs";
 import { weaponDR } from "../powerfields.mjs";
+import { ratingOf } from "../loot-rules.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -23,7 +24,7 @@ const { ItemSheetV2 } = foundry.applications.sheets;
  * Only where a field is shown: nothing reads this to decide what an item does.
  */
 const SECTIONS = {
-  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix", "weaponKind", "builtIn", "refit", "fits", "costTimes"],
+  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "licence", "fit", "slots", "only", "scratchBuilt", "prefix", "weaponKind", "builtIn", "refit", "fits", "costTimes"],
   damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius", "addsDice", "autofireFor", "linkAdds", "linkCounted"],
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "shotsEach", "reloadAction", "generator", "onGenerator"],
@@ -426,6 +427,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !system.heirloom ) hidden.add("heirloomOf");
     if ( !system.heirloom && !game.user.isGM ) hidden.add("heirloom");
     hidden.add("orders").add("lit").add("attunedTo");
+    if ( !item.parent || !ratingOf(item) ) hidden.add("licence");
     // A blade's colour, for lightsabers and what goes into them.
     if ( (item.type === "weapon") ? !system.lightsaber : (system.shelf !== "lightsaber") ) hidden.add("bladeColor").add("bladeGlow");
     if ( this.isEditable && (item.type === "talent") ) {

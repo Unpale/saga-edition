@@ -77,7 +77,10 @@ const physical = (carry = "carried") => ({
   // Its owner's one signature device (techtraits.mjs): it may hold a second trait, one of them working at a time.
   signature: new f.BooleanField({ label: "SAGA.Item.Signature" }),
   availability: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.availabilities.map(key => [key, `SAGA.Availability.${key}`])) }),
-    { label: "SAGA.Item.Availability" })
+    { label: "SAGA.Item.Availability" }),
+  // Whether its carrier has a licence for it, where its availability asks for one (loot-rules.mjs). Empty: nobody said.
+  licence: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Loot.licence",
+    choices: { "": "SAGA.Loot.licences.unknown", held: "SAGA.Loot.licences.held", none: "SAGA.Loot.licences.none" } })
 });
 
 /** Old data: availability was one line of text, worn armor a tick box, a two-handed grip a tick box. */

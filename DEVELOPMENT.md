@@ -2001,3 +2001,38 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - **Mission briefing** (`briefing.mjs`, `briefing-window.mjs`, `styles/briefing.css`). World setting `briefing` ({ shown, img, marks }): its `onChange` is what reaches every client, and whoever joins later
   finds it as it stands. `shown` is a new id each time it is put up, so a player who closed theirs is not shown it again by the next marker (`followed`). Places are 0 to 1 of the
   picture. `drawTable` and `handleTable` need nothing of Foundry but its translations; the picture becomes light in one SVG filter (`LIGHT`). Another picture clears the markers.
+## Looting and the end of a fight
+
+Files: `module/loot-rules.mjs` (all the rules, no Foundry), `module/loot.mjs` (window, relay, token, menu), `module/aftermath.mjs` (after a fight), `styles/loot.css`,
+texts under `SAGA.Loot`, tests `tools/tests/loot.mjs`.
+
+**Who can be looted** (`isBody`): a character or NPC (droids too, vehicles not) with the status `dead`, no player owner, its token not friendly. Players: not while its token is
+hidden or the actor has the flag `lootShut` (the GM's chip "Open to the players"). They double-click the token (`SagaLootToken` widens `_canView` for that and nothing else); the GM
+has a button in the token's right-click panel; both have "Spoils" in the toolbar's menu.
+
+**What** (`lootable`): weapons, armor, equipment and loose upgrades. Not: `natural`, `mounted` ("Built in or mounted"), `implant`, `useOnly`, flag `builtIn`, what another item brings
+(`givenBy`), what is lent for the fight (`lasts: "encounter"`), an empty stack. Upgrades and a container's contents go along (`withParts`). A weapon keeps its load.
+An NPC droid's weapon can be taken unless "Built in or mounted" is ticked on it.
+
+**Taking**: relay `lootTake` `{ from, to, picks: [{ id, n }], credits }`, run by the GM's client one after the other. It checks again that the body is open to that user and that they
+own the taker (or `mayUse` the vehicle: it goes to its main hold, without the credits). Credits go through `changeCredits`; the GM gets a whispered line for what a player took.
+
+**Licences**: weapons, armor and equipment have `system.licence`: `""` not recorded, `"held"`, `"none"`. Only what has a rating (`ratingOf`) needs one. A licence is
+for the one object it was bought for: whatever needs one arrives as `"none"` when looted, whoever takes it and whatever else they hold (`licenceTaken`). A vendor who asks licence
+fees hands over `"held"`. The sheets show "Unlicensed" (`unlicensed`), the item's sheet has the field.
+An unlicensed stack does not merge with another.
+
+**What the end of a fight does** (`deleteCombat`), by file:
+
+- effects.mjs `onCombatEnd`, everybody in the order and their followers: uses per encounter, round and turn back (items, effects, modifiers), brief effects of that fight off,
+  flat-footed off, energy shields off, temporary hit points 0, second wind ready, the trigger `encounterEnd` (not the dead). Effects with expiry `combatEnd` are removed by Foundry itself.
+- features.mjs `clearLent` (what was lent for the encounter), force.mjs (Force powers back, lent powers gone), forcepoints.mjs, squadtactics.mjs, techtraits.mjs, temptation.mjs, battalion.mjs.
+- vehicle.mjs (maneuvers, tactics, temporary hit points), gunnery.mjs and missiles.mjs (shots in flight), artillery.mjs, zone.mjs, ground.mjs.
+- encounter.mjs `fightOver`: the hero record and the whispered Battle Report with its XP.
+- A failed skill use that waits for the next encounter needs no clearing: it is compared by the fight's id (`refusedRetry`).
+- aftermath.mjs, which was missing: effects of that fight on those who were not in the order (`leftBehind`), and the GM's card of the enemies who died, each a button to what is on it, with "Show the Players".
+
+**A Used item's button**: `useEffect` looked only at an effect's own count (`uses`), never at the item's `limit` and `used`, so the button of a Used item worked again. It now asks `itemSpent`:
+a player is refused, the GM is told and goes on. Not asked: free uses and triggers (`ready` does that), effects that follow from one paid for (`needsEffect`), are counted apart, or set the uses.
+
+Test in the game: kill an NPC with a weapon rated restricted, double-click it as a player, take part of a stack, the weapon, the credits; end the fight and use the card.

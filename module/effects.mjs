@@ -643,6 +643,11 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   // So many times an encounter (or a day): spent, it waits.
   const count = usesOf(actor, item, index);
   if ( !free && count && (count.left <= 0) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.usedUp", { name: def.label || item.name }));
+  // The item itself is Used, and this takes one of its uses: a player is refused, the GM is told. (Another amount of a trade under way takes none.)
+  if ( !free && !trigger && !preset && itemSpent(item, def) ) {
+    ui.notifications.warn(game.i18n.format("SAGA.Effect.usedUp", { name: item.name }));
+    if ( !game.user.isGM ) return false;
+  }
   // A gun set up beside its user: where, before it costs anything.
   const spot = (!free && def?.placesGun) ? await (await import("./turret.mjs")).pointOut(actor, item) : null;
   if ( !free && def?.placesGun && !spot ) return false;
@@ -1144,6 +1149,12 @@ export async function applyGains(actor, spec, total) {
 
 /** Whether an effect's own count of uses is all that counts for it: its item's limit is then for the options among its modifiers (a rage beside a skill used untrained). */
 export const countsApart = (item, def) => !!def?.uses && [...(item?.system?.modifiers ?? [])].some(m => m.per === "item");
+
+/**
+ * Whether an effect cannot be used because its item is Used up. Not where it follows from an effect paid for already, is counted
+ * apart, sets the item's uses itself (a ritual), or is an energy shield (its use is spent as it is switched on).
+ */
+export const itemSpent = (item, def) => { const s = item?.system; return !!s?.limit && !!s.used && !def?.needsEffect && !def?.setsItemUses && !(s.shieldRating > 0) && !countsApart(item, def); };
 
 /** Spend one of an item's own uses. It is Used once none are left. */
 export async function spendItemUse(item) {

@@ -98,6 +98,8 @@ import { registerUpkeep } from "./module/upkeep.mjs";
 import { registerIdeas } from "./module/ideas-window.mjs";
 import { registerMissiles } from "./module/missiles.mjs";
 import { registerCargo } from "./module/cargo.mjs";
+import { registerLoot } from "./module/loot.mjs";
+import { registerAftermath } from "./module/aftermath.mjs";
 import { registerStation } from "./module/station.mjs";
 import { registerUnleashed } from "./module/unleashed.mjs";
 import { registerFollowers } from "./module/followers.mjs";
@@ -195,6 +197,8 @@ Hooks.once("init", () => {
   registerConsoles();
   registerLocks();
   registerCargo();
+  registerLoot();
+  registerAftermath();
   registerExplosives();
   registerArtillery();
   registerDarkSites();

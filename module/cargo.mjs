@@ -110,7 +110,7 @@ function partyOf(item) {
 }
 
 /** The room there is: true, or the GM is told and may go on, a player is refused. */
-function roomFor(vehicle, item, n, hold, box) {
+export function roomFor(vehicle, item, n, hold, box) {
   const holds = holdsOf(vehicle), target = holds.find(h => h.id === hold), crate = box ? vehicle.items.get(box) : null, all = cargoOf(vehicle);
   const coming = partyOf(item), here = (item.parent === vehicle) ? new Set(coming.map(i => i.id)) : new Set();
   const mass = massOf(coming.slice(1)) + (item.system.weight ?? 0) * n;

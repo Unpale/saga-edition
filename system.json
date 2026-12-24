@@ -15,7 +15,8 @@
     "styles/hud.css",
     "styles/caption.css",
     "styles/contacts.css",
-    "styles/briefing.css"
+    "styles/briefing.css",
+    "styles/loot.css"
   ],
   "languages": [
     {

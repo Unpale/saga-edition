@@ -52,6 +52,7 @@ import { weaponHandling } from "../range.mjs";
 import { senseLabels } from "../senses.mjs";
 import { immunityLabels } from "../immunity.mjs";
 import { buildProgression, progressionView, seedProgression, xpForLevel } from "../progression.mjs";
+import { unlicensed } from "../loot-rules.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -938,6 +939,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         ammo: (item.type === "weapon") ? ammoView(this.actor, item) : null,
         modes: (item.type === "weapon") ? modeView(item) : null,
         broken: !!item.system.broken,
+        unlicensed: unlicensed(item),
         // A stack has its count on the row, with a step either way.
         stack: (["equipment", "weapon"].includes(item.type) && item.system.stackable) ? { count: item.system.quantity ?? 0, none: !(item.system.quantity > 0), fixed: !!item.system.useOnly && !game.user.isGM } : null,
         // (Something only to be used is not altered by whoever carries it.)

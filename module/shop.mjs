@@ -18,6 +18,7 @@ import { speedFor } from "./droid.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { STARSHIPS } from "./organization-data.mjs";
 import { favorAt } from "./organizations.mjs";
+import { OBJECTS } from "./loot-rules.mjs";
 
 const ID = "saga-edition";
 
@@ -331,21 +332,24 @@ export async function goodsOf(lines) {
   const items = [], crafts = [], whole = [];
   for ( const l of lines ) {
     if ( l.product.service ) continue;
+    // Bought with its licence: the thing says so.
+    const permit = d => { if ( l.licensed && OBJECTS.includes(d.type) && (d.type !== "upgrade") && licenceOf([...(d.system.availability ?? [])]) ) d.system.licence = "held"; return d; };
     // One kept whole is handed over as it stands, upgrades and all.
     if ( l.product.data ) {
       for ( let i = 0; i < l.n; i++ ) {
         const ids = new Map(l.product.data.map(d => [d._id, foundry.utils.randomID()]));
-        whole.push(...l.product.data.map(d => { const o = foundry.utils.deepClone(d); o._id = ids.get(d._id); if ( o.system.fittedTo ) o.system.fittedTo = ids.get(o.system.fittedTo) ?? ""; return o; }));
+        whole.push(...l.product.data.map(d => { const o = foundry.utils.deepClone(d); o._id = ids.get(d._id); if ( o.system.fittedTo ) o.system.fittedTo = ids.get(o.system.fittedTo) ?? ""; return permit(o); }));
       }
       continue;
     }
     // The GM's own product, with nothing behind it but its name and description: a piece of gear.
-    if ( !l.product.uuid ) { items.push({ name: l.product.name, type: "equipment", img: l.product.img, system: { category: l.product.shelf, cost: l.product.price, availability: l.product.av ?? [], quantity: l.n, description: l.product.text ? `<p>${escape(l.product.text)}</p>` : "" } }); continue; }
+    if ( !l.product.uuid ) { items.push(permit({ name: l.product.name, type: "equipment", img: l.product.img, system: { category: l.product.shelf, cost: l.product.price, availability: l.product.av ?? [], quantity: l.n, description: l.product.text ? `<p>${escape(l.product.text)}</p>` : "" } })); continue; }
     const source = await fromUuid(l.product.uuid);
     if ( !source ) { ui.notifications.warn(T("gone", { name: l.product.name })); return null; }
     if ( source.documentName === "Actor" ) { for ( let i = 0; i < l.n; i++ ) { const data = source.toObject(); if ( l.product.used ) data.system.used = true; crafts.push(data); } continue; }
     let data = ["droidSystem", "vehicleSystem"].includes(source.type) ? loosePart(l.product, source, l.size) : source.toObject();
     delete data._id; delete data.folder; delete data.ownership;
+    permit(data);
     if ( data.type === "upgrade" ) data.system = { ...data.system, fittedTo: "" };
     if ( ("quantity" in (data.system ?? {})) && ((data.type === "equipment") || data.system.stackable) ) { data.system.quantity = Math.max(1, data.system.quantity ?? 1) * l.n; items.push(data); }
     else for ( let i = 0; i < l.n; i++ ) items.push(foundry.utils.deepClone(data));
@@ -365,7 +369,7 @@ export async function checkout(actor, v, cart) {
   if ( total > have ) { ui.notifications.warn(T("tooDear", { total: cr(total), have: cr(have) })); return false; }
   // A droid or a ship is a sheet of its own, which a player may need the GM's client for.
   if ( lines.some(l => l.product.actor) && !game.user.can("ACTOR_CREATE") && !game.users.activeGM ) { ui.notifications.warn(T("needsGM")); return false; }
-  const goods = await goodsOf(lines);
+  const goods = await goodsOf(lines.map(l => ({ ...l, licensed: v.law === "fee" })));
   if ( !goods ) return false;
   const { items, crafts, whole } = goods;
   const only = lines.filter(l => l.product.one).map(l => l.product.key);
