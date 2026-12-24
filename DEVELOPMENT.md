@@ -2282,3 +2282,44 @@ The handles are faint rings in `canvas.controls`, the only things that take the 
 for a sun far outside moves without a jump. While dragging, the look is rebuilt locally a few times a second with the place as
 it stands (`draw(over)`); on release there is one `setBackdrop`. A look with the same seed keeps its clock through a redraw.
 The sums are `handlesOf`, `movedValue`, `moveHandle`, `shownAt`, `hasHandles`, tested in `bkd.mjs`.
+## Hyperspace: the tunnel, the jump, and centring the map on a ship
+
+Three things for scenes in space, each in a file of its own. Tests: `tools/tests/jmp.mjs`.
+
+**The tunnel** (`module/backdrop-hyperspace.mjs`) is a look of the backdrops (`module/backdrop.mjs`), registered as kind `hyperspace`. It has
+no options. `tube` lays a cloth of streaks on rings that each grow by the same share and slides it along them, so whatever is on it quickens
+as it nears, as in a tunnel; `weave` is the cloud the cloth is made of (it meets itself at every edge, from the scene's seed); a second, thinner
+cloth runs faster over it, `streak` flies single lights past, and a pale glow stands far ahead. Everything is worked out from the time alone:
+the still picture is the moment nought. The colours are the two lists `DEEP` and `THREADS`; how fast it streams is the fourth number of each `layer(...)`.
+
+**The jump** (`module/jump.mjs`): GM Tools > Hyperspace Jump opens a small window with one choice, After the Jump (the looks that are
+registered, or "As It Is Now"), and the button Jump. What is most likely wanted is already chosen: from anywhere into the tunnel, out of the
+tunnel back to the look the scene had. `jump(scene, to)` tells every client by the system's socket (`op: "jump"`, with the scene and the
+moment it begins in the server's time); each client that looks at that scene plays `play` in `canvas.overlay`, which does not move with the
+map, so it runs over any backdrop and over an ordinary map. `moment(age)` is the whole timing (`TIMES`): the stars gather, are drawn out
+(`drawnOut`), the light swallows everything, and from `blind` to `hidden` nothing else is seen: that is when the GM's client changes the
+backdrop (`setBackdrop`). Whoever asks their system for less movement gets the map dimmed and shown again (`CALM`), no lines and no light.
+- Scene flag `backdropKept`: `{ <kind>: { seed, options } }`, how a look was set up when a jump replaced it; a jump back to that look brings
+  the same one. So a destination is set up in the scene's settings, the jump into the tunnel keeps it, and the jump out puts it back.
+- `looksOf(module)` finds the list of looks in the backdrops' module under any of a few likely names (a Map, an object, or a list, or a
+  function that gives one). If that module names its list otherwise, this is the one place to say so.
+
+**Centre the map on a ship** (`module/centre.mjs`): GM Tools > Centre the Map on a Ship takes the one ship that is selected, or the only
+ship on the scene, or asks with the search window. `shiftFor` gives the shift in whole squares that brings the ship's middle nearest the
+middle of the map; `shiftScene` turns the scene's plain data into the changes: tokens (stand-ins and missiles among them), walls, lights,
+sounds, notes, drawings, tiles, regions (every kind of shape; not a region fastened to a token, which Foundry moves with it), and in the
+scene's own flags the consoles with their wires and beams and the squares of artillery strikes. `centreOn` writes them: the scene's flags
+first, then one update for each kind of document in `ORDER`, tokens before regions (Foundry's last word on who stands in which region is
+then the right one).
+- Nothing has moved. The tokens are set down by a movement of Foundry's with the action `displace`, no walls and no cost, without
+  animation, and every update carries `sagaPushed` (section 17) and `sagaShift`. Whatever watches tokens and already ignores a push
+  ignores the shift; the two that count a push as well (the hold of `endsWhenTried` in `attacks.mjs`, the pulse of a standing power in
+  `force.mjs`) look for `sagaShift`. New code that reacts to tokens changing place must ignore one of the two.
+- In a started fight Foundry adds the displacement to the token's path of this turn at no cost; what was moved before stays counted.
+- A region with a behaviour of Foundry's own that fires when a token enters or leaves may fire during a shift: tokens and regions are
+  written one after the other. The system's own regions have no such behaviour.
+- Hexes are refused. A background picture of the scene is not shifted: this is for maps in open space.
+
+To try it: a scene with a few ships, a missile in flight, a hazard region, a light and a drawing, one ship near the edge, a started
+fight. Centre on that ship: everything keeps its place relative to it, nobody has moved (no move action taken, no attack of opportunity
+offered, no mine set off), the missile is still on its target. Then the jump, with a player's client open beside the GM's.

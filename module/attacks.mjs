@@ -203,8 +203,8 @@ export function registerAttacks() {
     }
   });
   // Whoever keeps another from attacking by standing still has moved.
-  Hooks.on("updateToken", (doc, changed) => {
-    if ( !game.users.activeGM?.isSelf || !(("x" in changed) || ("y" in changed)) || !doc.actor ) return;
+  Hooks.on("updateToken", (doc, changed, options) => {
+    if ( !game.users.activeGM?.isSelf || options?.sagaShift || !(("x" in changed) || ("y" in changed)) || !doc.actor ) return;
     for ( const t of doc.parent?.tokens ?? [] ) {
       const over = [...(t.actor?.effects ?? [])].filter(e => (e.flags?.[ID]?.endsWhenTried === "any") && (e.flags[ID].fromActor === doc.actor.uuid)).map(e => e.id);
       if ( over.length ) t.actor.deleteEmbeddedDocuments("ActiveEffect", over);

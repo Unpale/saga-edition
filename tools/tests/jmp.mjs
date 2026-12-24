@@ -1,0 +1,78 @@
+// The jump, the hyperspace tunnel and centring the map on a ship: their arithmetic.   node tools/tests/jmp.mjs
+import { readFileSync } from "node:fs";
+globalThis.foundry ??= { utils: {}, applications: { api: {} } }; globalThis.Hooks ??= { on() {}, once() {} };
+const src = file => readFileSync(new URL(`../../module/${file}`, import.meta.url), "utf8");
+// (The backdrops' own module is another's work and need not be here: these two are read without it.)
+const load = async (file, drop) => import(`data:text/javascript;base64,${Buffer.from(src(file).replace(drop, "").replace(/import \{ addTool \} from "\.\/toolbar\.mjs";/, "const addTool = () => {};")).toString("base64")}`);
+const { shiftFor, shiftShape, shiftScene, strays, ORDER } = await import("../../module/centre.mjs");
+const { TIMES, CALM, moment, drawnOut, scatter, looksOf } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
+const { seeded, tube, weave, shade, streak, DEEP, THREADS } = await load("backdrop-hyperspace.mjs", 'import { registerBackdrop } from "./backdrop.mjs";');
+let pass = 0, fails = 0;
+const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fails++; console.log(ok ? "pass" : "FAIL", name, ok ? "" : `got ${JSON.stringify(got)}`); };
+
+/* Centring */
+const rect = { x: 300, y: 200, width: 4000, height: 3000 }, g = 100;
+eq("a ship in the middle stays", shiftFor({ x: 2250, y: 1650, width: 1, height: 1 }, g, rect), { dx: 0, dy: 0 });
+eq("whole squares, the nearest", [shiftFor({ x: 300, y: 200, width: 1, height: 1 }, g, rect), shiftFor({ x: 4100, y: 3000, width: 2, height: 2 }, g, rect)], [{ dx: 2000, dy: 1500 }, { dx: -1900, dy: -1400 }]);
+eq("a big ship is centred by its middle", shiftFor({ x: 300, y: 200, width: 4, height: 2 }, g, rect), { dx: 1800, dy: 1400 });
+eq("a ship off its square still moves by whole squares", shiftFor({ x: 333, y: 277, width: 1, height: 1 }, g, rect), { dx: 1900, dy: 1400 });
+const all = [{ x: 300, y: 200, width: 1, height: 1 }, { x: 4100, y: 100, width: 3, height: 3 }, { x: 1234, y: 2876, width: 2, height: 2 }].map(s => shiftFor(s, g, rect));
+eq("always by whole squares", all.every((d, i) => (d.dx % g === 0) && (d.dy % g === 0)), true);
+eq("shapes: a rectangle, a circle, a polygon and where it turns", [shiftShape({ type: "rectangle", x: 10, y: 20, width: 5, height: 6 }, 100, -200, g), shiftShape({ type: "circle", x: 0, y: 0, radius: 9 }, 100, -200, g), shiftShape({ type: "polygon", points: [0, 0, 10, 0, 10, 10], origin: { x: 5, y: 5 } }, 100, -200, g), shiftShape({ type: "polygon", points: [1, 2], origin: null }, 100, -200, g)],
+  [{ type: "rectangle", x: 110, y: -180, width: 5, height: 6 }, { type: "circle", x: 100, y: -200, radius: 9 }, { type: "polygon", points: [100, -200, 110, -200, 110, -190], origin: { x: 105, y: -195 } }, { type: "polygon", points: [101, -198], origin: null }]);
+eq("shapes: squares by row and column, and what spreads from a place", [shiftShape({ type: "grid", offsets: [{ i: 2, j: 3 }], origin: null }, 100, -200, g), shiftShape({ type: "emanation", radius: 3, base: { type: "token", x: 0, y: 0, width: 1, height: 1 } }, 100, -200, g)],
+  [{ type: "grid", offsets: [{ i: 0, j: 4 }], origin: null }, { type: "emanation", radius: 3, base: { type: "token", x: 100, y: -200, width: 1, height: 1 } }]);
+const scene = { tokens: [{ _id: "t1", x: 0, y: 0, width: 1, height: 1 }, { _id: "t2", x: 500, y: 500, width: 2, height: 2, flags: { "saga-edition": { ridden: { turn: "a", path: [{ x: 400, y: 500 }, { x: 500, y: 500 }] } } } }],
+  walls: [{ _id: "w", c: [0, 0, 100, 0] }], lights: [{ _id: "l", x: 5, y: 6 }], sounds: [{ _id: "s", x: 1, y: 1 }], notes: [{ _id: "n", x: 2, y: 2 }], drawings: [{ _id: "d", x: 3, y: 3, shape: { points: [0, 0, 5, 5] } }], tiles: [{ _id: "i", x: 4, y: 4 }],
+  regions: [{ _id: "r1", shapes: [{ type: "rectangle", x: 0, y: 0, width: 100, height: 100 }], attachment: { token: null } }, { _id: "r2", shapes: [{ type: "circle", x: 0, y: 0, radius: 50 }], attachment: { token: "t1" } }],
+  flags: { "saga-edition": { consoles: { c1: { kind: "wire", x: 150, y: 250, to: { x: 350, y: 250 } }, c2: { kind: "door", x: 50, y: 50 } }, strikes: { s1: { at: { i: 3, j: 4 }, aim: { i: 5, j: 6 }, n: 2 } }, guns: "short" } } };
+const out = shiftScene(scene, 200, -100, g);
+eq("every kind of thing on the map, each once", Object.keys(out.updates).sort(), [...ORDER].sort());
+eq("tokens, and the way a mount went", out.updates.Token, [{ _id: "t1", x: 200, y: -100 }, { _id: "t2", x: 700, y: 400, "flags.saga-edition.ridden.path": [{ x: 600, y: 400 }, { x: 700, y: 400 }] }]);
+eq("walls, lights, sounds, notes, drawings, tiles", [out.updates.Wall, out.updates.AmbientLight, out.updates.AmbientSound, out.updates.Note, out.updates.Drawing, out.updates.Tile], [[{ _id: "w", c: [200, -100, 300, -100] }], [{ _id: "l", x: 205, y: -94 }], [{ _id: "s", x: 201, y: -99 }], [{ _id: "n", x: 202, y: -98 }], [{ _id: "d", x: 203, y: -97 }], [{ _id: "i", x: 204, y: -96 }]]);
+eq("regions, but not one that is fastened to a token", out.updates.Region, [{ _id: "r1", shapes: [{ type: "rectangle", x: 200, y: -100, width: 100, height: 100 }] }]);
+eq("what the scene keeps by place: consoles with their wires, strikes by their squares", out.flags, { "flags.saga-edition.consoles.c1.x": 350, "flags.saga-edition.consoles.c1.y": 150, "flags.saga-edition.consoles.c1.to": { x: 550, y: 150 }, "flags.saga-edition.consoles.c2.x": 250, "flags.saga-edition.consoles.c2.y": -50, "flags.saga-edition.strikes.s1.at": { i: 5, j: 3 }, "flags.saga-edition.strikes.s1.aim": { i: 7, j: 5 } });
+eq("no shift, nothing written; an empty scene, nothing written", [shiftScene(scene, 0, 0, g), shiftScene({}, 100, 100, g)], [{ updates: {}, flags: null }, { updates: {}, flags: null }]);
+eq("the scene given is left as it was", [scene.tokens[0].x, scene.walls[0].c, scene.regions[0].shapes[0].x, scene.flags["saga-edition"].consoles.c1.to.x], [0, [0, 0, 100, 0], 0, 350]);
+const back = shiftScene({ tokens: out.updates.Token.map(t => ({ ...t, width: 1, height: 1 })), walls: out.updates.Wall }, -200, 100, g);
+eq("shifted back, everything is where it was", [back.updates.Token.map(t => [t.x, t.y]), back.updates.Wall[0].c], [[[0, 0], [500, 500]], [0, 0, 100, 0]]);
+eq("tokens left wholly off the map are counted", [strays(scene.tokens, 0, 0, g, rect), strays(scene.tokens, 300, 200, g, rect), strays(scene.tokens, 5000, 0, g, rect)], [1, 0, 2]);
+
+/* The jump */
+const ages = Array.from({ length: 3600 }, (_, i) => i - 100), at = ages.map(a => moment(a));
+eq("nothing before it begins, nothing left when it is over", [moment(-50), moment(0).veil, moment(TIMES.end).over, moment(TIMES.end - 1).over], [{ veil: 0, stars: 0, stretch: 0, light: 0, settle: 0, over: false }, 0, true, false]);
+eq("every part stays between nought and one", at.every(m => [m.veil, m.stars, m.stretch, m.light, m.settle].every(n => (n >= 0) && (n <= 1))), true);
+eq("no part jumps from one moment to the next", at.every((m, i) => !i || ["veil", "stretch", "light"].every(k => Math.abs(m[k] - at[i - 1][k]) < 0.02)), true);
+eq("the stars only ever stretch further until the light has them", ages.every((a, i) => !i || (a >= TIMES.blind) || (at[i].stretch >= at[i - 1].stretch)), true);
+eq("the light hides everything while the scene is changed, and the lines are full then", [moment(TIMES.blind).light, moment(TIMES.hidden - 1).light, moment(TIMES.stretch).stretch, moment(TIMES.blind + 100).stars], [1, 1, 1, 0]);
+eq("arriving, the lines fall back after the light has gone", [moment(TIMES.clear).light, moment(TIMES.clear).settle > 0.1, moment(TIMES.settle).settle], [0, true, 0]);
+const calm = ages.map(a => moment(a, true));
+eq("asked for less movement: the map dims and comes back, no lines, no light", [calm.every(m => !m.stars && !m.stretch && !m.light && !m.settle && (m.veil >= 0) && (m.veil <= 0.9)), moment(CALM.down, true).veil, moment(CALM.end, true).over], [true, 0.9, true]);
+const star = { angle: 0, far: 0.5 }, still = drawnOut(star, 0, 1000), full = drawnOut(star, 1, 1000);
+eq("a star is a point where it stands, then a line away from the middle", [still, full.length > 500, full.x - (full.length / 2) >= 500, full.y], [{ x: 500, y: 0, length: 0 }, true, true, 0]);
+eq("the further out, the longer", drawnOut({ angle: 1, far: 0.9 }, 0.5, 1000).length > drawnOut({ angle: 1, far: 0.2 }, 0.5, 1000).length, true);
+const sky = scatter(400, seeded(3));
+eq("stars all over the screen, none outside it", [sky.length, sky.every(s => (s.far > 0) && (s.far <= 1) && (s.angle >= 0) && (s.angle < Math.PI * 2)), sky.filter(s => s.far < 0.5).length > 60], [400, true, true]);
+const want = [{ kind: "a", label: "L.a" }, { kind: "b", label: "L.b" }], defs = { a: { label: "L.a" }, b: { label: "L.b" } };
+eq("the list of looks, however it is kept", [looksOf({ registry: new Map(Object.entries(defs)) }), looksOf({ backdrops: () => defs }), looksOf({ listBackdrops: () => [{ kind: "a", label: "L.a" }, { key: "b", label: "L.b" }] }), looksOf({ BACKDROPS: defs }), looksOf({}), looksOf({ backdrops: () => ["a"] })], [want, want, want, want, [], [{ kind: "a", label: "a" }]]);
+
+/* The tunnel */
+const r1 = seeded(7), r2 = seeded(7), r3 = seeded("7"), r4 = seeded(8), run = r => Array.from({ length: 5 }, () => r());
+const first = run(r1);
+eq("the same seed, the same tunnel; another seed, another", [JSON.stringify(first) === JSON.stringify(run(r2)), JSON.stringify(first) === JSON.stringify(run(r3)), JSON.stringify(first) === JSON.stringify(run(r4)), first.every(n => (n >= 0) && (n < 1))], [true, true, false, true]);
+const t = tube({ rings: 4, spokes: 8, inner: 10, outer: 160, around: 2, along: 1.5, twist: 0.25 }), ring = i => Math.hypot(t.vertices[i * 9 * 2], t.vertices[(i * 9 * 2) + 1]);
+eq("rings that grow by the same share each", [0, 1, 2, 3, 4].map(i => Math.round(ring(i))), [10, 20, 40, 80, 160]);
+eq("the cloth goes round a whole number of times and meets itself", [t.vertices.length, t.uvs.length, t.indices.length, Math.max(...t.indices), t.uvs[16] - t.uvs[0], Math.abs(t.vertices[16] - t.vertices[0]) < 1e-3, t.uvs[(4 * 9 * 2) + 1], t.uvs[4 * 9 * 2]], [90, 90, 192, 44, 2, true, 1.5, 0.25]);
+const w = weave(seeded(1), 8, 4), pts = Array.from({ length: 200 }, (_, i) => [i * 0.0137, i * 0.0291]);
+eq("cloud between nought and one that meets itself at every edge", [pts.every(([x, y]) => (w(x, y) >= 0) && (w(x, y) <= 1)), pts.every(([x, y]) => (Math.abs(w(x, y) - w(x + 1, y)) < 1e-6) && (Math.abs(w(x, y) - w(x, y - 2)) < 1e-6)), pts.every(([x, y]) => Math.abs(w(x, y) - w(x + 0.0005, y)) < 0.01)], [true, true, true]);
+eq("colours run from the first stop to the last", [shade(DEEP, -1), shade(DEEP, 2), shade([[0, 0, 0, 0], [1, 10, 20, 30]], 0.5), shade(THREADS, 0.3)], [[3, 8, 26], [232, 243, 255], [5, 10, 15], [0, 0, 0]]);
+eq("never plain white but at its very brightest", DEEP.slice(0, -1).every(([, r, , b]) => b > r + 20), true);
+const s = { angle: 0, every: 2, from: 0, long: 0.2 }, path = Array.from({ length: 200 }, (_, i) => streak(s, i * 0.01, 30, 1000));
+eq("a streak flies outward, quickening and growing, and comes again", [path.every((p, i) => !i || ((p.r > path[i - 1].r) && (p.length > path[i - 1].length) && ((p.r - path[i - 1].r) >= (path[Math.max(1, i - 1)].r - path[Math.max(0, i - 2)].r)))), Math.round(path[0].r), Math.round(streak(s, 2, 30, 1000).r), path.every(p => (p.alpha >= 0) && (p.alpha <= 1)), path[0].alpha], [true, 30, 30, true, 0]);
+
+/* Wired in */
+const lang = JSON.parse(readFileSync(new URL("../../lang/en.json", import.meta.url), "utf8")).SAGA.Jump, used = [...src("jump.mjs").matchAll(/\bJ\("([\w.]+)"/g)].map(m => m[1]), usedC = [...src("centre.mjs").matchAll(/\bC\((?:off \? )?"([\w.]+)"(?: : "([\w.]+)")?/g)].flatMap(m => [m[1], m[2]].filter(Boolean));
+eq("every text asked for is in the language file", [[...used, "tunnel"].filter(k => typeof lang[k] !== "string"), usedC.filter(k => typeof lang.centre[k] !== "string"), used.length > 3, usedC.length > 6], [[], [], true, true]);
+eq("a shift is told apart from a move where a push is not", [/options\?\.sagaShift/.test(src("attacks.mjs")), /options\?\.sagaShift/.test(src("force.mjs")), /sagaPushed: true, sagaShift: true/.test(src("centre.mjs"))], [true, true, true]);
+console.log(`${pass} pass ${fails} fail`);
+process.exit(fails ? 1 : 0);

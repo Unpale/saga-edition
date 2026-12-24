@@ -11332,6 +11332,23 @@
         "sun1": "First sun",
         "sun2": "Second sun"
       }
+    },
+    "Jump": {
+      "title": "Hyperspace Jump",
+      "after": "After the Jump",
+      "same": "As It Is Now",
+      "go": "Jump",
+      "tunnel": "Hyperspace Tunnel",
+      "centre": {
+        "title": "Centre the Map on a Ship",
+        "search": "Search the ships on this map",
+        "hidden": "Hidden",
+        "noShips": "There is no ship on this map to centre it on.",
+        "squaresOnly": "The map can be centred on a ship only where it has squares.",
+        "already": "{name} is in the middle of the map already.",
+        "done": "Everything on the map was shifted: {name} is in the middle again.",
+        "doneStrays": "Everything on the map was shifted: {name} is in the middle again. {n} tokens now lie off the map."
+      }
     }
   }
 }
