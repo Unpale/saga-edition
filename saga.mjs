@@ -82,6 +82,7 @@ import { registerGamble } from "./module/gambling-window.mjs";
 import { registerSounds } from "./module/sounds.mjs";
 import { registerSoundMenu } from "./module/sound-window.mjs";
 import { registerToolbar } from "./module/toolbar.mjs";
+import { registerSession } from "./module/session.mjs";
 import { registerSenses } from "./module/senses.mjs";
 import { registerProjects } from "./module/projects.mjs";
 import { registerWorkstation, WorkstationData } from "./module/workstation.mjs";
@@ -245,6 +246,7 @@ Hooks.once("init", () => {
   registerGamble();
   registerSounds();
   registerSoundMenu();
+  registerSession();
   registerToolbar();
   registerSenses();
   registerFireModes();

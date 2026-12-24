@@ -89,6 +89,12 @@ the tones of the console's attitudes (alert, dim, text, cyan, amber), always wit
 
 **Holographic table** (`.saga-briefing`). A picture as blue light over a dark table: its dark parts let the table through, its outlines are brighter, fine scan lines, a rare
 flicker, one lens below. A marker on it is a sign in thin lines with its number in it and its word below; each kind has a shape of its own, and only danger has the alert colour.
+**Session Briefing** (`.saga-session`). What everybody is shown when a session begins. Left, a report: "Last Time" in the display face with the amber rule
+under it, the party's five sums as readout tiles, then a line for each hero with their picture and their own figures; the one who did most of
+something has a cyan figure and a diamond. Right, the news screen: a sunken face with scan lines from top to bottom, where each headline has who
+it is from in small cyan capitals, the first one large, and a bar at the foot. The only things pressed are two small chips with a drawn arrow beside
+the session's number and date, for earlier and later sessions; the one with nowhere to go is dashed. In a narrow
+window the news goes under the report.
 
 **Chip** (`.saga-chip`). Every choice is a chip: a tick, one of a few, an amount. A square box 26px high with two
 corner brackets (top left, bottom right), panel face, faint line border, 12px text, optional dim `small` for a

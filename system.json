@@ -16,7 +16,8 @@
     "styles/caption.css",
     "styles/contacts.css",
     "styles/briefing.css",
-    "styles/loot.css"
+    "styles/loot.css",
+    "styles/session.css"
   ],
   "languages": [
     {

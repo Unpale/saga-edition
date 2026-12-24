@@ -10930,6 +10930,48 @@
       "history": "Taken from {name}",
       "lost": "Taken by {name}",
       "told": "{who} took from {name}: {what}."
+    },
+    "Session": {
+      "title": "Session Briefing",
+      "setup": "Begin the Session",
+      "beginTool": "Begin the Session",
+      "last": "Last Time",
+      "when": "Session {n} · {date}",
+      "session": "Session {n}",
+      "crew": "The Crew",
+      "news": "News",
+      "total": {
+        "defeated": "Enemies Defeated",
+        "crits": "Critical Hits",
+        "force": "Force Points Spent",
+        "credits": "Credits Earned",
+        "xp": "Experience Awarded"
+      },
+      "col": {
+        "defeated": "Defeated",
+        "crits": "Critical Hits",
+        "force": "Force Points",
+        "credits": "Credits",
+        "xp": "Experience"
+      },
+      "most": {
+        "defeated": "Most enemies defeated",
+        "crits": "Most critical hits",
+        "force": "Most Force Points spent",
+        "credits": "Most credits earned",
+        "xp": "Most experience"
+      },
+      "first": "Nothing is on record yet. This session is being recorded: its deeds will stand here next time.",
+      "quiet": "A quiet session: no fights, no pay, no experience.",
+      "headlines": "Headlines",
+      "from": "From",
+      "headline": "Headline",
+      "preview": "Preview",
+      "again": "Show It Again",
+      "begin": "Begin Session {n}",
+      "againAsk": "Session {n} has only just begun and nothing has happened in it. Begin session {next}?",
+      "older": "Earlier session",
+      "newer": "Later session"
     }
   }
 }

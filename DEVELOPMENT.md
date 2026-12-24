@@ -2036,3 +2036,59 @@ An unlicensed stack does not merge with another.
 a player is refused, the GM is told and goes on. Not asked: free uses and triggers (`ready` does that), effects that follow from one paid for (`needsEffect`), are counted apart, or set the uses.
 
 Test in the game: kill an NPC with a weapon rated restricted, double-click it as a player, take part of a stack, the weapon, the credits; end the fight and use the card.
+## Session Briefing
+
+A screen everybody is shown when a session begins: on the left what the party did last time (enemies defeated, critical hits,
+Force Points spent, credits earned, experience awarded; the party's sums, then a line for each hero), on the right the news,
+two or three headlines of the GM's.
+
+**For the GM.** GM Tools, "Begin the Session": a small window with the three headlines (who it is from, the headline) and the
+button "Begin Session N". Pressing it closes the count of the session that ran until then, starts a new one and opens the
+screen on every client. "Show It Again" opens it for everybody once more, "Preview" only for the GM. Everybody has
+"Session Briefing" in their tools to look at it again. Somebody who joins within three hours of its being shown gets it on
+joining, once.
+
+**Files.** `module/session-tally.mjs` (pure: what a card or an update says, the running tally, closing it, the screen's HTML),
+`module/session.mjs` (the hooks, the settings, the two windows), `styles/session.css`, `SAGA.Session` in the language file,
+`tools/tests/ses.mjs`.
+
+**Earlier sessions.** Every session that closes stays on record with the headlines it began with. Two small keys beside the
+session's number and date page back and forth through them, newest first, for whoever has the screen open; each page is the
+briefing as it was: what the session before did, and that session's headlines. Showing the screen to everybody goes back to the
+newest. An older page shows the heroes' names and pictures as they were. The headlines kept with a session are those it was
+last shown to everybody with ("Begin" or "Show It Again").
+
+**Data.** Four world settings, written by the GM's client only, and one of each client:
+
+    sessionTally   { gains: { [hero id]: { force, credits, xp } }, foes: { [victim uuid]: { by, msg } }, crits: { [message id]: hero id }, seen: { [hero id]: { name, img } } }
+    sessionRecord  { n, began, shown, news (the headlines this session began with), last: { n, began, ended, party: { defeated, crits, force, credits, xp }, rows: [{ id, name, img, ...the same five }] } }
+    sessionNews    [{ from, text }]
+    sessionArchive [[n, began, ended, [the party's five], [[id, name, img, the hero's five], ...], [[from, text], ...]], ...]   oldest first; `pack`, `unpack`, `archived`, `pages`
+    sessionSeen    (client) the `shown` this client has opened the screen for
+
+Every client watches `sessionRecord.shown`: when it changes, the screen opens. That is the whole of "show it to everybody".
+
+**How it counts.** By listening, on the active GM's client; no roll code was changed. It is written to the setting three seconds
+after the last thing heard.
+
+| What | Heard from | Counts when |
+|---|---|---|
+| Critical hits | `createChatMessage`, `updateChatMessage`: `flags.saga-edition.roll.card.crit` on an attack card, `vehicleShot.crit` | the attack still hits (a reroll changes the same card, and the count with it); once for a card |
+| Enemies defeated | the "damage taken" note: `came.outcome` is down, stunned, disabled or dead; `dealt.opts.source` names who did it | the one who went down has a hostile token and is no hero; once for a creature; taken back when the note is marked `undone` |
+| Force Points spent | `updateActor` with the option `sagaSpent` (set by `spendForcePoint` and by a skill challenge's price: the two changes made outside this feature's own files) | the hero's points went down in that update. Points lost or reset are not spent; a point something else stood in for is not counted |
+| Credits earned | `updateActor`: a hero's credits went up | not when the ledger's `sagaPartyName` is another hero (a hand-over inside the party) |
+| Experience awarded | `updateActor`: a hero's `system.xp` changed | always; experience taken back comes off again |
+
+How things stood before an update travels with it: a `preUpdateActor` hook on whichever client makes the change puts the old
+numbers in `options.sagaTally`, the same way `sounds.mjs` does.
+
+**Who is a hero.** A character a player owns, and anybody the GM added to the party in the Encounters window. What a follower
+or an apprentice does counts for the one they answer to (`leaderOf`, `masterOf`). An enemy brought down by the party's own
+craft with no gunner named, or by damage nobody is named for, counts for the party and for no hero; one brought down by
+anybody else is not counted. An enemy the GM marks dead by hand, without damage, is not heard of.
+
+**To test.** `node tools/tests/ses.mjs`. In the game: as GM open GM Tools, "Begin the Session", type a headline, "Begin Session 1":
+the screen opens on every client with the headline and the line about nothing being on record. Then have a player's character
+roll a natural 20 against a hostile token, apply damage until it drops, spend a Force Point, give experience from the Encounters
+window and add credits on a sheet. Begin the next session: the five numbers stand there, for the party and for the character.
+Undo the killing damage before beginning and the enemy is not counted.

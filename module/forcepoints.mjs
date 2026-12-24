@@ -149,7 +149,7 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
     });
     if ( !sure ) return false;
   }
-  await actor.update({ "system.forcePoints.value": have - 1 });
+  await actor.update({ "system.forcePoints.value": have - 1 }, { sagaSpent: true });
   const mine = combatantOf(actor);
   if ( mine?.isOwner && !uncounted ) await mine.setFlag(ID, "fpRound", mine.parent.round);
   // (Once what it was spent on is settled.)
