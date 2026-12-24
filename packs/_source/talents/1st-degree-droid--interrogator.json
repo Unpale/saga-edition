@@ -23,7 +23,8 @@
         "skillUse": "persuasion-change-attitude",
         "when": [
           "adjacent"
-        ]
+        ],
+        "keepsSkill": true
       },
       {
         "target": "skill.persuasion",
@@ -33,7 +34,8 @@
         "skillUse": "persuasion-intimidate",
         "when": [
           "adjacent"
-        ]
+        ],
+        "keepsSkill": true
       }
     ],
     "effects": [],

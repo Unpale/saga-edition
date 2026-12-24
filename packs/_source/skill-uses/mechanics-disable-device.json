@@ -45,9 +45,37 @@
     "take20": true,
     "retry": "Usually allowed, but failing by 5 or more has consequences that prevent it.",
     "success": "",
-    "failure": "Failing by 5 or more: a trap is sprung; a sabotaged device still works normally although you believe it is disabled.",
+    "failure": "",
     "tiers": [],
     "description": "<p>Disarm a security device, defeat a lock or trap, or rig a device to fail when it is next used. The DC depends on how intricate the device is, and rises by 5 if you try to leave no trace of tampering.</p>",
-    "common": true
+    "common": true,
+    "effects": [
+      {
+        "label": "Something goes wrong",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "A trap is sprung; a sabotaged device still works normally although you believe it is disabled.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 5,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      }
+    ]
   }
 }

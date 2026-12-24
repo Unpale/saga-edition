@@ -12,7 +12,14 @@ const ID = "saga-edition";
 /** A moment of the combat as one number that grows: later moments are larger. */
 export const stampOf = combat => (combat.round * 1000) + (combat.turn ?? 0);
 
-const running = () => (game.combat?.started ? game.combat : null);
+/**
+ * The started fight a creature is in: the one on screen first, then any other. (Right after a change to a fight the one on screen is
+ * not to be had for a moment whenever it is not the world's active one, so it is looked for by the creature.)
+ */
+const running = actor => {
+  const on = [game.combat, ...(game.combats ?? [])].filter(c => c?.started);
+  return (actor ? on.find(c => !!entryFor(c, actor)) : null) ?? on[0] ?? null;
+};
 const entryOf = (combat, actor) => entryFor(combat, actor);
 
 /**
@@ -22,7 +29,7 @@ const entryOf = (combat, actor) => entryFor(combat, actor);
  * @param {Actor[]} targets
  */
 export async function logEvent(actor, type, targets) {
-  const combat = running(), entry = entryOf(combat, actor);
+  const combat = running(actor), entry = entryOf(combat, actor);
   if ( !entry?.isOwner || !targets.length ) return;
   const now = stampOf(combat);
   // Three rounds back is further than any rule looks.
@@ -35,7 +42,7 @@ export async function logEvent(actor, type, targets) {
 
 /** Whether a creature has damaged another at any time in the fight now under way. */
 export function damagedThisFight(actor, them) {
-  const combat = running(), entry = entryOf(combat, actor);
+  const combat = running(actor), entry = entryOf(combat, actor);
   return !!entry && (entry.getFlag(ID, "hurtAll") ?? []).includes(them?.uuid);
 }
 
@@ -53,7 +60,7 @@ export async function markTurn(combat) {
  * @returns {string[]}
  */
 export function recentCircumstances(actor, them) {
-  const combat = running(), mine = entryOf(combat, actor), theirs = entryOf(combat, them);
+  const combat = running(actor), mine = entryOf(combat, actor), theirs = entryOf(combat, them);
   if ( !mine || !theirs ) return [];
   const turns = mine.getFlag(ID, "turns") ?? {};
   const since = ((combat.combatant === mine) ? turns.last : turns.now) ?? -1;

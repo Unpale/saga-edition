@@ -2,6 +2,7 @@
   <div class="item-line">
     <img src="{{img}}" alt="">
     <a class="item-name" data-cargo-act="show">{{name}}{{#if count}} ×{{count}}{{/if}}</a>
+    {{#if unlicensed}}<span class="tag warn">{{localize "SAGA.Loot.unlicensed"}}</span>{{/if}}
     {{#if room}}<span class="tags">{{room}}</span>{{/if}}
     <span class="tags">{{mass}}</span>
     <span class="controls">

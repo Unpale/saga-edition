@@ -92,6 +92,12 @@ const say = (actor, text) => foundry.documents.ChatMessage.implementation.create
   content: `<p>${foundry.utils.escapeHTML(text)}</p>`
 });
 
+/** What a Force Point kept by an effect may be spent on (an effect's freePointFor): anything, or what a Force talent asks for. */
+export const FREE_FOR = {
+  "": () => true,
+  forceTalent: item => (item?.type === "talent") && !!item.system?.forceTalent
+};
+
 /** The actor's place in the running combat, if any. */
 function combatantOf(actor) {
   const combat = game.combat?.started ? game.combat : null;
@@ -133,7 +139,7 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
   // Spent on a roll that something keeps out of the count of one a round.
   if ( !uncounted && (actor.system.modifiers?.reminders ?? []).some(m => (m.target === "force.uncounted") && [...(m.onlyFor ?? [])].some(t => lowered.includes(String(t).toLowerCase()))) ) uncounted = true;
   // One that something stands in for: that is used up, and the point kept.
-  const free = actor.effects?.find(e => e.active && e.flags?.[ID]?.freePoint);
+  const free = actor.effects?.find(e => e.active && e.flags?.[ID]?.freePoint && (FREE_FOR[e.flags[ID].freePointFor ?? ""] ?? FREE_FOR[""])(item));
   if ( free ) { ui.notifications.info(game.i18n.format("SAGA.Force.freePoint", { name: free.name })); await free.delete(); return true; }
   // A dark side site pays for a dark side talent, and marks whoever lets it.
   if ( item && sitePays(actor, item) ) {

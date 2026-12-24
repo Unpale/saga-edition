@@ -231,12 +231,12 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // The one power its carrier may not use on whoever put this there; one it may not look for; a defense lent for one attack; a die kept.
       barsPower: (def.barsPower && vars.power) ? { power: vars.power, on: source.uuid } : null, cannotNotice: !!def.cannotNotice, lendsOwnDefense: !!def.lendsOwnDefense, keptDie: def.keepsDie ? (vars.keptDie ?? 0) : 0,
       // It stands in for the next Force Point its carrier spends (forcepoints.mjs uses it up).
-      freePoint: !!def.freePoint,
+      freePoint: !!def.freePoint, freePointFor: def.freePointFor ?? "",
       // Whether the GM made the roll it comes from: a player's roll never counts the target's attitude.
       byGM: !!globalThis.game?.user?.isGM,
       // Set off by what happened, it is renewed and never counted twice.
       renews: !!def.trigger || (def.stackTo > 0), stackTo: def.growsWhenHurt ? 0 : (def.stackTo ?? 0),
-      tempts: !!def.tempts, endsTogether: !!def.endsTogether && !source.system.rules?.has("hazeStays"), flanksFrom: !!def.flanksFrom, harmKind: def.damageKind ?? "", sizeStep: def.sizeStep ?? 0,
+      tempts: !!def.tempts, endsTogether: !!def.endsTogether && !source.system.rules?.has("hazeStays"), flanksFrom: !!def.flanksFrom, flanksWith: def.flanksWith ?? "", harmKind: def.damageKind ?? "", sizeStep: def.sizeStep ?? 0,
       eachRound: def.eachRound ? { modifiers: (def.modifiers ?? []).map(m => ({ ...plain(m), value: (m.value ?? 0) + (m.formula ? evalFormula(m.formula, numbers) : 0), formula: "" })) } : null,
       // What it takes off its carrier's attack rolls; that it grows with each hurt; whose levels its amounts are of.
       losesTypes: [...(def.losesTypes ?? [])], grows: def.growsWhenHurt ? { most: def.stackTo || 1, each: (def.modifiers ?? []).map(m => m.value ?? 0) } : null,
@@ -677,6 +677,11 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     ui.notifications.warn(game.i18n.format("SAGA.Effect.needsState", { name: item.name, state: game.i18n.localize(`SAGA.State.${def.needsState}`) }));
     if ( !game.user.isGM ) return false;
   }
+  // Its mark still stands on somebody: not put on another (a player is refused, the GM is told).
+  if ( !free && !trigger && def?.oneAtATime && (def.applies === "target") && markTaken(actor, item, def) ) {
+    ui.notifications.warn(game.i18n.format("SAGA.Effect.markStands", { name: item.name }));
+    if ( !game.user.isGM ) return false;
+  }
   // A device put down on the map.
   if ( def?.placeSide > 0 ) {
     if ( !canvas?.ready ) return false;
@@ -983,7 +988,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
       } }
     // (Its check failed, and that does not count as its use.)
     if ( failed && def.keepsUse ) return false;
-    if ( !countsApart(item, def) ) await spendItemUse(item);
+    if ( !countsApart(item, def) && !followsOwnUse(item, def) ) await spendItemUse(item);
     // (A d20 rolled now and kept: its number is part of its name.)
     if ( def.keepsDie ) { const n = await (await import("./minddeeds.mjs")).keepDie(actor, item); vars = { ...vars, keptDie: n }; def = { ...def, label: [def.label, n].filter(Boolean).join(": ") }; }
     await (await import("./example.mjs")).noteUse(actor, item);
@@ -1250,6 +1255,12 @@ export async function applyGains(actor, spec, total) {
 
 /** Whether an effect's own count of uses is all that counts for it: its item's limit is then for the options among its modifiers (a rage beside a skill used untrained). */
 export const countsApart = (item, def) => !!def?.uses && [...(item?.system?.modifiers ?? [])].some(m => m.per === "item");
+
+/**
+ * Whether an effect follows from the check its own item gives (set off by that use's success): the item's use went with the check,
+ * so the effect is neither kept back by the item being Used nor counted again.
+ */
+export const followsOwnUse = (item, def) => (def?.trigger === "useSuccess") && [...(def.triggerTags ?? [])].some(key => [...(item?.system?.grantsUses ?? [])].includes(key));
 
 /**
  * Whether an effect cannot be used because its item is Used up. Not where it follows from an effect paid for already, is counted

@@ -195,7 +195,9 @@ export function openLoot(actor) {
 const leftOn = uuid => { const a = actorAt(uuid); if ( !a || !mayLoot(a) ) return { text: T("away"), off: true }; const n = spoilsOf(a); return { text: n ? T((n === 1) ? "thing" : "things", { n }) : T("nothing"), off: !n }; };
 
 /** The bodies of a list, each a button that opens it. */
-export const bodyRows = bodies => `<ul class="saga-bodies">${bodies.map(b => { const l = leftOn(b.uuid); return `<li><button type="button" data-body="${esc(b.uuid)}"${l.off ? " disabled" : ""}><img src="${esc(b.img)}" alt=""><b>${esc(b.name)}</b><small>${esc(l.text)}</small></button></li>`; }).join("")}</ul>`;
+export const bodyRows = bodies => `<ul class="saga-bodies">${bodies.map(b => { const l = leftOn(b.uuid); return `<li${shutTo(b.uuid) ? " class=\"is-shut\"" : ""}><button type="button" data-body="${esc(b.uuid)}"${l.off ? " disabled" : ""}><img src="${esc(b.img)}" alt=""><b>${esc(b.name)}</b>${shutTo(b.uuid) ? `<i class="fa-solid fa-eye-slash" data-tooltip="${esc(T("shut"))}" aria-label="${esc(T("shut"))}"></i>` : ""}<small>${esc(l.text)}</small></button></li>`; }).join("")}</ul>`;
+/** For the GM: whether a body is closed to the players (kept from them, or its token hidden). */
+const shutTo = uuid => { const a = game.user.isGM ? actorAt(uuid) : null; return !!a && (!!a.getFlag(ID, "lootShut") || !!tokenOf(a)?.hidden); };
 export const bodyOf = actor => ({ uuid: actor.uuid, name: nameOf(actor), img: faceOf(actor) });
 export const onBody = event => { const b = event.target.closest("[data-body]"); if ( b && !b.disabled ) openLoot(actorAt(b.dataset.body)); return !!b; };
 

@@ -186,6 +186,11 @@
       <label><span>{{localize "SAGA.Edit.darkSide"}}</span>
         <input type="number" min="0" step="1" data-path="{{path}}.darkSide" data-dtype="Number" value="{{m.darkSide}}"></label>
     </div>
+    {{#if m.attacks}}
+    <div class="mod-line">
+      <label class="check"><input type="checkbox" data-path="{{path}}.differentTargets" data-dtype="Boolean" {{checked m.differentTargets}}><span>{{localize "SAGA.Edit.differentTargets"}}</span></label>
+    </div>
+    {{/if}}
     <div class="mod-line">
       <label class="check"><input type="checkbox" data-path="{{path}}.rider" data-dtype="Boolean" {{checked m.rider}}><span>{{localize "SAGA.Edit.rider"}}</span></label>
     </div>
@@ -216,7 +221,8 @@
   <div class="mod-line">
     <label class="grow"><span>{{localize "SAGA.Edit.useSkill"}}</span>
       <select data-path="{{path}}.useSkill">{{selectOptions @root.choices.skills selected=m.useSkill}}</select></label>
-    {{#if m.useSkill}}<label class="check"><input type="checkbox" data-path="{{path}}.onlyUntrained" data-dtype="Boolean" {{checked m.onlyUntrained}}><span>{{localize "SAGA.Edit.onlyUntrained"}}</span></label>{{/if}}
+    {{#if m.useSkill}}<label class="check"><input type="checkbox" data-path="{{path}}.onlyUntrained" data-dtype="Boolean" {{checked m.onlyUntrained}}><span>{{localize "SAGA.Edit.onlyUntrained"}}</span></label>
+    <label class="check"><input type="checkbox" data-path="{{path}}.keepsSkill" data-dtype="Boolean" {{checked m.keepsSkill}}><span>{{localize "SAGA.Edit.keepsSkill"}}</span></label>{{/if}}
   </div>
   {{/if}}
   {{#if skillTarget}}

@@ -2003,7 +2003,8 @@
       "noBlade": "{name} holds no blade that takes poison.",
       "poisoned": "{name} is poisoned ({poison}).",
       "noSuchWeapon": "{name} has no weapon of that kind.",
-      "needsState": "{name} works only: {state}."
+      "needsState": "{name} works only: {state}.",
+      "markStands": "{name} is still on a creature that stands: it cannot go on another yet."
     },
     "Grip": {
       "one": "1 hand",
@@ -2269,6 +2270,9 @@
       "makesRough": "Difficult ground round its user (squares across)",
       "swaps": "They change places",
       "freePoint": "Stands in for the next Force Point",
+      "freePointFor": "Spent on",
+      "freePointAny": "anything",
+      "freePointTalent": "a Force talent",
       "grantUse": "Skill use made at once",
       "checkSkill": "Only if a check comes off",
       "checkDc": "DC",
@@ -2290,6 +2294,7 @@
       },
       "regainsTimes": "How many",
       "onlyUntrained": "Only while untrained",
+      "keepsSkill": "Only the modifier: still a check of this skill",
       "nearSquares": "Only with someone within (squares)",
       "nearWho": "Who",
       "nearAlly": "allies",
@@ -2386,6 +2391,7 @@
       "atResult": "Given by a check of at least",
       "atResultTip": "On a Force power: the roll applies the highest one reached. 0: it has a button instead.",
       "attacks": "Extra attacks in a full attack",
+      "differentTargets": "Each of its attacks on a different creature",
       "darkSide": "Raises Dark Side Score by",
       "alongside": "Goes on with the item's other effect, no button of its own",
       "effectOn": "Offered",
@@ -2512,6 +2518,7 @@
       "sizeStep": "Sizes larger (or smaller)",
       "eachRound": "For the first attack of each round",
       "flanksFrom": "Flanks it from up to 6 squares away",
+      "flanksWith": "Flanks with whoever carries this effect of its own",
       "endsTogether": "Ends for everyone it was put on as it ends for one",
       "needsEffect": "Only while under the effect of",
       "triggerFailBy": "Failed by at most",
@@ -3255,6 +3262,7 @@
       "targetLarger": "target larger than you",
       "targetSmaller": "target smaller than you",
       "targetHuge": "target is Huge or larger",
+      "targetTwoHanded": "target holds a weapon in more than one hand",
       "targetDarkSide": "target has a Dark Side Score",
       "thrownWeapon": "a thrown weapon (grenades included)",
       "improvised": "with an improvised weapon",
@@ -3270,6 +3278,7 @@
       "missedTargetLately": "your last attack on the target missed",
       "intoMelee": "the target is next to an ally of yours (ranged)",
       "natural1": "On a natural 1",
+      "natural20": "On a natural 20",
       "damagedByMe": "a creature you damaged in this fight",
       "notProficient": "with a weapon it is not proficient with",
       "selfBuilt": "with a weapon its wielder built",
@@ -3306,6 +3315,7 @@
       "holdingLightsaber": "a lightsaber in hand",
       "holdingMelee": "a melee weapon in hand",
       "holdingRanged": "a ranged weapon in hand",
+      "holdingOnlyRanged": "only ranged weapons in hand",
       "holdingTwoWeapons": "two weapons in hand",
       "notFlatFooted": "not flat-footed",
       "besideWall": "beside a wall or barrier",
@@ -3903,6 +3913,7 @@
       "helplessTarget": "Target is helpless",
       "prone": "Prone",
       "intoMelee": "Shooting into a melee",
+      "disarmTwoHanded": "Weapon held in more than one hand",
       "selfBuilt": "Self-built lightsaber, attuned"
     },
     "Conditions": {
@@ -6607,6 +6618,7 @@
       "dc": "DC",
       "otherDc": "Or this DC",
       "toDc": "to the DC:",
+      "toDefense": "to the defense:",
       "opposed": "Set against: {what}",
       "trainedOnly": "{name} can only be tried by someone trained in the skill.",
       "notGiven": "{name} is only for those a talent or feat gives it to.",
@@ -6751,7 +6763,8 @@
       "scanKind": {
         "none": "Nothing more",
         "triage": "How badly hurt each living creature is",
-        "wounds": "Who is at half hit points or fewer"
+        "wounds": "Who is at half hit points or fewer",
+        "profile": "The level, classes, ability scores, Force and Destiny Points of the creature it is made on"
       },
       "halved": "Halve its penalties for a swift action",
       "untrainedAsk": "{name} is only for the trained.",
@@ -10721,6 +10734,8 @@
       "atHalf": "At half hit points or fewer: {names}",
       "nobody": "Nobody in sight is at half hit points or fewer.",
       "nobodyLiving": "No living creature in sight is near enough.",
+      "profile": "{name}: level {level} ({classes}). {scores}. Force Points {force}, Destiny Points {destiny}.",
+      "profileNoClass": "{name}: level {level}. {scores}. Force Points {force}, Destiny Points {destiny}.",
       "craftAtHalf": "Vehicles at half hit points or fewer: {names}",
       "noCraft": "No vehicle in sight is at half hit points or fewer."
     },
@@ -10787,6 +10802,7 @@
       "gaveUp": "{what}: {n} dice given up",
       "openTo": "{what}: flat-footed to {name}",
       "noCharge": "{name} was stopped this turn and cannot charge again.",
+      "differentTargets": "{source}: each attack is made on a different creature. Target {n} of them.",
       "noRun": "{name} cannot run now.",
       "oneMove": "{name} can take only one move action this turn, {n} squares."
     },
@@ -10910,6 +10926,7 @@
       "holds": "Into a Hold",
       "nobody": "No character of yours",
       "players": "Open to the players",
+      "shut": "Closed to the players",
       "weapons": "Weapons",
       "armor": "Armor",
       "gear": "Gear",

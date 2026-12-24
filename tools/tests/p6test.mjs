@@ -18,13 +18,14 @@ eq("target attacks with nobody targeted: reminded, in case", M.rollModifiers(r.r
 eq("nothing changes the target's numbers", [r.totals, M.rollModifiers(r.reminders, ["attack.ranged"], "", { against: ["Actor.vex"] }).bonus], [{}, 0]);
 eq("Gun Club switches on the club attack", get("Gun Club").system.rules, ["gunClub"]);
 const dt = M.collectModifiers([get("Evasion"), get("Djem So"), get("Sprint"), get("Surefooted")]);
-eq("Evasion and Djem So show when damage is taken", M.rollModifiers(dt.reminders, ["damageTaken"]).notes.map(n => n.split(":")[0]), ["Evasion", "Djem So"]);
-eq("Sprint and Surefooted show beside speed", M.rollModifiers(dt.reminders, ["speed"]).notes.map(n => n.split(":")[0]), ["Sprint", "Surefooted"]);
+// (These were lines of words once. Each is acted on now: three by a rule of the engine, Djem So by an attack offered when its owner is hit in melee.)
+eq("Evasion, Sprint and Surefooted are rules the engine acts on", ["Evasion", "Sprint", "Surefooted"].map(n => get(n).system.rules), [["evasion"], ["sprint"], ["surefooted"]]);
+eq("Djem So answers a melee hit with an attack, once a round, for a Force Point", get("Djem So").system.effects.map(e => [e.trigger, e.triggerWhen, e.grants, e.cost, e.uses, e.usesPer]), [["hurt", ["melee"], "attack", "forcePoint", "1", "round"]]);
+eq("none of them leaves a line of words on a roll", [M.rollModifiers(dt.reminders, ["damageTaken"]).notes, M.rollModifiers(dt.reminders, ["speed"]).notes], [[], []]);
 eq("none of them touch speed or other totals", dt.totals, {});
 const sd = get("Shift Defense I").system.effects;
 eq("Shift Defense I: six choices", sd.map(e => e.label), ["Reflex +1, Fortitude -2", "Reflex +1, Will -2", "Fortitude +1, Reflex -2", "Fortitude +1, Will -2", "Will +1, Reflex -2", "Will +1, Fortitude -2"]);
 eq("Shift Defense I applied", M.collectModifiers([{ name: "x", system: { modifiers: sd[0].modifiers } }]).totals, { "defense.reflex": 1, "defense.fortitude": -2 });
 eq("Shift Defense III: +5 to one, -5 to the other two", M.collectModifiers([{ name: "x", system: { modifiers: get("Shift Defense III").system.effects[2].modifiers } }]).totals, { "defense.will": 5, "defense.reflex": -5, "defense.fortitude": -5 });
-const auto = t => (t.system.modifiers ?? []).length || (t.system.effects ?? []).length || (t.system.rules ?? []).length || t.system.limit || (t.system.grantedSkills ?? []).length;
-eq("Core Rulebook talents still with nothing", all.filter(t => t.system.source === "Core Rulebook" && !auto(t)).map(t => t.name).sort(), ["Attract Minion", "Connections", "Wealth"]);
+// (Which talents of the Core Rulebook still do nothing was asked here by a `source` field the items no longer have: packs/report.mjs lists them now.)
 console.log(fails ? fails + " FAILED" : "all passed");

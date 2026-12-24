@@ -345,6 +345,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     if ( sabers.some(item => item.system.selfBuilt) ) states.add("holdingBuiltLightsaber");
     if ( weaponsInHand.some(item => !item.system.ranged) ) states.add("holdingMelee");
     if ( weaponsInHand.some(item => item.system.ranged) ) states.add("holdingRanged");
+    if ( weaponsInHand.length && weaponsInHand.every(item => item.system.ranged) ) states.add("holdingOnlyRanged");
     if ( weaponsInHand.length >= 2 ) states.add("holdingTwoWeapons");
     // Two weapons can be fought with when two are in hand, or one that has two ends: the attack dialog then offers it.
     this.canTwoWeapons = (weaponsInHand.length >= 2) || weaponsInHand.some(item => !!item.system.damage2);
@@ -552,7 +553,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.reach = (species?.system.reach ?? SAGA.defaultReach) + Math.max(0, grown) + (this.modifiers?.totals?.reach ?? 0);
     this.hands = {
       max: Math.max(0, (species?.system.hands ?? SAGA.defaultHands) + bonus("hands")),
-      used: inHand.reduce((sum, item) => sum + handsFor(item), 0)
+      used: inHand.reduce((sum, item) => sum + handsFor(item), 0),
+      // (A weapon held in more than one hand: harder to knock away.)
+      twoHanded: inHand.some(item => (item.type === "weapon") && (handsFor(item) > 1))
     };
 // Only heroic characters catch a second wind unaided; an NPC needs a feat or talent that grants one.
     // Optional rule: each of those is 1 + class bonus to Fortitude + Constitution modifier second winds (at least 1).
@@ -746,7 +749,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       if ( !to || !from ) continue;
       const off = !!this.plainSkills?.has(sub.skill);
       this.standIns.push({ ...sub, off });
-      if ( !off && (from.total > to.total) ) Object.assign(to, { total: from.total, via: sub.from });
+      if ( !off && (from.total > to.total) ) Object.assign(to, { total: from.total, via: sub.from, viaKeeps: !!sub.keeps });
     }
 
     // How many skills the character may pick as trained: the first class's number plus Intelligence

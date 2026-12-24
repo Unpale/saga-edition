@@ -15,8 +15,11 @@ export const STACKING = ["equipment", "weapon"];
  * @param {boolean} hurled  A melee weapon being thrown
  */
 export function usesOneUp(weapon, hurled = false) {
-  return !!weapon?.stackable && (hurled || (!!weapon.ranged && (weapon.range === "thrown")));
+  return !!weapon?.stackable && (hurled || thrownByHand(weapon));
 }
+
+/** A ranged weapon that is thrown by hand: by the range it has, or ticked as thrown while it keeps another weapon's range bands. */
+export const thrownByHand = weapon => !!weapon?.ranged && ((weapon.range === "thrown") || !!weapon.thrown);
 
 /**
  * One of a stack is thrown.
@@ -31,6 +34,16 @@ export async function throwOne(item) {
     if ( !item.system.area ) await dropOne(item);
   }
   return true;
+}
+
+/** One that was thrown comes back to hand: on its line again, and off the floor where throwing it put it. */
+export async function returnOne(item) {
+  const actor = item?.parent;
+  if ( !actor || !item.isOwner ) return;
+  await item.update({ "system.quantity": (item.system.quantity ?? 0) + 1 }, { sagaStack: true });
+  const there = actor.items.find(i => (i !== item) && (i.type === item.type) && (i.system.carry === "dropped") && (i.name.trim().toLowerCase() === item.name.trim().toLowerCase()));
+  if ( !there ) return;
+  if ( (there.system.quantity ?? 0) > 1 ) await there.update({ "system.quantity": there.system.quantity - 1 }); else await there.delete();
 }
 
 /** One of a stack is on the floor: a line of its own on the sheet, marked dropped, with any others already there. */

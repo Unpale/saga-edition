@@ -54,7 +54,8 @@
         "action": "swift",
         "uses": "1",
         "usesPer": "encounter",
-        "usesKey": "team"
+        "usesKey": "team",
+        "flanksWith": "Dedicated Protector"
       },
       {
         "label": "Take the ally's step down the track",

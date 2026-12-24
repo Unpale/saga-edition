@@ -70,6 +70,10 @@
         "state": [],
         "unless": [
           "vehicleWeapon"
+        ],
+        "insteadOf": [
+          "Rapid Shot",
+          "Burst Fire"
         ]
       }
     ],

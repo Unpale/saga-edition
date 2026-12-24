@@ -14,10 +14,19 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "attack.all",
+        "value": 5,
+        "when": [
+          "disarm",
+          "targetTwoHanded"
+        ]
+      }
+    ],
     "effects": [
       {
-        "label": "disarm, no -5 against a weapon held in more than one hand",
+        "label": "Disarm",
         "applies": "self",
         "duration": "manual",
         "trigger": "damage",

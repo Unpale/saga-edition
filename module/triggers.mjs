@@ -20,7 +20,7 @@ import { wentSomewhere, squaresOf as squaresTaken } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { travelOf } from "./attacks.mjs";
-import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, markTaken, EFFECT_DURATIONS } from "./effects.mjs";
+import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, followsOwnUse, markTaken, EFFECT_DURATIONS } from "./effects.mjs";
 import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
@@ -127,7 +127,8 @@ export const aimAt = actor => { const doc = tokenOf(actor); return { actor, docu
 function ready(actor, item, index) {
   const def = item.system.effects[index], s = item.system;
   // (What follows from an effect already in place, "To Me!", was paid for when that one was used.)
-  if ( (s.activatable && !s.active) || (s.limit && s.used && !def.needsEffect && !countsApart(item, def)) ) return false;
+  // (So was what follows from the check the item itself gives: its use went with the check.)
+  if ( (s.activatable && !s.active) || (s.limit && s.used && !def.needsEffect && !countsApart(item, def) && !followsOwnUse(item, def)) ) return false;
   if ( (def.fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < def.fromLevel) ) return false;
   if ( def.cost && !canPayForce(actor, item) ) return false;
   if ( (def.redirects === "mount") && !mountFor(actor, def) ) return false;
@@ -169,7 +170,7 @@ const weaponsFor = (actor, item, def) => { const want = String((def.grantGroup =
 const onFirstTurn = actor => { const c = game.combat, e = c?.started ? turnOf(actor) : null; return !!e && ((c.round <= 1) || ((c.round === 2) && c.getFlag(ID, "surprise") && (c.combatants.find(x => x.actor === actor)?.getFlag(ID, "aware") === false))); };
 
 /** Whether something is only used up: it would answer if any of its uses were left. */
-const spentOut = (actor, item, index) => { const s = item.system, count = usesOf(actor, item, index); return ((s.limit && s.used && !countsApart(item, s.effects[index])) || (count && (count.left <= 0))) && !(s.activatable && !s.active) && !((s.effects[index].fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < s.effects[index].fromLevel)); };
+const spentOut = (actor, item, index) => { const s = item.system, count = usesOf(actor, item, index); return ((s.limit && s.used && !countsApart(item, s.effects[index]) && !followsOwnUse(item, s.effects[index])) || (count && (count.left <= 0))) && !(s.activatable && !s.active) && !((s.effects[index].fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < s.effects[index].fromLevel)); };
 
 /** The effect of its user's that one is taken in place of: with the weapon it is for, where it is for one. */
 export const givenUp = (actor, item, def, weapon) => def.spendsEffect ? actor.effects.find(e => e.active && (e.origin === item.uuid) && e.name.startsWith(`${item.name}: ${def.spendsEffect}`) && (!e.flags?.[ID]?.onWeapon || (e.flags[ID].onWeapon === weapon))) ?? null : null;
@@ -693,7 +694,8 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
       openTo = at.actor.uuid;
     }
     tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
-    return rollUse(actor, [...use.skills][0], { ...use, action: "", openTo }, { prompt: promptCheck, on: other });
+    // (The button that gives the check counted its item's use.)
+    return rollUse(actor, [...use.skills][0], { ...use, action: "", openTo }, { prompt: promptCheck, on: other, paid: true });
   }
   // (Given by somebody, it is at no action, and may heal more by the giver's numbers.)
   if ( def.grants === "secondWind" ) { const { catchSecondWind } = await import("./damage.mjs"); return catchSecondWind(actor, [], { free: true, more: def.windMore ? Math.max(0, mostOf(item.parent, item, def.windMore)) : 0 }); }
@@ -879,6 +881,8 @@ export function cardOffers(message, { spent = false, old = false } = {}) {
     const ev = eventOf(message, actor, other, new Set(keys));
     // (A natural 1 on the attacker's roll.)
     if ( (natural === 1) && (actor === by) ) ev.when = [...(ev.when ?? []), "natural1"];
+    // (A natural 20, for whoever it is told to: what may not answer one says so with triggerUnless.)
+    if ( natural === 20 ) ev.when = [...(ev.when ?? []), "natural20"];
     ev.aboutHas = [...(near?.effects ?? [])].filter(e => e.active).map(e => e.name);
     if ( answer ) ev.nth = nth;
     // (Measured to the friend it is about, not to the other creature.)

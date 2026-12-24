@@ -277,7 +277,27 @@ export function flankedBy(attacker, target) {
   return scene.tokens.some(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden && !other.flags?.[ID]?.thing
     && (other.disposition === attacker.disposition) && !other.actor.system.helpless && !other.actor.system.rules?.has("threatensNothing")
     && (!other.level || !attacker.level || (other.level === attacker.level))
-    && flanks(a, stand(other), t));
+    && flanks(a, stand(other), t)) || partnersFlank(attacker, target, scene, grid);
+}
+
+/**
+ * Two who flank whatever stands next to both of them, wherever they stand: one carries an effect that says so (flanksWith: the name of
+ * the effect by which it marked the other), the two are next to each other, and the attacker is one of them.
+ */
+function partnersFlank(attacker, target, scene, grid) {
+  const touch = (p, q) => { const a = tokenRect(p, grid), b = tokenRect(q, grid); return sameFloor(p, q) && (Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h)) <= EPS); };
+  const named = (e, name) => e.active && ((e.flags?.[ID]?.of === name) || e.name.toLowerCase().includes(name.toLowerCase()));
+  const able = t => !!t.actor && !t.hidden && !t.actor.system.helpless;
+  for ( const one of scene.tokens ) {
+    if ( !able(one) || (one === target) || (one.disposition === target.disposition) ) continue;
+    for ( const e of one.actor.effects ?? [] ) {
+      const mark = e.active ? String(e.flags?.[ID]?.flanksWith ?? "").trim() : "";
+      if ( !mark ) continue;
+      const other = scene.tokens.find(t => (t !== one) && (t !== target) && able(t) && t.actor.effects?.some(x => named(x, mark) && (x.flags?.[ID]?.fromActor === one.actor.uuid)));
+      if ( other && [one, other].includes(attacker) && touch(one, other) && touch(one, target) && touch(other, target) ) return true;
+    }
+  }
+  return false;
 }
 
 /**

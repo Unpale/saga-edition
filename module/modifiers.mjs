@@ -150,7 +150,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
         beyond: modifier.beyond ?? 0, inLight: modifier.inLight ?? "",
         action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, forItem: modifier.forItem ?? "", afterCrit: !!modifier.afterCrit, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", extraTypeDice: modifier.extraTypeDice ?? 0, allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
-        heirloom: !!modifier.heirloom, costsForce: !!modifier.costsForce, onePoint: !!modifier.onePoint, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
+        differentTargets: !!modifier.differentTargets, heirloom: !!modifier.heirloom, costsForce: !!modifier.costsForce, onePoint: !!modifier.onePoint, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
       };
       let target = modifier.target;
       // A bonus of a type made higher (received or given): weighed where bonuses of that type are added up.
@@ -171,7 +171,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         if ( !group ) { pending.push(item.name); continue; } // nothing chosen yet: cannot apply
       }
       if ( modifier.useSkill ) {
-        substitutions.push({ skill: target.replace("skill.", ""), from: modifier.useSkill, source: item.name, use: modifier.skillUse ?? "", asks: !!modifier.confirm, when: [...(modifier.when ?? [])], unless: [...(modifier.unless ?? [])], untrained: !!modifier.onlyUntrained, per: modifier.per ?? "", max: modifier.max ?? 1, item: itemId, index });
+        substitutions.push({ skill: target.replace("skill.", ""), from: modifier.useSkill, source: item.name, use: modifier.skillUse ?? "", asks: !!modifier.confirm, when: [...(modifier.when ?? [])], unless: [...(modifier.unless ?? [])], untrained: !!modifier.onlyUntrained, keeps: !!modifier.keepsSkill, per: modifier.per ?? "", max: modifier.max ?? 1, item: itemId, index });
         continue;
       }
       // Damage reduction from different sources never adds up: treating it as one bonus type keeps the best.
@@ -454,7 +454,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   for ( const [type, value] of typed ) bonus += value + ((value > 0) ? (more[type] ?? 0) : 0);
   // Two weapons: the penalty, less the best mastery, never better than nothing. Then every multiple-attack
   // penalty together, less whatever reduces them, again never better than nothing.
-  const dual = Math.min(0, twoWeaponPenalty + dualOffset);
+  // (Only an attack roll is asked the price of two weapons: a side question about the same attack, such as what it ignores, is not.)
+  const dual = Math.min(0, (targets.some(t => String(t).startsWith("attack.")) ? twoWeaponPenalty : 0) + dualOffset);
   const several = Math.min(0, dual + multiPenalty + multiOffset);
   // Shooting into a melee: the penalty, less whatever offsets it. Never a bonus.
   bonus += Math.min(0, meleePenalty + meleeOffset);
@@ -586,7 +587,7 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
     if ( !r.kind && !r.condition ) continue;
     const label = r.condition ? labelled(r) : r.source;
     // Enough to find the modifier again and count its uses.
-    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, sprays: (r.when ?? []).includes("autofire"), skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.heirloom ? r.condition : r.source, costsForce: !!r.costsForce, onePoint: !!r.onePoint, raisesDark: (r.kind === "forceDie") ? 0 : (r.darkSide ?? 0) };
+    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, sprays: (r.when ?? []).includes("autofire"), skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, differentTargets: !!r.differentTargets, short: r.heirloom ? r.condition : r.source, costsForce: !!r.costsForce, onePoint: !!r.onePoint, raisesDark: (r.kind === "forceDie") ? 0 : (r.darkSide ?? 0) };
     switch ( r.kind ) {
       // "add": no new die, an amount added to the result after seeing it (Hyperdriven).
       case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: (r.keep === "add") ? (r.value ?? 0) : (r.rerollBonus ?? 0) + (r.value ?? 0), forceBack: !!r.forceBack, withSkill: r.rerollSkill ?? "", costsForce: !!r.costsForce, needsForce: waitsForce }); break;

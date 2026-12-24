@@ -29,7 +29,13 @@ export function namedFeat(name, registry) {
   const whole = registry.get((name ?? "").trim().toLowerCase());
   if ( whole ) return { rules: whole, choice };
   const plain = registry.get(base.toLowerCase());
-  return plain ? { rules: plain, choice } : null;
+  if ( plain ) return { rules: plain, choice };
+  // A family that has no bare feat of its name (Armor Proficiency comes as Light, Medium and Heavy only), held for something else
+  // in brackets (one suit by name): the family's rules, with that as its choice. Only where all of the family have the same rules.
+  if ( !choice ) return null;
+  const stem = `${base.toLowerCase()} (`, kin = [...registry].filter(([key]) => key.startsWith(stem)).map(([, rules]) => rules);
+  const same = kin.length && kin.every(rules => (rules.size === kin[0].size) && [...rules].every(rule => kin[0].has(rule)));
+  return same ? { rules: kin[0], choice } : null;
 }
 
 /** The skill a choice in brackets names: "Knowledge (Technology)" is knowledgeTechnology. Empty: it names none. */

@@ -22,7 +22,7 @@ import { SAGA } from "./config.mjs";
 import { rollModifiers, rollOptions } from "./modifiers.mjs";
 import { takeAction } from "./turn.mjs";
 import { promptCheck, rerollCheck, forceOnCard } from "./rolls.mjs";
-import { isSpent, spendItemUse } from "./effects.mjs";
+import { isSpent, spendItemUse, fightOf } from "./effects.mjs";
 import { craftTotals, craftRoll, craftRules, craftWhen, craftToken, around, wingmates, sizeRank, under, fittedNumbers, holdsFire, tacticOn, tacticOptions, startTactic, stopTactic, tacticsAtTurn, clearSquares, putOn, craftEffect, plainText } from "./fleet.mjs";
 import { tractorPull } from "./gunnery.mjs";
 import { fireWeapon, rollShotDamage, tractorGrapple, secondPass, openBroadside, focusedFire, endInFocus, answerHit, ruleItem, ruleReady, crewWeapons, targeted } from "./gunnery.mjs";
@@ -712,7 +712,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
     if ( !ruleReady(crew.actor, "vehicularSurge") ) return ui.notifications.warn(V("refuse.surgeUsed"));
     if ( s.hp.value >= (s.hp.max / 2) ) return ui.notifications.warn(V("refuse.surgeHealthy"));
   }
-  if ( act === "rechargeShields" ) { const was = vehicle.flags?.[ID]?.noRecharge, c = game.combat?.started ? game.combat : null; if ( was && c && (was.combat === c.id) && ((c.round - was.round) <= 1) ) return ui.notifications.warn(V("refuse.surged")); }
+  if ( act === "rechargeShields" ) { const was = vehicle.flags?.[ID]?.noRecharge, c = fightOf(vehicle) ?? (game.combat?.started ? game.combat : null); if ( was && c && (was.combat === c.id) && ((c.round - was.round) <= 1) ) return ui.notifications.warn(V("refuse.surged")); }
   const broken = (act === "repairHit") ? toRepair(vehicle) : [];
   let mend = broken[0] ?? null;
   if ( broken.length > 1 ) mend = await foundry.applications.api.DialogV2.wait({ window: { title: label, icon: "fa-solid fa-screwdriver-wrench" }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",

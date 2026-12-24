@@ -21,7 +21,8 @@
         "target": "cover.more",
         "value": 2,
         "nearWho": "ally",
-        "nearSquares": 1
+        "nearSquares": 1,
+        "nearOnly": "minion"
       }
     ],
     "effects": [],

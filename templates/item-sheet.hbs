@@ -368,6 +368,7 @@
           <label><span>{{localize "SAGA.Edit.addsToRoll"}}</span><input type="text" data-path="{{path}}.addsToRoll" value="{{e.addsToRoll}}"></label>
           <label class="check"><input type="checkbox" data-path="{{path}}.negates" data-dtype="Boolean" {{checked e.negates}}><span>{{localize "SAGA.Edit.negates"}}</span></label>
           <label class="check"><input type="checkbox" data-path="{{path}}.freePoint" data-dtype="Boolean" {{checked e.freePoint}}><span>{{localize "SAGA.Edit.freePoint"}}</span></label>
+          {{#if e.freePoint}}<label><span>{{localize "SAGA.Edit.freePointFor"}}</span><select data-path="{{path}}.freePointFor">{{selectOptions @root.choices.freePointFor selected=e.freePointFor}}</select></label>{{/if}}
           <label><span>{{localize "SAGA.Edit.areaFrom"}}</span><input type="number" min="0" step="1" data-path="{{path}}.areaFrom" data-dtype="Number" value="{{e.areaFrom}}"></label>
           <label><span>{{localize "SAGA.Edit.lendsPower"}}</span><select data-path="{{path}}.lendsPower">{{selectOptions @root.choices.lendsPower selected=e.lendsPower}}</select></label>
           <label class="grow"><span>{{localize "SAGA.Edit.powerFor"}}</span><input type="text" data-path="{{path}}.powerFor" data-dtype="List" value="{{powerForText}}" placeholder="Vital Transfer, telekinetic, *"></label>

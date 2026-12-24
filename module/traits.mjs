@@ -32,7 +32,7 @@ export function traitsOn(s, of) {
   if ( of("opportunity") ) out.opportunity = true;
   if ( of("light") ) out.light = true;
   if ( of("canAutofire") && s.ranged && !s.autofire ) out.autofire = true;
-  if ( of("clubEnd") && !s.damage2 ) out.damage2 = SAGA.club.damage;
+  if ( of("clubEnd") && !s.damage2 ) { out.damage2 = SAGA.club.damage; out.damage2Type = "bludgeoning"; }
   if ( of("throwRange") ) { const n = Math.max(1, of("throwRange")); out.ranges = `${n}/${n}/${n}/${n}`; }
   // (So many sizes smaller in these hands.)
   if ( of("smaller") && s.size ) { const order = Object.keys(SAGA.sizes); out.size = order[Math.max(0, order.indexOf(s.size) - of("smaller"))] ?? s.size; }
@@ -52,7 +52,7 @@ export function applyTraits(actor, modifiers) {
     if ( had ) for ( const [key, value] of Object.entries(had) ) s[key] = value;
     if ( !any ) { if ( had ) plain.delete(s); continue; }
     const names = [item.name, s.activeForm?.label ?? "", s.group ?? "", `id:${item.id}`, ...(s.tags ?? [])].map(t => String(t).trim().toLowerCase()).filter(Boolean);
-    const when = [s.ranged ? "ranged" : "melee", ...(s.lightsaber ? ["lightsaber"] : []), ...(s.natural ? ["unarmed", "natural"] : []), ...((s.range === "thrown") ? ["thrownWeapon"] : []), ...(s.exotic ? ["exotic"] : []), ...(s.area ? ["area"] : []), ...(s.improvised ? ["improvised"] : [])];
+    const when = [s.ranged ? "ranged" : "melee", ...(s.lightsaber ? ["lightsaber"] : []), ...(s.natural ? ["unarmed", "natural"] : []), ...(((s.range === "thrown") || (s.ranged && s.thrown)) ? ["thrownWeapon"] : []), ...(s.exotic ? ["exotic"] : []), ...(s.area ? ["area"] : []), ...(s.improvised ? ["improvised"] : [])];
     const of = trait => (modifiers.totals[`weapon.${trait}`] ?? 0) + rollModifiers(modifiers.reminders, [`weapon.${trait}`], s.group ?? "", { when, weaponNames: names }).bonus;
     const now = traitsOn(s, of);
     if ( !Object.keys(now).length ) { if ( had ) plain.delete(s); continue; }

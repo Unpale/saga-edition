@@ -1230,13 +1230,15 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static async #rollAbility(event, target) {
     const key = target.dataset.ability;
     const system = this.actor.system;
-    const { rollStandIn } = await import("../skilluse.mjs"), stood = event.shiftKey ? undefined : await rollStandIn(this.actor, `ability.${key}`);
+    const { rollStandIn, whereFacts } = await import("../skilluse.mjs"), stood = event.shiftKey ? undefined : await rollStandIn(this.actor, `ability.${key}`);
     if ( stood !== undefined ) return stood;
     const message = await promptCheck(this.actor, {
       mod: system.halfLevel + system.abilities[key].mod + system.conditionPenalty
         + (system.modifiers.totals[`ability.${key}`] ?? 0),
       flavor: game.i18n.format("SAGA.Roll.AbilityCheck", { ability: game.i18n.localize(SAGA.abilities[key]) }),
       targets: [`ability.${key}`],
+      // Where it is made (aboard a starship), for what is tied to that.
+      use: { when: whereFacts(this.actor) },
       fast: event.shiftKey
     });
     // Strength, with a wall or the like targeted: an attempt to break it.

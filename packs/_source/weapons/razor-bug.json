@@ -51,7 +51,7 @@
     "damageTypeMode": "",
     "oneHandPenalty": false,
     "damage2": "",
-    "thrown": false,
+    "thrown": true,
     "reach": 0,
     "carry": "carried",
     "hands": 1,
@@ -60,8 +60,9 @@
     "exotic": false,
     "forms": [],
     "form": "",
-    "stackable": false,
-    "quantity": 1
+    "stackable": true,
+    "quantity": 1,
+    "plural": "Razor Bugs"
   },
   "effects": [],
   "folder": null,

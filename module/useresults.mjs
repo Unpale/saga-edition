@@ -48,7 +48,12 @@ export async function applyByResult(actor, item, { total, success = null, by = 0
   const said = [];
   const levels = levelsFor(item.system.effects, formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: [] }).levels ?? {});
   if ( levels ) vars = { ...vars, levels };
-  const give = async e => { if ( (await useEffect(actor, item, e.index, { free: true, given, vars, tokens: shield ? [shield] : tokens, asTarget: !!shield })) !== false ) said.push(e.def.label || item.name); };
+  const give = async e => {
+    if ( (await useEffect(actor, item, e.index, { free: true, given, vars, tokens: shield ? [shield] : tokens, asTarget: !!shield })) === false ) return;
+    said.push(e.def.label || item.name);
+    // (A use of something given back: an effect put in place for free does none of what it gives besides, so it is done here.)
+    if ( e.def.regainsUse ) await (await import("./triggers.mjs")).giveBesides(actor, item, { label: e.def.label, regainsUse: e.def.regainsUse }, { vars });
+  };
   // By the total: what the highest result reached gives.
   const reached = all.filter(e => (e.def.atResult > 0) && (total >= e.def.atResult));
   const top = Math.max(0, ...reached.map(e => e.def.atResult));
@@ -160,7 +165,13 @@ export async function settleUse(actor, message, total, first = true) {
       actors: tokens.map(t => t.actor), opposes: { message: message.id, actor: actor.uuid, total, tokens: tokens.map(t => ({ scene: t.document.parent.id, token: t.id, actor: who.get(t) })) } });
   }
   // What a look round tells: a line for each creature.
-  if ( item.system.scan && (success === true) ) { const S = await import("./skilldeeds.mjs"); said.push(...S.scanLines(actor, item.system), ...(ctx.craftSeen ??= await S.scanVehicles(actor, item))); }
+  if ( item.system.scan && (success === true) ) {
+    const S = await import("./skilldeeds.mjs"), lines = S.scanLines(actor, item.system, tokens);
+    // (What is for its maker and the GM alone is whispered to them, once.)
+    if ( !S.PRIVATE_SCANS.has(item.system.scan) ) said.push(...lines, ...(ctx.craftSeen ??= await S.scanVehicles(actor, item)));
+    else if ( first && lines.length ) await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), whisper: game.users.filter(u => u.isGM || actor.testUserPermission(u, "OWNER")).map(u => u.id),
+      content: `<p><strong>${foundry.utils.escapeHTML(item.name)}</strong></p>${lines.map(line => `<p>${foundry.utils.escapeHTML(line)}</p>`).join("")}` });
+  }
   // (The defense it was judged against: the one chosen in the window where the use names none of its own.)
   // (A check's verdict carries that defense by its name on the card; an attack's by its key.)
   const judged = (v?.kind === "versus") ? (v.versus || ["reflex", "fortitude", "will"].find(key => game.i18n.localize(`SAGA.Defense.${key}`) === v.label) || "") : "";

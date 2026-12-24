@@ -548,7 +548,7 @@
   body.saga-theme #hotbar .slot:hover { border-color: var(--saga-amber); box-shadow: none; }
   body.saga-theme #hotbar .slot .key { border-radius: 0; font-family: var(--saga-display); font-size: 10px; font-weight: 400; }
   body.saga-theme #hotbar .slot .slot-icon { border-radius: 1px; }
-  body.saga-theme #hotbar .hotbar-page-number { font-family: var(--saga-display); font-size: 11px; color: var(--saga-text); text-shadow: 0 1px 2px #000; }
+  body.saga-theme #hotbar .hotbar-page-number { font-family: var(--saga-display); font-size: 15px; line-height: 1; color: var(--color-light-1); text-shadow: 0 1px 2px #000; }
 
   /* Who is at the table */
   body.saga-theme #players :is(#players-active, #players-inactive) { border-radius: 2px; }

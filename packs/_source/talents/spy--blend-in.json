@@ -33,7 +33,8 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "deception-deceive-deceptive-appearance"
+        "skillUse": "deception-deceive-deceptive-appearance",
+        "keepsSkill": true
       }
     ],
     "effects": [],

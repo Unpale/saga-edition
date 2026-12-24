@@ -110,11 +110,15 @@ export async function mayAttack(actor, { melee = false, opportunity = false } = 
 }
 
 /** This turn of the fight under way, as a word to know its attacks by. */
-export const turnKey = () => game.combat?.started ? `${game.combat.id}.${game.combat.round}.${game.combat.turn}` : "";
+export const turnKey = actor => {
+  const on = [game.combat, ...(game.combats ?? [])].filter(c => c?.started);
+  const c = (actor ? on.find(x => x.combatants.some(e => e.actor === actor)) : null) ?? (game.combat?.started ? game.combat : null);
+  return c ? `${c.id}.${c.round}.${c.turn}` : "";
+};
 
 /** What an attacker's earlier attacks in this same turn make of one on this creature. */
 export function sequenceOn(actor, them) {
-  const key = turnKey();
+  const key = turnKey(actor);
   if ( !key || !them ) return [];
   const before = game.messages.contents.slice(-60).map(m => m.flags?.[ID]?.roll).filter(r => r && (r.turn === key) && (r.actor === actor.uuid) && (r.verdict?.kind === "attack"))
     .map(r => ({ target: r.verdict.target, ranged: (r.when ?? []).includes("ranged"), hit: (r.natural !== 1) && ((r.natural === 20) || ((r.total ?? 0) >= (r.verdict.defense ?? Infinity))) }));

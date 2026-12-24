@@ -19,21 +19,32 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "ignore.threshold",
-        "value": 5,
-        "confirm": true,
-        "group": "Unarmed",
-        "per": "round",
-        "max": 1,
-        "used": 0,
-        "condition": "once per round: its damage threshold counts 5 lower"
-      },
-      {
         "target": "unarmed.step",
         "formula": "min(1, @owned.terSKSiBasics)"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Threshold 5 lower",
+        "applies": "self",
+        "duration": "round",
+        "trigger": "landed",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "asks": true,
+        "endsOn": "damage",
+        "text": "This hit treats the target's damage threshold as 5 lower.",
+        "modifiers": [
+          {
+            "target": "ignore.threshold",
+            "value": 5
+          }
+        ],
+        "uses": "1",
+        "usesPer": "round"
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

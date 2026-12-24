@@ -21,7 +21,8 @@
         "max": 1,
         "useSkill": "useComputer",
         "skillUse": "deception-deceive-deceptive-appearance",
-        "confirm": true
+        "confirm": true,
+        "keepsSkill": true
       }
     ],
     "effects": [],

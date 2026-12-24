@@ -41,7 +41,10 @@
         "negates": true,
         "uses": "1",
         "usesPer": "day",
-        "usesKey": "negate"
+        "usesKey": "negate",
+        "triggerUnless": [
+          "natural20"
+        ]
       },
       {
         "label": "Negate the attack on your vehicle (not a natural 20)",
@@ -53,7 +56,10 @@
         "negates": true,
         "uses": "1",
         "usesPer": "day",
-        "usesKey": "negate"
+        "usesKey": "negate",
+        "triggerUnless": [
+          "natural20"
+        ]
       }
     ],
     "grantedSkills": [],

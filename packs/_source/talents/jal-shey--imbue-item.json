@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "applies": "target",
+        "applies": "self",
         "duration": "manual",
         "label": "Store a Force Point in a worn item",
         "action": "fullRound",

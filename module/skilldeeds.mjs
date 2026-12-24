@@ -113,8 +113,19 @@ export async function pickSkill(keys, title) {
   return got?.id ?? "";
 }
 
-/** What a look round a fight tells its maker: a line for each creature in sight, near enough. */
-export function scanLines(actor, system) {
+/** What a success tells that is for its maker and the GM alone: sent to them, not put on the card. */
+export const PRIVATE_SCANS = new Set(["profile"]);
+
+/** What is learned of one creature: its level, classes, ability scores, Force Points and Destiny Points. */
+export function profileLine(them, name = them.name) {
+  const s = them.system ?? {}, classes = (them.itemTypes?.class ?? []).map(c => `${c.name} ${c.system.levels ?? 0}`).join(", ");
+  const scores = Object.keys(SAGA.abilities).map(key => `${game.i18n.localize(`SAGA.AbilityAbbr.${key}`)} ${((key === "con") && s.noConstitution) ? "\u2013" : (s.abilities?.[key]?.value ?? "\u2013")}`).join(", ");
+  return game.i18n.format(classes ? "SAGA.Scan.profile" : "SAGA.Scan.profileNoClass", { name, level: s.level ?? 0, classes, scores, force: s.forcePoints?.value ?? 0, destiny: s.destinyPoints?.value ?? 0 });
+}
+
+/** What a look round a fight tells its maker: a line for each creature in sight, near enough. (Of one creature: of each it was made on.) */
+export function scanLines(actor, system, tokens = []) {
+  if ( system.scan === "profile" ) return tokens.filter(t => t.actor && (t.actor !== actor)).map(t => profileLine(t.actor, t.name));
   const me = tokenOf(actor), S = (key, data) => game.i18n.format(`SAGA.Scan.${key}`, data);
   if ( !me?.object ) return [];
   const g = me.parent.grid.size, seen = t => !CONFIG.Canvas.polygonBackends.sight.testCollision(me.object.center, t.object.center, { type: "sight", mode: "any" });

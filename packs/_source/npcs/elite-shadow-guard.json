@@ -1532,7 +1532,8 @@
             "freePoint": true,
             "text": "For a Force talent.",
             "uses": "1",
-            "usesPer": "encounter"
+            "usesPer": "encounter",
+            "freePointFor": "forceTalent"
           }
         ],
         "grantedSkills": [],

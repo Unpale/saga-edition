@@ -111,6 +111,9 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   condition: new f.StringField({ required: true, blank: true }),
   group: new f.StringField({ required: true, blank: true }),
   useSkill: new f.StringField({ required: true, blank: true }),
+  // With useSkill: only the modifier is the other skill's, the check stays one of this skill ("use your X modifier instead of your Y
+  // modifier when making Y checks"), so what lets this skill be taken as 10 or 20, or rolled twice, still does.
+  keepsSkill: new f.BooleanField(),
   // (Standing in, it counts as trained; and only where one's own training is lacking, when it says so.)
   onlyUntrained: new f.BooleanField(),
   // Only for one use of the skill, by that use's key ("persuasion-haggle").
@@ -156,7 +159,7 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   nearBase: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
   nearSame: new f.BooleanField(),
   // ... only those with a lightsaber in hand, or with a Dark Side Score at least one's own.
-  nearOnly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "lightsaber", "darker", "giver", "squad"] }),
+  nearOnly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "lightsaber", "darker", "giver", "squad", "minion"] }),
   // Circumstances of the attack it is tied to: all must hold. See SAGA.modifierWhen.
   when: new f.SetField(new f.StringField({ choices: SAGA.modifierWhen })),
   // Counted once for each ally next to the target ("allyNearTarget") or next to the attacker ("allyAdjacent").
@@ -239,6 +242,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   confirm: new f.BooleanField(),
   // An option of a full attack that adds this many attacks with the weapon (Double Attack: 1).
   attacks: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  // Its attacks are each made on a different creature: with fewer creatures targeted than attacks a player is refused, the GM told.
+  differentTargets: new f.BooleanField(),
   // Here because its item is an heirloom (heirloom.mjs): said of every roll, not only those with this weapon, and all such lines of an item share their uses.
   heirloom: new f.BooleanField(),
   // Using it raises the Dark Side Score by this much.
@@ -645,6 +650,8 @@ export const automation = () => ({
     swaps: new f.BooleanField(),
     // While it lasts, the next Force Point its carrier would spend is not taken.
     freePoint: new f.BooleanField(),
+    // Which Force Point that is: any (""), or only one a Force talent asks for (see FREE_FOR in forcepoints.mjs).
+    freePointFor: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "forceTalent"] }),
     // As a way of using a power: the area starts from a square up to so many away; the power goes besides to an ally, or
     // one of an ally's comes to its user, for one use.
     areaFrom: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
@@ -833,6 +840,9 @@ export const automation = () => ({
     endsTogether: new f.BooleanField(),
     // Its user counts as next to whoever carries it, for flanking, from as far as 6 squares.
     flanksFrom: new f.BooleanField(),
+    // While it lasts, its carrier and the creature that carries this effect of its giving (by name) flank whatever stands next to both,
+    // as long as the two stand next to each other.
+    flanksWith: new f.StringField({ required: true, blank: true }),
     // One check of a skill ("stealth", or "stealth|the use's key") for so many allies: its result stands for theirs.
     leads: new f.StringField({ required: true, blank: true }),
     leadsMost: new f.StringField({ required: true, blank: true }),
@@ -1871,7 +1881,7 @@ export class SkillUseData extends BaseItemData {
       // Only once the first round of a fight is over.
       notFirstRound: new f.BooleanField({ label: "SAGA.SkillUse.notFirstRound" }),
       // What a success tells of those in sight: how badly hurt each living creature is, or who is at half its hit points or fewer.
-      scan: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.scan", choices: { "": "SAGA.SkillUse.scanKind.none", triage: "SAGA.SkillUse.scanKind.triage", wounds: "SAGA.SkillUse.scanKind.wounds" } }),
+      scan: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.scan", choices: { "": "SAGA.SkillUse.scanKind.none", triage: "SAGA.SkillUse.scanKind.triage", wounds: "SAGA.SkillUse.scanKind.wounds", profile: "SAGA.SkillUse.scanKind.profile" } }),
       // With a vehicle in sight, a second check of this skill tells the same of vehicles.
       scanVehiclesSkill: new f.StringField({ required: true, blank: true, initial: "", choices: { "": "SAGA.Edit.noSkill", ...skills }, label: "SAGA.SkillUse.scanVehiclesSkill" }),
       scanVehiclesDc: new f.NumberField({ required: true, nullable: false, integer: true, initial: 15, min: 0, label: "SAGA.SkillUse.scanVehiclesDc" }),

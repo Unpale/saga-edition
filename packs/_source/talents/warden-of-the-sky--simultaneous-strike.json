@@ -18,13 +18,14 @@
       {
         "target": "attack.melee",
         "value": 0,
-        "condition": "two unarmed attacks, against different targets",
+        "condition": "two unarmed attacks",
         "attacks": 1,
         "action": "standard",
         "when": [
           "unarmed"
         ],
-        "confirm": true
+        "confirm": true,
+        "differentTargets": true
       }
     ],
     "effects": [],

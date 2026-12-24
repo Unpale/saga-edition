@@ -429,13 +429,15 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   melee, ranged, unarmed, lightsaber, exotic, light, oneHanded, twoHanded (held in two hands),
  *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
  */
-SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "damagedByMe", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
+SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "natural20", "damagedByMe", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
   "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
   "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "noAllyCloser", "shortOrCloser",
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
   "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
   // The target is a thing (a door, a wall, a console); the attacker is at half its hit points or fewer, below half, flanked.
   "sameArea", "autofireEased", "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
+  // The target holds a weapon in more than one hand.
+  "targetTwoHanded",
   // The attacker stands outside every zone its own side has placed (see zone.mjs).
   "outsideZone",
   "thrownWeapon", "improvised",
@@ -665,6 +667,7 @@ SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "mo
  *   Prone yourself           -5 on melee attacks.
  *   Shooting into a melee    -5 on a ranged attack at a target next to an ally. What removes it
  *                            (Precise Shot) is a bonus of the "into melee" type, which only ever offsets it.
+ *   Disarming                -5 when the target holds its weapon in more than one hand. What lifts it is a +5 tied to the same two circumstances.
  */
 SAGA.coreRules = [
   { name: "SAGA.Core.flanking", modifiers: [{ target: "attack.melee", value: 2, type: "flanking", when: ["flanking"] }] },
@@ -672,6 +675,7 @@ SAGA.coreRules = [
   { name: "SAGA.Core.helplessTarget", modifiers: [{ target: "attack.melee", value: 5, type: "position", when: ["targetHelpless"] }] },
   { name: "SAGA.Core.prone", modifiers: [{ target: "attack.melee", value: -5, state: ["prone"] }] },
   { name: "SAGA.Core.intoMelee", modifiers: [{ target: "attack.ranged", value: -5, type: "into melee", when: ["intoMelee"] }] },
+  { name: "SAGA.Core.disarmTwoHanded", modifiers: [{ target: "attack.all", value: -5, when: ["disarm", "targetTwoHanded"] }] },
   // A lightsaber its wielder built and is attuned to: +1 on its attacks, unless its crystal gives something of its own instead.
   { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.all", value: 1, when: ["attuned", "lightsaber"] }] }
 ];
@@ -687,6 +691,7 @@ SAGA.fightDefensively = { attacks: { reflex: 2, trained: 5, attack: -5 }, noAtta
  *   armorAny, armorLightOrNone                        some suit; light armor or none
  *   shieldUp                                          an energy shield switched on
  *   holdingLightsaber, holdingMelee, holdingRanged    a weapon of that kind in hand
+ *   holdingOnlyRanged                                 every weapon in hand is a ranged one
  *   holdingTwoWeapons                                 two weapons in hand
  *   handFree                                          at least one hand holding nothing
  */
@@ -701,7 +706,7 @@ SAGA.gravity = {
 };
 
 SAGA.wielderStates = ["fightingDefensively", "armorNone", "armorLight", "armorMedium", "armorHeavy", "armorAny", "armorLightOrNone", "shieldUp",
-  "holdingLightsaber", "holdingTwoLightsabers", "holdingLightLightsaber", "holdingLongAndShort", "holdingOneSaber", "holdingBuiltLightsaber", "holdingMelee", "holdingRanged", "holdingTwoWeapons", "handFree",
+  "holdingLightsaber", "holdingTwoLightsabers", "holdingLightLightsaber", "holdingLongAndShort", "holdingOneSaber", "holdingBuiltLightsaber", "holdingMelee", "holdingRanged", "holdingOnlyRanged", "holdingTwoWeapons", "handFree",
   // From the character's statuses and condition: raging, grabbed or grappled, prone, has concealment, down the condition track.
   "raging", "grappling", "prone", "concealed", "conditionDown", "flatFooted", "notFlatFooted",
   // Next to a wall or a barrier on the map.
@@ -878,7 +883,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // and those it takes when it ends; bonus hit points of its total; rounds since the creature died.
   // ... half its DC; no taking 20; its penalties halved for a swift action; results about cover, so much easier.
   "use.dcHalf", "use.dcHalfFor", "use.several", "use.noTake20", "use.halfAdjust", "use.coverTier",
-  "use.minutes", "use.halfTime", "use.halfCost", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.temp", "use.deadWithin",
+  "use.minutes", "use.halfTime", "use.halfCost", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.stepsPersistent", "use.temp", "use.deadWithin",
   // What something costs of the turn (the modifier's action, so many times).
   "action.secondWind", "action.withdraw", "action.coupDeGrace", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch",
   // The reach of a sense, in squares: the widest counts.
