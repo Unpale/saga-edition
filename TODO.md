@@ -420,10 +420,21 @@ a fight, sounds for each scenery, saved presets, a random scenery.
 - **Mission briefing table.** A holographic display of a picture the GM chooses (a base, a planet, a ship), with markers
   the GM drops on it while the plan is talked through.
 - **Galaxy map with a route.** The GM clicks the destination; the astrogation check is rolled, and the route is drawn
-  with the time the journey takes (travel is never instant). Where the ship really comes out, and whatever happens on
+  with the time the journey takes (travel is never instant). Every world the party has arrived at stays marked, with the
+  date of the visit. Where the ship really comes out, and whatever happens on
   the way, is the GM's to say: the map offers no events of its own.
 - **Start-of-session screen.** Shown when a session begins: what the party did last time (enemies defeated, critical
-  hits, Force Points spent, credits earned, experience awarded), gathered by itself during that session.
+  hits, Force Points spent, credits earned, experience awarded), gathered by itself during that session. Beside it,
+  news: two or three headlines the GM types before the session, shown as a news feed. The look of this screen matters
+  most: design it with care before building.
+- **Location caption.** One text field in a scene's settings (the place, the time of day): when the scene comes up, the
+  line fades in at the bottom for a few seconds.
+- **Contacts page.** A page the party shares: the people they have met, each with a portrait, where they were met and
+  how they feel about the party (the attitude already tracked). The GM adds somebody with one click from their token.
+- **End of a fight.** First find out what already happens when a fight ends (uses per encounter reset, and the rest);
+  then fill what is missing, and open the looting of the defeated from there.
+- **The whole of Foundry in the system's look.** Style the rest of the program (sidebar, chat, windows, dialogs, hotbar,
+  scene controls, settings) to the system's sci-fi look, by STYLE.md; with a switch to turn it off.
 - **Looting the dead.** On any dead enemy's token: take what it was carrying, by what is on its sheet. A weapon taken
   this way brings no licence with it: whoever takes one of a kind they hold no licence for carries it unlicensed.
 - **Planet arrival card.** When the party arrives at a world, the players see a card with its facts: gravity, atmosphere,
