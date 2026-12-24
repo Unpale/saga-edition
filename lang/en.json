@@ -10857,6 +10857,171 @@
       "dice": "+{n} dice",
       "die": "+1 die",
       "rounds": "{n} rounds"
+    },
+    "Galaxy": {
+      "title": "Star Chart",
+      "menu": "Open Cartography",
+      "menuHint": "Choose the picture of your galaxy and mark its worlds.",
+      "position": "Present Position",
+      "course": "Course",
+      "survey": "Survey",
+      "nowhere": "Position unknown",
+      "inHyperspace": "In Hyperspace",
+      "bound": "Bound for {name}",
+      "deepSpace": "Deep space",
+      "here": "the party is here",
+      "destination": "destination",
+      "day": "Day {n}",
+      "arrivedDay": "Arrived Day {n}",
+      "charted": "{n} worlds charted",
+      "chartedOne": "1 world charted",
+      "unvisited": "The party has never been here.",
+      "empty": "Nothing is charted yet.",
+      "emptyGM": "Nothing is charted yet. Choose a picture of your galaxy, then mark its worlds.",
+      "airIs": "Its air: {hazard}",
+      "journey": "Journey",
+      "hyperdrive": "Hyperdrive",
+      "class": "Class {n}",
+      "ship": "Ship",
+      "chooseShip": "Choose the Party's Ship",
+      "setCourse": "Set Course for {name}",
+      "clear": "Clear the Course",
+      "abandon": "Abandon the Course",
+      "comesOut": "Comes out at {name}",
+      "comesOutTitle": "Where the Ship Comes Out",
+      "confirm": "Confirm Arrival at {name}",
+      "dayOne": "{n} day",
+      "days": "{n} days",
+      "hourOne": "{n} hour",
+      "hours": "{n} hours",
+      "state": {
+        "plotted": "The course is set. The jump waits for the astrogator.",
+        "jump": "{name} is in hyperspace.",
+        "late": "{name} is in hyperspace on a bad course: the journey takes twice as long.",
+        "lost": "{name} was disabled by a bad course and has dropped out of hyperspace somewhere on the way."
+      },
+      "warn": {
+        "noShip": "The party has no ship on the star chart yet.",
+        "noShips": "No vehicle among the actors has a hyperdrive.",
+        "notAboard": "Nobody you play has a station aboard {name}."
+      },
+      "fact": {
+        "gravity": "Gravity",
+        "atmosphere": "Atmosphere",
+        "climate": "Climate"
+      },
+      "gravity": {
+        "normal": "Normal",
+        "low": "Low",
+        "high": "High",
+        "zero": "Zero"
+      },
+      "atmosphere": {
+        "breathable": "Breathable",
+        "mask": "Breath mask",
+        "suit": "Environment suit",
+        "hazardSuit": "Hazard suit",
+        "none": "None"
+      },
+      "climate": {
+        "arid": "Arid",
+        "temperate": "Temperate",
+        "tropical": "Tropical",
+        "subarctic": "Subarctic",
+        "superheated": "Superheated"
+      },
+      "region": {
+        "none": "Not set",
+        "deepCore": "Deep Core",
+        "core": "Core Worlds",
+        "colonies": "Colonies",
+        "innerRim": "Inner Rim",
+        "expansion": "Expansion Region",
+        "midRim": "Mid Rim",
+        "outerRim": "Outer Rim",
+        "unknown": "Unknown Regions",
+        "wildSpace": "Wild Space"
+      },
+      "age": {
+        "day": "Under a day old",
+        "week": "Under a week",
+        "month": "Under a month",
+        "year": "Under a year",
+        "old": "Older",
+        "none": "No data"
+      },
+      "plot": {
+        "title": "Astrogation: {name}",
+        "button": "Plot the Jump",
+        "who": "Astrogator",
+        "data": "Astrogation Data",
+        "conditions": "At the Console",
+        "pace": "Pace",
+        "own": "Your own data for this route: {age}",
+        "port": "Spaceport data for the {region}: {age}",
+        "navicomputer": "Navicomputer or stored coordinates",
+        "holonet": "HoloNet access",
+        "rushed": "In one round",
+        "tangle": "Through the hyperspace tangle",
+        "cut": "Days cut",
+        "less": "One day fewer",
+        "more": "One day more",
+        "slow": "Twice the time",
+        "dc": "DC",
+        "mod": "On the check",
+        "time": "Journey",
+        "takes": "Plotting",
+        "formula": "{die} × {drive} days",
+        "plus": "+{die} days",
+        "doubled": "doubled",
+        "lessOne": "{n} day cut",
+        "lessDays": "{n} days cut",
+        "round": "1 round",
+        "minute": "1 minute"
+      },
+      "card": {
+        "inHyperspace": "{name} in hyperspace",
+        "rolled": "{die} ({n}) × class {drive}",
+        "tangle": "{die} ({n}) more through the tangle",
+        "slow": "doubled, plotted with care",
+        "cut": "{n} cut by plotting aggressively",
+        "late": "doubled by the bad course"
+      },
+      "arrival": {
+        "title": "Arrival",
+        "close": "Close"
+      },
+      "scene": {
+        "world": "On which world",
+        "pick": "Choose a world",
+        "none": "On no world",
+        "asWorld": "As on {name} ({gravity})",
+        "sealed": "Sealed off from the air outside",
+        "air": "The air of this world is a hazard ({hazard}): it strikes whoever starts a turn here, unless the scene is sealed off."
+      },
+      "field": {
+        "name": "Name",
+        "region": "Region",
+        "picture": "Picture",
+        "choosePicture": "Choose a picture",
+        "noPicture": "No picture",
+        "hazard": "Hazard of its air",
+        "chooseHazard": "None",
+        "noHazard": "No hazard",
+        "hazardSearch": "Search the hazards (atmosphere, vacuum ...)"
+      },
+      "edit": {
+        "title": "Cartography",
+        "chart": "Choose the Chart",
+        "add": "Mark a World",
+        "where": "Click where the world lies.",
+        "world": "Edit the Record",
+        "here": "The Party Is Here",
+        "newWorld": "New World",
+        "mark": "Mark it",
+        "save": "Save the record",
+        "remove": "Strike it off the chart"
+      }
     }
   }
 }

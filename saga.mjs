@@ -100,6 +100,7 @@ import { registerUnleashed } from "./module/unleashed.mjs";
 import { registerFollowers } from "./module/followers.mjs";
 import { registerApprentices } from "./module/apprentice.mjs";
 import { registerHolocrons } from "./module/holocron.mjs";
+import { registerGalaxy } from "./module/galaxy.mjs";
 import { applyDamageTo } from "./module/damage.mjs";
 import { VehicleData, VehicleSystemData } from "./module/data/vehicle.mjs";
 import { SagaVehicleSheet } from "./module/sheets/vehicle-sheet.mjs";
@@ -206,6 +207,7 @@ Hooks.once("init", () => {
   registerFollowers();
   registerApprentices();
   registerHolocrons();
+  registerGalaxy();
   registerRunning();
   registerDowntime();
   registerTime();

@@ -1988,3 +1988,43 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - Damage that is of a type only in part: a modifier's `extraDamage` with `extraType`, or `extraTypeDice` (so many of the weapon's own dice). The card's damage has `typed: [{ type, amount }]`, which `applyDamageTo` halves and reduces by itself (`shareOf`).
 - What an area of a craft does (`SAGA.auraDoes`): `shelters`, `breaksObjects`, `halfMines`, `churns`, `drifts`, `temptsFire`, `whileShielded`.
 - The data was filled in by `node tools/worn-sight-links.cjs --write` (only what is empty).
+
+## Star chart and planet arrival
+
+**What it is.** A window for everyone (GM Tools and Party Tools, "Star Chart"; in the game settings "Open Cartography" opens it for marking): the GM's
+own picture of the galaxy as a projection, the worlds the GM marked on it, where the party is, its course and the trail of its journeys. The system
+ships no picture and no world. Files: `module/galaxy.mjs` (the rules as pure functions, the setting, the jump, the arrival, the scene's world),
+`module/galaxy-window.mjs` (the window, a world's record, the arrival card), `styles/galaxy.css`, `SAGA.Galaxy` in the language file, `tools/tests/galaxy.mjs`.
+
+**The rules it follows.** A jump takes 1d6 days times the hyperdrive's class (`SAGA.vehicleRules.astrogation.days`): the rules have no table of
+times between regions. The DC goes by the age of the astrogation data (`GALAXY.ages`: under a day 10, a week 15, a month 20, a year 25, older or
+none 30; with none the plotting takes an hour), the check by the navicomputer, the HoloNet and haste (the vehicle rules' own numbers). Each 5 added
+to the DC takes a day off, below one day half of what is left, never under an hour; twice the time gives +5 instead (`plotting`, `travelDays`). A
+failed check is made again; failed twice, the ship takes a persistent step and 5% of its hit points for each point, and arrives in twice the time
+or, disabled, drops out on the way. A region matters in two places only: the age of the data a spaceport usually has for it (`GALAXY.regions`,
+shown beside the choice together with the age of the party's own data, which is the time since it last finished that journey) and the way into or
+out of the uncharted region (15 on the DC, an hour longer, 1d10 days more). All numbers are in `GALAXY` at the top of `galaxy.mjs` (also `SAGA.galaxy`).
+
+**How a journey runs.** The GM picks a world and sets the course (`courseTo`); whoever the user plays aboard the party's ship, or the GM, presses
+"Plot the Jump" (`plotJump`): the choices, then `crewCheck` of vehicle.mjs with the skill use `use-computer-astrogate`, exactly as the ship sheet's
+own Astrogate. The jump's card carries `flags.jumped` (the ship) with the days as its first roll, so the clock's offer to the GM (a countdown, or
+"move the clock on") and the ship's upkeep hang on it by themselves; nothing here moves the clock. The GM's client reads the card
+(`createChatMessage`) and puts the course under way; a jump made from the ship's sheet while a course is set does the same. The GM confirms the
+arrival (`confirmArrival`), at the destination or at another world: the party is there, the visit is dated with the world clock, the journey
+between the two worlds is remembered, and a chat card flagged `galaxy.kind: "arrival"` makes every client show the world's card (`showArrival`).
+
+**Data.** World setting `galaxy`: `{ map: { img, w, h }, worlds: [{ id, name, x, y (0 to 1 on the picture), region, img, gravity, atmosphere,
+climate, hazard: { uuid, name } | null }], at, ship (a vehicle's uuid), course: { from, to, state: "plotted" | "jump", days, late, lost, started } | null,
+visits: [{ world, time }], journeys: [{ from, to, time }] }`. Only the GM writes it; what a player does reaches it through the chat cards.
+Scene flags: `world` (a world's id), `gravityOwn` (a gravity of its own was chosen there), `sealed` (the world's air does not reach it).
+
+**A scene's world.** In the scene's configuration, in the Gravity box: "On which world" (picked from the search window). The gravity choice gains
+"As on <world>", taken by itself when a world is picked; it is written into the scene's ordinary `gravity` flag (`preUpdateScene`), so everything
+that reads a scene's gravity needs no change, and `syncScenes` follows a world's record when it is edited. The hazard of a world's air (a hazard
+item chosen in the world's record) attacks whoever starts a turn in a scene on that world, through `hazardAttack`, as a trap room's hazard does,
+unless the scene is "Sealed off from the air outside". Atmosphere and climate as words are told on the card and do nothing else.
+
+**To test.** `node tools/tests/galaxy.mjs "$PWD"`. In the game: open Star Chart as GM, choose a picture, mark two worlds (one with low gravity and
+Toxic Atmosphere as its air), choose the party's ship, mark "The Party Is Here" on the first, set course for the second, plot the jump, use the
+clock's button on the card, confirm the arrival; then tie a scene to the second world and start a fight on it. The look can be judged without the
+game from `zzdemo/` (not in git): a page that runs the real window over the least of Foundry, with a drawn placeholder galaxy.

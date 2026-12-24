@@ -1,0 +1,347 @@
+/**
+ * The star chart: where the party is in the galaxy, the jump it plots, and what a world is like when it arrives.
+ *
+ *     The GM chooses a picture of their own galaxy and marks worlds on it; the system ships neither. A world has a name, a
+ *     place on the picture, a region, a picture of its own, and its facts: gravity, atmosphere, climate, and the hazard its
+ *     air is, where it is one.
+ *
+ *     A journey: the GM sets the course; whoever astrogates rolls Use Computer (the skill use "Astrogate") at the DC the age
+ *     of the astrogation data gives, with what the plotting conditions add. A jump takes 1d6 days times the hyperdrive's
+ *     class. Plotting aggressively, each 5 added to the DC takes a day off (below one day, half of what is left, never under
+ *     an hour); doubling the time gives +5 on the check instead. A failed check is made again: passed, the error is caught
+ *     and the course is plotted anew; failed, the ship takes a persistent step and 5% of its hit points for each point it
+ *     failed by, and arrives in twice the time, or, if that disables it, drops out somewhere on the way.
+ *     Where the ship really comes out is the GM's to say: the GM confirms the arrival, at the destination or at another
+ *     world. Nothing happens on the way by itself, and the clock is not moved: the jump's card carries the clock's own
+ *     offer to the GM (clock.mjs), and the ship's upkeep counts the jump from the same card (upkeep.mjs).
+ *
+ *     An arrival is kept with the date of the world's clock, and shows everyone the world's card. A scene is tied to a
+ *     world in its configuration ("On which world"): it then has that world's gravity unless another is chosen there, and
+ *     whoever starts a turn in it is attacked by the hazard of the world's air unless the scene is sealed off from it.
+ *     Climate is told on the card and does nothing by itself.
+ *
+ * Everything is in one world setting, "galaxy": { map: { img, w, h }, worlds: [], at, ship, course, visits: [], journeys: [] }.
+ */
+import { addTool } from "./toolbar.mjs";
+import { SAGA } from "./config.mjs";
+
+const ID = "saga-edition";
+const DAY = 86400;
+
+/** The rules' numbers. */
+export const GALAXY = {
+  // Astrogation data by its age in days (younger than `under`), and the DC it gives. With none at all, plotting takes an hour.
+  ages: [{ id: "day", under: 1, dc: 10 }, { id: "week", under: 5, dc: 15 }, { id: "month", under: 35, dc: 20 }, { id: "year", under: 368, dc: 25 },
+    { id: "old", under: Infinity, dc: 30 }, { id: "none", dc: 30, hours: 1 }],
+  // The regions, and how old the data usually is that a spaceport hands out for them ("none": it has none).
+  regions: { deepCore: "none", core: "week", colonies: "week", innerRim: "week", expansion: "week", midRim: "week", outerRim: "month", unknown: "none", wildSpace: "none" },
+  // Plotting aggressively, plotting carefully, a mishap that still arrives, and the way into the region no chart covers.
+  cut: { dc: 5, days: 1, least: 1 / 24 }, slow: { bonus: 5, times: 2 }, late: 2, tangle: { region: "unknown", dc: 15, hours: 1, days: "1d10" },
+  // What a world is like. Gravity is the scene's own list (SAGA.gravity).
+  gravity: ["normal", "low", "high", "zero"],
+  atmosphere: ["breathable", "mask", "suit", "hazardSuit", "none"],
+  climate: ["arid", "temperate", "tropical", "subarctic", "superheated"]
+};
+
+/* -------------------------------------------- */
+/*  Pure parts                                  */
+/* -------------------------------------------- */
+
+export const blank = () => ({ map: { img: "", w: 16, h: 10 }, worlds: [], at: "", ship: "", course: null, visits: [], journeys: [] });
+
+/** A world as it is kept. */
+export function cleanWorld(w = {}, g = GALAXY) {
+  const one = (list, v, first) => list.includes(v) ? v : first, unit = n => Math.min(1, Math.max(0, Number(n) || 0));
+  return { id: String(w.id ?? ""), name: String(w.name ?? "").trim(), x: unit(w.x), y: unit(w.y), region: (w.region in g.regions) ? w.region : "", img: String(w.img ?? ""),
+    gravity: one(g.gravity, w.gravity, "normal"), atmosphere: one(g.atmosphere, w.atmosphere, "breathable"), climate: one(g.climate, w.climate, "temperate"),
+    hazard: w.hazard?.uuid ? { uuid: String(w.hazard.uuid), name: String(w.hazard.name ?? "") } : null };
+}
+
+export const worldOf = (data, id) => (data?.worlds ?? []).find(w => w.id === id) ?? null;
+
+/** The chart with a world added or changed. */
+export function withWorld(data, world) {
+  const w = cleanWorld(world), has = data.worlds.some(x => x.id === w.id);
+  return { ...data, worlds: (has ? data.worlds.map(x => (x.id === w.id) ? w : x) : [...data.worlds, w]).sort((a, b) => a.name.localeCompare(b.name)) };
+}
+
+/** The chart without a world: nothing points at it any longer. */
+export function withoutWorld(data, id) {
+  return { ...data, worlds: data.worlds.filter(w => w.id !== id), at: (data.at === id) ? "" : data.at, course: (data.course && [data.course.from, data.course.to].includes(id)) ? null : data.course,
+    visits: data.visits.filter(v => v.world !== id), journeys: data.journeys.filter(j => (j.from !== id) && (j.to !== id)) };
+}
+
+/** A course from where the party is. Null: nowhere to go, or it is there already. */
+export function courseTo(data, to) {
+  if ( !worldOf(data, to) || (to === data.at) ) return null;
+  return { from: data.at, to, state: "plotted", days: null, late: false, lost: false, started: null };
+}
+
+/** The party arrives at a world: it is there, the visit is dated, the journey between the two worlds is remembered, the course is over. */
+export function arrive(data, id, now) {
+  if ( !worldOf(data, id) ) return data;
+  const from = data.course?.from ?? data.at;
+  return { ...data, at: id, course: null, visits: [...data.visits, { world: id, time: now }],
+    journeys: (from && (from !== id) && worldOf(data, from)) ? [...data.journeys, { from, to: id, time: now }] : data.journeys };
+}
+
+/** When the party arrived at a world, earliest first. */
+export const visitsOf = (data, id) => (data?.visits ?? []).filter(v => v.world === id).map(v => v.time).sort((a, b) => a - b);
+
+/** The day of the world's clock a time falls on: 1 for the first. */
+export const dayOf = seconds => Math.floor(Math.max(0, Number(seconds) || 0) / DAY) + 1;
+
+/** How old the party's own data for a route is, in days: since it last finished a journey between the two worlds. Null: it never has. */
+export function ownDataAge(journeys, a, b, now) {
+  const times = (journeys ?? []).filter(j => ((j.from === a) && (j.to === b)) || ((j.from === b) && (j.to === a))).map(j => j.time);
+  return times.length ? Math.max(0, (now - Math.max(...times)) / DAY) : null;
+}
+
+/** Which age of data a number of days is. */
+export const ageOf = (days, g = GALAXY) => g.ages.find(a => ("under" in a) && (days < a.under))?.id ?? "old";
+
+/** Whether a course leads into the uncharted region or out of it (not within it). */
+export const throughTangle = (from, to, g = GALAXY) => (from?.region === g.tangle.region) !== (to?.region === g.tangle.region);
+
+/**
+ * The check a plot asks for: its DC, what is added to the check, how long the plotting takes (seconds), and the days cut.
+ * @param {object} a  The astrogation numbers of the vehicle rules: navicomputer, noNavicomputer, noHolonet, rushed
+ */
+export function plotting({ age = "day", navicomputer = true, holonet = true, rushed = false, cut = 0, slow = false, tangle = false } = {}, a = {}, g = GALAXY) {
+  const data = g.ages.find(x => x.id === age) ?? g.ages[0], cuts = slow ? 0 : Math.max(0, Math.floor(Number(cut) || 0));
+  return { cuts, dc: data.dc + (cuts * g.cut.dc) + (tangle ? g.tangle.dc : 0),
+    mod: (navicomputer ? (a.navicomputer ?? 0) : (a.noNavicomputer ?? 0)) + (holonet ? 0 : (a.noHolonet ?? 0)) + (rushed ? (a.rushed ?? 0) : 0) + (slow ? g.slow.bonus : 0),
+    seconds: rushed ? 6 : ((data.hours ? data.hours * 3600 : 60) + (tangle ? g.tangle.hours * 3600 : 0)) };
+}
+
+/**
+ * The days a jump takes.
+ * @param {number} o.die     What the days' die showed
+ * @param {number} o.drive   The hyperdrive's class
+ * @param {number} o.more    Days on top (the way into the uncharted region)
+ * @param {number} o.cuts    Days cut by plotting aggressively
+ * @param {boolean} o.slow   Plotted at twice the time
+ * @param {boolean} o.late   A mishap: twice the time it would have taken
+ */
+export function travelDays({ die, drive = 1, more = 0, cuts = 0, slow = false, late = false }, g = GALAXY) {
+  let days = (die * drive) + more;
+  if ( slow ) days *= g.slow.times;
+  else for ( let i = 0; i < cuts; i++ ) days = ((days - g.cut.days) >= 1) ? days - g.cut.days : Math.max(g.cut.least, days / 2);
+  if ( late ) days *= g.late;
+  return Math.round(days * 10000) / 10000;
+}
+
+/** How far along its way a ship in hyperspace is, 0 to 1. Null: nobody knows (no time for it, or it dropped out). */
+export function progress(course, now) {
+  if ( !course || (course.state !== "jump") || course.lost || !(course.days > 0) || (course.started === null) ) return null;
+  return Math.min(1, Math.max(0, (now - course.started) / (course.days * DAY)));
+}
+
+/** The gravity a scene has: its own where one was chosen there, else that of the world it is on. */
+export function sceneGravity(flags, world) {
+  return (world && !flags?.gravityOwn) ? world.gravity : (flags?.gravity || "normal");
+}
+
+/* -------------------------------------------- */
+/*  The chart as it is kept                     */
+/* -------------------------------------------- */
+
+const G = (key, data) => data ? game.i18n.format(`SAGA.Galaxy.${key}`, data) : game.i18n.localize(`SAGA.Galaxy.${key}`);
+const V = (key, data) => data ? game.i18n.format(`SAGA.Vehicle.${key}`, data) : game.i18n.localize(`SAGA.Vehicle.${key}`);
+const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
+const Msg = () => foundry.documents.ChatMessage.implementation;
+const isGM = () => !!game.users.activeGM?.isSelf;
+
+export const stateNow = () => { const kept = foundry.utils.deepClone(game.settings.get(ID, "galaxy") ?? {}); return { ...blank(), ...kept, map: { ...blank().map, ...(kept.map ?? {}) } }; };
+/** Kept by the GM alone: players only read the chart. */
+export const save = data => game.user.isGM ? game.settings.set(ID, "galaxy", data) : null;
+export const shipOf = data => { const ship = data.ship ? fromUuidSync(data.ship) : null; return (ship?.type === "vehicle") ? ship : null; };
+/** A length of a journey in words. */
+export const daysText = days => (days >= 1) ? G((days === 1) ? "dayOne" : "days", { n: Math.round(days * 10) / 10 }) : G((Math.round(days * 24) === 1) ? "hourOne" : "hours", { n: Math.max(1, Math.round(days * 24)) });
+/** A world's three facts in words. */
+export const factsOf = world => ({ gravity: G(`gravity.${world.gravity}`), atmosphere: G(`atmosphere.${world.atmosphere}`), climate: G(`climate.${world.climate}`) });
+
+/** Those aboard a ship whom this user plays: the ones who may plot its jump. The operator of its systems comes first. */
+export function astrogators(ship) {
+  const seated = (ship?.system?.stations ?? []).map(st => ({ role: st.role, actor: st.actor ? fromUuidSync(st.actor) : null })).filter(s => s.actor && (s.actor.type !== "vehicle") && s.actor.isOwner);
+  return [...new Set(seated.sort((a, b) => Number(b.role === "systemOperator") - Number(a.role === "systemOperator")).map(s => s.actor))];
+}
+
+/** Scenes on a world take its gravity, where none of their own was chosen. */
+export async function syncScenes(data = stateNow()) {
+  if ( !isGM() ) return;
+  for ( const scene of game.scenes ) {
+    const f = scene.flags?.[ID] ?? {}, world = worldOf(data, f.world);
+    if ( world && ((f.gravity || "normal") !== sceneGravity(f, world)) ) await scene.update({ [`flags.${ID}.gravity`]: world.gravity });
+  }
+}
+
+/* -------------------------------------------- */
+/*  The jump                                    */
+/* -------------------------------------------- */
+
+const chip = (name, label, { on = false, radio = false, value = "", small = "" } = {}) =>
+  `<label class="saga-chip"><input type="${radio ? "radio" : "checkbox"}" name="${name}"${value ? ` value="${esc(value)}"` : ""}${on ? " checked" : ""}><span>${esc(label)}${small ? ` <small>${esc(small)}</small>` : ""}</span></label>`;
+const signed = n => `${(n >= 0) ? "+" : "−"}${Math.abs(n)}`;
+
+/** Whoever astrogates plots the jump of the course that is set: the choices, the check, and what comes of it. */
+export async function plotJump() {
+  const data = stateNow(), course = data.course, ship = shipOf(data);
+  if ( !course || (course.state !== "plotted") ) return;
+  if ( !ship ) return ui.notifications.warn(G("warn.noShip"));
+  const { crewCheck, crewNumbers, vehicleView, mishapDamage } = await import("./vehicle.mjs");
+  const view = vehicleView(ship), a = SAGA.vehicleRules.astrogation, who = astrogators(ship);
+  if ( !view.hyperdrive ) return ui.notifications.warn(V("refuse.noHyperdrive"));
+  if ( !who.length && !game.user.isGM ) return ui.notifications.warn(G("warn.notAboard", { name: ship.name }));
+  const from = worldOf(data, course.from), to = worldOf(data, course.to), now = game.time.worldTime;
+  const own = from ? ownDataAge(data.journeys, from.id, to.id, now) : null, tangle = !!from && throughTangle(from, to);
+  const known = [...((own === null) ? [] : [G("plot.own", { age: G(`age.${ageOf(own)}`) })]), ...(to.region ? [G("plot.port", { region: G(`region.${to.region}`), age: G(`age.${GALAXY.regions[to.region]}`) })] : [])];
+  const read = form => { const o = new foundry.applications.ux.FormDataExtended(form).object; return { ...o, cut: Number(o.cut) || 0, tangle: tangle && !!o.tangle }; };
+  const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: G("plot.title", { name: to.name }), icon: "fa-solid fa-route" }, classes: ["saga", "saga-attack", "saga-roll-window", "saga-galaxy-plot"], position: { width: 540 }, rejectClose: false,
+    content: `<div class="saga-attack-body">
+      ${(who.length > 1) ? `<h4>${esc(G("plot.who"))}</h4><div class="chips set">${who.map((x, i) => chip("who", x.name, { radio: true, value: x.uuid, on: !i })).join("")}</div>` : ""}
+      <h4>${esc(G("plot.data"))}</h4><div class="chips set">${GALAXY.ages.map(x => chip("age", G(`age.${x.id}`), { radio: true, value: x.id, on: x.id === ((own === null) ? "day" : ageOf(own)), small: `DC ${x.dc}` })).join("")}</div>
+      ${known.length ? `<div class="saga-known">${known.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
+      <h4>${esc(G("plot.conditions"))}</h4><div class="chips">${chip("navicomputer", G("plot.navicomputer"), { on: true, small: `${signed(a.navicomputer)} / ${signed(a.noNavicomputer)}` })}${chip("holonet", G("plot.holonet"), { on: true, small: `0 / ${signed(a.noHolonet)}` })}${chip("rushed", G("plot.rushed"), { small: signed(a.rushed) })}${tangle ? chip("tangle", G("plot.tangle"), { on: true, small: `DC +${GALAXY.tangle.dc}` }) : ""}</div>
+      <h4>${esc(G("plot.pace"))}</h4><div class="chips"><span class="saga-chip step"><span>${esc(G("plot.cut"))} <small>DC +${GALAXY.cut.dc}</small></span><button type="button" data-step="-1" aria-label="${esc(G("plot.less"))}">−</button><input type="number" name="cut" min="0" max="9" step="1" value="0" aria-label="${esc(G("plot.cut"))}"><button type="button" data-step="1" aria-label="${esc(G("plot.more"))}">+</button></span>${chip("slow", G("plot.slow"), { small: signed(GALAXY.slow.bonus) })}</div>
+      <div class="readout plot"><div><b data-dc></b><span>${esc(G("plot.dc"))}</span></div><div><b data-mod></b><span>${esc(G("plot.mod"))}</span></div><div class="wide"><b data-days></b><span>${esc(G("plot.time"))}</span></div><div><b data-takes></b><span>${esc(G("plot.takes"))}</span></div></div></div>`,
+    render: (event, dialog) => {
+      const form = dialog.element.querySelector("form"), cut = form.elements.cut;
+      const show = () => {
+        const o = read(form), p = plotting(o, a), set = (key, text) => { form.querySelector(`[data-${key}]`).textContent = text; };
+        cut.closest(".saga-chip").classList.toggle("on", p.cuts > 0);
+        cut.closest(".saga-chip").classList.toggle("off", !!o.slow);
+        set("dc", p.dc); set("mod", signed(p.mod));
+        set("days", [G("plot.formula", { die: a.days, drive: view.hyperdrive }), o.tangle ? G("plot.plus", { die: GALAXY.tangle.days }) : "", o.slow ? G("plot.doubled") : "", p.cuts ? G("plot.less" + ((p.cuts === 1) ? "One" : "Days"), { n: p.cuts }) : ""].filter(Boolean).join(", "));
+        set("takes", (p.seconds < 60) ? G("plot.round") : (p.seconds < 3600) ? G("plot.minute") : G((p.seconds === 3600) ? "hourOne" : "hours", { n: p.seconds / 3600 }));
+      };
+      form.addEventListener("change", show);
+      form.addEventListener("click", ev => { const b = ev.target.closest("[data-step]"); if ( !b ) return; cut.value = Math.min(9, Math.max(0, (Number(cut.value) || 0) + Number(b.dataset.step))); show(); });
+      show();
+    },
+    ok: { label: G("plot.button"), icon: "fa-solid fa-route", callback: (event, button) => read(button.form) } });
+  if ( !picked ) return;
+  const p = plotting(picked, a), actor = who.find(x => x.uuid === picked.who) ?? who[0] ?? null, crew = crewNumbers(ship, actor);
+  const check = { skill: "useComputer", extra: p.mod, dc: p.dc, role: "systemOperator", use: "use-computer-astrogate", tags: ["Astrogate"], computer: true };
+  const speaker = Msg().getSpeaker({ actor: ship }), say = (text, galaxy = null) => Msg().create({ speaker, content: `<p>${esc(text)}</p>`, ...(galaxy ? { flags: { [ID]: { galaxy } } } : {}) });
+  /** The card of a jump: the days it takes, as the clock and the upkeep read them (the first roll's total). */
+  const jump = async late => {
+    const die = await new foundry.dice.Roll(a.days).evaluate(), more = picked.tangle ? await new foundry.dice.Roll(GALAXY.tangle.days).evaluate() : null;
+    const days = travelDays({ die: die.total, drive: view.hyperdrive, more: more?.total ?? 0, cuts: p.cuts, slow: !!picked.slow, late });
+    const total = await new foundry.dice.Roll(String(days)).evaluate();
+    const made = [G("card.rolled", { die: a.days, n: die.total, drive: view.hyperdrive }), more ? G("card.tangle", { die: GALAXY.tangle.days, n: more.total }) : "", picked.slow ? G("card.slow") : "",
+      p.cuts ? G("card.cut", { n: p.cuts }) : "", late ? G("card.late") : ""].filter(Boolean);
+    return Msg().create({ speaker, rolls: [total, die, ...(more ? [more] : [])], flags: { [ID]: { jumped: ship.uuid, galaxy: { kind: "jump", days, late } } },
+      content: `<div class="saga-galaxy-card jump"><p class="way"><span>${esc(from?.name ?? G("deepSpace"))}</span><i class="fa-solid fa-angles-right" inert></i><span>${esc(to.name)}</span></p>
+        <p class="figure"><strong>${esc(daysText(days))}</strong><span>${esc(G("card.inHyperspace", { name: ship.name }))}</span></p><p class="made">${esc(made.join(" · "))}</p></div>` });
+  };
+  const first = await crewCheck(ship, crew, { ...check, title: V("act.astrogate") });
+  if ( !first ) return;
+  if ( first.pass ) return jump(false);
+  // An error: the same check again may catch it before the jump.
+  const second = await crewCheck(ship, crew, { ...check, title: V("astro.recheck") }) ?? first;
+  if ( second.pass ) return say(V("astro.caught", { name: ship.name }));
+  const damage = mishapDamage(ship.system.hp.max, p.dc, second.total), bottom = SAGA.conditionTrack.length - 1;
+  const lost = ((ship.system.condition + 1) >= bottom) || ((ship.system.hp.value - damage) <= 0);
+  await say(V(lost ? "astro.lost" : "astro.mishap", { name: ship.name, damage }), { kind: "mishap", ship: ship.uuid, damage, lost });
+  if ( !lost ) return jump(true);
+}
+
+/** The GM says where the ship comes out: the party is there, the visit is dated, and everyone sees the world's card. */
+export async function confirmArrival(id) {
+  const data = stateNow(), world = worldOf(data, id);
+  if ( !game.user.isGM || !world ) return;
+  const now = game.time.worldTime, facts = factsOf(world);
+  await save(arrive(data, id, now));
+  return Msg().create({ speaker: { alias: G("arrival.title") }, flags: { [ID]: { galaxy: { kind: "arrival", world, day: dayOf(now) } } },
+    content: `<div class="saga-galaxy-card arrival">${world.img ? `<img src="${esc(world.img)}" alt="">` : ""}<p class="name">${esc(world.name)}</p>
+      <p class="made">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: dayOf(now) })].filter(Boolean).join(" · "))}</p>
+      <div class="facts">${["gravity", "atmosphere", "climate"].map(k => `<div><b>${esc(facts[k])}</b><span>${esc(G(`fact.${k}`))}</span></div>`).join("")}</div></div>` });
+}
+
+/* -------------------------------------------- */
+/*  Called at init                              */
+/* -------------------------------------------- */
+
+export function registerGalaxy() {
+  SAGA.galaxy = GALAXY;
+  const win = () => import("./galaxy-window.mjs");
+  game.settings.register(ID, "galaxy", { scope: "world", config: false, type: Object, default: blank(), onChange: () => win().then(m => m.redraw()) });
+  addTool("sagaGalaxy", { title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });
+  win().then(m => m.registerGalaxyMenu());
+
+  Hooks.on("createChatMessage", async message => {
+    const f = message.flags?.[ID] ?? {}, g = f.galaxy;
+    // An arrival: everybody sees the world's card.
+    if ( g?.kind === "arrival" ) win().then(m => m.showArrival(g.world, g.day));
+    if ( !isGM() ) return;
+    // A bad course: the ship pays for it.
+    if ( g?.kind === "mishap" ) {
+      const ship = fromUuidSync(g.ship), bottom = SAGA.conditionTrack.length - 1;
+      if ( ship?.type === "vehicle" ) await ship.update({ "system.condition": Math.min(bottom, ship.system.condition + 1), "system.conditionPersistent": true, "system.hp.value": Math.max(0, ship.system.hp.value - (Number(g.damage) || 0)) });
+    }
+    const data = stateNow(), course = data.course;
+    if ( !course || (course.state !== "plotted") ) return;
+    const under = { ...course, state: "jump", started: game.time.worldTime };
+    if ( (g?.kind === "mishap") && g.lost && (g.ship === data.ship) ) return save({ ...data, course: { ...under, lost: true } });
+    // The party's ship jumps, from the chart or from its own sheet: the course is under way.
+    if ( f.jumped && (f.jumped === data.ship) && message.rolls?.[0] ) return save({ ...data, course: { ...under, days: message.rolls[0].total, late: !!g?.late } });
+  });
+
+  // A scene's world, where the scene is set up: beside its gravity.
+  Hooks.on("renderSceneConfig", (app, html) => setTimeout(() => {
+    const root = (html instanceof HTMLElement) ? html : html?.[0], scene = app.document;
+    if ( !root || root.querySelector(".saga-scene-world") ) return;
+    const data = stateNow(), f = scene.flags?.[ID] ?? {};
+    let world = worldOf(data, f.world);
+    const box = document.createElement("div");
+    box.className = "saga-scene-world";
+    box.innerHTML = `<div class="form-group"><label>${esc(G("scene.world"))}</label><div class="form-fields"><input type="hidden" name="flags.${ID}.world" value="${esc(world?.id ?? "")}"><button type="button" data-pick></button><button type="button" data-none aria-label="${esc(G("scene.none"))}" data-tooltip="${esc(G("scene.none"))}"><i class="fa-solid fa-xmark" inert></i></button></div></div>
+      <input type="checkbox" name="flags.${ID}.gravityOwn" hidden${(f.gravityOwn || !world) ? " checked" : ""}>
+      <div class="form-group" data-air><label>${esc(G("scene.sealed"))}</label><div class="form-fields"><input type="checkbox" name="flags.${ID}.sealed"${f.sealed ? " checked" : ""}></div><p class="hint"></p></div>`;
+    const gravity = root.querySelector(`select[name="flags.${ID}.gravity"]`), home = root.querySelector(".saga-scene-gravity");
+    if ( home ) home.insertBefore(box, home.querySelector(".form-group")); else (root.querySelector('.tab[data-tab="basics"]') ?? root.querySelector("form") ?? root).append(box);
+    const hidden = box.querySelector("input[type=hidden]"), own = box.querySelector(`input[name="flags.${ID}.gravityOwn"]`);
+    gravity?.addEventListener("change", () => { own.checked = gravity.value !== "world"; });
+    const show = follow => {
+      box.querySelector("[data-pick]").textContent = world?.name ?? G("scene.pick");
+      box.querySelector("[data-none]").hidden = !world;
+      box.querySelector("[data-air]").hidden = !world?.hazard;
+      box.querySelector("[data-air] .hint").textContent = world?.hazard ? G("scene.air", { hazard: world.hazard.name }) : "";
+      if ( !gravity ) return;
+      gravity.querySelector('option[value="world"]')?.remove();
+      if ( !world ) return;
+      const o = document.createElement("option");
+      o.value = "world"; o.textContent = G("scene.asWorld", { name: world.name, gravity: game.i18n.localize(`SAGA.Gravity.${world.gravity}`) });
+      gravity.prepend(o);
+      if ( follow ) gravity.value = "world";
+      own.checked = gravity.value !== "world";
+    };
+    show(!!world && !f.gravityOwn);
+    box.querySelector("[data-pick]").addEventListener("click", async () => {
+      const { pickFrom } = await import("./picker.mjs");
+      const got = await pickFrom(data.worlds.map(w => ({ id: w.id, name: w.name, img: w.img || "icons/svg/sun.svg", words: w.region ? G(`region.${w.region}`) : "" })), { title: G("scene.world") });
+      if ( !got ) return;
+      world = worldOf(data, got.id); hidden.value = world.id; show(true);
+    });
+    box.querySelector("[data-none]").addEventListener("click", () => { const followed = gravity?.value === "world"; world = null; hidden.value = ""; show(false); if ( followed ) gravity.value = "normal"; own.checked = true; });
+  }, 0));
+  // "As on the world" is kept as the world's own gravity, so that everything that reads a scene's gravity finds it.
+  Hooks.on("preUpdateScene", (scene, changed) => {
+    const f = changed.flags?.[ID];
+    if ( f?.gravity !== "world" ) return;
+    f.gravity = worldOf(stateNow(), ("world" in f) ? f.world : scene.flags?.[ID]?.world)?.gravity ?? "normal";
+    f.gravityOwn = false;
+  });
+  // The world's air: whoever starts a turn in a scene on it that is not sealed off, as in a room with a hazard of its own.
+  Hooks.on("updateCombat", async (combat, changed, options) => {
+    if ( !isGM() || !(("turn" in changed) || ("round" in changed)) || (options?.direction === -1) || !combat.started ) return;
+    const token = combat.combatant?.token, f = token?.parent?.flags?.[ID] ?? {};
+    if ( !token?.actor || (token.actor.type === "vehicle") || !f.world || f.sealed ) return;
+    const air = worldOf(stateNow(), f.world)?.hazard, doc = air ? await fromUuid(air.uuid) : null;
+    if ( !doc ) return;
+    const { hazardAttack, plain } = await import("./hazards.mjs"), h = plain(doc);
+    // (It comes back with the scene, not with the creature.)
+    await hazardAttack({ ...h, system: { ...h.system, area: "", recurs: (h.system.recurs === "turnStart") ? "" : h.system.recurs } }, { tokens: [token] });
+  });
+}
