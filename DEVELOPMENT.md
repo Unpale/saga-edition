@@ -2005,11 +2005,18 @@ joining, once.
 `module/session.mjs` (the hooks, the settings, the two windows), `styles/session.css`, `SAGA.Session` in the language file,
 `tools/tests/ses.mjs`.
 
-**Data.** Three world settings, written by the GM's client only, and one of each client:
+**Earlier sessions.** Every session that closes stays on record with the headlines it began with. Two small keys beside the
+session's number and date page back and forth through them, newest first, for whoever has the screen open; each page is the
+briefing as it was: what the session before did, and that session's headlines. Showing the screen to everybody goes back to the
+newest. An older page shows the heroes' names and pictures as they were. The headlines kept with a session are those it was
+last shown to everybody with ("Begin" or "Show It Again").
+
+**Data.** Four world settings, written by the GM's client only, and one of each client:
 
     sessionTally   { gains: { [hero id]: { force, credits, xp } }, foes: { [victim uuid]: { by, msg } }, crits: { [message id]: hero id }, seen: { [hero id]: { name, img } } }
-    sessionRecord  { n, began, shown, last: { n, began, ended, party: { defeated, crits, force, credits, xp }, rows: [{ id, name, img, ...the same five }] } }
+    sessionRecord  { n, began, shown, news (the headlines this session began with), last: { n, began, ended, party: { defeated, crits, force, credits, xp }, rows: [{ id, name, img, ...the same five }] } }
     sessionNews    [{ from, text }]
+    sessionArchive [[n, began, ended, [the party's five], [[id, name, img, the hero's five], ...], [[from, text], ...]], ...]   oldest first; `pack`, `unpack`, `archived`, `pages`
     sessionSeen    (client) the `shown` this client has opened the screen for
 
 Every client watches `sessionRecord.shown`: when it changes, the screen opens. That is the whole of "show it to everybody".

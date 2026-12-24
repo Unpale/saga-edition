@@ -7,7 +7,7 @@
  *       Force Points       a hero's Force Points going down in an update marked `sagaSpent` (spendForcePoint, a challenge's price)
  *       credits, experience  a hero's credits going up (not from another of the party) and their experience changing
  *     World settings, written by the GM: "sessionTally" (the running count), "sessionRecord" ({ n, began, shown, last }),
- *     "sessionNews" ([{ from, text }]). Every client watches `shown` and opens the screen when it changes.
+ *     "sessionNews" ([{ from, text }]), "sessionArchive" (every closed session with its headlines, packed). Every client watches `shown` and opens the screen when it changes.
  */
 import { addTool } from "./toolbar.mjs";
 import { creditText } from "./config.mjs";
@@ -105,16 +105,27 @@ const figure = (key, n) => { const text = (Number(n) || 0).toLocaleString(game.i
 class Briefing extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-session", classes: ["saga", "saga-session"], tag: "div", window: { icon: "fa-solid fa-tower-broadcast", resizable: true, title: "SAGA.Session.title" }, position: { width: 1040, height: "auto" } };
 
+  /** How many sessions back is being looked at. */
+  back = 0;
+
   /** @override */
   async _renderHTML() {
-    const r = record(), last = r.last, faces = {};
-    for ( const row of (last?.rows ?? []) ) { const a = game.actors.get(row.id); if ( a ) faces[row.id] = { name: a.name, img: a.img }; }
-    const date = last?.began ? new Date(last.began).toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long" }) : "";
-    return S.briefingHTML({ n: r.n, date, last, news: newsNow(), faces }, { t: T, esc, figure });
+    const all = S.pages(record(), game.settings.get(ID, "sessionArchive"), newsNow());
+    this.back = Math.max(0, Math.min(this.back, all.length - 1));
+    const page = all[this.back], last = page.last, faces = {};
+    // (The heroes as they are now on the newest page; as they were then on an older one.)
+    if ( !this.back ) for ( const row of (last?.rows ?? []) ) { const a = game.actors.get(row.id); if ( a ) faces[row.id] = { name: a.name, img: a.img }; }
+    const date = last?.began ? new Date(last.began).toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long", ...((new Date(last.began).getFullYear() !== new Date().getFullYear()) ? { year: "numeric" } : {}) }) : "";
+    return S.briefingHTML({ n: page.n, date, last, news: page.news, faces, turn: (all.length > 1) ? { older: this.back < all.length - 1, newer: this.back > 0 } : null }, { t: T, esc, figure });
   }
 
   /** @override */
-  _replaceHTML(result, content) { content.innerHTML = result; }
+  _replaceHTML(result, content) {
+    const held = content.contains(document.activeElement) ? document.activeElement.dataset?.turn : "";
+    content.innerHTML = result;
+    content.querySelectorAll("[data-turn]").forEach(el => el.addEventListener("click", async () => { this.back += (el.dataset.turn === "older") ? 1 : -1; await this.render(); }));
+    if ( held ) (content.querySelector(`[data-turn="${held}"]:not(:disabled)`) ?? content.querySelector("[data-turn]:not(:disabled)"))?.focus();
+  }
 }
 
 const briefing = () => foundry.applications.instances.get("saga-session");
@@ -130,6 +141,8 @@ function shownAt(moment) {
   if ( !moment || (moment === shownSeen) ) return;
   shownSeen = moment;
   game.settings.set(ID, "sessionSeen", moment);
+  const open = briefing();
+  if ( open ) open.back = 0;
   openBriefing();
 }
 
@@ -147,14 +160,15 @@ export async function beginSession() {
     if ( !sure ) return;
   }
   clearTimeout(timer); timer = null;
-  const next = S.begin(r, tally, now);
+  const next = S.begin(r, tally, now, [], newsNow());
   tally = next.tally;
   await game.settings.set(ID, "sessionTally", tally);
+  await game.settings.set(ID, "sessionArchive", S.archived(game.settings.get(ID, "sessionArchive"), next.entry));
   await game.settings.set(ID, "sessionRecord", next.record);
 }
 
 /** Show the screen to everybody once more. */
-export const showAgain = () => game.user.isGM ? game.settings.set(ID, "sessionRecord", { ...record(), shown: Date.now() }) : null;
+export const showAgain = () => game.user.isGM ? game.settings.set(ID, "sessionRecord", { ...record(), news: newsNow(), shown: Date.now() }) : null;
 
 class SessionSetup extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-session-setup", classes: ["saga", "saga-attack", "saga-session-setup"], tag: "div", window: { icon: "fa-solid fa-play", title: "SAGA.Session.setup" }, position: { width: 640, height: "auto" } };
@@ -194,6 +208,7 @@ export function registerSession() {
   game.settings.register(ID, "sessionTally", { scope: "world", config: false, type: Object, default: S.blankTally(), onChange: value => { if ( !counting() ) tally = { ...S.blankTally(), ...(value ?? {}) }; } });
   game.settings.register(ID, "sessionRecord", { scope: "world", config: false, type: Object, default: { n: 0, began: 0, shown: 0, last: null }, onChange: value => { shownAt(value?.shown); again(); foundry.applications.instances.get("saga-session-setup")?.render(); } });
   game.settings.register(ID, "sessionNews", { scope: "world", config: false, type: Array, default: [], onChange: again });
+  game.settings.register(ID, "sessionArchive", { scope: "world", config: false, type: Array, default: [], onChange: again });
   game.settings.register(ID, "sessionSeen", { scope: "client", config: false, type: Number, default: 0 });
 
   // How things stood before a change, for whoever counts it afterwards (the GM's client, whoever made the change).

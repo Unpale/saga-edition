@@ -1,7 +1,7 @@
 /*
  * The Session Briefing (module/session.mjs): what the party did last time, and the news beside it. See STYLE.md, "Session Briefing".
  * Left, a report: the party's sums as readout tiles, then a line for each hero. Right, a news screen: a sunken face with scan lines,
- * the first headline large. Nothing on it is pressed, so nothing on it has brackets.
+ * the first headline large. The only controls are the two keys that turn to an earlier or a later session.
  */
 .application.saga.saga-session .window-content { padding: 0; container-type: inline-size; overflow-y: auto; }
 .application.saga.saga-session .ss-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 36%); min-height: 380px; }
@@ -12,7 +12,13 @@
 .application.saga.saga-session .ss-last > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 18px; }
 .application.saga.saga-session .ss-last h2 { margin: 0; padding: 0; border: 0; font-family: var(--saga-display); font-size: 26px; font-weight: 400; line-height: 1.1; letter-spacing: 0.06em; color: var(--saga-text); }
 .application.saga.saga-session .ss-last h2::after { content: ""; display: block; width: 44px; height: 2px; margin-top: 8px; background: var(--saga-amber); }
-.application.saga.saga-session .ss-last > header span { font-size: 12px; letter-spacing: 0.04em; color: var(--saga-dim); }
+.application.saga.saga-session .ss-when { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.application.saga.saga-session .ss-when span { font-size: 12px; letter-spacing: 0.04em; color: var(--saga-dim); }
+/* Earlier and later sessions: two small bracket chips with a drawn arrow. */
+.application.saga.saga-session .window-content button.ss-turn { flex: none; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; }
+.application.saga.saga-session .ss-turn i { display: block; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin: 0; background: none; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateX(2px) rotate(45deg); }
+.application.saga.saga-session .ss-turn.newer i { transform: translateX(-2px) rotate(225deg); }
+.application.saga.saga-session .window-content button.ss-turn:disabled { border-style: dashed; color: var(--saga-edge); cursor: default; }
 .application.saga.saga-session .ss-tiles { display: grid; grid-template-columns: repeat(5, minmax(min-content, 1fr)); gap: 8px; margin: 0 0 22px; }
 .application.saga.saga-session .ss-tiles div { padding: 11px 10px 9px 12px; border: 1px solid var(--saga-line); border-left: 2px solid var(--saga-cyan); background: var(--saga-well) repeating-linear-gradient(0deg, transparent 0 3px, rgba(106, 211, 230, 0.03) 3px 4px); }
 .application.saga.saga-session .ss-tiles b { display: block; font-family: var(--saga-display); font-size: 22px; font-weight: 400; line-height: 1.1; color: var(--saga-cyan); white-space: nowrap; }

@@ -67,6 +67,25 @@ eq("fresh tally", b.tally, S.blankTally());
 const b0 = S.begin(null, null, 5);
 eq("the first ever", [b0.record.n, b0.record.last.n, S.hasDeeds(b0.record.last)], [1, 0, false]);
 
+// The sessions on record.
+const e4 = b.entry;
+eq("the closed session is kept short", e4, [4, 10, 99, [3, 1, 2, 750, 1800], [["a", "Ann", "a.png", 1, 1, 2, 500, 1000], ["b", "Bo", "b.png", 1, 0, 0, 250, 800]], []]);
+eq("and reads back the same", (({ news, ...c }) => c)(S.unpack(e4)), b.record.last);
+eq("with the headlines it began with", S.unpack(S.pack(c, [{ from: "Trade", text: "Ore" }, { text: " " }])).news, [{ from: "Trade", text: "Ore" }]);
+eq("a broken entry reads as nothing", S.unpack(null).rows, []);
+// Three sessions: each begins with its own headlines.
+let rec = null, list = [], run = S.blankTally();
+const play = (headline, at, deed) => { const x = S.begin(rec, run, at, [], headline ? [{ from: "", text: headline }] : []); list = S.archived(list, x.entry); rec = x.record; run = deed ? S.withGain(S.withHero(x.tally, { id: "a", name: "Ann" }), "a", "xp", deed) : x.tally; };
+play("One", 100, 100); play("Two", 200, 200); play("Three", 300, 300);
+eq("kept oldest first, the time before the first session too", list.map(e => e[0]), [0, 1, 2]);
+eq("the same session twice is kept once", S.archived(list, list[1]).length, 3);
+eq("headlines kept with the session they opened", list.map(e => e[5].map(h => h[1])), [[], ["One"], ["Two"]]);
+const pg = S.pages(rec, list, [{ from: "", text: "Three, edited" }]);
+eq("pages, newest first", pg.map(p => [p.n, p.last?.n ?? null, p.last?.party.xp ?? null, p.news[0]?.text ?? ""]), [[3, 2, 200, "Three, edited"], [2, 1, 100, "Two"], [1, 0, 0, "One"]]);
+eq("no record yet: one page", S.pages(null, undefined, []).map(p => [p.n, p.last]), [[0, null]]);
+eq("a world from before the record was kept", S.pages({ n: 5, last: c }, [], []).map(p => [p.n, p.last.n]), [[5, 4]]);
+eq("a gap in the record is skipped", S.pages({ n: 9, last: null }, [list[1]], []).map(p => p.n), [9, 2, 1]);
+
 // Headlines.
 eq("news", S.cleanNews([{ from: " Trade ", text: " Ore is short " }, { from: "x", text: "  " }, { text: "Two" }, { text: "Three" }, { text: "Four" }, null]), [{ from: "Trade", text: "Ore is short" }, { from: "", text: "Two" }, { from: "", text: "Three" }]);
 eq("no news", S.cleanNews(undefined), []);
@@ -80,6 +99,9 @@ ok("session line", html.includes("when:4|1 May") && html.includes("session:5"));
 ok("the one who did most is marked, in words too", html.includes(`class="top" data-tooltip="most.force"`) && !html.includes("most.defeated"));
 ok("nothing is a dash", html.includes(`<td class="zero">–</td>`));
 ok("headlines escaped, first one leads", html.includes(`class="lead"><small>Trade</small><p>Ore &lt;b></p>`) && html.includes(`<article class=""><p>Two</p>`));
+ok("one page: nothing to turn", !html.includes("data-turn"));
+const turned = S.briefingHTML({ n: 2, last: b.record.last, news: [], turn: { older: true, newer: false } }, words);
+ok("pages: earlier and later, the end one off", turned.includes(`data-turn="older" data-tooltip="older" aria-label="older"`) && turned.includes(`data-turn="newer" disabled`));
 const bare = S.briefingHTML({ n: 1, last: null, news: [] }, words);
 ok("first session, no news", bare.includes("first") && bare.includes("ss-body alone") && !bare.includes("ss-news") && !bare.includes("ss-tiles"));
 ok("a quiet session", S.briefingHTML({ n: 2, last: S.closed(S.blankTally(), { n: 1 }), news: [] }, words).includes("quiet"));

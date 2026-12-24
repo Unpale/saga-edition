@@ -5,6 +5,8 @@
  *     A running tally: { gains: { [hero id]: { force, credits, xp } }, foes: { [victim uuid]: { by, msg } }, crits: { [message id]: hero id }, seen: { [hero id]: { name, img } } }
  *         A foe counts once, whoever brought it down first (by: "" when no single hero did). A critical hit counts once for its card.
  *     A closed one (what "Last Time" shows): { n, began, ended, party: { defeated, crits, force, credits, xp }, rows: [{ id, name, img, defeated, crits, force, credits, xp }] }
+ *     On record, a closed session is kept short: [n, began, ended, [the party's five], [[id, name, img, the hero's five], ...], [[from, text], ...]]
+ *         with the headlines that were shown when it began.
  */
 export const KEYS = ["defeated", "crits", "force", "credits", "xp"];
 export const NEWS_MAX = 3;
@@ -117,9 +119,38 @@ export const hasDeeds = last => !!last && KEYS.some(k => (last.party?.[k] ?? 0) 
  * the count goes up, and everybody is shown the screen (`shown` is the moment, which every client watches).
  * @returns {{ record: object, tally: object }}
  */
-export function begin(record, tally, now, order = []) {
-  const n = record?.n ?? 0;
-  return { record: { n: n + 1, began: now, shown: now, last: closed(tally, { n, began: record?.began ?? 0, ended: now, order }) }, tally: blankTally() };
+export function begin(record, tally, now, order = [], news = []) {
+  const n = record?.n ?? 0, last = closed(tally, { n, began: record?.began ?? 0, ended: now, order });
+  return { record: { n: n + 1, began: now, shown: now, last, news: cleanNews(news) }, tally: blankTally(), entry: pack(last, record?.news ?? []) };
+}
+
+/* -------------------------------------------- */
+/*  The sessions on record                      */
+/* -------------------------------------------- */
+
+/** A closed session and the headlines it began with, as kept. */
+export const pack = (c, news = []) => [c.n ?? 0, c.began ?? 0, c.ended ?? 0, KEYS.map(k => c.party?.[k] ?? 0), (c.rows ?? []).map(r => [r.id, r.name ?? "", r.img ?? "", ...KEYS.map(k => r[k] ?? 0)]), cleanNews(news).map(e => [e.from, e.text])];
+
+/** And read again: { ...the closed session, news }. */
+export function unpack(entry) {
+  const [n = 0, began = 0, ended = 0, party = [], rows = [], news = []] = Array.isArray(entry) ? entry : [];
+  const five = from => Object.fromEntries(KEYS.map((k, i) => [k, Number(from[i]) || 0]));
+  return { n, began, ended, party: five(party), rows: rows.map(([id, name, img, ...rest]) => ({ id, name, img, ...five(rest) })), news: news.map(([from, text]) => ({ from, text })) };
+}
+
+/** The record with one more session, oldest first; one of the same number is replaced. */
+export const archived = (list, entry) => [...(Array.isArray(list) ? list : []).filter(e => Array.isArray(e) && (e[0] !== entry[0])), entry].sort((a, b) => a[0] - b[0]);
+
+/**
+ * Every briefing there has been, newest first: the one of session M shows what session M - 1 did and the headlines M began with.
+ * The newest is the running session's, with the headlines as they are now.
+ * @returns {{ n: number, last: object|null, news: object[] }[]}
+ */
+export function pages(record, list, liveNews = []) {
+  const kept = new Map((Array.isArray(list) ? list : []).filter(Array.isArray).map(e => [e[0], unpack(e)]));
+  const now = record?.n ?? 0, out = [{ n: now, last: record?.last ?? kept.get(now - 1) ?? null, news: cleanNews(liveNews) }];
+  for ( let m = now - 1; m >= 1; m-- ) { const own = kept.get(m), before = kept.get(m - 1) ?? null; if ( own || before ) out.push({ n: m, last: before, news: own?.news ?? [] }); }
+  return out;
 }
 
 /** The headlines as kept: trimmed, the empty ones dropped, no more than three. */
@@ -142,10 +173,11 @@ export function leaders(rows = []) {
 
 /**
  * The screen as HTML.
- * @param {object} view  { n, date, last, news: [{ from, text }], faces: { [hero id]: { name, img } } (as they are now) }
+ * @param {object} view  { n, date, last, news: [{ from, text }], faces: { [hero id]: { name, img } } (as they are now),
+ *                       turn: { older, newer } (whether there is a session to page to; left out when there is one page only) }
  * @param {object} with  t(key, data): the words; esc(text); figure(key, n): a number as written (credits with their sign)
  */
-export function briefingHTML({ n = 0, date = "", last = null, news = [], faces = {} } = {}, { t, esc, figure }) {
+export function briefingHTML({ n = 0, date = "", last = null, news = [], faces = {}, turn = null } = {}, { t, esc, figure }) {
   const some = hasDeeds(last), rows = last?.rows ?? [], best = leaders(rows), lead = news[0], rest = news.slice(1);
   const cell = (r, k) => {
     const v = r[k] ?? 0, top = best[k] === r.id;
@@ -157,8 +189,10 @@ export function briefingHTML({ n = 0, date = "", last = null, news = [], faces =
       <tbody>${rows.map(r => `<tr>${who(r)}${KEYS.map(k => cell(r, k)).join("")}</tr>`).join("")}</tbody></table>` : ""}`
     : `<p class="ss-none">${esc(t(last ? "quiet" : "first"))}</p>`;
   const item = (e, cls = "") => `<article class="${cls}">${e.from ? `<small>${esc(e.from)}</small>` : ""}<p>${esc(e.text)}</p></article>`;
+  const key = (to, on) => `<button type="button" class="ss-turn ${to}" data-turn="${to}"${on ? "" : " disabled"} data-tooltip="${esc(t(to))}" aria-label="${esc(t(to))}"><i></i></button>`;
+  const line = (last && (last.n > 0)) ? (date ? t("when", { n: last.n, date }) : t("session", { n: last.n })) : "";
   return `<div class="ss-body${lead ? "" : " alone"}">
-    <section class="ss-last"><header><h2>${esc(t("last"))}</h2>${(last && (last.n > 0)) ? `<span>${esc(date ? t("when", { n: last.n, date }) : t("session", { n: last.n }))}</span>` : ""}</header>${deeds}</section>
+    <section class="ss-last"><header><h2>${esc(t("last"))}</h2><div class="ss-when">${turn ? key("older", turn.older) : ""}${line ? `<span>${esc(line)}</span>` : ""}${turn ? key("newer", turn.newer) : ""}</div></header>${deeds}</section>
     ${lead ? `<aside class="ss-news" aria-label="${esc(t("news"))}"><div class="ss-feed">${item(lead, "lead")}${rest.map(e => item(e)).join("")}</div>
       <footer><i></i><b>${esc(t("news"))}</b>${n > 0 ? `<span>${esc(t("session", { n }))}</span>` : ""}</footer></aside>` : ""}
   </div>`;

@@ -10896,7 +10896,9 @@
       "preview": "Preview",
       "again": "Show It Again",
       "begin": "Begin Session {n}",
-      "againAsk": "Session {n} has only just begun and nothing has happened in it. Begin session {next}?"
+      "againAsk": "Session {n} has only just begun and nothing has happened in it. Begin session {next}?",
+      "older": "Earlier session",
+      "newer": "Later session"
     }
   }
 }
