@@ -381,6 +381,35 @@ Things decided on but not built yet.
     named (12), cover (7), armor (4). Left at the default, with a note.
   - **Other ways of moving** are a list on the craft (7 have one: climbing walkers, walking wheel bikes and droid fighters);
     "immobile in firing mode" is words. **Vehicle templates (7), weaknesses and immunities**: no field.
+## Space backdrops
+
+Animated backdrops for starship scenes, drawn by code (no image files shipped). Set up in the scene's settings: one
+choice of look, with a seed so a scene always looks the same. Each player may switch the animation to a still picture.
+Scenery only at first; tying a nebula or an asteroid field to the hazard zones comes afterwards.
+Build first, and show in the game before the rest: the stars, one planet from a picture, and the jump.
+
+- **A planet from the GM's picture.** The GM picks a flat picture of the planet (it does not turn), its size and its
+  place on the map, then the world's details: atmosphere and its colour, clouds, the nearby sun or suns and where they
+  are. Day and night follow by themselves from where the suns are: the shadow on the far side, the atmosphere glowing on
+  the lit edge, both lights counted with two suns. Pictures stay in the GM's own world; the system ships only planets
+  made by code (rocky, desert, ice, ocean, jungle, gas).
+- **Quiet and vast.** Deep field (layers of stars, the band of the galaxy, one star pulsing); galactic rim (half stars,
+  half void, one far spiral galaxy); binary sunrise over a planet's edge.
+- **Close to something huge.** Low orbit (cloud bands, city lights on the night side); gas giant (striped storms, a great
+  oval storm, lightning inside); ring plane (ice and rock streaming past, the planet's shadow across them); shattered moon.
+- **Colour and cloud.** Emission nebula (pillars of red and gold gas); blue reflection nebula; dark nebula; supernova remnant.
+- **Dangerous places.** Asteroid field (rocks tumbling at several depths); ion storm (lightning, the map flashing);
+  black hole (bright ring, the stars behind it bent); pulsar (a sweeping beam); comet crossing over minutes.
+- **Signs of others.** Battle graveyard (dead hulks, sparks, debris); shipyard or station with running lights and
+  traffic; mined approach (blinking red points).
+- **In motion.** Hyperspace tunnel as a backdrop for scenes in transit; atmospheric entry; solar flare.
+- **The jump moment.** An effect the GM sets off from GM Tools: the stars stretch into lines, then the scene arrives.
+  A jump can change the backdrop in the same move (from the tunnel to a planet's orbit), so arriving is one click.
+- **Strange and rare.** Crystal field scattering starlight; a nebula that pulses as if breathing; twin worlds joined by
+  a bridge of glowing gas.
+
+Not wanted: a fleet engagement in the far distance.
+
 ## The Force
 
 - **Force powers.** 89 powers. Using one rolls Use the Force, sets it against the target's defense where the
