@@ -33,7 +33,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction when an opponent moves adjacent, spend a jet pack charge to fly your speed or withdraw.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction when an opponent moves adjacent, spend a jet pack charge to fly your speed or withdraw.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -21,7 +21,7 @@
     "rules": [
       "improvisedProficient"
     ],
-    "description": "<p>No attack penalty when fighting with an improvised weapon.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>No attack penalty when fighting with an improvised weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -32,7 +32,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you would fail a Persuasion check, make a Perception check as a free action against the same DC; on a success add +5 to the Persuasion result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you would fail a Persuasion check, make a Perception check as a free action against the same DC; on a success add +5 to the Persuasion result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -1127,7 +1127,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of a target within 12 squares that understands you. On a success, until the end of its next turn it takes -2 base speed and must spend its swift action to take a standard action.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of a target within 12 squares that understands you. On a success, until the end of its next turn it takes -2 base speed and must spend its swift action to take a standard action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

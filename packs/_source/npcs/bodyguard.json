@@ -774,7 +774,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "effects": [],
         "maxUses": 1,
         "usedCount": 0,

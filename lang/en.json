@@ -1855,7 +1855,11 @@
       "redirect.defense": "Defense of a friend its attacks are sent to",
       "weapon.smaller": "Sizes smaller the weapon counts as",
       "shop.less": "Per cent off a vendor's prices",
-      "speedCap": "Speed no higher than"
+      "speedCap": "Speed no higher than",
+      "reach": "Reach, added (squares)",
+      "armor.maxDex": "Armor: maximum Dexterity bonus, added",
+      "run.times": "Running: speed multiplied again by",
+      "force.uncounted": "A Force Point here is not the one a round (1)"
     },
     "SkillVia": "via",
     "Effect": {

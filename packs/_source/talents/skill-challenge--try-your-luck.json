@@ -21,7 +21,7 @@
     "rules": [
       "challengeLuck"
     ],
-    "description": "<p>When you fail in a skill challenge, choose an ally. Its next check with that same skill in the challenge rolls twice and keeps the better.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you fail in a skill challenge, choose an ally. Its next check with that same skill in the challenge rolls twice and keeps the better.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

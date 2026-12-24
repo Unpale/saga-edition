@@ -144,7 +144,7 @@
         "rules": [
           "crush"
         ],
-        "description": "<p>When you Pin a foe with a grapple attack, immediately deal bludgeoning damage equal to your unarmed or claw damage, whichever is higher.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When you Pin a foe with a grapple attack, immediately deal bludgeoning damage equal to your unarmed or claw damage, whichever is higher.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

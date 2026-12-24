@@ -38,7 +38,9 @@ const NAMES = /\b(min|max|floor|ceil)\b/g;
 /** A formula with dice in it, made ready to roll: its variables filled in, and a number of dice that is worked out ("(min(10, @classLevel))d6") put as a number. */
 export function readyDice(formula, data = {}) {
   const filled = String(formula ?? "").replace(/@([a-zA-Z][\w.]*)/g, (match, path) => { const v = path.split(".").reduce((o, k) => o?.[k], data); return Number.isFinite(v) ? String(v) : match; });
-  return filled.replace(/\(((?:[^()]|\([^()]*\))*)\)\s*d(\d+)/g, (match, count, faces) => /[@d]/.test(count) ? match : `${Math.max(0, evalFormula(count))}d${faces}`);
+  const dice = filled.replace(/((?:\b(?:min|max|floor|ceil))?\((?:[^()]|\([^()]*\))*\))\s*d(\d+)/g, (match, count, faces) => /@|\dd\d/.test(count) ? match : `${Math.max(0, evalFormula(count))}d${faces}`);
+  // (A sum of plain numbers besides, worked out: 1d6 + 3, not 1d6 + floor(7 / 2).)
+  return dice.replace(/\b(?:min|max|floor|ceil)\(((?:[^()]|\([^()]*\))*)\)(?!\s*d\d)/g, (match, inside) => /@|\dd\d|\d d\d/.test(inside) ? match : String(evalFormula(match)));
 }
 
 /**

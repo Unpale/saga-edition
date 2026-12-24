@@ -48,7 +48,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a free action on your turn, negate one mind-affecting effect targeting or affecting you.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, as a free action on your turn, negate one mind-affecting effect targeting or affecting you.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

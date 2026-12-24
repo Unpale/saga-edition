@@ -31,6 +31,7 @@ import { placeOf } from "./near.mjs";
 import { strengthCheck, squaresBack, driveBack } from "./contest.mjs";
 import { guardOf, hasItem, isShape } from "./powerfields.mjs";
 import { disarmAfter, disarmFlag, drainFrom, powerAnswered, rebuke, registerPowerDeeds } from "./powerdeeds.mjs";
+import { givenTo } from "./useresults.mjs";
 import { kindOf, pickTarget } from "./effects.mjs";
 import { inArea } from "./area.mjs";
 
@@ -571,7 +572,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     const sources = new Set([item.uuid, ...(ctx.always ?? []).map(r => r.item), ...(ctx.option ? [ctx.option.item] : []), ...(ctx.shaper ? [ctx.shaper.item] : [])]);
     for ( const [key, had] of Object.entries(ctx.given ?? {}) ) {
       if ( (key === "cost") || !had || (typeof had !== "object") ) continue;
-      const token = (key === "self") ? null : all.find(t => t.id === key);
+      const token = (key === "self") ? null : givenTo(key, all);
       const them = (key === "self") ? actor : token?.actor;
       if ( !them ) continue;
       const gone = them.effects.filter(e => sources.has(e.origin) && (e.flags?.[ID]?.fromActor === actor.uuid) && !e.flags?.[ID]?.maintains).map(e => e.id);

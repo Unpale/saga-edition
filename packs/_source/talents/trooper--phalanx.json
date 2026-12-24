@@ -23,7 +23,7 @@
     "rules": [
       "betterSoftCover"
     ],
-    "description": "<p>Soft cover you provide to an ally within 3 squares counts as improved cover.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Soft cover you provide to an ally within 3 squares counts as improved cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

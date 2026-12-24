@@ -28,7 +28,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a weapon you have Weapon Focus with. When its damage exceeds the target's damage threshold, add one die of damage. Can be taken more than once for different weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a weapon you have Weapon Focus with. When its damage exceeds the target's damage threshold, add one die of damage. Can be taken more than once for different weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl9f6ba995d",
   "name": "Made by MerenData",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Intimidating: it adds its Wisdom bonus to Persuasion checks to intimidate, and its Charisma bonus as well against droids.</p>",
     "template": {

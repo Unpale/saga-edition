@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, raise your damage threshold by your Independent Droid level.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, raise your damage threshold by your Independent Droid level.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

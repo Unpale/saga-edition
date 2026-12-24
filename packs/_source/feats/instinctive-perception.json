@@ -37,7 +37,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you reroll a Perception check and the second result you keep is lower, gain a temporary Force Point usable only on Perception checks, lost at the end of the encounter.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you reroll a Perception check and the second result you keep is lower, gain a temporary Force Point usable only on Perception checks, lost at the end of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

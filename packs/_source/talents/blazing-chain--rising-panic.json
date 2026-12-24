@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, as a reaction when an enemy damages an ally or moves it down the condition track, make a Use the Force check against that enemy's Will Defense; on success it moves -1 step, and at the bottom it flees instead of falling unconscious. Mind-affecting fear effect.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, as a reaction when an enemy damages an ally or moves it down the condition track, make a Use the Force check against that enemy's Will Defense; on success it moves -1 step, and at the bottom it flees instead of falling unconscious. Mind-affecting fear effect.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

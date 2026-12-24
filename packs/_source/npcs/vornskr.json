@@ -145,7 +145,7 @@
         "rules": [
           "combatReflexes"
         ],
-        "description": "<p>You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

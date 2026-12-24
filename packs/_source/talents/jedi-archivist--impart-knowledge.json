@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction, aid another on the Knowledge check of an ally within 6 squares, for Knowledge skills you are trained in.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a reaction, aid another on the Knowledge check of an ally within 6 squares, for Knowledge skills you are trained in.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

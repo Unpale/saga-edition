@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you charge a target unaware of you, it cannot make a Perception check to notice you until the attack resolves, even if you leave cover or concealment.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you charge a target unaware of you, it cannot make a Perception check to notice you until the attack resolves, even if you leave cover or concealment.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

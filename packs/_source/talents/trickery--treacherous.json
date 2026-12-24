@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When attacked while adjacent to a creature other than the attacker, move 1 square as a reaction and the attack targets that creature instead. Moving away from a threatening foe still provokes.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When attacked while adjacent to a creature other than the attacker, move 1 square as a reaction and the attack targets that creature instead. Moving away from a threatening foe still provokes.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

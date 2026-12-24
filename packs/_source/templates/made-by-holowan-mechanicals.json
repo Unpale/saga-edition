@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl99b231051",
   "name": "Made by Holowan Mechanicals",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Made to kill: once per encounter, one more die of damage on an attack.</p>",
     "template": {

@@ -3,7 +3,7 @@
   "_key": "!items!sagaTplfb3d52d3f",
   "name": "Made by Czerka Corporation",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Personable: it may use its Intelligence or Wisdom modifier for Persuasion instead of Charisma.</p>",
     "template": {

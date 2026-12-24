@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction when an opponent hits you, make a Use the Force check against its attack roll; if you match or beat it, add your Charisma modifier to your Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a reaction when an opponent hits you, make a Use the Force check against its attack roll; if you match or beat it, add your Charisma modifier to your Reflex Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

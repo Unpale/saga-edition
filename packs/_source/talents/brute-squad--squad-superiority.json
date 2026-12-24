@@ -21,7 +21,7 @@
     "rules": [
       "crowdFlat"
     ],
-    "description": "<p>A target adjacent to you and at least two of your allies is flat-footed against you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A target adjacent to you and at least two of your allies is flat-footed against you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

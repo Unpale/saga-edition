@@ -916,7 +916,7 @@ export function registerWorkstation() {
   onRelay("stationActor", async data => (await foundry.documents.Actor.implementation.create(data))?.id ?? false);
   Hooks.once("ready", async () => {
     // There is one, made by the GM the first time, and everyone owns it.
-    if ( !station() && game.users.activeGM?.isSelf ) await foundry.documents.Actor.implementation.create({ name: S("name"), type: "workstation", img: "icons/svg/anvil.svg", ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER } });
+    if ( !station() && game.users.activeGM?.isSelf ) await foundry.documents.Actor.implementation.create({ name: S("name"), type: "workstation", img: "icons/svg/upgrade.svg", ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER } });
     await claim();
     await settleDue();
   });

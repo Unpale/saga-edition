@@ -103,7 +103,7 @@ function displayOf(item, fields, gear) {
   const word = name => F[name] ? inWords(F[name], s[name]) : null;
   const tiles = [], used = new Set(["nickname", "history", "ammoLeft", "carry", "hands", "upgradeSlots", "stripped", "enlarged", "madeBy", "madeByName"]);
   const tile = (label, value, sub = "", ...names) => { for ( const n of names ) used.add(n); if ( (value !== null) && (value !== undefined) && (value !== "") ) tiles.push({ label, value, sub: sub || "" }); };
-  const money = n => n ? `${creditText(Number(n).toLocaleString("en-US"))}` : null;
+  const money = n => !n ? null : Number.isFinite(Number(n)) ? creditText(Number(n).toLocaleString("en-US")) : (F.cost?.choices ? word("cost") : String(n));
   const signed = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
   if ( item.type === "weapon" ) {
     tile(T("damage"), [s.damage, s.damage2].filter(Boolean).join(" / ") || null, word("damageType") ?? "", "damage", "damage2", "damageType");
@@ -622,7 +622,9 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       .flatMap(([name, field]) => {
         // A group of fields (a species' ability modifiers) shows as one input per member.
         if ( field instanceof foundry.data.fields.SchemaField ) {
-          return Object.entries(field.fields).map(([key, sub]) => ({ field: sub, name: `system.${name}.${key}`, value: stored[name]?.[key] }));
+          // (Lists and groups inside it have an editor of their own.)
+          const { SchemaField, ArrayField, ObjectField } = foundry.data.fields;
+          return Object.entries(field.fields).filter(([, sub]) => ![SchemaField, ArrayField, ObjectField].some(k => (sub instanceof k) && !(sub instanceof foundry.data.fields.SetField))).map(([key, sub]) => ({ field: sub, name: `system.${name}.${key}`, value: stored[name]?.[key] }));
         }
         return [{ field, name: `system.${name}`, value: stored[name] }];
       });

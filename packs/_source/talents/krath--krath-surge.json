@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

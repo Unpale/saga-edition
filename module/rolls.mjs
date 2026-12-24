@@ -584,6 +584,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   const notice = (attack || (use?.notice === false)) ? null : detectNotice(actor, targets);
   const melee = (attack?.kind === "melee") ? detectReach(actor, attack.item) : null;
   if ( fast ) {
+    if ( attack && !(await mayAttack(actor, { melee: attack.kind === "melee" })) ) return null;
     // An attack is a standard action of the turn.
     if ( attack && !use?.free && !(await takeAction(actor, "standard", { what: flavor, attack: true })) ) return null;
     // A use of a skill takes the action it says, with its usual difficulty.

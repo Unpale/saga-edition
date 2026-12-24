@@ -28,7 +28,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Return Intercept to your suite as a swift action without spending a Force Point.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Return Intercept to your suite as a swift action without spending a Force Point.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

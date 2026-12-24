@@ -21,7 +21,7 @@
     "rules": [
       "watchesBacks"
     ],
-    "description": "<p>While adjacent to at least one ally, enemies gain no flanking benefit against you or adjacent allies.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While adjacent to at least one ally, enemies gain no flanking benefit against you or adjacent allies.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

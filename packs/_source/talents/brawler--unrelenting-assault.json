@@ -70,7 +70,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When a melee attack misses or is negated, the target still takes damage equal to your Strength bonus (minimum 1), or twice that with a two-handed weapon.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When a melee attack misses or is negated, the target still takes damage equal to your Strength bonus (minimum 1), or twice that with a two-handed weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

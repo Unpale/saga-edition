@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl8b857c6e4",
   "name": "Made by Duwani Mechanical Products",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Once per encounter, at half its hit points or fewer, as a reaction: 5 bonus hit points, or damage threshold +5 for a round.</p>",
     "template": {

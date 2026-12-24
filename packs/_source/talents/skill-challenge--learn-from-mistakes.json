@@ -21,7 +21,7 @@
     "rules": [
       "challengeLearn"
     ],
-    "description": "<p>When you fail in a skill challenge, the next ally to act there gets +2 on a check using a different action and skill.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you fail in a skill challenge, the next ally to act there gets +2 on a check using a different action and skill.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

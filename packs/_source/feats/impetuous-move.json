@@ -31,7 +31,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you catch a second wind, you may regain only half the normal hit points to immediately move up to half your speed without provoking attacks of opportunity.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you catch a second wind, you may regain only half the normal hit points to immediately move up to half your speed without provoking attacks of opportunity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

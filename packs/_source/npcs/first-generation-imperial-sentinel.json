@@ -1575,7 +1575,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>When an effect would move you down the condition track, spend a Force Point and raise your Dark Side Score by 1 to negate it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When an effect would move you down the condition track, spend a Force Point and raise your Dark Side Score by 1 to negate it.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,

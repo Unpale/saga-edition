@@ -794,7 +794,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>A Bantha Rush pushes the target extra squares equal to half your Strength modifier, rounded down, for a minimum of 2 squares in total.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>A Bantha Rush pushes the target extra squares equal to half your Strength modifier, rounded down, for a minimum of 2 squares in total.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl6adfd76e0",
   "name": "Made by Tendrando Arms",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Made against the Yuuzhan Vong: +2 circumstance bonus to Reflex and Will Defense against them.</p>",
     "template": {

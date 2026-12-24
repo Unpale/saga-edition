@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl086f86382",
   "name": "Made by Colicoid Creation Nest",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Fearless: once per encounter, one attack ignores the penalties of its place on the condition track.</p>",
     "template": {

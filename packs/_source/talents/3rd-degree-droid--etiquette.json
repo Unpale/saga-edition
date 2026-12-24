@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A successful Persuasion check to change attitude shifts the target one extra step.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A successful Persuasion check to change attitude shifts the target one extra step.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

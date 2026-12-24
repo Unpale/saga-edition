@@ -26,7 +26,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>The Treat Injury DC to cure a poison you used rises by 5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>The Treat Injury DC to cure a poison you used rises by 5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

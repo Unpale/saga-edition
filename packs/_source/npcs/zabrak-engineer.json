@@ -700,7 +700,7 @@
         "rules": [
           "techSpecialist"
         ],
-        "description": "<p>Give a device, armor, weapon, droid or vehicle one special trait. Pay one-tenth of its cost or 1,000 credits, whichever is more; it takes 1 day per 1,000 credits, then a DC 20 Mechanics check with no taking 10 or 20. Failure loses the credits. Trained helpers cut the time and can aid.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Give a device, armor, weapon, droid or vehicle one special trait. Pay one-tenth of its cost or 1,000 credits, whichever is more; it takes 1 day per 1,000 credits, then a DC 20 Mechanics check with no taking 10 or 20. Failure loses the credits. Trained helpers cut the time and can aid.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

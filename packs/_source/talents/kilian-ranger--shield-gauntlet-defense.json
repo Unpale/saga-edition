@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a reaction, gain +2 Reflex Defense against one ranged attack. Requires an active shield gauntlet, awareness of the attack, and not being flat-footed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per turn, as a reaction, gain +2 Reflex Defense against one ranged attack. Requires an active shield gauntlet, awareness of the attack, and not being flat-footed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

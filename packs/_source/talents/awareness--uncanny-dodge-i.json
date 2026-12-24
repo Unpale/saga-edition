@@ -22,7 +22,7 @@
     "rules": [
       "uncannyDodge"
     ],
-    "description": "<p>You keep your Dexterity bonus to Reflex Defense when flat-footed or attacked by a hidden enemy, though not when immobilized. Applies to a vehicle you pilot.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You keep your Dexterity bonus to Reflex Defense when flat-footed or attacked by a hidden enemy, though not when immobilized. Applies to a vehicle you pilot.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

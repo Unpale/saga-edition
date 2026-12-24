@@ -619,7 +619,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of every enemy within 6 squares that can see or hear you. Each beaten enemy loses a move action on its next turn; beaten by 10 or more, it is also flat-footed until the start of your next turn. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of every enemy within 6 squares that can see or hear you. Each beaten enemy loses a move action on its next turn; beaten by 10 or more, it is also flat-footed until the start of your next turn. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

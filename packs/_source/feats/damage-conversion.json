@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When damage from an attack (not area, ion or Force) reaches your damage threshold, take 10 extra damage instead of moving down the condition track. Each further use in the encounter adds 5 more.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When damage from an attack (not area, ion or Force) reaches your damage threshold, take 10 extra damage instead of moving down the condition track. Each further use in the encounter adds 5 more.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

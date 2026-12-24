@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl4ed5c4ff4",
   "name": "Made by Veril Line Systems",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Resilient: once a day a DC 20 Endurance check extends its run time by 25 hours, or moves it 1 step up its condition track.</p>",
     "template": {

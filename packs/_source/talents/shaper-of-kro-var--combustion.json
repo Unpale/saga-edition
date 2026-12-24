@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point as a swift action to add 1d6 fire damage to a single-target damaging Force Power; the target catches fire.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend a Force Point as a swift action to add 1d6 fire damage to a single-target damaging Force Power; the target catches fire.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

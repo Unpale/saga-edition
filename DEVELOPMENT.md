@@ -1907,3 +1907,27 @@ Four optional rules, each a world setting and off by default (`RULES` in `forcep
 - **Slow atonement** (`slowAtonement`) changes what lowering the score with a Force Point takes. The GM is offered the day on the clock.
 - Not optional: once the score has reached Wisdom, a Force Point no longer lowers it (`lostToDark` in `forcepoints.mjs`). The heroic act is the GM changing the score.
 - A skill use with `onlyWithRule` is left out of the lists while its rule is off.
+
+## What was built when every item was read against its rule
+
+Every talent, feat, species, class, Force item, maneuver and creature ability was compared with the text of its rule and put right. The fields this needed are explained where they are declared, in `module/data/item.mjs`; each works for any item that sets it, and none knows an item by name.
+
+- **Who may not attack whom** (`attacks.mjs`): `noAttackOn` and what ends it, `endsWhenTried`. A player is refused, the GM is warned; a roll without the dialog asks too. Also here: what the earlier attacks of the same turn hit, how far the attacker has gone, damage halved on a miss, and `sacrifices` (something done in place of an attack of opportunity).
+- **Against Strength** (`contest.mjs`): Force Thrust, Repulse and the like. The creature rolls with its base attack bonus, size and footing, and is driven back.
+- **Squads** (`allies.mjs`): `squad` and `squadMost`. Named once in a fight and kept in the leader's flag. `turnsRunning` is something done by the same action several turns in a row.
+- **Zones** (`zone.mjs`): `placesZone`, `endsZone`, `inZone`. The zone is a region of the scene, one for each maker. `ground.mjs` asks for its difficult ground through `globalThis.SAGA_roughZones`, because importing it would go round in a circle.
+- **Poison of one's own** (`poison.mjs`): `poisonAttack`, `poisonDamage`, `poisonDc` put a hazard on a blade in hand; the next hit that deals damage tries it.
+- **Powers** (`powerdeeds.mjs`, arithmetic in `powerfields.mjs`): disarming, hurling, draining, Rebuke. What a power gave each creature is noted under its token, or under the actor where the token is linked: look it up with `givenTo` in `useresults.mjs`, never by token id alone.
+- **Skills and Initiative** (`skilldeeds.mjs`): Initiative rolled again, friends shaken out of surprise, a power handed over, one more use of something.
+- **A use that answers an attack** carries that attack's message id in the flag `answers` of its own card; Redirect Shot and the like find the shot there.
+- **`readyDice`** also works out sums of plain numbers, so a card reads "1d6 + 3".
+- **Copies on ready-made sheets**: `node tools/sync-changed.cjs <folder with the old _source> [--write]` carries changed items to them in three ways: a field takes the new value only where it still holds the old one. Keep a copy of `packs/_source` before editing in bulk.
+- Tests: `attacks`, `contest`, `creatures`, `effects`, `force`, `namedfeats`, `ships`, `skills`, `contentwords` in `tools/tests`.
+
+Not built, each left as a note, a tick or a button:
+
+- **On the map**: Heavy Fire Zone's watched area, Aversion's moving difficult ground, Autofire Sweep's cone from another square, Expanded Sensors' shared sight, Sidestep's diagonals, the Blaster Turret talents (the turret has no token; it fires from its owner).
+- **Cortosis**: Cortosis Defense, Retaliation and Gauntlet Block, and the second half of Armored Mandalorian.
+- **Checks inside something else**: Halt's grapple against the attack's die, Maniacal Charge against everybody passed, Force Suppression, Steel Mind, Gradual Resistance, Master Manipulator's die kept for later, Leading Feint for one ally only.
+- **Changing an item's own numbers**: Hasty Modification, Signature Device, Siang Lance Mastery, Staggering Attack with more than one die.
+- **Others**: Kel Dor masks as gear, a Shard's droid systems, Stolen Form, Lead by Example, Squadron Tactics, Deep Space Raider's shut-down systems, a living vehicle healed with Treat Injury.

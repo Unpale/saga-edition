@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When a Force power you use damages creatures, you may immediately intimidate one of them with Persuasion as a free action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When a Force power you use damages creatures, you may immediately intimidate one of them with Persuasion as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

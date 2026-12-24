@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you succeed with Search Your Feelings, gain a temporary Force Point usable until the encounter ends. Spending it toward an unfavorable outcome raises your Dark Side Score by 1; on a dark side action it rises by 2 instead.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you succeed with Search Your Feelings, gain a temporary Force Point usable until the encounter ends. Spending it toward an unfavorable outcome raises your Dark Side Score by 1; on a dark side action it rises by 2 instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -35,7 +35,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage an opponent in melee, feint it with Deception as a swift action. On a success, it is flat-footed against the first attack by an ally within 12 squares you choose before your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage an opponent in melee, feint it with Deception as a swift action. On a success, it is flat-footed against the first attack by an ally within 12 squares you choose before your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

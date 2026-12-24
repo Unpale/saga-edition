@@ -996,7 +996,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check. On a success, droid allies who can hear you gain Double Attack with one weapon group you are proficient with until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check. On a success, droid allies who can hear you gain Double Attack with one weapon group you are proficient with until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

@@ -3,7 +3,7 @@
   "_key": "!items!sagaTplc8ba79a47",
   "name": "Shaped Beast: Improved Natural Weapons",
   "type": "trait",
-  "img": "icons/svg/claw.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "description": "<p>A beast altered by Yuuzhan Vong shapers; each alteration is its own template, and each raises its challenge level by 1. Force-users can still sense it.</p><p>An extra die of damage on each natural weapon.</p>",
     "template": {

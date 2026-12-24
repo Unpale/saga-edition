@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A creature that targets you with a [Mind-Affecting] power takes Force damage equal to 1d6 x your Wisdom modifier, minimum x1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A creature that targets you with a [Mind-Affecting] power takes Force damage equal to 1d6 x your Wisdom modifier, minimum x1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl754d860bc",
   "name": "Made by Roche",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Easy to modify: +5 circumstance bonus on Mechanics checks to modify its appendages, accessories and tools mounted on appendages (not when it works on itself).</p>",
     "template": {

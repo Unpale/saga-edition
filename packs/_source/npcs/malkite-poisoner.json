@@ -1328,7 +1328,7 @@
         "rules": [
           "poisonDeniesDex"
         ],
-        "description": "<p>A target you poison loses its Dexterity bonus to Reflex Defense while it stays poisoned.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>A target you poison loses its Dexterity bonus to Reflex Defense while it stays poisoned.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

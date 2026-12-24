@@ -27,7 +27,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Restore 5 points of Shield Rating (up to normal) with two swift actions and no Endurance check needed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Restore 5 points of Shield Rating (up to normal) with two swift actions and no Endurance check needed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

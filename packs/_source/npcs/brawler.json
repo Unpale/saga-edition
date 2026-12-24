@@ -1059,7 +1059,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter each, as a standard action, make one melee attack and then, until your next turn, as a reaction: gain +5 Reflex Defense against one attack, gain +5 Fortitude or Will Defense against one attack, or move up to 2 squares without provoking.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter each, as a standard action, make one melee attack and then, until your next turn, as a reaction: gain +5 Reflex Defense against one attack, gain +5 Fortitude or Will Defense against one attack, or move up to 2 squares without provoking.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

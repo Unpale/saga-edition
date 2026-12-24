@@ -3,7 +3,7 @@
   "_key": "!items!sagaTplf767d7981",
   "name": "Made by Industrial Automaton",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Familiar to technicians: trained in Mechanics, it adds its Intelligence bonus (at least 1) to the +2 when it aids another's Mechanics check.</p>",
     "template": {

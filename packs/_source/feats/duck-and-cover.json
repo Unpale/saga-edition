@@ -33,7 +33,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per turn, when an area attack targeting you misses, move 2 squares as a reaction. This movement does not provoke attacks of opportunity.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per turn, when an area attack targeting you misses, move 2 squares as a reaction. This movement does not provoke attacks of opportunity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

@@ -2,7 +2,7 @@
   "_id": "sagaL9676733cbc4",
   "name": "Oxygen Bottle",
   "type": "forceRegimen",
-  "img": "icons/svg/meditation.svg",
+  "img": "icons/svg/aura.svg",
   "system": {
     "time": "1 hour",
     "needs": "A glass bottle with a vac-seal stopper",

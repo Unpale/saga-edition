@@ -3,7 +3,7 @@
   "_key": "!items!sagaTpl9f7e362a7",
   "name": "Made by Serv-O-Droid",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Reliable: when it recharges, once a day, it removes one persistent condition that needs repairs and so moves 1 step up its condition track.</p>",
     "template": {

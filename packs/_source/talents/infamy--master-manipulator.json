@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a successful Persuasion check, immediately make a second Persuasion check against the same target, for the same or a different use.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a successful Persuasion check, immediately make a second Persuasion check against the same target, for the same or a different use.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, when your Hunter's Target tries to withdraw, you may make an attack of opportunity against it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per turn, when your Hunter's Target tries to withdraw, you may make an attack of opportunity against it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

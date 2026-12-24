@@ -3,7 +3,7 @@
   "_key": "!items!sagaTplef615fba9",
   "name": "Made by Imperial Department of Military Research",
   "type": "trait",
-  "img": "icons/svg/cog.svg",
+  "img": "icons/svg/clockwork.svg",
   "system": {
     "description": "<p>Traits of a droid of this maker (optional).</p><p>Built with tracking and recording gear: it sends its records on command to a reporting station or the nearest Imperial installation.</p>",
     "template": {

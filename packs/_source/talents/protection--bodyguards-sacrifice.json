@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction, take any or all of the damage from a successful attack against an adjacent ally; it takes the rest. Not again until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a reaction, take any or all of the damage from a successful attack against an adjacent ally; it takes the rest. Not again until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

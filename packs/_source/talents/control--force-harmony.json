@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, activate a Force Talent that needs a Force Point without spending one.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, activate a Force Talent that needs a Force Point without spending one.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, a DC 15 Use the Force check detects energy fields and electronic devices within 12 squares. When damaging a shielded creature or vehicle, success lowers its shield rating by 5 against your attacks until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, a DC 15 Use the Force check detects energy fields and electronic devices within 12 squares. When damaging a shielded creature or vehicle, success lowers its shield rating by 5 against your attacks until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

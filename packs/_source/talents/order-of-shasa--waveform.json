@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action when you use a [Telekinetic] power, add your Charisma modifier (minimum +1) to its damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action when you use a [Telekinetic] power, add your Charisma modifier (minimum +1) to its damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

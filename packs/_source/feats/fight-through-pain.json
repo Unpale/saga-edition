@@ -22,7 +22,7 @@
     "rules": [
       "willThreshold"
     ],
-    "description": "<p>You may use your Will Defense instead of your Fortitude Defense to determine your damage threshold.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You may use your Will Defense instead of your Fortitude Defense to determine your damage threshold.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

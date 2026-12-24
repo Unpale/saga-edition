@@ -38,7 +38,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When an enemy you damaged this encounter drops to 0 hit points, return one spent Force power to your suite as a free action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When an enemy you damaged this encounter drops to 0 hit points, return one spent Force power to your suite as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

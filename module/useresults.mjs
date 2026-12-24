@@ -47,6 +47,9 @@ export async function applyByResult(actor, item, { total, success = null, by = 0
   return [...new Set(said)];
 }
 
+/** Whose token what was given is noted under: a token of its own, or the creature a linked one stands for. */
+export const givenTo = (key, tokens) => tokens.find(t => (t.id === key) || (t.document?.actorLink && (t.actor?.id === key)));
+
 /**
  * Take back what an earlier working-out of a roll put on creatures: effects from these sources, steps on the
  * condition track, a change of attitude, hit points given back. Damage dealt is not undone.
@@ -54,7 +57,7 @@ export async function applyByResult(actor, item, { total, success = null, by = 0
 export async function takeBack(actor, given, sources, tokens) {
   for ( const [key, had] of Object.entries(given ?? {}) ) {
     if ( !had || (typeof had !== "object") ) continue;
-    const token = (key === "self") ? null : tokens.find(t => t.id === key);
+    const token = (key === "self") ? null : givenTo(key, tokens);
     const them = (key === "self") ? actor : token?.actor;
     if ( !them ) continue;
     const gone = them.effects.filter(e => sources.has(e.origin) && (e.flags?.[ID]?.fromActor === actor.uuid) && !e.flags?.[ID]?.maintains).map(e => e.id);

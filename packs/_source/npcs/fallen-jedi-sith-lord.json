@@ -584,7 +584,7 @@
         "rules": [
           "combatReflexes"
         ],
-        "description": "<p>You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1489,7 +1489,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

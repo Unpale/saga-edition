@@ -33,7 +33,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Each successful Learn Secret Information use of Gather Information gives you 1 Force Point. At most 3 per level, and never more than the Force Points you gained at your current level.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Each successful Learn Secret Information use of Gather Information gives you 1 Force Point. At most 3 per level, and never more than the Force Points you gained at your current level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

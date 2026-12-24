@@ -1180,7 +1180,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per turn as a swift action, make a Use the Force check to touch the mind of an indifferent or better beast within 12 squares in sight. It makes a Perception check and you perceive what it does, and share its line of sight until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Once per turn as a swift action, make a Use the Force check to touch the mind of an indifferent or better beast within 12 squares in sight. It makes a Perception check and you perceive what it does, and share its line of sight until the end of your turn.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

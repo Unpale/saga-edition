@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>If you aim before a ranged attack and hit, the target is also knocked prone, unless it is two or more sizes larger than you.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>If you aim before a ranged attack and hit, the target is also knocked prone, unless it is two or more sizes larger than you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
         "label": "",

@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A successful Mechanics repair restores an extra 1d8 hit points. An ally you aid on a repair gets the same, once per check.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A successful Mechanics repair restores an extra 1d8 hit points. An ally you aid on a repair gets the same, once per check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

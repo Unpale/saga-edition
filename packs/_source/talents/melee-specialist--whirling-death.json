@@ -33,7 +33,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While you wield a melee weapon, each enemy that begins its turn adjacent to you takes damage equal to your Strength bonus.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While you wield a melee weapon, each enemy that begins its turn adjacent to you takes damage equal to your Strength bonus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

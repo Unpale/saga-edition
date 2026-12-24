@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you hit with a melee attack, you can deal half damage to swap places with the target, if it is no more than one size larger. This movement does not provoke attacks of opportunity.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you hit with a melee attack, you can deal half damage to swap places with the target, if it is no more than one size larger. This movement does not provoke attacks of opportunity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -591,7 +591,9 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     // What its result does.
     // Set against an attack made on the user: who made it, so that what the use does about that attack is for their damage alone.
     const struck = answered, shield = ally ? (ally.token ?? ally.getActiveTokens?.(false, true)[0]) : null;
-    await message.update({ [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, attacker: struck?.flags[ID].roll.actor ?? "", ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: aimed.map(token => ({ scene: token.document.parent.id, token: token.id })) } });
+    // (The attack it answers: whatever follows from that, a shot sent on or a word to its maker, reads it there. A name given already stands.)
+    if ( struck && !message.flags?.[ID]?.answers ) message.sagaAnswers = struck.id;
+    await message.update({ ...((struck && !message.flags?.[ID]?.answers) ? { [`flags.${ID}.answers`]: struck.id } : {}), [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, attacker: struck?.flags[ID].roll.actor ?? "", ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: aimed.map(token => ({ scene: token.document.parent.id, token: token.id })) } });
     const { settleUse } = await import("./useresults.mjs");
     await settleUse(actor, message, message.flags?.[ID]?.roll?.total ?? message.rolls?.[0]?.total ?? 0, true);
   }

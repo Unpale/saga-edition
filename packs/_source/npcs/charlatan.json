@@ -448,7 +448,7 @@
         "rules": [
           "combatReflexes"
         ],
-        "description": "<p>You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>You may make extra Attacks of Opportunity per round equal to your Dexterity modifier, and you can make them while flat-footed. Still one attack per triggering event.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1060,7 +1060,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a swift action, make a Deception check against the Will Defense of an enemy within 6 squares in sight. On a success it takes -5 on attacks against you until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a swift action, make a Deception check against the Will Defense of an enemy within 6 squares in sight. On a success it takes -5 on attacks against you until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1124,7 +1124,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per turn, as a swift action, make a Persuasion check against the Will Defense of opponents in sight. Those beaten cannot attack you while an ally is within 6 squares of you. Not with Draw Fire in the same round.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per turn, as a swift action, make a Persuasion check against the Will Defense of opponents in sight. Those beaten cannot attack you while an ally is within 6 squares of you. Not with Draw Fire in the same round.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

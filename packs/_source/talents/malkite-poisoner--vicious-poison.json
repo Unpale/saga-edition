@@ -26,7 +26,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Poisons you use gain +2 on their attack rolls against the target's Fortitude Defense.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Poisons you use gain +2 on their attack rolls against the target's Fortitude Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

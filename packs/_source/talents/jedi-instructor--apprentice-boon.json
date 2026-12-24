@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction, spend a Force Point to add to the Use the Force check of an ally within 12 squares with a lower Use the Force bonus than yours, rolling dice for your level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a reaction, spend a Force Point to add to the Use the Force check of an ally within 12 squares with a lower Use the Force bonus than yours, rolling dice for your level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

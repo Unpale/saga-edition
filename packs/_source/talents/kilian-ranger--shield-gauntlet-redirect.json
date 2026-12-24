@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a successful Shield Gauntlet Deflect against a single blaster bolt, make an immediate ranged attack against another target in sight within 6 squares for normal weapon damage. Not usable on autofire.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a successful Shield Gauntlet Deflect against a single blaster bolt, make an immediate ranged attack against another target in sight within 6 squares for normal weapon damage. Not usable on autofire.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,
