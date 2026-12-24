@@ -2013,6 +2013,17 @@ own Astrogate. The jump's card carries `flags.jumped` (the ship) with the days a
 arrival (`confirmArrival`), at the destination or at another world: the party is there, the visit is dated with the world clock, the journey
 between the two worlds is remembered, and a chat card flagged `galaxy.kind: "arrival"` makes every client show the world's card (`showArrival`).
 
+**One way to plot a jump.** `astrogate(ship, crew, view, { skill, who, crewOf })` in galaxy.mjs is the dialog, the check and what comes of it;
+the chart calls it through `plotJump`, and the ship sheet's Astrogate (`astrogate` in vehicle.mjs) is one line that calls it too, so both have the
+five steps by the age of the data. From the sheet with no course set on the chart there is no destination: the choice for the way into the uncharted
+region is offered unticked.
+
+**A bad course.** Failed twice, the ship's step and damage are applied by whoever may change the ship (else by the GM's client, from the card's
+`galaxy.kind: "mishap"` flag; `mishapChanges`, `disabledBy`). Everyone sees only that the jump went wrong. If it disabled the ship, the GM's
+client rolls the space travel hazard tables of the Tables compendium (`drawHazards`: a d20 for how bad, a d20 on that table, two more on a 20) and
+whispers the result to the GMs alone (`hazardCard`): each hazard with "Change" (any entry of the three tables from the search window, or "Nothing
+happens"), "One more", and "Tell the Players", which posts what is left for everyone. Nothing of a hazard is applied by itself.
+
 **Data.** World setting `galaxy`: `{ map: { img, w, h }, worlds: [{ id, name, x, y (0 to 1 on the picture), region, img, gravity, atmosphere,
 climate, hazard: { uuid, name } | null }], at, ship (a vehicle's uuid), course: { from, to, state: "plotted" | "jump", days, late, lost, started } | null,
 visits: [{ world, time }], journeys: [{ from, to, time }] }`. Only the GM writes it; what a player does reaches it through the chat cards.

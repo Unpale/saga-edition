@@ -186,3 +186,7 @@
 .saga-galaxy .deck::after { content: ""; flex: none; height: 16px; }
 .saga-galaxy .deck:has(footer)::after { content: none; }
 .saga-galaxy .vista { aspect-ratio: 2 / 1; }
+/* A ship lost on the way: the GM's own card */
+.saga-galaxy-card .hazard { margin: 0 0 6px; padding: 6px 8px; border: 1px solid var(--saga-line, #36435a); border-left: 2px solid var(--saga-alert, #f07a66); background: var(--saga-well, #10161f); }
+.saga-galaxy-card .hazard .text p { margin: 0 0 5px; }
+.saga-galaxy-card.lost > button { margin: 0 6px 0 0; }

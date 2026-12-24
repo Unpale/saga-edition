@@ -909,34 +909,9 @@ export async function collide(vehicle, crew, target, { hit = true, view = vehicl
       targets: target ? [{ scene: target.parent.id, token: target.id }] : [] }, vehicleSelf: vehicle.uuid } } });
 }
 
-/** Plot a jump through hyperspace: a Use Computer check, and what comes of it. */
+/** Plot a jump through hyperspace: the same way as from the star chart (galaxy.mjs), so the two never differ. */
 async function astrogate(vehicle, crew, view, skill = "useComputer") {
-  const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: V("act.astrogate"), icon: "fa-solid fa-route" }, classes: ["saga", "saga-roll-window"], position: { width: 420 }, rejectClose: false,
-    content: `<div class="saga-roll-dialog">
-      <div class="form-group"><label>${escape(V("astro.data"))}</label><div class="form-fields"><select name="data"><option value="current">${escape(V("astro.current", { dc: R().astrogation.current }))}</option><option value="none">${escape(V("astro.none", { dc: R().astrogation.none }))}</option></select></div></div>
-      <label class="saga-tick"><input type="checkbox" name="navicomputer" checked><span>${escape(V("astro.navicomputer"))}</span></label>
-      <label class="saga-tick"><input type="checkbox" name="holonet" checked><span>${escape(V("astro.holonet"))}</span></label>
-      <label class="saga-tick"><input type="checkbox" name="rushed"><span>${escape(V("astro.rushed"))}</span></label></div>`,
-    ok: { label: V("astro.button"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
-  if ( !picked ) return;
-  const a = astrogation(picked);
-  const check = { skill, extra: a.mod, dc: a.dc, role: "systemOperator", use: "use-computer-astrogate", tags: ["Astrogate"], computer: true };
-  const first = await crewCheck(vehicle, crew, { ...check, title: V("act.astrogate") });
-  if ( !first ) return;
-  if ( first.pass ) {
-    const days = await new foundry.dice.Roll(`${R().astrogation.days} * @drive`, { drive: view.hyperdrive }).evaluate();
-    return days.toMessage({ speaker: speakerOf(vehicle), flavor: escape(V("astro.arrives", { name: vehicle.name, drive: view.hyperdrive })), flags: { [ID]: { jumped: vehicle.uuid } } });
-  }
-  // An error: a second check, same modifier and DC, may catch it before the jump.
-  const second = await crewCheck(vehicle, crew, { ...check, title: V("astro.recheck") }) ?? first;
-  if ( second.pass ) return say(vehicle, V("astro.caught", { name: vehicle.name }));
-  const damage = mishapDamage(vehicle.system.hp.max, a.dc, second.total);
-  await vehicle.update({ "system.condition": Math.min(BOTTOM(), vehicle.system.condition + 1), "system.conditionPersistent": true, "system.hp.value": Math.max(0, vehicle.system.hp.value - damage) });
-  const lost = (vehicle.system.condition >= BOTTOM()) || (vehicle.system.hp.value <= 0);
-  if ( lost ) return say(vehicle, V("astro.lost", { name: vehicle.name, damage }), `<div class="saga-effect-card"><button type="button" data-saga-space-hazard><i class="fa-solid fa-dice-d20" inert></i> ${escape(V("astro.hazardButton"))}</button></div>`);
-  await say(vehicle, V("astro.mishap", { name: vehicle.name, damage }));
-  const late = await new foundry.dice.Roll(`${R().astrogation.days} * @drive * 2`, { drive: view.hyperdrive }).evaluate();
-  return late.toMessage({ speaker: speakerOf(vehicle), flavor: escape(V("astro.arrivesLate", { name: vehicle.name, drive: view.hyperdrive })), flags: { [ID]: { jumped: vehicle.uuid } } });
+  return (await import("./galaxy.mjs")).astrogate(vehicle, crew, view, { skill });
 }
 
 /** A space travel hazard for a ship a bad course disabled: its severity, then the mishap, from the Tables compendium. On a 20, two more. */

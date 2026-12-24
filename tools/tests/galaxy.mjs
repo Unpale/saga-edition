@@ -63,6 +63,25 @@ t(X.progress(under, 3 * 86400) === 0.5 && X.progress(under, 0) === 0 && X.progre
 t(X.progress({ ...under, lost: true }, 3 * 86400) === null && X.progress({ ...under, state: "plotted" }, 3 * 86400) === null && X.progress({ ...under, days: null }, 3 * 86400) === null && X.progress(null, 0) === null, "nobody knows how far");
 t(X.sceneGravity({ gravity: "normal" }, { gravity: "low" }) === "low" && X.sceneGravity({ gravity: "high", gravityOwn: true }, { gravity: "low" }) === "high" && X.sceneGravity({}, null) === "normal" && X.sceneGravity({ gravity: "zero" }, null) === "zero", "a scene's gravity: its own, else its world's");
 
+// A bad course: what it does to the ship, and what a ship lost on the way meets.
+t(X.disabledBy({ condition: 3, hp: { value: 50 } }, 5, 5) === false && X.disabledBy({ condition: 4, hp: { value: 50 } }, 5, 5) && X.disabledBy({ condition: 0, hp: { value: 5 } }, 5, 5), "disabled by the step or by the damage");
+t(same(X.mishapChanges({ condition: 1, hp: { value: 30 } }, 12, 5), { "system.condition": 2, "system.conditionPersistent": true, "system.hp.value": 18 }) && X.mishapChanges({ condition: 5, hp: { value: 3 } }, 12, 5)["system.hp.value"] === 0 && X.mishapChanges({ condition: 5, hp: { value: 3 } }, 12, 5)["system.condition"] === 5, "a persistent step and the damage, never past the end");
+const src = f => JSON.parse(read(`packs/_source/tables/${f}.json`)).results.map(r => ({ id: r._id, name: r.name, range: r.range }));
+const T = { severity: src("space-travel-hazards"), Minor: src("space-travel-hazards-minor"), Moderate: src("space-travel-hazards-moderate"), Major: src("space-travel-hazards-major") };
+for ( const s of X.GALAXY.severities ) { t(T.severity.some(r => r.name === s), `the severity table names ${s}`); for ( let n = 1; n <= 20; n++ ) t(!!X.entryAt(T[s], n), `${s} has an entry for ${n}`); }
+for ( let n = 1; n < X.GALAXY.twice; n++ ) t(X.GALAXY.severities.includes(X.entryAt(T.severity, n)?.name), `severity for ${n}`);
+const dice = list => { const q = [...list]; return () => q.shift(); };
+t(same(await X.drawHazards(T, dice([3, 1])), [{ table: "Minor", id: T.Minor[0].id }]), "a minor hazard");
+t(same(await X.drawHazards(T, dice([14, 20])), [{ table: "Moderate", id: X.entryAt(T.Moderate, 20).id }]) && (await X.drawHazards(T, dice([15, 1])))[0].table === "Major", "moderate to 14, major above");
+t(same((await X.drawHazards(T, dice([20, 2, 1, 16, 1]))).map(p => p.table), ["Minor", "Major"]), "a 20 brings two");
+const deep = await X.drawHazards(T, () => 20);
+t(deep.length === 8 && deep.every(p => p.table === "Major"), "and no deeper than three times: a 20 is then the worst");
+const P = [{ table: "Minor", id: T.Minor[0].id }];
+t(X.hazardOf(T, P[0]).name === T.Minor[0].name && X.hazardOf(T, { table: "", id: "" }) === null && X.hazardOf(null, P[0]) === null, "the entry a pick stands for");
+t(same(X.changedPicks(P, "0", { table: "", id: "" }), [{ table: "", id: "" }]) && X.changedPicks(P, "add", { table: "Major", id: "x" }).length === 2 && same(X.changedPicks(P, "5", { table: "Major", id: "x" }), P), "the GM changes one, drops one, adds one");
+t(/galaxy\.mjs"\)\)\.astrogate\(vehicle, crew, view, \{ skill \}\)/.test(read("module/vehicle.mjs")), "the ship's sheet plots a jump the chart's way");
+for ( const s of X.GALAXY.severities ) t(typeof JSON.parse(read("lang/en.json")).SAGA.Galaxy.severity[s] === "string", `words severity ${s}`);
+
 // Every word it asks for is there, and what it leans on in the rest of the system.
 const lang = JSON.parse(read("lang/en.json")).SAGA, word = (root, key) => key.split(".").reduce((o, k) => o?.[k], root);
 for ( const f of ["module/galaxy.mjs", "module/galaxy-window.mjs"] ) {

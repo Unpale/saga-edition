@@ -11021,6 +11021,19 @@
         "mark": "Mark it",
         "save": "Save the record",
         "remove": "Strike it off the chart"
+      },
+      "severity": {
+        "Minor": "Minor hazard",
+        "Moderate": "Moderate hazard",
+        "Major": "Major hazard"
+      },
+      "hazard": {
+        "title": "Lost on the Way",
+        "intro": "{name} dropped out of hyperspace. Only you see this: keep what the table gave, change it or drop it, then tell the players what you decide.",
+        "none": "Nothing happens",
+        "change": "Change",
+        "add": "One more",
+        "tell": "Tell the Players"
       }
     }
   }
