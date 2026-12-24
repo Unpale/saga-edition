@@ -1181,6 +1181,12 @@
             "value": 3,
             "condition": "",
             "skillUse": "mechanics-jury-rig"
+          },
+          {
+            "target": "use.stepsPersistent",
+            "value": 1,
+            "condition": "",
+            "skillUse": "mechanics-jury-rig"
           }
         ],
         "effects": [],

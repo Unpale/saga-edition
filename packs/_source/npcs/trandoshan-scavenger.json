@@ -369,7 +369,10 @@
             "confirm": true,
             "dice": 1,
             "state": [],
-            "actionTimes": 2
+            "actionTimes": 2,
+            "insteadOf": [
+              "Rapid Strike"
+            ]
           }
         ],
         "effects": [],

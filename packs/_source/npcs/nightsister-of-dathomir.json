@@ -1082,7 +1082,7 @@
             "regains": "power",
             "uses": "1",
             "usesPer": "encounter",
-            "regainsOnly": "dark side"
+            "regainsOnly": "darkSide"
           }
         ],
         "grantedSkills": [],

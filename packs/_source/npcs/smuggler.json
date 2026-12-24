@@ -1047,6 +1047,13 @@
             "when": [],
             "action": "swift",
             "skillUse": "stealth-conceal-item"
+          },
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "condition": "",
+            "action": "swift",
+            "skillUse": "stealth-conceal-item"
           }
         ],
         "effects": [],

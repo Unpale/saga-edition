@@ -1349,7 +1349,7 @@
         "damageTypeMode": "",
         "oneHandPenalty": false,
         "damage2": "",
-        "thrown": false,
+        "thrown": true,
         "reach": 0,
         "carry": "carried",
         "hands": 1,
@@ -1359,7 +1359,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "plural": "Thud Bugs"
       },
       "effects": [],
       "folder": null,

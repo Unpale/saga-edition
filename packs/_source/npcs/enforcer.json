@@ -996,7 +996,18 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "weapon.clubEnd",
+            "value": 1,
+            "condition": "",
+            "weaponNames": [
+              "Bayonet",
+              "Vibrobayonet",
+              "Stun Bayonet"
+            ]
+          }
+        ],
         "grantedSkills": [],
         "rules": [
           "gunClub"

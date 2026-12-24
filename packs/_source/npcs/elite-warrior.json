@@ -697,7 +697,8 @@
             "modifiers": [
               {
                 "target": "defense.reflex",
-                "value": -2
+                "value": -2,
+                "formula": "min(1, @owned.dodge)"
               }
             ]
           },
@@ -1475,7 +1476,18 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "weapon.clubEnd",
+            "value": 1,
+            "condition": "",
+            "weaponNames": [
+              "Bayonet",
+              "Vibrobayonet",
+              "Stun Bayonet"
+            ]
+          }
+        ],
         "grantedSkills": [],
         "rules": [
           "gunClub"

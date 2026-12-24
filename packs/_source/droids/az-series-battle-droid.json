@@ -371,7 +371,8 @@
             "modifiers": [
               {
                 "target": "defense.reflex",
-                "value": -2
+                "value": -2,
+                "formula": "min(1, @owned.dodge)"
               }
             ]
           },

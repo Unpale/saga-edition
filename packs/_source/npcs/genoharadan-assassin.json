@@ -1065,7 +1065,7 @@
                 "target": "attack.ranged",
                 "value": 2,
                 "state": [
-                  "holdingRanged"
+                  "holdingOnlyRanged"
                 ],
                 "unless": [
                   "vehicleWeapon"
