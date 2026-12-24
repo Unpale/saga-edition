@@ -147,7 +147,7 @@
 #saga-arrival {
   --saga-hull: #18202c; --saga-panel: #222c3b; --saga-well: #10161f; --saga-line: #36435a; --saga-edge: #647590; --saga-text: #e9e4d4; --saga-dim: #9eabbf; --saga-amber: #f0a83a; --saga-cyan: #6ad3e6;
   --saga-display: "Saga Credit", "Bruno Ace", "Signika", sans-serif; --saga-body: "Saga Credit", "Signika", "Segoe UI", sans-serif;
-  position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(8, 12, 18, 0.62), rgba(8, 12, 18, 0.2) 70%); cursor: pointer;
+  position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(8, 12, 18, 0.62), rgba(8, 12, 18, 0.2) 70%); cursor: pointer;
   animation: saga-arrival-in 0.5s ease-out both; }
 #saga-arrival.going { opacity: 0; transition: opacity 0.35s; }
 #saga-arrival .card { position: relative; width: min(560px, 100%); max-height: 100%; overflow: hidden; border: 1px solid var(--saga-line); border-top: 2px solid var(--saga-cyan); background: var(--saga-hull); color: var(--saga-text); font-family: var(--saga-body);
@@ -190,3 +190,4 @@
 .saga-galaxy-card .hazard { margin: 0 0 6px; padding: 6px 8px; border: 1px solid var(--saga-line, #36435a); border-left: 2px solid var(--saga-alert, #f07a66); background: var(--saga-well, #10161f); }
 .saga-galaxy-card .hazard .text p { margin: 0 0 5px; }
 .saga-galaxy-card.lost > button { margin: 0 6px 0 0; }
+.saga-scene-world { display: contents; }

@@ -104,6 +104,8 @@ const turned = S.briefingHTML({ n: 2, last: b.record.last, news: [], turn: { old
 ok("pages: earlier and later, the end one off", turned.includes(`data-turn="older" data-tooltip="older" aria-label="older"`) && turned.includes(`data-turn="newer" disabled`));
 const bare = S.briefingHTML({ n: 1, last: null, news: [] }, words);
 ok("first session, no news", bare.includes("first") && bare.includes("ss-body alone") && !bare.includes("ss-news") && !bare.includes("ss-tiles"));
+ok("what was counted before the first session has no number", S.briefingHTML({ n: 1, last: S.closed(t, { n: 0 }), news: [] }, words).includes("<span>before</span>"));
+ok("an older page with nothing before it", S.briefingHTML({ n: 1, last: S.closed(S.blankTally(), { n: 0 }), news: [], turn: { older: false, newer: true } }, words).includes(`ss-none">nothing<`));
 ok("a quiet session", S.briefingHTML({ n: 2, last: S.closed(S.blankTally(), { n: 1 }), news: [] }, words).includes("quiet"));
 ok("defeats nobody is named for: sums without a row", (() => { const h = S.briefingHTML({ last: S.closed(S.withDefeat(S.blankTally(), "f", "", "m")), news: [] }, words); return h.includes("<b>1</b>") && !h.includes("ss-crew"); })());
 

@@ -25,7 +25,8 @@ export const signSVG = kind => `<svg viewBox="0 0 40 40" aria-hidden="true">${SI
 const LIGHT = `<svg class="light" width="0" height="0" aria-hidden="true"><filter id="saga-hologram" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feColorMatrix in="SourceGraphic" type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="grey"/>
   <feConvolveMatrix in="grey" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" divisor="1" edgeMode="duplicate" preserveAlpha="true" result="lines"/>
-  <feComposite in="grey" in2="lines" operator="arithmetic" k1="0" k2="1.15" k3="0.6" k4="0.03" result="lit"/>
+  <feComposite in="grey" in2="lines" operator="arithmetic" k1="0" k2="1.05" k3="0.6" k4="0.03" result="sharp"/>
+  <feComponentTransfer in="sharp" result="lit"><feFuncR type="gamma" amplitude="0.74" exponent="0.8"/><feFuncG type="gamma" amplitude="0.74" exponent="0.8"/><feFuncB type="gamma" amplitude="0.74" exponent="0.8"/></feComponentTransfer>
   <feColorMatrix in="lit" type="matrix" values="0.5 0 0 0 0.05  0.68 0 0 0 0.28  0.45 0 0 0 0.68  1.05 0 0 0 0.05"/></filter></svg>`;
 
 /** The table with nothing on it yet. */
@@ -118,7 +119,8 @@ export function handleTable(root, does) {
 
 class BriefingWindow extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-briefing", classes: ["saga", "saga-attack", "saga-briefing"], tag: "div", window: { icon: "fa-solid fa-map-location-dot", resizable: true, title: "SAGA.Briefing.title" }, position: { width: 980, height: 740 } };
-  kind = ""; held = "";
+  /** own: this GM has opened it to work on, rather than having it put up on the screen. */
+  kind = ""; held = ""; own = false;
 
   /** @override */
   async _renderHTML() { return briefing(); }
@@ -149,15 +151,16 @@ class BriefingWindow extends foundry.applications.api.ApplicationV2 {
       // Another picture is another place: the markers were for the one before.
       callback: path => changeBriefing(b => (path === b.img) ? {} : { img: path, marks: [] }) }).render({ force: true }));
     box.querySelectorAll("[data-kind]").forEach(el => el.addEventListener("click", () => { this.kind = el.dataset.kind; this.render(); }));
-    box.querySelector('[data-do="show"]')?.addEventListener("click", () => changeBriefing(b => ({ shown: b.shown ? "" : foundry.utils.randomID(8) })));
+    box.querySelector('[data-do="show"]')?.addEventListener("click", () => { this.own = true; return changeBriefing(b => ({ shown: b.shown ? "" : foundry.utils.randomID(8) })); });
     if ( focus ) box.querySelector(`[data-do="${focus}"]`)?.focus();
   }
 
   /** @override */
-  _onClose(options) { super._onClose(options); this.held = ""; }
+  _onClose(options) { super._onClose(options); this.held = ""; this.own = false; }
 }
 
 let app = null;
-export function openBriefing() { app ??= new BriefingWindow(); app.render({ force: true }); return app; }
+export function openBriefing({ own = false } = {}) { app ??= new BriefingWindow(); if ( own && game.user.isGM ) app.own = true; app.render({ force: true }); return app; }
+export const workedOn = () => !!app?.rendered && app.own;
 export function closeBriefing() { app?.close(); }
 export function drawBriefing() { if ( app?.rendered ) app.render(); }

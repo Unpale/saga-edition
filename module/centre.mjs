@@ -84,6 +84,15 @@ export function strays(tokens, dx, dy, grid, rect) {
   return (tokens ?? []).filter(t => { const x = t.x + dx, y = t.y + dy; return (x + (t.width * grid) <= rect.x) || (y + (t.height * grid) <= rect.y) || (x >= rect.x + rect.width) || (y >= rect.y + rect.height); }).length;
 }
 
+/**
+ * Where each of these entries of a fight began its turn (the flag `turnFrom`), in its new place: what is measured from there stays as it was.
+ * @param {{_id: string, sceneId?: string, flags?: object}[]} combatants   as plain data
+ * @returns {object[]} the changes by `_id`
+ */
+export function shiftTurns(combatants, dx, dy) {
+  return (combatants ?? []).filter(c => Number.isFinite(c.flags?.[ID]?.turnFrom?.x) && Number.isFinite(c.flags[ID].turnFrom.y)).map(c => ({ _id: c._id, [`flags.${ID}.turnFrom`]: at(c.flags[ID].turnFrom, dx, dy) }));
+}
+
 /** The order the kinds are written in. Tokens come before regions: what Foundry then works out about who stands in which region is its last word. */
 export const ORDER = ["Wall", "AmbientLight", "AmbientSound", "Note", "Drawing", "Tile", "Token", "Region"];
 
@@ -112,6 +121,14 @@ export async function centreOn(token) {
     // A token is set down in its new place: no path, no walls in its way, no cost, no ruler.
     const how = (kind === "Token") ? { movement: Object.fromEntries(list.map(u => [u._id, { waypoints: [{ x: u.x, y: u.y, action: "displace" }], method: "api", autoRotate: false, showRuler: false, constrainOptions: { ignoreWalls: true, ignoreCost: true } }])) } : {};
     await scene.updateEmbeddedDocuments(kind, list, { ...options, ...how });
+    // Undone with Foundry's own undo, the tokens are set back the same way: that is no move either.
+    const step = (kind === "Token") && (canvas.scene === scene) ? canvas.tokens.history.at(-1) : null;
+    if ( step && (step.type === "update") && step.data.every(d => list.some(u => u._id === d._id)) ) Object.assign(step.options, { sagaPushed: true, sagaShift: true });
+  }
+  // Whoever is in a fight here began their turn somewhere: that place has shifted too.
+  for ( const combat of game.combats ) {
+    const turns = shiftTurns(combat.combatants.filter(c => (c.sceneId ?? combat.scene?.id) === scene.id).map(c => c.toObject()), dx, dy);
+    if ( turns.length ) await combat.updateEmbeddedDocuments("Combatant", turns, options);
   }
   const off = strays(data.tokens.filter(t => !t.flags?.[ID]?.thing), dx, dy, g, rect);
   ui.notifications[off ? "warn" : "info"](C(off ? "doneStrays" : "done", { name: token.name, n: off }));
@@ -134,5 +151,14 @@ export async function openCentre() {
 
 /** Called at init. */
 export function registerCentre() {
+  // A shift that is undone: where a turn began goes back with its token.
+  Hooks.on("moveToken", (token, movement, options, user) => {
+    if ( ((user?.id ?? user) !== game.user.id) || !options?.isUndo || !options.sagaShift ) return;
+    const dx = movement.destination.x - movement.origin.x, dy = movement.destination.y - movement.origin.y;
+    for ( const combat of game.combats ) {
+      const turns = shiftTurns(combat.combatants.filter(c => (c.tokenId === token.id) && ((c.sceneId ?? combat.scene?.id) === token.parent.id)).map(c => c.toObject()), dx, dy);
+      if ( turns.length ) combat.updateEmbeddedDocuments("Combatant", turns);
+    }
+  });
   addTool("sagaCentre", { title: "SAGA.Jump.centre.title", icon: "fa-solid fa-arrows-to-dot", open: () => openCentre(), gm: true });
 }

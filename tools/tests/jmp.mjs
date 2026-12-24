@@ -4,7 +4,7 @@ globalThis.foundry ??= { utils: {}, applications: { api: {} } }; globalThis.Hook
 const src = file => readFileSync(new URL(`../../module/${file}`, import.meta.url), "utf8");
 // (The backdrops' own module is another's work and need not be here: these two are read without it.)
 const load = async (file, drop) => import(`data:text/javascript;base64,${Buffer.from(src(file).replace(drop, "").replace(/import \{ addTool \} from "\.\/toolbar\.mjs";/, "const addTool = () => {};")).toString("base64")}`);
-const { shiftFor, shiftShape, shiftScene, strays, ORDER } = await import("../../module/centre.mjs");
+const { shiftFor, shiftShape, shiftScene, shiftTurns, strays, ORDER } = await import("../../module/centre.mjs");
 const { TIMES, CALM, moment, drawnOut, scatter, looksOf } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
 const { seeded, tube, weave, shade, streak, DEEP, THREADS } = await load("backdrop-hyperspace.mjs", 'import { registerBackdrop } from "./backdrop.mjs";');
 let pass = 0, fails = 0;
@@ -37,6 +37,7 @@ eq("the scene given is left as it was", [scene.tokens[0].x, scene.walls[0].c, sc
 const back = shiftScene({ tokens: out.updates.Token.map(t => ({ ...t, width: 1, height: 1 })), walls: out.updates.Wall }, -200, 100, g);
 eq("shifted back, everything is where it was", [back.updates.Token.map(t => [t.x, t.y]), back.updates.Wall[0].c], [[[0, 0], [500, 500]], [0, 0, 100, 0]]);
 eq("tokens left wholly off the map are counted", [strays(scene.tokens, 0, 0, g, rect), strays(scene.tokens, 300, 200, g, rect), strays(scene.tokens, 5000, 0, g, rect)], [1, 0, 2]);
+eq("where a turn began shifts with the map; an entry without one is left alone", shiftTurns([{ _id: "a", flags: { "saga-edition": { turnFrom: { x: 2600, y: 1700 }, moved: true } } }, { _id: "b", flags: {} }, { _id: "c" }], -1300, -900), [{ _id: "a", "flags.saga-edition.turnFrom": { x: 1300, y: 800 } }]);
 
 /* The jump */
 const ages = Array.from({ length: 3600 }, (_, i) => i - 100), at = ages.map(a => moment(a));

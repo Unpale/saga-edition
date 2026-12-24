@@ -407,6 +407,8 @@ function preview(section, scene) {
   const target = section.querySelector("canvas.saga-backdrop-preview"), renderer = globalThis.canvas?.app?.renderer;
   if ( !target || !renderer ) { if ( target ) target.hidden = true; return; }
   const data = readTab(section), ctx = target.getContext("2d");
+  target.hidden = !data.kind;                         // no look, nothing to show
+  if ( !data.kind ) return;
   const size = scene.dimensions ?? {}, width = size.sceneWidth || scene.width || 4000, height = size.sceneHeight || scene.height || 3000;
   target.height = Math.round(target.width * height / width);
   ctx.fillStyle = "#000"; ctx.fillRect(0, 0, target.width, target.height);

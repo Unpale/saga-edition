@@ -66,7 +66,7 @@ export function chartHTML(data, ui, env) {
 
   // Where the party is.
   const last = at ? (visitsOf(data, at.id).at(-1) ?? null) : null;
-  const position = jumping ? `<div class="name">${esc(G("inHyperspace"))}</div><div class="sub">${esc(G("bound", { name: dest?.name ?? "" }))}</div>`
+  const position = jumping ? `<div class="name${course.lost ? " none" : ""}">${esc(G(course.lost ? "nowhere" : "inHyperspace"))}</div><div class="sub">${esc(G("bound", { name: dest?.name ?? "" }))}</div>`
     : at ? `<div class="name">${esc(at.name)}</div><div class="sub">${esc([region(at), (last === null) ? "" : G("arrivedDay", { n: dayOf(last) })].filter(Boolean).join(" · "))}</div>`
       : `<div class="name none">${esc(G("nowhere"))}</div>`;
 
@@ -171,7 +171,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
       case "ship": return this.#ship(data);
       case "course": { const course = sel ? courseTo(data, sel.id) : null; if ( course ) { ui.out = ""; return save({ ...data, course }); } return null; }
       case "clear": ui.out = ""; return save({ ...data, course: null });
-      case "plot": b.disabled = true; return plotJump();
+      case "plot": b.disabled = true; return plotJump().finally(() => this.render());
       case "out": {
         const { pickFrom } = await import("./picker.mjs");
         const got = await pickFrom(data.worlds.map(w => ({ id: w.id, name: w.name, img: w.img || "icons/svg/sun.svg", words: w.region ? G(`region.${w.region}`) : "" })), { title: G("comesOutTitle") });

@@ -154,7 +154,8 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     if ( flags.hiding > 0 ) context.states.push(game.i18n.format("SAGA.Bridge.sheet.hidingState", { total: flags.hiding }));
     // A station is the viewer's own when one of their characters sits in it.
     const own = game.actors.filter(a => a.isOwner).map(a => a.uuid);
-    context.stations = system.stations.map(station => ({ ...stationView(vehicle, station, view), mine: isMine(station.actor, own, game.user.isGM) }));
+    // (Their own come first: on a ship with many stations nobody scrolls to find theirs.)
+    context.stations = system.stations.map(station => ({ ...stationView(vehicle, station, view), mine: isMine(station.actor, own, game.user.isGM) })).sort((a, b) => Number(b.mine) - Number(a.mine));
     const stationChoices = { "": V("pilotStation"), ...Object.fromEntries(system.stations.filter(s => s.role !== "passenger").map(s => [s.id, s.label?.trim() || V(`roles.${s.role}`)])) };
     context.systems = SAGA.vehicleSystemCategories.map(category => ({
       category, label: `SAGA.VehicleSystem.categories.${category}`,
@@ -202,7 +203,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   /** While it is open the sheet follows what it shows of others: the round of the fight (shots left), and the people in its stations. @override */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
-    const again = () => { if ( this.rendered ) this.render(); };
+    const again = foundry.utils.debounce(() => { if ( this.rendered ) this.render(); }, 150);
     const crew = actor => { if ( this.actor.system.stations.some(st => st.actor === actor.uuid) ) again(); };
     this.#listening = [["updateCombat", again], ["deleteCombat", again], ["updateActor", crew]].map(([hook, fn]) => [hook, Hooks.on(hook, fn)]);
   }

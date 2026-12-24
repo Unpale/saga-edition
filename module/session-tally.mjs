@@ -187,10 +187,11 @@ export function briefingHTML({ n = 0, date = "", last = null, news = [], faces =
   const deeds = some ? `<div class="ss-tiles">${KEYS.map(k => `<div class="${last.party[k] ? "" : "zero"}"><b>${esc(figure(k, last.party[k] ?? 0))}</b><small>${esc(t(`total.${k}`))}</small></div>`).join("")}</div>
       ${rows.length ? `<h4>${esc(t("crew"))}</h4><table class="ss-crew"><thead><tr><td></td>${KEYS.map(k => `<th scope="col">${esc(t(`col.${k}`))}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(r => `<tr>${who(r)}${KEYS.map(k => cell(r, k)).join("")}</tr>`).join("")}</tbody></table>` : ""}`
-    : `<p class="ss-none">${esc(t(last ? "quiet" : "first"))}</p>`;
+    : `<p class="ss-none">${esc(t((last && (last.n > 0)) ? "quiet" : turn?.newer ? "nothing" : "first"))}</p>`;
   const item = (e, cls = "") => `<article class="${cls}">${e.from ? `<small>${esc(e.from)}</small>` : ""}<p>${esc(e.text)}</p></article>`;
   const key = (to, on) => `<button type="button" class="ss-turn ${to}" data-turn="${to}"${on ? "" : " disabled"} data-tooltip="${esc(t(to))}" aria-label="${esc(t(to))}"><i></i></button>`;
-  const line = (last && (last.n > 0)) ? (date ? t("when", { n: last.n, date }) : t("session", { n: last.n })) : "";
+  // (What was counted before any session was begun has no number.)
+  const line = (last && (last.n > 0)) ? (date ? t("when", { n: last.n, date }) : t("session", { n: last.n })) : (last && some) ? t("before") : "";
   return `<div class="ss-body${lead ? "" : " alone"}">
     <section class="ss-last"><header><h2>${esc(t("last"))}</h2><div class="ss-when">${turn ? key("older", turn.older) : ""}${line ? `<span>${esc(line)}</span>` : ""}${turn ? key("newer", turn.newer) : ""}</div></header>${deeds}</section>
     ${lead ? `<aside class="ss-news" aria-label="${esc(t("news"))}"><div class="ss-feed">${item(lead, "lead")}${rest.map(e => item(e)).join("")}</div>

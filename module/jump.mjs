@@ -8,7 +8,7 @@
  * Every client that looks at the scene is told when it begins, in the server's time, and works its picture out from its age alone:
  * all see the same moment, and one that hears of it late comes in where the others are.
  *
- *     flags.saga-edition.backdropKept: { <kind>: { seed, options } }   how each look was set up when a jump last replaced it,
+ *     flags.saga-edition.backdropKept: { <kind>: { seed, options, brightness } }   how each look was set up when a jump last replaced it,
  *         so that a jump back to it brings the same sky: set the destination up in the scene's settings, jump away into the
  *         tunnel, and the jump out puts it back as it was.
  */
@@ -130,7 +130,7 @@ export function play(parent, size, age, { calm = false, ticker, done = null }) {
     // The light opens out of the middle until there is nothing else, and is gone again.
     for ( const [s, wide] of glows ) { const w = reach * wide * (0.15 + (2.4 * m.light)); s.width = s.height = w; s.alpha = Math.min(1, m.light * 1.3); }
     wash.clear();
-    if ( m.light > 0.5 ) wash.beginFill(0xDCE9FF, ((m.light - 0.5) * 2) ** 1.5).drawRect(-width / 2, -height / 2, width, height).endFill();
+    if ( m.light > 0.5 ) wash.beginFill(0xA9C6F2, ((m.light - 0.5) * 2) ** 1.5).drawRect(-width / 2, -height / 2, width, height).endFill();
   };
   ticker.add(step);
   step();
@@ -156,8 +156,9 @@ function shown({ scene, at } = {}) {
 async function change(scene, kind) {
   const now = backdrops.backdropOf(scene), kept = scene.flags?.[ID]?.backdropKept?.[kind];
   if ( now?.kind === kind ) return;
-  if ( now?.kind ) await scene.update({ [`flags.${ID}.backdropKept.${now.kind}`]: { seed: now.seed ?? 0, options: now.options ?? {} } });
-  await backdrops.setBackdrop(scene, { kind, seed: kept?.seed ?? Math.floor(Math.random() * 1e9), options: kept?.options ?? {} });
+  if ( now?.kind ) await scene.update({ [`flags.${ID}.backdropKept.${now.kind}`]: { seed: now.seed ?? 0, options: now.options ?? {}, brightness: now.brightness ?? 100 } });
+  // (A look that was never set up here is shown as bright as the scene's backdrop is now.)
+  await backdrops.setBackdrop(scene, { kind, seed: kept?.seed ?? Math.floor(Math.random() * 1e9), options: kept?.options ?? {}, brightness: kept?.brightness ?? now?.brightness ?? 100 });
 }
 
 /**

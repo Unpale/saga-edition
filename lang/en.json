@@ -10963,6 +10963,8 @@
         "xp": "Most experience"
       },
       "first": "Nothing is on record yet. This session is being recorded: its deeds will stand here next time.",
+      "nothing": "Nothing was on record before this session.",
+      "before": "Before the first session",
       "quiet": "A quiet session: no fights, no pay, no experience.",
       "headlines": "Headlines",
       "from": "From",

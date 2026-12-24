@@ -2299,7 +2299,7 @@ moment it begins in the server's time); each client that looks at that scene pla
 map, so it runs over any backdrop and over an ordinary map. `moment(age)` is the whole timing (`TIMES`): the stars gather, are drawn out
 (`drawnOut`), the light swallows everything, and from `blind` to `hidden` nothing else is seen: that is when the GM's client changes the
 backdrop (`setBackdrop`). Whoever asks their system for less movement gets the map dimmed and shown again (`CALM`), no lines and no light.
-- Scene flag `backdropKept`: `{ <kind>: { seed, options } }`, how a look was set up when a jump replaced it; a jump back to that look brings
+- Scene flag `backdropKept`: `{ <kind>: { seed, options, brightness } }`, how a look was set up when a jump replaced it; a jump back to that look brings
   the same one. So a destination is set up in the scene's settings, the jump into the tunnel keeps it, and the jump out puts it back.
 - `looksOf(module)` finds the list of looks in the backdrops' module under any of a few likely names (a Map, an object, or a list, or a
   function that gives one). If that module names its list otherwise, this is the one place to say so.
@@ -2316,6 +2316,9 @@ then the right one).
   ignores the shift; the two that count a push as well (the hold of `endsWhenTried` in `attacks.mjs`, the pulse of a standing power in
   `force.mjs`) look for `sagaShift`. New code that reacts to tokens changing place must ignore one of the two.
 - In a started fight Foundry adds the displacement to the token's path of this turn at no cost; what was moved before stays counted.
+  Where each entry of the fight began its turn (`turnFrom`) is shifted too (`shiftTurns`).
+- Foundry's own undo sets the tokens back as a move of its own; `centreOn` marks that step of the token layer's history with the same two
+  options, so it is no move either, and `turnFrom` goes back with it. The scene's own flags (consoles, strikes) are not part of any undo.
 - A region with a behaviour of Foundry's own that fires when a token enters or leaves may fire during a shift: tokens and regions are
   written one after the other. The system's own regions have no such behaviour.
 - Hexes are refused. A background picture of the scene is not shifted: this is for maps in open space.

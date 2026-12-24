@@ -2,6 +2,8 @@
 .application.saga.saga-contacts .window-content { padding: 12px; overflow-y: auto; container-type: inline-size; }
 .saga-contacts ul.contacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .saga-contacts .contact { display: flex; gap: 12px; min-width: 0; margin: 0; padding: 10px; background: var(--saga-well); border: 1px solid var(--saga-line); }
+/* A card is not pressed: it does not light up under the pointer as rows elsewhere do. */
+#saga-contacts .contact:hover { background: var(--saga-well); }
 .saga-contacts .contact.kept { border-style: dashed; border-color: var(--saga-edge); }
 .saga-contacts .contact.found { border-color: var(--saga-amber); }
 /* The portrait, a small screen: lit a little from the side. */

@@ -205,7 +205,7 @@ export function openSetup() {
 /** Called at init. */
 export function registerSession() {
   const again = () => { briefing()?.render(); };
-  game.settings.register(ID, "sessionTally", { scope: "world", config: false, type: Object, default: S.blankTally(), onChange: value => { if ( !counting() ) tally = { ...S.blankTally(), ...(value ?? {}) }; } });
+  game.settings.register(ID, "sessionTally", { scope: "world", config: false, type: Object, default: S.blankTally(), onChange: (value, options, userId) => { if ( userId !== game.user.id ) { clearTimeout(timer); timer = null; tally = { ...S.blankTally(), ...(value ?? {}) }; } } });
   game.settings.register(ID, "sessionRecord", { scope: "world", config: false, type: Object, default: { n: 0, began: 0, shown: 0, last: null }, onChange: value => { shownAt(value?.shown); again(); foundry.applications.instances.get("saga-session-setup")?.render(); } });
   game.settings.register(ID, "sessionNews", { scope: "world", config: false, type: Array, default: [], onChange: again });
   game.settings.register(ID, "sessionArchive", { scope: "world", config: false, type: Array, default: [], onChange: again });

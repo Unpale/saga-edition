@@ -354,7 +354,7 @@
   /* Heading: a group's legend, a divider. Display face, small, an amber tick in front and a line fading out behind. */
   body.saga-theme .application:not(.saga, .saga-dialog) :is(legend, h1.divider, h2.divider, h3.divider, h4.divider),
   body.saga-theme #sidebar :is(h4.divider, h3.divider) {
-    display: flex; align-items: center; gap: 8px; width: 100%; margin: 10px 0 4px; padding: 0; border: 0; background: none;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; margin: 10px 0 4px; padding: 0; border: 0; background: none;
     font-family: var(--saga-display); font-size: 11px; font-weight: 400; letter-spacing: 0.16em; line-height: 1.3; text-transform: uppercase; text-align: left; color: var(--saga-dim); text-shadow: none; }
   body.saga-theme .application:not(.saga, .saga-dialog) :is(legend, h1.divider, h2.divider, h3.divider, h4.divider)::before,
   body.saga-theme #sidebar :is(h4.divider, h3.divider)::before { content: ""; flex: none; width: 3px; height: 10px; border: 0; background: var(--saga-amber); }
@@ -398,7 +398,10 @@
     --bracket: var(--saga-bracket); --face: var(--button-background-color);
     border: 1px solid var(--saga-line); border-radius: 0;
     background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, var(--face);
-    background-origin: border-box; color: var(--button-text-color); font-family: var(--saga-body); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; text-shadow: none; box-shadow: none; transition: none; }
+    background-origin: border-box; color: var(--button-text-color); text-shadow: none; box-shadow: none; transition: none; }
+  /* Its words; a button that is only an icon keeps the icon face Foundry gives it. */
+  body.saga-theme :where(.application:not(.saga, .saga-dialog) .window-content, .window-app .window-content, #sidebar-content, .sidebar-popout .window-content)
+    :is(button, a.button):where(:not(.inline-control, .ui-control, .plain, .header-control, .create-button, .combatant-control, [data-action="tab"], prose-mirror *, .prosemirror *, code-mirror *, .chat-message *, .hotbar-page-control, .icon, [class*="fa-"])) { font-family: var(--saga-body); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; }
   body.saga-theme :where(.application:not(.saga, .saga-dialog) .window-content, .window-app .window-content, #sidebar-content, .sidebar-popout .window-content)
     :is(button, a.button):where(:not(.inline-control, .ui-control, .plain, .header-control, .create-button, .combatant-control, [data-action="tab"], prose-mirror *, .prosemirror *, code-mirror *, .chat-message *, .hotbar-page-control)):is(:hover, .active):not(:disabled) {
     --bracket: var(--saga-amber); --face: var(--saga-tint); color: var(--color-light-1); border-color: var(--saga-line); outline: 0; box-shadow: none; }
@@ -437,7 +440,7 @@
   body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) > :is(a, .item, button):hover { color: var(--saga-amber); text-shadow: none; }
   body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) > :is(a, .item, button).active { color: var(--saga-text); border-bottom-color: var(--saga-amber); text-shadow: none; }
   /* Tabs down the side (settings, modules). */
-  body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button) { border: 0; border-left: 2px solid transparent; border-radius: 0; background: none; color: var(--saga-dim); font-size: 13px; font-weight: 600; text-shadow: none; box-shadow: none; outline: 0; }
+  body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button) { padding-left: 8px; border: 0; border-left: 2px solid transparent; border-radius: 0; background: none; color: var(--saga-dim); font-size: 13px; font-weight: 600; text-shadow: none; box-shadow: none; outline: 0; }
   body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button):hover { color: var(--saga-amber); }
   body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button).active { border-left-color: var(--saga-amber); background: linear-gradient(90deg, color-mix(in srgb, var(--saga-amber) 12%, transparent), transparent); color: var(--saga-text); }
   body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical .count { color: var(--saga-dim); font-size: 11px; }
@@ -497,6 +500,7 @@
   body.saga-theme #sidebar .directory-footer, body.saga-theme #sidebar .directory-header { border-color: var(--saga-line); }
 
   /* The settings tab */
+  body.saga-theme #sidebar :is(h4.divider, h3.divider) { font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; overflow: hidden; }
   body.saga-theme #settings .info .title { font-family: var(--saga-display); font-size: 15px; letter-spacing: 0.08em; color: var(--saga-text); }
   body.saga-theme #settings .info .subtitle { color: var(--saga-dim); }
   body.saga-theme #settings .info :is(.build, .system, .modules) { border-color: color-mix(in srgb, var(--saga-line) 55%, transparent); }
@@ -544,7 +548,7 @@
   body.saga-theme #hotbar .slot:hover { border-color: var(--saga-amber); box-shadow: none; }
   body.saga-theme #hotbar .slot .key { border-radius: 0; font-family: var(--saga-display); font-size: 10px; font-weight: 400; }
   body.saga-theme #hotbar .slot .slot-icon { border-radius: 1px; }
-  body.saga-theme #hotbar .hotbar-page-number { font-family: var(--saga-display); font-size: 11px; color: var(--saga-dim); }
+  body.saga-theme #hotbar .hotbar-page-number { font-family: var(--saga-display); font-size: 11px; color: var(--saga-text); text-shadow: 0 1px 2px #000; }
 
   /* Who is at the table */
   body.saga-theme #players :is(#players-active, #players-inactive) { border-radius: 2px; }
@@ -552,12 +556,12 @@
   body.saga-theme #players #performance-stats { font-family: var(--saga-body); font-size: 11px; letter-spacing: 0.04em; color: var(--saga-dim); }
 
   /* Paused: a band across the map, two slow arcs, the word in the display face. Foundry's own picture is left out; another one set in its place is kept. */
-  body.saga-theme #pause { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--saga-well) 88%, transparent) 22% 78%, transparent); border-top: 1px solid color-mix(in srgb, var(--saga-amber) 40%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--saga-amber) 40%, transparent); border-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--saga-amber) 55%, transparent) 30% 70%, transparent) 1; }
+  body.saga-theme #pause { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--saga-well) 55%, transparent) 22% 78%, transparent); border-top: 1px solid color-mix(in srgb, var(--saga-amber) 40%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--saga-amber) 40%, transparent); border-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--saga-amber) 55%, transparent) 30% 70%, transparent) 1; }
   body.saga-theme #pause img[src$="ui/pause.svg"] { visibility: hidden; }
   body.saga-theme #pause:has(img[src$="ui/pause.svg"])::before, body.saga-theme #pause:has(img[src$="ui/pause.svg"])::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px solid transparent; }
   body.saga-theme #pause:has(img[src$="ui/pause.svg"])::before { width: 84px; height: 84px; margin: -66px 0 0 -42px; border-top-color: var(--saga-amber); border-bottom-color: var(--saga-amber); animation: saga-theme-turn 9s linear infinite; }
   body.saga-theme #pause:has(img[src$="ui/pause.svg"])::after { width: 60px; height: 60px; margin: -54px 0 0 -30px; border-width: 1px; border-left-color: var(--saga-cyan); border-right-color: var(--saga-cyan); animation: saga-theme-turn 6s linear infinite reverse; }
-  body.saga-theme #pause figcaption { font-family: var(--saga-display); font-size: 20px; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase; color: var(--saga-amber); text-shadow: 0 0 12px color-mix(in srgb, var(--saga-amber) 35%, transparent); }
+  body.saga-theme #pause figcaption { font-family: var(--saga-display); font-size: 20px; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase; color: var(--saga-amber); text-shadow: 0 1px 3px #000, 0 0 12px color-mix(in srgb, var(--saga-amber) 35%, transparent); }
   @media (prefers-reduced-motion: reduce) { body.saga-theme #pause::before, body.saga-theme #pause::after { animation: none; } }
 
   /* Notices: a hull-coloured strip, its kind in a bar on the left and in its mark. */

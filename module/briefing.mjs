@@ -48,10 +48,10 @@ export function registerBriefing() {
     was = now;
     if ( turned ) ui.controls?.render({ reset: true });
     const W = await windows();
-    // Taken down, it goes from the players' screens; the GM still has it to work on.
-    if ( what === "open" ) W.openBriefing(); else if ( (what === "close") && !game.user.isGM ) W.closeBriefing(); else W.drawBriefing();
+    // Taken down, it goes from every screen but that of the GM who is working on it.
+    if ( what === "open" ) W.openBriefing(); else if ( (what === "close") && !W.workedOn() ) W.closeBriefing(); else W.drawBriefing();
   };
   game.settings.register(ID, "briefing", { scope: "world", config: false, type: Object, default: EMPTY, onChange: follow });
   Hooks.once("ready", () => { if ( briefing().shown ) follow(); });
-  addTool("sagaBriefing", { title: "SAGA.Briefing.title", icon: "fa-solid fa-map-location-dot", open: async () => (await windows()).openBriefing(), when: () => game.user.isGM || !!briefing().shown });
+  addTool("sagaBriefing", { title: "SAGA.Briefing.title", icon: "fa-solid fa-map-location-dot", open: async () => (await windows()).openBriefing({ own: true }), when: () => game.user.isGM || !!briefing().shown });
 }

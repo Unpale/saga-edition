@@ -199,7 +199,7 @@ export function astrogators(ship) {
 
 /** Scenes on a world take its gravity, where none of their own was chosen. */
 export async function syncScenes(data = stateNow()) {
-  if ( !isGM() ) return;
+  if ( !game.user.isGM ) return;
   for ( const scene of game.scenes ) {
     const f = scene.flags?.[ID] ?? {}, world = worldOf(data, f.world);
     if ( world && ((f.gravity || "normal") !== sceneGravity(f, world)) ) await scene.update({ [`flags.${ID}.gravity`]: world.gravity });
@@ -260,7 +260,8 @@ export async function astrogate(ship, crew, view, { skill = "useComputer", who =
         cut.closest(".saga-chip").classList.toggle("off", !!o.slow);
         set("dc", p.dc); set("mod", signed(p.mod));
         set("days", [G("plot.formula", { die: a.days, drive: view.hyperdrive }), o.tangle ? G("plot.plus", { die: GALAXY.tangle.days }) : "", o.slow ? G("plot.doubled") : "", p.cuts ? G("plot.less" + ((p.cuts === 1) ? "One" : "Days"), { n: p.cuts }) : ""].filter(Boolean).join(", "));
-        set("takes", (p.seconds < 60) ? G("plot.round") : (p.seconds < 3600) ? G("plot.minute") : G((p.seconds === 3600) ? "hourOne" : "hours", { n: p.seconds / 3600 }));
+        const hours = Math.floor(p.seconds / 3600);
+        set("takes", (p.seconds < 60) ? G("plot.round") : [hours ? G((hours === 1) ? "hourOne" : "hours", { n: hours }) : "", (p.seconds % 3600) ? G("plot.minute") : ""].filter(Boolean).join(", "));
       };
       form.addEventListener("change", show);
       form.addEventListener("click", ev => { const b = ev.target.closest("[data-step]"); if ( !b ) return; cut.value = Math.min(9, Math.max(0, (Number(cut.value) || 0) + Number(b.dataset.step))); show(); });

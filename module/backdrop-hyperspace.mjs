@@ -186,5 +186,5 @@ export function make({ width, height, seed, PIXI = globalThis.PIXI }) {
 
 /** Called at init. */
 export function registerHyperspace() {
-  registerBackdrop("hyperspace", { label: "SAGA.Jump.tunnel", make });
+  registerBackdrop("hyperspace", { label: "SAGA.Jump.tunnel", group: "motion", make });
 }
