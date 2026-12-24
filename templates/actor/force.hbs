@@ -29,6 +29,30 @@
     {{/each}}
   </ol>
   {{/if}}
+  {{#with holocrons}}
+  <div class="block-head"><h3>{{localize "SAGA.Holocron.title"}}</h3></div>
+  <ol class="item-list uses holocrons">
+    {{#each list}}
+    <li class="item-row holocron {{kind}}{{#if silent}} silent{{/if}}" data-item-id="{{id}}">
+      <div class="item-line"><img src="{{img}}" alt=""><span class="item-name plain">{{name}}</span>
+        {{#if silent}}<span class="hint">{{localize "SAGA.Holocron.silentShort"}}</span>{{/if}}
+        <button type="button" class="roll" data-action="holocronDo" data-do="ask" {{#if barred}}disabled{{/if}}>{{ask}} {{bonus}}</button>
+        {{#if gm}}<span class="item-controls"><a data-action="holocronDo" data-do="open" data-tooltip="{{localize 'SAGA.Holocron.inside'}}" aria-label="{{localize 'SAGA.Holocron.inside'}}"><i class="fa-solid fa-gear" inert></i></a></span>{{/if}}</div>
+      {{#if open.length}}<div class="tags">{{#each open}}<span class="tag">{{this}}</span>{{/each}}</div>{{/if}}
+      <div class="deeds">
+        {{#if study}}<button type="button" class="spend apply" data-action="holocronDo" data-do="study" {{#if barred}}disabled{{/if}}>{{localize "SAGA.Holocron.study"}}</button>{{/if}}
+        {{#if dark}}{{#if lesson}}<button type="button" class="spend apply" data-action="holocronDo" data-do="dark" {{#if barred}}disabled{{/if}}>{{localize "SAGA.Holocron.callDark"}} {{{sagaAction "swift"}}}</button>{{else}}<button type="button" class="spend apply" data-action="holocronDo" data-do="lesson" {{#if barred}}disabled{{/if}}>{{localize "SAGA.Holocron.lesson"}}</button>{{/if}}{{/if}}
+        {{#if teach}}<button type="button" class="spend apply" data-action="holocronDo" data-do="teach">{{localize "SAGA.Holocron.teach"}}</button>{{/if}}
+        {{#if call}}{{#if called}}<button type="button" class="spend apply" data-action="holocronDo" data-do="dismiss">{{localize "SAGA.Holocron.dismiss"}}</button>{{else}}<button type="button" class="spend apply" data-action="holocronDo" data-do="call">{{localize "SAGA.Holocron.call"}}</button>{{/if}}{{/if}}
+      </div>
+    </li>
+    {{/each}}
+    {{#if make}}
+    <li class="item-row"><div class="item-line"><span class="item-name plain">{{localize "SAGA.Holocron.make"}}</span>{{#if begun}}<span class="hint">{{progress}}</span>{{/if}}
+      <button type="button" class="spend apply" data-action="holocronDo" data-do="make">{{localize (ifThen begun "SAGA.Holocron.milestones" "SAGA.Holocron.begin")}}</button></div></li>
+    {{/if}}
+  </ol>
+  {{/with}}
   {{!-- The slow work: a lightsaber, a crystal, a trance, a talisman, and the regimens. --}}
   <div class="block-head"><h3>{{localize "SAGA.Practice.title"}}</h3></div>
   <ol class="item-list uses practice">

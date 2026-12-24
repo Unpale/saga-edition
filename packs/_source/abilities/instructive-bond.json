@@ -1,0 +1,127 @@
+{
+  "_id": "sagaAbInstrBond1",
+  "name": "Instructive Bond",
+  "type": "trait",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>As a standard action, the gatekeeper instructs one ally in its line of sight until the start of its next turn. The ally spends a Force Point as a reaction to gain one benefit, which the gatekeeper chooses: +1 Force bonus on attack rolls; +2 Force bonus to one defense of the ally's choice; +1 die of damage with lightsabers; or +5 Force bonus on Use the Force checks to deflect ranged attacks or to use Rebuke.</p>",
+    "shortcut": "combat",
+    "modifiers": [],
+    "effects": [
+      {
+        "label": "+1 on attacks",
+        "applies": "target",
+        "duration": "round",
+        "action": "standard",
+        "theyPay": true,
+        "text": "",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 1,
+            "formula": "",
+            "type": "force",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "+2 to a defense",
+        "applies": "target",
+        "duration": "round",
+        "action": "standard",
+        "theyPay": true,
+        "text": "",
+        "modifiers": [
+          {
+            "target": "defense.@chosen",
+            "value": 2,
+            "formula": "",
+            "type": "force",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "+1 die with lightsabers",
+        "applies": "target",
+        "duration": "round",
+        "action": "standard",
+        "theyPay": true,
+        "text": "",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "when": [
+              "lightsaber"
+            ],
+            "dice": 1
+          }
+        ]
+      },
+      {
+        "label": "+5 to deflect",
+        "applies": "target",
+        "duration": "round",
+        "action": "standard",
+        "theyPay": true,
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 5,
+            "formula": "",
+            "type": "force",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "onlyFor": [
+              "Deflect"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "+5 with Rebuke",
+        "applies": "target",
+        "duration": "round",
+        "action": "standard",
+        "theyPay": true,
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 5,
+            "formula": "",
+            "type": "force",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "onlyFor": [
+              "Rebuke"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Instructive Bond",
+      "covers": [
+        "Instructive Bond"
+      ]
+    }
+  }
+}

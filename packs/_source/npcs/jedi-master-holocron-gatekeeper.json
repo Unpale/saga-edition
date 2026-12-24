@@ -1,0 +1,708 @@
+{
+  "_id": "sagaNkeeperJedi1",
+  "name": "Jedi Master Holocron Gatekeeper",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 15,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "clManual": 5,
+    "noConstitution": true,
+    "hp": {
+      "value": 1,
+      "max": 1,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [
+      "Basic"
+    ],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 6
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "persuasion": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Holocron Gatekeeper Jedi 7/Jedi Knight 5/Jedi Master 3</p>",
+    "darkSide": 0
+  },
+  "prototypeToken": {
+    "name": "Jedi Master Holocron Gatekeeper",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1,
+    "alpha": 0.65,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "tint": "#8fd0ff"
+    }
+  },
+  "items": [
+    {
+      "_id": "sagaKp5b296cfd1e",
+      "name": "Jedi",
+      "type": "class",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "levels": 7,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 1,
+        "fortitude": 1,
+        "will": 1,
+        "forcePoints": 5,
+        "trainedSkills": 2,
+        "classSkills": [
+          "acrobatics",
+          "endurance",
+          "initiative",
+          "jump",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "mechanics",
+          "perception",
+          "pilot",
+          "useTheForce"
+        ],
+        "startingFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Jedi Consular",
+          "Jedi Guardian",
+          "Jedi Sentinel",
+          "Lightsaber Combat"
+        ],
+        "startingCredits": "3d4 * 100",
+        "description": "<p>Jedi pair martial training with command of the Force. They are strongest in a fight and in defence, and the lightsaber is their signature weapon. Wisdom and Charisma matter most.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 30 + Constitution modifier at 1st level; 1d10 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 2 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 100, if this is your first class.</li>\n</ul>\n<h3>Class features</h3>\n<ul>\n<li><strong>Lightsaber:</strong> you start play with a lightsaber given by your master.</li>\n<li><strong>Lightsaber construction (7th heroic level):</strong> with Force Sensitivity and Weapon Proficiency (Lightsabers) you can build your own: 1,500 credits of parts (3,000 for large designs, 1,000 for small), 24 uninterrupted hours, then a DC 20 Use the Force check with no taking 20. Spend a Force Point as a full-round action to attune it and you gain +1 on attack rolls with it.</li>\n</ul>",
+        "bonusFeatList": [
+          "Accelerated Strike",
+          "Acrobatic Strike",
+          "Assured Attack",
+          "Attack Combo (Melee)",
+          "Battering Attack",
+          "Brilliant Defense",
+          "Brink of Death",
+          "Burst of Speed",
+          "Cleave",
+          "Close Combat Escape",
+          "Combat Reflexes",
+          "Critical Strike",
+          "Deft Charge",
+          "Dive for Cover",
+          "Dodge",
+          "Double Attack",
+          "Dreadful Rage",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Dual Weapon Mastery III",
+          "Elder's Knowledge",
+          "Fast Surge",
+          "Feat of Strength",
+          "Fight Through Pain",
+          "Flurry",
+          "Force Readiness",
+          "Force Sensitivity",
+          "Force of Personality",
+          "Grapple Resistance",
+          "Great Cleave",
+          "Impetuous Move",
+          "Improved Charge",
+          "Improved Disarm",
+          "Improved Rapid Strike",
+          "Impulsive Flight",
+          "Instinctive Attack",
+          "Instinctive Defense",
+          "Lightning Draw",
+          "Martial Arts I",
+          "Martial Arts II",
+          "Martial Arts III",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mobility",
+          "Moving Target",
+          "Never Surrender",
+          "Officer Candidacy Training",
+          "Opportunistic Retreat",
+          "Power Attack",
+          "Powerful Charge",
+          "Quick Draw",
+          "Rapid Reaction",
+          "Rapid Strike",
+          "Recovering Surge",
+          "Resilient Strength",
+          "Resolute Stance",
+          "Resurgence",
+          "Risk Taker",
+          "Running Attack",
+          "Savage Attack",
+          "Skill Focus",
+          "Skill Training",
+          "Slippery Maneuver",
+          "Staggering Attack",
+          "Stand Tall",
+          "Stay Up",
+          "Strong in the Force",
+          "Swarm",
+          "Tactical Advantage",
+          "Triple Attack",
+          "Triple Crit",
+          "Tumble Defense",
+          "Unstoppable Force",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike",
+          "Withdrawal Strike"
+        ],
+        "noDroids": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "sagaKpe53e44ea92",
+      "name": "Jedi Knight",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 5,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 2,
+        "fortitude": 2,
+        "will": 2,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Armor Specialist",
+          "Duelist",
+          "Lightsaber Combat",
+          "Lightsaber Forms",
+          "Jedi Battlemaster",
+          "Jedi Guardian",
+          "Jedi Shadow",
+          "Jedi Sentinel",
+          "Jedi Watchman",
+          "Jedi Consular",
+          "Jedi Archivist",
+          "Jedi Healer",
+          "Jedi Refugee",
+          "Jedi Artisan",
+          "Jedi Instructor",
+          "Jedi Investigator",
+          "Jedi Weapon Master"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 0,
+        "minBab": 7,
+        "needSkills": [
+          "useTheForce"
+        ],
+        "needFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)"
+        ],
+        "needTalents": 0,
+        "needTalentTrees": [],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "The Jedi",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "Must have built their own lightsaber.",
+        "features": [],
+        "techniqueLevels": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "secretLevels": [],
+        "modifiers": [],
+        "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>"
+      },
+      "folder": null,
+      "sort": 2000
+    },
+    {
+      "_id": "sagaKp316e7e9113",
+      "name": "Jedi Master",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 3,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 3,
+        "fortitude": 3,
+        "will": 3,
+        "forcePoints": 7,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Duelist"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 12,
+        "minBab": 0,
+        "needSkills": [
+          "useTheForce"
+        ],
+        "needFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)"
+        ],
+        "needTalents": 0,
+        "needTalentTrees": [],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "The Jedi",
+        "needTechniques": 1,
+        "needPowers": [],
+        "needDarkSideWis": false,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "",
+        "features": [
+          {
+            "level": 1,
+            "name": "Fearless",
+            "text": "You are immune to fear effects."
+          },
+          {
+            "level": 1,
+            "name": "Serenity",
+            "text": "As a full-round action you enter a meditative trance and may stay in it as long as you wish. You remain aware of your surroundings but are otherwise helpless and can take no other actions. You leave the trance as a swift action, and your first attack roll or Use the Force check in the following round counts as a natural 20."
+          },
+          {
+            "level": 1,
+            "name": "Force Talent Access",
+            "text": "Talents gained from this class may be chosen from this class's talent trees or from any Force talent tree, including Force tradition talent trees."
+          }
+        ],
+        "techniqueLevels": [],
+        "secretLevels": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "modifiers": [],
+        "description": "<p>A five-level class for an experienced Jedi: immune to fear, gaining Force secrets and extra Force Points, and able to meditate to guarantee a natural 20.</p>",
+        "immune": [
+          "fear"
+        ],
+        "effects": [
+          {
+            "label": "Serenity",
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "In a trance: aware, but helpless and taking no other action.",
+            "modifiers": [],
+            "action": "fullRound",
+            "statuses": [
+              "helpless"
+            ]
+          },
+          {
+            "label": "Serenity: leave the trance",
+            "applies": "self",
+            "duration": "turnEnd",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "The first attack roll or Use the Force check in the following round counts as a natural 20.",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 0,
+                "formula": "",
+                "type": "",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "minDie",
+                "dieFrom": 1,
+                "dieTo": 19,
+                "dieAs": 20
+              },
+              {
+                "target": "skill.useTheForce",
+                "value": 0,
+                "formula": "",
+                "type": "",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "kind": "minDie",
+                "dieFrom": 1,
+                "dieTo": 19,
+                "dieAs": 20
+              }
+            ],
+            "action": "swift",
+            "removes": [
+              "helpless"
+            ],
+            "endsOn": "attackOrCheck"
+          }
+        ],
+        "anyForceTree": true
+      },
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "_id": "sagaKpb726b0aa0e",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useTheForce",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "sagaKp19e96a55f0",
+      "name": "Unwavering Resolve",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Trained in Perception",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "condition": "against Deception and Persuasion checks",
+            "group": "",
+            "useSkill": "",
+            "type": "insight",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "versusKinds": [
+              "deception",
+              "persuasion"
+            ]
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Gain a +5 insight bonus to Will Defense against Deception and Persuasion checks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "folder": null,
+      "sort": 5000
+    },
+    {
+      "_id": "sagaKp1debad420a",
+      "name": "Hologram",
+      "type": "trait",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "description": "<p>A projection of light. It makes no physical attacks and uses no Force powers. Attacks and damage pass through it, and so does anything set against Reflex or Fortitude Defense; mind-affecting effects still work on it. Others can move through its space and share it.</p><p>It stays within 6 squares of its holocron. Its Use the Force is good for Search Your Feelings, Sense Force and, when the GM allows it, Telepathy.</p>",
+        "modifiers": [],
+        "effects": [],
+        "rules": [
+          "hologram"
+        ],
+        "immune": [
+          "fear",
+          "bodiless",
+          "poison",
+          "disease",
+          "radiation",
+          "atmosphere",
+          "inhaled",
+          "vacuum",
+          "cold",
+          "heat"
+        ]
+      },
+      "flags": {},
+      "folder": null,
+      "sort": 90000
+    },
+    {
+      "_id": "sagaKp4ef22bfce6",
+      "name": "Instructive Bond",
+      "type": "trait",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "<p>As a standard action, the gatekeeper instructs one ally in its line of sight until the start of its next turn. The ally spends a Force Point as a reaction to gain one benefit, which the gatekeeper chooses: +1 Force bonus on attack rolls; +2 Force bonus to one defense of the ally's choice; +1 die of damage with lightsabers; or +5 Force bonus on Use the Force checks to deflect ranged attacks or to use Rebuke.</p>",
+        "shortcut": "combat",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "+1 on attacks",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              }
+            ]
+          },
+          {
+            "label": "+2 to a defense",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "defense.@chosen",
+                "value": 2,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              }
+            ]
+          },
+          {
+            "label": "+1 die with lightsabers",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "damage.all",
+                "value": 0,
+                "formula": "",
+                "type": "",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "when": [
+                  "lightsaber"
+                ],
+                "dice": 1
+              }
+            ]
+          },
+          {
+            "label": "+5 to deflect",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "skill.useTheForce",
+                "value": 5,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "onlyFor": [
+                  "Deflect"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "+5 with Rebuke",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "skill.useTheForce",
+                "value": 5,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "onlyFor": [
+                  "Rebuke"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "flags": {},
+      "folder": null,
+      "sort": 90000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 26600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 5,
+        "will": 31,
+        "initiative": 12,
+        "skills": {
+          "initiative": 12,
+          "persuasion": 14,
+          "useTheForce": 19
+        }
+      }
+    }
+  }
+}

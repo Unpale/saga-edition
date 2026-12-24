@@ -20,6 +20,7 @@ import { delay, actNow, ready, takeReadied, waitingContext } from "../waiting.mj
 import { toggleProne, toggleSqueeze, movementSkill } from "../conditions.mjs";
 import { reload, toggleStock, countsShots, tracksAmmo, ammoView } from "../ammo.mjs";
 import { modeView, switchMode } from "../firemode.mjs";
+import { holocronContext, holocronAct, mayLearn } from "../holocron.mjs";
 import { practiceContext, openSaber, growCrystal, finishWork, abandonWork } from "../practice.mjs";
 import { bladeView, switchBlade, attune, mayAttune, crystalIn } from "../blades.mjs";
 import { openLedger, ledgerContext } from "../ledger.mjs";
@@ -151,6 +152,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       growCrystal: SagaActorSheet.#growCrystal,
       finishWork: SagaActorSheet.#finishWork,
       abandonWork: SagaActorSheet.#abandonWork,
+      holocronDo: SagaActorSheet.#holocronDo,
       tryToWake: SagaActorSheet.#tryToWake,
       endPersistent: SagaActorSheet.#endPersistent,
       rest: SagaActorSheet.#rest,
@@ -504,6 +506,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     // Force Practice: the slow work, with the regimens in it and whatever talents are marked for it.
     context.practice = { ...practiceContext(actor), uses: shortcutsFor(actor, "practice").map(u => ({ ...u, bonus: signedNumber(u.total) })), talents: rows.talent.filter(row => row.item.system.practice), regimens: context.forceLore.find(l => l.type === "forceRegimen") };
     context.forceLore = context.forceLore.filter(l => l.type !== "forceRegimen");
+    context.holocrons = holocronContext(actor);
     context.upgrades = upgradesContext(actor);
     // Everything on the body weighs on it: weapons, armor and equipment, except what has been dropped.
     const physicalRows = [...rows.weapon, ...rows.armor, ...rows.equipment];
@@ -1096,6 +1099,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     }
     // A Force tradition has its own conditions for joining.
     if ( (item.type === "forceTradition") && (item.parent !== this.actor) && !mayJoinTradition(this.actor, item) ) return null;
+    // A Force power nobody knows any more is learned from a holocron.
+    if ( (item.parent !== this.actor) && !mayLearn(this.actor, item) ) return null;
     // One destiny is pursued at a time; the fulfilled ones are kept.
     if ( (item.type === "destiny") && (item.parent !== this.actor) && !mayTakeDestiny(this.actor) ) return null;
     // A rule the world leaves out takes nothing; and a character has one background.
@@ -1488,6 +1493,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #buildSaber() { return openSaber(this.actor); }
   static #growCrystal() { return growCrystal(this.actor); }
   static #finishWork(event, target) { return finishWork(this.actor, target.closest("[data-work]")?.dataset.work); }
+  static #holocronDo(event, target) { return holocronAct(this.actor, target.dataset.do, this.#item(target)); }
   static #abandonWork(event, target) { return abandonWork(this.actor, target.closest("[data-work]")?.dataset.work); }
   static #attuneBlade(event, target) { const item = this.#item(target); return item ? attune(this.actor, item) : null; }
 

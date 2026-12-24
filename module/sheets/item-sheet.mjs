@@ -42,7 +42,7 @@ const SECTIONS = {
 };
 
 /** Fields of an effect and of a modifier that are a box to fill in or to tick, and nothing more: their words are SAGA.Edit.<name>. */
-const EFFECT_FIELDS = { triggerDamageOver: "text", cardNote: "text", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", undoesPush: "check", oneStep: "check", notBottom: "check",
+const EFFECT_FIELDS = { theyPay: "check", triggerDamageOver: "text", cardNote: "text", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", undoesPush: "check", oneStep: "check", notBottom: "check",
   stepsAfter: "number", roundsFormula: "text", growsWhenHurt: "check", losesTypes: "list", makesPersistent: "check", meetsDc: "check", forgoesPowers: "check", forgetsRepeat: "text", shotFrom: "number",
   aroundTarget: "number", asAreaAttack: "check", sharesWithin: "number", insteadOf: "check", fullDamage: "check", nextTurn: "check", strikes: "text", strikeAttack: "text", strikeVersus: "text", strikeWithin: "number", strikeHeals: "check", uncountedWith: "text",
   leads: "text", leadsMost: "text", buildsWeapon: "text", buildsBonus: "text", sharesTalent: "text", placesCover: "text", failsWeapon: "check", tempts: "check", needsState: "text",
@@ -412,6 +412,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !["talent", "feat"].includes(item.type) ) hidden.add("addsClassSkills").add("givesWeapons");
     if ( !["armor", "equipment", "weapon"].includes(item.type) ) hidden.add("givesGear");
     if ( system.rules?.has("weaponProficiency") || system.rules?.has("tripleCrit") ) hidden.delete("weaponGroup");
+    hidden.add("holocron");
     hidden.add("orders").add("lit").add("attunedTo");
     // A blade's colour, for lightsabers and what goes into them.
     if ( (item.type === "weapon") ? !system.lightsaber : (system.shelf !== "lightsaber") ) hidden.add("bladeColor").add("bladeGlow");

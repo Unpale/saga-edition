@@ -1,0 +1,761 @@
+{
+  "_id": "sagaNkeeperSith1",
+  "name": "Sith Lord Holocron Gatekeeper",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "level": 19,
+    "size": "medium",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 14
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 16
+      }
+    },
+    "clManual": 6,
+    "noConstitution": true,
+    "hp": {
+      "value": 1,
+      "max": 1,
+      "bonus": 0,
+      "temp": 0
+    },
+    "speed": 6,
+    "speeds": [],
+    "languages": [
+      "Basic"
+    ],
+    "senses": [],
+    "immunities": [],
+    "damageReduction": 0,
+    "credits": 0,
+    "forcePoints": {
+      "value": 7
+    },
+    "threshold": {
+      "misc": 0
+    },
+    "defenses": {
+      "reflex": {
+        "misc": 0
+      },
+      "fortitude": {
+        "misc": 0
+      },
+      "will": {
+        "misc": 0
+      }
+    },
+    "skills": {
+      "deception": {
+        "trained": true
+      },
+      "gatherInformation": {
+        "trained": true
+      },
+      "initiative": {
+        "trained": true
+      },
+      "knowledgeGalacticLore": {
+        "trained": true
+      },
+      "knowledgeTactics": {
+        "trained": true
+      },
+      "persuasion": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "notes": "<p>Medium Holocron Gatekeeper Noble 7/Sith Apprentice 8/Sith Lord 4</p>",
+    "darkSide": 16
+  },
+  "prototypeToken": {
+    "name": "Sith Lord Holocron Gatekeeper",
+    "actorLink": false,
+    "disposition": 0,
+    "width": 1,
+    "height": 1,
+    "alpha": 0.65,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "tint": "#8fd0ff"
+    }
+  },
+  "items": [
+    {
+      "_id": "sagaKpde2177cdbd",
+      "name": "Noble",
+      "type": "class",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "levels": 7,
+        "hitDie": 6,
+        "bab": "threeQuarters",
+        "reflex": 1,
+        "fortitude": 0,
+        "will": 2,
+        "forcePoints": 5,
+        "trainedSkills": 6,
+        "classSkills": [
+          "deception",
+          "gatherInformation",
+          "initiative",
+          "knowledgeBureaucracy",
+          "knowledgeGalacticLore",
+          "knowledgeLifeSciences",
+          "knowledgePhysicalSciences",
+          "knowledgeSocialSciences",
+          "knowledgeTactics",
+          "knowledgeTechnology",
+          "perception",
+          "persuasion",
+          "pilot",
+          "ride",
+          "treatInjury",
+          "useComputer"
+        ],
+        "startingFeats": [
+          "Linguist (requires Intelligence 13)",
+          "Weapon Proficiency (Pistols)",
+          "Weapon Proficiency (Simple Weapons)"
+        ],
+        "talentTrees": [
+          "Influence",
+          "Inspiration",
+          "Leadership",
+          "Lineage",
+          "Fencing",
+          "Ideologue",
+          "Disgrace",
+          "Collaborator",
+          "Loyal Protector",
+          "Provocateur",
+          "Gambling Leader",
+          "Anticipation",
+          "Master of Intrigue",
+          "Skill Challenge",
+          "Superior Skills",
+          "Exile"
+        ],
+        "startingCredits": "3d4 * 400",
+        "description": "<p>Nobles get their way with wit and presence: negotiators, leaders, officers, traders and crime lords alike. They have the most trained skills of any class and make their allies better. Charisma matters most, then Wisdom and Intelligence.</p>\n<h3>At a glance</h3>\n<ul>\n<li><strong>Hit points:</strong> 18 + Constitution modifier at 1st level; 1d6 + Constitution modifier at each level after.</li>\n<li><strong>Force Points:</strong> 5 + half your character level each time you gain a level in this class. Unspent points from earlier levels are lost.</li>\n<li><strong>Trained skills:</strong> 6 + Intelligence modifier, chosen from the class skills, if this is your first class.</li>\n<li><strong>Talents:</strong> one at every odd class level, from this class's talent trees.</li>\n<li><strong>Bonus feats:</strong> one at every even class level, from this class's bonus feat list.</li>\n<li><strong>Starting credits:</strong> 3d4 × 400, if this is your first class.</li>\n</ul>",
+        "bonusFeatList": [
+          "Armor Proficiency (Light)",
+          "Biotech Specialist",
+          "Biotech Surgery",
+          "Brilliant Defense",
+          "Combat Trickery",
+          "Cornered",
+          "Cut the Red Tape",
+          "Cybernetic Surgery",
+          "Demoralizing Strike",
+          "Disabler",
+          "Disturbing Presence",
+          "Elder's Knowledge",
+          "Exotic Weapon Proficiency",
+          "Experienced Medic",
+          "Expert Briber",
+          "Fast Surge",
+          "Fight Through Pain",
+          "Flurry",
+          "Flèche",
+          "Force of Personality",
+          "Friends in Low Places",
+          "Hasty Modification",
+          "Impulsive Flight",
+          "Indomitable Personality",
+          "Informer",
+          "Intimidator",
+          "Leader of Droids",
+          "Linguist",
+          "Master of Disguise",
+          "Melee Defense",
+          "Mission Specialist",
+          "Mounted Combat",
+          "Opportunistic Retreat",
+          "Predictive Defense",
+          "Quick Skill",
+          "Rapid Reaction",
+          "Rapport",
+          "Recall",
+          "Recovering Surge",
+          "Return Fire",
+          "Returning Bug",
+          "Sadistic Strike",
+          "Signature Device",
+          "Silver Tongue",
+          "Skill Focus",
+          "Skill Training",
+          "Sport Hunter",
+          "Stand Tall",
+          "Superior Tech",
+          "Surgical Expertise",
+          "Tactical Advantage",
+          "Tech Specialist",
+          "Unwavering Resolve",
+          "Wary Defender",
+          "Weapon Finesse",
+          "Wicked Strike"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 1000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "sagaKp514adeb49c",
+      "name": "Sith Apprentice",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 8,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 2,
+        "fortitude": 2,
+        "will": 2,
+        "forcePoints": 6,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Armor Specialist",
+          "Duelist",
+          "Lightsaber Combat",
+          "Sith",
+          "Sith Commander",
+          "Sith Alchemy"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 7,
+        "minBab": 0,
+        "needSkills": [
+          "useTheForce"
+        ],
+        "needFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)"
+        ],
+        "needTalents": 0,
+        "needTalentTrees": [],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "The Sith",
+        "needTechniques": 0,
+        "needPowers": [],
+        "needDarkSideWis": true,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "features": [
+          {
+            "level": 1,
+            "name": "Fallen Jedi",
+            "text": "A Jedi who turns to the dark side and takes this class keeps all Jedi class features, including talents, Force powers, bonus feats and other abilities. The only exception is Force powers with the Light Side descriptor, which the character can no longer use."
+          }
+        ],
+        "techniqueLevels": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "secretLevels": [],
+        "modifiers": [],
+        "description": "<p>A dark side lightsaber wielder with a full attack progression and a Force technique at every even level, whose class features depend on staying fully dark.</p>",
+        "effects": [],
+        "rules": [
+          "noLightSide"
+        ],
+        "keepDarkness": true
+      },
+      "folder": null,
+      "sort": 2000
+    },
+    {
+      "_id": "sagaKp26c6929985",
+      "name": "Sith Lord",
+      "type": "class",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "levels": 4,
+        "hitDie": 10,
+        "bab": "full",
+        "reflex": 3,
+        "fortitude": 3,
+        "will": 3,
+        "forcePoints": 7,
+        "talents": true,
+        "talentEvery": false,
+        "bonusFeats": false,
+        "trainedSkills": 0,
+        "classSkills": [],
+        "startingFeats": [],
+        "startingFeatPicks": 0,
+        "talentTrees": [
+          "Sith"
+        ],
+        "bonusFeatList": [],
+        "startingCredits": "",
+        "prestige": true,
+        "minLevel": 12,
+        "minBab": 0,
+        "needSkills": [
+          "useTheForce"
+        ],
+        "needFeats": [
+          "Force Sensitivity",
+          "Weapon Proficiency (Lightsabers)"
+        ],
+        "needTalents": 0,
+        "needTalentTrees": [],
+        "needForceTalents": false,
+        "needTalentNames": [],
+        "needSystems": [],
+        "needTradition": "The Sith",
+        "needTechniques": 1,
+        "needPowers": [],
+        "needDarkSideWis": true,
+        "needDroid": false,
+        "needSpecies": "",
+        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "features": [
+          {
+            "level": 1,
+            "name": "Fearless",
+            "text": "You are immune to fear effects."
+          },
+          {
+            "level": 1,
+            "name": "Temptation",
+            "text": "As a standard action, make a Persuasion check against the Will Defense of one opponent in line of sight. On a success, if the target spends a Force Point before your next turn it must either add 1 to its Dark Side Score or move -1 step on the condition track. If it spends a Destiny Point instead, it must add 2 to its Dark Side Score or move -2 steps on the condition track."
+          },
+          {
+            "level": 1,
+            "name": "Force Talent Access",
+            "text": "Talents gained from this class may be chosen from this class's talent trees or from any Force talent tree, including Force tradition talent trees."
+          }
+        ],
+        "techniqueLevels": [],
+        "secretLevels": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "modifiers": [],
+        "description": "<p>A five-level class for a dark side master: immune to fear, gaining Force secrets and extra Force Points, and able to make enemies pay for spending Force or Destiny Points.</p>",
+        "immune": [
+          "fear"
+        ],
+        "effects": [],
+        "grantsUses": [
+          "persuasion-temptation"
+        ],
+        "anyForceTree": true,
+        "keepDarkness": true
+      },
+      "folder": null,
+      "sort": 3000
+    },
+    {
+      "_id": "sagaKp1fb1f7d4d3",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "useTheForce",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [
+          "skillFocus"
+        ],
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "folder": null,
+      "sort": 4000
+    },
+    {
+      "_id": "sagaKp7419cbaf20",
+      "name": "Linguist",
+      "type": "feat",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "prerequisites": [],
+        "grantsFeats": [],
+        "requirements": "Intelligence 13",
+        "repeatable": true,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "languages",
+            "value": 0,
+            "formula": "max(1, 1 + @abilities.int.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "bonusTrainedSkills": 0,
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>Learn extra languages equal to 1 + your Intelligence modifier (minimum 1), rising if the modifier rises. Can be taken more than once.</p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 5000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "sagaKp1e735426d2",
+      "name": "Force Perception",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Sense",
+        "prerequisites": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "useTheForce",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "grantedSkills": [
+          "perception"
+        ],
+        "rules": [],
+        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p><p><em>Applied automatically.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "forceSensitive",
+        "action": "",
+        "actionTimes": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "sagaKp0819869129",
+      "name": "Gauge Force Potential",
+      "type": "talent",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "tree": "Sense",
+        "prerequisites": [
+          "Force Perception"
+        ],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "standard",
+            "skillUse": "use-the-force-gauge-force-potential"
+          }
+        ],
+        "grantedSkills": [],
+        "rules": [],
+        "description": "<p>As a standard action, make a Use the Force check against a creature's Will Defense to learn whether it has Force Sensitivity, how many Force powers it knows and how many Force Points it has.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "maxUses": 1,
+        "usedCount": 0,
+        "forceTalent": true,
+        "openTo": "forceSensitive",
+        "action": "standard",
+        "actionTimes": 1,
+        "grantsUses": [
+          "use-the-force-gauge-force-potential"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 7000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "sagaKp2214a1d904",
+      "name": "Hologram",
+      "type": "trait",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "description": "<p>A projection of light. It makes no physical attacks and uses no Force powers. Attacks and damage pass through it, and so does anything set against Reflex or Fortitude Defense; mind-affecting effects still work on it. Others can move through its space and share it.</p><p>It stays within 6 squares of its holocron. Its Use the Force is good for Search Your Feelings, Sense Force and, when the GM allows it, Telepathy.</p>",
+        "modifiers": [],
+        "effects": [],
+        "rules": [
+          "hologram"
+        ],
+        "immune": [
+          "fear",
+          "bodiless",
+          "poison",
+          "disease",
+          "radiation",
+          "atmosphere",
+          "inhaled",
+          "vacuum",
+          "cold",
+          "heat"
+        ]
+      },
+      "flags": {},
+      "folder": null,
+      "sort": 90000
+    },
+    {
+      "_id": "sagaKp236a3cef4f",
+      "name": "Instructive Bond",
+      "type": "trait",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "<p>As a standard action, the gatekeeper instructs one ally in its line of sight until the start of its next turn. The ally spends a Force Point as a reaction to gain one benefit, which the gatekeeper chooses: +1 Force bonus on attack rolls; +2 Force bonus to one defense of the ally's choice; +1 die of damage with lightsabers; or +5 Force bonus on Use the Force checks to deflect ranged attacks or to use Rebuke.</p>",
+        "shortcut": "combat",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "+1 on attacks",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              }
+            ]
+          },
+          {
+            "label": "+2 to a defense",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "defense.@chosen",
+                "value": 2,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              }
+            ]
+          },
+          {
+            "label": "+1 die with lightsabers",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "damage.all",
+                "value": 0,
+                "formula": "",
+                "type": "",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "when": [
+                  "lightsaber"
+                ],
+                "dice": 1
+              }
+            ]
+          },
+          {
+            "label": "+5 to deflect",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "skill.useTheForce",
+                "value": 5,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "onlyFor": [
+                  "Deflect"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "+5 with Rebuke",
+            "applies": "target",
+            "duration": "round",
+            "action": "standard",
+            "theyPay": true,
+            "text": "",
+            "modifiers": [
+              {
+                "target": "skill.useTheForce",
+                "value": 5,
+                "formula": "",
+                "type": "force",
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "onlyFor": [
+                  "Rebuke"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "flags": {},
+      "folder": null,
+      "sort": 90000
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 44600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "saga-edition": {
+      "listed": {
+        "kind": "nonheroic",
+        "cl": 6,
+        "will": 31,
+        "initiative": 14,
+        "skills": {
+          "deception": 17,
+          "gatherInformation": 17,
+          "initiative": 14,
+          "persuasion": 17,
+          "useTheForce": 22
+        }
+      }
+    }
+  }
+}

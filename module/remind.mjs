@@ -51,7 +51,7 @@ async function remind(combat, actor, called, token) {
   }
   // Whatever else is on it: what it says, and when it ends.
   for ( const e of actor.effects ) {
-    if ( e.disabled || fromEffects.has(e.name) || (!e.flags?.[ID] && !e.description) ) continue;
+    if ( e.disabled || e.duration?.expired || fromEffects.has(e.name) || (!e.flags?.[ID] && !e.description) ) continue;
     if ( [...(e.statuses ?? [])].length && !e.flags?.[ID] ) continue;
     const text = (e.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     lines.push(`<li><b>${esc(e.name)}</b>${text ? ` ${esc(text)}` : ""} <i>${esc(endsText(e, combat))}</i></li>`);

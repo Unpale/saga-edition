@@ -171,7 +171,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       modifiers: (def.modifiers ?? []).map(m => ({
         ...plain(m),
         // (The item's chosen defense or skill; "skill.@skill" is the skill of the check that gave the effect.)
-        target: ((m.target === "defense.@chosen") ? `defense.${item.system?.chosenDefense || "reflex"}` : ((m.target === "skill.@chosen") && item.system?.chosenSkill) ? `skill.${item.system.chosenSkill}` : String(m.target ?? "")).replace("@skill", vars.skill ?? "all"),
+        target: ((m.target === "defense.@chosen") && def.theyPay) ? m.target : ((m.target === "defense.@chosen") ? `defense.${item.system?.chosenDefense || "reflex"}` : ((m.target === "skill.@chosen") && item.system?.chosenSkill) ? `skill.${item.system.chosenSkill}` : String(m.target ?? "")).replace("@skill", vars.skill ?? "all"),
         value: (def.growsWhenHurt || def.eachRound) ? 0 : (() => { const v = (m.value ?? 0) + (m.formula ? evalFormula(m.formula, numbers) : 0); return v + ((v > 0) ? (gives[String(m.type ?? "").toLowerCase()] ?? 0) : 0); })(),
         formula: "",
         condition: named(m.condition),
@@ -748,6 +748,8 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     await applyDamageTo(actor, hurt, { ignoreDR: true, ignoreShield: true, noThreshold: true });
     if ( given ) given.hpLost = (given.hpLost ?? 0) + Math.max(0, before - (actor.system.hp?.value ?? 0));
   }
+  // One the receiver pays for: a button for each of them.
+  if ( def.theyPay && targets.length ) return offerPaid(actor, item, data, targets);
   if ( mine ) for ( const s of shares ) await applyTo(s.token.actor, s.data, s.steps, keep, tempHp);
   // Its user has it too, where the way it is used says so.
   if ( alsoSelf && !targets.some(token => token.actor === actor) ) await applyTo(actor, data, def.steps, keep, tempHp);
@@ -776,6 +778,16 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   });
 }
 
+/** What its receiver pays a Force Point for, as a reaction: offered in the chat to whoever plays them. */
+function offerPaid(actor, item, data, targets) {
+  const esc = foundry.utils.escapeHTML, own = (data.flags[ID].modifiers ?? []).some(m => m.target === "defense.@chosen");
+  const labels = own ? ["reflex", "fortitude", "will"].map(k => [k, game.i18n.format("SAGA.Effect.payDefense", { defense: game.i18n.localize(`SAGA.Defense.${k}`) })]) : [["", game.i18n.localize("SAGA.Effect.pay")]];
+  return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
+    content: `<div class="saga-effect-card"><p><strong>${esc(data.name)}</strong> <span class="who">${targets.map(t => esc(t.name)).join(", ")}</span></p>${data.description ? `<p>${esc(data.description)}</p>` : ""}
+      ${labels.map(([k, label]) => `<button type="button" data-saga-pay="${k}">${esc(label)}</button>`).join("")}</div>`,
+    flags: { [ID]: { effect: { data, steps: 0, keep: false, tempHp: null, targets: targets.map(t => ({ scene: t.document.parent.id, token: t.id })) } } } });
+}
+
 /** Marks of one user's item beyond what it allows at once: the oldest are taken off. */
 async function trimMarks(actor, item, def, targets) {
   const mark = def.marksAs || item.name, tags = [item.name, def.label ?? ""].map(t => String(t).trim().toLowerCase()).filter(Boolean);
@@ -794,6 +806,24 @@ async function trimMarks(actor, item, def, targets) {
 function onRenderChatMessage(message, html) {
   const stored = message.flags?.[ID]?.effect;
   if ( !stored ) return;
+  for ( const button of html.querySelectorAll("[data-saga-pay]") ) {
+    // (Theirs who has it offered; the GM may press it for anybody.)
+    const them = stored.targets.map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.actor).filter(a => a?.isOwner);
+    if ( !them.length ) { button.disabled = true; continue; }
+    button.addEventListener("click", async () => {
+      const { spendForcePoint } = await import("./forcepoints.mjs"), { takeAction } = await import("./turn.mjs");
+      for ( const a of them ) {
+        if ( a.effects.some(e => e.active && (e.flags?.[ID]?.paidFrom === message.id)) ) { ui.notifications.info(game.i18n.format("SAGA.Effect.paidAlready", { name: a.name, effect: stored.data.name })); continue; }
+        if ( (a.system.forcePoints?.value ?? 0) < 1 ) { ui.notifications.warn(game.i18n.format("SAGA.Effect.payNone", { name: a.name })); continue; }
+        if ( !(await takeAction(a, "reaction", { what: stored.data.name })) || !(await spendForcePoint(a)) ) continue;
+        const data = foundry.utils.deepClone(stored.data);
+        data.flags[ID].paidFrom = message.id;
+        for ( const m of data.flags[ID].modifiers ?? [] ) if ( m.target === "defense.@chosen" ) m.target = `defense.${button.dataset.sagaPay}`;
+        await applyTo(a, data, 0, true);
+        ui.notifications.info(game.i18n.format("SAGA.Effect.appliedTo", { effect: data.name, names: a.name }));
+      }
+    });
+  }
   for ( const button of html.querySelectorAll("[data-saga-apply]") ) {
     button.addEventListener("click", async () => {
       const actors = button.dataset.sagaApply === "targets"

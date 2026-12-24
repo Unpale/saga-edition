@@ -1,0 +1,60 @@
+{
+  "_id": "sagaEholocronSit",
+  "name": "Sith Holocron",
+  "type": "equipment",
+  "img": "systems/saga-edition/icons/holocron-sith.svg",
+  "system": {
+    "category": "Sith Artifacts",
+    "implant": "",
+    "rejection": 0,
+    "surgeryCost": 0,
+    "rejected": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": 0,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [],
+    "isContainer": false,
+    "capacity": 0,
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [],
+    "effects": [],
+    "rules": [],
+    "description": "<p>Its gatekeeper answers questions of Sith lore with the holocron's own Use the Force bonus, in place of any Knowledge skill, and can guide its owner through unlearning one Force power or Force talent for another. Its owner counts as part of the Sith tradition for the Sith Apprentice class.</p><p>After an hour of study, for a day, its owner can spend a Force Point as a swift action to add one Force power of the dark side to their suite.</p>",
+    "stackable": false,
+    "size": "tiny",
+    "holocron": {
+      "kind": "sith",
+      "bonus": 22,
+      "open": [],
+      "sealed": [],
+      "days": 7,
+      "willing": true,
+      "keepers": [
+        "Compendium.saga-edition.npcs.Actor.sagaNkeeperSith1"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1061000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

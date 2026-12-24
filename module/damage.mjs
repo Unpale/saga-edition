@@ -120,6 +120,8 @@ export function lostTo(before, hp) {
 export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
+  // A projection: there is nothing there to hurt.
+  if ( s.rules?.has("hologram") ) return ui.notifications.info(game.i18n.format("SAGA.Template.passesHologram", { name: actor.name }));
   // The round it happens in, noted before anything it brings about.
   const inRound = game.combat?.started ? game.combat.round : 0;
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.

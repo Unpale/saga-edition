@@ -372,11 +372,11 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     if ( bulk ) chosen.push(game.i18n.format("SAGA.Roll.sizeBonus", { name: aimedAt.name, bonus: bulk }));
     const defense = aimedAt.actor.system.defenses[versusKey].total + theirs.bonus + ((versusKey === "reflex") ? cover : 0) - caught - bared - dodged + bulk;
     // (A spirit: no attack touches it.)
-    const ghost = !!item && !!aimedAt.actor.system.rules?.has("incorporeal");
+    const ghost = (!!item && !!aimedAt.actor.system.rules?.has("incorporeal")) || !!aimedAt.actor.system.rules?.has("hologram");
     // A coup de grace hits a helpless creature by itself.
     const coup = context.when.includes("coupDeGrace") && (!!aimedAt.actor.system.helpless || !!aimedAt.actor.statuses?.has("unconscious"));
     const hit = !ghost && (coup || ((natural !== 1) && ((natural === 20) || (roll.total >= defense))));
-    if ( ghost ) chosen.push(game.i18n.format("SAGA.Template.passesThrough", { name: aimedAt.name }));
+    if ( ghost ) chosen.push(game.i18n.format(`SAGA.Template.passes${aimedAt.actor.system.rules?.has("hologram") ? "Hologram" : "Through"}`, { name: aimedAt.name }));
     const byMargin = critMargin(reminders, context.tags ?? []);
     beatBy5 = hit && ((roll.total - defense) >= 5);
     marginCrit = hit && (byMargin !== null) && ((roll.total - defense) >= byMargin);

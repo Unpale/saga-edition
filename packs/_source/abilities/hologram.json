@@ -1,0 +1,35 @@
+{
+  "_id": "sagaAbHologram01",
+  "name": "Hologram",
+  "type": "trait",
+  "img": "icons/svg/light.svg",
+  "system": {
+    "description": "<p>A projection of light. It makes no physical attacks and uses no Force powers. Attacks and damage pass through it, and so does anything set against Reflex or Fortitude Defense; mind-affecting effects still work on it. Others can move through its space and share it.</p><p>It stays within 6 squares of its holocron. Its Use the Force is good for Search Your Feelings, Sense Force and, when the GM allows it, Telepathy.</p>",
+    "modifiers": [],
+    "effects": [],
+    "rules": [
+      "hologram"
+    ],
+    "immune": [
+      "fear",
+      "bodiless",
+      "poison",
+      "disease",
+      "radiation",
+      "atmosphere",
+      "inhaled",
+      "vacuum",
+      "cold",
+      "heat"
+    ]
+  },
+  "flags": {
+    "saga-edition": {
+      "creatures": [],
+      "plain": "Hologram",
+      "covers": [
+        "Hologram"
+      ]
+    }
+  }
+}

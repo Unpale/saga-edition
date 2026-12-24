@@ -1799,3 +1799,22 @@ figures are `SAGA.apprentice`; words under `SAGA.Apprentice`. Test: `tools/tests
 - **Experience**: any change of the master's `system.xp` is passed on by a hook, so `giveXp` leaves apprentices out and only names them. They count for no share in the encounter planner.
 - **A level gained** puts the Education destiny's bonus on the master for a day (`learned`, effect flag `taught`), whatever destiny they have.
 - **Level 7**: `experience.waits`; the GM is warned and may go on. `makeKnight` trades the levels for heroic ones, adds one of a prestige class, rolls hit points and keeps the level feats.
+
+## Holocrons
+
+`holocron.mjs`: the Holocrons block of the Force tab, the GM's window (gear on the block, or "What it holds" on the item sheet), the milestones of making one, and the
+lost powers (a window in the game settings, setting `lostPowers`). The figures are `SAGA.holocron`; words under `SAGA.Holocron`. Test: `tools/tests/hcr.mjs`.
+
+- A holocron is equipment with `system.holocron { kind, bonus, open, sealed, days, willing, keepers }`. `kind` is empty on everything else.
+- **Lore**: a check with the holocron's own bonus, in place of the character's Knowledge.
+- **Unlearn and relearn**: `study` picks what goes, then what comes, and is work of kind "study" (practice.mjs) that takes `days`; with downtime off it happens at once.
+  The item is rewritten in place, so a level's record of what was picked at it stays right.
+- **Lost powers** are hidden from players in the compendium window and refused on a drop (`mayLearn`), unless a willing holocron they carry has the power open. The GM is never refused.
+- **A Sith holocron** gives an hour's lesson: an effect for the rest of the day, while which one dark side power can be had for a Force Point. The power goes when the effect does
+  (force.mjs). Carrying one counts as the tradition of The Sith (`prestigeWho`).
+- **A gatekeeper** is an NPC with the traits Hologram and Instructive Bond. Calling it makes a copy from the pack the first time, and that copy is the holocron's from then on.
+  Its token goes with it when it is sent away. Past 6 squares the GM is told.
+- **Hologram** is the rule `hologram` (attacks pass through, rolls.mjs; no damage, damage.mjs) and the immunity `bodiless` (anything against Reflex or Fortitude).
+- **Instructive Bond** uses `theyPay` on an effect: `offerPaid` (effects.mjs) sends a card and the receiver pays the Force Point and the reaction. "defense.@chosen" lets them pick which.
+- **Add your knowledge** needs the rule `makesHolocrons` (the Holocron Loremaster secret). `keeperData` makes the gatekeeper: `bodily` says which talents and feats it loses.
+- **Making one** ends in `finishHolocron`: the active destiny is fulfilled with its reward emptied, and put back as it was if the GM closes the question.

@@ -3,6 +3,8 @@
  * see is looked through for entries of the wanted type, whichever system or module it comes from.
  * Picking one adds it exactly as dragging it onto the sheet would.
  */
+import { openTo, lostPowers, taughtTo } from "./holocron.mjs";
+
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /**
@@ -12,7 +14,7 @@ const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
 export async function browseCompendium(sheet, type) {
   const L = (key, data) => data ? game.i18n.format(`SAGA.Browse.${key}`, data) : game.i18n.localize(`SAGA.Browse.${key}`);
   const kind = game.i18n.localize(`TYPES.Item.${type}`);
-  const entries = [];
+  let entries = [];
   for ( const pack of game.packs ) {
     if ( (pack.documentName !== "Item") || !pack.visible ) continue;
     const index = await pack.getIndex({ fields: ["type", "system.tree", "system.group", "system.category", "system.followersOnly"] });
@@ -23,6 +25,8 @@ export async function browseCompendium(sheet, type) {
         note: [(entry.type === "vehicleSystem") ? game.i18n.localize(`SAGA.VehicleSystem.categories.${entry.system?.category ?? "other"}`) : (entry.system?.tree || entry.system?.group || entry.system?.category || "")].filter(Boolean).join(" · "), pack: pack.metadata.label });
     }
   }
+  // A power lost to this campaign is found only by whoever has a holocron that teaches it. (The GM sees them all.)
+  if ( (type === "forcePower") && !game.user.isGM ) entries = openTo(entries, lostPowers(), taughtTo(sheet.actor));
   entries.sort((a, b) => a.name.localeCompare(b.name));
   const rows = entries.map(e => `<li data-uuid="${escape(e.uuid)}" data-search="${escape(`${e.name} ${e.note}`.toLowerCase())}">
       <img src="${escape(e.img)}" alt="" loading="lazy"><span class="name">${escape(e.name)}</span><small>${escape(e.note)}</small>

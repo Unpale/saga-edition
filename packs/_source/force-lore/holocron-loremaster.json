@@ -60,7 +60,10 @@
     ],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>When you activate a Force power, spend a Force Point to add to your suite one use of any Force power known by an ally within 12 squares, even one you do not know. It cannot be regained once used and is lost if unused by the end of your next turn; spend a Destiny Point to keep it until the end of the encounter. You can also add your knowledge to a holocron you own and create a gatekeeper in your image.</p>"
+    "description": "<p>When you activate a Force power, spend a Force Point to add to your suite one use of any Force power known by an ally within 12 squares, even one you do not know. It cannot be regained once used and is lost if unused by the end of your next turn; spend a Destiny Point to keep it until the end of the encounter. You can also add your knowledge to a holocron you own and create a gatekeeper in your image.</p>",
+    "rules": [
+      "makesHolocrons"
+    ]
   },
   "effects": [],
   "folder": null,

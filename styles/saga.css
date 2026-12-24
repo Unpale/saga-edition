@@ -4257,3 +4257,39 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-muster .readouts .readout { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: var(--saga-well); border: 1px solid var(--saga-line); text-align: center; }
 .saga-muster .readouts .value { font-family: var(--saga-display); font-size: 15px; color: var(--saga-cyan); }
 .saga-muster .readouts .eyebrow { font-size: 11px; color: var(--saga-dim); }
+
+/* Holocrons: on the Force tab, the GM's window on one, and the making of one. */
+.saga.sheet .holocrons .deeds { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 6px; }
+.saga.sheet .holocrons .deeds button { flex: 0 1 auto; width: auto; }
+.saga.sheet .holocrons .deeds:empty { display: none; }
+.saga.sheet .holocrons .holocron .tags { padding: 0 0 4px; }
+.saga.sheet .holocrons .silent img { opacity: 0.45; }
+.saga-holocron .window-content { padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.saga-holocron h4 { margin: 8px 0 0; }
+.saga-holocron .keepers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.saga-holocron .keepers li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.saga-holocron .keepers li a:first-of-type { flex: 1; }
+.saga-holocron .keepers img { width: 28px; height: 28px; border: 0; object-fit: cover; }
+.saga-holocron .pair { display: inline-flex; align-items: center; gap: 5px; }
+.saga-holocron .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.saga-holocron .chips.held { gap: 6px 14px; }
+.application.saga.saga-holocron .window-content button.saga-chip { flex: none; width: auto; height: 26px; min-height: 0; margin: 0; }
+.application.saga.saga-holocron .window-content button.saga-chip.on { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); color: #ffe2b0; box-shadow: inset 3px 0 0 var(--saga-amber); }
+.application.saga.saga-holocron .window-content button.saga-chip:not(.on) { border-color: var(--saga-line); background: var(--saga-panel); color: var(--saga-dim); }
+.saga-holocron .readout { display: flex; align-items: baseline; gap: 8px; }
+.saga-holocron .readout b { font-size: 18px; color: var(--saga-text); }
+.saga-holocron .readout small { font-size: 12px; color: var(--saga-dim); }
+.application.saga.saga-holocron .window-content button.add { align-self: flex-start; width: auto; }
+.saga-holocron .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.saga-holocron .fields label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--saga-dim); }
+.saga-holocron .milestones { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.saga-holocron .milestones li { display: flex; align-items: center; gap: 10px; margin: 0; border-bottom: 1px solid var(--saga-line); }
+.application.saga.saga-holocron .window-content .stone { flex: 1; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: center; justify-content: stretch; text-align: left; height: auto; padding: 7px 4px; border: 0; background: none; box-shadow: none; text-transform: none; letter-spacing: 0; white-space: normal; }
+.saga-holocron .stone span { display: flex; flex-direction: column; gap: 1px; }
+.saga-holocron .stone strong { font-size: 14px; font-weight: 600; color: var(--saga-text); }
+.saga-holocron .stone small { font-size: 12px; color: var(--saga-dim); }
+.saga-holocron .stone i { color: var(--saga-line); }
+.saga-holocron .done .stone i { color: var(--saga-cyan); }
+.saga-holocron .out .stone { opacity: 0.45; }
+.saga-holocron .milestones li > a { flex: none; font-size: 12px; color: var(--saga-dim); }
+.saga-holocron .hint.warn { margin: 0; }

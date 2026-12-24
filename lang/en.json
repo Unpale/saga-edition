@@ -1563,7 +1563,9 @@
       "cyborgHybrid": "Total-replacement cyborg: droid systems count, all but processors",
       "untrainedKnowledge": "Makes any Knowledge check untrained",
       "foundsOrganization": "Founds an organization that grows with them, and starts at a score of 10 in it",
-      "officerTraining": "+2 score in a military organization, and no limit to how high they rise"
+      "officerTraining": "+2 score in a military organization, and no limit to how high they rise",
+      "makesHolocrons": "Holocron Loremaster: can finish a holocron, and add what they know to one they own",
+      "hologram": "A projection: attacks and damage pass through it"
     },
     "Armor": {
       "worn": "Worn",
@@ -1812,7 +1814,11 @@
       "lendsTalent": "Has the benefit of {name}.",
       "turnsAttitude": "{name} does not fall unconscious: its attitude becomes {attitude}.",
       "ritualBack": "{name}: {n} unused, back as Force Points.",
-      "lingers": "{name} goes on for {n} more round(s)."
+      "lingers": "{name} goes on for {n} more round(s).",
+      "pay": "Spend a Force Point",
+      "payDefense": "Spend a Force Point: {defense}",
+      "payNone": "{name} has no Force Point to spend.",
+      "paidAlready": "{name} already has {effect}."
     },
     "Grip": {
       "one": "1 hand",
@@ -2442,7 +2448,8 @@
       "nearAny": "Anybody",
       "grantCostThreatened": "On the move it grants, threatened or enemy squares cost",
       "ownRough": "The difficult ground it makes is plain ground to its maker",
-      "onTheirTurn": "{action}, on their next turn"
+      "onTheirTurn": "{action}, on their next turn",
+      "theyPay": "Its receiver spends a Force Point for it, as a reaction"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -3298,7 +3305,8 @@
         "heat": "Extreme heat",
         "stun": "Stun",
         "telekinetic": "Telekinetic Force powers",
-        "prone": "Being knocked prone"
+        "prone": "Being knocked prone",
+        "bodiless": "Anything against Reflex or Fortitude"
       }
     },
     "Sense": {
@@ -5394,7 +5402,8 @@
       },
       "under": {
         "saber": "{name}, unfinished",
-        "crystal": "{name}, growing"
+        "crystal": "{name}, growing",
+        "study": "{old} to {name}"
       },
       "roll": {
         "saber": "Building: {name}",
@@ -5432,7 +5441,8 @@
       "hoursLabel": "Hours",
       "start": "Build it",
       "short": "The parts cost {cost} credits, and there are {have}.",
-      "notHere": "A lightsaber is built with the Force: see Force Practice on its builder's Force tab."
+      "notHere": "A lightsaber is built with the Force: see Force Practice on its builder's Force tab.",
+      "abandonStudy": "Stop studying? {name} stays unlearned, and the days are lost."
     },
     "ForceLore": {
       "heading": {
@@ -7184,7 +7194,8 @@
         }
       },
       "becomeSpirit": "{name} becomes a Force spirit",
-      "regrows": "{name}’s lost limb grows back in {n} minutes: take the maiming off then."
+      "regrows": "{name}’s lost limb grows back in {n} minutes: take the maiming off then.",
+      "passesHologram": "{name} is a hologram: the attack passes through it."
     },
     "Gravity": {
       "title": "Gravity",
@@ -9244,6 +9255,120 @@
       "noFocus": "{name} is still in training: Skill Focus comes only as a bonus feat of their species.",
       "takeIt": "Take the hit for {name}",
       "spared": "The blow would have killed {name}. It leaves them unconscious instead."
+    },
+    "Holocron": {
+      "title": "Holocrons",
+      "make": "Create a Holocron",
+      "begin": "Begin",
+      "milestones": "Milestones",
+      "progress": "{n} of {of} milestones",
+      "ask": {
+        "jedi": "Jedi lore",
+        "sith": "Sith lore"
+      },
+      "kind": "Tradition",
+      "kinds": {
+        "jedi": "Jedi",
+        "sith": "Sith"
+      },
+      "silent": "The gatekeeper of the {name} does not answer.",
+      "silentShort": "The gatekeeper does not answer",
+      "study": "Unlearn and relearn",
+      "unlearn": "What to unlearn",
+      "learn": "What to learn instead of {name}",
+      "taughtHere": "Taught by your holocron",
+      "lacks": "needs {what}",
+      "lacksWarn": "{name} needs {what}.",
+      "nothingToTrade": "{name} has no Force power or Force talent to unlearn.",
+      "builtOn": "{what} was learned on top of {name}. Unlearn {name} anyway?",
+      "begun": "{name} begins to unlearn {old} and learn {new}: {days} days, done on day {day}.",
+      "learned": "After {days} days of study, {name} has unlearned {old} and learned {new}.",
+      "studyGone": "{name} is no longer there, so the study comes to nothing.",
+      "lesson": "Study for an hour",
+      "lessonName": "Lessons of the {name}",
+      "lessonText": "As a swift action, a Force Point adds a power of the dark side to the Force suite. It is gone when the day is.",
+      "lessonDone": "{name} spends an hour under the {item}. For a day, the dark side is within reach.",
+      "callDark": "Call on the dark side",
+      "needsHour": "It takes an hour of study with the {name} first.",
+      "noPoint": "{name} has no Force Point to spend.",
+      "darkCalled": "{name} reaches for what the holocron taught: {power}.",
+      "gatekeeper": "Gatekeeper",
+      "willing": "Shares what it knows",
+      "unwilling": "Keeps silent",
+      "addKeeper": "Add a gatekeeper",
+      "stock": "Ready-made",
+      "remove": "Remove",
+      "powers": "Force powers within",
+      "noPowers": "No powers in it yet.",
+      "addPower": "Add a power",
+      "seal": "Taught to its owner. Press to seal it.",
+      "unseal": "Sealed. Press to teach it.",
+      "days": "Days to relearn",
+      "inside": "What it holds",
+      "call": "Summon the gatekeeper",
+      "dismiss": "Send the gatekeeper away",
+      "whichKeeper": "Which gatekeeper appears?",
+      "noToken": "{name} has no token on this scene.",
+      "noKeeper": "The {name} has no gatekeeper.",
+      "appears": "{name} flickers to life above the {item}.",
+      "tooFar": "{name} is {n} squares from its holocron. It can be projected {most} squares at most.",
+      "keeperName": "{name}, Gatekeeper",
+      "teach": "Add your knowledge",
+      "taught": "{name} adds everything they know to the {item}, and a gatekeeper in their own image.",
+      "itemName": "Holocron of {name}",
+      "makingTitle": "A Holocron by {name}",
+      "reached": "Milestones reached",
+      "leaveOut": "Leave out",
+      "bringBack": "Bring back",
+      "notYet": "Milestones still ahead: {n}.",
+      "noSecret": "{name} does not have the Holocron Loremaster secret.",
+      "noDestiny": "No destiny is being pursued. A holocron is the reward for fulfilling one.",
+      "finish": "Complete the holocron",
+      "reward": "A holocron of their own, in place of any other reward",
+      "made": "{name} has made a holocron. What they know will outlive them.",
+      "step": {
+        "casing": {
+          "name": "The secret of the casing",
+          "text": "Learn how the crystal shell is shaped"
+        },
+        "shell": {
+          "name": "Crystals for the casing",
+          "text": "Find rare crystals large enough to cut"
+        },
+        "sensing": {
+          "name": "Force-sensing crystals",
+          "text": "Find ones of the right size and shape, to know a user's strength in the Force"
+        },
+        "inner": {
+          "name": "Malleable crystals",
+          "text": "Find ones that can be worked into its inner parts"
+        },
+        "power": {
+          "name": "A power source without end",
+          "text": "Find one that renews itself"
+        },
+        "craft": {
+          "name": "The inner workings",
+          "text": "Learn how the parts are molded and joined"
+        },
+        "place": {
+          "name": "A place of power",
+          "text": "Reach a site strong in the Force, and build it there"
+        },
+        "secret": {
+          "name": "The gatekeeper's secret",
+          "text": "Learn the Holocron Loremaster secret, to leave an image of yourself within"
+        }
+      },
+      "lost": {
+        "title": "Lost Force powers",
+        "menu": "Choose lost powers",
+        "hint": "Powers nobody in this campaign knows any more. Players find one only through a holocron that teaches it.",
+        "none": "Every Force power is known.",
+        "add": "Add a lost power",
+        "found": "No longer lost",
+        "refused": "{name} is lost. Only a holocron can teach it."
+      }
     }
   }
 }

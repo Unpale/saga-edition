@@ -920,7 +920,7 @@ export function registerForce() {
     await actor.createEmbeddedDocuments("Item", [data]);
   });
   Hooks.on("deleteActiveEffect", (effect, options, userId) => {
-    if ( (userId !== game.user.id) || !(effect.flags?.[ID]?.addsPower || effect.flags?.[ID]?.lendsItem) || !effect.parent?.items ) return;
+    if ( (userId !== game.user.id) || !(effect.flags?.[ID]?.addsPower || effect.flags?.[ID]?.lendsItem || effect.flags?.[ID]?.lesson) || !effect.parent?.items ) return;
     const gone = effect.parent.items.filter(i => i.getFlag(ID, "fromEffect") === effect.id).map(i => i.id);
     if ( gone.length ) effect.parent.deleteEmbeddedDocuments("Item", gone);
   });

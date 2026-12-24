@@ -19,6 +19,7 @@ import { settle, fitUpgrade, unfitWords } from "./upgrades.mjs";
 import { changeCredits } from "./ledger.mjs";
 import { mayAttune, bladeOf } from "./blades.mjs";
 import { pickFrom } from "./picker.mjs";
+import { finishStudy } from "./holocron.mjs";
 
 const ID = "saga-edition";
 const P = (key, data) => data ? game.i18n.format(`SAGA.Practice.${key}`, data) : game.i18n.localize(`SAGA.Practice.${key}`);
@@ -69,7 +70,7 @@ export function practiceContext(actor) {
   const sensitive = !!actor.system.rules?.has("forceSensitivity"), lacks = lacksText(actor), tracked = downtimeOn();
   const work = workOf(actor).map(w => {
     const early = tracked && (w.ready > today());
-    return { ...w, title: P(`under.${w.kind}`, { name: w.name }), tags: [P("dc", { dc: w.dc }), ...w.parts.map(p => p.name), ...(early ? [P("readyDay", { day: w.ready })] : [])], button: P(w.tries ? "again" : "finish"), early: early && !game.user.isGM };
+    return { ...w, title: P(`under.${w.kind}`, { name: w.name, old: w.fromName }), tags: [...(w.dc ? [P("dc", { dc: w.dc })] : []), ...w.parts.map(p => p.name), ...(early ? [P("readyDay", { day: w.ready })] : [])], button: P(w.tries ? "again" : "finish"), early: early && !game.user.isGM };
   });
   return { build: sensitive, lacks, barred: !!lacks && !game.user.isGM, grow: sensitive && hasGrower(actor), work, attune: (actor.itemTypes.weapon ?? []).filter(i => mayAttune(actor, i)).map(i => ({ id: i.id, name: i.name })) };
 }
@@ -89,6 +90,8 @@ export async function finishWork(actor, id) {
   const w = workOf(actor).find(x => x.id === id);
   if ( !actor?.isOwner || !w ) return;
   if ( downtimeOn() && (w.ready > today()) ) { ui.notifications.warn(P("tooSoon", { name: w.name, day: w.ready })); if ( !game.user.isGM ) return; }
+  // (A study needs no check: only its days.)
+  if ( w.kind === "study" ) { if ( await finishStudy(actor, w) ) await save(actor, workOf(actor).filter(x => x.id !== id)); return; }
   const skill = actor.system.skills.useTheForce, title = P(`roll.${w.kind}`, { name: w.name });
   const message = await promptCheck(actor, { mod: skill.total, flavor: title, targets: ["skill.useTheForce", "skill.all"], untrained: !skill.trained,
     use: { take10: true, take20: false, tags: ["force practice"], resolve: () => ({ dc: { value: w.dc, label: P("dc", { dc: w.dc }) }, notes: [P("hours", { hours: SAGA.saber.hours })] }) } });
@@ -117,7 +120,7 @@ export async function abandonWork(actor, id) {
   const w = workOf(actor).find(x => x.id === id);
   if ( !actor?.isOwner || !w ) return;
   const back = (w.kind === "saber") ? w.parts.filter(p => p.system.alone === "crystal") : [];
-  if ( !(await foundry.applications.api.DialogV2.confirm({ window: { title: P("abandon") }, rejectClose: false, content: `<p>${escape(back.length ? P("abandonCrystal", { name: w.name, crystal: back[0].name }) : P("abandonPlain", { name: w.name }))}</p>` })) ) return;
+  if ( !(await foundry.applications.api.DialogV2.confirm({ window: { title: P("abandon") }, rejectClose: false, content: `<p>${escape(back.length ? P("abandonCrystal", { name: w.name, crystal: back[0].name }) : P((w.kind === "study") ? "abandonStudy" : "abandonPlain", { name: w.name }))}</p>` })) ) return;
   await save(actor, workOf(actor).filter(x => x.id !== id));
   if ( back.length ) await actor.createEmbeddedDocuments("Item", back);
 }

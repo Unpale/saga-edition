@@ -86,7 +86,7 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["foundsOrganization", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.
@@ -418,7 +418,9 @@ SAGA.immunities = {
   vacuum: { all: ["vacuum"] },
   cold: { all: ["cold"] },
   heat: { all: ["heat"] },
-  stun: { all: ["stun"] }
+  stun: { all: ["stun"] },
+  // Whatever has to touch a body: everything set against Reflex or Fortitude Defense.
+  bodiless: { any: ["reflexDefense", "fortitudeDefense"] }
 };
 /** What a droid, not being alive, is immune to. */
 SAGA.droidImmunities = ["poison", "disease", "radiation", "atmosphereNoncorrosive", "vacuum", "mindAffecting", "fear", "stun"];
@@ -557,6 +559,22 @@ SAGA.apprentice = { from: 8, within: 12, knightAt: 7, class: "Nonheroic", advise
  * how many accessories one is built with, and how many more each of these rules allows; what a mentor with the last of them takes off the DC.
  */
 SAGA.saber = { level: 7, hours: 24, accessories: 1, moreWith: ["techSpecialist", "masterworkSaber"], mentorRule: "masterworkSaber", mentor: -5 };
+/**
+ * Holocrons (see holocron.mjs): how far from it a gatekeeper can stand; the skills a hologram loses, and what of a talent or feat
+ * makes it one of the body; what each kind counts as; the milestones of making one; and the things of the compendium it uses.
+ */
+SAGA.holocron = {
+  reach: 6,
+  loses: ["acrobatics", "climb", "endurance", "jump", "mechanics", "pilot", "ride", "stealth", "survival", "swim", "treatInjury", "useComputer"],
+  bodily: ["attack", "damage", "crit", "critRange", "critMargin", "weapon", "speed", "hp", "threshold", "dr", "grapple", "secondWind", "defense.reflex", "defense.fortitude"],
+  bodilyRules: ["weaponProficiency", "armorProficiency", "weaponFinesse", "weaponSpecialization", "exoticMastery", "armoredDefense", "improvedArmoredDefense", "armorMastery", "evasion"],
+  keepsUses: ["use-the-force-search-your-feelings", "use-the-force-sense-force", "use-the-force-telepathy"],
+  kinds: { jedi: {}, sith: { dark: true, tradition: "The Sith" } },
+  steps: ["casing", "shell", "sensing", "inner", "power", "craft", "place", "secret"],
+  traits: ["sagaAbHologram01", "sagaAbInstrBond1"],
+  stock: { jedi: "Compendium.saga-edition.equipment.Item.sagaEholocronJed", sith: "Compendium.saga-edition.equipment.Item.sagaEholocronSit" },
+  keepers: { jedi: "Compendium.saga-edition.npcs.Actor.sagaNkeeperJedi1", sith: "Compendium.saga-edition.npcs.Actor.sagaNkeeperSith1" }
+};
 
 SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "move", pickUp: "move", handle: "move", drop: "swift", quickDraw: "swift" };
 

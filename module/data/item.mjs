@@ -284,6 +284,8 @@ export const automation = () => ({
     // The kind of action pressing this button stands for. Empty: the item's own.
     action: new f.StringField({ required: true, blank: true, initial: "", choices: SAGA.actions }),
     applies: new f.StringField({ required: true, initial: "self", choices: ["self", "allies", "target", "enemies"] }),
+    // The one it is given to pays for it, with a Force Point as a reaction: a button of theirs. (A bonus to the chosen defense is then to one of theirs.)
+    theyPay: new f.BooleanField(),
     // Rules whoever carries the effect has while it lasts (a sense, for instance).
     rules: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.rules.map(key => [key, `SAGA.Rule.${key}`])) })),
     // Immunities whoever carries the effect has while it lasts.
@@ -1103,7 +1105,7 @@ export class UnleashedData extends BaseItemData {
       needs: new f.SetField(new f.StringField(), { label: "SAGA.Unleashed.needs" }),
       sensitive: new f.BooleanField({ label: "SAGA.Unleashed.sensitive" }),
       // The Force power it is a way of using: it is then offered when that power is used. Empty: used by itself.
-      power: text("SAGA.Item.ForcePowerImproved"), ...automation(), ...super.defineSchema()
+      power: text("SAGA.Item.ForcePowerImproved"), ...automation(), rules: rules(), immune: immune(), ...super.defineSchema()
     };
   }
 }
@@ -1114,7 +1116,7 @@ export class ForceSecretData extends BaseItemData {
     return {
       cost: new f.StringField({ required: true, blank: true, initial: "force", label: "SAGA.Item.SecretCost",
         choices: { "": "SAGA.ForceLore.cost.none", force: "SAGA.ForceLore.cost.force", destiny: "SAGA.ForceLore.cost.destiny", either: "SAGA.ForceLore.cost.either" } }),
-      power: text("SAGA.Item.ForcePowerImproved"), ...automation(), ...super.defineSchema()
+      power: text("SAGA.Item.ForcePowerImproved"), ...automation(), rules: rules(), immune: immune(), ...super.defineSchema()
     };
   }
 }
@@ -1978,6 +1980,11 @@ export class EquipmentData extends BaseItemData {
       rejected: new f.BooleanField({ label: "SAGA.Item.Rejected" }),
       // A machine that grows synthetic lightsaber crystals.
       growsCrystals: new f.BooleanField({ label: "SAGA.Item.GrowsCrystals" }),
+      // A holocron (holocron.mjs): whose lore it holds (blank: it is none), its Use the Force bonus, the powers it teaches and those it
+      // keeps to itself for now, the days a study under it takes, whether its gatekeeper answers, and its gatekeepers (actors).
+      holocron: new f.SchemaField({ kind: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(SAGA.holocron.kinds)] }), bonus: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+        open: new f.SetField(new f.StringField()), sealed: new f.SetField(new f.StringField()), days: new f.NumberField({ required: true, nullable: false, integer: true, initial: 7, min: 1 }),
+        willing: new f.BooleanField({ initial: true }), keepers: new f.ArrayField(new f.StringField()) }),
       // What kind of gear it is: communications, tools, medical and so on. Shown when browsing.
       category: text("SAGA.Item.Category"),
       // How big it is, which is what it is as an object: its hit points, how hard it is to break.
