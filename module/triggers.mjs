@@ -15,6 +15,7 @@
  * any attack at all, is offered on that attack's own card.
  */
 import { sameFloor } from "./cover.mjs";
+import { canPayForce } from "./darksite.mjs";
 import { wentSomewhere, squaresOf as squaresTaken } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -108,7 +109,7 @@ function ready(actor, item, index) {
   // (What follows from an effect already in place, "To Me!", was paid for when that one was used.)
   if ( (s.activatable && !s.active) || (s.limit && s.used && !def.needsEffect) ) return false;
   if ( (def.fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < def.fromLevel) ) return false;
-  if ( def.cost && ((actor.system.forcePoints?.value ?? 0) < 1) ) return false;
+  if ( def.cost && !canPayForce(actor, item) ) return false;
   if ( (def.redirects === "mount") && !mountFor(actor, def) ) return false;
   if ( actor.system.suspended?.has(item.id) || (def.needsState && !actor.system.states?.has(def.needsState)) ) return false;
   if ( def.needsEffect && !actor.effects.some(e => carries(e, def.needsEffect)) ) return false;
@@ -921,7 +922,7 @@ export function registerTriggers() {
   Hooks.on("deleteActiveEffect", (effect, options, userId) => {
     if ( !effect.flags?.[ID]?.tempForce || options.sagaTempSpent || (userId !== game.user.id) ) return;
     const actor = effect.parent, have = actor?.system?.forcePoints?.value ?? 0;
-    if ( have > 0 ) actor.update({ "system.forcePoints.value": have - 1 }, { sagaTempOver: true });
+    if ( have > 0 ) actor.update({ "system.forcePoints.value": have - 1 }, { sagaTempOver: true, sagaTempted: true });
   });
   // Free squares used on somebody else's turn. (On their own, the turn's count of movement takes them: see turn.mjs.)
   Hooks.on("moveToken", (token, movement, options) => {

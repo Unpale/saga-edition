@@ -69,7 +69,8 @@
         "addTo": "",
         "text": "Persistent condition from {source}; removed only by 8 hours of rest.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

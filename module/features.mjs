@@ -6,6 +6,7 @@
  * What is made or lent for an encounter carries the flag "lasts" and is gone when the encounter is.
  */
 import { SAGA } from "./config.mjs";
+import { siteOf } from "./darksite.mjs";
 import { creditText } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { evalFormula, formulaData } from "./formula.mjs";
@@ -252,17 +253,19 @@ export function registerFeatures() {
     shapes: squares.map(s => ({ type: "rectangle", x: s.x, y: s.y, width: s.w, height: s.h, rotation: 0 })), flags: { [ID]: { rough: game.combat?.id ?? "loose", lowCover: true } } }]));
   Hooks.on("deleteCombat", async combat => { if ( game.users.activeGM?.isSelf ) for ( const a of new Set(combat.combatants.map(c => c.actor).filter(Boolean)) ) await clearLent(a); });
 
-  // One who is tempted spends a Force Point or a Destiny Point: they choose how they pay for it.
+  // One who is tempted, or a Force-sensitive in a dark side site, spends a Force Point or a Destiny Point: they choose how they pay for it.
+  const lure = actor => actor.effects.find(e => e.active && e.flags?.[ID]?.tempts)?.name || (actor.system.rules?.has("forceSensitivity") && siteOf(actor) ? game.i18n.localize(`SAGA.DarkSite.${siteOf(actor)}`) : "");
   Hooks.on("preUpdateActor", (actor, changes, options) => {
     const spent = key => { const now = foundry.utils.getProperty(changes, `system.${key}.value`); return (now !== undefined) && (now < (actor._source.system[key]?.value ?? 0)); };
-    if ( options.sagaTempted || !actor.effects.some(e => e.active && e.flags?.[ID]?.tempts) ) return;
+    // (A level's new points are not points spent.)
+    if ( options.sagaTempted || foundry.utils.hasProperty(changes, "system.forcePoints.grantedLevel") || !lure(actor) ) return;
     const n = spent("destinyPoints") ? 2 : spent("forcePoints") ? 1 : 0;
     if ( n ) options.sagaTempts = n;
   });
   Hooks.on("updateActor", (actor, changes, options, userId) => {
     if ( !options.sagaTempts || (userId !== game.user.id) ) return;
-    const n = options.sagaTempts, name = actor.effects.find(e => e.active && e.flags?.[ID]?.tempts)?.name ?? "";
-    foundry.documents.ChatMessage.implementation.create({ speaker: speaker(actor), content: `<div class="saga-effect-card"><p><strong>${esc(name)}</strong>: ${esc(C("tempted", { name: actor.name }))}</p>
+    const n = options.sagaTempts, name = lure(actor);
+    foundry.documents.ChatMessage.implementation.create({ speaker: speaker(actor), content: `<div class="saga-effect-card"><p><strong>${esc(name)}</strong>: ${esc(actor.effects.some(e => e.active && e.flags?.[ID]?.tempts) ? C("tempted", { name: actor.name }) : game.i18n.format("SAGA.DarkSite.price", { name: actor.name }))}</p>
       <button type="button" data-saga-tempted="dark">${esc(C("temptedDark", { n }))}</button><button type="button" data-saga-tempted="step">${esc(C("temptedStep", { n }))}</button></div>`, flags: { [ID]: { tempted: { actor: actor.uuid, n } } } });
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {

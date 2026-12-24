@@ -6,6 +6,7 @@
     <div class="readout resource"><input type="number" name="system.darkSide" value="{{system.darkSide}}"><span class="eyebrow">{{localize "SAGA.DarkSide"}}</span></div>
     <button type="button" class="regain" data-action="regainAll" data-type="forcePower" {{#unless force.anySpent}}disabled{{/unless}}><i class="fa-solid fa-rotate-left" inert></i> {{localize "SAGA.Suite.regainAll"}}</button>
   </div>
+  {{#if force.site}}<p class="saga-dark-here"><i class="fa-solid fa-fire-flame-curved" inert></i> {{force.site}}</p>{{/if}}
   <div class="block-head">
       <h3>{{localize "SAGA.Force.powers"}}</h3>
       <button type="button" class="add" data-action="createItem" data-type="forcePower"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Force.add"}}</button>

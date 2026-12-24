@@ -31,7 +31,8 @@
             "extraDamage": "1d6"
           }
         ],
-        "text": "While it is carried."
+        "text": "While it is carried.",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

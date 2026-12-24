@@ -4,8 +4,6 @@ Things decided on but not built yet.
 
 ## Rule sets to add
 
-- **Dark side sites.** Minor, major and extreme: +1, +2 or +5 to activate dark side powers for whoever is dark enough, dark side talents
-  without their Force Point for a Dark Side point, and a cost on every Force or Destiny Point a Force-sensitive spends there.
 - **Heirloom items.** Gear present when the Legacy destiny is fulfilled (or its owner dies pursuing a destiny) keeps one of four benefits;
   an heirloom lightsaber can be attuned to by another.
 - **Simple droids.** A droid as equipment with a few orders that take swift actions, and the shorter way of counting damage to it.

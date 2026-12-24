@@ -9405,6 +9405,22 @@
       "landNow": "Land it now",
       "callOff": "Call it off",
       "again": "Fire on the same square again"
+    },
+    "DarkSite": {
+      "title": "The dark side",
+      "scene": "How strong it is here",
+      "region": "How strong it is in this region",
+      "none": "No stronger than elsewhere",
+      "choice": "{name} (+{n})",
+      "minor": "Minor dark side site",
+      "major": "Major dark side site",
+      "extreme": "Extreme dark side site",
+      "offer": "The dark side is strong here, and will lend its power for this.",
+      "sitePays": "Let the dark side pay (your score rises to {score})",
+      "ownPoint": "Spend a Force Point ({n} left)",
+      "sheet": "{name}. Every Force Point spent here costs 1 darkness or a step down the condition track; a Destiny Point costs 2.",
+      "sheetDark": "{name}: +{n} to activate dark side powers. Every Force Point spent here costs 1 darkness or a step down the condition track; a Destiny Point costs 2.",
+      "price": "power has its price here, and {name} must pay it."
     }
   }
 }

@@ -1835,3 +1835,15 @@ lost powers (a window in the game settings, setting `lostPowers`). The figures a
 
 **Only to be used** (`system.useOnly` on equipment): once somebody has it, a player can use it, move it or throw it away, but not change, count up, modify, sell or
 salvage it (`changesUseOnly` in `stacks.mjs`, checked before every update). The GM can. More of the same joining the stack passes `sagaStack`.
+
+## Dark side sites
+
+`darksite.mjs`: how strong the dark side is in a scene (its settings, Basics) or in a region of it (the region's settings, Appearance), in `flags.saga-edition.darkSite`.
+The figures are `SAGA.darkSites`; words under `SAGA.DarkSite`. Test: `tools/tests/dks.mjs`.
+
+- `system.darkSite` is worked out with the actor (`siteOf`): the strongest of the scene and the regions its token is in. Walking in or out works it out again.
+- **The bonus** is a modifier on Use the Force only for rolls tagged `darkSide`, for a Dark Side Score of half their Wisdom or more.
+- **The price** of a Force or Destiny Point is the card of the Temptation use (`features.mjs`), offered to whoever has Force Sensitivity. An update that takes points
+  away without their being spent passes `sagaTempted`.
+- **Dark side talents** are those of the trees in `SAGA.darkSideTrees`. `spendForcePoint` is told which talent it is for (`item`) and asks who pays; `canPayForce` is the
+  test for whether it can be used at all. A talent only takes a point where its effect has `cost: "forcePoint"` (or its modifier `costsForce`).

@@ -4,6 +4,7 @@
  * The pure parts (the tables) touch nothing of Foundry and can be tested on their own.
  */
 import { SAGA } from "./config.mjs";
+import { sitePays, whoPays } from "./darksite.mjs";
 import { destinyGain, sortDestinies } from "./destiny.mjs";
 import { takeAction } from "./turn.mjs";
 
@@ -100,9 +101,10 @@ export function spentThisRound(actor) {
 /**
  * Take one Force Point from the character. Only one may be spent in a round unless something says
  * otherwise, so a second one in the same round is asked about first.
+ * @param {object} [o.item]   The talent it is spent on: a dark side site may pay for it instead
  * @returns {Promise<boolean>} whether it was spent
  */
-export async function spendForcePoint(actor, { ask = true, uncounted = false, tags = [] } = {}) {
+export async function spendForcePoint(actor, { ask = true, uncounted = false, tags = [], item = null } = {}) {
   const have = actor.system.forcePoints?.value ?? 0;
   // One that is for this alone, and gone with the day: spent before any other.
   const kept = (actor.items ?? []).find(i => !i.system.used && (i.system.modifiers ?? []).some(m => (m.target === "force.reserve") && (m.value > 0) && [...(m.onlyFor ?? [])].some(t => tags.includes(String(t).toLowerCase()))));
@@ -125,6 +127,12 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
   // One that something stands in for: that is used up, and the point kept.
   const free = actor.effects?.find(e => e.active && e.flags?.[ID]?.freePoint);
   if ( free ) { ui.notifications.info(game.i18n.format("SAGA.Force.freePoint", { name: free.name })); await free.delete(); return true; }
+  // A dark side site pays for a dark side talent, and marks whoever lets it.
+  if ( item && sitePays(actor, item) ) {
+    const who = await whoPays(actor, item);
+    if ( !who ) return false;
+    if ( who === "site" ) { await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + 1 }); return true; }
+  }
   if ( have < 1 ) { ui.notifications.warn("SAGA.Force.none", { localize: true }); return false; }
   if ( ask && !uncounted && spentThisRound(actor) ) {
     const sure = await foundry.applications.api.DialogV2.confirm({

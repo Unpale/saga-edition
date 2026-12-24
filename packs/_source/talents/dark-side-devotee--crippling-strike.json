@@ -33,7 +33,8 @@
         "addTo": "",
         "text": "Speed is halved until restored to full hit points.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "maxUses": 1,

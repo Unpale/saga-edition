@@ -215,6 +215,9 @@ SAGA.consoleBacktrail = 25;
 SAGA.consoleFind = { general: { dc: 15, takes: "1", unit: "minute" }, specific: { dc: 20, takes: "10", unit: "minute" }, private: { dc: 25, takes: "1", unit: "hour" }, secret: { dc: 30, takes: "32", unit: "hour" } };
 /** A system wipe: how many rounds it takes when the GM does not say. */
 SAGA.consoleWipe = 10;
+/** Dark side sites: what each adds to dark side powers. The talent trees whose Force Points such a place pays for the dark. */
+SAGA.darkSites = { minor: 1, major: 2, extreme: 5 };
+SAGA.darkSideTrees = ["Dark Side", "Dark Side Devotee", "Sith", "Sith Alchemy", "Sith Commander", "Krath"];
 /** An artillery strike called in: the check, and the points over it that are worth +1 on its attack. */
 SAGA.artillery = { dc: 15, per: 2 };
 /** Explosives: the check to set a detonator, and to disarm one; a harder one to disarm is set at so much less than that. Failed by so much, it goes off.

@@ -86,7 +86,8 @@
         "statuses": [
           "raging"
         ],
-        "text": "Lasts 5 + Constitution modifier rounds. No skills that need patience, such as Mechanics, Stealth or Use the Force."
+        "text": "Lasts 5 + Constitution modifier rounds. No skills that need patience, such as Mechanics, Stealth or Use the Force.",
+        "cost": "forcePoint"
       },
       {
         "label": "Rage ends",

@@ -1,4 +1,5 @@
 import { thingFigures } from "./things.mjs";
+import { siteOf, siteBonus } from "../darksite.mjs";
 import { applyTraits } from "../traits.mjs";
 import { sensesOf } from "../senses.mjs";
 import { nearOf, besideWall, wallWatched, guardOf } from "../near.mjs";
@@ -416,6 +417,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // The pull of the place it stands in (set on the scene).
     const gravity = SAGA.gravity[gravityOf(this.parent)] ?? null;
     this.gravity = gravityOf(this.parent);
+    this.darkSite = siteOf(this.parent);
+    const dark = siteBonus(this.darkSite, this.darkSide ?? 0, this.abilities.wis.value);
     // Under a heavy load or not (worked out the same way below, with the speeds): flying, for one, cannot be done under one.
     {
       const early = carryLoad({ str: this.abilities.str.value, weight: weightOf([...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system)), size: (SAGA.carry.size[this.size] ?? 1) * (gravity?.carry ?? 1) }, SAGA.carry);
@@ -440,6 +443,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       ...(gravity ? [{ name: globalThis.game?.i18n?.localize(`SAGA.Gravity.${this.gravity}`) ?? this.gravity, system: { modifiers: [...((this.rules.has("gravityAdapted") || this.rules.has(`${this.gravity}GravityNative`)) ? [] : gravity.penalties), ...gravity.others,
         ...(gravity.note ? [{ target: "skill.endurance", value: 0, condition: globalThis.game?.i18n?.localize(gravity.note) ?? "" }] : []),
         ...(gravity.lift ? [{ target: "ability.str", value: gravity.lift, ...((gravity.lift > 0) ? { type: "circumstance" } : {}), condition: globalThis.game?.i18n?.localize("SAGA.Gravity.lift") ?? "" }] : [])] } }] : []),
+      // Where the dark side is strong, its powers come easier to the dark.
+      ...(dark ? [{ name: globalThis.game?.i18n?.localize(`SAGA.DarkSite.${this.darkSite}`) ?? this.darkSite, system: { modifiers: [{ target: "skill.useTheForce", value: dark, onlyFor: ["darkSide"] }] } }] : []),
       // The rules of combat that are plain bonuses and penalties: see SAGA.coreRules.
       ...SAGA.coreRules.map(rule => ({ name: globalThis.game?.i18n?.localize(rule.name) ?? rule.name, system: { modifiers: rule.modifiers } }))], resolve, { states, scores: Object.fromEntries(Object.entries(this.abilities).map(([key, ability]) => [key, ability.value])),
       // An enemy craft's effect that robs those near it of their morale and insight bonuses.

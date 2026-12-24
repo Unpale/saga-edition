@@ -7,6 +7,7 @@
  */
 
 import { wentSomewhere } from "./ground.mjs";
+import { canPayForce } from "./darksite.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
 import { armedInSight } from "./cover.mjs";
 import { collectModifiers, rollModifiers, actionFor } from "./modifiers.mjs";
@@ -667,9 +668,9 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
       if ( have < 1 ) return ui.notifications.warn(game.i18n.localize("SAGA.Effect.noDestiny"));
       await actor.update({ "system.destinyPoints.value": have - 1 });
     }
-    if ( (def.cost === "forcePoint") && (trigger || ["talent", "feat", "class", "species"].includes(item.type)) ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor, { uncounted: !!def.uncountedWith && actor.items.some(i => i.name === def.uncountedWith) })) ) return;
+    if ( (def.cost === "forcePoint") && (trigger || ["talent", "feat", "class", "species"].includes(item.type)) ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor, { uncounted: !!def.uncountedWith && actor.items.some(i => i.name === def.uncountedWith), item })) ) return;
       // (One for each of the amount chosen.)
-      for ( let n = 1; def.costEach && (n < amount); n++ ) if ( !(await spendForcePoint(actor, {})) ) { amount = n; break; }
+      for ( let n = 1; def.costEach && (n < amount); n++ ) if ( !(await spendForcePoint(actor, { item })) ) { amount = n; break; }
       // What its dice come to, for an effect whose amounts read it.
       if ( JSON.stringify(def).includes("@force\"") || /@force(?![A-Za-z])/.test(JSON.stringify(def)) ) {
         const { rollForceBonus } = await import("./forcepoints.mjs"), rolled = await rollForceBonus(actor);
@@ -915,7 +916,7 @@ async function spendLoad(actor, item) {
 
 /** Has this option (one modifier of one item) been used as often as it may be? *//** Has this option (one modifier of one item) been used as often as it may be? */
 export function isSpent(actor, option) {
-  if ( option?.costsForce && ((actor.system.forcePoints?.value ?? 0) < 1) ) return true;
+  if ( option?.costsForce && !canPayForce(actor, actor.items.get(option.item)) ) return true;
   if ( !option?.per ) return false;
   const item = actor.items.get(option.item);
   if ( !item ) return false;

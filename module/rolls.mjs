@@ -969,7 +969,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
       const order = ["fullRound", "standard", "move", "swift"], slow = allPicks.filter(e => order.includes(e.action)).sort((a, b) => order.indexOf(a.action) - order.indexOf(b.action))[0];
       if ( slow ) { allPicks.splice(allPicks.indexOf(slow), 1, { ...slow, action: order[order.indexOf(slow.action) + 1] ?? "", replaces: (slow.replaces || ["standard", "fullRound"].includes(slow.action)) && (slow.action !== "swift") }); await markUsed(actor, [quick]); }
     }
-    for ( const e of allPicks ) if ( e.costsForce && !(await spendForcePoint(actor)) ) return null;
+    for ( const e of allPicks ) if ( e.costsForce && !(await spendForcePoint(actor, { item: actor.items.get(e.item) })) ) return null;
     // An option that says what the attack costs stands in for its usual action; any other costs its own besides.
     const instead = allPicks.find(e => e.replaces || ["standard", "fullRound"].includes(e.action));
     // (A coup de grace is a full-round action, unless something of theirs makes it less.)
@@ -1103,7 +1103,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   const usePicked = use?.resolve ? use.resolve(picked) : null;
   // Options ticked that take an action of their own.
   for ( const used of [twice, stands, limitedTake, ...bonuses, ...notes] ) {
-    if ( used?.costsForce && !(await spendForcePoint(actor)) ) return null;
+    if ( used?.costsForce && !(await spendForcePoint(actor, { item: actor.items.get(used.item) })) ) return null;
     if ( used?.action && !(await takeAction(actor, used.action, { times: used.actionTimes ?? 1, what: used.label })) ) return null;
   }
   // Whatever of this is limited has now been used, until the encounter or the day is over.
@@ -1198,7 +1198,7 @@ export async function rerollCheck(message, actor, index) {
     return ui.notifications.warn(game.i18n.format("SAGA.Check.alreadyUsed", { source: option.source, when: game.i18n.localize(`SAGA.Check.used.${option.span || "encounter"}`) }));
   }
   // One that takes a Force Point of its own.
-  if ( option.costsForce && !(await spendForcePoint(actor)) ) return;
+  if ( option.costsForce && !(await spendForcePoint(actor, { item: actor.items.get(option.item) })) ) return;
   await markUsed(actor, [option]);
   const usedUp = actor.effects.filter(e => e.flags?.[ID]?.endsWhenChosen && ((e.name === option.source) || (e.flags[ID].from === option.source))).map(e => e.id);
   if ( usedUp.length && actor.isOwner ) await actor.deleteEmbeddedDocuments("ActiveEffect", usedUp);

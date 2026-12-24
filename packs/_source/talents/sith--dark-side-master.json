@@ -37,7 +37,8 @@
         "action": "",
         "onlyFor": [
           "darkSide"
-        ]
+        ],
+        "costsForce": true
       }
     ],
     "grantedSkills": [],

@@ -4293,3 +4293,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-holocron .out .stone { opacity: 0.45; }
 .saga-holocron .milestones li > a { flex: none; font-size: 12px; color: var(--saga-dim); }
 .saga-holocron .hint.warn { margin: 0; }
+
+/* Where the dark side is strong. */
+.saga.sheet .saga-dark-here { margin: 0 0 10px; padding: 6px 10px; border-left: 2px solid #b8402e; background: rgb(184 64 46 / 0.1); font-size: 13px; }
+.saga.sheet .saga-dark-here i { color: #d2604c; margin-right: 4px; }

@@ -30,6 +30,7 @@ import { upgradesContext, fitUpgrade, gainSlot } from "../upgrades.mjs";
 import { prestigeUnmet, prestigeWho } from "../prestige.mjs";
 import { openUsePanel, rollUse, shortcutsFor, findUse } from "../skilluse.mjs";
 import { weightOf, fitsIn } from "../carry.mjs";
+import { siteText } from "../darksite.mjs";
 import { openWorkshop, namesOf } from "../workshop.mjs";
 import { stepCount } from "../stacks.mjs";
 import { performRegimen, useSecret, mayJoinTradition, regimenContext, usePower, traditionWarning } from "../force.mjs";
@@ -989,7 +990,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       skillTotal: signed(skillTotal),
       ready: rows.filter(row => !row.spent).length,
       total: rows.length,
-      anySpent: rows.some(row => row.spent)
+      anySpent: rows.some(row => row.spent),
+      // Where the dark side is strong: what that gives, and what it costs.
+      site: siteText(this.actor)
     };
   }
 
