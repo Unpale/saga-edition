@@ -203,7 +203,12 @@
         "actionTimes": 1,
         "description": "<p>Fires concussion missiles, which use the missile range table and have a 4-square splash. Holds 6 missiles; each extra missile of capacity adds 20% to the cost, up to double capacity. Armor-piercing missiles may be loaded: Penetration 10 at -5 on the attack roll.</p>",
         "weaponKind": "missile",
-        "builtIn": []
+        "builtIn": [
+          "link"
+        ],
+        "linkAdds": 1,
+        "linkCounted": false,
+        "linkOff": true
       },
       "effects": [],
       "folder": null,

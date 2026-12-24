@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 3,
     "cost": 3000,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -46,7 +46,8 @@
     "rules": [],
     "description": "<p>Worn on a belt or armor. Gives +5 deflection to Reflex Defense against grenade launchers, micro grenade launchers and missile launchers.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

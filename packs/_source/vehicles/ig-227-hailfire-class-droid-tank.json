@@ -92,7 +92,12 @@
         "costBase": 3500,
         "costBySize": false,
         "weaponKind": "missile",
-        "builtIn": []
+        "builtIn": [
+          "link"
+        ],
+        "linkAdds": 1,
+        "linkCounted": false,
+        "linkOff": true
       },
       "effects": [],
       "folder": null,

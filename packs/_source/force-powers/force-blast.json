@@ -59,7 +59,8 @@
       }
     ],
     "description": "<p>Hurls a ball of compressed air and debris that damages the target if the check beats its Reflex Defense.</p>",
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

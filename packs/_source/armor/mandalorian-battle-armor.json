@@ -126,7 +126,8 @@
     "description": "<p>Helmet with comlink and helmet package, usable only with Armor Proficiency (Medium). Up to 24 hours of life support. Built-in jet pack limited to fly speed 4. Six unused upgrade slots.</p>",
     "givesGear": [
       "Built-in Jet Pack (4 Squares)"
-    ]
+    ],
+    "helmet": true
   },
   "effects": [],
   "folder": null,

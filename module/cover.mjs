@@ -227,7 +227,9 @@ export function coverForTokens(attacker, target, { melee = false } = {}) {
   const scene = attacker.parent;
   if ( !scene || (target.parent !== scene) ) return { level: "none", reasons: [], adjacent: false };
   const { grid, walls, creatures } = sceneInputs(scene, attacker.level, [attacker, target], target);
-  return coverBetween({ attacker: tokenRect(attacker, grid), target: tokenRect(target, grid), grid, walls, creatures, melee });
+  const found = coverBetween({ attacker: tokenRect(attacker, grid), target: tokenRect(target, grid), grid, walls, creatures, melee });
+  // (The shelter of a friendly craft: module/fleet.mjs.)
+  return ((found.level === "none") && globalThis.SAGA_sheltered?.(attacker, target)) ? { ...found, level: "cover", reasons: [...found.reasons, "shelter"] } : found;
 }
 
 /**

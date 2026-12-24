@@ -30,10 +30,12 @@ const more = (formula, n) => n ? String(formula).replace(/(\d+)d(\d+)/, (all, k,
 
 /** What a weapon is with its upgrades: only the fields that change, with what one attack uses and whether it has a link to switch. */
 export function refitted(w, refits = []) {
-  const has = kind => refits.some(r => r.refit === kind), canUnlink = has("linkSwitch") && has("link"), linked = !(canUnlink && w.linkOff);
+  // (A ready-made weapon may have such a link of its own. Two linked for one die more, four for two.)
+  const own = w.linkAdds ?? 0;
+  const has = kind => refits.some(r => r.refit === kind), canUnlink = (own > 0) || (has("linkSwitch") && has("link")), linked = !(canUnlink && w.linkOff);
   const counted = refits.filter(r => linked || (r.refit !== "link"));
-  const out = { damage: w.damage ? more(w.damage, counted.reduce((sum, r) => sum + (r.addsDice ?? 0), 0)) : w.damage,
-    shotsEach: counted.reduce((n, r) => n * Math.max(1, r.shotsEach ?? 1), Math.max(1, w.shotsEach ?? 1)), canUnlink, linked };
+  const out = { damage: w.damage ? more(w.damage, counted.reduce((sum, r) => sum + (r.addsDice ?? 0), (linked ? own : 0) - (w.linkCounted ? own : 0))) : w.damage,
+    shotsEach: counted.reduce((n, r) => n * Math.max(1, r.shotsEach ?? 1), Math.max(1, w.shotsEach ?? 1) * ((own && linked) ? 2 * own : 1)), canUnlink, linked };
   if ( refits.some(r => [...(r.autofireFor ?? [])].includes(w.weaponKind)) ) out.autofire = true;
   // A point-defense weapon has ranges of its own.
   if ( has("pointDefense") ) Object.assign(out, { pointDefense: true, range: "pointDefense", rangesCharacter: "", rangesStarship: "" });
@@ -136,10 +138,10 @@ export const switched = (w, picked) => ({
 
 /** How many rounds an attack uses once these settings are on it. */
 export const shotsWith = (weapon, settings = {}) => refitted({ ...plainOf(weapon.system), ...("system.linkOff" in settings ? { linkOff: settings["system.linkOff"] } : {}) }, refitsOn(weapon).map(i => i.system)).shotsEach;
-const plainOf = w => ({ damage: w.damage, shotsEach: w.shotsEach, linkOff: w.linkOff, weaponKind: w.weaponKind });
+const plainOf = w => ({ damage: w.damage, shotsEach: w.shotsEach, linkOff: w.linkOff, weaponKind: w.weaponKind, linkAdds: w.linkAdds, linkCounted: w.linkCounted });
 
 /** What a fire-link gives and takes, in a few words. */
 export function linkWords(weapon) {
-  const r = refitsOn(weapon).find(i => i.system.refit === "link")?.system;
+  const own = weapon.system.linkAdds, r = own ? { addsDice: own, shotsEach: 2 * own } : refitsOn(weapon).find(i => i.system.refit === "link")?.system;
   return r ? [(r.addsDice === 1) ? T("die") : r.addsDice ? T("dice", { n: r.addsDice }) : "", ((weapon.system.ammoCapacity > 0) && (r.shotsEach > 1)) ? T("rounds", { n: r.shotsEach * Math.max(1, weapon.system.shotsEach ?? 1) }) : ""].filter(Boolean).join(", ") : "";
 }

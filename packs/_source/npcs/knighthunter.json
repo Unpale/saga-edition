@@ -1309,7 +1309,8 @@
           "lowLightVision"
         ],
         "description": "<p>Built-in helmet package. Neural impulses give a +5 equipment bonus to Will Defense against Use the Force checks.</p>",
-        "equipped": true
+        "equipped": true,
+        "helmet": true
       },
       "effects": [],
       "folder": null,

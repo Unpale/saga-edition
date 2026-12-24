@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0,
     "cost": 200,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -46,7 +46,8 @@
     "rules": [],
     "description": "<p>Tiny in-ear audio comlink with a range of 50 km or low orbit, triggered by a touch to the ear or a click of the teeth. Gives a +5 equipment bonus on Deception checks to hide that you are wearing it.</p><p><em>Data types Audio.</em></p>",
     "stackable": false,
-    "size": "fine"
+    "size": "fine",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

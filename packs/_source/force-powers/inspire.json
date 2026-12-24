@@ -174,7 +174,8 @@
     "areaWho": "allies",
     "maintain": "swift",
     "maintainHurt": true,
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

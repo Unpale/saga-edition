@@ -51,7 +51,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "ignore.cover",
+        "value": 2
+      }
+    ],
     "effects": [],
     "action": "",
     "actionTimes": 1,

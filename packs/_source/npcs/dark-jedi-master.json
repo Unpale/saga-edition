@@ -2496,7 +2496,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2595,7 +2596,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2668,7 +2670,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2741,7 +2744,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2821,7 +2825,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2901,7 +2906,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2957,7 +2963,8 @@
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
         "sizeBonus": false,
         "pushEvery": 5,
-        "pushDamage": "1d6"
+        "pushDamage": "1d6",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -3013,7 +3020,8 @@
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
         "sizeBonus": false,
         "pushEvery": 5,
-        "pushDamage": "1d6"
+        "pushDamage": "1d6",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -3153,7 +3161,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

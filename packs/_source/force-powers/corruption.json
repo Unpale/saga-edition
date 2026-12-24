@@ -120,7 +120,8 @@
     ],
     "description": "<p>A bolt of dark side energy that deals Force damage now and half as much again at the start of the target's turn, if the check equals or beats its Fortitude Defense.</p>",
     "range": 12,
-    "sizeBonus": true
+    "sizeBonus": true,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

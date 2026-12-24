@@ -1592,7 +1592,8 @@
         "description": "<p>A fear effect that limits what a creature can do on its next turn. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides which actions the target is left with.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1691,7 +1692,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1764,7 +1766,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1899,7 +1902,8 @@
         "sizeBonus": true,
         "maintain": "move",
         "maintainHurt": true,
-        "damageWhen": "userTurnEnd"
+        "damageWhen": "userTurnEnd",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2004,7 +2008,8 @@
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2388,7 +2393,8 @@
           }
         ],
         "description": "<p>Deals Force damage to a creature if the check equals or beats its Fortitude Defense. A condition track step caused by this damage becomes persistent.</p>",
-        "sizeBonus": true
+        "sizeBonus": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

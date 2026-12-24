@@ -10,7 +10,8 @@ import { penaltiesFor, autofireOf, bandsOf, largerDice } from "./traits.mjs";
 import { modeView, modePicked } from "./firemode.mjs";
 import { warnOut, attunedBonus } from "./blades.mjs";
 import { coverAboard } from "./vehicle.mjs";
-import { againstMe, under } from "./fleet.mjs";
+import { againstMe, under, pilotOf } from "./fleet.mjs";
+import { bareDamage } from "./unarmed.mjs";
 import { SAGA } from "./config.mjs";
 import { classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
@@ -154,7 +155,7 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
     // (Those of them added once a critical hit is doubled.)
     damageLate: damage.late ?? 0,
     damageExtra: damage.extra,
-    damageTypes: damage.extraTypes ?? [],
+    damageTypes: damage.extraTypes ?? [], damageTyped: damage.typed ?? [],
     group,
     handling,
     proficient,
@@ -373,6 +374,8 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     // (A cover bonus of its own, already in its defense, is the same bonus: the better one counts.)
     if ( cover && (versusKey === "reflex") ) cover = Math.max(0, cover - (m2?.byType?.["defense.reflex"]?.cover ?? 0));
     if ( (cut || soft) && covers.some(level => (COVER_BONUS[level] ?? 0) > (COVER_BONUS[eased(level)] ?? 0)) ) chosen.push(game.i18n.localize("SAGA.Roll.coverIgnored"));
+    // (A vehicle's pilot is caught off guard, or flanked, for it.)
+    const theirRules = (aimedAt.actor.type === "vehicle") ? pilotOf(aimedAt.actor)?.system?.rules : aimedAt.actor.system.rules;
     const their = aimedAt.actor.system, bared = (versusKey === "reflex") ? ((shed("armor") ? (their.defenses.reflex.armor ?? 0) : 0) + (shed("dodge") ? (their.dodgeBonus ?? 0) : 0)) : 0;
     // (Its deflection bonus, or that of one thing alone: not twice, where dodge and deflection are both ignored.)
     const turned = ((versusKey === "reflex") && !shed("dodge")) ? deflectionLost(reminders, their.modifiers?.deflections, context.tags ?? []) : 0;
@@ -380,11 +383,11 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     const dodges = their.modifiers?.byType?.["defense.reflex"]?.dodge ?? 0;
     if ( bared ) chosen.push(game.i18n.format("SAGA.Roll.bared", { name: aimedAt.name, bonus: bared }));
     // Flanked by one who knows how, or pressed from three sides: as good as flat-footed to this attacker.
-    const pressed = (versusKey === "reflex") && !their.rules?.has("noFlank") && ((actor.system.rules?.has("flankersFlat") && context.when.includes("flanking"))
+    const pressed = (versusKey === "reflex") && !theirRules?.has("noFlank") && ((actor.system.rules?.has("flankersFlat") && context.when.includes("flanking"))
       || (actor.system.rules?.has("crowdFlat") && context.when.includes("adjacent") && ((choices?.allies?.counts?.allyNearTarget ?? choices?.allies?.allyNearTarget ?? 0) >= 2)));
     const open = !!shed("dex");
     const denied = (versusKey === "reflex") && (pressed || open || context.when.includes("targetUnaware") || context.when.includes("targetFlatFooted"))
-      && (pressed || open || !their.rules?.has("uncannyDodge") || !!their.helpless);
+      && (pressed || open || !theirRules?.has("uncannyDodge") || !!their.helpless);
     const instead = denied ? (their.modifiers?.totals?.["defense.denied"] ?? 0) : 0;
     const caught = denied ? (aimedAt.actor.system.defenses.reflex.dexBonus ?? 0) + (shed("dodge") ? 0 : dodges) - instead : 0;
     const dodged = denied && !shed("dodge") ? theirs.bonus - rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks, against: [actor.uuid], kinds: [...(stun ? ["stun"] : []), ...(choices?.kinds ?? [])], leaves: ["dodge"] }).bonus : 0;
@@ -1404,14 +1407,35 @@ export async function applyToCard(message, actor, force, gift = false) {
   if ( message.flags[ID].useResult ) await (await import("./useresults.mjs")).settleUse(actor, message, total, false);
 }
 
+/**
+ * What each part of a hit that has a type of its own comes to.
+ * @param {Roll} roll      The damage rolled: the weapon's dice first, then each of `extras`
+ * @param {object[]} parts { type, extra: the dice of its own it is, dice: or so many of the weapon's }
+ */
+export function typedShares(roll, dice, extras, parts, times, most) {
+  const count = text => (String(text).match(/\d*d\d+/gi) ?? []).length, sum = list => list.filter(r => r.active !== false).reduce((n, r) => n + r.result, 0);
+  const own = count(dice), used = new Set();
+  return parts.map(p => {
+    let amount = 0;
+    if ( p.extra ) {
+      const i = extras.findIndex((e, k) => (e === p.extra) && !used.has(k));
+      if ( i < 0 ) return null;
+      used.add(i);
+      const from = own + extras.slice(0, i).reduce((n, e) => n + count(e), 0);
+      amount = roll.dice.slice(from, from + count(p.extra)).reduce((n, d) => n + sum(d.results), 0);
+    }
+    else amount = sum((roll.dice[0]?.results ?? []).filter(r => r.active !== false).slice(-p.dice));
+    return { type: p.type, amount: Math.min(most, Math.floor(amount * times)) };
+  }).filter(p => p?.amount > 0);
+}
+
 /** The id a bare-handed strike goes by: it is no item of anyone's. */
 export const UNARMED = "sagaUnarmedStrik";
 
 /** A creature's unarmed strike, in the shape of a weapon: the damage its size gives it. Null: none is listed for that size. */
 export function unarmedStrike(actor) {
-  const usual = SAGA.unarmedDamage[actor?.system?.size];
-  if ( !usual ) return null;
-  const ladder = SAGA.unarmedSteps, damage = ladder[Math.clamp(ladder.indexOf(usual) + (actor.system.modifiers?.totals?.["unarmed.step"] ?? 0), 0, ladder.length - 1)];
+  const damage = bareDamage(actor);
+  if ( !damage ) return null;
   return new foundry.documents.Item.implementation({ _id: UNARMED, name: game.i18n.localize("SAGA.Roll.unarmedStrike"), type: "weapon", img: "icons/svg/combat.svg",
     system: { group: "Unarmed", damage, damageType: "bludgeoning", carry: "held" }, flags: { [ID]: { bare: true } } }, { parent: actor });
 }
@@ -1914,7 +1938,7 @@ function detectSituation(actor, melee) {
     if ( allies.counts.allyBoth ) fixed.push("allyBoth");
   }
   return {
-    flanking: !!((melee || (from && target && flanksFromAfar(from, target))) && from && target && !target.actor?.system.rules?.has("noFlank") && !backed(target) && flankedBy(from, target)),
+    flanking: !!((melee || (from && target && flanksFromAfar(from, target))) && from && target && !((target.actor?.type === "vehicle") ? pilotOf(target.actor) : target.actor)?.system?.rules?.has("noFlank") && !backed(target) && flankedBy(from, target)),
     flatFooted: !!(them?.statuses?.has("flatFooted") || them?.system.helpless || flatFootedTo(them, actor)),
     prone: !!them?.statuses?.has("prone"),
     // A target on the map: its state and where the allies stand are read, not asked.
@@ -2096,6 +2120,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
     const exposed = againstMe(only, actor, [...context.when, ...w.props, ...(only.system.hasDroidSystems ? ["targetDroid"] : [])]);
     w.damage += exposed.damage; w.damageDice += exposed.dice;
     if ( (only.type === "vehicle") && under(actor, "ignoresReduction") ) w.ignoreDR = true;
+    if ( only.token?.flags?.[ID]?.thing && under(actor, "breaksObjects") ) w.ignoreDR = true;
   }
   // A primed shot: its extra dice, this once.
   if ( item?.getFlag?.(ID, "primedShot") ) { w.damageDice += item.system.primeDice || 1; w.damageNotes = [...w.damageNotes, game.i18n.localize("SAGA.Item.PrimedShot")]; if ( item.isOwner ) await item.unsetFlag(ID, "primedShot"); }
@@ -2132,6 +2157,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   // A target that takes more dice from these types (Sonic Vulnerability): one target only.
   const weak = only ? (only.system.modifiers?.moreDice ?? []).filter(x => x.only.some(t => types.includes(t))).reduce((n, x) => n + (x.value || 1), 0) : 0;
   if ( weak ) { dice = addDice(dice, weak); w.damageNotes = [...w.damageNotes, game.i18n.format("SAGA.Damage.moreDiceTaken", { name: only.name, n: weak })]; }
+  const typedOnes = stun ? [] : (w.damageTyped ?? []).filter(p => !types.includes(p.type));
   for ( const t of w.damageTypes ?? [] ) if ( !stun && !types.includes(t) ) types.push(t);
   // A critical hit's dice so many sizes larger; so much more for every 5 points the attack beat its defense by.
   if ( crit && less("crit.dieStep") ) dice = largerDice(dice, less("crit.dieStep"));
@@ -2155,6 +2181,8 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   // What multiplies the whole of it.
   const times = less("damage.times") || 1;
   const dealt = Math.max(1, Math.floor((maim ? Math.floor(roll.total / 2) : roll.total) * times));
+  // How much of it is of a type that only a part of it has.
+  const typed = typedOnes.length ? typedShares(roll, dice, (w.damageExtra ?? []).filter(part => foundry.dice.Roll.validate(part)), typedOnes, ((crit ? 2 + less("crit.times") : 1) * times) / (maim ? 2 : 1), dealt) : [];
   const onCrit = crit
     ? rollModifiers(actor.system.modifiers.reminders, [`damage.${w.damageKind}`], w.group, { ...context, triggers: ["crit"] }).triggered : [];
   await endSpentEffects(actor, "damage", context.marks ?? []);
@@ -2173,7 +2201,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   // A die of it may be rolled again; it may be added to an ally's hit; the target's threshold may count as half.
   const offered = rollOptions(actor.system.modifiers.reminders, [`damage.${w.damageKind}`], w.group, { when: bare.when, weaponNames: w.names, tags, marks: context.marks ?? [] }).dieRerolls
     .filter(o => !optionSpent(actor, o) && ((o.kind !== "rerollLowest") || ((roll.dice ?? []).reduce((n, d) => n + (d.results?.length ?? 0), 0) >= 2)));
-  const damage = { total: dealt, after, lessDR: less("ignore.dr"), lessThreshold: less("ignore.threshold"), lessShield: less("ignore.shield"), drBeaten: less("ignore.drBeaten") > 0, ignoreDR: w.ignoreDR, ignoreShield: !!item?.system?.ignoresShield, kind, types, area: shares, actor: actor.uuid, when: context.when, maim,
+  const damage = { total: dealt, after, lessDR: less("ignore.dr"), lessThreshold: less("ignore.threshold"), lessShield: less("ignore.shield"), drBeaten: less("ignore.drBeaten") > 0, ignoreDR: w.ignoreDR, ignoreShield: !!item?.system?.ignoresShield, kind, types, ...((typed.length && !shares.length) ? { typed } : {}), area: shares, actor: actor.uuid, when: context.when, maim,
     halfThreshold: less("threshold.half") > 0, joins: less("damage.joins") > 0, dieRerolls: (fixed !== null) ? [] : offered, perDie: (crit ? 2 + less("crit.times") : 1) * times,
     targets: targets.map(token => ({ scene: token.document.parent.id, token: token.id })) };
   // What gives up its bonus for this damage roll is switched off now.
@@ -2325,7 +2353,7 @@ function onRenderChatMessage(message, html) {
     if ( proof ) return ui.notifications.info(immuneLine(actor.name, proof));
     // (A weapon that only wears shields down.)
     if ( shot?.wearsShield ) return (await import("./gunnery.mjs")).wearShield(actor, amount, shot.wearsShield, { autofire: !!shot.autofire });
-    await applyDamageTo(actor, amount, { afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, lessShield: damage.lessShield ?? 0, drBeaten: !!damage.drBeaten, crit: !!flags.roll?.damageRoll?.crit, ...o, whole: !!shot && (shot.critTimes === 1) && !!flags.roll?.damageRoll?.crit, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
+    await applyDamageTo(actor, amount, { typed: damage.typed ?? [], afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, lessShield: damage.lessShield ?? 0, drBeaten: !!damage.drBeaten, crit: !!flags.roll?.damageRoll?.crit, ...o, whole: !!shot && (shot.critTimes === 1) && !!flags.roll?.damageRoll?.crit, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
       ...(shot ? { attackers: [shot.vehicle], extraStep: shot.extraStep ?? 0, ignoreShield: !!shot.ignoresShield, drainsShield: shot.drains ?? 0 } : {}) });
     if ( shot ) Hooks.callAll("saga.shotLanded", message, actor);
     if ( ((actor.system.hp?.value ?? 0) + (actor.system.hp?.temp ?? 0)) < was ) { const { ridersAfterDamage } = await import("./hazards.mjs"); await ridersAfterDamage(flags.roll, actor); }

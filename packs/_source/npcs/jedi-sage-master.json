@@ -1654,7 +1654,8 @@
         ],
         "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>",
         "versusBonus": 10,
-        "disarms": true
+        "disarms": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1989,7 +1990,8 @@
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2094,7 +2096,8 @@
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2234,7 +2237,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2561,7 +2565,8 @@
             "lastsTimes": 24
           }
         ],
-        "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>"
+        "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

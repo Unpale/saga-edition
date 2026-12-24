@@ -181,7 +181,8 @@
     "description": "<p>Bolsters an ally's Will Defense against mind-affecting and fear effects until your next turn begins.</p>",
     "maintain": "swift",
     "maintainHurt": true,
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

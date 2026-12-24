@@ -26,7 +26,8 @@
           {
             "target": "damage.melee",
             "value": 0,
-            "extraType": "fire"
+            "extraType": "fire",
+            "extraTypeDice": 1
           }
         ]
       }

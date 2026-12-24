@@ -857,7 +857,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

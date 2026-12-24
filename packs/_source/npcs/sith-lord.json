@@ -1519,7 +1519,8 @@
         ],
         "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>",
         "versusBonus": 10,
-        "disarms": true
+        "disarms": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1618,7 +1619,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1717,7 +1719,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1790,7 +1793,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1863,7 +1867,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1936,7 +1941,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2009,7 +2015,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2089,7 +2096,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2145,7 +2153,8 @@
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
         "sizeBonus": false,
         "pushEvery": 5,
-        "pushDamage": "1d6"
+        "pushDamage": "1d6",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2250,7 +2259,8 @@
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2390,7 +2400,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2530,7 +2541,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

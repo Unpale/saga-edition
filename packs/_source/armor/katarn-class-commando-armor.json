@@ -161,7 +161,8 @@
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Sealed for 24 hours underwater or in vacuum; wrist vibroblade; helmet comlink. With Armor Proficiency (Heavy): +2 Perception and low-light vision. Full-round action: built-in bacta gives an effective Treat Injury +10 on yourself, ignoring the -5 self-treatment penalty. Has Vacuum Seals and three more upgrade slots.</p>"
+    "description": "<p>Sealed for 24 hours underwater or in vacuum; wrist vibroblade; helmet comlink. With Armor Proficiency (Heavy): +2 Perception and low-light vision. Full-round action: built-in bacta gives an effective Treat Injury +10 on yourself, ignoring the -5 self-treatment penalty. Has Vacuum Seals and three more upgrade slots.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

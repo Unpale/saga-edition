@@ -8,6 +8,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { ATTACK_DEEDS, doAttackDeed } from "./attacks.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
 import { rollModifiers } from "./modifiers.mjs";
+import { bareDamage } from "./unarmed.mjs";
 import { tokensNear, spaceOf } from "./cover.mjs";
 import { areaOutcome, inArea } from "./area.mjs";
 import { placeOf } from "./near.mjs";
@@ -221,7 +222,7 @@ async function trample(actor, item) {
   }
   if ( !over.size ) return ui.notifications.info(D("nobody", { name: item.name }));
   const claw = (mount.itemTypes?.weapon ?? []).find(w => w.system.natural && w.system.damage), str = mount.system.abilities?.str?.mod ?? 0, { hazardAttack } = await import("./hazards.mjs");
-  return hazardAttack(asHazard(item, { attack: mount.system.attack?.melee ?? 0, damage: `${claw?.system.damage ?? SAGA.unarmedDamage[mount.system.size] ?? "1d4"} + ${str}` }), { tokens: [...over] });
+  return hazardAttack(asHazard(item, { attack: mount.system.attack?.melee ?? 0, damage: `${claw?.system.damage || bareDamage(mount) || "1d4"} + ${str}` }), { tokens: [...over] });
 }
 
 /** A power one keeps going is kept going a round more, with a new check and none of its action, and cannot be after that. */

@@ -1195,7 +1195,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1275,7 +1276,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1355,7 +1357,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1411,7 +1414,8 @@
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
         "sizeBonus": false,
         "pushEvery": 5,
-        "pushDamage": "1d6"
+        "pushDamage": "1d6",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1551,7 +1555,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.5,
     "cost": 25000,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -62,7 +62,8 @@
     "rules": [],
     "description": "<p>Overlays one stored holographic image of a creature on the wearer: +10 equipment bonus on Deception checks for a deceptive appearance matching that image. Switching it on or off is a swift action and is not a rushed deception (no -10 penalty). Loading a different image takes a DC 15 Use Computer check.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

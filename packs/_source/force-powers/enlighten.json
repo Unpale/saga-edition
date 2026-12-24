@@ -72,7 +72,8 @@
       }
     ],
     "description": "<p>Your Use the Force check result is lent to an ally. Before your next turn begins, the ally may use it in place of one attack roll, skill check or opposed check, or instead use it in place of one of its Defenses until your next turn begins.</p>",
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

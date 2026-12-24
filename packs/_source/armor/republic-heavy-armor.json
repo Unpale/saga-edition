@@ -125,7 +125,8 @@
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>DR 2 against Energy attacks. Helmet gives comlink and low-light vision with Armor Proficiency (Heavy). Up to 24 hours of life support in vacuum or hostile environments.</p>"
+    "description": "<p>DR 2 against Energy attacks. Helmet gives comlink and low-light vision with Armor Proficiency (Heavy). Up to 24 hours of life support in vacuum or hostile environments.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

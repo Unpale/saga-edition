@@ -686,7 +686,9 @@
           "kinds": [],
           "smallest": "",
           "largest": "",
-          "does": [],
+          "does": [
+            "drifts"
+          ],
           "choose": "",
           "lasts": "turnStart",
           "steps": 0,

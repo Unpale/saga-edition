@@ -19,6 +19,12 @@ eq("torpedoes in twos and fours", [of(torp, two), of(torp, four)], [["10d10", fa
 eq("switched off", [of({ ...torp, linkOff: true }, two, opt), of({ ...torp, linkOff: true }, two)], [["9d10", false, 1], ["10d10", false, 2]]);
 eq("a switch with no link", R.refitted(torp, [opt]).canUnlink, false);
 eq("fewest rounds", [R.leastShots(torp, [four]), R.leastShots(torp, [four, opt])], [4, 1]);
+// A link of a ready-made weapon's own: worth a die, counted in its figure or not.
+const own = { ...torp, linkAdds: 1 }, inIt = { ...torp, damage: "10d10", linkAdds: 1, linkCounted: true };
+eq("its own, on and off", [of(own), of({ ...own, linkOff: true })], [["10d10", false, 2], ["9d10", false, 1]]);
+eq("counted already", [of(inIt), of({ ...inIt, linkOff: true })], [["10d10", false, 2], ["9d10", false, 1]]);
+eq("four of them", of({ ...own, linkAdds: 2 }), ["11d10", false, 4]);
+eq("has a switch", [R.refitted(own).canUnlink, R.refitted(torp).canUnlink, R.leastShots(own)], [true, false, 1]);
 eq("autoblaster", of(blaster, rapid), ["3d10", true, 1]);
 eq("point-defense", [R.refitted(laser, [pd]).pointDefense, R.refitted(laser, [pd]).range], [true, "pointDefense"]);
 eq("prices", [R.refitWorth(4000, [dbl]), R.refitWorth(4000, [quad, enh]), R.refitWorth(4000, [pd]), R.refitWorth(4000, [two, opt])], [12000, 40000, 8000, 9000]);

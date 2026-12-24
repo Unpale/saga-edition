@@ -1976,3 +1976,13 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - Prices multiply (a quad with enhancements: x5, x2); flat costs come on top. An upgrade is paid for, and takes its points, for every weapon of the system it is on (`countOf`, `systemCost`).
 - In the yard a step's `host` is the weapon's id, or `plan:` and the `tag` of the step that installs it; that step keeps the made item's id as `made`.
 - Autofire and the link are settings of the weapon (`autofireOn`, `linkOff`), changed in the attack window for a swift action.
+
+### Worn gear, sight, links of a ship's own, damage of a part (tests `bare.mjs`, `rft.mjs`)
+
+- Equipment `wear` ("body", "head"): such a thing counts only while `carry` is "worn" (`onBody` in data/actor.mjs); blank counts while carried, as before. One thing on the head, and none with armor or an upgrade whose `helmet` is set.
+- `unarmed.mjs`: `bareDamage(actor)` by size, and for a droid by its best `appendage`. Empty: it has nothing to strike with.
+- Force powers `needsSight`, `needsHearing`: `canReach` (force.mjs) leaves out of areas and choices whoever is out of sight or deaf; one aimed at all the same is named on the card.
+- A ready-made weapon's own fire-link: `linkAdds` (dice), `linkCounted` (its printed damage has them in it), switched by `linkOff` like a fitted one. Missiles whose printed damage is above that of their kind alone have it counted.
+- Damage that is of a type only in part: a modifier's `extraDamage` with `extraType`, or `extraTypeDice` (so many of the weapon's own dice). The card's damage has `typed: [{ type, amount }]`, which `applyDamageTo` halves and reduces by itself (`shareOf`).
+- What an area of a craft does (`SAGA.auraDoes`): `shelters`, `breaksObjects`, `halfMines`, `churns`, `drifts`, `temptsFire`, `whileShielded`.
+- The data was filled in by `node tools/worn-sight-links.cjs --write` (only what is empty).

@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.5,
     "cost": 1400,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -45,7 +45,8 @@
     "rules": [],
     "description": "<p>Heads-up display for weapons that fire solid rounds (slugthrowers, mortar, missile and grenade launchers), not energy weapons: treat the range to the target as one category closer. Cannot be worn with a helmet or any other head-worn device.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "head"
   },
   "effects": [],
   "folder": null,

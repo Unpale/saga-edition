@@ -1227,7 +1227,7 @@
         "quantity": 1,
         "weight": 1.5,
         "cost": 125,
-        "carry": "carried",
+        "carry": "worn",
         "hands": 1,
         "container": "",
         "availability": [],
@@ -1261,7 +1261,8 @@
         "rules": [],
         "description": "<p>Worn over armor. Gives the wearer a +5 equipment bonus on Stealth checks.</p>",
         "stackable": false,
-        "size": "tiny"
+        "size": "tiny",
+        "wear": "body"
       },
       "effects": [],
       "folder": null,

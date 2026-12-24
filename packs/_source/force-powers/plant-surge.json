@@ -78,7 +78,8 @@
     "description": "<p>Nearby plants seize a creature. If your Use the Force check equals or beats its Fortitude Defense, its speed is 0 until the start of your next turn. It can break free, regaining its speed, with a grapple check as a standard action opposed by your Use the Force result.</p>",
     "maintain": "swift",
     "maintainHurt": true,
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

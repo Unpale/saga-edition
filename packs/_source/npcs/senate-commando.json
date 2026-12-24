@@ -1351,7 +1351,8 @@
         "onlyNotLightsaber": false,
         "onlyNames": [],
         "onlyCategories": [],
-        "improves": []
+        "improves": [],
+        "helmet": true
       },
       "effects": [],
       "folder": null,

@@ -3,7 +3,7 @@
  * droid friends looks through all of them, and through it. Line of effect is each one's own.
  */
 const isDroid = actor => !!actor?.system?.hasDroidSystems;
-const up = actor => actor && !actor.system.helpless && !actor.statuses?.has("dead") && !actor.statuses?.has("deafened");
+const up = actor => actor && !actor.system.helpless && !actor.statuses?.has("dead") && !actor.statuses?.has("deaf");
 
 /** The sides whose droids share their sight. */
 const sharing = scene => new Set((scene?.tokens ?? []).filter(t => up(t.actor) && t.actor.system.rules?.has("droidsShareSight")).map(t => t.disposition));

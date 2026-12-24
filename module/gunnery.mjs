@@ -21,7 +21,7 @@ import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { paintLine, paintBlock } from "./paint.mjs";
 import { isUnit, unitDistance, sameSquare, waiting } from "./battalion.mjs";
-import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus } from "./fleet.mjs";
+import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus, tacticOn, temptersOf } from "./fleet.mjs";
 import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
 import { armed, isRefit, switched, shotsWith, linkWords } from "./refit.mjs";
 import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
@@ -47,6 +47,24 @@ export const targeted = () => [...(game.user?.targets ?? [])].filter(t => t.acto
 export const ruleItem = (actor, rule) => [...(actor?.items ?? [])].find(i => i.system.rules?.has?.(rule)) ?? null;
 export const ruleReady = (actor, rule) => { const item = ruleItem(actor, rule); return item && !item.system.used; };
 export const useRule = async (actor, rule) => { const item = ruleItem(actor, rule); if ( item ) await spendItemUse(item); };
+
+/** Whether a craft's attacks ignore this one's damage reduction: a vehicle's, or that of a thing. */
+const throughArmor = (vehicle, them) => !!them && ((isVehicle(them) && !!under(vehicle, "ignoresReduction")) || (!!them.token?.flags?.[ID]?.thing && !!under(vehicle, "breaksObjects")));
+
+/** An enemy craft in sight tries to have this one shoot at it instead: its pilot's Persuasion check, against a hero pilot's Will Defense where that is higher. */
+async function tempted(vehicle, mine, target) {
+  for ( const token of temptersOf(mine, target) ) {
+    // (One check for each craft that attacks: it holds for the round, however often the shot is thought over.)
+    const round = game.combat?.started ? `${token.uuid}|${mine.uuid}|${game.combat.id}|${game.combat.round}` : "";
+    if ( round && drawnFire.has(round) ) { if ( drawnFire.get(round) ) return token; continue; }
+    const by = token.actor, hero = occupantOf(vehicle, "pilot"), name = tacticOn(by).item.name;
+    const r = await crewCheck(by, crewNumbers(by, occupantOf(by, "pilot")), { skill: "persuasion", dc: Math.max(R().temptDc, hero?.system.defenses?.will?.total ?? 0), title: name });
+    if ( round ) drawnFire.set(round, !!r?.pass);
+    if ( r?.pass ) return token;
+  }
+  return null;
+}
+const drawnFire = new Map();
 
 /** Someone else's craft draws the fire meant for this one. */
 function redirected(mine, target) {
@@ -170,7 +188,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   const mine = craftToken(vehicle);
   let target = marked[0] ?? null;
   const said = [];
-  const drawn = (target && !again) ? redirected(mine, target) : null;
+  const drawn = (target && !again && !isMissile(target)) ? (redirected(mine, target) ?? await tempted(vehicle, mine, target)) : null;
   if ( drawn ) { said.push(V("fire.drawn", { name: target.name, by: drawn.name })); target = drawn; marked = [drawn];
     // (The roll is judged against whoever the user targets.)
     drawn.object?.setTarget(true, { releaseOthers: true }); }
@@ -364,7 +382,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
     [`flags.${ID}.roll.area`]: shares.length ? shares : null,
     [`flags.${ID}.vehicleShot`]: { vehicle: vehicle.uuid, weapon: weapon.id, gunner: g.actor?.uuid ?? "", extra, guns: how.guns, every: everyFor(single), crit: v.crit, critTimes: critTimes(g, weapon, single), shares, kinds, tractor: !!w.tractor, flight,
       dice: shot.dice, bonus: shot.damage + (((trade > 0) && (focus === single?.actor.uuid)) ? trade * 2 : 0), notes: shot.notes, bigger: !!under(vehicle, "biggerDice"), heavy: g.has("heavyHitter"),
-      extraStep: g.has("systemHit") ? 1 : 0, ignoresShield: !!strike?.ignoresShield, ignoreDR: isVehicle(single?.actor) && !!under(vehicle, "ignoresReduction"), strike: strike?.tiers?.length ? { name: strike.name, tiers: strike.tiers } : null, push,
+      extraStep: g.has("systemHit") ? 1 : 0, ignoresShield: !!strike?.ignoresShield, ignoreDR: throughArmor(vehicle, single?.actor), strike: strike?.tiers?.length ? { name: strike.name, tiers: strike.tiers } : null, push,
       autofire: how.autofire || !!how.line, joins: shot.joins && !!single, wearsShield: w.wearsShield ?? 0, collides: strike?.collides ? { target: single?.actor.uuid ?? "" } : null,
       targets: (single ? [single] : struck).map(at) }
   });
@@ -576,7 +594,7 @@ export async function fireAll(vehicle, plan) {
         if ( d ) { rolls.push(d.die); amount = shareRows(p.spread ? await groupDice([{ ...at(target), share }], d.dice, d.times) : [{ share }], d.total)[0].amount; formula = `(${d.dice}${d.bonus ? ` ${signed(d.bonus)}` : ""}) ×${d.times}`; }
       }
       rows.push({ ...at(target), name: target.name, weapon: weapon.name, weaponId: weapon.id, total: die.total, natural, bonus, defense: v.defense, hit: v.hit, crit: v.crit && !p.spread, extra, share, amount, formula, area: !!p.spread,
-        kind: w.ion ? "ion" : "", types: [w.damageType, ...(w.ion ? ["ion"] : [])].filter(Boolean), ignoreDR: isVehicle(target.actor) && !!under(vehicle, "ignoresReduction"), applied: false, negated: false });
+        kind: w.ion ? "ion" : "", types: [w.damageType, ...(w.ion ? ["ion"] : [])].filter(Boolean), ignoreDR: throughArmor(vehicle, target.actor), applied: false, negated: false });
     }
     if ( shots ) await noteFired(weapon, shots);
     if ( wv.counted ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - (shots * w.shotsEach)) });

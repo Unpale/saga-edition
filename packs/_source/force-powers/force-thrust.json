@@ -45,7 +45,8 @@
     "sizeBonus": false,
     "range": 12,
     "pushEvery": 5,
-    "pushDamage": "1d6"
+    "pushDamage": "1d6",
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

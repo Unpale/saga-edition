@@ -122,7 +122,12 @@
         "ammoLeft": 12,
         "emplacementPoints": 1,
         "weaponKind": "missile",
-        "builtIn": []
+        "builtIn": [
+          "link"
+        ],
+        "linkAdds": 1,
+        "linkCounted": false,
+        "linkOff": true
       },
       "effects": [],
       "folder": null,

@@ -66,7 +66,8 @@
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Helmet gives an internal comlink and low-light vision to a wearer with Armor Proficiency (Medium). Can be upgraded for air supply and vacuum protection.</p>"
+    "description": "<p>Helmet gives an internal comlink and low-light vision to a wearer with Armor Proficiency (Medium). Can be upgraded for air supply and vacuum protection.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

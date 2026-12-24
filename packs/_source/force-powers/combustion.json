@@ -77,7 +77,8 @@
     "area": "square",
     "areaRadius": 1,
     "range": 12,
-    "damageType": "fire"
+    "damageType": "fire",
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

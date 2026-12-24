@@ -129,7 +129,8 @@
     "maintainHurt": true,
     "range": 12,
     "hurls": true,
-    "grappleAnswers": true
+    "grappleAnswers": true,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

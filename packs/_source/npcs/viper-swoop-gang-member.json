@@ -973,7 +973,8 @@
         "effects": [],
         "rules": [],
         "description": "<p>Comes with a helmet and gloves that seal the wearer in, protecting against decompression, g-forces and harmful environments, with up to 10 hours of life support for vacuum or any other hostile environment.</p>",
-        "nickname": "Swoop Biker's Garb"
+        "nickname": "Swoop Biker's Garb",
+        "helmet": true
       },
       "effects": [],
       "folder": null,

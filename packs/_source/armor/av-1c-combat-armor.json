@@ -109,7 +109,8 @@
     "description": "<p>Powered armor, vacuum sealed, with a built-in helmet package. Its repulsorlift works as a jet pack under the normal rules but makes no noise, heat or flames.</p>",
     "givesGear": [
       "Built-in Jet Pack"
-    ]
+    ],
+    "helmet": true
   },
   "effects": [],
   "folder": null,

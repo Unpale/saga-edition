@@ -1914,7 +1914,8 @@
         "description": "<p>A fear effect that limits what a creature can do on its next turn. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides which actions the target is left with.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2013,7 +2014,8 @@
         "sizeBonus": true,
         "maintain": "standard",
         "maintainHurt": true,
-        "keepNeedsHit": true
+        "keepNeedsHit": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

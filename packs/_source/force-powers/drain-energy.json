@@ -91,7 +91,8 @@
       }
     ],
     "description": "<p>You empty the energy cells of a powered weapon or object. It is completely drained and cannot be used until its energy cells are replaced. The check sets the largest size of object you can drain.</p>",
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

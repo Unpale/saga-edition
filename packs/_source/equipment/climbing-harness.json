@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.7,
     "cost": 45,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -46,7 +46,8 @@
     "rules": [],
     "description": "<p>Secures the wearer to a climbing line. While using it, a failed Climb check causes a fall only if it fails by 10 or more.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

@@ -1184,7 +1184,8 @@
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
         "sizeBonus": false,
         "pushEvery": 5,
-        "pushDamage": "1d6"
+        "pushDamage": "1d6",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1289,7 +1290,8 @@
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -1429,7 +1431,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2084,7 +2087,8 @@
           }
         ],
         "description": "<p>If your Use the Force check equals or beats the target's Fortitude Defense, its speed drops by an amount set by the result and it counts as carrying a heavy load, until your next turn begins.</p>",
-        "sizeBonus": true
+        "sizeBonus": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

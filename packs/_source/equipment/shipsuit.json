@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 1,
     "cost": 200,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -46,7 +46,8 @@
     "rules": [],
     "description": "<p>Coverall with pockets for up to 24 objects, each Small and 1 kg or less; their total weight counts as half toward your carried weight. +1 equipment bonus to Fortitude Defense against extreme temperatures. Can serve as an emergency envirosuit if paired with separate life support such as a breath mask.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

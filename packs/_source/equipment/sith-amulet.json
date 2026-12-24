@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0,
     "cost": 0,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -72,7 +72,8 @@
     "size": "",
     "grantsUses": [
       "use-the-force-sith-amulet-bolt"
-    ]
+    ],
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

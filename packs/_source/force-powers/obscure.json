@@ -100,7 +100,8 @@
     ],
     "description": "<p>Used when a creature has just made an attack roll. If your Use the Force check equals or beats its Will Defense, that attack roll takes -5. If the attack then misses, you may force the attacker to reroll it against another creature adjacent to the attacker, also at -5.</p>",
     "answers": [],
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

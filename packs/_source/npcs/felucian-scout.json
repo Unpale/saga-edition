@@ -637,7 +637,8 @@
             "addsDamage": "floor(@heroicLevel / 2)"
           }
         ],
-        "description": "<p>Hurls a ball of compressed air and debris that damages the target if the check beats its Reflex Defense.</p>"
+        "description": "<p>Hurls a ball of compressed air and debris that damages the target if the check beats its Reflex Defense.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

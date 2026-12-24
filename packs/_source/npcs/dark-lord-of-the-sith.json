@@ -2063,7 +2063,8 @@
             "cost": "forcePoint"
           }
         ],
-        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>"
+        "description": "<p>Blast a target with Force energy. One check against Reflex Defense: on a success the target takes the full Force damage and moves -1 step on the condition track; on a failure it takes half damage and does not move on the track.</p>",
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2176,7 +2177,8 @@
         "sizeBonus": true,
         "area": "around",
         "areaRadius": 12,
-        "areaWho": ""
+        "areaWho": "",
+        "needsHearing": true
       },
       "effects": [],
       "folder": null,
@@ -2256,7 +2258,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2361,7 +2364,8 @@
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
         "tags": [
           "fear"
-        ]
+        ],
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2501,7 +2505,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2935,7 +2940,8 @@
           }
         ],
         "description": "<p>If your Use the Force check equals or beats the target's Fortitude Defense, its speed drops by an amount set by the result and it counts as carrying a heavy load, until your next turn begins.</p>",
-        "sizeBonus": true
+        "sizeBonus": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -3008,7 +3014,8 @@
           }
         ],
         "description": "<p>Deals Force damage to a creature if the check equals or beats its Fortitude Defense. A condition track step caused by this damage becomes persistent.</p>",
-        "sizeBonus": true
+        "sizeBonus": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

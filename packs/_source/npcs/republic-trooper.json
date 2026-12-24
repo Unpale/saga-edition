@@ -507,7 +507,8 @@
         "effects": [],
         "rules": [],
         "description": "<p>A wearer proficient with light armor gets a helmet comlink. This armor cannot be upgraded.</p>",
-        "equipped": true
+        "equipped": true,
+        "helmet": true
       },
       "effects": [],
       "folder": null,

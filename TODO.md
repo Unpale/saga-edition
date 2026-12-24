@@ -146,7 +146,7 @@ Things decided on but not built yet.
   or a reroll: by the total, and by how far each creature's defense was beaten. Set against several creatures, each
   is judged by itself and has its own line and share of the damage. Effects can knock prone, carry conditions, give
   hit points back, add dice to the power's damage, last a number of rounds and end on the target's turn. Still in
-  words, because no field says it: limiting a creature's actions (said in the note at the start of its turn), what a lightsaber-form power does beyond its attack and that attack's numbers (a disarm, a push, movement; Makashi Riposte's attack dealing half damage on a miss), and Force Whirlwind's fall at the end. A power can be kept going (its action, a new check, a marker on its user that lapses at the end of the next turn); nothing checks that the user has not moved (Lightning Burst). Powers round their user take in whoever stands near enough when used; in a fight, damage that falls on a turn (Hatred, Force Light, Force Whirlwind) is rolled by itself on a card of its own when the turn comes, and applied with its button; out of a fight it is rolled from the power's card as before. Line of sight and hearing are not checked.
+  words, because no field says it: limiting a creature's actions (said in the note at the start of its turn), what a lightsaber-form power does beyond its attack and that attack's numbers (a disarm, a push, movement; Makashi Riposte's attack dealing half damage on a miss), and Force Whirlwind's fall at the end. A power can be kept going (its action, a new check, a marker on its user that lapses at the end of the next turn); nothing checks that the user has not moved (Lightning Burst). Powers round their user take in whoever stands near enough when used; in a fight, damage that falls on a turn (Hatred, Force Light, Force Whirlwind) is rolled by itself on a card of its own when the turn comes, and applied with its button; out of a fight it is rolled from the power's card as before.
 - **Tags on modifiers.** Modifiers about particular powers or uses are tied to them by tag, so they show only on
   those rolls. Force Power Adept is tied to every Force power: the power chosen for it is typed into the modifier's
   "only for" on the character's own copy. A skill use can cost more each time it is used since the last turn began
@@ -169,8 +169,7 @@ Things decided on but not built yet.
   Spikes, Knock Heads, devouring and the like. Breaking a grab follows its holder's rules (a full-round action, an opposed
   check); a net or a whip's coil is slipped with Escape Bonds at its DC. Weapons made for it begin a grab or grapple with
   their own attack (a net at range); a garrote's every attack is a grab. Not done:
-  an unarmed strike's damage is by size for Small, Medium and Large only, and Martial Arts' larger die is typed into
-  the damage box. A character's own copies of Pin, Crush, Trip and Throw made before this do nothing until the feat
+  Martial Arts' larger die is typed into the damage box. A character's own copies of Pin, Crush, Trip and Throw made before this do nothing until the feat
   is dragged on again.
 - **Reactions.** A creature may take only one reaction to any one action. The slip closes once one is taken; the list under the chat card still offers the rest.
 - **Tumble.** A successful check means the movement after it provokes no attacks of opportunity until the next turn.
@@ -206,8 +205,6 @@ Things decided on but not built yet.
 - **Minions.** Attract Minion and Attract Superior Minion pick a nonheroic character from the compendium, up to the level
   they allow; it joins as a character of its own, owned with its master. Its species and the rest are the compendium's.
 
-- **Feats and talents that could still be automated.** 1 is left, with the reason in `automation-review.md` outside the system folder:
-  Vahl's Brand (part of a hit's damage cannot have a type of its own).
 - **Explosives.** A power pack bomb is made from a Power Pack or Energy Cell's Use: the packs of each die, a Mechanics check, then armed for a secret countdown and set off by the GM (an area attack at +10, a 2-square burst). Thrown like a grenade, where it lands is the GM's to place. Explosives and mines are put down on the map (`module/explosives.mjs`). Not done: what a smart mine or laser trip mine reacts to is the GM's call; a blast through a wall that holds reaches who is behind it only as cover allows.
 - **Copies made before this.** A character's own copies of changed feats and talents keep their old fields until they are added again.
 
@@ -287,8 +284,8 @@ Things decided on but not built yet.
   checked where they are fields (ranged or melee, weapon group, damage type, size, armor weight, named
   items); a limit only in words (slugthrowers, devices with an Intelligence score, held in one hand) is
   shown and not checked. Stripping and making larger take their credits; a failed fitting leaves the part loose and trying again costs half.
-- **Worn or merely carried.** Equipment bonuses from a helmet package or a visor count while the item is
-  carried; the system does not know it is being worn.
+- **Worn gear.** Visors, masks, cloaks and suits count only while worn. Copies characters had before this count while carried,
+  as they did, until they are added again or "Worn on" is set on them.
 - **Charges and doses.** Gear switched on and off runs on its charges by the round (jet packs, the propulsion pack); gear used
   so many times counts each use, opens the next of a stack and is filled from what it names (fire paste's 5, a stealth field
   generator's 5 from a power pack, a hypoinjector's 8 doses). A contact poison can be put on a weapon for its next damaging hit.
@@ -350,23 +347,17 @@ Things decided on but not built yet.
 
 - **Mounts.** A character can get on a beast, is carried along and gets off again; in a fight the mount takes its turn right
   after its rider's.
-- **Vehicle Systems compendium.** 186 systems. 47 ready-made ships have a fire-link that can be switched off:
-  their printed damage does not say whether the link is counted in it, so it is only in their description.
+- **Vehicle Systems compendium.** 186 systems.
   Percentages (reinforced bulkheads, atmospheric thrusters), penetration, mines and jamming are reminders.
   Weapons whose source names no range table have none set.
 - **Starship maneuvers.** 27 in their compendium, kept on the Starship tab and used from a seat. What each does is a field, and it is
   done: attacks and runs are made at once with their bonus, dogfights started and left, shields angled, a gunner's hits hamper the
-  target until an engineer repairs them. Still words: where the craft moves, what action Counter gives, the attack of
-  opportunity after Tallon Roll, and colliding after a failed check. The reaction maneuvers are offered at their moment. A Force Point does
+  target until an engineer repairs them. Still words: where the craft moves. The reaction maneuvers are offered at their moment. A Force Point does
   not buy one back; Combat Thrusters letting a space transport's pilot use them is not checked; a generic crew has none.
 - **A whole ship.** Fire all batteries, Focused Fire, Tactical Fire and Battlefield Effects are orders at the top of the Crew tab and
-  at the commander's seat. In words only: a Battlefield Effect that makes ground difficult, gives cover or concealment, or lets
-  others aim faster (Ground Churner, Troop Carrier, Squad Leader, Smoker, Sniper Fire, Siege Breaker, Platoon Leader, Draw Enemy
-  Fire), and Fleet Coordination's extra square. Shared Shields does not look whether the ship's own shields are up.
+  at the commander's seat. In words only: Smoker's concealment (a line on the Stealth check says when it is had).
 - **Talents and feats aboard.** Those that bear on a vehicle count by themselves or are offered when they can be used. In words only:
-  Synchronized Fire, Make a Break for It, Squadron
-  Tactics, Deep-Space Gambit, Watch This, Improved Attack Run, Uncanny Dodge for a
-  vehicle, and the stealth ones.
+  the stealth ones.
 - **Craft and droids that differ from their blocks.** Checked 2026-12-21 against the rules: every figure is the system's
   own, and where a block is wrong its sheet's notes list the difference and, where known, why (a capital ship's grapple with
   the Colossal size bonus, the trained pilot's +2 left out, a droid's size or Hardened Systems left out of its threshold).
@@ -431,7 +422,7 @@ or a named character's own gear was left out. Still missing, each waiting on som
   packs, swarms and squads; Chrysalis Beast, Sith Abomination, the five Shaped Beast alterations; Dark Side Spirit; the
   Advanced, Archaic, Antiquated, Living, Junker, Prototype and Refitted vehicle templates; the fifteen droid makers.
   Taking the trait off undoes it. Still words: maintenance and repair DCs, costs and availability; a Chrysalis beast
-  already Colossal gets its +8 Strength and Constitution but not its +50 damage threshold; the junker's −5 Initiative;
+  already Colossal gets its +8 Strength and Constitution but not its +50 damage threshold;
   a prototype's rolled crew, passenger, cargo, carried-craft and weapon changes (said on its trait); a living craft's
   dovin basals; a dark side spirit's travel and possession; most droid makers' traits (the once-a-day and
   once-an-encounter ones are Use buttons).

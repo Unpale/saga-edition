@@ -378,7 +378,8 @@
     ],
     "description": "<p>If your Use the Force check equals or beats the target's Fortitude Defense, its speed drops by an amount set by the result and it counts as carrying a heavy load, until your next turn begins.</p>",
     "sizeBonus": true,
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

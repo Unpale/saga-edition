@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 2,
     "cost": 200,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -53,7 +53,8 @@
     "rules": [],
     "description": "<p>Lets the wearer hover up to 0.5 m above the ground. Moving this way is limited to 2 squares per round. Gives a +10 equipment bonus on Climb checks.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

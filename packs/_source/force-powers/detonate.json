@@ -71,7 +71,8 @@
       }
     ],
     "description": "<p>Presses on a weak point inside an object, damaging it.</p>",
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

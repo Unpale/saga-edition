@@ -88,7 +88,8 @@
       }
     ],
     "description": "<p>You splinter a creature's mind. The check must reach DC 15 and also equal or beat the target's Will Defense. The target takes Force damage set by the check, moves 1 step down the condition track, and cannot improve its own condition until the end of your next turn.</p>",
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

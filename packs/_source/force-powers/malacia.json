@@ -110,7 +110,8 @@
     "description": "<p>Upsets a living creature's balance. If the check equals or beats its Fortitude Defense, it moves 1 step down the condition track and takes -5 to its damage threshold until the end of its next turn.</p>",
     "maintain": "standard",
     "maintainHurt": true,
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

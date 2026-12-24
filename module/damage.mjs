@@ -90,12 +90,20 @@ export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, 
  * A reduction may also work only against certain damage types ("only"), or only when something is true of
  * the attack ("when"). With the types or the attack unknown, such a reduction does not count.
  */
-export function applicableDR(reductions, types = [], when = []) {
-  const counts = reductions.filter(r => !(r.bypass ?? []).some(type => types.includes(type))
+export function applicableDR(reductions, types = [], when = [], typed = []) {
+  const whole = types.filter(t => !typed.some(p => p.type === t));
+  const counts = reductions.filter(r => !(r.bypass ?? []).some(type => whole.includes(type))
     && (!(r.only ?? []).length || r.only.some(type => types.includes(type)))
-    && (r.when ?? []).every(key => when.includes(key))).map(r => r.value);
+    // (One against a type that only a part of the hit has takes nothing off the rest.)
+    && (r.when ?? []).every(key => when.includes(key))).map(r => Math.min(r.value, r.only?.length ? (shareOf(r.only, types, typed) ?? Infinity) : Infinity));
   // The best one counts; whatever lowers damage reduction is taken off it, never below nothing.
   return Math.max(0, Math.max(0, ...counts.filter(value => value > 0)) + counts.filter(value => value < 0).reduce((sum, value) => sum + value, 0));
+}
+
+/** How much of a hit is of one of these types: null for all of it. typed: { type, amount } of the parts that alone have theirs. */
+export function shareOf(only, types, typed = []) {
+  if ( types.some(t => only.includes(t) && !typed.some(p => p.type === t)) ) return null;
+  return typed.filter(p => only.includes(p.type)).reduce((n, p) => n + p.amount, 0);
 }
 
 /**
@@ -128,7 +136,7 @@ export function wardCounts(f, { from = "", message = "", isAttack = false } = {}
 }
 
 /** Apply damage to an actor and say in chat what happened. */
-export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false } = {}) {
+export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false, typed = [] } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
   // A projection: there is nothing there to hurt.
@@ -138,7 +146,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
-  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten } };
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed } };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
     if ( again.stun ) { kind = "stun"; types = ["stun"]; }
@@ -148,7 +156,10 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // (Not when the damage is all of the types it spares: a weapon of energy alone.)
   const eased = (amount > 0) ? (s.modifiers?.softened ?? []).find(x => (!x.only.length || x.only.some(t => types.includes(t))) && x.when.every(k => when.includes(k))
     && !((x.except ?? []).length && types.some(t => !t.startsWith("tag:")) && types.filter(t => !t.startsWith("tag:")).every(t => x.except.includes(t)))) : null;
-  if ( eased ) amount = Math.floor(amount / 2);
+  // (Only a part of the hit is of that kind: only that part is halved.)
+  const easy = eased?.only.length ? shareOf(eased.only, types, typed) : null;
+  if ( eased ) amount = (easy === null) ? Math.floor(amount / 2) : Math.max(0, amount - Math.ceil(Math.min(easy, amount) / 2));
+  if ( easy !== null ) typed = typed.map(p => eased.only.includes(p.type) ? { ...p, amount: Math.floor(p.amount / 2) } : p);
   // Something on the creature puts its next damage off: kept on that effect until the end of its next turn.
   const delay = (amount > 0) ? actor.effects.find(e => e.flags?.["saga-edition"]?.delaysDamage && !e.flags["saga-edition"].held) : null;
   if ( delay ) {
@@ -217,13 +228,13 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     }
   }
   // An attack that ignores damage reduction it does more damage than.
-  if ( drBeaten && !ignoreDR && s.reductions && (amount > Math.max(0, applicableDR(s.reductions, types, when) - lessDR)) ) ignoreDR = true;
+  if ( drBeaten && !ignoreDR && s.reductions && (amount > Math.max(0, applicableDR(s.reductions, types, when, typed) - lessDR)) ) ignoreDR = true;
   // An attack that ignores damage reduction still meets whatever of it holds against such attacks.
   const firm = ignoreDR ? applicableDR((s.reductions ?? []).filter(x => x.firm || (x.value < 0)), types, when) : 0;
   if ( firm ) ignoreDR = false;
   const r = resolveDamage({
     kind, droid: !!(s.noConstitution || s.hasDroidSystems), immune: !!(s.noConstitution || s.hasDroidSystems) || !!immuneTo(s.immune, ["stun"]), cyber: !!(s.ionVulnerable ?? s.cybernetic),
-    amount, ignoreDR, dr: Math.max(0, (firm ? firm : s.reductions ? applicableDR(s.reductions, types, when) : (s.dr ?? 0)) - lessDR), temp: s.hp.temp ?? 0, hp: s.hp.value, threshold: noThreshold ? Infinity : thresholdWas,
+    amount, ignoreDR, dr: Math.max(0, (firm ? firm : s.reductions ? applicableDR(s.reductions, types, when, typed) : (s.dr ?? 0)) - lessDR), temp: s.hp.temp ?? 0, hp: s.hp.value, threshold: noThreshold ? Infinity : thresholdWas,
     condition: s.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1, afterHalf, notHalved, killTimes: s.modifiers?.totals?.["threshold.killTimes"] || 1,
     // Half of anything but an area attack is lost on a battalion; a natural 20 is not.
     massed: isUnit(actor) && !inArea && !whole

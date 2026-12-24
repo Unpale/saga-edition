@@ -51,7 +51,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "action.aim",
+        "action": "swift",
+        "actionTimes": 1
+      }
+    ],
     "effects": [],
     "action": "",
     "actionTimes": 1,

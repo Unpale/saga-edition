@@ -51,7 +51,8 @@
     ],
     "description": "<p>Pulls a creature or object in two directions at once, dealing damage if the check equals or beats its Reflex Defense. A target reduced to 0 hit points is torn in two; a living creature dies.</p>",
     "critDoubles": true,
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

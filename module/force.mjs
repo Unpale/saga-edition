@@ -22,7 +22,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { immuneTo, immunitiesAgainst, immunityText } from "./immunity.mjs";
 import { areaOutcome, shareRows, keepMore, groupDice } from "./area.mjs";
-import { coverForTokens, coverFromPoint, spaceOf, tokensNear } from "./cover.mjs";
+import { coverForTokens, coverFromPoint, inSight, spaceOf, tokensNear } from "./cover.mjs";
 import { EFFECT_DURATIONS, startFor, roundsOf, flatFootedTo } from "./effects.mjs";
 
 import { placeArea } from "./placement.mjs";
@@ -336,15 +336,19 @@ function powerShape(s, always, picks = []) {
     more: defs.map(d => d.moreTargets).filter(Boolean), reach: defs.some(d => d.rangeAny) ? null : Math.floor((s.range ?? 0) * defs.reduce((n, d) => n * (d.rangeTimes || 1), 1)) + (((s.range ?? 0) > 0) ? defs.reduce((n, d) => n + (d.rangeMore || 0), 0) : 0) };
 }
 
+/** Whether a power can work on somebody as far as seeing and hearing go: in its user's sight, or able to hear. */
+const canReach = (s, from, to) => (!s.needsSight || (from === to) || inSight(from, to)) && !(s.needsHearing && to.actor?.statuses?.has("deaf"));
+
 /**
  * Choose whom a power is aimed at, up to so many, from those on the map within its reach: those targeted already come
  * ticked. Returns the tokens chosen, or null when the choice is put aside.
  */
 export async function chooseTargets(actor, item, { most = Infinity, within = 0 } = {}) {
+  const can = t => !own || canReach(item.system, own.document, t.document);
   if ( !canvas?.ready ) return null;
   const own = actor.getActiveTokens?.()[0] ?? null, grid = canvas.scene.grid.size;
   const away = t => own ? squaresApart(placeOf(own.document), placeOf(t.document), grid) : 0;
-  const near = canvas.tokens.placeables.filter(t => t.actor && t.visible && (t !== own) && (!within || !own || (away(t) <= within))).sort((a, b) => away(a) - away(b));
+  const near = canvas.tokens.placeables.filter(t => t.actor && t.visible && (t !== own) && (!within || !own || (away(t) <= within)) && can(t)).sort((a, b) => away(a) - away(b));
   if ( !near.length ) { ui.notifications.info(P("nobodyNear")); return null; }
   const ticked = new Set([...game.user.targets].map(t => t.id));
   const content = `<div class="saga-roll-dialog"><p>${escape(Number.isFinite(most) ? P("chooseUpTo", { n: most }) : P("chooseAny"))}</p><div class="chips">${near.map(t =>
@@ -446,6 +450,8 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
       const grid = canvas.scene.grid.size;
       inside = canvas.tokens.placeables.filter(t => t.actor && !t.document.hidden && (t.document !== mine) && inArea(spaceOf(t.document), area, grid) && (!shape.who || takesIn(mine, shape.who)(t.document)));
     }
+    // (Whoever is behind a wall, or cannot hear it, is not.)
+    if ( mine ) inside = inside.filter(t => canReach(s, mine, t.document));
     // So many may be left out of it.
     const spared = Math.floor((actor.system.modifiers?.totals?.["power.spares"] ?? 0));
     if ( spared && inside.length ) {
@@ -644,6 +650,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     const n = squaresApart(placeOf(mine.document), placeOf(t.document), mine.document.parent.grid.size);
     if ( n > reach ) once.push(P("outOfReach", { name: t.name, n, reach }));
   }
+  if ( fresh && s.needsSight && (incoming === null) && mine && canvas?.ready ) for ( const t of aimed.filter(x => (x.document !== mine.document) && (x.document.parent === mine.document.parent)) ) if ( !inSight(mine.document, t.document) ) once.push(P("outOfSight", { name: t.name }));
   if ( out.works ) lines.push(out.tier ? P("reaches", { dc: out.tier.dc }) : P("works"));
   else lines.push(out.half ? P("halfOnly", { name: target?.name ?? "" }) : (s.tiers?.length && !regimenTier(s.toObject().tiers, reached)) ? P("tooLow", { dc: Math.min(...s.tiers.map(t => t.dc)) }) : P("resisted", { name: target?.name ?? "" }));
   const body = out.works ? (out.tier?.text || s.description || "") : "";

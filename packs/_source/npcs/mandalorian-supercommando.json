@@ -2330,7 +2330,7 @@
         "quantity": 1,
         "weight": 1.5,
         "cost": 100,
-        "carry": "carried",
+        "carry": "worn",
         "hands": 1,
         "container": "",
         "availability": [],
@@ -2364,7 +2364,8 @@
         "rules": [],
         "description": "<p>The wearer gains +5 equipment to Fortitude Defense against extreme heat or cold.</p>",
         "stackable": false,
-        "size": "tiny"
+        "size": "tiny",
+        "wear": "body"
       },
       "effects": [],
       "folder": null,
@@ -2739,7 +2740,8 @@
         "onlyNotLightsaber": false,
         "onlyNames": [],
         "onlyCategories": [],
-        "improves": []
+        "improves": [],
+        "helmet": true
       },
       "effects": [],
       "folder": null,

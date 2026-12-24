@@ -23,6 +23,7 @@ import { tokensNear, coverFromPoint, coverForTokens, spaceOf } from "./cover.mjs
 import { areaOutcome, shareOf, inArea, groupDice } from "./area.mjs";
 import { placeArea } from "./placement.mjs";
 import { startFor } from "./effects.mjs";
+import { under } from "./fleet.mjs";
 import { takeAction } from "./turn.mjs";
 
 import { persistentFor, persistentEnds } from "./recovery.mjs";
@@ -129,6 +130,7 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
     return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
       content: `<p>${escape(game.i18n.format("SAGA.Damage.delayedEffect", { name: actor.name, what: hazard.name, effect: delay.name }))}</p>` });
   }
+  if ( (h.explosive === "mine") && (r.amount > 0) && under(actor, "halfMines") ) r = { ...r, amount: Math.floor(r.amount / 2) };
   if ( r.amount > 0 ) await applyDamageTo(actor, r.amount, { ignoreDR: !!h.ignoresDR, ignoreShield: !!h.ignoresSR, kind: ["ion", "stun"].includes(h.damageType) ? h.damageType : "", types: [...(h.damageType ? [h.damageType] : []), ...[...(h.kinds ?? [])].map(kind => `tag:${kind.toLowerCase()}`)] });
   const now = carried(actor).find(e => e.flags[ID].hazard.name === hazard.name);
   if ( !r.hit ) {

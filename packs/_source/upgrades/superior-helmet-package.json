@@ -70,7 +70,8 @@
     "action": "",
     "actionTimes": 1,
     "description": "<p>The wearer gains a +5 equipment bonus to Perception.</p><p>An advanced modification made by someone with Superior Tech. It costs a fifth of the item's cost, and no less than 2,000 credits; it takes a day for each 1,000 credits, then a DC 30 Mechanics check that cannot be taken at 10 or 20. If the check fails the credits are lost and the item is unchanged. An item has one such modification.</p>",
-    "improves": []
+    "improves": [],
+    "helmet": true
   },
   "effects": [],
   "folder": null,

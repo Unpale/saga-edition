@@ -157,7 +157,12 @@
         "actionTimes": 1,
         "description": "<p>Fires proton torpedoes, which use the missile range table and have a 4-square splash. Holds 3 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 16 torpedoes.</p>",
         "weaponKind": "missile",
-        "builtIn": []
+        "builtIn": [
+          "link"
+        ],
+        "linkAdds": 1,
+        "linkCounted": false,
+        "linkOff": true
       },
       "effects": [],
       "folder": null,

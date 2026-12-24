@@ -41,7 +41,8 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Standard armor with no special rules.</p>"
+    "description": "<p>Standard armor with no special rules.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

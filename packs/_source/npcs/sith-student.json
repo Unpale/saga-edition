@@ -1445,7 +1445,8 @@
           }
         ],
         "description": "<p>Deals Force damage to a creature if the check equals or beats its Fortitude Defense. A condition track step caused by this damage becomes persistent.</p>",
-        "sizeBonus": true
+        "sizeBonus": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

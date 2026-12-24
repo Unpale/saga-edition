@@ -67,7 +67,9 @@
       "kinds": [],
       "smallest": "",
       "largest": "",
-      "does": [],
+      "does": [
+        "shelters"
+      ],
       "choose": "",
       "lasts": "turnEnd",
       "steps": 0,

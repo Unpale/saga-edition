@@ -12,7 +12,7 @@
  *
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
-import { sameFloor } from "./cover.mjs";
+import { sameFloor, inSight } from "./cover.mjs";
 import { SAGA } from "./config.mjs";
 import { collectModifiers, rollModifiers, critThreshold } from "./modifiers.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -324,10 +324,25 @@ export const stopTactic = vehicle => vehicle.unsetFlag(ID, "tactic");
 /** Whether a tactic is given as a craft's turn begins (always so where each craft chooses), and not by standing inside. */
 const turnOnly = item => item.system.aura.atTurn || (item.system.aura.choose === "each");
 
+/** Whether a craft has shields of its own that are up. */
+const shieldsUp = vehicle => (vehicle.itemTypes?.vehicleSystem ?? []).some(i => (i.system.shieldCurrent > 0) && !i.flags?.[ID]?.out)
+  && ![...(vehicle.effects ?? [])].some(e => e.active && (e.flags?.[ID]?.disables?.kind === "shields"));
+
+/** Whether one token has the shelter of a friendly craft against another: it is within the craft's area, and the other is not. */
+function sheltered(attacker, target) {
+  const e = under(target.actor, "shelters"), by = e ? lookup(e.flags[ID].fromActor) : null, token = by ? craftToken(by) : null;
+  const aura = by?.items.get(e.flags[ID].tactic?.split("|")[1])?.system.aura;
+  return !!(token && aura && (token.parent === attacker.parent) && (attacker !== token) && !reaches(spaceIn(token), spaceIn(attacker), aura.radius, aura.wholly));
+}
+
+/** The craft that try to draw an enemy craft's fire to themselves: on the other side, in its sight, and not the one it shoots at. */
+export const temptersOf = (mine, target) => !mine?.parent ? [] : mine.parent.tokens.filter(t => (t !== target) && isVehicle(t.actor) && !t.hidden && (t.disposition !== mine.disposition)
+  && [...(tacticOn(t.actor)?.item.system.aura.does ?? [])].includes("temptsFire") && inSight(mine, t));
+
 /** The tokens a tactic reaches now. */
 export function whoIn(vehicle, item) {
   const mine = craftToken(vehicle), aura = item.system.aura;
-  if ( !mine?.parent ) return [];
+  if ( !mine?.parent || ([...aura.does].includes("whileShielded") && !shieldsUp(vehicle)) ) return [];
   const here = spaceIn(mine);
   return mine.parent.tokens.filter(t => {
     if ( !t.actor || t.hidden || t.flags?.[ID]?.thing || !sameFloor(mine, t) ) return false;
@@ -426,6 +441,7 @@ export async function tacticsAtTurn(vehicle) {
   for ( const e of effectsOn(vehicle).filter(x => x.flags[ID].tactic) ) {
     const f = e.flags[ID];
     if ( f.fleet.includes("shootsEntry") ) await gauntlet(vehicle, e.name, f, "shootsEntry");
+    if ( f.fleet.includes("drifts") ) await (await import("./triggers.mjs")).giveMove(vehicle, 1, false, e.name);
   }
 }
 
@@ -468,6 +484,10 @@ export function registerFleet() {
   });
   onRelay("dropRegion", async ({ scene, region }) => { const s = game.scenes.get(scene); if ( s?.regions.has(region) ) await s.deleteEmbeddedDocuments("Region", [region]); });
 
+  // What friendly craft give of cover: asked by cover.mjs, which knows nothing of craft.
+  globalThis.SAGA_sheltered = sheltered;
+  // A ship's shields going down or up, where what it does depends on them.
+  Hooks.on("updateItem", (item, changed) => { if ( (item.type === "vehicleSystem") && ("shieldCurrent" in (changed.system ?? {})) && tacticOn(item.parent) ) soon(); });
   // Whoever moves in or out of an area, and any change of what is switched on.
   const soon = foundry.utils.debounce(() => syncTactics(), 80);
   Hooks.on("updateToken", (token, changed) => { if ( ["x", "y", "hidden", "disposition", "width", "height"].some(key => key in changed) ) soon(); });

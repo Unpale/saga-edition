@@ -23,6 +23,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { startFor, EFFECT_DURATIONS } from "./effects.mjs";
 import { takeAction } from "./turn.mjs";
 import { actionFor } from "./modifiers.mjs";
+import { bareDamage } from "./unarmed.mjs";
 
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Grapple.${key}`, data) : game.i18n.localize(`SAGA.Grapple.${key}`);
@@ -193,13 +194,13 @@ const lightWeapons = actor => (actor.itemTypes?.weapon ?? []).filter(w => w.syst
 export function unarmedFormula(actor) {
   const str = actor.system.abilities?.str?.mod ?? 0, half = actor.system.halfLevel ?? 0;
   const natural = (actor.itemTypes?.weapon ?? []).filter(w => w.system.natural && w.system.damage).map(w => w.system.damage);
-  const size = (SAGA.unarmedSteps ?? [])[Math.clamp((SAGA.unarmedSteps ?? []).indexOf(SAGA.unarmedDamage[actor.system.size]) + (actor.system.modifiers?.totals?.["unarmed.step"] ?? 0), 0, (SAGA.unarmedSteps ?? [""]).length - 1)] ?? SAGA.unarmedDamage[actor.system.size] ?? "";
+  const size = bareDamage(actor);
   // What its kind crushes for, where that is said, stands for all of it.
   if ( actor.system.grapple?.crush ) return actor.system.grapple.crush;
   const best = [...natural, ...(size ? [size] : [])].sort((a, b) => averageOf(b) - averageOf(a))[0] ?? "";
   return best ? `${best} + ${str + half}` : "";
 }
-function averageOf(dice) { const m = /(\d+)d(\d+)/.exec(dice); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 : 0; }
+function averageOf(dice) { const m = /(\d+)d(\d+)/.exec(dice); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 : (Number(dice) || 0); }
 
 /**
  * Grapple the creature targeted: an unarmed attack that deals no damage, then opposed grapple checks, then what

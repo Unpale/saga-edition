@@ -128,7 +128,8 @@
     "description": "<p>Powered armor with a built-in helmet package, jet pack, liquid cable dispenser and vacuum seals. +2 equipment bonus to Strength checks to lift, drag or pull an object.</p>",
     "givesGear": [
       "Built-in Jet Pack"
-    ]
+    ],
+    "helmet": true
   },
   "effects": [],
   "folder": null,

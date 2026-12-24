@@ -210,7 +210,9 @@
         "actionTimes": 1,
         "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. On its own it cannot autofire, but it is the only ion cannon that gains an autofire mode when double, quad or fire-linked. It can be made a point-defense weapon.</p>",
         "weaponKind": "lightIonCannon",
-        "builtIn": []
+        "builtIn": [
+          "link"
+        ]
       },
       "effects": [],
       "folder": null,

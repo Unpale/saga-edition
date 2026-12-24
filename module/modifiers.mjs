@@ -149,7 +149,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         notSpecies: [...(modifier.notSpecies ?? [])].map(name => `species:${name.trim().toLowerCase()}`),
         dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
         beyond: modifier.beyond ?? 0, inLight: modifier.inLight ?? "",
-        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, forItem: modifier.forItem ?? "", afterCrit: !!modifier.afterCrit, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
+        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, forItem: modifier.forItem ?? "", afterCrit: !!modifier.afterCrit, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", extraTypeDice: modifier.extraTypeDice ?? 0, allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
         heirloom: !!modifier.heirloom, costsForce: !!modifier.costsForce, onePoint: !!modifier.onePoint, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
       };
       let target = modifier.target;
@@ -306,7 +306,9 @@ export function labelled(r, lead = "") {
 export function rollModifiers(reminders, targets, weaponGroup = "", { against = [], abilities = {}, triggers = [], marks = [], skipPlain = false, when = [], sources = null, riders = null, distance = null, twoWeaponPenalty = 0, weaponNames = [], tags = [], allies = null, kinds = [], craft = "", leaves = [] } = {}) {
   let bonus = 0;
   let dice = 0, late = 0;
-  const extra = [], extraTypes = new Set();
+  const extra = [], extraTypes = new Set(), typedDamage = [];
+  // Which of the damage is of the type that comes with it: dice of its own, or so many of the weapon's.
+  const typedPart = r => { if ( r.extraDamage || r.extraTypeDice ) typedDamage.push({ type: r.extraType, extra: r.extraDamage, dice: r.extraTypeDice }); };
   // A mark is a talent's name when it is the roller's own, and "uuid|name" when it is someone else's.
   const isMarked = r => marks.includes(r.markOwner ? `${r.markOwner}|${r.markSource ?? r.source}` : (r.markSource ?? r.source));
   // Penalties for making several attacks, and what works against them. Nothing here can turn into a bonus.
@@ -319,7 +321,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     const times = raw.perAlly ? Math.min(raw.perAllyMost || Infinity, Math.max(0, raw.allyNamed ? (allies?.named ? kin(allies.named[raw.perAlly]) : 1) : (allies?.[raw.perAlly] ?? 1))) : 1;
     const r = times === 1 ? raw : { ...raw, value: raw.value * times, dice: (raw.dice ?? 0) * times };
     if ( r.extraDamage ) for ( let i = 0; i < times; i++ ) extra.push(r.extraDamage);
-    if ( r.extraType && times ) extraTypes.add(r.extraType);
+    if ( r.extraType && times ) { extraTypes.add(r.extraType); typedPart(r); }
     if ( r.type === "dual weapon" ) { dualOffset = Math.max(dualOffset, r.value); dice += r.dice ?? 0; return; }
     if ( r.type === "into melee" ) { if ( r.value < 0 ) meleePenalty += r.value; else meleeOffset = Math.max(meleeOffset, r.value); return; }
     if ( r.type === "multiattack" ) { if ( r.value < 0 ) multiPenalty += r.value; else multiOffset += r.value; dice += r.dice ?? 0; return; }
@@ -440,7 +442,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     }
     // (Bonuses of one type do not add up: two Weapon Focus feats that both fit this weapon.)
     else if ( r.type && !OFFSET_TYPES.has(r.type) ) add(r);
-    else { bonus += r.value; dice += r.dice ?? 0; if ( r.extraDamage ) extra.push(r.extraDamage); if ( r.extraType ) extraTypes.add(r.extraType); }
+    else { bonus += r.value; dice += r.dice ?? 0; if ( r.extraDamage ) extra.push(r.extraDamage); if ( r.extraType ) { extraTypes.add(r.extraType); typedPart(r); } }
   }
   // (A type this creature receives higher: what counts of it is raised.)
   const more = {};
@@ -454,7 +456,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   bonus += Math.min(0, meleePenalty + meleeOffset);
   bonus += several;
   // (late: those of its dice a critical hit does not double.)
-  return { bonus, dice, ...(late ? { late } : {}), extra, ...(extraTypes.size ? { extraTypes: [...extraTypes] } : {}), several, notes: [...new Set(notes)], triggered: [...new Set(triggered)] };
+  return { bonus, dice, ...(late ? { late } : {}), extra, ...(extraTypes.size ? { extraTypes: [...extraTypes] } : {}), ...(typedDamage.length ? { typed: typedDamage } : {}), several, notes: [...new Set(notes)], triggered: [...new Set(triggered)] };
 }
 
 /**

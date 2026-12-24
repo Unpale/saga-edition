@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.5,
     "cost": 1000,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -46,7 +46,8 @@
     "rules": [],
     "description": "<p>Goggles that give a +5 equipment bonus on Perception checks to find mines and other planted explosives. Cannot be combined with a helmeted armor or any other head-worn device.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "head"
   },
   "effects": [],
   "folder": null,

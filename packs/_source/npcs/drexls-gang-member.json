@@ -527,7 +527,8 @@
         "effects": [],
         "rules": [],
         "description": "<p>Standard armor with no special rules.</p>",
-        "equipped": true
+        "equipped": true,
+        "helmet": true
       },
       "effects": [],
       "folder": null,

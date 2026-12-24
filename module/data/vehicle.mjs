@@ -210,6 +210,9 @@ export class VehicleSystemData extends BaseItemData {
       // What kind of weapon it is, and which upgrades its numbers count already (module/refit.mjs).
       weaponKind: choice("SAGA.Refit.field.weaponKind", ["", ...SAGA.vehicleWeaponKinds], "SAGA.Refit.kinds"),
       builtIn: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.refits.map(key => [key, `SAGA.Refit.refits.${key}`])) }), { label: "SAGA.Refit.field.builtIn" }),
+      // A link of its own that can be switched off: the dice it is worth (0: none), and whether the damage above counts them already.
+      linkAdds: int("SAGA.Refit.field.linkAdds", 0, { min: 0 }),
+      linkCounted: new f.BooleanField({ label: "SAGA.Refit.field.linkCounted" }),
       // The settings it is on: autofire, and a link that can be switched off.
       autofireOn: new f.BooleanField(), linkOff: new f.BooleanField(),
       // An upgrade of another weapon: what it is, the weapon it is on, what it may go on, what gains autofire from it, the dice it adds,

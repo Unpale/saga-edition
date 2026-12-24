@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.5,
     "cost": 2000,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -47,7 +47,8 @@
     "rules": [],
     "description": "<p>Head-worn listening device: +5 equipment bonus on Perception checks to eavesdrop. Cannot be combined with a helmeted armor or any other head-worn device.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "head"
   },
   "effects": [],
   "folder": null,

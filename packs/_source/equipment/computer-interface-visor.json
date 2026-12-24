@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.5,
     "cost": 1200,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -53,7 +53,8 @@
     "rules": [],
     "description": "<p>Heads-up display linked to a computer. The wearer may attempt trained-only uses of Use Computer while untrained and gains a +2 equipment bonus on Use Computer checks. Cannot be worn with a helmet or any other head-worn device.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "head"
   },
   "effects": [],
   "folder": null,

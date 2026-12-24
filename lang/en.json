@@ -70,7 +70,14 @@
         "quickPower": "Regulating power takes one swift action",
         "biggerDice": "Its weapons' dice are a size larger",
         "noMorale": "No morale or insight bonuses",
-        "ignoresReduction": "Its attacks ignore vehicles' damage reduction"
+        "ignoresReduction": "Its attacks ignore vehicles' damage reduction",
+        "shelters": "Cover from attackers outside the area",
+        "breaksObjects": "Its attacks ignore the damage reduction of objects and buildings",
+        "halfMines": "Mines deal it half damage",
+        "churns": "The ground inside is difficult",
+        "drifts": "It may move 1 square as its turn begins",
+        "temptsFire": "Enemy vehicles in sight may be drawn to shoot at the ship",
+        "whileShielded": "Only while the ship's own shields are up"
       },
       "choose": "One of its modifiers is chosen by",
       "chooses": {
@@ -628,7 +635,15 @@
       "UseOnly": "Only to be used (its owner cannot change, modify or sell it)",
       "useOnlyRefused": "{name} can be used, not changed.",
       "Signature": "Signature device",
-      "DroidPart": "Part of a droid"
+      "DroidPart": "Part of a droid",
+      "Wear": "Worn on",
+      "Wears": {
+        "none": "Not worn to be used",
+        "body": "The body",
+        "head": "The head"
+      },
+      "Helmet": "Has a helmet",
+      "headTaken": "{item} cannot be worn together with {other}: both go on the head."
     },
     "Tab": {
       "followers": "Followers",
@@ -2915,7 +2930,8 @@
         "low": "a low object",
         "improved": "a narrow opening",
         "creature": "{name}",
-        "prone": "prone behind it"
+        "prone": "prone behind it",
+        "shelter": "a friendly vehicle"
       },
       "aim": "Aimed",
       "aimHint": "Two swift actions spent aiming at this target. Ignores cover; not total cover.",
@@ -6183,7 +6199,10 @@
       "stepForPower": "{name} moves {n} down the condition track for using a Force power.",
       "onlySelf": "{name} uses only powers that affect themselves alone.",
       "drainWhich": "What is drained",
-      "grappleAnswers": "A flying or hovering target may answer it with a grapple check"
+      "grappleAnswers": "A flying or hovering target may answer it with a grapple check",
+      "needsSight": "Needs line of sight",
+      "needsHearing": "Needs to be heard",
+      "outOfSight": "{name} is out of sight."
     },
     "Blade": {
       "light": "Ignite",
@@ -10796,7 +10815,9 @@
         "fits": "Goes on (none marked: any weapon)",
         "autofireFor": "Gives autofire to",
         "addsDice": "Damage dice it adds",
-        "costTimes": "Multiplies the weapon's price by"
+        "costTimes": "Multiplies the weapon's price by",
+        "linkAdds": "Dice its own switchable fire-link adds",
+        "linkCounted": "The damage shown counts the fire-link"
       },
       "kinds": {
         "none": "Another kind",

@@ -82,7 +82,8 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Can be worn with clothing or other armor. Covers the eyes: every target has Total Concealment from the wearer, who must rely on the Force to sense surroundings.</p>"
+    "description": "<p>Can be worn with clothing or other armor. Covers the eyes: every target has Total Concealment from the wearer, who must rely on the Force to sense surroundings.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

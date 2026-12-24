@@ -769,6 +769,12 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const [carry, extra] = select.value.split(":");
     // A creature holds only what it has hands for. Refused before anything is spent.
     if ( (carry === "held") && !this.#handsFor(item, Number(extra) || 1) ) return this.render();
+    // Armor with a helmet leaves no room for anything else on the head. (A player is refused; the GM is told, and may.)
+    if ( carry === "worn" ) {
+      const helmeted = i => (i.type === "armor") && (i.system.helmet || (this.actor.itemTypes.upgrade ?? []).some(u => u.system.helmet && (u.system.fittedTo === i.id))), onHead = i => (i.type === "equipment") && (i.system.wear === "head");
+      const clash = onHead(item) ? this.actor.itemTypes.armor.find(i => i.system.equipped && helmeted(i)) : helmeted(item) ? this.actor.itemTypes.equipment.find(i => onHead(i) && (i.system.carry === "worn")) : null;
+      if ( clash ) { ui.notifications.warn(game.i18n.format("SAGA.Item.headTaken", { item: item.name, other: clash.name })); if ( !game.user.isGM ) return this.render(); }
+    }
     // What moving it takes of the turn. Called off, it stays where it was.
     const cost = carryAction(item.system.carry, carry, { weapon: item.type === "weapon", quickDraw: this.actor.system.rules.has("quickDraw") });
     if ( cost.action && (cost.action !== "none") && !(await takeAction(this.actor, cost.action, { times: cost.times ?? 1, what: `${item.name}: ${game.i18n.localize(`SAGA.Carry.did.${cost.what}`)}`, deed: { draw: "draw", holster: "draw", drop: "drop" }[cost.what] ?? "handle" })) ) return this.render();
@@ -790,6 +796,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     // One suit of armor is worn at a time: putting one on takes the other off.
     if ( (item.type === "armor") && (carry === "worn") && !item.system.layered ) {
       for ( const other of this.actor.itemTypes.armor ) if ( (other.id !== item.id) && other.system.equipped && !other.system.layered ) updates.push({ _id: other.id, "system.carry": "carried" });
+    }
+    // The same for the head.
+    if ( (item.system.wear === "head") && (carry === "worn") ) {
+      for ( const other of this.actor.itemTypes.equipment ) if ( (other.id !== item.id) && (other.system.wear === "head") && (other.system.carry === "worn") ) updates.push({ _id: other.id, "system.carry": "carried" });
     }
     return this.actor.updateEmbeddedDocuments("Item", updates);
   }

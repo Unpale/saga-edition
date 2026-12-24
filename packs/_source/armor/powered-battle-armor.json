@@ -86,7 +86,8 @@
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Powered armor with a built-in helmet package.</p>"
+    "description": "<p>Powered armor with a built-in helmet package.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

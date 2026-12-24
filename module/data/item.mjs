@@ -219,6 +219,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   extraDamage: new f.StringField({ required: true, blank: true }),
   // ... and the damage type that comes with it ("fire"), which the hit then has as well.
   extraType: new f.StringField({ required: true, blank: true }),
+  // ... or so many of the weapon's own dice, where what something else added is what becomes that type.
+  extraTypeDice: int("", 0, { min: 0 }),
   // Only for one who also has the feat or talent of this name.
   needsOwned: new f.StringField({ required: true, blank: true }),
   // For the kind "widen": the item whose distance limit this raises to "value" squares.
@@ -1352,6 +1354,9 @@ export class ForcePowerData extends BaseItemData {
       target: text("SAGA.ForcePower.target"),
       // How far away, in squares, its target may be (1: next to its user; 0: not measured). Only said on the card.
       range: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0, label: "SAGA.ForcePower.range" }),
+      // It works only on whom its user sees, or on whom can hear its user.
+      needsSight: new f.BooleanField({ label: "SAGA.ForcePower.needsSight" }),
+      needsHearing: new f.BooleanField({ label: "SAGA.ForcePower.needsHearing" }),
       // The defense of the target that the Use the Force check is set against.
       versus: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.ForcePower.versus",
         choices: { "": "SAGA.ForcePower.versusNone", reflex: "SAGA.Defense.reflex", fortitude: "SAGA.Defense.fortitude", will: "SAGA.Defense.will" } }),
@@ -1495,6 +1500,8 @@ export class UpgradeData extends BaseItemData {
     return {
       kind: new f.StringField({ required: true, initial: "universal", label: "SAGA.Upgrade.kindField", choices: Object.fromEntries(SAGA.upgrades.kinds.map(key => [key, `SAGA.Upgrade.kind.${key}`])) }),
       slots: int("SAGA.Upgrade.slots", 1, { min: 0 }),
+      // It goes in a helmet: the armor it is fitted to has one.
+      helmet: new f.BooleanField({ label: "SAGA.Item.Helmet" }),
       cost: int("SAGA.Item.Cost", 0, { min: 0 }),
       costText: text("SAGA.Item.CostText"),
       // A price that depends on the item it goes on: this many per cent of that item's cost, on top of the cost above.
@@ -2313,6 +2320,8 @@ export class ArmorData extends BaseItemData {
       armorType: new f.StringField({ required: true, initial: "light", label: "SAGA.Item.ArmorType",
         choices: Object.fromEntries(SAGA.armorTypes.map(key => [key, `SAGA.ArmorType.${key}`])) }),
       ...physical(),
+      // It has a helmet: nothing else is worn on the head with it.
+      helmet: new f.BooleanField({ label: "SAGA.Item.Helmet" }),
       reflex: int("SAGA.Item.ArmorReflex"),
       fortitude: int("SAGA.Item.ArmorFortitude"),
       maxDex: new f.NumberField({ required: true, nullable: true, integer: true, initial: null,
@@ -2364,6 +2373,13 @@ export class EquipmentData extends BaseItemData {
     return super.migrateData(migratePhysical(source));
   }
 
+  /** Something for the head comes along carried where the head has something on already. */
+  async _preCreate(data, options, user) {
+    if ( (await super._preCreate(data, options, user)) === false ) return false;
+    const taken = (this.wear === "head") && (this.carry === "worn") && (this.parent?.actor?.itemTypes?.equipment ?? []).some(i => (i.system.wear === "head") && (i.system.carry === "worn"));
+    if ( taken ) this.parent.updateSource({ "system.carry": "carried" });
+  }
+
   /** What its upgrades change. */
   prepareBaseData() {
     super.prepareBaseData?.();
@@ -2383,6 +2399,8 @@ export class EquipmentData extends BaseItemData {
       hazard: text("SAGA.Item.HazardName"),
       // What it sets a placed explosive off with.
       detonator: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Detonator", choices: { "": "SAGA.Explosive.detonators.none", timer: "SAGA.Explosive.detonators.timer", trigger: "SAGA.Explosive.detonators.trigger" } }),
+      // Made to be worn, and where: it does nothing merely carried. One thing at a time is worn on the head.
+      wear: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Wear", choices: { "": "SAGA.Item.Wears.none", body: "SAGA.Item.Wears.body", head: "SAGA.Item.Wears.head" } }),
       implant: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Implant",
         choices: { "": "SAGA.Implant.kind.none", cybernetic: "SAGA.Implant.kind.cybernetic", implant: "SAGA.Implant.kind.implant", bioImplant: "SAGA.Implant.kind.bioImplant" } }),
       // The attack bonus of its rejection when installed (0: no risk), what the surgery costs, and whether the body rejected it.

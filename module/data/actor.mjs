@@ -317,7 +317,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const choicesOf = rule => held.filter(h => h.rules.has(rule) && h.choice).map(h => h.choice.trim().toLowerCase());
     // Gear in use: armor while worn, anything else while carried.
     // Gear in use: armor while worn, anything else while it is on the body (held, worn or carried, not stowed or dropped).
-    const onBody = item => !["stowed", "dropped"].includes(item.system.carry);
+    // (What is made to be worn counts only while it is.)
+    const onBody = item => item.system.wear ? (item.system.carry === "worn") : !["stowed", "dropped"].includes(item.system.carry);
     // The states of the character that modifiers can be tied to: the suit worn, and what is in hand.
     const states = new Set();
     const wornNow = (itemTypes.armor ?? []).filter(item => item.system.equipped);

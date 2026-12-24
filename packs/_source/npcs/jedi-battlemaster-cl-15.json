@@ -2131,7 +2131,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2211,7 +2212,8 @@
         "areaAttack": true,
         "sizeBonus": true,
         "area": "cone",
-        "areaRadius": 6
+        "areaRadius": 6,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,
@@ -2351,7 +2353,8 @@
         "maintain": "standard",
         "maintainHurt": true,
         "hurls": true,
-        "grappleAnswers": true
+        "grappleAnswers": true,
+        "needsSight": true
       },
       "effects": [],
       "folder": null,

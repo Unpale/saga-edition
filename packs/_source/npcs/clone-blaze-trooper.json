@@ -1242,7 +1242,8 @@
         "nickname": "Fire-Resistant Clone Trooper Armor",
         "givesGear": [
           "Built-in Jet Pack"
-        ]
+        ],
+        "helmet": true
       },
       "effects": [],
       "folder": null,

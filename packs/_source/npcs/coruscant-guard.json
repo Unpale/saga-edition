@@ -1352,7 +1352,8 @@
           "lowLightVision"
         ],
         "description": "<p>A wearer proficient with light armor gains a +2 equipment bonus on Perception checks and low-light vision. Integrated helmet comlink for hands-free communication. The Snowtrooper variant makes the wearer immune to extreme cold, the Sandtrooper variant to extreme heat (both cost 18,000).</p>",
-        "nickname": "Coruscant Guard Armor"
+        "nickname": "Coruscant Guard Armor",
+        "helmet": true
       },
       "effects": [],
       "folder": null,

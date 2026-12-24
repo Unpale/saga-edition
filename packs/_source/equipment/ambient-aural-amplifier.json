@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 0.5,
     "cost": 3000,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -47,7 +47,8 @@
     "rules": [],
     "description": "<p>+5 equipment bonus on Perception checks to eavesdrop or to hear distant or ambient sounds. Powered by the wearer's body heat, so it needs no power cells.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

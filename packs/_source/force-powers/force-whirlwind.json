@@ -124,7 +124,8 @@
     "maintain": "move",
     "maintainHurt": true,
     "damageWhen": "userTurnEnd",
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

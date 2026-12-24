@@ -310,8 +310,16 @@ SAGA.powerSizeBonus = { large: 5, huge: 10, gargantuan: 20, colossal: 50 };
  *   biggerDice       its weapons' damage dice are a size larger
  *   noMorale         it has no morale or insight bonuses
  *   ignoresReduction its attacks ignore the damage reduction of vehicles
+ *   shelters         it has cover from attackers outside the area
+ *   breaksObjects    its attacks ignore the damage reduction of objects and buildings
+ *   halfMines        mines deal it half damage
+ *   churns           the ground inside the area is difficult
+ *   drifts           it may move 1 square as its turn begins
+ *   temptsFire       an enemy craft in sight that attacks somebody else is drawn to this one, if its pilot's Persuasion check says so
+ *   whileShielded    the area works only while the ship's own shields are up
  */
-SAGA.auraDoes = ["destroysAtZero", "noDogfight", "halfShield", "halfReduction", "critMore", "extraStep", "drawsFire", "stopsEntry", "shootsEntry", "halts", "bonusHpOnHit", "missileSteady", "quickPower", "biggerDice", "noMorale", "ignoresReduction"];
+SAGA.auraDoes = ["destroysAtZero", "noDogfight", "halfShield", "halfReduction", "critMore", "extraStep", "drawsFire", "stopsEntry", "shootsEntry", "halts", "bonusHpOnHit", "missileSteady", "quickPower", "biggerDice", "noMorale", "ignoresReduction",
+  "shelters", "breaksObjects", "halfMines", "churns", "drifts", "temptsFire", "whileShielded"];
 /** How a creature stands toward the party, from worst to best. */
 SAGA.attitudes = ["hostile", "unfriendly", "indifferent", "friendly", "helpful"];
 SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "widen", "forceDie", "forceAdds", "forcePlus", "forceStep", "forceReroll", "forceInstead", "dieUp", "asTwenty", "asTen", "fixed", "quicker",
@@ -551,9 +559,17 @@ SAGA.commonLanguages = ["Basic", "Binary", "Bocce", "Bothese", "Cerean", "Dosh",
 /** Grabbing and grappling: the size modifier of a grapple check, the penalty on a grab, and an unarmed strike's damage by size. */
 SAGA.grappleSize = { fine: -20, diminutive: -15, tiny: -10, small: -5, medium: 0, large: 5, huge: 10, gargantuan: 15, colossal: 20 };
 SAGA.grabPenalty = -5;
-SAGA.unarmedDamage = { small: "1d3", medium: "1d4", large: "1d6" };
+SAGA.unarmedDamage = { fine: "1", diminutive: "1", tiny: "1d2", small: "1d3", medium: "1d4", large: "1d6", huge: "1d8", gargantuan: "2d6", colossal: "3d6" };
+/** The same for a droid, by the appendage it strikes with. */
+SAGA.droidUnarmed = {
+  probe: { medium: "1", large: "1d2", huge: "1d3", gargantuan: "1d4", colossal: "1d6" },
+  instrument: { small: "1", medium: "1d2", large: "1d3", huge: "1d4", gargantuan: "1d6", colossal: "1d8" },
+  tool: { tiny: "1", small: "1d2", medium: "1d3", large: "1d4", huge: "1d6", gargantuan: "1d8", colossal: "2d6" },
+  claw: { diminutive: "1", tiny: "1d2", small: "1d3", medium: "1d4", large: "1d6", huge: "1d8", gargantuan: "2d6", colossal: "2d8" },
+  hand: { tiny: "1", small: "1d2", medium: "1d3", large: "1d4", huge: "1d6", gargantuan: "1d8", colossal: "2d6" }
+};
 /** The dice an unarmed strike's damage climbs, a step at a time (modifiers aimed at "unarmed.step"). */
-SAGA.unarmedSteps = ["1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "1d12"];
+SAGA.unarmedSteps = ["1", "1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "1d12"];
 /** Ways of moving besides walking. */
 SAGA.speedModes = ["fly", "swim", "climb", "burrow"];
 // Fitting or replacing a droid's system: the checks it takes, by the kind of system; and the uses that roll them.
@@ -1135,7 +1151,7 @@ SAGA.darkSidePowerCost = 1;
 SAGA.vehicleRules = {
   pilotWeaponBonus: 2, attackRun: { attack: 2, reflex: -2 }, capitalPenalty: -20, autofire: -5, battery: { perGun: 2, hitEvery: 3 },
   defensive: { attacks: { reflex: 2, trained: 5, gunners: -5 }, noAttacks: { reflex: 5, trained: 10, gunners: -10 } },
-  gunnersHindered: -5, dogfight: -5, ram: -10, allOutSpeed: 4, stoppedDex: -5, lockedAgain: -5,
+  gunnersHindered: -5, dogfight: -5, ram: -10, allOutSpeed: 4, stoppedDex: -5, lockedAgain: -5, temptDc: 10,
   increaseSpeed: { dc: 20, every: 5 }, avoidCollision: 15, recharge: { dc: 20, amount: 5 }, regulate: { dc: 20 }, aid: { dc: 10, bonus: 2 },
   feintUntrained: -5, sensors: { perSquares: 10, penalty: -5 },
   notProficient: -5, strafe: { min: 5, max: 10 }, tractor: { pull: 10, pullStarship: 1 }, group: { bonus: 2, max: 6 },

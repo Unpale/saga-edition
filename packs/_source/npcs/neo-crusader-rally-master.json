@@ -1376,7 +1376,8 @@
         "equipped": true,
         "givesGear": [
           "Built-in Jet Pack"
-        ]
+        ],
+        "helmet": true
       },
       "effects": [],
       "folder": null,

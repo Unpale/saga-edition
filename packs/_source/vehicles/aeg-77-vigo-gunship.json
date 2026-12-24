@@ -138,7 +138,9 @@
         "costBase": 3000,
         "costBySize": false,
         "weaponKind": "laserCannon",
-        "builtIn": []
+        "builtIn": [
+          "link"
+        ]
       },
       "effects": [],
       "folder": null,

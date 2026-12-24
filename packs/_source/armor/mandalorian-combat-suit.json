@@ -109,7 +109,8 @@
     "description": "<p>Vacuum-sealed suit with up to 10 hours of life support. A wearer proficient with light armor gets an internal comlink and Helmet Package (+2 equipment bonus on Perception, low-light vision). Comes with a built-in jet pack and has five unused upgrade slots.</p>",
     "givesGear": [
       "Built-in Jet Pack"
-    ]
+    ],
+    "helmet": true
   },
   "effects": [],
   "folder": null,

@@ -67,7 +67,9 @@
       "kinds": [],
       "smallest": "",
       "largest": "",
-      "does": [],
+      "does": [
+        "churns"
+      ],
       "choose": "",
       "lasts": "turnEnd",
       "steps": 0,

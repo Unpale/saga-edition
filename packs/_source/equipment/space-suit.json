@@ -12,7 +12,7 @@
     "quantity": 1,
     "weight": 15,
     "cost": 2000,
-    "carry": "carried",
+    "carry": "worn",
     "hands": 1,
     "container": "",
     "availability": [],
@@ -58,7 +58,8 @@
       "atmosphere",
       "inhaledPoison",
       "vacuum"
-    ]
+    ],
+    "wear": "body"
   },
   "effects": [],
   "folder": null,

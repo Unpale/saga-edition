@@ -67,7 +67,9 @@
       "kinds": [],
       "smallest": "",
       "largest": "",
-      "does": [],
+      "does": [
+        "breaksObjects"
+      ],
       "choose": "",
       "lasts": "turnEnd",
       "steps": 0,

@@ -184,7 +184,8 @@
     "description": "<p>You pull the heat out of an object, making it cold and brittle. Its damage reduction drops by an amount set by the check until the end of your next turn, and a mechanical or electronic object also moves 1 step down the condition track.</p>",
     "maintain": "swift",
     "maintainHurt": true,
-    "range": 12
+    "range": 12,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

@@ -125,7 +125,8 @@
       }
     ],
     "description": "<p>You bend space to move an object almost instantly from one place to another. The check sets the largest object you can move and how far. Anything inside the object, creatures included, goes with it.</p>",
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

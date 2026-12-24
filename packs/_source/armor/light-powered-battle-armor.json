@@ -86,7 +86,8 @@
     "rules": [
       "lowLightVision"
     ],
-    "description": "<p>Powered armor with a preinstalled Helmet Package, giving a +2 equipment bonus on Perception checks and low-light vision. Has 2 free upgrade slots.</p>"
+    "description": "<p>Powered armor with a preinstalled Helmet Package, giving a +2 equipment bonus on Perception checks and low-light vision. Has 2 free upgrade slots.</p>",
+    "helmet": true
   },
   "effects": [],
   "folder": null,

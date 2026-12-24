@@ -21,6 +21,7 @@ import { effectData } from "./effects.mjs";
 import { takeAction } from "./turn.mjs";
 import { placeArea } from "./placement.mjs";
 import { placeOf } from "./near.mjs";
+import { tacticOn } from "./fleet.mjs";
 import { actorThreatens, opportunitiesOf } from "./threat.mjs";
 import { immuneTo, immunitiesAgainst } from "./immunity.mjs";
 import { placesLeft, wentSomewhere } from "./ground.mjs";
@@ -69,8 +70,13 @@ export function outsideZones(token) {
 /** The ground round an enemy that keeps a token off: { x, y, w, h }. (A mind that cannot be touched does not feel it.) */
 const auras = token => (token?.parent?.tokens ?? []).filter(t => t.actor && (t !== token) && (t.disposition !== token.disposition)).flatMap(t => t.actor.effects.filter(e => e.active && (e.flags?.[ID]?.roughAround > 0)
   && !(e.flags[ID].kinds?.length && immuneTo(immunitiesAgainst(token.actor, t.actor), e.flags[ID].kinds))).map(e => { const p = placeOf(t), more = e.flags[ID].roughAround * token.parent.grid.size; return { x: p.x - more, y: p.y - more, w: p.w + (2 * more), h: p.h + (2 * more) }; }));
+/** Ground a craft churns up round itself: difficult for everyone else, friend or foe. */
+const churned = token => (token?.parent?.tokens ?? []).filter(t => (t !== token) && (t.actor?.type === "vehicle")).flatMap(t => {
+  const aura = tacticOn(t.actor)?.item.system.aura, p = placeOf(t), more = (aura?.radius ?? 0) * token.parent.grid.size;
+  return [...(aura?.does ?? [])].includes("churns") ? [{ x: p.x - more, y: p.y - more, w: p.w + (2 * more), h: p.h + (2 * more) }] : [];
+});
 /** The zones that are difficult ground for a token: those of the other side whose maker has made them so, and what an enemy carries with it. */
-globalThis.SAGA_roughZones = token => [...zonesOf(token?.parent).filter(z => (z.side !== token.disposition) && worksOf(fromUuidSync(z.owner), ["rough"]).length).map(z => z.rect), ...auras(token)];
+globalThis.SAGA_roughZones = token => [...zonesOf(token?.parent).filter(z => (z.side !== token.disposition) && worksOf(fromUuidSync(z.owner), ["rough"]).length).map(z => z.rect), ...auras(token), ...churned(token)];
 
 /** What zones take off an attack from outside on somebody standing in one: { value, label }. The worst of one name counts. */
 export function zoneNotes(from, target, when = []) {

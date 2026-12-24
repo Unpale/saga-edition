@@ -65,7 +65,8 @@
     ],
     "description": "<p>Overload electrical systems and droids. If the check equals or exceeds the target's Reflex Defense, the target takes ion damage set by the check result.</p>",
     "ion": true,
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

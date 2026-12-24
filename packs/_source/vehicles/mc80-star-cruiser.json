@@ -600,7 +600,9 @@
           "kinds": [],
           "smallest": "",
           "largest": "",
-          "does": [],
+          "does": [
+            "whileShielded"
+          ],
           "choose": "",
           "lasts": "turnStart",
           "steps": 0,

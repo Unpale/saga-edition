@@ -94,7 +94,8 @@
     ],
     "description": "<p>Lightsaber form power. You pull an enemy that is neither grabbed nor grappled into the nearest free space adjacent to you, then may make one lightsaber melee attack against it. The check sets the largest size you can pull. The power fails if no adjacent space can legally hold the target.</p>",
     "attacks": 1,
-    "range": 6
+    "range": 6,
+    "needsSight": true
   },
   "effects": [],
   "folder": null,

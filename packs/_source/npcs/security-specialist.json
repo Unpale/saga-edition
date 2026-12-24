@@ -1414,7 +1414,7 @@
         "quantity": 1,
         "weight": 2,
         "cost": 200,
-        "carry": "carried",
+        "carry": "worn",
         "hands": 1,
         "container": "",
         "availability": [],
@@ -1457,7 +1457,8 @@
         "size": "tiny",
         "immune": [
           "inhaledPoison"
-        ]
+        ],
+        "wear": "body"
       },
       "effects": [],
       "folder": null,
