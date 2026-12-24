@@ -12,6 +12,7 @@
  * waits for the next day; without it, it is made at once. Nothing here is Mechanics.
  */
 import { SAGA, creditText } from "./config.mjs";
+import { masterOf } from "./leading.mjs";
 import { downtimeOn, stateNow } from "./downtime.mjs";
 import { promptCheck } from "./rolls.mjs";
 import { settle, fitUpgrade, unfitWords } from "./upgrades.mjs";
@@ -51,7 +52,7 @@ export function pressPart(chosen, key, room) {
 
 /* -------------------------------------------- */
 
-const lacksOf = actor => saberLacks({ sensitive: !!actor.system.rules?.has("forceSensitivity"), proficient: !!actor.system.weaponProficiencies?.has("lightsabers"), level: actor.system.heroicLevel ?? 0 });
+const lacksOf = actor => saberLacks({ sensitive: !!actor.system.rules?.has("forceSensitivity"), proficient: !!actor.system.weaponProficiencies?.has("lightsabers"), level: (masterOf(actor) ? actor.system.level : actor.system.heroicLevel) ?? 0 });
 const lacksText = actor => { const l = lacksOf(actor); return l.length ? P("needs", { what: l.map(k => P(`lacks.${k}`, { level: SAGA.saber.level })).join(", ") }) : ""; };
 const workOf = actor => foundry.utils.deepClone(actor.getFlag(ID, "forceWork") ?? []);
 const today = () => stateNow().day ?? 1;

@@ -9,9 +9,9 @@
 import { cardOffers, takeCardOffer, takeTrigger } from "./triggers.mjs";
 import { answersDamage, usesOf, spendItemUse } from "./effects.mjs";
 import { findUse, grantedKeys, rollUse, allUses } from "./skilluse.mjs";
-import { placeOf } from "./near.mjs";
+import { placeOf, besideMaster } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
-import { crewOf } from "./leading.mjs";
+import { crewOf, masterOf } from "./leading.mjs";
 import { relay } from "./relay.mjs";
 
 const ID = "saga-edition";
@@ -242,17 +242,27 @@ async function useItem(o) {
 /** Whether a message, or a moment that is none, tells of something that may be answered. */
 const answerable = m => { const f = m.flags?.[ID] ?? {}; return aimedRoll(f.roll) || !!f.undo || !!f.dogfight || !!f.jumped || !!f.moved || !!f.turnEnded || !!SNEAK[skillOf(f.roll)]; };
 
+/** An attack that hit an apprentice, which the master beside it may take instead. */
+function forApprentice(message, them) {
+  const r = message.flags?.[ID]?.roll, v = r?.verdict, master = masterOf(them);
+  if ( !master || (v?.kind !== "attack") || r.area?.length || (r.natural === 1) || !((r.natural === 20) || (r.total >= v.defense)) ) return null;
+  if ( them.system.helpless || master.system.helpless || master.statuses.has("dead") || (master.uuid === r.actor) || !besideMaster(them, 1) ) return null;
+  const id = `${message.id}:master:${them.id}`, label = game.i18n.format("SAGA.Apprentice.takeIt", { name: them.name });
+  offers.set(id, { how: "master", message: message.id, actor: master.uuid, why: label });
+  return { master, offer: { id, short: label, label, star: "apprentice.", group: "stop", gone: false, note: "", tip: "", trigger: "allyAttacked" } };
+}
+
 function answersBy(message) {
   const r = message.flags?.[ID]?.roll, f = message.flags?.[ID] ?? {}, out = [];
   if ( !answerable(message) || !(message.moment || game.messages.contents.slice(-20).includes(message)) ) return out;
   const at = aimedRoll(r) ? struckBy(r) : f.undo ? fromUuidSync(f.undo.actor) : null;
   const near = game.combats.filter(c => c.started).flatMap(c => c.combatants.map(x => x.actor)).flatMap(a => (a?.type === "vehicle") ? [a, ...crewOf(a)] : [a]);
-  const seen = new Set([at, ...inAreaOf(r), ...(at?.type === "vehicle" ? crewOf(at) : []), ...near].filter(runs));
+  const guard = forApprentice(message, at), seen = new Set([at, guard?.master, ...inAreaOf(r), ...(at?.type === "vehicle" ? crewOf(at) : []), ...near].filter(runs));
   const card = (r?.verdict?.kind === "attack") ? cardOffers(message, { spent: true }).filter(o => o.answer) : [];
   for ( const actor of seen ) {
     if ( (actor !== at) && (actor.statuses?.has("dead") || actor.system.helpless) && !happened(message, actor).kinds.includes("down") ) continue;
     const own = card.map((o, i) => (o.actor === actor.uuid) ? offerFrom(message, o, i, "card") : null).filter(Boolean);
-    const all = [...own, ...itemAnswers(message, actor)].sort((a, b) => a.gone - b.gone);
+    const all = [...((guard?.master === actor) ? [guard.offer] : []), ...own, ...itemAnswers(message, actor)].sort((a, b) => a.gone - b.gone);
     if ( all.length ) out.push({ actor, offers: all });
   }
   return out;
@@ -375,6 +385,7 @@ export async function takeAnswer(id) {
   else if ( twice ) answeredOnce.add(key);
   else settled.add(key);
   Hooks.callAll("saga.answered", message);
+  if ( o.how === "master" ) return relay("redirectAttack", { message: message.id, to: o.actor, why: o.why, onlyIfHit: false });
   if ( o.how === "item" ) return useItem(o);
   return (o.how === "trigger") ? takeTrigger(message, o.at) : takeCardOffer(message, o);
 }

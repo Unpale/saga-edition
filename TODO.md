@@ -4,9 +4,6 @@ Things decided on but not built yet.
 
 ## Rule sets to add
 
-- **Padawans.** From level 8 a character trains an apprentice: nonheroic, defended by the master's level within 12 squares, not killed
-  by a blow past its threshold, able to pass an attack on to a willing master beside it, earning the master's experience. The master has
-  the Education destiny's 24-hour bonus each time it gains a level. At level 7 it waits for its trials and is then rebuilt as a knight.
 - **Holocrons.** A Use the Force bonus that stands in for Knowledge about Jedi or Sith lore, lost powers the GM opens, and one Force
   power or Force talent swapped for another in downtime; a gatekeeper that acts in a fight.
 - **Dark side sites.** Minor, major and extreme: +1, +2 or +5 to activate dark side powers for whoever is dark enough, dark side talents

@@ -12,6 +12,7 @@ import { SAGA } from "../config.mjs";
 import { SagaActorSheet } from "./actor-sheet.mjs";
 import { challengeLevel } from "../npc.mjs";
 import { leaderOf } from "../leading.mjs";
+import { bondOf } from "../apprentice.mjs";
 
 const part = name => `systems/saga-edition/templates/npc/${name}.hbs`;
 
@@ -61,6 +62,7 @@ export class SagaNpcSheet extends SagaActorSheet {
     const classes = actor.itemTypes.class.map(c => ({ levels: c.system.levels ?? 0, nonheroic: !!c.system.nonheroic, beast: !!c.system.beast }));
     // A follower: a nonheroic character of its leader's level, with its numbers worked out from theirs.
     const leader = leaderOf(actor), mold = system.isFollower ? actor.itemTypes.followerTemplate.find(t => !t.system.only) : null;
+    context.bond = bondOf(actor);
     context.leader = leader ? { name: leader.name, img: leader.img } : null;
     // It acts on its leader's count: it has no Initiative to roll.
     if ( leader ) context.quickRolls = (context.quickRolls ?? []).filter(r => r.key !== "initiative");

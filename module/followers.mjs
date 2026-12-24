@@ -83,7 +83,7 @@ const talentsOf = leader => (leader?.itemTypes?.talent ?? []).filter(t => t.syst
 const fieldsOf = t => { const f = t.system.follower; return { id: t.id, name: t.name, gives: f.gives, allFeats: [...f.allFeats], allBab: f.allBab, allSpecies: f.allSpecies }; };
 
 /** Every item of one type there is to choose, from the world and the compendiums, the world's first. */
-async function listOf(type, fields = []) {
+export async function listOf(type, fields = []) {
   const out = [], seen = new Set();
   const add = e => { if ( (e.type === type) && !seen.has(low(e.name)) ) { seen.add(low(e.name)); out.push(e); } };
   for ( const item of game.items ) add(item);
@@ -92,13 +92,13 @@ async function listOf(type, fields = []) {
 }
 
 /** The compendium's (or the world's) item of a name, as data for a new one. */
-async function copyOf(type, name) {
+export async function copyOf(type, name) {
   const list = await listOf(type), found = list.find(e => low(e.name) === low(name));
   return found ? (await fromUuid(found.uuid)).toObject() : null;
 }
 
 /** A feat by name, with its choice in brackets made: "Weapon Proficiency (Rifles)", "Skill Training (Stealth)". */
-async function featOf(name, from) {
+export async function featOf(name, from) {
   const { base, choice } = splitChoice(name);
   const data = await copyOf("feat", name) ?? await copyOf("feat", base);
   if ( !data ) return null;

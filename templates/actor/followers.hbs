@@ -1,4 +1,33 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="followers">
+  {{#if apprentices}}
+  <div class="block-head"><h3>{{localize "SAGA.Apprentice.heading"}}</h3></div>
+  <ul class="saga-roster">
+    {{#each apprentices.rows}}
+    <li class="{{#if dead}}dead{{/if}}{{#if down}} down{{/if}}">
+      <a class="face" data-action="apprenticeDo" data-do="open" data-apprentice="{{id}}" data-tooltip="{{localize 'SAGA.Follower.sheet' name=name}}"><img src="{{img}}" alt=""></a>
+      <div class="who">
+        <a class="name" data-action="apprenticeDo" data-do="open" data-apprentice="{{id}}">{{name}}</a>
+        <small>{{line}}</small>
+        {{#if stateLabel}}<span class="state {{state}}">{{stateLabel}}</span>{{/if}}
+      </div>
+      <div class="life"><span class="bar"><i style="width: {{hpPct}}%"></i></span><b>{{hp}}</b> / {{hpMax}}{{#if penalty}}<span class="worse" data-tooltip="{{localize 'SAGA.Condition.label'}}">{{penalty}}</span>{{/if}}</div>
+      <div class="figures">{{#each figures}}<span><b>{{value}}</b>{{localize label}}</span>{{/each}}</div>
+      <div class="life learning"><span class="bar"><i style="width: {{pct}}%"></i></span>{{xp}}</div>
+      {{#if waits}}<p class="hint">{{localize "SAGA.Apprentice.trials" name=name}}</p>{{/if}}
+      {{#if @root.apprentices.isGM}}<div class="foot">
+        {{#if knight}}<button type="button" class="spend apply" data-action="apprenticeDo" data-do="knight" data-apprentice="{{id}}">{{localize "SAGA.Apprentice.knight"}}</button>{{/if}}
+        {{#if train}}<button type="button" class="spend apply" data-action="apprenticeDo" data-do="train" data-apprentice="{{id}}">{{localize "SAGA.Apprentice.train"}}</button>{{/if}}
+        {{#if teach}}<button type="button" class="regain" data-action="apprenticeDo" data-do="teach" data-apprentice="{{id}}">{{localize "SAGA.Apprentice.teach"}}</button>{{/if}}
+        {{#if canPlace}}<button type="button" class="regain" data-action="apprenticeDo" data-do="place" data-apprentice="{{id}}"><i class="fa-solid fa-location-dot" inert></i> {{localize "SAGA.Apprentice.place"}}</button>{{/if}}
+        <button type="button" class="regain" data-action="apprenticeDo" data-do="part" data-apprentice="{{id}}">{{localize "SAGA.Apprentice.part"}}</button>
+      </div>{{/if}}
+    </li>
+    {{/each}}
+    {{#each apprentices.knights}}
+    <li><a class="face" data-action="apprenticeDo" data-do="open" data-apprentice="{{id}}"><img src="{{img}}" alt=""></a><div class="who"><a class="name" data-action="apprenticeDo" data-do="open" data-apprentice="{{id}}">{{name}}</a><small>{{localize "SAGA.Apprentice.isKnight"}}</small></div></li>
+    {{/each}}
+  </ul>
+  {{/if}}
   {{#if followers}}
   <div class="block-head"><h3>{{localize "SAGA.Follower.title"}}</h3><span class="count">{{followers.count}}</span></div>
   <ul class="saga-roster">

@@ -94,6 +94,19 @@ export function followersOf(actor) {
   return game.actors.filter(a => (a.type === "npc") && a.system.follower?.leader && !a.system.follower.released && (a.system.follower.leader === actor.uuid));
 }
 
+/** Whoever trains an apprentice (a Padawan). Null: nobody, or it has been knighted. */
+export function masterOf(actor) {
+  const a = actor?.system?.apprentice;
+  if ( !a?.master || a.knighted ) return null;
+  try { return fromUuidSync(a.master) ?? null; } catch { return null; }
+}
+
+/** Those an actor trains; and, asked for, those they have trained to knighthood. */
+export function apprenticesOf(actor, { knighted = false } = {}) {
+  if ( !actor || !globalThis.game?.actors ) return [];
+  return game.actors.filter(a => a.system.apprentice?.master && (a.system.apprentice.master === actor.uuid) && (knighted || !a.system.apprentice.knighted));
+}
+
 /** A leader's levels, now. */
 export function levelsOf(leader) {
   const source = leader?._source?.system ?? {};

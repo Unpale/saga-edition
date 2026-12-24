@@ -3399,6 +3399,15 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-recruit .dossier .form-footer { margin-top: auto; }
 .application.saga.saga-recruit .window-content .form-footer button { width: 100%; }
 .saga-recruit .missing { margin: 0; font-size: 12px; color: var(--saga-dim); }
+.saga-recruit .hint.low { margin: 8px 0 0; color: var(--saga-alert); }
+.saga-recruit h3 small { margin-left: 6px; font-size: 12px; color: var(--saga-dim); }
+.saga-recruit .score { display: flex; flex-direction: column; gap: 2px; width: 70px; font-size: 11px; color: var(--saga-dim); }
+.saga-recruit .score input { text-align: center; }
+.saga.sheet .saga-roster .life.learning .bar i { background: var(--saga-cyan); }
+.saga.sheet.actor.npc .npc-bond { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--saga-dim); }
+.saga.sheet.actor.npc .npc-bond .bar { flex: 1; height: 6px; background: var(--saga-well); border: 1px solid var(--saga-line); }
+.saga.sheet.actor.npc .npc-bond .bar i { display: block; height: 100%; background: var(--saga-cyan); }
+.saga.sheet.actor.npc .npc-bond button { width: auto; flex: none; }
 @container (max-width: 640px) { .saga-recruit .recruiting { grid-template-columns: minmax(0, 1fr); overflow: auto; } .saga-recruit .choices { overflow: visible; } .saga-recruit .dossier { overflow: visible; border-left: 0; border-top: 3px solid var(--saga-cyan); } }
 
 /* ---------- Whole ships: orders from the bridge, all batteries at once, painted squares ---------- */

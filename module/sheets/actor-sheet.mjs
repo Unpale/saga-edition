@@ -34,6 +34,7 @@ import { stepCount } from "../stacks.mjs";
 import { performRegimen, useSecret, mayJoinTradition, regimenContext, usePower, traditionWarning } from "../force.mjs";
 import { unleashedContext, useUnleashed } from "../unleashed.mjs";
 import { followersContext, followerAct } from "../followers.mjs";
+import { apprenticesContext, apprenticeAct } from "../apprentice.mjs";
 import { isDroid, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck } from "../droid.mjs";
 import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
 import { weaponHandling } from "../range.mjs";
@@ -101,6 +102,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       removeImmunity: SagaActorSheet.#removeImmunity,
       useCharge: SagaActorSheet.#useCharge,
       followerDo: SagaActorSheet.#followerDo,
+      apprenticeDo: SagaActorSheet.#apprenticeDo,
       openDowntime: () => openDowntime(),
       secondWind: SagaActorSheet.#secondWind,
       removeEffect: SagaActorSheet.#removeEffect,
@@ -248,7 +250,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       if ( this.tabGroups.primary === "destiny" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
     }
     // Followers have a tab where there are any, or something that brings them.
-    if ( (group === "primary") && tabs.followers && !followersContext(this.actor, weaponNumbers) ) {
+    if ( (group === "primary") && tabs.followers && !followersContext(this.actor, weaponNumbers) && !apprenticesContext(this.actor) ) {
       delete tabs.followers;
       if ( this.tabGroups.primary === "followers" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
     }
@@ -278,6 +280,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.destiny = destinyContext(actor);
     context.unleashed = unleashedContext(actor);
     context.followers = followersContext(actor, weaponNumbers);
+    context.apprentices = apprenticesContext(actor);
     context.destiniesOn = SAGA.options?.destinies !== false;
     context.grapple = grappleContext(actor);
     context.riding = ridingContext(actor);
@@ -852,6 +855,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   /** Whether this user may add a level now. Players need the experience for it; the GM does not. */
   #mayGainLevel() {
     const system = this.actor.system;
+    if ( system.experience.waits ) { ui.notifications.warn(game.i18n.format("SAGA.Apprentice.trials", { name: this.actor.name })); if ( !game.user.isGM ) return false; }
     if ( game.user.isGM ) return true;
     const next = system._source.progression.length + 1;
     if ( system.xp >= xpForLevel(next) ) return true;
@@ -1430,6 +1434,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   }
 
   /** A follower's card or an order on the Followers tab. */
+  static #apprenticeDo(event, target) { return apprenticeAct(target.dataset.apprentice ? game.actors.get(target.dataset.apprentice) : this.actor, target.dataset.do); }
   static #followerDo(event, target) { return followerAct(this.actor, target.dataset, event); }
 
   static #recover() { return recover(this.actor); }

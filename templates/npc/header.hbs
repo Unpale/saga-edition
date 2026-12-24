@@ -9,6 +9,7 @@
       </p>
     </div>
     {{#if leader}}<a class="follows" data-action="openLeader"><img src="{{leader.img}}" alt=""> {{localize "SAGA.Follower.follows" leader=leader.name}}</a>{{/if}}
+    {{#if bond}}<a class="follows" data-action="apprenticeDo" data-do="master"><img src="{{bond.masterImg}}" alt=""> {{bond.follows}}</a>{{/if}}
     <label class="cl" data-tooltip="{{localize (ifThen hasClasses 'SAGA.Npc.clTip' 'SAGA.Npc.clTypeTip')}}">
       <span>{{localize "SAGA.Npc.cl"}}</span>
       <input type="number" name="system.clManual" value="{{clTyped}}" placeholder="{{cl}}" min="0">
@@ -38,6 +39,16 @@
     {{#unless system.isFollower}}<button type="button" class="tool{{#if secondWind.ready}} ready{{/if}}" data-action="secondWind" data-tooltip="{{localize 'SAGA.SecondWind.tip'}}"><i class="fa-solid fa-wind" inert></i> {{secondWind.left}}/{{secondWind.max}}</button>{{/unless}}
     <button type="button" class="tool{{#if conditions.prone}} ready{{/if}}" data-action="toggleProne" data-tooltip="{{localize (ifThen conditions.prone 'SAGA.Conditions.standUpTip' 'SAGA.Conditions.fallProneTip')}}"><i class="fa-solid fa-person-falling" inert></i></button>
   </div>
+
+  {{#if bond}}
+  <div class="npc-bond">
+    <span class="eyebrow">{{localize "SAGA.XP.label"}}</span><span class="bar"><i style="width: {{bond.pct}}%"></i></span><span>{{bond.xp}}</span>
+    {{#if isGM}}
+    {{#if bond.ready}}<button type="button" class="spend apply" data-action="apprenticeDo" data-do="train">{{localize "SAGA.Apprentice.train"}}</button>{{/if}}
+    {{#if bond.waits}}<button type="button" class="spend apply" data-action="apprenticeDo" data-do="knight">{{localize "SAGA.Apprentice.knight"}}</button>{{/if}}
+    {{/if}}
+  </div>
+  {{/if}}
 
   <div class="npc-stats">
     {{#each defenseLine}}

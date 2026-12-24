@@ -544,6 +544,15 @@ SAGA.blade = { action: "swift", glow: 2, strength: 0.3, brightens: 0.1, usual: "
   colors: { blue: "#2f7bff", green: "#35e04a", red: "#ff2a2a", purple: "#a04bff", yellow: "#ffe23d", orange: "#ff8c1a", cyan: "#3df0ff", silver: "#dfe8f5", white: "#ffffff", magenta: "#ff4bd0" } };
 
 /**
+ * Training an apprentice: the level it takes to have one; within how many squares the master's heroic level guards it; the level at which
+ * it waits for its trials; its class, the feats it starts with, the one advised as a species' bonus feat, its weapon and its scores before the GM
+ * changes them; the destiny whose bonus the master has when it gains a level; and what a knight's levels become unless the GM says otherwise.
+ */
+SAGA.apprentice = { from: 8, within: 12, knightAt: 7, class: "Nonheroic", advised: "Force Training", weapon: "Lightsaber",
+  feats: ["Force Sensitivity", "Skill Training (Use the Force)", "Weapon Proficiency (Lightsabers)", "Weapon Proficiency (Simple Weapons)"],
+  scores: { str: 8, dex: 14, con: 13, int: 10, wis: 15, cha: 12 }, boon: "Compendium.saga-edition.destinies.Item.sagaDea274a046d4", knight: { heroic: "Jedi", prestige: "Jedi Knight" } };
+
+/**
  * Building a lightsaber with the Force: the heroic levels it takes; the hours before the check, and again after each failure;
  * how many accessories one is built with, and how many more each of these rules allows; what a mentor with the last of them takes off the DC.
  */

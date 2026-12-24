@@ -550,7 +550,7 @@ export const automation = () => ({
     hurtsOne: new f.BooleanField(),
     hurtsCheck: new f.BooleanField(),
     // The attack that set it off goes to an ally beside its user, an enemy beside them, or their mount; or is shared with a second target.
-    redirects: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "ally", "enemy", "mount", "any"] }),
+    redirects: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "me", "ally", "enemy", "mount", "any"] }),
     // Through what its user rides: when that is a craft, only one of these kinds (empty: any).
     mountKinds: new f.SetField(new f.StringField({ choices: Object.keys(SAGA.vehicleKinds) })),
     // A power pack bomb: made from this (a pack), or armed (the bomb). See module/bombs.mjs.

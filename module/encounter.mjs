@@ -10,6 +10,7 @@
  */
 import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
+import { masterOf, apprenticesOf } from "./leading.mjs";
 import * as F from "./forecast.mjs";
 import { weaponNumbers } from "./rolls.mjs";
 import { vehicleView, weaponView, systemsOf, occupantOf, isVehicle, aboard, groupDamage } from "./vehicle.mjs";
@@ -108,9 +109,11 @@ const partyAll = st => [...new Set([...game.actors.filter(a => (a.type === "char
 
 /** Give each of them so much experience, and say so. */
 export async function giveXp(actors, xp, from = E("title")) {
+  // (An apprentice gains what its master gains, by itself: see apprentice.mjs.)
+  actors = actors.filter(a => !masterOf(a));
   if ( !xp || !actors.length ) return;
   for ( const a of actors ) if ( a.system.xp !== undefined ) await a.update({ "system.xp": a.system.xp + xp });
-  await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: from }, content: `<p>${esc(E("gave", { xp: number(xp) }))}</p><p>${esc(actors.map(a => a.name).join(", "))}</p>` });
+  await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: from }, content: `<p>${esc(E("gave", { xp: number(xp) }))}</p><p>${esc([...actors, ...actors.flatMap(a => apprenticesOf(a)).filter(a => !a.statuses.has("dead"))].map(a => a.name).join(", "))}</p>` });
 }
 
 /* -------------------------------------------- */
@@ -135,9 +138,10 @@ class EncounterWindow extends foundry.applications.api.ApplicationV2 {
     const craft = st.ships ? [...new Set([...heroes.map(a => aboard(a)?.vehicle).filter(Boolean), ...ships.filter(v => !st.out.includes(v.id))])] : [], crew = new Set(craft.flatMap(heroesIn));
     const mine = st.ships ? craft.map(v => craftOf(v, { hero: true, rested })) : heroes.map(a => personOf(a, { hero: true, rested }));
     const counted = [...foes.filter(f => f.actor).map(f => ({ name: f.name, n: f.n, cl: f.cl + (f.cover ? R().cover.cl : 0) })), ...hazards.filter(h => h.item).map(h => ({ name: h.name, n: 1, thing: true, cl: Math.max(0, h.cl + R().reach[h.reach].cl) }))];
-    const level = heroes.length ? Math.round(heroes.reduce((s, a) => s + (a.system.heroicLevel || a.system.level || 1), 0) / heroes.length) : 1;
+    // (An apprentice fights at its master's side and takes no share.)
+    const takers = heroes.filter(a => !masterOf(a)), level = takers.length ? Math.round(takers.reduce((s, a) => s + (a.system.heroicLevel || a.system.level || 1), 0) / takers.length) : 1;
     const theirs = [...foes.filter(f => f.actor).flatMap(f => { const x = fighterOf(f.actor, { cover: f.cover }); return Array.from({ length: f.n }, () => ({ ...x, id: f.uuid, name: f.name })); }), ...hazards.filter(h => h.item).map(h => hazardOf(h.item, h.reach))];
-    return { st, enc, people, ships, heroes, foes, hazards, craft, crew, mine, theirs, counted, level, book: F.encounterLevel(counted, level, heroes.length || R().heroes), xp: heroes.length ? Math.floor(F.experience(counted, level) / heroes.length) : 0 };
+    return { st, enc, people, ships, heroes, foes, hazards, craft, crew, mine, theirs, counted, level, book: F.encounterLevel(counted, level, takers.length || R().heroes), xp: takers.length ? Math.floor(F.experience(counted, level) / takers.length) : 0 };
   }
 
   #warnings(g) {

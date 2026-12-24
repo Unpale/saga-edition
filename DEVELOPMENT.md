@@ -1782,3 +1782,20 @@ Test: `tools/tests/org.mjs`, which also checks that every criterion, reward, ord
   `checkout` then goes to `onIssue` on the GM's client. `endMission` takes back what is flagged, never more than was issued.
 - The feats that touch it do so by rule flags: `foundsOrganization` and `officerTraining`.
 - `placeArea` listens before the tokens do, so an area can be put down on top of one.
+
+## Padawans and other apprentices
+
+`apprentice.mjs`: the window (Actors tab, right click on a character, "Take on a Padawan"), the master's card on the Followers tab, levels, knighthood. The
+figures are `SAGA.apprentice`; words under `SAGA.Apprentice`. Test: `tools/tests/apr.mjs`.
+
+- An apprentice is an NPC with `system.apprentice { master, title, knighted }` and a level history of the Nonheroic class. Its four starting feats are items: its copy
+  of the class has none of its own to pick. Its sheet is the GM's; the master's players may look at it.
+- `masterOf` / `apprenticesOf` (leading.mjs) answer who trains whom. A knighted one keeps the name of its master for the record, and `masterOf` is null.
+- **The guard**: `guardOf` (near.mjs), the master's heroic level within 12 squares or aboard the same vehicle, added to `defense.all` in `data/actor.mjs`.
+  A token moving works it out again, as for any "near" modifier (`hasNear`).
+- **A killing blow** knocks out (`spared`, damage.mjs) unless it was down already or it is a coup de grace.
+- **The master takes the hit**: `forApprentice` (reactions.mjs) offers it to whoever plays the master, when an attack on an apprentice beside them hits. Their pressing it is
+  the willingness the rule asks for. It then goes the way of any redirected attack (`redirectAttack`).
+- **Experience**: any change of the master's `system.xp` is passed on by a hook, so `giveXp` leaves apprentices out and only names them. They count for no share in the encounter planner.
+- **A level gained** puts the Education destiny's bonus on the master for a day (`learned`, effect flag `taught`), whatever destiny they have.
+- **Level 7**: `experience.waits`; the GM is warned and may go on. `makeKnight` trades the levels for heroic ones, adds one of a prestige class, rolls hit points and keeps the level feats.

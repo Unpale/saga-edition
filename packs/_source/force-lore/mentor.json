@@ -7,7 +7,7 @@
     "cost": "either",
     "power": "",
     "grantsFeats": [],
-    "requirements": "",
+    "requirements": "An apprentice trained to knighthood",
     "repeatable": false,
     "limit": "",
     "maxUses": 1,
@@ -49,7 +49,7 @@
     ],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>When you activate a Force power, spend a Force Point to add one use of that power to the suite of an ally within 12 squares and in line of sight. It cannot be regained once used and is lost if unused by the end of the ally's next turn; you or the ally can spend a Destiny Point to keep it until the end of the encounter. Requires having trained an apprentice to knighthood or an equivalent rank.</p>"
+    "description": "<p>When you activate a Force power, spend a Force Point to add one use of that power to the suite of an ally within 12 squares and in line of sight. It cannot be regained once used and is lost if unused by the end of the ally's next turn; you or the ally can spend a Destiny Point to keep it until the end of the encounter.</p>"
   },
   "effects": [],
   "folder": null,

@@ -1,7 +1,7 @@
 import { thingFigures } from "./things.mjs";
 import { applyTraits } from "../traits.mjs";
 import { sensesOf } from "../senses.mjs";
-import { nearOf, besideWall, wallWatched } from "../near.mjs";
+import { nearOf, besideWall, wallWatched, guardOf } from "../near.mjs";
 import { immunitiesOf } from "../immunity.mjs";
 import { gainedBy } from "../prestige.mjs";
 import { carryLoad, weightOf } from "../carry.mjs";
@@ -21,7 +21,7 @@ import { dailyForcePoints } from "../forcepoints.mjs";
 import { wakeOnHealing } from "../recovery.mjs";
 import { countParts, forcePenalty } from "../implants.mjs";
 import { droidAbilities, droidSpeed } from "../droid.mjs";
-import { leaderOf, levelsOf, followerBab } from "../leading.mjs";
+import { leaderOf, levelsOf, followerBab, masterOf } from "../leading.mjs";
 import { buildProgression, abilityIncreases, historyViolation, xpForLevel, MAX_LEVEL } from "../progression.mjs";
 
 const f = foundry.data.fields;
@@ -76,6 +76,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       droid: new f.SchemaField({ degree: int(1, { min: 1, max: 5 }), runSince: new f.NumberField({ required: true, nullable: true, initial: null }) }),
       // A follower: whom it follows, and the talent of theirs that brought it. Released: it follows nobody any more.
       follower: new f.SchemaField({ leader: new f.StringField({ required: true, blank: true, initial: "" }), talent: new f.StringField({ required: true, blank: true, initial: "" }), released: new f.BooleanField() }),
+      // An apprentice: whom it is trained by, and what it is called. Knighted: its training is over (its master is still on record).
+      apprentice: new f.SchemaField({ master: new f.StringField({ required: true, blank: true, initial: "" }), title: new f.StringField({ required: true, initial: "padawan", choices: ["padawan", "apprentice"] }), knighted: new f.BooleanField() }),
       credits: int(0, { min: 0 }),
       size: new f.StringField({ required: true, initial: "medium", choices: Object.keys(SAGA.sizes) }),
       abilities: new f.SchemaField(Object.fromEntries(
@@ -428,7 +430,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // How many Force techniques and Force secrets the character's classes have given by now.
     this.forceTechniquesAllowed = classes.reduce((sum, c) => sum + gainedBy(c.system.techniqueLevels, c.system.levels), 0);
     this.forceSecretsAllowed = classes.reduce((sum, c) => sum + gainedBy(c.system.secretLevels, c.system.levels), 0);
-    const mods = collectModifiers([...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...(itemTypes.feat ?? []), ...gear,
+    // An apprentice close to its master is guarded by them.
+    const guard = guardOf(this.parent);
+    const mods = collectModifiers([...(guard ? [{ name: guard.name, system: { modifiers: [{ target: "defense.all", value: guard.bonus }] } }] : []), ...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...(itemTypes.feat ?? []), ...gear,
       // What a class's features add as plain numbers.
       ...standing.filter(c => c.system.modifiers?.length),
       ...effectSources(this.parent), ...movedBonuses(itemTypes),
@@ -445,7 +449,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       ...((this.parent.statuses?.has("flatFooted") && !this.rules.has("uncannyDodge")) || this.helpless ? { without: ["dodge", ...(this.parent.effects.some(e => e.active && e.flags?.["saga-edition"]?.fleet?.includes("noMorale")) ? ["morale", "insight"] : [])] } : {}),
       robbed: this.parent.effects.filter(e => e.active).flatMap(e => e.flags?.["saga-edition"]?.losesTypes ?? []) });
     this.modifiers = mods;
-    this.hasNear = wallWatched(this.parent) || [...(this.parent.items ?? [])].some(i => (i.system?.modifiers ?? []).some(m => m.nearSquares > 0)) || this.parent.effects.some(e => (e.flags?.["saga-edition"]?.modifiers ?? []).some(m => m.nearSquares > 0));
+    this.hasNear = !!masterOf(this.parent) || wallWatched(this.parent) || [...(this.parent.items ?? [])].some(i => (i.system?.modifiers ?? []).some(m => m.nearSquares > 0)) || this.parent.effects.some(e => (e.flags?.["saga-edition"]?.modifiers ?? []).some(m => m.nearSquares > 0));
     const bonus = key => mods.totals[key] ?? 0;
     this.dodgeBonus = mods.dodge ?? 0;
     // What each weapon is in these hands.
@@ -705,9 +709,12 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
 
     // Experience: what the next level costs, and whether the character has earned it.
     const nextLevel = this.level + 1;
+    // (An apprentice goes no further before its trials.)
+    const waits = !!masterOf(this.parent) && (this.level >= SAGA.apprentice.knightAt);
     this.experience = {
+      waits,
       next: nextLevel <= MAX_LEVEL ? xpForLevel(nextLevel) : null,
-      ready: (nextLevel <= MAX_LEVEL) && (this.xp >= xpForLevel(nextLevel))
+      ready: !waits && (nextLevel <= MAX_LEVEL) && (this.xp >= xpForLevel(nextLevel))
     };
 
     plainPowers(this.parent);

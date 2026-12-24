@@ -8,6 +8,8 @@
  */
 import { spaceOf, sameFloor, throughRect, wallCoverKind } from "./cover.mjs";
 import { squaresApart } from "./threat.mjs";
+import { masterOf, levelsOf, vehicleOf } from "./leading.mjs";
+import { SAGA } from "./config.mjs";
 
 /**
  * How many of those that stand about count for one modifier.
@@ -48,6 +50,23 @@ export function nearOf(actor) {
     catch ( err ) { console.error(err); return null; }
     finally { busy = false; }
   };
+}
+
+/** What an apprentice's master adds to its defenses while they are close: { name, bonus }. Null: no master near. */
+export function guardOf(actor) {
+  const master = masterOf(actor);
+  if ( !master || master.statuses?.has("dead") ) return null;
+  const guard = { name: master.name, bonus: levelsOf(master).heroic }, craft = vehicleOf(actor);
+  if ( craft && (craft === vehicleOf(master)) ) return guard;
+  return besideMaster(actor, SAGA.apprentice.within) ? guard : null;
+}
+
+/** Whether an apprentice's master stands within so many squares of it. */
+export function besideMaster(actor, squares) {
+  const master = masterOf(actor);
+  if ( !master || !globalThis.canvas?.ready ) return false;
+  const token = actor.token ?? actor.getActiveTokens?.(false, true)[0], scene = token?.parent;
+  return !!scene?.tokens?.some(t => t.actorLink && (t.actorId === master.id) && sameFloor(token, t) && (squaresApart(placeOf(token), placeOf(t), scene.grid.size) <= squares));
 }
 
 /** Whether anything of a creature's asks about a wall beside it. */

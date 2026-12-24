@@ -7,7 +7,7 @@ import { rollModifiers, actionFor } from "./modifiers.mjs";
 import { immuneTo } from "./immunity.mjs";
 import { takeAction } from "./turn.mjs";
 import { SAGA } from "./config.mjs";
-import { leaderOf } from "./leading.mjs";
+import { leaderOf, masterOf } from "./leading.mjs";
 import { angledShield, under } from "./fleet.mjs";
 import { isUnit, wornBy, unitDown } from "./battalion.mjs";
 
@@ -227,6 +227,9 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( (r.outcome === "down") && (actor.type === "vehicle") && under(actor, "destroysAtZero") ) r.outcome = "dead";
   // One that regenerates does not die of damage: it lies inert (see creatures.mjs).
   if ( (r.outcome === "dead") && s.rules?.has?.("regenerates") && !(when ?? []).includes("coupDeGrace") ) r.outcome = "down";
+  // A blow that would kill an apprentice knocks it out. (Down already, it dies like anyone else.)
+  const spared = (r.outcome === "dead") && !!masterOf(actor) && (s.hp.value > 0) && !(when ?? []).includes("coupDeGrace");
+  if ( spared ) r.outcome = "down";
   // Optional rule: an attack meant to maim does not kill. What would have, leaves the target crippled and alive.
   const maimed = maim && (r.outcome === "dead");
   if ( maimed ) r.outcome = "down";
@@ -236,6 +239,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( shielded?.absorbed ) lines.unshift(t("shield", { absorbed: shielded.absorbed, rating: shielded.rating }));
   if ( eased ) lines.push(t("halvedFor", { source: eased.source }));
   if ( again?.why ) lines.push(t("again", { why: again.why }));
+  if ( spared ) lines.push(game.i18n.format("SAGA.Apprentice.spared", { name: actor.name }));
   if ( warded ) lines.push(t((warded === "none") ? "wardedNone" : "wardedHalf", { effect: (wards.find(e => e.flags["saga-edition"].nextDamage === warded) ?? wards[0]).name }));
   if ( ignoreDR && (s.dr > 0) ) lines.push(t("ignoredDR", { dr: s.dr }));
   else if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
