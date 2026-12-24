@@ -31,7 +31,8 @@
         "action": "",
         "immune": [
           "mindAffecting"
-        ]
+        ],
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

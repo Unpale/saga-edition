@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Flat-footed against {source}'s next lightsaber attack this turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

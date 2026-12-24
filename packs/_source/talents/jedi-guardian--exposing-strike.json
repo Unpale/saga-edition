@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Flat-footed against {source} until the end of {source}'s next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

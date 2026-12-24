@@ -56,7 +56,8 @@
         "modifiers": [],
         "action": "",
         "endsOn": "attack",
-        "endsTogether": true
+        "endsTogether": true,
+        "cost": "forcePoint"
       }
     ],
     "maxUses": 1,

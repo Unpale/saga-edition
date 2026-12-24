@@ -35,7 +35,8 @@
         "action": "",
         "onlyFor": [
           "force power"
-        ]
+        ],
+        "costsForce": true
       }
     ],
     "grantedSkills": [],

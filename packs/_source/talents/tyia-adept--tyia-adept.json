@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Damage taken is split in half with {source}, before damage thresholds.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

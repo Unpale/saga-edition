@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Cloak of Shadows: after ending a move 3+ squares from your start, concealment from all targets until your next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

@@ -31,7 +31,8 @@
         "action": "",
         "rules": [
           "lowLightVision"
-        ]
+        ],
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

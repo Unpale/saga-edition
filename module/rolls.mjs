@@ -474,7 +474,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   // A Force Point is spent after seeing the roll: a button on the card, for a character that has Force Points.
   if ( actor.system.forcePoints ) buttons.push(forceButton());
   offers.forEach((offer, i) => buttons.push(`<button type="button" data-saga-offer="${i}">${escape(offer.label)}</button>`));
-  rerolls.forEach((r, i) => buttons.push(`<button type="button" class="saga-reroll" data-saga-reroll="${i}" data-tooltip="${escape(r.label)}"><i class="fa-solid fa-${(r.keep === "add") ? "plus" : "dice-d20"}" inert></i> ${escape((r.keep === "add") ? game.i18n.format("SAGA.Check.addButton", { source: r.source, bonus: r.bonus ?? 0 }) : game.i18n.format("SAGA.Check.rerollButton", { source: r.source, keep: game.i18n.localize(`SAGA.Check.keep.${r.keep}`) }))}${r.action ? ` ${actionIcon(r.action)}` : ""}</button>`));
+  rerolls.forEach((r, i) => buttons.push(`<button type="button" class="saga-reroll" data-saga-reroll="${i}" data-tooltip="${escape(r.label)}"><i class="fa-solid fa-${(r.keep === "add") ? "plus" : "dice-d20"}" inert></i> ${escape((r.keep === "add") ? game.i18n.format("SAGA.Check.addButton", { source: r.source, bonus: r.bonus ?? 0 }) : game.i18n.format("SAGA.Check.rerollButton", { source: r.costsForce ? game.i18n.format("SAGA.Check.forAPoint", { source: r.source }) : r.source, keep: game.i18n.localize(`SAGA.Check.keep.${r.keep}`) }))}${r.action ? ` ${actionIcon(r.action)}` : ""}</button>`));
 
   // What lasts for one attack is used up by this one.
   // What lasts for a whole attack action is used up by its last attack; until then it only lends its damage.
@@ -571,6 +571,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     if ( attack && !use?.free && !(await takeAction(actor, "standard", { what: flavor })) ) return null;
     // A use of a skill takes the action it says, with its usual difficulty.
     if ( use?.action && !(await takeAction(actor, use.action, { times: use.optionOf?.({})?.actionTimes ?? use.actionTimes ?? 1, what: flavor })) ) return null;
+    if ( use?.costsForce && !(await spendForcePoint(actor, { item: use.payer })) ) return null;
     const plainUse = use?.resolve ? use.resolve({}) : null;
     // Rolled at once, with no dialog. A burst or splash weapon is still an area attack; autofire needs the dialog.
     const firing = firingOf(attack?.item);
@@ -1029,7 +1030,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     ]),
     ...options.fixed.map((e, i) => ({ value: `fixed.${i}`, label: String(e.value), off: isSpent(e), icon: "fa-solid fa-user-check", tip: `${e.label}${spentTip(e)}`, more: e.source })),
     ...options.twice.map((e, i) => ({ value: `twice.${i}`, label: game.i18n.format("SAGA.Check.twice", { keep: game.i18n.localize(`SAGA.Check.keep.${e.keep}`) }), off: isSpent(e), icon: "fa-solid fa-dice",
-      tip: [e.label, (e.dropCompetence && competence) ? game.i18n.format("SAGA.Check.competenceDropped", { amount: signed(-competence) }) : "", spentTip(e)].filter(Boolean).join(" "), more: e.label }))
+      tip: [e.label, (e.dropCompetence && competence) ? game.i18n.format("SAGA.Check.competenceDropped", { amount: signed(-competence) }) : "", spentTip(e)].filter(Boolean).join(" "), more: e.costsForce ? game.i18n.format("SAGA.Check.forAPoint", { source: e.source }) : e.label }))
   ];
   const picked = await foundry.applications.api.DialogV2.wait({
     window: { title: flavor, icon: "fa-solid fa-dice-d20" },
@@ -1098,6 +1099,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   // A use of a skill takes the action it says.
   const useAction = use?.actionOf ? use.actionOf(picked) : use?.action, otherway = use?.optionOf?.(picked) ?? null;
   if ( useAction && !(await takeAction(actor, useAction, { times: otherway ? (otherway.actionTimes ?? 1) : (use?.actionTimes ?? 1), what: flavor })) ) return null;
+  if ( use?.costsForce && !(await spendForcePoint(actor, { item: use.payer })) ) return null;
   if ( otherway?.per ) await markUsed(actor, [otherway]);
   await use?.remember?.(picked);
   const usePicked = use?.resolve ? use.resolve(picked) : null;

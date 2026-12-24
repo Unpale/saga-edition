@@ -1947,7 +1947,8 @@
       },
       "alreadyUsed": "{source} was already {when}.",
       "notForUse": "Not allowed for this use.",
-      "addButton": "Add: {source} (+{bonus})"
+      "addButton": "Add: {source} (+{bonus})",
+      "forAPoint": "{source} (a Force Point)"
     },
     "SkillNotClass": "Not a class skill for this character, so it cannot be trained",
     "Edit": {
@@ -6108,6 +6109,7 @@
       "allowAgain": "{name} has had {use} today. Use a {item} to allow it once more? (It moves them -1 persistent step on the condition track.)",
       "onlyWithRule": "Only with the optional rule (its setting)",
       "price": "Credits it costs (@cost: the droid's cost)",
+      "costsForce": "Takes a Force Point",
       "lockOnTie": "An exact tie with the attack locks blades (saber lock)",
       "bringsQuirk": "Brings a quirk waiting on the droid",
       "wipesQuirks": "Takes away the droid's software quirks",

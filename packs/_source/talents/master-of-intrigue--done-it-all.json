@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "You have the benefits of one of your two chosen Done It All talents until the end of your next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

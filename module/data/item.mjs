@@ -1493,6 +1493,8 @@ export class SkillUseData extends BaseItemData {
       // A quirk waiting on the droid comes with it (a repair); the droid's software quirks go with it (a memory wipe).
       onlyWithRule: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.onlyWithRule" }),
       price: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.price" }),
+      // The check itself takes a Force Point, whatever it comes to.
+      costsForce: new f.BooleanField({ label: "SAGA.SkillUse.costsForce" }),
       lockOnTie: new f.BooleanField({ label: "SAGA.SkillUse.lockOnTie" }),
       bringsQuirk: new f.BooleanField({ label: "SAGA.SkillUse.bringsQuirk" }),
       wipesQuirks: new f.BooleanField({ label: "SAGA.SkillUse.wipesQuirks" }),

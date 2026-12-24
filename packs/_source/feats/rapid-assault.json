@@ -36,7 +36,8 @@
           "fullAttack"
         ],
         "action": "standard",
-        "confirm": true
+        "confirm": true,
+        "costsForce": true
       }
     ],
     "effects": [],

@@ -36,7 +36,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

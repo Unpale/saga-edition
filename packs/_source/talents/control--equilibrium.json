@@ -31,7 +31,8 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "maxUses": 1,

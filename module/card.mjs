@@ -121,7 +121,7 @@ export function drawCard(message, html) {
         <button type="button" class="sc-key" data-saga-apply-damage="half" data-who="${who}">${C("half")}</button></div>`;
 
   // Ways to change the roll, for whoever made it.
-  const rerolls = (mine && !c.damageOnly) ? (r.check?.rerolls ?? []).map((o, i) => `<button type="button" class="sc-minor" data-saga-reroll="${i}" data-tooltip="${esc(o.label)}">${esc((o.keep === "add") ? game.i18n.format("SAGA.Check.addButton", { source: o.source, bonus: o.bonus ?? 0 }) : C("reroll", { source: o.source }))}</button>`) : [];
+  const rerolls = (mine && !c.damageOnly) ? (r.check?.rerolls ?? []).map((o, i) => `<button type="button" class="sc-minor" data-saga-reroll="${i}" data-tooltip="${esc(o.label)}">${esc((o.keep === "add") ? game.i18n.format("SAGA.Check.addButton", { source: o.source, bonus: o.bonus ?? 0 }) : C("reroll", { source: o.costsForce ? game.i18n.format("SAGA.Check.forAPoint", { source: o.source }) : o.source }))}</button>`) : [];
   const force = (mine && !c.damageOnly && actor?.system?.forcePoints) ? [`<button type="button" class="sc-minor" data-saga-force="1">${C("forcePoint")}</button>`] : [];
   const offers = mine ? (r.offers ?? []).map((o, i) => `<button type="button" class="sc-key" data-saga-offer="${i}">${esc(o.label)}</button>`) : [];
   // Lightsaber attacks a power grants, while any are left.

@@ -90,6 +90,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "costsForce": true
   }
 }

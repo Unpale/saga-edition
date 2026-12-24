@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Once today, may negate an attack against you or your vehicle unless it is a natural 20.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

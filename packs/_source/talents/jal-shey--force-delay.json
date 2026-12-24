@@ -65,7 +65,8 @@
         "text": "Loses its standard action on its next turn.",
         "modifiers": [],
         "action": "standard",
-        "losesAction": "standard"
+        "losesAction": "standard",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

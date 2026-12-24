@@ -346,6 +346,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
     const n = use.actionTimes ?? 1, step = (use.action === "swift") ? ((n > 1) ? { action: "swift", actionTimes: n - 1 } : null) : { fullRound: { action: "standard" }, standard: { action: "move" }, move: { action: "swift" } }[use.action] ?? null;
     if ( step ) others.push({ ...r, actionTimes: 1, ...step }); else if ( !use.action && use.time ) others.push({ ...r, action: "", hurried: r.value || -10 });
   }
+  if ( use?.costsForce ) facts.push(U("costsForce"));
   const tagOf = r => `${r.source}|${r.action}`;
   const last = use ? actor.getFlag(ID, `useActions.${use.key}`) : null;
   const usual = Math.max(-1, others.findIndex(r => tagOf(r) === last));
@@ -363,6 +364,8 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   </fieldset>`;
   return {
     when: [...(use ? [`use:${use.key}`] : []), ...about], action: actionOf(null), actionOf, actionTimes: use?.actionTimes ?? 1,
+    // Paid as the check is made, by whatever gives the use (a dark side site may pay for a dark side talent).
+    costsForce: !!use?.costsForce, payer: use?.costsForce ? (actor.items.find(i => i.system.grantsUses?.has?.(use.key) ?? [...(i.system.grantsUses ?? [])].includes(use.key)) ?? null) : null,
     optionOf: picked => others[(picked?.["use.action"] === undefined) ? usual : Number(picked["use.action"])] ?? null,
     // What modifiers may ask for by name: the use, and any tags it has.
     tags: use ? [use.name, use.key, ...(use.tags ?? [])] : [],

@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Ignores all concealment.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

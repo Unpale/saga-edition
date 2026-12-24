@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Squares within 2 squares of you are difficult terrain for enemies. Mind-affecting.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

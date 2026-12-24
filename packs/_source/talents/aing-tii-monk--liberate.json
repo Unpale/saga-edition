@@ -40,7 +40,8 @@
         "grantTo": "other",
         "grants": "move",
         "grantSquares": "floor(@speed / 2)",
-        "grantSafe": true
+        "grantSafe": true,
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

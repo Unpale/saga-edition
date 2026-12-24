@@ -551,8 +551,8 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
       case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: (r.keep === "add") ? (r.value ?? 0) : r.rerollBonus, costsForce: !!r.costsForce, needsForce: waitsForce }); break;
       // One die of a damage roll rolled again.
       case "rerollDie": case "rerollLowest": out.dieRerolls.push({ ...use, kind: r.kind }); break;
-      // (Tied to this very roll by a tag: it is not a choice, it is how the roll is made.)
-      case "rollTwice": out.twice.push({ ...use, keep: r.keep === "second" ? "better" : r.keep, dropCompetence: r.dropCompetence, tied: !!r.onlyFor?.length, count: Math.max(2, r.dice || 2) }); break;
+      // (Tied to this very roll by a tag: it is not a choice, it is how the roll is made. Unless it takes a Force Point.)
+      case "rollTwice": out.twice.push({ ...use, keep: r.keep === "second" ? "better" : r.keep, dropCompetence: r.dropCompetence, tied: !!r.onlyFor?.length && !r.costsForce, count: Math.max(2, r.dice || 2) }); break;
       // More dice when a Force Point is spent on the roll, the best one kept.
       case "forceDie": out.forceDice.push({ ...use, dice: Math.max(1, r.value || 1), darkSide: r.darkSide ?? 0 }); break;
       // What they do to a Force Point's dice is asked for when one is spent.

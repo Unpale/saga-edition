@@ -37,7 +37,8 @@
         "action": "",
         "confirm": true,
         "state": [],
-        "dice": 0
+        "dice": 0,
+        "costsForce": true
       }
     ],
     "effects": [],

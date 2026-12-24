@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Has the talent shared by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

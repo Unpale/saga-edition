@@ -63,7 +63,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "maxUses": 1,

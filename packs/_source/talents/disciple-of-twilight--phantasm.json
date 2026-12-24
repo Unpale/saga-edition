@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Phantoms: {source} and allies you can see have concealment from you.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

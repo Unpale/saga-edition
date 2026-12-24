@@ -51,7 +51,8 @@
         "text": "",
         "modifiers": [],
         "action": "free",
-        "flatFooted": true
+        "flatFooted": true,
+        "cost": "forcePoint"
       }
     ],
     "bonusTrainedSkills": 0,

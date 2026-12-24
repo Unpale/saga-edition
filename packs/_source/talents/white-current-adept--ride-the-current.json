@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Total concealment from all targets.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

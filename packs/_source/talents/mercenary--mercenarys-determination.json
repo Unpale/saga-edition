@@ -30,7 +30,8 @@
         "addTo": "",
         "text": "Speed doubled (Mercenary's Determination).",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

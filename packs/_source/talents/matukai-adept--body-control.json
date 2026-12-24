@@ -54,7 +54,8 @@
           "poison",
           "radiation",
           "disease"
-        ]
+        ],
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

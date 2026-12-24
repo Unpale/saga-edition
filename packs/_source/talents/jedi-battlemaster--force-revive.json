@@ -31,7 +31,8 @@
         "addTo": "",
         "text": "May catch its second wind at once as a reaction, though it still falls unconscious first.",
         "modifiers": [],
-        "action": "reaction"
+        "action": "reaction",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

@@ -58,7 +58,8 @@
             "type": "insight"
           }
         ],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],

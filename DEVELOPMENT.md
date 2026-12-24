@@ -1847,3 +1847,5 @@ The figures are `SAGA.darkSites`; words under `SAGA.DarkSite`. Test: `tools/test
   away without their being spent passes `sagaTempted`.
 - **Dark side talents** are those of the trees in `SAGA.darkSideTrees`. `spendForcePoint` is told which talent it is for (`item`) and asks who pays; `canPayForce` is the
   test for whether it can be used at all. A talent only takes a point where its effect has `cost: "forcePoint"` (or its modifier `costsForce`).
+  Where the check itself takes the point, whatever it comes to, the skill use has `costsForce`, and the talent's own effect has no cost.
+  `tools/tests/fpcost.mjs` finds any talent or feat that asks for a point and takes none, and lists those settled in code or with nothing to press.

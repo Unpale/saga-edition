@@ -37,7 +37,8 @@
             "type": "circumstance"
           }
         ],
-        "action": ""
+        "action": "",
+        "cost": "forcePoint"
       }
     ],
     "grantedSkills": [],
