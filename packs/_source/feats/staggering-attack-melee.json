@@ -15,100 +15,52 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.melee",
-        "value": -2,
-        "condition": "if it deals damage the target takes -2 on skill checks",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "confirm": true
-      },
-      {
-        "target": "attack.melee",
-        "value": -5,
-        "condition": "if it deals damage the target takes -5 on skill checks",
-        "confirm": true
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
-        "label": "if you took -2 on this attack",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Staggered by {source}: -2 on skill checks.",
+        "label": "",
+        "applies": "self",
+        "duration": "round",
+        "amountMax": "5",
+        "amountSteps": "2, 5",
+        "endsOn": "attack",
         "modifiers": [
           {
-            "target": "skill.all",
-            "value": -2,
+            "value": 0,
             "condition": "",
-            "group": "",
-            "useSkill": ""
+            "target": "attack.melee",
+            "formula": "0 - @amount"
           }
-        ],
-        "action": "",
-        "trigger": "damage",
-        "triggerWhen": [
-          "melee"
-        ],
-        "asks": true,
-        "triggerTags": [
-          "Staggering Attack (Melee)"
         ]
       },
       {
-        "label": "if you took -5 on this attack",
+        "label": "Staggered",
         "applies": "target",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Staggered by {source}: -5 on skill checks.",
-        "modifiers": [
-          {
-            "target": "skill.all",
-            "value": -5,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": "",
         "trigger": "damage",
         "triggerWhen": [
           "melee"
         ],
-        "asks": true,
+        "triggerUnless": [
+          "notProficient"
+        ],
         "triggerTags": [
           "Staggering Attack (Melee)"
+        ],
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "skill.all",
+            "formula": "0 - @paid"
+          }
         ]
       }
     ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With a proficient melee weapon, take -2 on the attack: if it deals damage the target takes -2 on skill checks until the end of your next turn. Or take -5 for a -5 skill penalty instead.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>With a proficient melee weapon, take -2 on the attack: if it deals damage the target takes -2 on skill checks until the end of your next turn. Or take -5 for a -5 skill penalty instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

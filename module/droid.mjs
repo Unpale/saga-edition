@@ -116,6 +116,13 @@ const say = (actor, text) => foundry.documents.ChatMessage.implementation.create
 
 export const isDroid = actor => !!(actor?.system?.hasDroidSystems);
 
+/** The parts a species that is no droid may have built in (a Shard in its shell). */
+export const partsOf = actor => new Set((actor?.itemTypes?.species ?? []).flatMap(s => [...(s.system.takesParts ?? [])]));
+/** Whether a droid system is one of those parts. */
+export const isPartOf = (system, parts) => parts.has((system?.category === "appendage") ? "appendage" : (system?.part || "none"));
+/** The kinds of system there is room for on such a creature's sheet. */
+export const partCategories = parts => ["appendage", "accessory"].filter(c => (c === "appendage") ? parts.has("appendage") : [...parts].some(p => p !== "appendage"));
+
 /** Repair a droid: someone trained in Mechanics works on it for an hour. The droid itself takes -5. */
 /**
  * Optional rule, droid quirks. A repair of a droid that has a quirk waiting gives it one: the GM rolls on the quirk table or
@@ -210,7 +217,7 @@ export async function toggleShutDown(actor) {
  * with the damage for its size. They follow the appendages: added, changed or removed with them.
  */
 export async function syncAppendages(actor) {
-  if ( !actor?.isOwner || !isDroid(actor) ) return;
+  if ( !actor?.isOwner || (!isDroid(actor) && !partsOf(actor).size) ) return;
   const size = actor.system.size;
   const kinds = new Set((actor.itemTypes.droidSystem ?? []).map(item => item.system.appendage).filter(kind => kind && appendageDamage(kind, size)));
   const have = (actor.itemTypes.weapon ?? []).filter(w => w.getFlag(ID, "appendage"));
@@ -320,6 +327,11 @@ export async function rechargeDroid(actor) {
 /** What the droid tab shows beside the lists of systems. */
 export function droidContext(actor) {
   const s = actor.system;
+  // In a shell, not a droid: what is built in costs the same whatever the size, and that is all there is to show.
+  if ( !isDroid(actor) && partsOf(actor).size ) {
+    const c = droidCost((actor.itemTypes.droidSystem ?? []).map(item => ({ name: item.name, ...item.system, costFactor: false })), s.size);
+    return { shell: true, cost: { total: c.total.toLocaleString(), uncounted: c.uncounted.join(", ") } };
+  }
   if ( !isDroid(actor) ) return null;
   const size = SAGA.droidSizes[s.size] ?? {};
   return {
@@ -378,6 +390,14 @@ export function registerDroid() {
       if ( !game.user.isGM || message.flags[ID].quirkDone ) { b.disabled = true; continue; }
       b.addEventListener("click", () => { for ( const x of html.querySelectorAll("[data-saga-quirk]") ) x.disabled = true; return giveQuirk(message, b.dataset.sagaQuirk); });
     }
+  });
+  // A creature that may have only some parts built in: a player is refused any other, the GM is told.
+  Hooks.on("preCreateItem", item => {
+    if ( (item.type !== "droidSystem") || (item.system.category === "quirk") || !(item.parent instanceof foundry.documents.Actor) || isDroid(item.parent) ) return;
+    const parts = partsOf(item.parent);
+    if ( !parts.size || isPartOf(item.system, parts) ) return;
+    ui.notifications.warn(D("partNotFor", { name: item.parent.name, item: item.name }));
+    if ( !game.user.isGM ) return false;
   });
   const mine = userId => userId === game.user.id;
   const about = item => (item.type === "droidSystem") && (item.parent instanceof foundry.documents.Actor);

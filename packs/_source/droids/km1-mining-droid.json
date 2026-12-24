@@ -726,7 +726,8 @@
         ],
         "description": "<p>The droid ignores concealment from darkness, total concealment included.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -784,7 +785,8 @@
         "rules": [],
         "description": "<p>Built-in medium droid armor. It does not reduce speed and does not stack with the armor bonus of worn armor.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "armor"
       },
       "effects": [],
       "folder": null,

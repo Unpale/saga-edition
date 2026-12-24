@@ -533,7 +533,11 @@ async function needOf(p, step, item) {
   if ( YARD.has(step.kind) ) return yardNeed(p, step, actorOf(p), crafterOf(p));
   if ( ["buy", "enlarge"].includes(step.kind) ) return null;
   if ( step.kind === "build" ) return { dc: step.dc, hours: 1, take10: true, shared: false };
-  return stepNeed(step, quickOn(item, crafterOf(p)));
+  const need = await stepNeed(step, quickOn(item, crafterOf(p)));
+  if ( ((step.kind ?? "fit") !== "fit") || !item?.system.signature ) return need;
+  // On a signature device: taken at 10 if wished, and harder when it is the second.
+  const { signatureNeed } = await import("./techtraits.mjs"), sig = signatureNeed((await fromUuid(step.uuid))?.system ?? {}, need.dc, { signature: true, others: station().items.filter(i => (i.type === "upgrade") && (i.system.fittedTo === item.id)).map(i => i.system) });
+  return { ...need, dc: sig.dc, take10: need.take10 || sig.take10 };
 }
 
 /** An assistant's check for the step in hand. */

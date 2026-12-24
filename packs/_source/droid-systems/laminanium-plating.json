@@ -55,7 +55,8 @@
     "rules": [],
     "description": "<p>Built-in light droid armor that also gives a +2 equipment bonus to Fortitude Defense.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "armor"
   },
   "effects": [],
   "folder": null,

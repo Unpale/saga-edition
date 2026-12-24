@@ -28,7 +28,8 @@
         "triggerOtherHas": "Crushed by",
         "sizeUpTo": "large",
         "noEscape": true,
-        "whileHeld": true
+        "whileHeld": true,
+        "holdsUpTo": 4
       }
     ]
   },

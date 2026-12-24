@@ -16,38 +16,19 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "enemies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "While within 6 squares of {source} and no higher in level than {source}'s heroic level.",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -1,
-            "condition": "against {source}",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
-          }
-        ],
-        "action": "",
-        "within": 6
+        "target": "foe.attack",
+        "value": -1,
+        "within": 6,
+        "foeLower": true
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Opponents within 6 squares whose level is no higher than your heroic level take -1 on attack rolls against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Opponents within 6 squares whose level is no higher than your heroic level take -1 on attack rolls against you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

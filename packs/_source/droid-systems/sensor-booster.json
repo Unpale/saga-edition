@@ -44,7 +44,8 @@
     "rules": [],
     "description": "<p>Extends the range of the droid's sensors to a maximum of 2 kilometers. Works only if the droid has a Sensor Pack installed.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

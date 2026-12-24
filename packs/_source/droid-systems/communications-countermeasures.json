@@ -55,7 +55,8 @@
     "rules": [],
     "description": "<p>Multi-frequency broadcasting that resists jamming. The droid gains a +5 equipment bonus on Use Computer checks to overcome communications jamming.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "communications"
   },
   "effects": [],
   "folder": null,

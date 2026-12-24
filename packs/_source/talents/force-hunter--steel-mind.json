@@ -26,19 +26,20 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Cannot use the resisted Force power on {source} again this encounter.",
+        "text": "May not use this Force power on {source} again this encounter.",
         "modifiers": [],
         "action": "",
         "trigger": "resisted",
         "triggerTags": [
           "mindAffecting"
-        ]
+        ],
+        "barsPower": true
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>If you resist a mind-affecting Force power, its user cannot use that power on you again for the rest of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>If you resist a mind-affecting Force power, its user cannot use that power on you again for the rest of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

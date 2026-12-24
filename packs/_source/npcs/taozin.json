@@ -567,7 +567,8 @@
             "text": "Tears free of the web.",
             "ends": true
           }
-        ]
+        ],
+        "burnsAway": "1d6"
       },
       "folder": null,
       "sort": 12000

@@ -54,7 +54,8 @@
     "rules": [],
     "description": "<p>Sensors tuned to Yuuzhan Vong, even disguised ones: +10 on Perception checks to detect Yuuzhan Vong within 12 squares and in line of sight of the droid.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

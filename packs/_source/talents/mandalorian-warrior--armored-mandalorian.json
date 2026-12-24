@@ -27,7 +27,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "reductionLikeArmor"
+    ],
     "description": "<p>Add your armor's Fortitude bonus as an equipment bonus to your Elite Trooper damage reduction, up to your base Elite Trooper DR. Lightsabers that do not ignore your armor's DR do not ignore that DR either.</p>",
     "maxUses": 1,
     "usedCount": 0,

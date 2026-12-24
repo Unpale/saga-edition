@@ -46,7 +46,8 @@
     ],
     "description": "<p>The droid ignores concealment from darkness, total concealment included.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

@@ -19,18 +19,13 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May make an attack of opportunity against a target entering {source}'s marked 3x3 area; counts toward your limit.",
-        "modifiers": [],
-        "action": ""
+        "applies": "self",
+        "duration": "manual",
+        "label": "Have a place watched",
+        "placesZone": 3,
+        "inZone": "watched",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

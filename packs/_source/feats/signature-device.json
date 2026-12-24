@@ -39,14 +39,19 @@
         "skillUse": "mechanics-signature-device"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Name signature device",
+        "designates": true
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Designate one item as your Signature Item: you can take 10 on Mechanics checks to modify it, and with a DC 30 Mechanics check it can hold two Tech Specialist traits, using one at a time and switching as a swift action. Only one at a time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Name one item as your signature device: you can take 10 on Mechanics checks to modify it, and with a DC 30 Mechanics check it can hold two Tech Specialist traits, using one at a time and switching as a swift action. You have only one at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
-    "action": "swift",
+    "action": "",
     "actionTimes": 1,
     "grantsUses": [
       "mechanics-signature-device"

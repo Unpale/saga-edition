@@ -184,6 +184,24 @@
         "atResult": 0,
         "endsOn": "attack",
         "cost": "forcePoint"
+      },
+      {
+        "label": "Trakata talent: Lightsaber Defense does not count",
+        "applies": "self",
+        "duration": "round",
+        "needsItem": "Trakata",
+        "atResult": 1,
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "target": "ignore.deflection",
+            "value": 1,
+            "forItem": "Lightsaber Defense",
+            "onlyFor": [
+              "Pass the Blade"
+            ]
+          }
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack that is hard to parry: the target takes a penalty, set by the check, on Use the Force checks to Block it. The same applies to the Primitive Block talent.</p>",

@@ -82,6 +82,7 @@ async function givePower(actor, item, def, other) {
     const { nearTo } = await import("./triggers.mjs");
     if ( !nearTo(actor, def.within, "allies").some(t => t.actor === other) ) { ui.notifications.warn(D("tooFar", { name: other.name, n: def.within })); if ( !game.user.isGM ) return; }
   }
+  if ( !linked && def.inSight && !(await import("./minddeeds.mjs")).mayReach(actor, item, { inSight: true }, [{ actor: other, document: tokenOf(other), name: other.name }]) ) return;
   if ( !other.system.skills?.useTheForce?.trained && (def.givesPower === "ally") && !linked ) return ui.notifications.warn(D("notTrainedForce", { name: other.name }));
   const from = (def.givesPower === "ally") ? actor : other, to = (from === actor) ? other : actor;
   const powers = (from.itemTypes.forcePower ?? []).filter(p => !p.system.spent && !p.flags?.[ID]?.lent);
@@ -124,6 +125,19 @@ export function scanLines(actor, system) {
   }
   const living = them.filter(t => !t.actor.system.hasDroidSystems && !t.actor.system.noConstitution);
   return living.length ? living.map(t => S(woundsOf(t.actor.system.hp) === "below" ? "below" : "above", { name: t.name, step: game.i18n.localize(SAGA.conditionTrack[t.actor.system.condition ?? 0]?.label ?? "") })) : [S("nobodyLiving", {})];
+}
+
+/** The same of vehicles in sight, where there are any: a second check, of the skill the use names. */
+export async function scanVehicles(actor, item) {
+  const s = item.system, key = s.scanVehiclesSkill, skill = actor.system.skills?.[key], me = tokenOf(actor), S = (k, data) => game.i18n.format(`SAGA.Scan.${k}`, data);
+  if ( !skill || !me?.object ) return [];
+  const { clearBetween } = await import("./minddeeds.mjs"), craft = me.parent.tokens.filter(t => (t !== me) && t.object && !t.hidden && (t.actor?.type === "vehicle") && (t.actor.system.hp?.max > 0) && clearBetween(me, t));
+  if ( !craft.length ) return [];
+  const { promptCheck } = await import("./rolls.mjs"), rolled = await promptCheck(actor, { mod: skill.total, flavor: `${item.name}: ${game.i18n.localize(`SAGA.Skill.${key}`)}`, targets: [`skill.${key}`, "skill.all"], untrained: !skill.trained,
+    use: { tags: [item.name], when: [], resolve: () => ({ fixed: [], notes: [], dc: { value: s.scanVehiclesDc, label: "" }, outcome: null, gains: null }) } });
+  if ( !((rolled?.flags?.[ID]?.roll?.total ?? -Infinity) >= s.scanVehiclesDc) ) return [];
+  const hurt = craft.filter(t => ["below", "half"].includes(woundsOf(t.actor.system.hp)));
+  return [hurt.length ? S("craftAtHalf", { names: hurt.map(t => t.name).join(", ") }) : S("noCraft", {})];
 }
 
 /** Called once, at init. */

@@ -549,7 +549,12 @@
             "applies": "self",
             "duration": "manual",
             "label": "Attack after the jump",
-            "grants": "meleeAttack"
+            "grants": "meleeAttack",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "jump-long-jump"
+            ],
+            "asks": true
           },
           {
             "applies": "target",

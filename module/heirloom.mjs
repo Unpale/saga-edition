@@ -22,8 +22,8 @@ export function heirloomLines({ modifiers = [], effects = [] }, kind, words = ke
   return { modifiers: [...own(modifiers), ...(has.modifiers ?? []).map(said)], effects: [...own(effects), ...(has.effects ?? []).map(said)] };
 }
 
-/** An heirloom leaves room for one more modification than the rules allow. In the shape of something fitted to it. */
-export const roomFor = item => (item?.system?.heirloom && SAGA.heirlooms[item.system.heirloom]?.oneMoreOf) ? [{ name: "", alone: "", oneMoreOf: SAGA.heirlooms[item.system.heirloom].oneMoreOf }] : [];
+/** An heirloom, and its owner's signature device, leave room for one more modification than the rules allow. In the shape of something fitted to it. */
+export const roomFor = item => [(item?.system?.heirloom && SAGA.heirlooms[item.system.heirloom]?.oneMoreOf) || "", item?.system?.signature ? "modification" : ""].filter(Boolean).map(oneMoreOf => ({ name: "", alone: "", oneMoreOf }));
 
 /** What of a character's could become one: gear of their own that is there, one of a kind. */
 export const mayBecome = actor => HEIRLOOM_TYPES.flatMap(type => actor.itemTypes?.[type] ?? []).filter(i => !i.system.heirloom && !i.system.natural && !i.system.useOnly && (i.system.carry !== "dropped") && !((i.system.quantity ?? 1) > 1));

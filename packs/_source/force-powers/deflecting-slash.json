@@ -171,6 +171,16 @@
         "endsOn": "",
         "cost": "forcePoint",
         "nextDamage": "none"
+      },
+      {
+        "label": "Soresu talent: send the attack on",
+        "applies": "self",
+        "duration": "round",
+        "cost": "forcePoint",
+        "needsItem": "Soresu",
+        "nextDamage": "none",
+        "grants": "theirAttack",
+        "strikeWithin": 6
       }
     ],
     "description": "<p>Lightsaber form power. Used as a reaction when a ranged attack that is not an area attack targets you: you may halve the damage of that attack and then strike an enemy in reach with a lightsaber.</p>",

@@ -52,7 +52,8 @@
     "rules": [],
     "description": "<p>Jams incoming sensor signals. The droid may make a Use Computer check to avoid detection: if the result equals or beats a Perception check made to detect it through non-visual sensor equipment, it stays undetected.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

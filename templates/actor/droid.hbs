@@ -1,5 +1,12 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="droid">
-  {{#if system.hasDroidSystems}}
+  {{#if droid}}
+  {{#if droid.shell}}
+  <div class="suite-bar">
+    <h3>{{localize "SAGA.Droid.shellTitle"}}</h3>
+    <span class="hint" {{#if droid.cost.uncounted}}data-tooltip="{{localize 'SAGA.Droid.costUncounted'}}: {{droid.cost.uncounted}}"{{/if}}>{{localize "SAGA.Droid.systemsCost"}}: {{droid.cost.total}}{{#if droid.cost.uncounted}} +{{/if}}</span>
+    <span class="head-actions"><button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button></span>
+  </div>
+  {{else}}
   <div class="suite-bar">
     <label class="inline">{{localize "SAGA.Droid.degree"}}
       <select name="system.droid.degree">{{selectOptions degrees selected=system.droid.degree localize=true}}</select></label>
@@ -15,6 +22,7 @@
   </div>
   <p class="hint droid-traits">{{droid.running.text}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button></p>
   <p class="hint droid-traits">{{localize (ifThen droid.heuristic "SAGA.Droid.heuristic" "SAGA.Droid.notHeuristic")}} {{localize (ifThen droid.inhibited "SAGA.Droid.inhibited" "SAGA.Droid.notInhibited")}} {{localize "SAGA.Droid.nonliving"}}</p>
+  {{/if}}
   {{#each droidSystems}}
   <div class="block-head">
     <h3>{{localize label}}</h3>

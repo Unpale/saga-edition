@@ -22,14 +22,15 @@
         "max": 1,
         "confirm": true,
         "costsForce": true,
-        "condition": "for a Force Point"
+        "condition": "for a Force Point",
+        "onePoint": true
       }
     ],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point to add your Charisma bonus to a Perception check. Can be taken more than once; add the bonus once more each time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend a Force Point to add your Charisma bonus to a Perception check. Can be taken more than once; add the bonus once more each time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

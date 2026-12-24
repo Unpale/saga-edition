@@ -196,8 +196,10 @@ export async function shareTalent(actor, item, def) {
   const near = nearTo(actor, 10, "allies").filter(t => ["character", "npc"].includes(t.actor?.type)), who = await chooseSome(near, Math.max(1, evalFormula(def.sharesTalent, n)), talent.name);
   if ( !who.length ) return warn("nobody", { name: actor.name });
   await item.setFlag(ID, `uses.share-${talent.id}`, { n: 1, per: "day" });
-  await relay("lendItem", { from: talent.uuid, to: who.map(t => t.actor.uuid) });
-  return post(actor, C("shares", { name: actor.name, what: talent.name, who: who.map(t => t.name).join(", ") }));
+  // (Used by its owner first, it is worth more to them.)
+  const { wasUsed, exampleChoices } = await import("./example.mjs"), led = (await wasUsed(actor, talent)) && exampleChoices(talent.system.toObject()).length > 0;
+  await relay("lendItem", { from: talent.uuid, to: who.map(t => t.actor.uuid), led });
+  return post(actor, C(led ? "example.shares" : "shares", { name: actor.name, what: talent.name, who: who.map(t => t.name).join(", ") }));
 }
 
 /** Squares filled with low objects: so many an encounter, within 6 squares, one of them beside their maker. */
@@ -239,14 +241,14 @@ export async function clearLent(actor) {
 
 export function registerFeatures() {
   onRelay("breakItem", async ({ item }) => (await fromUuid(item))?.update({ "system.broken": true }));
-  onRelay("lendItem", async ({ from, to }) => {
-    const item = await fromUuid(from);
+  onRelay("lendItem", async ({ from, to, led = false }) => {
+    const item = await fromUuid(from), { ledData } = await import("./example.mjs");
     for ( const uuid of to ) {
       const actor = await fromUuid(uuid);
       if ( !item || !actor || actor.items.some(i => (i.type === item.type) && (i.name === item.name)) ) continue;
       const data = item.toObject(); delete data._id;
       data.flags = { [ID]: { lasts: "encounter" } };
-      await actor.createEmbeddedDocuments("Item", [data]);
+      await actor.createEmbeddedDocuments("Item", [led ? ledData(data) : data]);
     }
   });
   onRelay("lowCover", async ({ scene, name, squares }) => game.scenes.get(scene)?.createEmbeddedDocuments("Region", [{ name, color: "#b9925a", visibility: CONST.REGION_VISIBILITY.ALWAYS,

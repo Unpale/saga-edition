@@ -27,6 +27,17 @@
         ],
         "hurtsNear": "1d(@die)",
         "hurtsWithin": 1
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Everyone beside it is hurt",
+        "trigger": "destroyed",
+        "triggerWhen": [
+          "targetObject"
+        ],
+        "hurtsNear": "1d(@die)",
+        "hurtsWithin": 1
       }
     ],
     "bonusTrainedSkills": 0,

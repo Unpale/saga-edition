@@ -99,6 +99,7 @@
       "mindAffecting"
     ],
     "reach": 6,
-    "everyEnemy": true
+    "everyEnemy": true,
+    "perceivesUser": true
   }
 }

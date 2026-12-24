@@ -46,13 +46,17 @@
           "Negate Energy"
         ],
         "grants": "use",
-        "grantUse": "use-the-force-negate-and-redirect"
+        "grantUse": "use-the-force-negate-and-redirect",
+        "triggerWhen": [
+          "ranged",
+          "energy"
+        ]
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a successful Negate Energy against a ranged energy weapon, as a free action make a Use the Force check against the Fortitude Defense of an enemy within 6 squares in sight; on success it takes energy damage equal to half the damage negated.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a successful Negate Energy against a ranged energy weapon, as a free action make a Use the Force check against the Fortitude Defense of an enemy within 6 squares in sight; on success it takes energy damage equal to half the damage negated.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

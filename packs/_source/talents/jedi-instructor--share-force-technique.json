@@ -32,13 +32,17 @@
         "uses": "1",
         "usesPer": "turn",
         "within": 12,
-        "lendsLore": "forceTechnique"
+        "lendsLore": "forceTechnique",
+        "lendsNot": [
+          "Force Point Recovery"
+        ],
+        "onlyTrained": "useTheForce"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a Force Technique you know, other than Force Point Recovery. Once per turn as a swift action, grant its use to an ally within 12 squares trained in Use the Force until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Choose a Force Technique you know, other than Force Point Recovery. Once per turn as a swift action, grant its use to an ally within 12 squares trained in Use the Force until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

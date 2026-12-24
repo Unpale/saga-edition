@@ -1,0 +1,22 @@
+// Turrets, watched places and the rest on the map: the pure parts.   node tools/tests/mapdeeds.mjs <system folder>
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+const root = process.argv[2] ?? process.cwd(), load = f => import(pathToFileURL(path.join(root, "module", f)));
+globalThis.CONFIG ??= {}; globalThis.CONST ??= {}; globalThis.Hooks ??= { on() {}, once() {}, callAll() {} };
+globalThis.foundry ??= { utils: {}, abstract: {}, data: { fields: {} }, documents: {}, applications: { api: {}, sheets: {} } };
+let ok = 0, bad = 0;
+const is = (what, got, want) => { if ( JSON.stringify(got) === JSON.stringify(want) ) ok++; else { bad++; console.log("FAIL", what, got, want); } };
+const { figuresOf, waysOf } = await load("turret.mjs"), { comesInto, zoneRect } = await load("zone.mjs");
+const m = (target, value) => ({ target, value });
+is("its figures add up", figuresOf([m("placed.hp", 10), m("placed.hp", 5), m("placed.reach", 12), m("attack.all", 2)]), { hp: 15, reach: 12 });
+is("one plain shot", waysOf({ hp: 10 }), { kinds: [""], twice: 0 });
+is("ion, stun and two shots", waysOf({ ion: 1, stun: 1, twice: -5 }), { kinds: ["", "ion", "stun"], twice: -5 });
+const zone = zoneRect({ x: 450, y: 450 }, 3, 100), at = (x, y) => ({ x: x * 100, y: y * 100, w: 100, h: 100 });
+is("three squares a side", zone, { x: 300, y: 300, w: 300, h: 300 });
+is("walks in", comesInto(zone, [at(1, 3), at(2, 3), at(3, 3)]), true);
+is("walks through", comesInto(zone, [at(1, 3), at(3, 3), at(7, 3)]), true);
+is("stays inside", comesInto(zone, [at(3, 3), at(4, 4)]), false);
+is("walks out", comesInto(zone, [at(3, 3), at(2, 3)]), false);
+is("walks past", comesInto(zone, [at(1, 1), at(7, 1)]), false);
+console.log(`${ok} ok, ${bad} failed`);
+process.exit(bad ? 1 : 0);

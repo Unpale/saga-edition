@@ -14,25 +14,20 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "a cortosis gauntlet serves in place of a lightsaber",
-        "skillUse": "use-the-force-block"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
-        "applies": "target",
-        "duration": "round",
-        "label": "Their lightsaber shuts off",
-        "trigger": "useSuccess",
-        "triggerTags": [
-          "use-the-force-block"
+        "applies": "self",
+        "duration": "manual",
+        "label": "The lightsaber goes out",
+        "trigger": "negatesAttack",
+        "triggerWhen": [
+          "lightsaber"
         ],
-        "asks": true,
-        "text": "The lightsaber blocked with a cortosis gauntlet has shut off: switching it on again is a swift action."
+        "triggerTags": [
+          "use-the-force-cortosis-gauntlet-block"
+        ],
+        "bladeOut": true
       }
     ],
     "grantedSkills": [],
@@ -44,7 +39,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-cortosis-gauntlet-block"
+    ]
   },
   "effects": [],
   "folder": null,

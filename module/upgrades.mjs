@@ -18,6 +18,7 @@ import { logHistory } from "./history.mjs";
 import { promptCheck, forceOnCard } from "./rolls.mjs";
 import { downtimeOn } from "./downtime.mjs";
 import { roomFor } from "./heirloom.mjs";
+import { signatureNeed, onlyThis } from "./techtraits.mjs";
 
 const ID = "saga-edition";
 
@@ -496,12 +497,16 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   const slots = slotCount(host.system, others.map(u => u.system.slots));
   if ( slots.free < s.slots ) return refused(U("noSlots", { item: host.name, free: slots.free, need: s.slots }));
   const need = fitNeed(s, s.cost);
+  // (On its owner's signature device it may be taken at 10; a second one is harder, and from then on one works at a time.)
+  const sig = signatureNeed(s, need.dc, { signature: host.system.signature, others: others.map(u => u.system) });
+  need.dc = sig.dc;
   // (On a lightsaber of one's own make, with Quick Modification: a minute.)
   if ( host.system.lightsaber && (host.system.madeBy === actor.uuid) && actor.system.rules?.has("quickModification") ) Object.assign(need, { time: "1 minute", days: 0 });
   // A modification with a check of its own (Tech Specialist) cannot be taken at 10.
-  const made = byHand || await mechanics(actor, U("fitting", { name: upgrade.name, item: host.name }), need.dc, [U("takes", { time: need.time }), ...(s.only ? [U("onlyFor", { only: s.only })] : [])], { take10: !(s.fitDc > 0), decided });
+  const made = byHand || await mechanics(actor, U("fitting", { name: upgrade.name, item: host.name }), need.dc, [U("takes", { time: need.time }), ...(s.only ? [U("onlyFor", { only: s.only })] : [])], { take10: !(s.fitDc > 0) || sig.take10, decided });
   if ( made === null ) return "cancelled";
   if ( !made ) { await say(actor, U("fitFailed", { name: upgrade.name })); return "failed"; }
+  if ( sig.second ) await onlyThis(host);
   const change = hostChange(s, host.type, host.system);
   if ( Object.keys(change.set).length ) await host.update(change.set);
   await upgrade.update({ "system.fittedTo": host.id, [`flags.${ID}.undo`]: change.undo });

@@ -39,10 +39,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "With the Makashi talent: making an attack while within reach of {source} provokes an attack of opportunity from {source}.",
+        "text": "",
         "modifiers": [],
         "needsItem": "Makashi",
-        "atResult": 1
+        "atResult": 1,
+        "attackProvokes": true
       },
       {
         "label": "Force Point: no damage from the attack",

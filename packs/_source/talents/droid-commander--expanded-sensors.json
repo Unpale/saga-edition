@@ -15,26 +15,13 @@
     "weaponGroup": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [
-      {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Has line of sight (not line of effect) to targets {source} or its droid allies can see and are aware of.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
-    "description": "<p>If you or any droid ally can see and is aware of a target, all droid allies who can hear you also count as having line of sight to it.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "rules": [
+      "droidsShareSight"
+    ],
+    "description": "<p>If you or any droid ally can see and is aware of a target, all droid allies who can hear you also count as having line of sight to it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

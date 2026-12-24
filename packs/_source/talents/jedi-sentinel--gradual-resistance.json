@@ -14,37 +14,32 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "defense.all",
-        "value": 2,
-        "condition": "against a force power that has already damaged you this encounter",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "versusKinds": [
-          "forcePower"
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "hurt",
+        "triggerTags": [
+          "force power"
         ],
-        "confirm": true,
-        "type": "force"
+        "onePower": true,
+        "modifiers": [
+          {
+            "target": "defense.all",
+            "value": 2,
+            "type": "force",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ]
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a Force power damages you, you gain +2 to all defenses against that power for the rest of the encounter.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a Force power damages you, you gain +2 to all defenses against that power for the rest of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

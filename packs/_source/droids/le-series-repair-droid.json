@@ -577,7 +577,8 @@
         ],
         "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -633,7 +634,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -697,7 +699,8 @@
         "rules": [],
         "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 15 Intelligence check to identify and understand it.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "translator"
       },
       "effects": [],
       "folder": null,
@@ -753,7 +756,8 @@
         "rules": [],
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -918,7 +922,8 @@
         "rules": [],
         "description": "<p>Built-in light droid armor. It does not reduce speed and does not stack with the armor bonus of worn armor.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "armor"
       },
       "effects": [],
       "folder": null,

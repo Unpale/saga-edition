@@ -14,33 +14,10 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "only if used as a full-round action",
-        "group": "",
-        "useSkill": "",
-        "kind": "reroll",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "onlyFor": [
-          "force power"
-        ]
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Use a Force power that takes a swift, move or standard action as a full-round action instead. If you do, you may reroll the Use the Force check, accepting the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use a Force power that takes a swift, move or standard action as a full-round action instead. If you do, you may reroll the Use the Force check, accepting the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,
@@ -56,7 +33,11 @@
           "*"
         ],
         "optional": true,
-        "setAction": "fullRound"
+        "setAction": "fullRound",
+        "rerollsPower": "second",
+        "needs": [
+          "ofATurn"
+        ]
       }
     ]
   },

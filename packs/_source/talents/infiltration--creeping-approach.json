@@ -30,13 +30,14 @@
         "modifiers": [],
         "action": "",
         "within": 12,
-        "endsWhenStruck": true
+        "endsWhenStruck": true,
+        "cannotNotice": true
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, pick an opponent within 12 squares that is unaware of you. Until your next turn it cannot make Perception checks to notice you. Ends if you or allies attack it.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, pick an opponent within 12 squares that is unaware of you. Until your next turn it cannot make Perception checks to notice you. Ends if you or allies attack it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

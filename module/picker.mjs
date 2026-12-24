@@ -80,6 +80,7 @@ const FINDERS = [
   [/\.targetClasses$/, ["class"]],
   [/\.(addTo|endsMark)$/, ["talent", "feat"]],
   [/\.lendsTalent$/, ["talent"]],
+  [/^system\.picked$/, ["talent"]],
   [/^system\.(grantsFeats|needFeats)$/, ["feat"]],
   [/^system\.needTalentNames$/, ["talent"]],
   [/^system\.needs$/, ["talent", "feat", "forcePower", "equipment", "weapon"]],

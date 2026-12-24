@@ -28,7 +28,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "No double move and no run.",
+        "text": "",
         "modifiers": [
           {
             "target": "speed.cap",
@@ -42,13 +42,16 @@
         ],
         "strikeKinds": [
           "stun"
+        ],
+        "rules": [
+          "oneMove"
         ]
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage an enemy you Aimed at, its speed drops to 2 squares and it cannot double move or Run until the end of your next turn. Stunning effect.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage an enemy you Aimed at, its speed drops to 2 squares and it cannot double move or Run until the end of your next turn. Stunning effect.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

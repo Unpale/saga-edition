@@ -26,7 +26,16 @@
         "type": "bodyguard"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Strike back",
+        "trigger": "redirected",
+        "grantTo": "other",
+        "grants": "attack"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

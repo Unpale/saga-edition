@@ -22,7 +22,7 @@ import { effectSources, effectRules, effectImmunities, amountOf } from "../effec
 import { dailyForcePoints } from "../forcepoints.mjs";
 import { wakeOnHealing } from "../recovery.mjs";
 import { countParts, forcePenalty } from "../implants.mjs";
-import { droidAbilities, droidSpeed } from "../droid.mjs";
+import { droidAbilities, droidSpeed, partsOf } from "../droid.mjs";
 import { leaderOf, levelsOf, followerBab, masterOf } from "../leading.mjs";
 import { buildProgression, abilityIncreases, historyViolation, xpForLevel, MAX_LEVEL } from "../progression.mjs";
 
@@ -271,7 +271,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // Starting feats the species never gets; weapons it knows.
     const withheld = new Set(kinds.flatMap(sp => [...(sp.system.withholdsFeats ?? [])]).map(n => String(n).trim().toLowerCase()));
     const kept = names => names.filter(n => !withheld.has(String(n).trim().toLowerCase()));
-    this.familiarWeapons = new Set(kinds.flatMap(sp => [...(sp.system.familiarWeapons ?? [])].map(n => !String(n).startsWith("@chosen") ? n : sp.system.weaponGroup ? String(n).replace("@chosen", sp.system.weaponGroup) : "")).map(n => String(n).trim().toLowerCase()).filter(Boolean));
+    this.familiarWeapons = new Set([...kinds, ...(itemTypes.talent ?? [])].flatMap(sp => [...(sp.system.familiarWeapons ?? [])].map(n => !String(n).startsWith("@chosen") ? n : sp.system.weaponGroup ? String(n).replace("@chosen", sp.system.weaponGroup) : "")).map(n => String(n).trim().toLowerCase()).filter(Boolean));
     // What an ability score will come to, near enough to weigh a feat by: typed, raised by level and by species.
     const raised = abilityIncreases(this.progression, id => !!items?.get(id)?.system.nonheroic), form = kinds[0]?.system.variants?.find(v => v.label === kinds[0].system.variant);
     const scoreOf = key => (this.abilities?.[key]?.value ?? 0) + (raised[key] ?? 0) + (kinds[0]?.system.abilities?.[key] ?? 0) + (form?.abilities?.[key] ?? 0);
@@ -385,7 +385,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       ...(itemTypes.equipment ?? []).filter(item => onBody(item) && !item.system.rejected),
       ...(this.hasDroidSystems ? (itemTypes.droidSystem ?? [])
         // A total-replacement cyborg: any droid system but a processor.
-        : (itemTypes.trait ?? []).some(t => t.system.rules?.has?.("cyborgHybrid")) ? (itemTypes.droidSystem ?? []).filter(i => i.system.category !== "processor") : [])].filter(item => item.system.modifiers).map(item =>
+        : (itemTypes.trait ?? []).some(t => t.system.rules?.has?.("cyborgHybrid")) ? (itemTypes.droidSystem ?? []).filter(i => i.system.category !== "processor")
+        // A species with parts built in (what it may have is asked when it is put in).
+        : partsOf(this.parent).size ? (itemTypes.droidSystem ?? []) : [])].filter(item => item.system.modifiers).map(item =>
       // (An heirloom known on sight does nothing hidden.)
       ((item.system.heirloom === "legendaryIcon") && item.system.concealed) ? { id: item.id, name: item.name, type: item.type, system: Object.create(item.system, { modifiers: { value: [...item.system.modifiers].filter(m => !m.heirloom) } }) } : item);
     // Bonuses to an ability score itself (a powered suit's Strength), from anything owned. They are worked
@@ -530,6 +532,13 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.reductions = [...(this.damageReduction ? [{ value: this.damageReduction, bypass: [], source: "" }] : []), ...mods.reductions];
     if ( drMore ) this.reductions = this.reductions.some(r => r.value > 0) ? this.reductions.map(r => (r.value > 0) ? { ...r, value: r.value + drMore } : r) : [...this.reductions, { value: drMore, bypass: [], source: "" }];
 
+    // (By training one with the armor worn: where a lightsaber does not cut through that, it does not cut through what its classes give either.)
+    const plate = this.rules.has("reductionLikeArmor") ? (itemTypes.armor ?? []).find(a => a.system.equipped && !a.system.layered && !a.system.shieldRating) : null;
+    if ( plate && (itemTypes.upgrade ?? []).some(u => (u.system.fittedTo === plate.id) && u.system.holdsReduction && !u.system.off) ) {
+      const own = (itemTypes.class ?? []).map(c => c.name);
+      this.reductions = this.reductions.map(r => ((r.value > 0) && own.includes(r.source)) ? { ...r, firm: true } : r);
+    }
+
     // Hands: how many the creature has, and how many are full. A weapon one size larger than its
     // wielder takes two whatever the grip says.
     const sizeOrder = Object.keys(SAGA.sizes);
@@ -588,7 +597,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const wornSuit = wornArmor.find(item => !item.system.layered && !item.system.shieldRating) ?? wornArmor.find(item => !item.system.shieldRating);
     // A droid's built-in armor works like a suit that never slows it. It does not add to armor worn over it:
     // the better of the two counts.
-    const systems = this.hasDroidSystems ? (itemTypes.droidSystem ?? []) : [];
+    const systems = (this.hasDroidSystems || partsOf(this.parent).size) ? (itemTypes.droidSystem ?? []) : [];
     const plating = systems.filter(item => item.system.armorType).sort((a, b) => b.system.armorBonus - a.system.armorBonus)[0] ?? null;
     const builtIn = plating ? { id: plating.id, name: plating.name, system: { armorType: plating.system.armorType, reflex: plating.system.armorBonus,
       fortitude: 0, maxDex: plating.system.maxDex, attuned: false, noSpeedPenalty: true } } : null;

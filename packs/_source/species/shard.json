@@ -54,6 +54,14 @@
     "knows": [
       "Basic",
       "Binary"
+    ],
+    "takesParts": [
+      "appendage",
+      "armor",
+      "communications",
+      "compartment",
+      "sensors",
+      "translator"
     ]
   },
   "effects": [],

@@ -26,10 +26,14 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Squares within 2 squares of you are difficult terrain for enemies. Mind-affecting.",
+        "text": "",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "roughAround": 2,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
     ],
     "grantedSkills": [],

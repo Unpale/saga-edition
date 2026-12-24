@@ -203,7 +203,7 @@ export async function hurtThing(actor, amount, { ignoreDR = false, lessDR = 0, k
   // What broke it once has it broken: another blow finds nothing.
   if ( !THINGS[thing.kind]?.name(token.parent, thing) ) return;
   const weapon = (by && source.item) ? (await import("./rolls.mjs")).weaponOf(by, source.item) : null;
-  return relay("hurtThing", { token: token.uuid, amount, ion, ignoreDR: ignoreDR || !!weapon?.system?.lightsaber, lessDR, message, name: by?.name ?? "",
+  return relay("hurtThing", { token: token.uuid, amount, ion, ignoreDR: ignoreDR || !!weapon?.system?.lightsaber, lessDR, message, name: by?.name ?? "", by: by?.uuid ?? "", weapon: source?.item ?? "",
     keep: (weapon && !weapon.system.ranged && !inFight(by)) ? { actor: source.actor, item: source.item } : null, quiet: inFight(by) });
 }
 
@@ -214,7 +214,7 @@ const outcome = (name, r) => O(r.down ? "givesWay" : r.dealt ? "takes" : "holds"
 const weakened = (scene, thing) => Math.max(0, ...scene.tokens.filter(t => { const o = thingOf(t); return o && (o.kind === thing.kind) && (o.id === thing.id) && (o.i === thing.i); })
   .map(t => -(t.actor?.system.modifiers?.totals?.dr ?? 0)));
 
-async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, name: who, keep, quiet }) {
+async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, name: who, keep, quiet, by = "", weapon = "" }) {
   const token = await fromUuid(uuid), thing = thingOf(token), scene = token?.parent, kind = THINGS[thing?.kind];
   if ( !kind ) return;
   if ( kind.hurt ) return kind.hurt(token, amount);
@@ -228,6 +228,8 @@ async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, nam
   await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: name }, flags: { [ID]: (keep && !r.down) ? { keepAt: { ...keep, token: uuid } } : {} },
     content: `<div class="saga-effect-card"><p>${esc(outcome(name, r))}</p></div>` });
   if ( !quiet ) await hush(who, name);
+  // Destroyed outright, whoever did it may have something that hurts those beside it.
+  if ( r.destroyed && by ) await (await import("./deeds.mjs")).hurtBesideThing(fromUuidSync(by), weapon, token);
   // (Broken, its stand-in goes with it: see the hook on walls.)
   if ( state && r.dealt ) await kind.set(scene, thing, r);
 }

@@ -8,7 +8,7 @@
  */
 import { cardOffers, takeCardOffer, takeTrigger } from "./triggers.mjs";
 import { answersDamage, usesOf, spendItemUse } from "./effects.mjs";
-import { findUse, grantedKeys, rollUse, allUses } from "./skilluse.mjs";
+import { findUse, grantedKeys, rollUse, allUses, shownNow } from "./skilluse.mjs";
 import { placeOf, besideMaster } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { crewOf, masterOf } from "./leading.mjs";
@@ -23,7 +23,7 @@ export const GROUPS = ["stop", "less", "back", "other"];
 
 /** Which kind an answer is, from what its effect does. */
 export function groupOf(def) {
-  if ( def.negates || def.parries || def.makesReroll || (def.cutTimes === 0) || (def.nextDamage === "none") ) return "stop";
+  if ( def.negates || (def.parries && !def.bladeOut) || def.makesReroll || (def.cutTimes === 0) || (def.nextDamage === "none") ) return "stop";
   if ( answersDamage(def) || (def.nextDamage === "half") ) return "less";
   if ( ["attack", "meleeAttack", "rangedAttack", "thrownAttack", "mountAttack"].includes(def.grants) || def.strikes || def.pushes || def.pushesFormula || def.hurtsNear ) return "back";
   return "other";
@@ -201,7 +201,8 @@ function itemAnswers(message, actor) {
   // Uses of a skill: those something of theirs gives them, and the rest that anyone with the skill (or training in it) can make.
   const given = grantedKeys(actor), seen = new Set();
   for ( const list of allUses(actor) ) for ( const use of list ) {
-    if ( seen.has(use.key) || ![...(use.answers ?? [])].length ) continue;
+    // (What it takes to make it must hold now: a lightsaber in hand for Block.)
+    if ( seen.has(use.key) || ![...(use.answers ?? [])].length || !shownNow(actor, use) ) continue;
     const skill = [...(use.skills ?? [])].find(k => actor.system.skills?.[k]);
     if ( !skill || (!given.has(use.key) && (use.granted || (use.trained && !actor.system.skills[skill].trained))) ) continue;
     seen.add(use.key);

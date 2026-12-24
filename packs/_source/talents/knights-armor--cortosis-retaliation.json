@@ -19,15 +19,12 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "parried with a cortosis gauntlet",
         "applies": "self",
         "duration": "manual",
-        "trigger": "attacked",
-        "triggerWhen": [
-          "melee",
-          "lightsaber"
+        "trigger": "parried",
+        "triggerTags": [
+          "Cortosis Gauntlet"
         ],
-        "asks": true,
         "grants": "meleeAttack",
         "grantAs": "opportunity"
       }

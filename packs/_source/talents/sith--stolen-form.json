@@ -25,7 +25,9 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "picksFrom": "Lightsaber Forms",
+    "picksCount": 1
   },
   "effects": [],
   "folder": null,

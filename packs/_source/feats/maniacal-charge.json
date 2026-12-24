@@ -15,69 +15,34 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "Maniacal Charge: free Persuasion intimidate vs target and enemies passed; beaten target flat-footed",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "charge"
-        ],
-        "action": "",
-        "state": [],
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
-        "label": "Intimidated target",
+        "label": "As you charge",
         "applies": "target",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Flat-footed and denied your Dexterity bonus until the start of {source}'s next turn.",
-        "modifiers": [],
-        "action": "",
         "statuses": [
           "flatFooted"
-        ]
+        ],
+        "checkSkill": "persuasion",
+        "checkVersus": "will",
+        "checkUse": "persuasion-intimidate",
+        "uses": "1",
+        "usesPer": "turn"
       },
       {
-        "label": "Intimidated bystander",
-        "applies": "enemies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Cannot make attacks of opportunity against {source} during this charge.",
-        "modifiers": [],
-        "action": ""
+        "label": "Shaken as you pass",
+        "applies": "target",
+        "duration": "thisTurn",
+        "onWay": 1,
+        "atMargin": 0,
+        "noOpportunityOn": true
       }
     ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you charge, make a free Persuasion check to intimidate your target and each enemy you pass within 1 square. Enemies passed that you beat cannot make attacks of opportunity against you; a target you beat loses its Dexterity bonus and is flat-footed until the start of your next turn. Not with Intimidator.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you charge, make a free Persuasion check to intimidate your target and each enemy you pass within 1 square. Enemies passed that you beat cannot make attacks of opportunity against you; a target you beat loses its Dexterity bonus and is flat-footed until the start of your next turn. Not with Intimidator.</p><p>Use it before you move: the enemies near the straight way to your target count as passed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

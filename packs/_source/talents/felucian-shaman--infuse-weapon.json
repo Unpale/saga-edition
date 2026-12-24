@@ -22,7 +22,7 @@
         "duration": "manual",
         "cost": "forcePoint",
         "action": "fullRound",
-        "text": "An unpowered melee weapon is infused.",
+        "text": "Its damage reduction is doubled, and lightsabers do not ignore it.",
         "marksWeapon": true,
         "marksWhich": "unpowered",
         "modifiers": [
@@ -33,7 +33,8 @@
               "melee"
             ]
           }
-        ]
+        ],
+        "wardsWeapon": 2
       }
     ],
     "grantedSkills": [],

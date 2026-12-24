@@ -52,7 +52,8 @@
     "rules": [],
     "description": "<p>A detachable audio and visual sensor on a small repulsorlift that otherwise serves as one of the droid's normal sensors. Sent out, it can go up to 12 squares from the droid, with speed 4, Reflex Defense 18 and Fortitude Defense 12. It runs for 30 minutes and then needs 1 hour to recharge.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

@@ -53,7 +53,8 @@
     "rules": [],
     "description": "<p>When eavesdropping or listening for distant or ambient sounds, the droid may reroll its Perception check and keep the better result. All other modifiers still apply.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

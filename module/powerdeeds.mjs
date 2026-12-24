@@ -9,7 +9,7 @@ import { pickTarget, cannotFall } from "./effects.mjs";
 import { spendForcePoint } from "./forcepoints.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
-import { drainable, guardOf, rebukeOf, thingLeft } from "./powerfields.mjs";
+import { drainable, guardOf, rebukeOf, thingLeft, weaponDR } from "./powerfields.mjs";
 
 const ID = "saga-edition";
 const P = (key, data) => data ? game.i18n.format(`SAGA.ForcePower.${key}`, data) : game.i18n.localize(`SAGA.ForcePower.${key}`);
@@ -53,7 +53,8 @@ onRelay("powerDisarm", async ({ message: id, index, how, weapon: uuid }) => {
   const them = weapon.parent, name = them.name;
   await message.update({ [`flags.${ID}.disarm.list`]: d.list.map((x, i) => (i === index) ? { ...x, done: true } : x) });
   if ( how === "harm" ) {
-    const left = thingLeft({ hp: weapon.system.objectHp ?? 0, dr: weapon.system.objectDr ?? 0 }, d.harms), n = Math.max(0, d.harms - (weapon.system.objectDr ?? 0)), broken = (left !== null) && (left <= 0);
+    // (saber: the blow was a lightsaber's.)
+    const dr = weaponDR(weapon, { lightsaber: !!d.saber }), left = thingLeft({ hp: weapon.system.objectHp ?? 0, dr }, d.harms), n = Math.max(0, d.harms - dr), broken = (left !== null) && (left <= 0);
     if ( broken ) await weapon.update({ "system.broken": true });
     return say(actor, P(broken ? "weaponBroken" : "weaponHurt", { name, weapon: weapon.name, n }));
   }
@@ -76,7 +77,7 @@ async function afterFormAttack(them, { from, message, taken }) {
   await card.update({ [`flags.${ID}.disarmed`]: true });
   const won = total >= defense;
   await say(actor, P(won ? "disarmWins" : "disarmFails", { name: token.name, total, defense }),
-    won ? { disarm: { by: actor.uuid, harms: d.harms ? taken : 0, both: true, list: [{ scene: token.parent.id, token: token.id, name: token.name }] } } : {});
+    won ? { disarm: { by: actor.uuid, harms: d.harms ? taken : 0, saber: true, both: true, list: [{ scene: token.parent.id, token: token.id, name: token.name }] } } : {});
 }
 
 /* -------------------------------------------- */
@@ -135,12 +136,14 @@ export function powerAnswered(actor, id = "", within = 0) {
 }
 
 /** What a check against another's power comes to: said on its card, and done to that power. Returns { line, turn }. */
-export async function rebuke(ctx, total) {
+export async function rebuke(ctx, total, actor = null, name = "") {
   const a = ctx.answers, message = a ? game.messages.get(a.message) : null, power = message?.flags?.[ID]?.power;
   if ( !power ) return { lines: [], turn: null };
   const against = power.ctx?.reflected?.dc ?? message.flags[ID].roll?.total ?? 0, came = rebukeOf(total, against), token = tokenAt(a);
   // (A new total may take back what the first one did.)
   if ( !!came !== !!ctx.rebuked ) { ctx.rebuked = !!came; await relay("sparePower", { message: a.message, token: a.token, spared: !!came }); }
+  // (Failed: told to what its user has for that.)
+  if ( !came && actor && !ctx.failTold ) { ctx.failTold = true; const by = fromUuidSync(power.actor); setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, by, ["answerFailed"], { tags: [name, "force power"], total, message: a.message, power: power.name })), 300); }
   const user = power.ctx?.reflected ? fromUuidSync(power.ctx.reflected.by) : fromUuidSync(power.actor);
   return { lines: [P("rebukeAgainst", { name: power.name, total: against }), came ? P("rebuked", { name: power.name, target: token?.name ?? "" }) : P("rebukeFails", { name: power.name, total })],
     turn: ((came === "turns") && !ctx.turned) ? { message: a.message, token: a.token, scene: a.scene, on: user?.uuid ?? "", name: user?.name ?? "", dc: total } : null };
@@ -167,7 +170,7 @@ onRelay("turnPower", async ({ message: id, by, dc, card }) => {
     const roll = foundry.utils.deepClone(f.roll), title = P("turnedOn", { power: item.name, name });
     Object.assign(roll, { area: null, damageRoll: null, verdict: null, history: [], forced: true, card: { ...roll.card, title, outcome: [] } });
     const made = await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: who }), rolls: message.rolls.slice(0, 1).map(r => r.toJSON()), flavor: esc(title), flags: { [ID]: { roll } } });
-    const { given, strength, spared, answers, rebuked, once, ...rest } = foundry.utils.deepClone(c);
+    const { given, strength, spared, lowered, fights, fought, answers, rebuked, once, ...rest } = foundry.utils.deepClone(c);
     // (What it cost its user, and what it gave them, is not had twice.)
     await settlePower(actor, item, made, total, { ...rest, given: { cost: true }, area: null, targets: [{ scene: token.parent.id, token: token.id }], reflected }, true);
     return made;

@@ -264,6 +264,12 @@ export function crewNumbers(vehicle, actor) {
   return n;
 }
 
+/** What a hit may put out for a turn besides a weapon (an effect's flag "disables": { kind, item }), and the squares a craft is slowed to. */
+export const DISABLES = ["shields", "hyperdrive", "speed"];
+const SLOWED = 2;
+/** Whether something on a craft is out of order for now: "weapon" with its id, "shields", "hyperdrive", "speed". */
+export const isDisabled = (vehicle, kind, item = "") => [...(vehicle?.effects ?? [])].some(e => e.active && (e.flags?.[ID]?.disables?.kind === kind) && (e.flags[ID].disables.item === item));
+
 /** Every number the vehicle shows, with the crew as they sit now. solo: without its fighter group. */
 export function vehicleView(vehicle, { solo = false } = {}) {
   if ( isTroops(vehicle) ) return troopView(vehicle);
@@ -303,18 +309,20 @@ export function vehicleView(vehicle, { solo = false } = {}) {
   const stuck = held || [...vehicle.effects].some(e => e.active && (e.flags?.[ID]?.engines === "out"));
   const full = (starship ? Math.max(s.speed.starship, ...systems.map(item => item.system.driveSpeed ?? 0)) : s.speed.character), less = starship ? (mods.speedStarship ?? 0) : (mods.speed ?? 0);
   // (Slowed, a craft keeps at least a square of its speed.)
-  const speed = stuck ? 0 : Math.floor((Math.max(Math.min(1, full), full + less) + (s.state.speedBoost ?? 0)) * Math.min(1, ...flying(vehicle).map(m => m.speedTimes ?? 1)));
+  const fast = stuck ? 0 : Math.floor((Math.max(Math.min(1, full), full + less) + (s.state.speedBoost ?? 0)) * Math.min(1, ...flying(vehicle).map(m => m.speedTimes ?? 1)));
+  // (Two squares on the ground's scale is as slow as a craft among the stars can go.)
+  const speed = isDisabled(vehicle, "speed") ? Math.min(fast, starship ? 1 : SLOWED) : fast, noShield = isDisabled(vehicle, "shields");
   const dr = Math.max(0, Math.max(s.damageReduction, numbers.dr) + numbers.drMore);
   return {
     ...d, str, dex, int, armor, pilot, legend, mods, held, holder: isVehicle(holder) ? holder : null, group,
     dr: under(vehicle, "halfReduction") ? Math.floor(dr / 2) : dr,
-    shield: byEffects ?? ((raised && (raised.system.shieldCurrent > 0)) ? { item: raised.id, name: raised.name, own: raised.system.shieldCurrent, rating: under(vehicle, "halfShield") ? Math.floor(rating / 2) : rating,
+    shield: noShield ? null : byEffects ?? ((raised && (raised.system.shieldCurrent > 0)) ? { item: raised.id, name: raised.name, own: raised.system.shieldCurrent, rating: under(vehicle, "halfShield") ? Math.floor(rating / 2) : rating,
       angled: flying(vehicle).find(m => m.does === "angle")?.target ?? "", against: [] } : null),
     shieldInfo: generators.length ? { item: (raised ?? generators[0]).id, up: !!raised, current: (raised ?? generators[0]).system.shieldCurrent,
       max: (raised ?? generators[0]).system.shieldRating + ((mods.shieldRating ?? 0) - numbers.shield) } : null,
     speed,
     grapple: pilot.bab + str + size.grapple,
-    hyperdrive: drives.length ? Math.min(...drives) : null,
+    hyperdrive: (drives.length && !isDisabled(vehicle, "hyperdrive")) ? Math.min(...drives) : null,
     starship, size
   };
 }
@@ -362,7 +370,7 @@ export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = 
   const shots = shotsLeft(weapon);
   const held = holdsFire(vehicle), mayOne = (vehicle.flags?.[ID]?.holdFire !== "spent") && occupantOf(vehicle, "commander")?.system.rules?.has("combinedFire");
   const reeling = [...vehicle.effects].some(e => e.active && e.flags?.[ID]?.noFire);
-  const blocked = isOut(weapon) ? "out" : reeling ? "reeling" : (held && !mayOne) ? "holdFire" : (pilotWeapon && s.state.dogfight && (s.state.shotDue !== "swift")) ? "dogfight" : view.disabled ? "disabled" : !s.state.powered ? "unpowered" : s.state.allOut ? "allOut" : (counted && (w.ammoLeft <= 0)) ? "empty" : (shots === 0) ? "allFired" : "";
+  const blocked = (isOut(weapon) || isDisabled(vehicle, "weapon", weapon.id)) ? "out" : reeling ? "reeling" : (held && !mayOne) ? "holdFire" : (pilotWeapon && s.state.dogfight && (s.state.shotDue !== "swift")) ? "dogfight" : view.disabled ? "disabled" : !s.state.powered ? "unpowered" : s.state.allOut ? "allOut" : (counted && (w.ammoLeft <= 0)) ? "empty" : (shots === 0) ? "allFired" : "";
   const bonus = Math.floor((view.legend ? Math.max(view.legend, view.pilot.level, gunner.level) : view.pilot.level) / 2) + w.damageBonus + (view.mods["damage.ranged"] ?? 0) + (view.mods["damage.all"] ?? 0);
   return {
     id: weapon.id, name: weapon.name, img: weapon.img, station, gunner, pilotWeapon, attack, blocked, counted, bonus, proficient,
@@ -806,7 +814,8 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       return say(vehicle, V("did.surged", { name: vehicle.name, more }));
     }
     case "repairHit": {
-      const r = await crewCheck(vehicle, crew, { skill: "mechanics", role, dc: mend.dc, use: "mechanics-repair", title: `${label}: ${mend.label}` });
+      // (A living craft is healed.)
+      const { hasRule } = await import("./templates.mjs"), r = await crewCheck(vehicle, crew, { skill: hasRule(vehicle, "livingCraft") ? "treatInjury" : "mechanics", role, dc: mend.dc, use: "mechanics-repair", title: `${label}: ${mend.label}` });
       if ( !r?.pass ) return;
       if ( mend.effect ) await vehicle.deleteEmbeddedDocuments("ActiveEffect", [mend.effect]); else await vehicle.items.get(mend.item)?.unsetFlag(ID, "out");
       return say(vehicle, V("did.repaired", { name: vehicle.name, what: mend.label }));

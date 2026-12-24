@@ -19,6 +19,7 @@
     {{else}}
     <p class="empty">{{localize "SAGA.Empty.forcePowers"}}</p>
     {{/if}}
+  {{#each force.unfit}}<p class="hint overdue">{{this}}</p>{{/each}}
   {{#if forceUses.length}}
   <div class="block-head"><h3>{{localize "SAGA.SkillUse.forceBlock"}}</h3></div>
   <ol class="item-list uses">

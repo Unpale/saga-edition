@@ -17,45 +17,42 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.ranged",
-        "value": 3,
-        "condition": "same area as last turn",
+        "target": "autofire.most",
+        "value": -2,
         "group": "@chosen",
-        "useSkill": "",
         "when": [
-          "autofire"
+          "autofire",
+          "sameArea"
         ],
-        "action": "",
-        "confirm": true,
-        "state": [],
-        "dice": 0
+        "unless": [
+          "autofireEased"
+        ]
+      },
+      {
+        "target": "autofire.most",
+        "value": -1,
+        "group": "@chosen",
+        "when": [
+          "autofire",
+          "sameArea",
+          "autofireEased"
+        ]
       },
       {
         "target": "damage.ranged",
-        "condition": "same area as last turn",
+        "dice": 1,
         "group": "@chosen",
         "when": [
-          "autofire"
-        ],
-        "confirm": true,
-        "dice": 1
+          "autofire",
+          "sameArea"
+        ]
       }
     ],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With your Weapon Focus weapon, an autofire attack at the same area you autofired last turn takes only -2 (-1 with a braced autofire-only weapon or Controlled Burst) and deals +1 die of damage. Not with Autofire Sweep or Burst Fire.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With your Weapon Focus weapon, an autofire attack at the same area you autofired last turn takes only -2 (-1 with a braced autofire-only weapon or Controlled Burst) and deals +1 die of damage. Not with Autofire Sweep or Burst Fire.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

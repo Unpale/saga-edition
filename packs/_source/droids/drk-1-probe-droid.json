@@ -554,7 +554,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -735,7 +736,8 @@
         ],
         "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -793,7 +795,8 @@
         ],
         "description": "<p>The droid ignores concealment from darkness, total concealment included.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,

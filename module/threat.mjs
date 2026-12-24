@@ -169,9 +169,11 @@ export async function onTokenLeft(token, movement) {
   // (Kept apart for each token: a leader and followers all move on one combatant's turn.)
   const key = other => (entry.tokenId === token.id) ? other.id : `${token.id}:${other.id}`;
   // Every square passed through on the way counts, not only the one it set out from.
-  const by = [...new Set(placesLeft(token, movement).flatMap(left => threateners(token, left)))].filter(other => !already.includes(key(other)));
+  const by = [], at = (told?.stamp === stamp) ? { ...told.at } : {};
+  // (And the square it was on as each of them could strike: where one that stops it leaves it.)
+  for ( const left of placesLeft(token, movement) ) for ( const other of threateners(token, left) ) if ( !already.includes(key(other)) && !by.includes(other) ) { by.push(other); at[key(other)] = { x: left.x, y: left.y }; }
   if ( !by.length ) return;
-  await entry.setFlag(ID, "provoked", { stamp, ids: [...already, ...by.map(key)] });
+  await entry.setFlag(ID, "provoked", { stamp, ids: [...already, ...by.map(key)], at });
   // Friends of those it provoked may have an answer of their own.
   import("./triggers.mjs").then(async T => { for ( const t of token.parent.tokens ) if ( t.actor && !by.includes(t) && (t.disposition !== token.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeProvokesAlly")) ) await T.tell(t.actor, token.actor, ["foeProvokesAlly"]); });
   return notice(token, by, T("moved", { name: token.name }));
@@ -183,6 +185,12 @@ export async function onDistracted(actor, why) {
   const token = (entry?.actor === actor) ? entry.token : actor.getActiveTokens(false, true)[0];
   if ( !entry || !token ) return;
   return notice(token, threateners(token), T(`did.${why}`, { name: token.name }));
+}
+
+/** Something a creature did lets some of those who threaten it strike, and no others: by their uuids. One with none left this round is not told. */
+export async function provokes(token, who, why) {
+  const may = threateners(token).filter(t => who.includes(t.actor?.uuid)).filter(t => { const e = entryOf(t.actor); return !e || (limitOf(t.actor) > usedThisRound(e)); });
+  return may.length ? notice(token, may, T(`did.${why}`, { name: token.name })) : null;
 }
 
 /**

@@ -40,6 +40,11 @@ export function configureGround() {
       // Somebody's zone that is difficult ground for the other side: a square of it costs twice, once however rough it was.
       const hard = (token?.actor && grid && !(token.actor.system.rules?.has?.("surefooted") || token.actor.effects.some(e => e.active && [...(e.flags?.[ID]?.rules ?? [])].includes("surefooted")))) ? (globalThis.SAGA_roughZones?.(token) ?? []) : [];
       if ( hard.length ) { const was = usual; usual = (from, to, distance, segment) => { const p = at(to), cost = was(from, to, distance, segment); return (p && hard.some(z => (p.x > z.x) && (p.x < z.x + z.w) && (p.y > z.y) && (p.y < z.y + z.h))) ? Math.max(cost, distance * 2) : cost; }; }
+      // A step on the diagonal costs what a straight one does, where the map has it cost more.
+      if ( grid && (token?.actor?.effects?.some(e => e.active && [...(e.flags?.[ID]?.rules ?? [])].includes("evenDiagonals")) || token?.actor?.system?.rules?.has?.("evenDiagonals")) ) {
+        const was = usual, one = scene.grid.distance;
+        usual = (from, to, distance, segment) => { const cost = was(from, to, distance, segment), slant = (from?.i !== undefined) && (Math.abs(from.i - to.i) === 1) && (Math.abs(from.j - to.j) === 1); return (slant && (distance > one)) ? cost * one / distance : cost; };
+      }
       // The first square of difficult ground in a move as plain ground (Trailblazer).
       if ( (token?.actor?.system?.modifiers?.totals?.["rough.first"] ?? 0) > 0 ) {
         const was = usual; let spared = false;

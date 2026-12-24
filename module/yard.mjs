@@ -165,6 +165,24 @@ export function yardRefusal(p, step, actor, crafter) {
   return "";
 }
 
+/** The traits a droid or a vehicle may have, and a speed with that trait on it or taken off again. */
+export const traitsFor = actor => isVehicle(actor) ? ["dex", "shields", "speed"] : ["str", "dex", "int"];
+export function traitSpeed(v, share, off = false) {
+  const more = n => n ? n + Math.max(1, Math.floor(n * share)) : 0;
+  if ( !off ) return more(v);
+  for ( let n = 1; n < v; n++ ) if ( more(n) === v ) return n;
+  return v;
+}
+
+/** Give a droid or a vehicle a trait, or take off the one it has ("off"). */
+export async function giveTrait(actor, t, off = false) {
+  const R = SAGA.yard, way = off ? -1 : 1;
+  if ( ["str", "dex", "int"].includes(t) ) await actor.update({ [`system.abilities.${t}.value`]: actor._source.system.abilities[t].value + (way * R.trait.ability) });
+  else if ( t === "shields" ) { const gen = actor.items.find(i => (i.type === "vehicleSystem") && (i.system.shieldRating > 0)); if ( gen ) await gen.update({ "system.shieldRating": Math.max(0, gen.system.shieldRating + (way * R.trait.shields)), "system.shieldCurrent": Math.max(0, gen.system.shieldCurrent + (way * R.trait.shields)) }); }
+  else if ( t === "speed" ) { const own = actor._source.system.speed, to = v => traitSpeed(v, R.trait.speed, off); await actor.update({ "system.speed.character": to(own.character), "system.speed.starship": to(own.starship) }); }
+  return off ? actor.unsetFlag(ID, "trait") : actor.setFlag(ID, "trait", t);
+}
+
 /**
  * What a step asks: { dc, hours, take10, shared, skills, noCheck }.
  * skills: more than one check, each against the DC (a droid's processor).
@@ -251,11 +269,7 @@ export async function yardSettle(W, p, step, actor, made, { total = 0, dc = 0, c
   }
   if ( kind === "trait" ) {
     if ( !made ) return { state: "todo", extra: {}, tail: Y("creditsLost") };
-    const s = actor.system, t = step.trait;
-    if ( ["str", "dex", "int"].includes(t) ) await actor.update({ [`system.abilities.${t}.value`]: actor._source.system.abilities[t].value + R.trait.ability });
-    else if ( t === "shields" ) { const gen = actor.items.find(i => (i.type === "vehicleSystem") && (i.system.shieldRating > 0)); if ( gen ) await gen.update({ "system.shieldRating": gen.system.shieldRating + R.trait.shields, "system.shieldCurrent": gen.system.shieldCurrent + R.trait.shields }); }
-    else if ( t === "speed" ) { const more = v => v ? v + Math.max(1, Math.floor(v * R.trait.speed)) : 0; await actor.update({ "system.speed.character": more(actor._source.system.speed.character), "system.speed.starship": more(actor._source.system.speed.starship) }); }
-    await actor.setFlag(ID, "trait", t);
+    await giveTrait(actor, step.trait);
     return { state: "done", extra: {}, tail: "" };
   }
   if ( kind === "custom" ) {

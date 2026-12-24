@@ -23,28 +23,18 @@
         "label": "",
         "applies": "self",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
         "addTo": "Blaster Turret I",
-        "text": "The turret has damage reduction 5.",
-        "modifiers": [],
-        "action": ""
-      },
-      {
-        "label": "It fires twice: a shot at -5",
-        "applies": "self",
-        "duration": "manual",
-        "action": "free",
-        "needsEffect": "Blaster Turret I",
-        "uses": "2",
-        "usesPer": "round",
-        "strikes": "3d8",
-        "strikeVersus": "reflex",
-        "strikeAttack": "@bab + @abilities.int.mod - 5",
-        "strikeWithin": 60
+        "text": "",
+        "modifiers": [
+          {
+            "target": "placed.dr",
+            "value": 5
+          },
+          {
+            "target": "placed.twice",
+            "value": -5
+          }
+        ]
       }
     ],
     "grantedSkills": [],

@@ -32,101 +32,21 @@
         "text": "Must move its speed to a square not adjacent to {source} on its next turn, or try to disengage from a dogfight.",
         "modifiers": [],
         "action": "",
-        "uses": "1"
-      },
-      {
-        "label": "Covering Fire",
-        "applies": "target",
-        "duration": "thisTurn",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -2,
-            "condition": "against {source}'s vehicle",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
-          }
+        "uses": "1",
+        "trigger": "hit",
+        "triggerWhen": [
+          "ranged"
         ],
-        "action": "",
-        "uses": "1"
-      },
-      {
-        "label": "Weapon disabled",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "One vehicle weapon does not function.",
-        "modifiers": [],
-        "action": "",
-        "uses": "1",
-        "usesKey": "disabling"
-      },
-      {
-        "label": "Shields down",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Shield Rating reduced to 0.",
-        "modifiers": [],
-        "action": "",
-        "uses": "1",
-        "usesKey": "disabling"
-      },
-      {
-        "label": "Hyperdrive disabled",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Hyperdrive disabled.",
-        "modifiers": [],
-        "action": "",
-        "uses": "1",
-        "usesKey": "disabling"
-      },
-      {
-        "label": "Speed 2",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Speed reduced to 2 squares (character scale).",
-        "modifiers": [],
-        "action": "",
-        "uses": "1",
-        "usesKey": "disabling"
+        "asks": true,
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "disablingFire",
+      "coveringFire"
+    ],
     "description": "<p>Once per encounter each:</p><p>Clear a Path: aboard a starship, make a ranged attack as a standard action. If it hits, on its next turn the target must move its speed to a square not adjacent to you; a starfighter in a dogfight must try to disengage instead.</p><p>Covering Fire: as a full-round action while piloting, move the vehicle up to twice its speed and make one ranged attack with a pilot's weapon at any point. If it damages a vehicle, that vehicle takes -2 on attacks against yours until the end of your turn.</p><p>Disabling Fire: when your vehicle weapon hits and damages a vehicle, until the end of your next turn one of its weapons stops working, or its Shield Rating is 0, or its hyperdrive is disabled, or its speed is 2 squares (character scale).</p>",
     "maxUses": 1,
     "usedCount": 0,

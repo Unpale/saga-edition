@@ -62,7 +62,7 @@ export async function doDeed(actor, item, def, { other = null, weapon = "", vars
   if ( def.setsHazard ) return burn(actor, item, def, theirs);
   if ( def.tramples ) return trample(actor, item);
   if ( def.extendsPower ) return extend(actor, def.extendsPower);
-  if ( def.lowerTier ) return lowerTier(item, vars);
+  if ( def.lowerTier ) return lowerTier(actor, item, vars);
   if ( def.leads ) return leadCheck(actor, item, def);
   if ( def.buildsWeapon ) return buildWeapon(actor, item, def);
   if ( def.sharesTalent ) return shareTalent(actor, item, def);
@@ -82,6 +82,13 @@ async function blast(actor, item, def, mine, vars) {
   const h = asHazard(item, { attack: Math.floor(evalFormula(def.blastAttack || "@attack.ranged", numbers)), defense: def.blastDefense || "reflex",
     damage: moreDice(readyDice(def.blastDamage, numbers), adds(actor, "blast.dice", tags)), halfOnMiss: !!def.blastHalf, area: def.blastArea || "cone", areaRadius: def.blastSize || 6 });
   return hazardAttack(h, { from: mine });
+}
+
+/** A wall or a door was destroyed by an attack: what that brings on those beside it, by its attacker's own. */
+export async function hurtBesideThing(actor, weapon, thing) {
+  const w = actor?.items?.get(weapon), die = Number(/d(\d+)/.exec(w?.system.damage ?? "")?.[1] ?? 6);
+  for ( const item of actor?.items ?? [] ) if ( !actor.system.suspended?.has?.(item.id) ) for ( const def of item.system.effects ?? [] )
+    if ( def.hurtsNear && (def.trigger === "destroyed") && [...(def.triggerWhen ?? [])].includes("targetObject") ) await hurtNear(actor, item, { ...def, hurtsType: def.hurtsType || (w?.system.damageType ?? "") }, thing, { die });
 }
 
 /** Damage to whoever stands near: rolled once, and where the check that brought it on must beat them, only to those it beats. */
@@ -109,7 +116,9 @@ async function redirect(actor, item, def, mine, attacker, vars) {
     && (squaresApart(placeOf(mine), placeOf(t), mine.parent.grid.size) <= 1));
   const to = (def.redirects === "mount") ? mountFor(actor, def) : (def.redirects === "me") ? actor : (await choose(beside(def.redirects).filter(t => (def.redirects === "ally") || (t.actor !== attacker)), item.name))?.actor;
   if ( !to ) return ui.notifications.warn(D((def.redirects === "mount") ? "notRiding" : "nobodyBeside", { name: actor.name }));
-  return relay("redirectAttack", { message: vars.message, to: to.uuid, why: item.name, onlyIfHit: def.redirects === "enemy", more: (def.redirects === "ally") ? adds(actor, "redirect.defense", [item.name]) : 0 });
+  await relay("redirectAttack", { message: vars.message, to: to.uuid, why: item.name, onlyIfHit: def.redirects === "enemy", more: (def.redirects === "ally") ? adds(actor, "redirect.defense", [item.name]) : 0 });
+  // What its user has for a friend who takes it so.
+  if ( def.redirects === "ally" ) await (await import("./triggers.mjs")).goesTo(actor, to, ["redirected"], { attacker });
 }
 
 /** A second creature near the first is shot at too: hit, each takes half of one damage roll; missed, neither takes any. */
@@ -206,11 +215,12 @@ async function extend(actor, power) {
 }
 
 /** The result of a power set against its owner comes to the band below the one it reached. */
-async function lowerTier(item, vars) {
-  const m = game.messages.get(vars.message ?? ""), r = m?.flags?.[ID]?.roll, power = r?.power ? fromUuidSync(r.power) : null, full = power?.system ? power : r?.power ? await fromUuid(r.power) : null;
-  const tier = [...(full?.system.tiers ?? [])].filter(t => r.total >= t.dc).sort((a, b) => b.dc - a.dc)[0];
-  if ( !tier ) return ui.notifications.info(D("noTiers"));
-  return relay("changeRoll", { message: m.id, gift: { amount: (tier.dc - 1) - r.total, line: D("lowered", { source: item.name }), source: item.name } });
+async function lowerTier(actor, item, vars) {
+  const m = game.messages.get(vars.message ?? "") ?? (await import("./powerdeeds.mjs")).powerAnswered(actor)?.message, ctx = m?.flags?.[ID]?.power?.ctx, power = ctx ? await fromUuid(ctx.item) : null, total = m?.flags?.[ID]?.roll?.total ?? 0;
+  if ( !power ) return;
+  const { oneStepLower } = await import("./mindfields.mjs"), at = (ctx.targets ?? []).find(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.actor === actor);
+  if ( !at || (oneStepLower(power.system, total) === total) ) return ui.notifications.info(D("noTiers"));
+  return relay("lowerPower", { message: m.id, token: at.token, source: item.name });
 }
 
 /* -------------------------------------------- */

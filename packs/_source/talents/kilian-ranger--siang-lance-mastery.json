@@ -16,29 +16,13 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.all",
         "value": 1,
-        "condition": "does not stack with Weapon Focus (Rifles)",
-        "group": "",
-        "useSkill": "",
-        "when": [],
-        "action": "",
+        "condition": "",
+        "target": "attack.all",
+        "type": "weapon focus",
         "weaponNames": [
           "Siang Lance"
-        ],
-        "confirm": true,
-        "state": [],
-        "dice": 0
+        ]
       }
     ],
     "effects": [],
@@ -53,7 +37,10 @@
     "forceTalent": true,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "familiarWeapons": [
+      "Siang Lance|Rifles"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -1777,28 +1777,26 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
+        "modifiers": [],
+        "effects": [
           {
-            "target": "attack.melee",
-            "value": 0,
-            "condition": "Cortosis Gauntlet: Readied action vs a Lightsaber attack - opposed Unarmed attack roll; on success the Lightsaber deactivates for 20 rounds after dealing damage",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
+            "label": "Parry the lightsaber",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "attacked",
+            "triggerWhen": [
+              "melee",
+              "lightsaber"
+            ],
+            "action": "reaction",
+            "parries": true,
+            "parriesFreely": true,
+            "takesReadied": true,
+            "whileWorn": true,
+            "bladeOut": true,
+            "bladeOutFor": 20
           }
         ],
-        "effects": [],
         "rules": [],
         "description": "<p>Worn over clothing or armor; no speed penalty. With a Readied action against a Lightsaber attack, make an opposed Unarmed attack roll; on success the attack still deals damage but the Lightsaber shuts off for 2 minutes (20 rounds). Needs Armor Proficiency (Medium). A Severing Strike may take the gauntlet arm without deactivating.</p>",
         "equipped": true

@@ -1536,7 +1536,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,

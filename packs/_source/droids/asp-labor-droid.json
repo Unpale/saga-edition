@@ -465,7 +465,8 @@
         "rules": [],
         "description": "<p>Built-in light droid armor. It does not reduce speed and does not stack with the armor bonus of worn armor.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "armor"
       },
       "effects": [],
       "folder": null,

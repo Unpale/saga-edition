@@ -128,7 +128,8 @@
     "maintain": "standard",
     "maintainHurt": true,
     "range": 12,
-    "hurls": true
+    "hurls": true,
+    "grappleAnswers": true
   },
   "effects": [],
   "folder": null,

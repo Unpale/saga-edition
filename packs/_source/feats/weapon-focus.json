@@ -20,7 +20,7 @@
         "target": "attack.all",
         "value": 1,
         "formula": "",
-        "type": "",
+        "type": "weapon focus",
         "condition": "",
         "group": "@chosen",
         "useSkill": "",

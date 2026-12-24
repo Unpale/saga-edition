@@ -56,7 +56,8 @@
     "rules": [],
     "description": "<p>The droid adds its Intelligence modifier to Perception checks made to search for weapons.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

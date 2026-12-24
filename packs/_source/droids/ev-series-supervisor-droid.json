@@ -1020,7 +1020,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -1076,7 +1077,8 @@
         "rules": [],
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,

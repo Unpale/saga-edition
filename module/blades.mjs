@@ -81,18 +81,23 @@ export function shineOn(token) {
   Object.assign(token.light, { dim: reach, bright: lamp ? reach : 0, color: foundry.utils.Color.from(blade.color), alpha: SAGA.blade.strength, luminosity: lamp ? SAGA.blade.brightens * 3 : SAGA.blade.brightens, attenuation: 1, angle: 360 });
 }
 
+/** For how many rounds more a blade that was put out cannot be lit. */
+export const outFor = item => Math.max(0, Math.ceil(((item?.flags?.[ID]?.outUntil ?? 0) - (game.time?.worldTime ?? 0)) / (CONFIG.time?.roundTime || 6)));
+
 /** Light the blade (a swift action) or put it out (free). */
 export async function switchBlade(actor, item) {
   if ( !item?.system.lightsaber ) return;
   if ( item.system.carry !== "held" ) return ui.notifications.warn(B("notInHand", { name: item.name }));
   if ( item.system.lit ) return item.update({ "system.lit": false });
+  const wait = outFor(item);
+  if ( wait ) { ui.notifications.warn(B("shut", { name: item.name, n: wait })); if ( !game.user.isGM ) return; }
   const { takeAction } = await import("./turn.mjs");
   if ( !(await takeAction(actor, SAGA.blade.action, { what: B("did", { name: item.name }), deed: "handle" })) ) return;
   return item.update({ "system.lit": true });
 }
 
 /** Said when something is done with a lightsaber whose blade is out. Nothing is refused. */
-export const warnOut = item => { if ( isOut(item) ) ui.notifications.warn(B("out", { name: item.name })); };
+export const warnOut = item => { if ( isOut(item) ) ui.notifications.warn(outFor(item) ? B("shut", { name: item.name, n: outFor(item) }) : B("out", { name: item.name })); };
 
 export function registerBlades() {
   Hooks.on("preUpdateItem", (item, change) => {
@@ -100,7 +105,7 @@ export function registerBlades() {
     if ( !item.system?.lightsaber || !item.actor || !to || (to === from) || foundry.utils.hasProperty(change, "system.lit") ) return;
     if ( to !== "held" ) { if ( item.system.lit ) foundry.utils.setProperty(change, "system.lit", false); }
     // Drawn, not picked up or dug out of a bag.
-    else if ( (from === "carried") && item.actor.system.weaponProficiencies && proficient(item) ) foundry.utils.setProperty(change, "system.lit", true);
+    else if ( (from === "carried") && !outFor(item) && item.actor.system.weaponProficiencies && proficient(item) ) foundry.utils.setProperty(change, "system.lit", true);
   });
 }
 

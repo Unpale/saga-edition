@@ -11,6 +11,15 @@
     <button type="button" class="spend switch{{#if active}} is-on{{/if}}" data-action="toggleActive" aria-pressed="{{active}}"
             data-tooltip="{{localize 'SAGA.Limit.switch'}}">{{#if active}}{{localize "SAGA.Limit.on"}}{{else}}{{localize "SAGA.Limit.off"}}{{/if}}</button>
     {{/if}}
+    {{#if picks.left}}
+    <button type="button" class="spend apply" data-action="pickTalents">{{localize "SAGA.Talent.pick"}}</button>
+    {{/if}}
+    {{#if trait}}
+    <button type="button" class="spend apply" data-action="switchTrait" data-tooltip="{{localize 'SAGA.Upgrade.trait.switchTip' name=trait.next}}">{{trait.now}} {{{sagaAction "swift"}}}</button>
+    {{/if}}
+    {{#if example}}
+    <button type="button" class="spend apply" data-action="chooseExample">{{example}}</button>
+    {{/if}}
     {{#if hazard}}
     <button type="button" class="spend apply" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "SAGA.Hazard.use"}}</button>
     {{/if}}
@@ -36,7 +45,7 @@
     {{#if stack}}<span class="stack{{#if stack.none}} none{{/if}}" data-tooltip="{{localize 'SAGA.Stack.tip'}}">{{#unless stack.fixed}}<a data-action="stackStep" data-by="-1"><i class="fa-solid fa-minus" inert></i></a>{{/unless}}<b>{{stack.count}}</b>{{#unless stack.fixed}}<a data-action="stackStep" data-by="1"><i class="fa-solid fa-plus" inert></i></a>{{/unless}}</span>{{/if}}
     {{#if broken}}<span class="tag warn" data-tooltip="{{localize 'SAGA.Upgrade.brokenTip'}}">{{localize "SAGA.Item.Broken"}}</span>{{/if}}
     {{#if attune}}<button type="button" class="roll" data-action="attuneBlade">{{localize "SAGA.Blade.attune"}}{{#if attuneAction}} {{{sagaAction attuneAction}}}{{/if}}</button>{{/if}}{{#if blade}}<button type="button" class="roll blade{{#if blade.lit}} is-lit{{/if}}" data-action="switchBlade" aria-pressed="{{blade.lit}}" style="--blade:{{blade.color}}"><i inert></i>{{#if blade.lit}}{{localize "SAGA.Blade.putOut"}} {{{sagaAction "free"}}}{{else}}{{localize "SAGA.Blade.light"}} {{{sagaAction "swift"}}}{{/if}}</button>{{/if}}
-    <span class="tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</span>
+    <span class="tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}{{#each picks.names}}<span class="tag">{{this}} <a role="button" data-action="unpickTalent" data-name="{{this}}" data-tooltip="{{localize 'SAGA.Talent.unpick' name=this}}"><i class="fa-solid fa-xmark" inert></i></a></span>{{/each}}</span>
     {{#if modes}}{{{sagaModes modes true}}}{{/if}}
     {{#if ammo}}<span class="saga-ammo mini{{#if ammo.empty}} empty{{else}}{{#if ammo.low}} low{{/if}}{{/if}}" data-tooltip="{{ammo.type}}: {{ammo.left}} / {{ammo.capacity}}. {{ammo.spareLabel}}">
       <i class="fa-solid fa-car-battery" inert></i>{{#if ammo.counted}}<span class="bar"><i style="width:{{ammo.pct}}%"></i></span><span class="num">{{ammo.left}}</span>{{/if}}

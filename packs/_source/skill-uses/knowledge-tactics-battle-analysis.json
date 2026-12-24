@@ -39,6 +39,8 @@
     "retryPer": "target",
     "consumes": [],
     "effects": [],
-    "scan": "wounds"
+    "scan": "wounds",
+    "scanVehiclesSkill": "useComputer",
+    "scanVehiclesDc": 15
   }
 }

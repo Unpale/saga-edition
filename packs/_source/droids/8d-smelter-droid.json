@@ -536,7 +536,8 @@
         ],
         "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -594,7 +595,8 @@
         ],
         "description": "<p>The droid ignores concealment from darkness, total concealment included.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -706,7 +708,8 @@
         "rules": [],
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -773,7 +776,8 @@
         "rules": [],
         "description": "<p>Built-in light droid armor that also gives a +10 equipment bonus to Fortitude Defense to resist fire and extreme heat.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "armor"
       },
       "effects": [],
       "folder": null,

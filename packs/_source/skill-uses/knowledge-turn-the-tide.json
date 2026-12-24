@@ -49,6 +49,7 @@
     ],
     "reach": 12,
     "inSight": true,
-    "everyEnemy": true
+    "everyEnemy": true,
+    "notFirstRound": true
   }
 }

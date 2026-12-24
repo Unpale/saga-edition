@@ -19,7 +19,7 @@ export const underAll = (names, under) => String(names ?? "").split(" & ").every
 const SHAPES = ["setAction", "setMaintain", "setArea", "areaTimes", "onTarget", "alsoSelf", "moreTargets", "rangeTimes", "rangeAny", "aroundTarget", "defensePenalty"];
 const GIVES = ["text", "steps", "stepsFormula", "damage", "heal", "tempHp", "attitude", "nextDamage", "addsDamage", "damageTimes", "setDamage", "totalTimes", "checkBonus", "trigger", "grants", "regains", "pushes", "shieldRating",
   "asAreaAttack", "sharesWithin", "fullDamage", "maintainFor", "hurtsNear", "lendsPower", "onVehicle", "insteadOf", "sizeMore", "movesTarget", "moveAnywhere", "moveTimes", "lendsResult", "atResult", "cardNote", "addsDescriptor",
-  "asStun", "plain", "contestEvery", "contestNoSize", "contestTimes", "contestPerSquare", "contestDamage", "areaFrom", "setEndsOn", "ignoresCondition", "harmsWeapon", "missesHalf", "ignoreDR", "atThreshold", "prone", "lastsTimes", "waivesCost"];
+  "asStun", "plain", "contestEvery", "contestNoSize", "contestTimes", "contestPerSquare", "contestDamage", "areaFrom", "setEndsOn", "ignoresCondition", "harmsWeapon", "atCharge", "missesHalf", "ignoreDR", "atThreshold", "prone", "lastsTimes", "waivesCost"];
 /** Whether an option only says how a power is used: it is then chosen beside what the power gives, not in its place. */
 export const isShape = def => SHAPES.some(key => !!def[key]) && !GIVES.some(key => !!def[key]) && !count(def.modifiers) && !count(def.statuses) && !count(def.rules) && !count(def.immune);
 
@@ -31,6 +31,12 @@ export const rebukeOf = (total, against) => (total < against) ? "" : (total >= a
 
 /** Steps an attitude moves: so many, and one more for every so many points over the defense. */
 export const attitudeSteps = (def, margin = 0) => (def.attitude ?? 0) + (((def.attitudePer ?? 0) > 0) ? Math.floor(Math.max(0, margin) / def.attitudePer) : 0);
+
+/** A weapon's damage reduction in the hands it is in: so many times as much where something of its bearer's wards it. A lightsaber ignores it otherwise. */
+export function weaponDR(weapon, { lightsaber = false } = {}) {
+  const ward = [...(weapon?.parent?.effects ?? [])].find(e => e.active && (e.flags?.["saga-edition"]?.wardsWeapon > 0) && (e.flags["saga-edition"].onWeapon === weapon.id))?.flags["saga-edition"].wardsWeapon ?? 0;
+  return (lightsaber && !ward) ? 0 : (weapon?.system.objectDr ?? 0) * (ward || 1);
+}
 
 /** Hit points a thing has left after damage, its damage reduction taken off: null when it has none to lose. */
 export const thingLeft = ({ hp = 0, dr = 0 }, damage) => (hp > 0) ? hp - Math.max(0, damage - dr) : null;

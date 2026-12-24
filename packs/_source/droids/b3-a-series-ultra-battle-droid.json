@@ -779,7 +779,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check to learn which allies and enemies in sight are at half hit points or less. With a DC 15 Use Computer check as well, it works on vehicles.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check to learn which allies and enemies in sight are at half hit points or less. With a DC 15 Use Computer check as well, it works on vehicles.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1265,7 +1265,8 @@
         ],
         "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -1321,7 +1322,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -1433,7 +1435,8 @@
         "rules": [],
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -1841,7 +1844,8 @@
         "rules": [],
         "description": "<p>Built-in medium droid armor. It does not reduce speed and does not stack with the armor bonus of worn armor.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "armor"
       },
       "effects": [],
       "folder": null,

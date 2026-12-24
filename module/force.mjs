@@ -123,11 +123,14 @@ export async function pulse(actor, p, tokens, line) {
   });
 }
 
-function judgePower(actor, token, s, total, natural, kinds, area = null, chosen = []) {
+/** What was true of the attack a power answered. */
+const answeredWhen = id => [...(game.messages.get(id ?? "")?.flags?.[ID]?.roll?.when ?? [])];
+
+function judgePower(actor, token, s, total, natural, kinds, area = null, chosen = [], tags = []) {
   const them = token.actor, wide = chosen.some(d => d.asAreaAttack), half = s.halfOnMiss || wide || chosen.some(d => d.missesHalf), key = wide ? "reflex" : s.versus;
   const entry = immuneTo(immunitiesAgainst(them, actor), [...kinds, `${key}Defense`]);
   if ( entry ) return { immune: true, by: immunityText(entry), beat: false, margin: 0, share: "none", note: "" };
-  const theirs = rollModifiers(them.system.modifiers?.reminders ?? [], [`defense.${key}`], "", { skipPlain: true, kinds, against: [actor.uuid] });
+  const theirs = rollModifiers(them.system.modifiers?.reminders ?? [], [`defense.${key}`], "", { skipPlain: true, kinds, against: [actor.uuid], tags });
   const size = s.sizeBonus ? (SAGA.powerSizeBonus[them.system.size] ?? 0) : 0;
   const defense = (them.system.defenses?.[key]?.total ?? 10) + theirs.bonus + size + guardOf(s, total) + chosen.reduce((n, d) => n + penaltyFor(them, actor, d), 0);
   const notes = size ? [game.i18n.format("SAGA.ForcePower.sizeNote", { bonus: size })] : [];
@@ -174,7 +177,7 @@ async function powerAttack(message) {
   const sabers = (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held"));
   if ( !sabers.length ) return ui.notifications.warn(P("noLightsaber", { name: actor.name }));
   const weapon = sabers[(p.attacksMade ?? 0) % sabers.length];
-  const made = await rollWeaponAttack(actor, weapon, { granted: { tags: [p.name, "form attack"] } });
+  const made = await rollWeaponAttack(actor, weapon, { granted: { tags: [p.name, "form attack"], as: p.attackAs ?? "" } });
   if ( !made || !message.canUserModify(game.user, "update") ) return;
   // Whether it hit is kept: some things wait for every attack to have hit.
   const r = (Array.isArray(made) ? made[0] : made)?.flags?.[ID]?.roll, v = r?.verdict;
@@ -271,6 +274,7 @@ export function regimenContext(actor) {
 /* -------------------------------------------- */
 
 import { squaresApart } from "./threat.mjs";
+import { oneStepLower } from "./mindfields.mjs";
 const P = (key, data) => data ? game.i18n.format(`SAGA.ForcePower.${key}`, data) : game.i18n.localize(`SAGA.ForcePower.${key}`);
 
 /**
@@ -291,10 +295,10 @@ export function powerOptions(actor, item) {
     damaging: () => !!(s.damage || (s.tiers ?? []).some(t => t.damage)), area: () => !!s.area, cone: () => s.area === "cone",
     fromSelf: () => ["cone", "around", "adjacent"].includes(s.area), maintained: () => !!s.maintain, single: () => !s.area, notLight: () => !desc.includes("lightSide"), notDark: () => !desc.includes("darkSide"),
     noDarkSide: () => darkSide === 0, darkSideIsWisdom: () => darkSide === (actor.system.abilities?.wis?.value ?? -1),
-    standardOrMove: () => ["standard", "move"].includes(s.action), selfOnly: () => !!s.selfOnly, ranged: () => (s.range ?? 0) > 1
+    standardOrMove: () => ["standard", "move"].includes(s.action), ofATurn: () => ["swift", "move", "standard"].includes(s.action), selfOnly: () => !!s.selfOnly, ranged: () => (s.range ?? 0) > 1
   };
   const fits = def => [...(def.needs ?? [])].every(key => holds[key]?.() ?? true) && (!def.needsItem || hasItem(actor.items, def.needsItem));
-  const changes = def => !!(def.aroundTarget || def.sharesWithin || def.fullDamage || def.setEndsOn || def.onTarget || def.alsoSelf || def.ignoresCondition || def.saysTarget || def.setAction || def.setMaintain || def.setArea || def.areaTimes || def.damageTimes || def.checkBonus || def.defensePenalty || def.addsDescriptor || def.ignoreDR || def.moreTargets || def.rangeTimes || def.rangeAny || def.moveAnywhere || def.onVehicle || def.contestEvery || def.contestNoSize || def.contestTimes || def.missesHalf || def.lastsTimes || def.harmsWeapon);
+  const changes = def => !!(def.aroundTarget || def.sharesWithin || def.fullDamage || def.setEndsOn || def.onTarget || def.alsoSelf || def.ignoresCondition || def.saysTarget || def.setAction || def.setMaintain || def.setArea || def.areaTimes || def.damageTimes || def.checkBonus || def.defensePenalty || def.addsDescriptor || def.ignoreDR || def.moreTargets || def.rangeTimes || def.rangeAny || def.moveAnywhere || def.onVehicle || def.contestEvery || def.contestNoSize || def.contestTimes || def.missesHalf || def.lastsTimes || def.harmsWeapon || def.rerollsPower);
   // (Its own options: those with a price, and the alternatives its user picks one of.)
   const own = (s.effects ?? []).map((def, index) => ({ from: item, def, index, own: true })).filter(o => (o.def.cost || o.def.optional) && !o.def.trigger);
   const lore = [...(actor.itemTypes.forceTechnique ?? []).filter(l => (l.system.power ?? "").trim().toLowerCase() === name), ...(actor.itemTypes.forceSecret ?? [])]
@@ -336,7 +340,7 @@ function powerShape(s, always, picks = []) {
  * Choose whom a power is aimed at, up to so many, from those on the map within its reach: those targeted already come
  * ticked. Returns the tokens chosen, or null when the choice is put aside.
  */
-async function chooseTargets(actor, item, { most = Infinity, within = 0 } = {}) {
+export async function chooseTargets(actor, item, { most = Infinity, within = 0 } = {}) {
   if ( !canvas?.ready ) return null;
   const own = actor.getActiveTokens?.()[0] ?? null, grid = canvas.scene.grid.size;
   const away = t => own ? squaresApart(placeOf(own.document), placeOf(t.document), grid) : 0;
@@ -383,6 +387,9 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   const answered = (s.rebukes && !maintain) ? powerAnswered(actor, answering, Math.max(0, ...bearing.map(o => o.from.system.answersWithin ?? 0), ...(actor.itemTypes.forceTechnique ?? []).filter(l => ((l.system.power ?? "").trim().toLowerCase() === item.name.trim().toLowerCase()) && [...(l.system.answers ?? [])].includes("allyPower")).map(l => l.system.answersWithin || 12))) : null;
   if ( maintain && !(keeping && marker().length) ) return ui.notifications.warn(P("notMaintained", { name: item.name }));
   if ( s.spent && !maintain ) return ui.notifications.warn(P("isSpent", { name: item.name }));
+  // Not on one who has already held out against it, where something keeps it from being tried on them again.
+  const mind = await import("./minddeeds.mjs");
+  if ( !s.area && !plain && mind.refusedPower(actor, item.name, game.user.targets) ) return;
   // Its action is taken once the dialog is confirmed; one that takes several is paid for first.
   const several = !maintain && !free && ((s.actionTimes ?? 1) > 1);
   if ( several && !(await takeAction(actor, s.action, { times: s.actionTimes, what: item.name })) ) return;
@@ -480,17 +487,17 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
     ${split ? list("power.cost", picks.filter(o => !shapes.includes(o)), P("optionWhat")) + list("power.shape", shapes, P("optionShape")) : list("power.cost", picks, "")}
     ${picks.some(o => o.def.cost === "forcePoint") ? `<p class="hint">${escape(P("forcePointEither"))}</p>` : ""}</fieldset>` : "";
   // Set against an attack made on its user: that attack's roll is asked for, the latest one aimed at them offered.
-  const lastAttack = s.versusAttack ? game.messages.contents.toReversed().find(m => { const v = m.flags?.[ID]?.roll?.verdict; return (v?.kind === "attack") && (v.target === actor.uuid); })?.flags[ID].roll.total : null;
+  const attackOn = s.versusAttack ? game.messages.contents.toReversed().find(m => { const v = m.flags?.[ID]?.roll?.verdict; return (v?.kind === "attack") && (v.target === actor.uuid); }) : null, lastAttack = attackOn?.flags[ID].roll.total ?? null;
   const asks = s.versusAttack ? `<fieldset class="saga-use"><legend>${escape(P("incomingHead"))}</legend>
     <div class="cover-line"><span class="who">${escape(P("attackToBeat"))}</span><input type="number" name="power.attack" value="${lastAttack ?? ""}" step="1"></div></fieldset>` : "";
   let incoming = null, incomingFrom = "";
   // Who made the attack that was offered: what the power does about that attack is then for their damage alone.
-  const lastAttacker = s.versusAttack ? (game.messages.contents.toReversed().find(m => { const v = m.flags?.[ID]?.roll?.verdict; return (v?.kind === "attack") && (v.target === actor.uuid); })?.flags[ID].roll.actor ?? "") : "";
+  const lastAttacker = attackOn?.flags[ID].roll.actor ?? "";
   const actionFor = pick => free ? "" : maintain ? keeping : several ? "" : powerShape(s, always, pick).action;
   const against = answered ? [P("rebukeAgainst", { name: game.messages.get(answered.message.id)?.flags?.[ID]?.power?.name ?? "", total: answered.message.flags[ID].power.ctx?.reflected?.dc ?? answered.message.flags[ID].roll?.total ?? 0 })] : [];
   const message = await promptCheck(actor, { mod: actor.system.skills.useTheForce.total, flavor: `${item.name} (${game.i18n.localize("TYPES.Item.forcePower")}${maintain ? `, ${P("maintained")}` : ""})`,
     targets: ["skill.useTheForce", "skill.all"],
-    use: { action: actionFor(stays), actionOf: picked => actionFor(pickOf(picked)), versus: s.versus || "", kinds, take20: false, power: item.uuid, html: html + asks,
+    use: { action: actionFor(stays), actionOf: picked => actionFor(pickOf(picked)), chargeOf: picked => pickOf(picked).some(o => o.def.atCharge), versus: s.versus || "", kinds, take20: false, power: item.uuid, html: html + asks,
       // What is added to a creature's defense against this use: for its size where the power says so, less what the chosen option takes off.
       versusExtra: them => (s.sizeBonus ? (SAGA.powerSizeBonus[them.system.size] ?? 0) : 0) + guardOf(s, 0) + bought.reduce((n, o) => n + penaltyFor(them, actor, o.def), 0),
       tags: [item.name, "force power", ...desc, ...(s.tags ?? [])],
@@ -508,6 +515,7 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
           if ( ["talent", "feat", "class"].includes(o.from.type) ) { await spendItemUse(o.from); const n = usesOf(actor, o.from, o.index); if ( n ) await o.from.setFlag(ID, `uses.${n.key}`, { n: n.used + 1, per: o.def.usesPer || "encounter" }); if ( o.def.action ) await takeAction(actor, o.def.action, { what: o.from.name }); }
         }
         await aim(powerShape(s, always, bought));
+        if ( powerShape(s, always, bought).area || !game.user.isGM ) mind.leaveBarred(actor, item.name);
       },
       resolve: (picked = {}) => {
         const chosen = pickOf(picked), counts = [...(chosen.some(o => o.def.plain) ? [] : always), ...stays, ...chosen], bonus = counts.filter(o => o.def.checkBonus);
@@ -515,14 +523,15 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
         const eased = counts.find(o => o.def.ignoresCondition);
         const penalty = SAGA.conditionTrack[actor.system.condition ?? 0]?.penalty ?? 0;
         const level = actor.system.level ?? 0, noted = chosen.filter(o => o.def.cardNote).map(o => o.def.cardNote.replace(/@halfLevel\b/g, String(Math.floor(level / 2))).replace(/@level\b/g, String(level)));
-        return { notes: [...said, ...against, ...chosen.map(o => P("optionUsed", { name: priced(o) })), ...noted], fixed: [...bonus.map(o => ({ value: o.def.checkBonus, label: o.own ? (o.def.label || item.name) : o.from.name })),
+        return { rerolls: chosen.filter(o => o.def.rerollsPower).map(o => ({ label: o.from.name, source: o.from.name, item: o.from.id, index: -1, per: "", max: 1, span: "", action: "", keep: o.def.rerollsPower, bonus: 0, forceBack: false, withSkill: "", costsForce: false, needsForce: false })),
+          notes: [...said, ...against, ...chosen.map(o => P("optionUsed", { name: priced(o) })), ...noted], fixed: [...bonus.map(o => ({ value: o.def.checkBonus, label: o.own ? (o.def.label || item.name) : o.from.name })),
           ...((eased && penalty) ? [{ value: -penalty, label: `${eased.from.name}: ${P("noConditionPenalty")}` }] : [])] };
       } } });
   if ( !message ) return;
   const ref = o => ({ item: o.from.uuid, index: o.index });
   // (Linked to a second power, this one is not altered by anything either.)
   const bare = plain || bought.some(o => o.def.plain), counted = bare ? [] : always, shape = powerShape(s, counted, bought), [paid = null, shaper = null] = bought;
-  const settled = await settlePower(actor, item, message, message.rolls?.[0]?.total ?? 0, { maintain, kinds, area, incoming, incomingFrom,
+  const settled = await settlePower(actor, item, message, message.rolls?.[0]?.total ?? 0, { maintain, kinds, area, incoming, incomingFrom, shot: incomingFrom ? attackOn.id : "",
     // The power's own paid option by its place among its effects; one from a technique or a secret by where it lives.
     paid: paid?.own ? paid.index : null, option: (paid && !paid.own) ? ref(paid) : null, always: counted.map(ref),
     shaper: shaper ? ref(shaper) : null, plain: bare, last, chosen: bought.filter(o => o.def.staysChosen).map(ref),
@@ -551,6 +560,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   // (Those who turned it aside are left out of it; with nobody left it comes to nothing.)
   const aimed = all.filter(t => !(ctx.spared ?? []).includes(t.id)), aside = (all.length > 0) && !aimed.length;
   const target = aimed[0] ?? null;
+  // What some of them made of it: the result a step lower, for them alone or, where that is everyone, for the power.
+  const lows = aimed.filter(t => (ctx.lowered ?? []).includes(t.id)), lesser = lows.length ? oneStepLower(s, total) : total, allLow = lows.length === aimed.length, reached = allLow ? lesser : total, some = !allLow && (lesser !== total);
   const where = r => { const from = r ? (unleashedAt(r.item) ?? fromUuidSync(r.item)) : null; return from ? { from, index: r.index, def: from.system.effects?.[r.index] } : null; };
   // What was chosen for this use: the power's own option, or one from a technique or a secret.
   const paid = ctx.option ? where(ctx.option) : ((ctx.paid ?? null) === null) ? null : { from: item, index: ctx.paid, def: s.effects[ctx.paid] };
@@ -600,7 +611,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   }
   const strengths = against ? aimed.map(token => { const had = ctx.strength[token.id], margin = had.immune ? 0 : total - had.total; return { token, immune: !!had.immune, by: had.immune ?? "", beat: margin > 0, margin, share: "none",
     note: had.immune ? "" : game.i18n.format("SAGA.Contest.rolled", { total: had.total, die: had.die, mod: `${(had.mod < 0) ? "\u2212" : "+"}${Math.abs(had.mod)}` }) }; }) : null;
-  const many = (s.pushEvery && strengths.length) ? strengths : (s.versus && ((aimed.length > 1) || ((s.areaAttack || used.some(o => o.def.asAreaAttack)) && aimed.length))) ? aimed.map(token => ({ token, ...judgePower(actor, token, s, total, natural, kinds, area, used.map(o => o.def)) })) : null;
+  const many = (s.pushEvery && strengths.length) ? strengths : (s.versus && ((aimed.length > 1) || ((s.areaAttack || used.some(o => o.def.asAreaAttack)) && aimed.length))) ? aimed.map(token => ({ token, ...judgePower(actor, token, s, total, natural, kinds, area, used.map(o => o.def), [item.name, "force power", ...(s.descriptors ?? [])].map(t => String(t).toLowerCase())) })) : null;
   // How far each creature was beaten: some powers do more the further the check went past its defense.
   // Set against an attack made on its user: whether the check equals or beats that attack's roll.
   const incoming = (s.versusAttack && Number.isFinite(ctx.incoming)) ? ctx.incoming : null;
@@ -608,7 +619,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const margins = (incoming !== null) ? (beaten ? [{ token: null, margin: total - incoming }] : [])
     : many ? many.filter(m => m.beat).map(m => ({ token: m.token, margin: m.margin })) : ((beat && target) ? [{ token: target, margin: total - defense }] : []);
   const anyBeat = many ? many.some(m => m.beat) : null;
-  const out = powerOutcome(s.toObject().tiers, total, many ? true : beat, { damage: s.damage, halfOnMiss: many ? false : (s.halfOnMiss || used.some(o => o.def.missesHalf)) });
+  const out = powerOutcome(s.toObject().tiers, reached, many ? true : beat, { damage: s.damage, halfOnMiss: many ? false : (s.halfOnMiss || used.some(o => o.def.missesHalf)) });
   if ( aside ) Object.assign(out, { works: false, half: false, damage: "" });
   // How far each was beaten, for what grows with it, and how many times as long what it gives lasts.
   const vars = { total, over: Object.fromEntries(margins.filter(m => m.token).map(m => [m.token.actor.uuid, m.margin])), lasts: used.reduce((n, o) => n * (o.def.lastsTimes || 1), 1) };
@@ -622,7 +633,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   }
   const lines = [];
   // Set against another's Force power.
-  const back = ctx.answers ? await rebuke(ctx, total) : null;
+  const back = ctx.answers ? await rebuke(ctx, total, actor, item.name) : null;
   if ( back ) lines.push(...back.lines);
   if ( incoming !== null ) lines.push(P(beaten ? "beatsAttack" : "failsAttack", { roll: incoming }));
   // Aimed at someone farther than it reaches: said, not refused.
@@ -632,7 +643,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     if ( n > reach ) once.push(P("outOfReach", { name: t.name, n, reach }));
   }
   if ( out.works ) lines.push(out.tier ? P("reaches", { dc: out.tier.dc }) : P("works"));
-  else lines.push(out.half ? P("halfOnly", { name: target?.name ?? "" }) : (s.tiers?.length && !regimenTier(s.toObject().tiers, total)) ? P("tooLow", { dc: Math.min(...s.tiers.map(t => t.dc)) }) : P("resisted", { name: target?.name ?? "" }));
+  else lines.push(out.half ? P("halfOnly", { name: target?.name ?? "" }) : (s.tiers?.length && !regimenTier(s.toObject().tiers, reached)) ? P("tooLow", { dc: Math.min(...s.tiers.map(t => t.dc)) }) : P("resisted", { name: target?.name ?? "" }));
   const body = out.works ? (out.tier?.text || s.description || "") : "";
   // Shared with friends who stand near: what the result gives its user goes on them too.
   const sharing = (paid?.def?.sharesWithin && out.works) ? (await import("./triggers.mjs")).nearTo(actor, paid.def.sharesWithin, "allies") : [];
@@ -640,7 +651,11 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   // (What is chosen may stand in place of all the power gives.)
   const stead = !!paid?.def?.insteadOf && out.works;
   // What the result gives is put in place by the roll: the highest effect reached.
-  const given = stead ? "" : await applyPowerResult(actor, item.uuid, total, many ? anyBeat : beat, { margins, kept: maintain, works: out.works, waive: !!paid?.def?.waivesCost, given: (ctx.given ??= {}), extra: always, bent, vars, late, tokens: many ? many.filter(m => m.beat).map(m => m.token) : aimed });
+  if ( lesser !== total ) lines.push(game.i18n.format("SAGA.Deed.lowered", { source: ctx.loweredBy || lows.map(t => t.name).join(", ") }));
+  const given = stead ? "" : await applyPowerResult(actor, item.uuid, reached, many ? anyBeat : beat, { margins, kept: maintain, works: out.works, waive: !!paid?.def?.waivesCost, given: (ctx.given ??= {}), extra: always, bent, vars, late, tokens: (many ? many.filter(m => m.beat).map(m => m.token) : aimed).filter(t => !some || !lows.includes(t)) });
+  // (Those it does less to, each what the lesser result gives.)
+  const less = some ? (many ? many.filter(m => m.beat).map(m => m.token) : aimed).filter(t => lows.includes(t)) : [];
+  if ( less.length && !stead ) await applyPowerResult(actor, item.uuid, lesser, true, { kept: maintain, works: out.works, given: ctx.given, extra: always, bent, vars, late, tokens: less, onlyThem: true });
   if ( given ) lines.push(given);
   // What it gives its user goes on the vehicle they are aboard instead.
   if ( fresh && out.works && paid?.def?.onVehicle ) lines.push(await ontoVehicle(actor, item));
@@ -655,7 +670,12 @@ export async function settlePower(actor, item, message, total, ctx, first = true
       damage: had.hurt ? "" : (s.pushDamage || used.map(o => o.def.contestDamage).filter(Boolean).at(-1) || ""), extra: used.map(o => o.def.addsDamage).filter(Boolean).join(" + "), perSquare: used.some(o => o.def.contestPerSquare) });
     if ( had.line ) lines.push(had.line);
   }
-  if ( first && out.works ) { const moved = await moveByPower(actor, item, total, used, aimed[0] ?? null); if ( moved ) once.push(moved); }
+  if ( first && out.works ) {
+    const stood = target ? { x: target.document.x, y: target.document.y } : null, note = {}, moved = await moveByPower(actor, item, total, used, target, note);
+    if ( moved ) once.push(moved);
+    // (In the air, it may set its own strength against the power.)
+    if ( s.grappleAnswers && note.moved && stood ) ctx.fights = (await import("./minddeeds.mjs")).resistance(target, stood);
+  }
   // A powered item of the target's emptied: by the highest result reached.
   const drains = (first && out.works) ? (s.effects ?? []).filter(d => d.drainsItem && (total >= (d.atResult || 0))).sort((a, b) => (b.atResult || 0) - (a.atResult || 0))[0] : null;
   if ( drains && target ) { const line = await drainFrom(actor, target.actor, drains, used.reduce((n, o) => n + (o.def.sizeMore || 0), 0)); if ( line ) once.push(line); }
@@ -671,7 +691,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   // The Force Point spent on the power itself: what it buys, if the power worked, and none can now be added to the roll.
   if ( paid ) {
     // (What it buys against the attack it was set against needs that attack's roll beaten.)
-    const buys = out.works && (!paid.def.nextDamage || beaten) && (total >= (paid.def.atResult || 0));
+    const buys = out.works && (!paid.def.nextDamage || beaten) && (reached >= (paid.def.atResult || 0));
     // (One that waits on the check meeting a creature's damage threshold goes only on those it does.)
     let onto = (many ? many.filter(m => m.beat).map(m => m.token) : aimed).filter(t => !paid.def.atThreshold || (total >= (t.actor.system.threshold?.total ?? Infinity)));
     // (One of them, where it is for one: picked, and the same one if it is worked out again.)
@@ -682,7 +702,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     }
     if ( buys && !ctx.paidGiven ) { if ( !(late && paid.def.onPulse) ) await useEffect(actor, paid.from, paid.index, { free: true, vars, endsOn: bent.endsOn, asTarget: bent.asTarget, alsoSelf: bent.alsoSelf, tokens: onto }); ctx.paidGiven = true;
       // (What it lets its user do besides: at once, or on their next turn.)
-      if ( paid.def.grants || isDeed(paid.def) ) await (await import("./triggers.mjs")).giveBesides(actor, paid.from, paid.def, { vars: { total, area: filled } });
+      if ( paid.def.grants || isDeed(paid.def) ) await (await import("./triggers.mjs")).giveBesides(actor, paid.from, paid.def, { vars: { total, area: filled, shot: ctx.shot ?? "" } });
     }
     // (One that only says something on the card puts nothing in force.)
     const onlySays = paid.def.cardNote && !(paid.def.modifiers?.length) && !paid.def.text && !(paid.def.statuses?.length);
@@ -732,16 +752,19 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const times = used.reduce((n, o) => n * (o.def.damageTimes || 1), 1);
   const instead = out.damage ? used.map(o => o.def.setDamage).filter(Boolean).at(-1) : "";
   const plain = (instead || out.damage) && foundry.dice.Roll.validate(instead || out.damage) ? (instead || out.damage) : "";
-  const base = (times === 1) ? plain : plain.replace(/(\d+)d(\d+)/g, (m, n, d) => `${Math.max(1, Math.floor(Number(n) * times))}d${d}`);
+  const timed = text => (times === 1) ? text : text.replace(/(\d+)d(\d+)/g, (m, n, d) => `${Math.max(1, Math.floor(Number(n) * times))}d${d}`), base = timed(plain);
   // Dice the paid option adds go into the power's own damage roll.
   const touched = [...(aimed.some(t => (t.actor.system.darkSide ?? 0) >= 1) ? ["targetDarkSide"] : []), ...(aimed.some(t => t.actor.statuses?.has("flatFooted") || flatFootedTo(t.actor, actor)) ? ["targetFlatFooted"] : []), ...(dark ? ["darkSidePower"] : [])], words = [item.name, "force power", ...(s.descriptors ?? []), ...(s.tags ?? [])].map(t => String(t).toLowerCase());
   const bears = rollModifiers(actor.system.modifiers?.reminders ?? [], ["power.damage"], "", { tags: words, when: touched }), flat = bears.bonus + (actor.system.modifiers?.totals?.["power.damage"] ?? 0);
   const more = !out.works ? "" : [...used.map(o => o.def.addsDamage ? readyDice(o.def.addsDamage.replace(/@die/g, plain.match(/d(\d+)/)?.[1] ?? "6"), formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: o.from.system.tree })) : ""), ...bears.extra, flat ? String(flat) : ""].filter(part => part && foundry.dice.Roll.validate(part)).join(" + ");
   const whole = used.reduce((n, o) => n * (o.def.totalTimes || 1), 1) * ((s.critDoubles && (natural === 20)) ? 2 : 1), summed = (base && more) ? `${base} + ${more}` : base;
   const dice = (summed && (whole !== 1)) ? `(${summed}) * ${whole}` : summed;
+  // (Those it does less to: the lesser result's own dice, or none.)
+  const lowOut = some ? powerOutcome(s.toObject().tiers, lesser, true, { damage: s.damage }) : null;
+  const lessFor = m => (!some || !lows.includes(m.token)) ? {} : !lowOut.works ? { share: "none" } : (base && !instead && lowOut.damage && (lowOut.damage !== out.damage)) ? { lowDice: dice.replace(base, timed(lowOut.damage)) } : {};
   // One line for each creature: whether it was beaten, and its share of any damage.
   const rows = many ? many.map(m => ({ scene: m.token.document.parent.id, token: m.token.id, name: m.token.name, cover: "none",
-    share: m.share, note: m.immune ? m.by : m.note,
+    share: m.share, note: m.immune ? m.by : m.note, ...lessFor(m),
     label: m.immune ? game.i18n.localize("SAGA.ForcePower.immuneRow") : dice ? "" : game.i18n.localize(m.beat ? "SAGA.Card.beats" : "SAGA.Card.fails") })) : null;
   await markWards();
   // In a fight, damage that falls on a later moment waits for it: kept with the marker on the user, rolled then.
@@ -756,7 +779,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     lines.push(P(`later.${later}`, { dice, name: actor.name }));
   }
   const struck = many ? many.filter(m => m.beat).map(m => m.token) : (beat === false) ? [] : aimed;
-  if ( !maintain && !aside ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success: out.works, tokens: out.works ? struck : aimed, tags: [...T.powerTags(item), ...kinds, ...((natural === 20) ? ["natural20"] : [])], versus: s.versus || "", total, power: true })), 300);
+  if ( !maintain && !aside ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success: out.works, tokens: out.works ? struck : aimed, tags: [...T.powerTags(item), ...kinds, ...((natural === 20) ? ["natural20"] : [])], versus: s.versus || "", total, power: true, powerName: item.name, when: beaten ? answeredWhen(ctx.shot) : [],
+    held: (many && out.works) ? many.filter(m => !m.beat && !m.immune).map(m => m.token) : [] })), 300);
   // What came of it is said on the check's own card, and its damage is rolled into that card.
   const was = message.flags?.[ID]?.roll?.card ?? {};
   // What the check itself said stays; what the power made of it is said afresh each time it is worked out.
@@ -770,18 +794,18 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const flung = (s.hurls && out.works && dice && !ctx.hurled) ? { dice, reach: ctx.shape?.reach ?? s.range ?? 0, item: item.id, what: target ? { scene: target.document.parent.id, token: target.id } : null } : null;
   return message.update({
     [`flags.${ID}.disarm`]: disarm,
-    ...((aside && rolled) ? { [`flags.${ID}.damage`]: null, [`flags.${ID}.roll.damageRoll`]: null } : {}),
+    ...(((aside || (allLow && lows.length && (dice !== (message.flags?.[ID]?.power?.dice ?? dice)))) && rolled) ? { [`flags.${ID}.damage`]: null, [`flags.${ID}.roll.damageRoll`]: null } : {}),
     [`flags.${ID}.roll.card.outcome`]: [...said, ...lines, ...once],
     // Damage already rolled is shared out again by the new result.
-    ...((rolled && rows) ? { [`flags.${ID}.damage.area`]: shareRows(keepMore(rows, rolled.area), rolled.total) } : {}),
+    ...((rolled && rows) ? { [`flags.${ID}.damage.area`]: shareRows(await lesserDice(keepMore(rows, rolled.area), rolled.total, rolled.area), rolled.total) } : {}),
     [`flags.${ID}.roll.card.text`]: (out.works && out.tier?.text) ? out.tier.text : "",
     [`flags.${ID}.roll.card.special`]: s.special ?? "",
     ...(rows ? { [`flags.${ID}.roll.area`]: rows } : {}),
     [`flags.${ID}.roll.kept`]: maintain,
     [`flags.${ID}.power`]: { actor: actor.uuid, name: item.name, dice: (later || s.hurls) ? "" : dice, half: out.half, stun: used.some(o => o.def.asStun), ion: !!s.ion, type: s.damageType ?? "", full: used.some(o => o.def.fullDamage), ignoreDR: used.some(o => o.def.ignoreDR), area: rows ?? [], areaAttack: !!(s.areaAttack || used.some(o => o.def.asAreaAttack)),
-      hurl: flung, turn: back?.turn ?? null, missHalf: !!s.attacksMissHalf || used.some(o => o.def.missesHalf), disarms: (s.disarms && !s.versus) ? disarmAfter(s, total, harms) : null,
+      hurl: flung, turn: back?.turn ?? null, fights: ctx.fights ? { ...ctx.fights, done: !!ctx.fought } : null, missHalf: !!s.attacksMissHalf || used.some(o => o.def.missesHalf), disarms: (s.disarms && !s.versus) ? disarmAfter(s, total, harms) : null,
       // The attacks it grants, once a result is reached (whether or not a defense was beaten), and how many were made.
-      attacks: (s.attacks && (!s.tiers?.length || regimenTier(s.toObject().tiers, total))) ? s.attacks : 0, attacksMade: message.flags?.[ID]?.power?.attacksMade ?? 0,
+      attackAs: used.some(o => o.def.atCharge) ? "charge" : "", attacks: (s.attacks && (!s.tiers?.length || regimenTier(s.toObject().tiers, reached))) ? s.attacks : 0, attacksMade: message.flags?.[ID]?.power?.attacksMade ?? 0,
       base: said, once, ctx: { ...ctx, item: item.uuid }, targets: (ctx.targets ?? []).filter(t => !(ctx.spared ?? []).includes(t.token)) } });
 }
 
@@ -791,11 +815,11 @@ export async function settlePower(actor, item, message, total, ctx, first = true
  * replaces it. Set against a defense that was not beaten, nothing is given.
  * @returns {Promise<string>}  A line for the card, or ""
  */
-export async function applyPowerResult(actor, uuid, total, beat = null, { tokens = null, margins = null, kept = false, works = false, waive = false, given = null, extra = [], bent = {}, vars = { total }, late = false } = {}) {
+export async function applyPowerResult(actor, uuid, total, beat = null, { tokens = null, margins = null, kept = false, works = false, waive = false, given = null, extra = [], bent = {}, vars = { total }, late = false, onlyThem = false } = {}) {
   const item = await fromUuid(uuid);
   if ( !item || !actor?.isOwner ) return "";
   // Some belong only to the first use of a power that is kept going, some only to keeping it going.
-  const all = [...(item.system.effects ?? []).map((def, index) => ({ def, index, from: item })), ...extra.map(o => ({ def: o.def, index: o.index, from: o.from }))].filter(e => !e.def.afterHits && !(e.def.movesTarget > 0) && !e.def.drainsItem && !(item.system.disarms && e.def.defensePenalty) && !(late && e.def.onPulse) && (!e.def.needsItem || hasItem(actor.items, e.def.needsItem)) && (!e.def.whenKept || (e.def.whenKept === (kept ? "kept" : "first"))));
+  const all = [...(item.system.effects ?? []).map((def, index) => ({ def, index, from: item })), ...extra.map(o => ({ def: o.def, index: o.index, from: o.from }))].filter(e => !e.def.afterHits && !(onlyThem && (e.def.applies === "self") && !bent.asTarget) && !(e.def.movesTarget > 0) && !e.def.drainsItem && !(item.system.disarms && e.def.defensePenalty) && !(late && e.def.onPulse) && (!e.def.needsItem || hasItem(actor.items, e.def.needsItem)) && (!e.def.whenKept || (e.def.whenKept === (kept ? "kept" : "first"))));
   const tied = all.filter(e => !e.def.isCost && (e.def.atResult > 0));
   const byMargin = all.filter(e => !e.def.isCost && (e.def.atMargin !== null) && (e.def.atMargin !== undefined));
   // Its price: paid by its user whenever it works, once for one roll, unless a paid option spares them.
@@ -807,13 +831,13 @@ export async function applyPowerResult(actor, uuid, total, beat = null, { tokens
   if ( !tied.length && !byMargin.length ) return "";
   // (A Shield Rating is not made new again by keeping its power going.)
   const old = actor.effects.filter(e => (e.origin === item.uuid) && !(kept && (e.flags?.[ID]?.shieldMax > 0)) && ((e.flags?.[ID]?.atResult > 0) || (e.flags?.[ID]?.atMargin !== null && e.flags?.[ID]?.atMargin !== undefined))).map(e => e.id);
-  if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
+  if ( old.length && !onlyThem ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
   const said = [];
   // By the total: everything the highest result reached gives.
   // (What a technique or a secret adds is given besides, wherever its own result is reached.)
   const own = e => e.from === item, aimedNow = (tokens?.[0] ?? [...(game.user.targets ?? [])][0])?.actor ?? null;
   const top = (beat === false) ? 0 : Math.max(0, ...tied.filter(e => own(e) && (total >= e.def.atResult)).map(e => e.def.atResult));
-  for ( const e of tied.filter(x => own(x) ? (top && ((x.def.atResult === top) || (x.def.atResult === 1))) : ((beat !== false) && (total >= x.def.atResult) && (!x.def.alsoVersus || !aimedNow || (total >= (aimedNow.system.defenses?.[x.def.alsoVersus]?.total ?? Infinity))))) ) { await useEffect(actor, e.from, e.index, { free: true, waive, given, vars, ...(own(e) ? bent : {}), ...(tokens ? { tokens } : {}) }); said.push(e.def.label || item.name); }
+  for ( const e of tied.filter(x => own(x) ? (top && ((x.def.atResult === top) || ((x.def.atResult === 1) && works))) : ((beat !== false) && (total >= x.def.atResult) && (!x.def.alsoVersus || !aimedNow || (total >= (aimedNow.system.defenses?.[x.def.alsoVersus]?.total ?? Infinity))))) ) { await useEffect(actor, e.from, e.index, { free: true, waive, given, vars, ...(own(e) ? bent : {}), ...(tokens ? { tokens } : {}) }); said.push(e.def.label || item.name); }
   // By the margin: each creature beaten gets the highest one its own margin reaches.
   for ( const m of (margins ?? []) ) {
     const best = byMargin.filter(e => own(e) && (m.margin >= e.def.atMargin)).sort((a, b) => b.def.atMargin - a.def.atMargin)[0];
@@ -825,6 +849,17 @@ export async function applyPowerResult(actor, uuid, total, beat = null, { tokens
     }
   }
   return said.length ? P("given", { name: [...new Set(said)].join(", ") }) : "";
+}
+
+/** Those a power does less to take dice of their own: what those come to, kept on the row as the difference from the power's roll. */
+async function lesserDice(rows, dealt, before = []) {
+  const out = [];
+  for ( const t of (rows ?? []) ) {
+    if ( !t.lowDice ) { out.push(t); continue; }
+    if ( (before ?? []).some(o => (o.token === t.token) && o.lowRolled) ) { out.push({ ...t, lowRolled: true }); continue; }
+    out.push({ ...t, lowRolled: true, more: (t.more ?? 0) + (await new foundry.dice.Roll(t.lowDice).evaluate()).total - dealt });
+  }
+  return out;
 }
 
 /** Roll the damage of a power from its card. Damage from the Force is not of any other type. */
@@ -840,13 +875,13 @@ async function rollPowerDamage(power, how, message) {
     [`flags.${ID}.roll.damageRoll`]: { total: dealt, formula: roll.formula, types: power.stun ? ["stun"] : power.ion ? ["ion"] : [], notes: (how === "half") ? [P("halved", { dealt })] : [] },
     [`flags.${ID}.damage`]: { total: dealt, ignoreDR: !!power.ignoreDR, kind: power.stun ? "stun" : power.ion ? "ion" : "", notHalved: !!power.full, types: power.stun ? ["stun"] : power.ion ? ["ion"] : [power.type || "force"],
       // Each creature it was set against takes its own share: all of it when beaten, half or none when not.
-      area: shareRows(power.areaAttack ? await groupDice(power.area, power.dice) : power.area, dealt),
+      area: shareRows(await lesserDice(power.areaAttack ? await groupDice(power.area, power.dice) : power.area, dealt), dealt),
       actor: actor.uuid, when: [], targets: (power.area ?? []).length ? [] : (power.targets ?? []) } });
 }
 
 /** A power goes to an ally for one use, or one an ally knows comes to its user. Gone at the end of the taker's next turn, or with its use. */
 /** Fold Space and the like: what the highest band reached moves, picked on the map, so far or anywhere in sight. */
-async function moveByPower(actor, item, total, used, target) {
+async function moveByPower(actor, item, total, used, target, note = {}) {
   const band = (item.system.effects ?? []).filter(d => (d.movesTarget > 0) && (total >= (d.atResult || 0))).sort((a, b) => (b.atResult || 0) - (a.atResult || 0))[0];
   if ( !band || !canvas?.ready ) return "";
   const { pickTarget } = await import("./effects.mjs"), token = target ?? await pickTarget(actor, item.name);
@@ -858,6 +893,7 @@ async function moveByPower(actor, item, total, used, target) {
   const anywhere = used.some(o => o.def.moveAnywhere), far = anywhere ? Infinity : band.movesTarget * used.reduce((n, o) => n * (o.def.moveTimes || 1), 1);
   const { pickPlace } = await import("./triggers.mjs"), at = await pickPlace(token.document, far, item.name);
   if ( !at ) return "";
+  note.moved = true;
   await relay("pushToken", { uuid: token.document.uuid, x: at.x, y: at.y });
   return P("movedBy", { name: token.name, n: Math.max(Math.abs(at.x - token.document.x), Math.abs(at.y - token.document.y)) / canvas.grid.size });
 }

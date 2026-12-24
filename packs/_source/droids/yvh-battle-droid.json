@@ -1316,7 +1316,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check to learn which allies and enemies in sight are at half hit points or less. With a DC 15 Use Computer check as well, it works on vehicles.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a swift action, make a DC 15 Knowledge (Tactics) check to learn which allies and enemies in sight are at half hit points or less. With a DC 15 Use Computer check as well, it works on vehicles.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1729,7 +1729,8 @@
         ],
         "description": "<p>The droid ignores concealment from darkness, total concealment included.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -1796,7 +1797,8 @@
         ],
         "description": "<p>Gives the droid a +2 equipment bonus on Perception checks and low-light vision, so it ignores concealment from darkness (but not total concealment).</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -1852,7 +1854,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -1974,7 +1977,8 @@
         "rules": [],
         "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 10 Intelligence check to identify and understand it.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "translator"
       },
       "effects": [],
       "folder": null,
@@ -2040,7 +2044,8 @@
         "rules": [],
         "description": "<p>Sensors tuned to Yuuzhan Vong, even disguised ones: +10 on Perception checks to detect Yuuzhan Vong within 12 squares and in line of sight of the droid.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "sensors"
       },
       "effects": [],
       "folder": null,
@@ -2096,7 +2101,8 @@
         "rules": [],
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -2313,7 +2319,8 @@
         "rules": [],
         "description": "<p>Built-in heavy droid armor that also gives a +2 equipment bonus to Fortitude Defense. A droid running in heavy armor moves at most 3 times its speed.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "armor"
       },
       "effects": [],
       "folder": null,

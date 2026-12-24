@@ -1,4 +1,5 @@
 import { sheetView } from "../organizations.mjs";
+import { powerMix } from "../mindfields.mjs";
 import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA, hpMode } from "../config.mjs";
 import { rollModifiers, actionFor } from "../modifiers.mjs";
@@ -39,9 +40,13 @@ import { performRegimen, useSecret, mayJoinTradition, regimenContext, usePower, 
 import { unleashedContext, useUnleashed } from "../unleashed.mjs";
 import { followersContext, followerAct } from "../followers.mjs";
 import { droidsContext, droidAct, openProtocol } from "../protocol.mjs";
+import { picksView } from "../talentpicks.mjs";
+import { traitView } from "../techtraits.mjs";
+import { exampleView } from "../example.mjs";
 import { commanderOf } from "../leading.mjs";
 import { apprenticesContext, apprenticeAct } from "../apprentice.mjs";
-import { isDroid, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck } from "../droid.mjs";
+import { parseNeeds } from "../worngear.mjs";
+import { isDroid, partsOf, partCategories, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck } from "../droid.mjs";
 import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
 import { weaponHandling } from "../range.mjs";
 import { senseLabels } from "../senses.mjs";
@@ -93,6 +98,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       classGoods: SagaActorSheet.#classGoods,
       classPick: SagaActorSheet.#classPick,
       classUnpick: SagaActorSheet.#classUnpick,
+      pickTalents: async function(event, target) { const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId); return (await import("../talentpicks.mjs")).pickTalents(this.actor, item); },
+      unpickTalent: async function(event, target) { const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId); return (await import("../talentpicks.mjs")).unpickTalent(item, target.dataset.name); },
+      switchTrait: async function(event, target) { const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId); return (await import("../techtraits.mjs")).switchTrait(this.actor, item); },
+      chooseExample: async function(event, target) { const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId); return (await import("../example.mjs")).chooseExample(this.actor, item); },
       grapple: SagaActorSheet.#grapple,
       breakGrab: SagaActorSheet.#breakGrab,
       releaseHold: SagaActorSheet.#releaseHold,
@@ -266,7 +275,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       delete tabs.followers;
       if ( this.tabGroups.primary === "followers" ) { this.tabGroups.primary = "core"; Object.assign(tabs.core, { active: true, cssClass: "active" }); }
     }
-    if ( (group === "primary") && !this.actor.system.hasDroidSystems ) {
+    if ( (group === "primary") && !this.actor.system.hasDroidSystems && !partsOf(this.actor).size ) {
       delete tabs.droid;
       if ( this.tabGroups.primary === "droid" ) {
         this.tabGroups.primary = "core";
@@ -429,7 +438,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const signedNumber = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
     context.combatUses = shortcutsFor(actor, "combat").map(u => ({ ...u, bonus: signedNumber(u.total) }));
     context.forceUses = shortcutsFor(actor, "force").map(u => ({ ...u, bonus: signedNumber(u.total) }));
-    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone));
+    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone));
     // (One that gives a skill use is there already, as that use.)
     context.combatItems = actor.items.filter(item => (item.type !== "trait") && (item.system.shortcut === "combat") && ![...(item.system.grantsUses ?? [])].length && (item.system.effects ?? []).some(e => pressed(e, item))).map(item => ({ id: item.id, name: item.name, action: item.system.action ?? "",
       effects: item.system.effects.map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) }));
@@ -492,13 +501,17 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.items = rows;
     context.talentTrees = this.#group(rows.talent, row => row.item.system.tree.trim(),
       game.i18n.localize("SAGA.Talent.noTree"));
-    context.droidSystems = SAGA.droidSystemCategories.map(category => ({
+    context.droidSystems = (context.droid?.shell ? partCategories(partsOf(actor)) : SAGA.droidSystemCategories).map(category => ({
       category,
       label: `SAGA.DroidSystem.${category}`,
       rows: rows.droidSystem.filter(row => row.item.system.category === category)
     }));
     context.force = this.#suite(rows.forcePower, system.skills.useTheForce.total, "useTheForce");
     context.force.allowed = system.forcePowersAllowed;
+    // Places that ask for a dark side power, or take none of the light side: what does not fit them is said, nothing refused.
+    const marked = key => context.force.rows.filter(row => [...(row.item.system.descriptors ?? [])].includes(key)).length, asks = key => actor.system.modifiers?.totals?.[`suite.${key}`] ?? 0;
+    const lacks = powerMix({ dark: marked("darkSide"), light: marked("lightSide"), total: context.force.total, allowed: context.force.allowed, needDark: asks("dark"), noLight: asks("notLight") });
+    context.force.unfit = [lacks.dark ? game.i18n.format("SAGA.Force.needsDark", { n: asks("dark"), have: marked("darkSide") }) : "", lacks.light ? game.i18n.format("SAGA.Force.tooLight", { n: lacks.light }) : ""].filter(Boolean);
     // Each power shows what it is marked as, and the lightsaber form it belongs to.
     for ( const row of context.force.rows ) row.tags = [...(row.tags ?? []), ...[...(row.item.system.descriptors ?? [])].map(key => game.i18n.localize(`SAGA.ForcePower.descriptor.${key}`)), row.item.system.form].filter(Boolean);
     context.starship = this.#suite(rows.maneuver, system.skills.pilot.total, "pilot");
@@ -552,7 +565,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     };
     context.downtime = downtimeOn() ? { day: stateNow().day, period: stateNow().period?.label ?? "" } : null;
     // What a class itself lets its character do to a creature (an assassin's mark): a button for each.
-    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
+    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
       label: (effect.label || c.name) + (usesOf(this.actor, c, index) ? ` ${usesOf(this.actor, c, index).left}/${usesOf(this.actor, c, index).max}` : ""), locked: (effect.fromLevel > 0) && ((c.system.levels ?? 0) < effect.fromLevel), tooltip: `${c.name}: ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}` })).filter(e => !e.addTo && !e.locked));
     if ( this.actor.system.suspended?.size ) context.classUses = context.classUses.filter(u => !this.actor.system.suspended.has(u.id));
     context.classGoods = goodsContext(this.actor);
@@ -927,13 +940,15 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         // With several uses, how many are left.
         usesLeft: (item.system.limit && (item.system.maxUses > 1)) ? `${Math.max(0, item.system.maxUses - (item.system.usedCount ?? 0))}/${item.system.maxUses}` : "",
         activatable: !!item.system.activatable,
+        // Talents chosen for this one; the trait a signature device works with now; what a shared talent is worth more in.
+        picks: (item.type === "talent") ? picksView(item) : null, trait: traitView(item), example: exampleView(item),
         active: !!item.system.active,
         melee: (item.type === "weapon") && !item.system.ranged,
         // A weapon one size larger than its wielder is always held in both hands.
         twoHanded: (item.system.hands === 2) || !this.actor.system.rules?.has("oneHandGrip") && (weaponHandling(item.system.size, this.actor.system.size, Object.keys(SAGA.sizes)) === "twoHanded"),
         hazard: (item.type === "equipment") ? (item.system.hazard ?? "") : "",
         effects: (item.system.effects ?? []).map((effect, index) => ({
-          addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
+          addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
           action: effect.action || item.system.action || "",
           index,
           label: effect.label || game.i18n.localize("SAGA.Effect.use"),
@@ -1091,7 +1106,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       for ( const id of (kit.length ? ["saga-edition.armor", "saga-edition.equipment"] : []) ) {
         const gearPack = game.packs.get(id);
         const found = gearPack ? gearPack.index.filter(e => kit.includes(e.name.trim().toLowerCase())) : [];
-        const gear = (await Promise.all(found.map(e => gearPack.getDocument(e._id)))).map(g => { const o = g.toObject(); delete o._id; return o; });
+        // (What it must wear, it comes wearing.)
+        const needs = parseNeeds(item.system.needsWorn).map(n => n.gear.toLowerCase());
+        const gear = (await Promise.all(found.map(e => gearPack.getDocument(e._id)))).map(g => { const o = g.toObject(); delete o._id; if ( needs.includes(g.name.trim().toLowerCase()) ) o.system.carry = "worn"; return o; });
         if ( gear.length ) await this.actor.createEmbeddedDocuments("Item", gear);
       }
       // (A choice of the species may have a size and speed of its own.)

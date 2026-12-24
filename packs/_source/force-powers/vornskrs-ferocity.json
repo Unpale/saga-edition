@@ -179,6 +179,13 @@
         "atResult": 35,
         "endsOn": "attack",
         "cost": ""
+      },
+      {
+        "label": "At the end of a charge",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "atCharge": true
       }
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack that deals extra dice of damage, set by the check, if it hits.</p>",

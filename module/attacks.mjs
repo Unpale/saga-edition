@@ -19,6 +19,15 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 /* -------------------------------------------- */
 
 /**
+ * Whether an autofire attack covers the very squares of the one the same attacker made on its last turn.
+ * @param {object} spot     { x, y }: the corner its squares meet at
+ * @param {object[]} cards  the rolls of earlier cards: { actor, round: "combat.round", when, areaIn, scene }
+ * @param {object} now      { actor, fight, round, scene }
+ */
+export const sameSpot = (spot, cards, now) => !!spot && !!now.fight && (cards ?? []).some(r => (r?.actor === now.actor) && (r.round === `${now.fight}.${now.round - 1}`) && (r.scene === now.scene)
+  && (r.areaIn?.kind === "autofire") && (r.when ?? []).includes("autofire") && (Math.abs((r.areaIn.centre?.x ?? Infinity) - spot.x) < 1) && (Math.abs((r.areaIn.centre?.y ?? Infinity) - spot.y) < 1));
+
+/**
  * Whether an effect keeps its carrier from an attack.
  * @param {object} bar   { on, within, still, coverFrees }: what the effect says
  * @param {object} at    { source, side, marked: the one attacked is the source, of its side, marked by it; between: squares from the
@@ -180,6 +189,9 @@ export function registerAttacks() {
     const by = fromUuidSync(r.actor), rows = (r.area ?? []).map(x => ({ ...x, doc: game.scenes.get(x.scene)?.tokens.get(x.token) })).filter(x => x.doc?.actor && (x.doc.actor !== by));
     const one = r.verdict?.target ?? r.verdict?.on, attack = (r.verdict?.kind === "attack") || (rows.length > 0) || !!r.card?.attack;
     if ( !by ) return;
+    // By something on it, attacking here lets its giver strike.
+    if ( r.card?.attack ) { const at = tokenOf(by), givers = by.effects.filter(e => e.active && e.flags?.[ID]?.attackProvokes).map(e => e.flags[ID].fromActor);
+      if ( at && givers.length ) await (await import("./threat.mjs")).provokes(at, givers, "attack"); }
     const struck = [...new Set([...(one ? [fromUuidSync(one)] : []), ...rows.map(x => x.doc.actor)])].filter(Boolean);
     if ( attack || struck.length ) await endTried(by, struck, attack);
     if ( !rows.length || !r.card?.attack ) return;

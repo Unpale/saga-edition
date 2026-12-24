@@ -57,7 +57,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "On a critical hit these dice are added after the damage is doubled.",
+        "text": "",
         "modifiers": [
           {
             "type": "",
@@ -72,7 +72,8 @@
             "onlyFor": [
               "Tempered Aggression"
             ],
-            "dice": 2
+            "dice": 2,
+            "afterCrit": true
           }
         ],
         "atResult": 0,

@@ -19,10 +19,13 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "A failed Rebuke: one step less",
-        "trigger": "powered",
-        "asks": true,
-        "lowerTier": true
+        "label": "One step less",
+        "trigger": "answerFailed",
+        "asks": false,
+        "lowerTier": true,
+        "triggerTags": [
+          "Rebuke"
+        ]
       }
     ],
     "grantedSkills": [],

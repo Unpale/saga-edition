@@ -21,7 +21,7 @@
     "effects": [
       {
         "label": "Demand Recovery",
-        "applies": "allies",
+        "applies": "target",
         "duration": "turnEnd",
         "steps": 5,
         "tempHp": "",
@@ -49,7 +49,26 @@
           }
         ],
         "action": "",
-        "uses": "1"
+        "uses": "1",
+        "within": 5,
+        "inSight": true
+      },
+      {
+        "label": "Exceptional Control",
+        "applies": "self",
+        "duration": "encounter",
+        "uses": "1",
+        "keepsDie": true
+      },
+      {
+        "label": "Word of Warning",
+        "applies": "target",
+        "duration": "encounter",
+        "uses": "1",
+        "within": 5,
+        "inSight": true,
+        "lendsOwnDefense": true,
+        "text": "Once this encounter, {source}'s same defense stands in for one of yours that is targeted."
       }
     ],
     "grantedSkills": [],

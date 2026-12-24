@@ -161,7 +161,12 @@ export async function useManeuver(vehicle, crew, item, station) {
   if ( (AIMED.includes(m.does) || m.collides) && !target ) return refuse("maneuver.noTarget");
   const weapon = ATTACKS.includes(m.does) ? await pickWeapon(vehicle, station, item.name, m.spreads) : null;
   if ( ATTACKS.includes(m.does) && !weapon ) return;
-  const spend = () => item.update({ "system.spent": true });
+  // (One lent by a squadron's leader is gone once used; one's own may be passed to the squadron.)
+  const spend = async () => {
+    await item.update({ "system.spent": true });
+    if ( item.flags?.[ID]?.lent ) setTimeout(() => item.parent?.items.has(item.id) && item.delete(), 4000);
+    else await (await import("./squadtactics.mjs")).offerManeuver(crew.actor, item);
+  };
 
   // A gunner's attack that is better the more it beats: the attack decides, its damage says what came of it.
   if ( m.does === "strike" ) {

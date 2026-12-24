@@ -22,26 +22,25 @@
         "label": "",
         "applies": "self",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
         "addTo": "Blaster Turret I",
-        "text": "At 0 hit points the turret explodes in a 2-square radius for its normal damage; you may disable this as a reaction if adjacent.",
-        "modifiers": [],
-        "action": "reaction"
+        "text": "",
+        "modifiers": [
+          {
+            "target": "placed.bursts",
+            "value": 2
+          }
+        ]
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Your turret explodes at 0 hit points, dealing its normal damage in a 2-square radius. If adjacent you can disable this as a reaction.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Your turret explodes at 0 hit points, dealing its normal damage in a 2-square radius. If adjacent you can disable this as a reaction.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1
   },
   "effects": [],

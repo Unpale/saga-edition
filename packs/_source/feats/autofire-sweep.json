@@ -21,7 +21,7 @@
         "value": 6,
         "keep": "second",
         "max": 1,
-        "shape": "cone",
+        "shape": "coneAway",
         "group": "@chosen",
         "when": [
           "autofire"

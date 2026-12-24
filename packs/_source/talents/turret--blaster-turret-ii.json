@@ -16,36 +16,50 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "strike.dieStep",
-        "value": 1,
-        "condition": "",
-        "onlyFor": [
-          "Blaster Turret I"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "",
         "applies": "self",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
         "addTo": "Blaster Turret I",
-        "text": "Turret: Init +8, Perception +8, Reflex 12, 15 hp, threshold 10, 3d8 damage; remote control within 12 squares.",
-        "modifiers": [],
-        "action": ""
+        "text": "",
+        "modifiers": [
+          {
+            "target": "placed.hp",
+            "value": 5
+          },
+          {
+            "target": "placed.reflex",
+            "value": 2
+          },
+          {
+            "target": "placed.threshold",
+            "value": 2
+          },
+          {
+            "target": "placed.initiative",
+            "value": 4
+          },
+          {
+            "target": "placed.perception",
+            "value": 4
+          },
+          {
+            "target": "placed.dieStep",
+            "value": 1
+          },
+          {
+            "target": "placed.reach",
+            "value": 12
+          }
+        ]
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Your turret improves: Initiative and Perception +8, Reflex 12, 15 hit points, threshold 10, 3d8 damage, and remote control within 12 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Your turret improves: Initiative and Perception +8, Reflex 12, 15 hit points, threshold 10, 3d8 damage, and remote control within 12 squares.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

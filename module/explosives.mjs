@@ -22,7 +22,7 @@ import { showArea, clearArea } from "./placement.mjs";
 import { spaceOf } from "./cover.mjs";
 import { takeAction } from "./turn.mjs";
 import { shownTime, leftText, startClock } from "./clock.mjs";
-import { chargeTotal, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain } from "./hazards.mjs";
+import { chargeTotal, chargeExtras, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain } from "./hazards.mjs";
 
 const ID = "saga-edition", USE = "mechanics-handle-explosives";
 const X = (key, data) => data ? game.i18n.format(`SAGA.Explosive.${key}`, data) : game.i18n.localize(`SAGA.Explosive.${key}`);
@@ -85,7 +85,7 @@ async function detonators(actor, kind) {
 }
 
 /** How it is to be set: asked once. */
-async function askSet({ hazard, actor, most, token }) {
+async function askSet({ hazard, actor, most, token, extras = [] }) {
   const h = hazard.system, mine = h.explosive === "mine", gm = game.user.isGM, has = { timer: (await detonators(actor, "timer")).length, trigger: (await detonators(actor, "trigger")).length };
   const ways = [...(mine ? ["own"] : []), "timer", "trigger"], open = w => (w === "own") || gm || has[w];
   const usual = ways.find(open) ?? ways[0];
@@ -98,13 +98,14 @@ async function askSet({ hazard, actor, most, token }) {
       ${!mine && (most > 1) ? `<div class="form-group"><label>${esc(X("together"))}</label><div class="form-fields"><input type="number" name="count" min="1" max="${most}" step="1" value="1"><span class="readout" data-dice></span></div></div>` : ""}
       <div data-for="timer trigger"><h4>${esc(X("hard"))}</h4><div class="chips set">${SAGA.charges.disarmChoices.map((dc, i) => chip("dc", dc, !i, `${dc} <small>${esc(X("setsAt", { dc: setDcFor(dc) }))}</small>`)).join("")}</div></div>
       <h4>${esc(X("against"))}</h4><div class="chips set">${place.map(p => chip("place", p, !p, esc(X(`placing.${p || "no"}`)))).join("")}</div>
+      ${extras.length ? `<h4>${esc(X("extra"))}</h4><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="extra.${i}"><span>${esc(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div>` : ""}
       ${askShape(hazard, actor)}</div>`,
     render: (event, dialog) => {
       const form = dialog.element.querySelector("form") ?? dialog.element;
       const show = () => {
         const by = form.querySelector("[name=by]:checked")?.value, n = Number(form.querySelector("[name=count]")?.value ?? 1), dice = form.querySelector("[data-dice]");
         for ( const el of form.querySelectorAll("[data-for]") ) el.hidden = !el.dataset.for.split(" ").includes(by);
-        if ( dice ) dice.textContent = moreDice(h.damage, chargeTotal(actor, "charge.dice", h.explosive) + togetherDice(Math.max(1, Math.min(most, n))));
+        if ( dice ) dice.textContent = moreDice(h.damage, chargeTotal(actor, "charge.dice", h.explosive) + extras.reduce((sum, e, i) => sum + (form.querySelector(`[name="extra.${i}"]`)?.checked ? e.value : 0), 0) + togetherDice(Math.max(1, Math.min(most, n))));
       };
       form.addEventListener("input", show); show();
     },
@@ -124,12 +125,13 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   if ( !token && !gm ) return refuse(X("noToken", { name: actor?.name ?? "" }));
   const most = item?.system.stackable ? Math.max(0, item.system.quantity) : 1;
   if ( !most ) return refuse(X("noneLeft", { name: item.name }));
-  const how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token });
+  const extras = await chargeExtras(actor, hazard.system.explosive), how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token, extras });
   if ( !how ) return;
   const by = how.by ?? "own", checks = !!actor && (by !== "own");
   if ( checks && !gm && !actor.system.skills.mechanics?.trained ) return refuse(X("untrained", { name: actor.name }));
   const h = plain(hazard), s = h.system, count = Math.max(1, Math.min(gm && !item ? 20 : most, Math.floor(Number(how.count) || 1)));
-  s.damage = moreDice(s.damage, chargeTotal(actor, "charge.dice", s.explosive) + togetherDice(count));
+  const added = extras.filter((e, i) => how[`extra.${i}`]);
+  s.damage = moreDice(s.damage, chargeTotal(actor, "charge.dice", s.explosive) + added.reduce((n, e) => n + e.value, 0) + togetherDice(count));
   if ( ["burst", "cord"].includes(s.area) ) s.areaRadius += chargeTotal(actor, "charge.radius", s.explosive);
   // Where: beside whoever sets it. The squares it will reach follow the pointer.
   let area = null;
@@ -147,6 +149,7 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
     state: checks ? "loose" : "armed", end: null, dc, setDc: setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
     ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner } });
   if ( typeof id !== "string" ) return;
+  if ( added.length ) await (await import("./effects.mjs")).markUsed(actor, added);
   if ( how.place ) await relay("explosivePlace", { scene: canvas.scene.id, id, actor: actor?.uuid ?? "", how: how.place });
   if ( checks ) return rollSet(canvas.scene, id, actor);
 }

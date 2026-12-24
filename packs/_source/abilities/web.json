@@ -35,7 +35,8 @@
         "text": "Tears free of the web.",
         "ends": true
       }
-    ]
+    ],
+    "burnsAway": "1d6"
   },
   "flags": {
     "saga-edition": {

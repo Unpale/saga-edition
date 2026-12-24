@@ -75,7 +75,8 @@
     "actionTimes": 1,
     "improves": [],
     "alters": [],
-    "description": "<p>A lightsaber does not ignore the weapon's or the armor's own damage reduction. In the Old Republic era melee weapons of this make are common enough not to be rare. It can be added beside another template.</p>"
+    "description": "<p>A lightsaber does not ignore the weapon's or the armor's own damage reduction. In the Old Republic era melee weapons of this make are common enough not to be rare. It can be added beside another template.</p>",
+    "holdsReduction": true
   },
   "effects": [],
   "folder": null,

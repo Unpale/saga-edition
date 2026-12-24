@@ -97,6 +97,22 @@ export function besideNotes(actor, target, when = []) {
   return [...names.values()];
 }
 
+/**
+ * What one attacked does to the attack roll of an enemy near it (a reputation that frightens): of its own lines, those that count for this
+ * attacker. them: { heroic: its heroic level }, me: { level, apart: squares between the two }. One of a name.
+ */
+export function foeLines(items, me, them) {
+  const names = new Map();
+  for ( const item of items ?? [] ) for ( const m of item.system.modifiers ?? [] )
+    if ( (m.target === "foe.attack") && m.value && (!(m.within > 0) || (me.apart <= m.within)) && (!m.foeLower || (me.level <= them.heroic)) ) names.set(item.name, { value: m.value, label: item.name });
+  return [...names.values()];
+}
+export function foeNotes(from, on) {
+  const me = from?.actor, them = on?.actor;
+  if ( !me || !them || (from.parent !== on.parent) || (from.disposition === on.disposition) || them.system.helpless ) return [];
+  return foeLines([...them.items].filter(i => !them.system.suspended?.has?.(i.id) && !(i.system.activatable && !i.system.active)), { level: me.system.level ?? 0, apart: squaresApart(placeOf(from), placeOf(on), on.parent.grid.size) }, { heroic: levelsOf(them).heroic });
+}
+
 /** Called once, at init: whoever such a modifier touches is worked out again when somebody moves. */
 export function registerNear() {
   let soon = null;

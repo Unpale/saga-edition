@@ -449,7 +449,8 @@
         "rules": [],
         "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 15 Intelligence check to identify and understand it.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "translator"
       },
       "effects": [],
       "folder": null,
@@ -561,7 +562,8 @@
         "rules": [],
         "description": "<p>Internal storage: each purchase lets the droid carry 1 kg of gear or material inside itself. Maximum total by droid size: Small 5 kg, Medium 10 kg, Large 20 kg, Huge 50 kg, Gargantuan 500 kg, Colossal 5,000 kg.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "compartment"
       },
       "effects": [],
       "folder": null,
@@ -617,7 +619,8 @@
         "rules": [],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,
@@ -731,7 +734,8 @@
         "rules": [],
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "part": "communications"
       },
       "effects": [],
       "folder": null,

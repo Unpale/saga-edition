@@ -28,9 +28,13 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Each diagonal move costs 1 square this turn. Light or no armor only.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "rules": [
+          "evenDiagonals"
+        ],
+        "needsState": "armorLightOrNone"
       }
     ],
     "grantedSkills": [],

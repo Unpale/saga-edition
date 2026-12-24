@@ -56,7 +56,8 @@
     "rules": [],
     "description": "<p>Built-in heavy droid armor that also gives a +2 equipment bonus to Fortitude Defense. A droid running in heavy armor moves at most 3 times its speed.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "armor"
   },
   "effects": [],
   "folder": null,

@@ -99,6 +99,8 @@ export async function settleUse(actor, message, total, first = true) {
   };
   // Optional rule: a block that exactly equals the attack locks the blades.
   if ( first && success && item.system.lockOnTie && SAGA.options?.saberLock && (against !== null) && (total === against) && ctx.attacker ) import("./sabers.mjs").then(m => m.saberLock(actor, fromUuidSync(ctx.attacker)));
+  // What was planned before the roll comes of it, once. (Made good by a Force Point afterwards, it still does.)
+  if ( message.sagaWork && success ) { const work = message.sagaWork; message.sagaWork = null; work.done(true); }
   // Optional rule, droid quirks: a quirk waiting on a droid comes with its repair; a memory wipe takes its software quirks.
   if ( first && success && (item.system.bringsQuirk || item.system.wipesQuirks) ) import("./droid.mjs").then(m => m.quirksAfter(item.system, tokens.map(t => t.actor)));
   // A plea to turn from the dark side: remembered as it is made, and heard once it succeeds.
@@ -139,7 +141,7 @@ export async function settleUse(actor, message, total, first = true) {
       actors: tokens.map(t => t.actor), opposes: { message: message.id, actor: actor.uuid, total, tokens: tokens.map(t => ({ scene: t.document.parent.id, token: t.id, actor: t.actor.uuid })) } });
   }
   // What a look round tells: a line for each creature.
-  if ( item.system.scan && (success === true) ) said.push(...(await import("./skilldeeds.mjs")).scanLines(actor, item.system));
+  if ( item.system.scan && (success === true) ) { const S = await import("./skilldeeds.mjs"); said.push(...S.scanLines(actor, item.system), ...(ctx.craftSeen ??= await S.scanVehicles(actor, item))); }
   const told = { tokens, tags: toldTags(item, ctx), versus: (item.system.against === "defense") ? item.system.defense : "", total };
   if ( success !== null ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success, ...told })), 300);
   // An attack turned aside: whoever made it is told of to what answers that. (How it was made goes with it.)
@@ -203,7 +205,7 @@ export async function answerOpposed(call, roll) {
   const success = o.total > theirs || (theirs > roll.total + (item.system.opposedBonus ?? 0)) && (o.total === theirs);
   const given = foundry.utils.deepClone(ctx.given ?? {});
   const said = await applyByResult(roller, item, { total: o.total, success, by: Math.abs(o.total - theirs), tokens: [token], given,
-    vars: { total: o.total, margin: o.total - theirs, dc: theirs, skill: ctx.skill || "all" } });
+    vars: { total: o.total, margin: o.total - theirs, dc: theirs, skill: ctx.skill || "all", openTo: ctx.openTo ?? "" } });
   if ( item.system.retryWait ) await rememberTry(roller, item.system, [token], success);
   import("./triggers.mjs").then(async T => {
     await T.tell(roller, token.actor, [success ? "useSuccess" : "useFailure"], { tags: toldTags(item, ctx), total: o.total });

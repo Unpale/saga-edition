@@ -21,8 +21,31 @@
         "duration": "encounter",
         "label": "Set it up",
         "action": "standard",
-        "text": "A small turret: Initiative +4, Perception +4, Reflex Defense 10, 10 hit points, damage threshold 8. Stay beside it to direct it.",
-        "uses": "1"
+        "uses": "1",
+        "placesGun": "3d6",
+        "strikeAttack": "@bab + @abilities.int.mod",
+        "modifiers": [
+          {
+            "target": "placed.hp",
+            "value": 10
+          },
+          {
+            "target": "placed.reflex",
+            "value": 10
+          },
+          {
+            "target": "placed.threshold",
+            "value": 8
+          },
+          {
+            "target": "placed.initiative",
+            "value": 4
+          },
+          {
+            "target": "placed.perception",
+            "value": 4
+          }
+        ]
       },
       {
         "applies": "self",
@@ -32,10 +55,7 @@
         "needsEffect": "Blaster Turret I",
         "uses": "1",
         "usesPer": "round",
-        "strikes": "3d6",
-        "strikeVersus": "reflex",
-        "strikeAttack": "@bab + @abilities.int.mod",
-        "strikeWithin": 60
+        "grants": "gunAttack"
       }
     ],
     "grantedSkills": [],

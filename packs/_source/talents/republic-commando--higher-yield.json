@@ -23,7 +23,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "encounter",
+        "per": "item",
         "max": 1,
         "used": 0,
         "target": "damage.all",
@@ -40,13 +40,20 @@
           "Grenades",
           "Explosives"
         ]
+      },
+      {
+        "target": "charge.dice",
+        "value": 1,
+        "condition": "with this explosive",
+        "confirm": true,
+        "per": "item"
       }
     ],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, deal +1 die of damage with one grenade, mine or other explosive.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, deal +1 die of damage with one grenade, mine or other explosive.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

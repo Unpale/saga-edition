@@ -450,7 +450,7 @@ export function nearer(them, from, squares, g) {
 
 /** One of the weapons fired from a seat: the only one, or the one chosen. Null: none, or called off. */
 export async function pickWeapon(vehicle, station, title, spreads = false) {
-  const list = systemsOf(vehicle).filter(i => (i.system.category === "weapon") && i.system.damage && firesFrom(vehicle, i, station) && !i.flags?.[ID]?.out && (!spreads || i.system.autofire));
+  const list = systemsOf(vehicle).filter(i => (i.system.category === "weapon") && i.system.damage && firesFrom(vehicle, i, station) && !i.flags?.[ID]?.out && ![...vehicle.effects].some(e => e.active && (e.flags?.[ID]?.disables?.item === i.id)) && (!spreads || i.system.autofire));
   if ( !list.length ) { ui.notifications.warn(V(spreads ? "refuse.noAutofire" : "refuse.noWeapon")); return null; }
   if ( list.length === 1 ) return list[0];
   const id = await foundry.applications.api.DialogV2.prompt({ window: { title, icon: "fa-solid fa-crosshairs" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
@@ -734,17 +734,21 @@ async function onHurt(vehicle, r) {
   if ( holder && !SAGA.vehicleSizes[vehicle.system.size]?.capital && !vehicle.flags?.[ID]?.heldDamage && !r.source?.held && r.note ) button("holdTogether", ruleItem(holder, "holdTogether").name);
   const theirs = [];
   if ( hits("cripplingHit") && (r.steps > 0) && breakable(vehicle).length ) theirs.push(["cripplingHit", ruleItem(gunner, "cripplingHit").name]);
+  // Once an encounter each, till the end of a turn: one thing aboard put out of order, or the aim at the shooter's own craft spoiled (a pilot's shot).
+  const once = (rule, key) => !dead && !!shot && hits(rule) && !ruleItem(gunner, rule)?.flags?.[ID]?.uses?.[key], label = (rule, key) => `${ruleItem(gunner, rule).name}: ${V(`hurt.${key}`)}`;
+  if ( once("disablingFire", "disabling") ) theirs.push(["disablingFire", label("disablingFire", "disabling")]);
+  if ( once("coveringFire", "covering") && (occupantOf(lookup(shot.vehicle), "pilot") === gunner) ) theirs.push(["coveringFire", label("coveringFire", "covering")]);
   if ( hits("preservingShot") && dead ) theirs.push(["preservingShot", ruleItem(gunner, "preservingShot").name]);
   for ( const [key, label] of theirs ) button(key, label);
   if ( !buttons.length ) return;
   return Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(V("hurt.may", { name: vehicle.name, taken: r.taken }))}</p><div class="saga-card-buttons">${buttons.join("")}</div>`,
-    flags: { [ID]: { vehicleHurt: { vehicle: vehicle.uuid, note: r.note?.id ?? "", taken: r.taken, steps: r.steps, kind: r.kind ?? "", types: r.types ?? [], surger: surger?.uuid ?? "", holder: holder?.uuid ?? "", gunner: gunner?.uuid ?? "" } } } });
+    flags: { [ID]: { vehicleHurt: { vehicle: vehicle.uuid, note: r.note?.id ?? "", taken: r.taken, steps: r.steps, kind: r.kind ?? "", types: r.types ?? [], surger: surger?.uuid ?? "", holder: holder?.uuid ?? "", gunner: gunner?.uuid ?? "", by: shot?.vehicle ?? "" } } } });
 }
 
 /** One of those buttons. */
 async function answerHurt(message, key) {
   const h = message.flags[ID].vehicleHurt, vehicle = lookup(h.vehicle), pilot = occupantOf(vehicle, "pilot"), gunner = lookup(h.gunner), surger = lookup(h.surger);
-  const holder = lookup(h.holder), who = { holdTogether: holder, shieldSurge: surger, keepItTogether: pilot, shuntDamage: pilot, cripplingHit: gunner, preservingShot: gunner }[key];
+  const holder = lookup(h.holder), who = { holdTogether: holder, shieldSurge: surger, keepItTogether: pilot, shuntDamage: pilot, cripplingHit: gunner, preservingShot: gunner, disablingFire: gunner, coveringFire: gunner }[key];
   if ( !who?.isOwner ) return ui.notifications.warn(V("notYours", { name: who?.name ?? vehicle.name }));
   const bottom = SAGA.conditionTrack.length - 1, note = game.messages.get(h.note), was = note?.flags?.[ID]?.undo;
   if ( (h.done ?? []).includes(key) ) return;
@@ -787,6 +791,26 @@ async function answerHurt(message, key) {
       if ( !hit ) return;
       await knockOut(hit.item, "normal"); await done();
       return say(vehicle, V("hurt.crippled", { name: vehicle.name, what: hit.item.name }));
+    }
+    case "disablingFire": {
+      const { pickFrom } = await import("./picker.mjs"), { DISABLES } = await import("./vehicle.mjs"), view = vehicleView(vehicle), img = "icons/svg/hazard.svg", what = [
+        ...systemsOf(vehicle).filter(i => (i.system.category === "weapon") && !i.flags?.[ID]?.out).map(i => ({ id: `weapon.${i.id}`, name: i.name, img: i.img, words: V("hurt.down.weapon") })),
+        ...DISABLES.filter(k => (k === "speed") ? view.speed > 0 : (k === "shields") ? !!view.shield : !!view.hyperdrive).map(k => ({ id: k, name: V(`hurt.down.${k}`), img, words: "" }))];
+      const got = await pickFrom(what, { title: ruleItem(gunner, "disablingFire").name });
+      if ( !got ) return;
+      const [kind, item = ""] = got.id.split("."), name = what.find(x => x.id === got.id).name;
+      await ruleItem(gunner, "disablingFire").setFlag(ID, "uses.disabling", { n: 1, per: "encounter" });
+      await putOn(vehicle, await craftEffect({ name: `${ruleItem(gunner, "disablingFire").name}: ${name}`, text: V(`hurt.down.${kind}`), lasts: "turnEnd", from: lookup(h.by) ?? vehicle, more: { disables: { kind, item } } }));
+      await done();
+      return say(vehicle, V("hurt.disabled", { name: vehicle.name, what: name }));
+    }
+    case "coveringFire": {
+      const by = lookup(h.by);
+      if ( !by ) return;
+      await ruleItem(gunner, "coveringFire").setFlag(ID, "uses.covering", { n: 1, per: "encounter" });
+      await putOn(vehicle, await craftEffect({ name: ruleItem(gunner, "coveringFire").name, text: V("hurt.covered", { name: by.name }), lasts: "thisTurn", from: by, modifiers: [{ target: "attack.ranged", value: -2, versus: by.uuid }] }));
+      await done();
+      return say(vehicle, V("hurt.coveredNow", { name: vehicle.name, other: by.name }));
     }
     case "preservingShot": {
       if ( !was ) return;

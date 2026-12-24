@@ -69,8 +69,18 @@ export async function makeBomb(actor, item) {
 export async function armBomb(actor, item) {
   const bomb = item.getFlag(ID, "packBomb");
   if ( !bomb?.damage ) return ui.notifications.warn(B("notMade"));
+  // What its user may add to one explosive: asked only while they still may.
+  const { chargeExtras } = await import("./hazards.mjs"), extras = await chargeExtras(actor, "bomb");
+  let damage = bomb.damage;
+  if ( extras.length ) {
+    const got = await foundry.applications.api.DialogV2.prompt({ window: { title: item.name, icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
+      content: `<div class="saga-roll-dialog"><p>${escape(B("extra"))}</p><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="${i}"><span>${escape(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div></div>`,
+      ok: { label: B("arm"), callback: (event, button) => [...button.form.querySelectorAll("input:checked")].map(i => extras[Number(i.name)]) } });
+    if ( !got ) return;
+    if ( got.length ) { const more = got.reduce((n, e) => n + e.value, 0); damage = damage.replace(/\d+(?=d)/, n => String(Number(n) + more)); await (await import("./effects.mjs")).markUsed(actor, got); }
+  }
   const roll = await new foundry.dice.Roll("1d6").evaluate();
-  await relay("bombCountdown", { damage: bomb.damage, rounds: roll.total, maker: actor.name });
+  await relay("bombCountdown", { damage, rounds: roll.total, maker: actor.name });
   if ( (item.system.quantity ?? 1) > 1 ) await item.update({ "system.quantity": item.system.quantity - 1 }); else await item.delete();
   return say(actor, B("armed", { name: actor.name }));
 }

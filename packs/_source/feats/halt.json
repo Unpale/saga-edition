@@ -20,18 +20,9 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "the roll beats its Grapple check",
+        "label": "Stopped",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": "",
         "prone": true,
         "trigger": "hit",
         "triggerWhen": [
@@ -39,21 +30,13 @@
         ],
         "triggerGroup": "@chosen",
         "triggerSize": 1,
-        "asks": true
+        "rollsGrapple": true,
+        "stopsMove": true
       },
       {
-        "label": "and it exceeded the damage threshold",
+        "label": "Turn over",
         "applies": "target",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Stopped by {source}: it loses its remaining actions and its turn ends.",
-        "modifiers": [],
-        "action": "",
         "prone": true,
         "trigger": "threshold",
         "triggerWhen": [
@@ -61,7 +44,7 @@
         ],
         "triggerGroup": "@chosen",
         "triggerSize": 1,
-        "asks": true,
+        "rollsGrapple": true,
         "blocksActions": [
           "standard",
           "move",
@@ -72,7 +55,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you hit with an attack of opportunity using your Weapon Focus weapon against an enemy up to one size larger, compare the same roll to its Grapple check; on a success it stops moving and falls prone, and a charge ends. If the attack also exceeds its damage threshold, it loses its remaining actions.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you hit with an attack of opportunity using your Weapon Focus weapon against an enemy up to one size larger, compare the same roll to its Grapple check; on a success it stops moving and falls prone, and a charge ends. If the attack also exceeds its damage threshold, it loses its remaining actions.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

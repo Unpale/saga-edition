@@ -44,7 +44,8 @@
     "rules": [],
     "description": "<p>A hidden compartment in one of four places. In the torso it holds an item 3 sizes smaller than the droid; in an arm or leg, 4 sizes smaller; in the head, 5 sizes smaller. Finding it takes a Perception check against DC = the droid's Will Defense + 5. An optional Toaster (doubles the compartment's cost) lets the droid destroy the contents at will.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "compartment"
   },
   "effects": [],
   "folder": null,

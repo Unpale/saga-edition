@@ -1924,10 +1924,18 @@ Every talent, feat, species, class, Force item, maneuver and creature ability wa
 - **Copies on ready-made sheets**: `node tools/sync-changed.cjs <folder with the old _source> [--write]` carries changed items to them in three ways: a field takes the new value only where it still holds the old one. Keep a copy of `packs/_source` before editing in bulk.
 - Tests: `attacks`, `contest`, `creatures`, `effects`, `force`, `namedfeats`, `ships`, `skills`, `contentwords` in `tools/tests`.
 
-Not built, each left as a note, a tick or a button:
+### What was not automated, automated
 
-- **On the map**: Heavy Fire Zone's watched area, Aversion's moving difficult ground, Autofire Sweep's cone from another square, Expanded Sensors' shared sight, Sidestep's diagonals, the Blaster Turret talents (the turret has no token; it fires from its owner).
-- **Cortosis**: Cortosis Defense, Retaliation and Gauntlet Block, and the second half of Armored Mandalorian.
-- **Checks inside something else**: Halt's grapple against the attack's die, Maniacal Charge against everybody passed, Force Suppression, Steel Mind, Gradual Resistance, Master Manipulator's die kept for later, Leading Feint for one ally only.
-- **Changing an item's own numbers**: Hasty Modification, Signature Device, Siang Lance Mastery, Staggering Attack with more than one die.
-- **Others**: Kel Dor masks as gear, a Shard's droid systems, Stolen Form, Lead by Example, Squadron Tactics, Deep Space Raider's shut-down systems, a living vehicle healed with Treat Injury.
+Each has its own file, and its data field or rule switches it on:
+
+- `turret.mjs`: effect `placesGun` (the damage) sets up a small gun as a token, made from one shared actor (flag `gunBase`). What it is comes from modifiers `placed.*`, which other talents add through `addTo`. `grants: "gunAttack"` fires it. Its token goes with the effect.
+- `zone.mjs`: `inZone: "watched"` is a place anywhere in sight; an enemy that moves in gets one ally an attack of opportunity. `roughAround` is difficult ground that moves with its carrier.
+- `sharedsight.mjs`: rule `droidsShareSight`, on the token's own `_isVisionSource`.
+- `ground.mjs`: rule `evenDiagonals`. `rolls.mjs`: area shape `coneAway`. `triggers.mjs`: `grantEndsNear`. Hazard `burnsAway`.
+- `duel.mjs`: `bladeOut`, `bladeOutFor`, `stopsMove`, `rollsGrapple`, `onWay`, `givesDice`, `feintFor`, rule `oneMove`. A parry is judged against the attack it meets (`use.parry`), not against a target, and provokes nothing.
+- `minddeeds.mjs`, `mindfields.mjs`: `barsPower`, `onePower`, `keepsDie`, `lendsOwnDefense`, `cannotNotice`, `givesPower`, `lendsLore`, `lowerTier` after a failed answer.
+- `techtraits.mjs`: `traitWork` on a skill use ("swap", "fit") and `designates`. `talentpicks.mjs`: `picksFrom`, `picksCount`, `picksLend`. `example.mjs`, `squadtactics.mjs`: rules of the same names. `worngear.mjs`: species `needsWorn`.
+
+A move given on somebody else's turn is kept on the mover's own combatant (`entryOf` in triggers.mjs); `turnOf` only knows whoever has the turn.
+
+Still by hand, because the rule leaves it so or gives no numbers: droids and vehicles as signature devices, the square a target of Clear a Path moves to, a Kel Dor mask's harm to others, the trait of a biotech modification (the price is taken), lent defenses against area attacks, and whether a target of Creeping Approach was unaware.

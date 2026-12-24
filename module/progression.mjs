@@ -229,7 +229,7 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
     if ( row.slots.talent ) {
       const trees = new Set([...list(s.talentTrees), ...extraTrees, ...(s.anyForceTree ? catalog.filter(t => t.force).map(t => t.tree) : [])].map(t => t.toLowerCase()));
       const dash = "\u2013";
-      const owned = pick(talents.filter(t => !isKept(t)), taken.talent, row.index, choices.talent, item => {
+      const owned = pick(talents.filter(t => !isKept(t) && !t.flags?.["saga-edition"]?.givenBy), taken.talent, row.index, choices.talent, item => {
         const tree = item.system.tree?.trim();
         const outside = tree && trees.size && !trees.has(tree.toLowerCase());
         return `${item.name}${tree ? ` (${tree})` : ""}${outside ? ` ${dash} ${loc("SAGA.Progress.otherTree")}` : ""}`;

@@ -44,7 +44,8 @@
     "rules": [],
     "description": "<p>A detachable audio and video recorder on a repulsorlift. It can float up to 12 squares from the droid and stores up to 2 hours of recording. Speed 4, Reflex Defense 16, Fortitude Defense 10. One energy cell runs it for 4 hours; it recharges when docked on the droid or on a separate charging unit (150 credits extra).</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "sensors"
   },
   "effects": [],
   "folder": null,

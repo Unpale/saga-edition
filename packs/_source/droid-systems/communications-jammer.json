@@ -62,7 +62,8 @@
     "rules": [],
     "description": "<p>Two ways to jam. Area: a DC 25 Use Computer check blocks incoming and outgoing comlink signals within 1 km of the droid. System: +5 equipment bonus on Use Computer checks to slice into a communications system and shut it down, and to hold it against slicers trying to stop the jamming; once in, the jamming continues until the droid disconnects or is forced out.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "communications"
   },
   "effects": [],
   "folder": null,

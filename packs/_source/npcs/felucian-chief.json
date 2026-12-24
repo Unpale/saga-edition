@@ -979,7 +979,8 @@
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
         "maintainHurt": true,
-        "hurls": true
+        "hurls": true,
+        "grappleAnswers": true
       },
       "effects": [],
       "folder": null,

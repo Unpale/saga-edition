@@ -14,7 +14,7 @@
  *     Everything it does comes from its fields. See HazardData in data/item.mjs.
  */
 import { sfx, ownsOf } from "./sounds.mjs";
-import { rollModifiers } from "./modifiers.mjs";
+import { rollModifiers, rollOptions } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
 import { immuneTo as turnedAway, immunityText } from "./immunity.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -178,7 +178,7 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
     const old = actor.effects.filter(e => e.flags?.[ID]?.hazardLeft === hazard.name).map(e => e.id);
     if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
     const data = { name: hazard.name, img: hazard.img, description: h.effect ?? "", statuses: [...(h.statuses ?? [])],
-      flags: { [ID]: { hazardLeft: hazard.name, of: hazard.name, blocksActions: lingers(h) ? [] : [...(h.blocksActions ?? [])], from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target", rules: [],
+      flags: { [ID]: { hazardLeft: hazard.name, of: hazard.name, burnsAway: h.burnsAway ?? "", blocksActions: lingers(h) ? [] : [...(h.blocksActions ?? [])], from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target", rules: [],
         modifiers: (h.modifiers ?? []).map(m => ({ ...m, versus: (m.versus === "source") ? (hazard.owner ?? "") : (m.versus ?? "") })) } } };
     if ( h.lasts > 0 ) {
       data.duration = { value: h.lasts, units: "rounds", expiry: "turnStart" };
@@ -208,6 +208,13 @@ async function kills(actor, hazard) {
 export function chargeTotal(setter, what, kind) {
   const m = setter?.system.modifiers;
   return (m?.totals?.[what] ?? 0) + rollModifiers(m?.reminders ?? [], [what], "", { tags: [kind] }).bonus;
+}
+
+/** What may be added to one explosive if whoever sets it says so, as often as it may still be used: { label, dice, ... } (see rollOptions). */
+export async function chargeExtras(setter, kind) {
+  if ( !setter ) return [];
+  const { isSpent } = await import("./effects.mjs");
+  return rollOptions(setter.system.modifiers?.reminders ?? [], ["charge.dice"], "", { tags: [kind] }).bonuses.filter(e => !isSpent(setter, e));
 }
 
 /** The choices of whoever can shape a blast, or do something to the ground with it. "" when they cannot. */

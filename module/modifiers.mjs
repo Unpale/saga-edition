@@ -149,8 +149,8 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         notSpecies: [...(modifier.notSpecies ?? [])].map(name => `species:${name.trim().toLowerCase()}`),
         dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
         beyond: modifier.beyond ?? 0, inLight: modifier.inLight ?? "",
-        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
-        heirloom: !!modifier.heirloom, costsForce: !!modifier.costsForce, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
+        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, forItem: modifier.forItem ?? "", afterCrit: !!modifier.afterCrit, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
+        heirloom: !!modifier.heirloom, costsForce: !!modifier.costsForce, onePoint: !!modifier.onePoint, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
       };
       let target = modifier.target;
       // A bonus of a type made higher (received or given): weighed where bonuses of that type are added up.
@@ -226,6 +226,8 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
   for ( const r of reminders ) if ( r.extraDamage && larger.has(r.source) ) r.extraDamage = bigger(r.extraDamage, larger.get(r.source));
   return {
     totals: stack(flat, boosts), reminders, substitutions, softened, moreDice, byType: bestByType(flat),
+    // Each deflection bonus to Reflex Defense, with whose it is: for what ignores that of one thing alone.
+    deflections: flat.filter(m => (m.target === "defense.reflex") && (m.type === "deflection") && (m.value > 0)).map(m => ({ source: m.source, value: m.value })),
     // Dodge and deflection bonuses to Reflex Defense, for what ignores them.
     dodge: flat.filter(m => (m.target === "defense.reflex") && ["dodge", "deflection"].includes(m.type) && (m.value > 0)).reduce((sum, m) => sum + m.value, 0), pending: [...new Set(pending)],
     // Each damage reduction with the damage types that get past it: see applicableDR in module/damage.mjs.
@@ -303,7 +305,7 @@ export function labelled(r, lead = "") {
  */
 export function rollModifiers(reminders, targets, weaponGroup = "", { against = [], abilities = {}, triggers = [], marks = [], skipPlain = false, when = [], sources = null, riders = null, distance = null, twoWeaponPenalty = 0, weaponNames = [], tags = [], allies = null, kinds = [], craft = "", leaves = [] } = {}) {
   let bonus = 0;
-  let dice = 0;
+  let dice = 0, late = 0;
   const extra = [], extraTypes = new Set();
   // A mark is a talent's name when it is the roller's own, and "uuid|name" when it is someone else's.
   const isMarked = r => marks.includes(r.markOwner ? `${r.markOwner}|${r.markSource ?? r.source}` : (r.markSource ?? r.source));
@@ -325,6 +327,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     if ( stacks ) bonus += r.value;
     else typed.set(r.type, Math.max(typed.get(r.type) ?? 0, r.value));
     dice += r.dice ?? 0;
+    if ( r.afterCrit ) late += r.dice ?? 0;
   };
   // Bonuses of one named type do not add up: only the best is counted, so only the best is named.
   const named = new Map();
@@ -435,6 +438,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
       const value = r.value ? `${r.value > 0 ? "+" : ""}${r.value} ` : "";
       notes.push(labelled(r, value));
     }
+    // (Bonuses of one type do not add up: two Weapon Focus feats that both fit this weapon.)
+    else if ( r.type && !OFFSET_TYPES.has(r.type) ) add(r);
     else { bonus += r.value; dice += r.dice ?? 0; if ( r.extraDamage ) extra.push(r.extraDamage); if ( r.extraType ) extraTypes.add(r.extraType); }
   }
   // (A type this creature receives higher: what counts of it is raised.)
@@ -448,7 +453,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   // Shooting into a melee: the penalty, less whatever offsets it. Never a bonus.
   bonus += Math.min(0, meleePenalty + meleeOffset);
   bonus += several;
-  return { bonus, dice, extra, ...(extraTypes.size ? { extraTypes: [...extraTypes] } : {}), several, notes: [...new Set(notes)], triggered: [...new Set(triggered)] };
+  // (late: those of its dice a critical hit does not double.)
+  return { bonus, dice, ...(late ? { late } : {}), extra, ...(extraTypes.size ? { extraTypes: [...extraTypes] } : {}), several, notes: [...new Set(notes)], triggered: [...new Set(triggered)] };
 }
 
 /**
@@ -467,6 +473,19 @@ export function critMargin(reminders, tags = []) {
     if ( (least === null) || (r.value < least) ) least = r.value;
   }
   return least;
+}
+
+/**
+ * What a target's Reflex Defense loses to an attack that ignores deflection bonuses: all of them, or those of the things named alone
+ * (another's then still stands). The best bonus is the one that counted.
+ */
+export function deflectionLost(reminders, theirs, tags = []) {
+  const on = (reminders ?? []).filter(r => (r.target === "ignore.deflection") && (r.value > 0) && (!r.onlyFor?.length || r.onlyFor.some(t => tags.includes(t))));
+  if ( !on.length || !theirs?.length ) return 0;
+  // (One thing's bonuses add up: a talent taken twice.)
+  const best = list => { const by = new Map(); for ( const d of list ) by.set(d.source, (by.get(d.source) ?? 0) + d.value); return Math.max(0, ...by.values()); };
+  const names = on.map(r => String(r.forItem ?? "").trim().toLowerCase());
+  return best(theirs) - (names.includes("") ? 0 : best(theirs.filter(d => !names.some(n => d.source.toLowerCase().startsWith(n)))));
 }
 
 export function critThreshold(reminders, weaponGroup = "", { when = null, sources = null, weaponNames = [] } = {}) {
@@ -561,7 +580,7 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
     if ( !r.kind && !r.condition ) continue;
     const label = r.condition ? labelled(r) : r.source;
     // Enough to find the modifier again and count its uses.
-    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.heirloom ? r.condition : r.source, costsForce: !!r.costsForce, raisesDark: (r.kind === "forceDie") ? 0 : (r.darkSide ?? 0) };
+    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.heirloom ? r.condition : r.source, costsForce: !!r.costsForce, onePoint: !!r.onePoint, raisesDark: (r.kind === "forceDie") ? 0 : (r.darkSide ?? 0) };
     switch ( r.kind ) {
       // "add": no new die, an amount added to the result after seeing it (Hyperdriven).
       case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: (r.keep === "add") ? (r.value ?? 0) : (r.rerollBonus ?? 0) + (r.value ?? 0), forceBack: !!r.forceBack, withSkill: r.rerollSkill ?? "", costsForce: !!r.costsForce, needsForce: waitsForce }); break;

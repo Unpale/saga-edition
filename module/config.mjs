@@ -86,7 +86,7 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactics", "disablingFire", "coveringFire", "evenDiagonals", "droidsShareSight", "noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.
@@ -329,7 +329,10 @@ SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "p
   // owner took damage in an ally's place; a morale bonus was put on the owner; a fight began with the owner surprised.
   // ... knocked prone; it took the Recover action; a reroll whose second result had to stand came out lower.
   "knockedProne", "recovered", "rerolledLower",
-  "conditionUp", "encounterEnd", "forcePointSpent", "allySecondWind", "tookForAlly", "moraleGained", "surprised",
+  // ... it parried an attack; it turned an attack on it onto somebody else (told about whoever takes it).
+  "parried", "redirected",
+  // (answerFailed: a power of the owner's, used against one aimed at them, did not equal its check.)
+  "answerFailed", "conditionUp", "encounterEnd", "forcePointSpent", "allySecondWind", "tookForAlly", "moraleGained", "surprised",
   // Holds: the owner grabs or grapples someone, pins someone, is grabbed or grappled, grabs two at once; a turn of the
   // owner's begins while it holds someone ("holdingTurnStart", told for each held) or ends while in any hold ("holdingTurnEnd").
   "holds", "pins", "heldBy", "grabsTwo", "holdingTurnStart", "holdingTurnEnd",
@@ -341,7 +344,7 @@ SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "p
   // gave an ally an action; entered a state (a rage). A foe is brought to half its hit points; an ally's attack moved a foe down the
   // track; an ally rolls a natural 1 or 20 on an attack, anyone a natural 1; an ally moves.
   "defends", "pushes", "throws", "negatesAttack", "lorePaid", "gaveAction", "stateBegins", "foeHalf", "allyMovesFoe", "allyNatural", "anyNatural1", "allyMoves"];
-SAGA.effectGrants = ["", "attack", "meleeAttack", "rangedAttack", "move", "power", "use", "askAid", "groupCheck", "mountAttack", "thrownAttack", "secondWind", "theirAttack", "charge", "grab", "vehicleMove", "vehicleAttack"];
+SAGA.effectGrants = ["", "attack", "meleeAttack", "rangedAttack", "move", "power", "use", "askAid", "groupCheck", "mountAttack", "thrownAttack", "secondWind", "theirAttack", "charge", "grab", "vehicleMove", "vehicleAttack", "gunAttack"];
 SAGA.effectRegains = ["", "power", "allPowers", "forcePoint", "lastingPoint", "secondWind"];
 /** How freely a piece of gear can be bought and owned. Any of these may apply together ("restricted, rare"). */
 SAGA.availabilities = ["licensed", "restricted", "military", "illegal", "rare"];
@@ -402,6 +405,8 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   targetNotActed (it has not yet had a turn in this combat), targetUnaware (it does not know the
  *   attacker is there)
  * Allies (creatures on the attacker's side that can act):
+ *   sameArea (an autofire attack on the very squares of the one made last turn), autofireEased (its penalty is lowered already: an autofire-only weapon braced,
+ *   or by something of the attacker's)
  *   allyAdjacent (one is next to the attacker), allyNearTarget (one is next to the target)
  * Aboard a vehicle (see craftWhen in fleet.mjs):
  *   vehicleWeapon, missile (a guided one), asPilot, asGunner, inDogfight, allOut, attackRun, flyingDefensively, craftMoving,
@@ -418,14 +423,14 @@ SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBefore
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
   "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
   // The target is a thing (a door, a wall, a console); the attacker is at half its hit points or fewer, below half, flanked.
-  "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
+  "sameArea", "autofireEased", "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
   // The attacker stands outside every zone its own side has placed (see zone.mjs).
   "outsideZone",
   "thrownWeapon", "improvised",
   // Haggling at a vendor's, and over goods that need no more than a licence.
   "atVendor", "openGoods",
   // A Force Point was spent on the roll; the creature a check is made on: no cleverer than a beast; the skill is not trained.
-  "forceSpent", "targetAnimal", "untrainedSkill", "onSelf", "meCovered", "asClub", "stockExtended", "aidAlly", "hinder", "beatBy5",
+  "forceSpent", "targetAnimal", "untrainedSkill", "onSelf", "unwilling", "meCovered", "asClub", "stockExtended", "aidAlly", "hinder", "beatBy5",
   "vehicleWeapon", "missile", "asPilot", "asGunner", "inDogfight", "allOut", "attackRun", "flyingDefensively", "craftMoving", "aboardStarship", "capitalCraft", "smallCraft", "targetCapital", "targetSmallCraft", "besideFighter", "besideAlly", "besideSamePattern", "sharingSpace",
   "melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
   "energy", "bludgeoning", "piercing", "slashing"];
@@ -765,7 +770,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // A bonus of a type ("type": morale, insight) received is so much higher; one this creature gives (its effects) is so much higher.
   "bonus.more", "bonus.gives",
   // Only whether a hit kills: the threshold counts so many times over.
-  "threshold.killTimes", "threshold", "hp", "dr", "hands", "secondWind", "languages", "grapple", "forcePoints", "forcePointsDaily", "forcePowers", "critRange", "critMargin", "damageTaken", "concealment", "speedStarship", "shieldRating", "vehicleReflex",
+  "threshold.killTimes", "threshold", "hp", "dr", "hands", "secondWind", "languages", "grapple", "forcePoints", "forcePointsDaily", "forcePowers", "suite.dark", "suite.notLight", "critRange", "critMargin", "damageTaken", "concealment", "speedStarship", "shieldRating", "vehicleReflex",
   // On one attacked, for whoever attacks it: see fleet.mjs.
   "against.attack", "against.damage", "against.critRange",
   // The DC to haggle in a shop.
@@ -777,7 +782,9 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "ignore.drBeaten", "area.one", "damage.perFive", "damage.ones",
   // What an attack leaves out of its target's defense: steps of cover, the cover creatures give, the armor worn, dodge and
   // deflection bonuses; and what is added for one denied its Dexterity bonus.
-  "ignore.cover", "ignore.softCover", "ignore.armor", "ignore.dodge", "ignore.dex", "defense.denied",
+  "ignore.cover", "ignore.softCover", "ignore.armor", "ignore.dodge", "ignore.deflection", "ignore.dex", "defense.denied",
+  // On one attacked, for each attack roll made on it by an enemy near enough; the most an autofire attack's own penalty can be.
+  "foe.attack", "autofire.most",
   // What a weapon is in these hands: see traits.mjs.
   "weapon.accurate", "weapon.steady", "weapon.closer", "weapon.pointBlank", "weapon.bands", "weapon.asPistol", "weapon.autofire", "weapon.brace", "weapon.opportunity", "weapon.dieStep", "weapon.light", "weapon.canAutofire", "weapon.double", "weapon.clubEnd", "weapon.throwRange", "weapon.smaller",
   // A critical hit: so many more times the damage, and a wider threat range (added to whatever it is).
@@ -797,6 +804,8 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "charge.radius", "charge.dice", "charge.shape", "charge.ground", "charge.safe", "charge.breach", "charge.quickMine",
   // An effect that strikes: so much further, and half on a miss. A thrown weapon back in hand on a miss. Withdrawing at full speed; recovering for less.
   "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less", "recover.swift",
+  // A gun one sets up (module/turret.mjs): what it is, how far off it can be told to fire, and the ways it can.
+  "placed.hp", "placed.reflex", "placed.threshold", "placed.initiative", "placed.perception", "placed.dr", "placed.reach", "placed.dieStep", "placed.twice", "placed.ion", "placed.stun", "placed.bursts",
   // Offered on an attack: the area it is made over (the modifier's own "shape").
   "attack.shape",
   // A Force Point of one's own for an ally's roll, within so many squares (the value).
@@ -848,8 +857,8 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // ... the minutes it takes, or half its time; it cannot fail; its penalties left out; more tries on one creature; steps on the track it gives,
   // and those it takes when it ends; bonus hit points of its total; rounds since the creature died.
   // ... half its DC; no taking 20; its penalties halved for a swift action; results about cover, so much easier.
-  "use.dcHalf", "use.noTake20", "use.halfAdjust", "use.coverTier",
-  "use.minutes", "use.halfTime", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.temp", "use.deadWithin",
+  "use.dcHalf", "use.dcHalfFor", "use.several", "use.noTake20", "use.halfAdjust", "use.coverTier",
+  "use.minutes", "use.halfTime", "use.halfCost", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.temp", "use.deadWithin",
   // What something costs of the turn (the modifier's action, so many times).
   "action.secondWind", "action.withdraw", "action.coupDeGrace", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch",
   // The reach of a sense, in squares: the widest counts.
@@ -880,6 +889,8 @@ SAGA.featRules = new Map();
 /** What else they bring: modifiers, skill uses, trained skills. */
 SAGA.featBrings = new Map();
 
+/** Parts a creature that is no droid may be allowed (a species' takesParts). */
+SAGA.droidParts = ["appendage", "armor", "communications", "compartment", "sensors", "translator"];
 SAGA.droidSystemCategories = ["locomotion", "processor", "appendage", "accessory", "quirk"];
 /** A droid runs this many hours before it must recharge. */
 SAGA.droidMaintenance = { hours: 100, recharge: 1 };

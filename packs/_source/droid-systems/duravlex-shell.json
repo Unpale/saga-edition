@@ -55,7 +55,8 @@
     "rules": [],
     "description": "<p>Built-in light droid armor that also gives a +10 equipment bonus to Fortitude Defense to resist fire and extreme heat.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "part": "armor"
   },
   "effects": [],
   "folder": null,

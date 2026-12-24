@@ -39,7 +39,8 @@
         "trigger": "allyMoves",
         "needsEffect": "Stick Together",
         "grants": "move",
-        "grantSquares": "@speed"
+        "grantSquares": "@speed",
+        "grantEndsNear": 3
       }
     ],
     "grantedSkills": [],

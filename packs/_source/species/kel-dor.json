@@ -77,25 +77,6 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Special Equipment: suffocates without an antiox breath mask and is blind without goggles outside its native atmosphere",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
@@ -107,6 +88,14 @@
     "knows": [
       "Basic",
       "Kel Dor"
+    ],
+    "givesGear": [
+      "Antiox Breath Mask",
+      "Protective Goggles"
+    ],
+    "needsWorn": [
+      "Antiox Breath Mask: suffocating",
+      "Protective Goggles: blind"
     ]
   },
   "effects": [],

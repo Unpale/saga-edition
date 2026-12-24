@@ -38,6 +38,12 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "worksOn": [
+      "weapon",
+      "armor",
+      "equipment"
+    ],
+    "price": "max(1000, @cost / 10)"
   }
 }

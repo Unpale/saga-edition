@@ -25,7 +25,7 @@
         "applies": "target",
         "onlyKind": "droid",
         "duration": "round",
-        "text": "May take a full attack now.",
+        "text": "",
         "modifiers": [
           {
             "value": 0,
@@ -45,13 +45,17 @@
             "useSkill": "",
             "target": "attack.ranged"
           }
-        ]
+        ],
+        "grants": "attack",
+        "grantTo": "other",
+        "grantAs": "fullAttack",
+        "endsOn": "attackAction"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, a droid that hears and understands you takes a full attack, using your Intelligence modifier on attack rolls if it likes.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a full-round action, a droid that hears and understands you takes a full attack, using your Intelligence modifier on attack rolls if it likes.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
