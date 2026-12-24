@@ -32,14 +32,9 @@ eq("stacks", [L.divide(5, 2), L.divide(5, 9), L.divide(5, 0), L.divide(5, -1), L
 // Licences.
 const gun = (av, licence = "", group = "rifles") => it("g", "weapon", { availability: new Set(av), licence, group });
 eq("the hardest", [L.ratingOf(gun([])), L.ratingOf(gun(["rare"])), L.ratingOf(gun(["military", "licensed", "rare"]))], ["", "", "military"]);
-eq("none needed", L.licenceFor(gun(["rare"]), []), "");
-eq("no licence comes along", L.licenceFor(gun(["restricted"], "held"), []), "none");
-eq("one of their own", L.licenceFor(gun(["restricted"]), [gun(["restricted"], "held")]), "held");
-eq("a harder one", L.licenceFor(gun(["restricted"]), [gun(["military"], "held")]), "held");
-eq("an easier one", L.licenceFor(gun(["military"]), [gun(["restricted"], "held")]), "none");
-eq("another kind", L.licenceFor(gun(["restricted"]), [gun(["restricted"], "held", "pistols")]), "none");
-eq("not recorded", L.licenceFor(gun(["restricted"]), [gun(["restricted"], "")]), "none");
-eq("an upgrade has no such field", L.licenceFor(it("u", "upgrade", { availability: new Set(["military"]) }), []), "");
+eq("none needed", [L.licenceTaken(gun(["rare"])), L.licenceTaken(gun([]))], ["", ""]);
+eq("each needs its own", ["", "held", "none"].map(l => L.licenceTaken(gun(["restricted"], l))), ["none", "none", "none"]);
+eq("an upgrade has no such field", L.licenceTaken(it("u", "upgrade", { availability: new Set(["military"]) })), "");
 eq("shown", [L.unlicensed(gun(["military"], "none")), L.unlicensed(gun([], "none")), L.unlicensed(gun(["military"])), L.unlicensed({ system: {} })], [true, false, false, false]);
 
 // How it arrives.

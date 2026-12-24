@@ -16,7 +16,7 @@ import { namesOf } from "./workshop.mjs";
 import { changeCredits } from "./ledger.mjs";
 import { ammoView } from "./ammo.mjs";
 import { mayUse, roomFor } from "./cargo.mjs";
-import { lootOf, lootable, withParts, divide, countOf, licenceFor, ratingOf, takenData, joins } from "./loot-rules.mjs";
+import { lootOf, lootable, withParts, divide, countOf, licenceTaken, ratingOf, takenData, joins } from "./loot-rules.mjs";
 
 const ID = "saga-edition";
 const T = (key, data) => data ? game.i18n.format(`SAGA.Loot.${key}`, data) : game.i18n.localize(`SAGA.Loot.${key}`);
@@ -74,7 +74,7 @@ async function take({ from, to: toUuid, picks = [], credits = 0 }, user) {
     // So many of a stack, or the thing with all that is fitted to it and lies in it.
     const party = left ? [item] : withParts(item, body.items), ids = new Map(party.map(i => [i.id, foundry.utils.randomID()])), one = !item.system.stackable && (item.type !== "equipment");
     const data = party.map(i => takenData(i.toObject(), { id: ids.get(i.id), fittedTo: ids.get(i.system.fittedTo) ?? "", container: (i === item) ? "" : (ids.get(i.system.container) ?? ""), n: ((i === item) && !one) ? n : null,
-      licence: licenceFor(i, ship ? [] : to.items), owner: body.uuid, hold: ship ? "" : null, line }));
+      licence: licenceTaken(i), owner: body.uuid, hold: ship ? "" : null, line }));
     const pile = (data.length === 1) ? to.items.find(i => joins(i, data[0])) : null;
     if ( pile ) await pile.update({ "system.quantity": (pile.system.quantity ?? 0) + n }, { sagaStack: true });
     else await to.createEmbeddedDocuments("Item", data, { keepId: true, sagaNoStack: true });
@@ -114,7 +114,7 @@ class LootWindow extends foundry.applications.api.ApplicationV2 {
 
   /** @override */
   async _renderHTML() {
-    const body = this.body, all = takers(), to = this.#to(all), ship = to?.type === "vehicle", owned = (to && !ship) ? to.items : [], money = body?.system.credits ?? 0, off = to ? "" : " disabled";
+    const body = this.body, all = takers(), to = this.#to(all), ship = to?.type === "vehicle", money = body?.system.credits ?? 0, off = to ? "" : " disabled";
     this.to = to?.uuid ?? "";
     const tags = item => {
       const s = item.system, rating = ratingOf(item), out = [], ammo = (item.type === "weapon") ? ammoView(null, item) : null;
@@ -123,7 +123,7 @@ class LootWindow extends foundry.applications.api.ApplicationV2 {
       if ( ammo?.counted ) out.push([T("shots", { left: ammo.left, full: ammo.capacity }), ammo.empty]);
       if ( (s.charges > 0) && ("chargesLeft" in s) ) out.push([game.i18n.format("SAGA.Item.ChargesTag", { left: s.chargesLeft, charges: s.charges })]);
       if ( s.broken ) out.push([game.i18n.localize("SAGA.Item.Broken"), true]);
-      const bare = !!to && (licenceFor(item, owned) === "none"), word = rating ? game.i18n.localize(`SAGA.Availability.${rating}`) : "";
+      const bare = licenceTaken(item) === "none", word = rating ? game.i18n.localize(`SAGA.Availability.${rating}`) : "";
       if ( rating ) out.push(bare ? [(rating === "licensed") ? T("unlicensed") : T("unlicensedFor", { rating: word }), true] : [word]);
       for ( const u of body.items ) if ( (u.type === "upgrade") && (u.system.fittedTo === item.id) ) out.push([u.name]);
       return out.filter(([text]) => text).map(([text, warn]) => `<span class="tag${warn ? " warn" : ""}">${esc(text)}</span>`).join("");

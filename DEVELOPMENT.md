@@ -2005,9 +2005,9 @@ An NPC droid's weapon can be taken unless "Built in or mounted" is ticked on it.
 **Taking**: relay `lootTake` `{ from, to, picks: [{ id, n }], credits }`, run by the GM's client one after the other. It checks again that the body is open to that user and that they
 own the taker (or `mayUse` the vehicle: it goes to its main hold, without the credits). Credits go through `changeCredits`; the GM gets a whispered line for what a player took.
 
-**Licences**: weapons, armor and equipment have `system.licence`: `""` not recorded, `"held"`, `"none"`. Only what has a rating (`ratingOf`) needs one. A looted thing is `"none"`, unless its
-taker owns another of the same kind (weapon group, armor type, gear category) rated as hard or harder with `"held"`. The rules say a licence is bought for an object; that it serves for
-others of its kind is our reading, in `licenceFor`. A vendor who asks licence fees hands over `"held"`. The sheets show "Unlicensed" (`unlicensed`), the item's sheet has the field.
+**Licences**: weapons, armor and equipment have `system.licence`: `""` not recorded, `"held"`, `"none"`. Only what has a rating (`ratingOf`) needs one. A licence is
+for the one object it was bought for: whatever needs one arrives as `"none"` when looted, whoever takes it and whatever else they hold (`licenceTaken`). A vendor who asks licence
+fees hands over `"held"`. The sheets show "Unlicensed" (`unlicensed`), the item's sheet has the field.
 An unlicensed stack does not merge with another.
 
 **What the end of a fight does** (`deleteCombat`), by file:

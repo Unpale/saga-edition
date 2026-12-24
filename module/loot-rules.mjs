@@ -1,14 +1,13 @@
 /**
  * Looting, the part that touches nothing of Foundry: what of a creature's things can be carried off, what goes along with a thing,
- * how a stack is divided, whether whoever takes something has a licence for it, and what a thing is like once it has changed hands.
+ * how a stack is divided, that it comes without its licence, and what a thing is like once it has changed hands.
  *
  * A licence. An object with a rating (licensed, restricted, military, illegal) is owned legally only by one who has a licence for it.
- * A licence belongs to whoever got it: it does not come along with the object. Gear says how that stands in its field `licence`:
+ * A licence is bought for one object, by whoever has it then: another of the same kind needs its own, and it does not come along when
+ * the object is looted. Gear says how that stands in its field `licence`:
  *   ""      nobody said (all gear from before, and what a GM or a pack hands out)
  *   "held"  its carrier has a licence for it
  *   "none"  it is carried without one
- * Whoever has a licence for a thing of the same kind (a weapon's group, a suit's armor type, a gear's category), rated at least as
- * hard to own, has one for this too.
  */
 import { withEntry } from "./history.mjs";
 
@@ -61,18 +60,8 @@ export function divide(count, want) {
 /** The rating that decides what licence a thing needs: its hardest. "": none. */
 export const ratingOf = item => { const own = list((typeof item?.system?.availability === "string") ? [] : item?.system?.availability); return RATINGS.findLast(r => own.includes(r)) ?? ""; };
 
-/** What kind of thing it is, as licences go. */
-export function licenceKind(item) {
-  const s = item.system, what = (item.type === "weapon") ? s.group : (item.type === "armor") ? s.armorType : s.category;
-  return `${item.type}:${String(what || item.name).trim().toLowerCase()}`;
-}
-
-/** How a thing stands with whoever takes it, by the licences among what they own: "", "held" or "none". */
-export function licenceFor(item, owned = []) {
-  const rating = RATINGS.indexOf(ratingOf(item));
-  if ( (rating < 0) || !("licence" in item.system) ) return "";
-  return list(owned).some(o => (o.system?.licence === "held") && (licenceKind(o) === licenceKind(item)) && (RATINGS.indexOf(ratingOf(o)) >= rating)) ? "held" : "none";
-}
+/** How a thing stands once it is taken: its licence was for whoever had it, so one that needs a licence is carried without. */
+export const licenceTaken = item => (ratingOf(item) && ("licence" in item.system)) ? "none" : "";
 
 /** Whether a thing is carried without the licence it needs. */
 export const unlicensed = item => (item?.system?.licence === "none") && !!ratingOf(item);
