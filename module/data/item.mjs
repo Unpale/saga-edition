@@ -589,6 +589,8 @@ export const automation = () => ({
     // Not for these (a power with the Light Side descriptor); only when the other creature carries an effect of this name.
     triggerNotTags: new f.SetField(new f.StringField()),
     triggerOtherHas: new f.StringField({ required: true, blank: true }),
+    // Only from the so-manieth attack of its kind (melee, ranged) that creature makes on its owner in one fight (0: from the first).
+    triggerNth: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // The reroll it makes stands, whatever it comes to (for a friend). A push is stopped at a square its user points at, no
     // further than it went. The damage it answers is held off until the round ends. Damage is taken off the vehicle's
     // shields, a point of Shield Rating for each point. The check result it was used with is lent to whoever gets it.
@@ -989,6 +991,9 @@ export const automation = () => ({
     flatFooted: new f.BooleanField(),
     // Putting it on a creature takes this mark of the user's off that creature (the name of the item that marks).
     endsMark: new f.StringField({ required: true, blank: true }),
+    // Its mark is not placed on another while one that carries it still stands; and the effect that lets that one go, with none marked while it lasts.
+    oneAtATime: new f.BooleanField(),
+    letsGo: new f.BooleanField(),
     text: new f.StringField({ required: true, blank: true }),
     modifiers: modifierList()
   }))

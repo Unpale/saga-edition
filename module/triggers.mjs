@@ -20,7 +20,7 @@ import { wentSomewhere, squaresOf as squaresTaken } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { travelOf } from "./attacks.mjs";
-import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, EFFECT_DURATIONS } from "./effects.mjs";
+import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, markTaken, EFFECT_DURATIONS } from "./effects.mjs";
 import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
@@ -58,6 +58,7 @@ export function setsOff(def, ev, chosen = "", power = "", special = "", skill = 
   const group = (def.triggerGroup === "@chosen") ? (chosen || "?") : (def.triggerGroup === "@specialized") ? (special || "?") : (def.triggerGroup ?? "");
   if ( group && !group.split(",").some(g => g.trim().toLowerCase() === String(ev.group ?? "").trim().toLowerCase()) ) return false;
   if ( ((def.triggerSize ?? null) !== null) && ((ev.sizeDiff ?? 0) > def.triggerSize) ) return false;
+  if ( (def.triggerNth > 0) && !((ev.nth ?? 0) >= def.triggerNth) ) return false;
   if ( def.triggerDefense && !ev.beats?.[def.triggerDefense] ) return false;
   if ( def.triggerVersus && (ev.versus !== def.triggerVersus) ) return false;
   if ( (def.triggerFailBy > 0) && !((ev.dc ?? 0) - (ev.total ?? 0) <= def.triggerFailBy) ) return false;
@@ -135,6 +136,7 @@ function ready(actor, item, index) {
   if ( actor.system.suspended?.has(item.id) || (def.needsState && !actor.system.states?.has(def.needsState)) ) return false;
   if ( def.needsEffect && !underAll(def.needsEffect, n => actor.effects.some(e => carries(e, n))) ) return false;
   if ( def.needsItem && !hasItem(actor.items, def.needsItem) ) return false;
+  if ( def.oneAtATime && markTaken(actor, item, def) ) return false;
   if ( def.spendsCharge && !chargeOf(actor, def.spendsCharge) ) return false;
   if ( def.spendsPower && !unspentPower(actor, def.spendsPower) ) return false;
   // (An ally must carry its link; the weapon it is for must be in hand; and some things are for its owner's first turn alone.)
@@ -792,15 +794,19 @@ export function cardOffers(message, { spent = false } = {}) {
   const r = message.flags?.[ID]?.roll, v = r?.verdict;
   if ( (v?.kind !== "attack") || (r.area?.length) || !game.messages.contents.slice(-12).includes(message) ) return [];
   const natural = r.natural ?? 0, good = (natural !== 1) && ((natural === 20) || (r.total >= v.defense)), by = fromUuidSync(r.actor), them = v.target ? fromUuidSync(v.target) : null, out = [];
+  // (Which attack of its kind on the same creature this is, in this fight.)
+  const fight = String(r.round ?? "").split(".")[0], near1 = r.when?.includes("melee"), here = game.messages.contents.indexOf(message);
+  const nth = fight ? 1 + game.messages.contents.slice(0, here).filter(m => { const o = m.flags?.[ID]?.roll; return (o?.verdict?.kind === "attack") && (o.actor === r.actor) && (o.verdict.target === v.target) && String(o.round ?? "").startsWith(`${fight}.`) && (!!o.when?.includes("melee") === !!near1); }).length : 1;
   const add = (actor, other, keys, answer, near = other) => {
     if ( !actor?.isOwner || !actor.items ) return;
     const ev = eventOf(message, actor, other, new Set(keys));
     // (A natural 1 on the attacker's roll.)
     if ( (natural === 1) && (actor === by) ) ev.when = [...(ev.when ?? []), "natural1"];
     ev.aboutHas = [...(near?.effects ?? [])].filter(e => e.active).map(e => e.name);
+    if ( answer ) ev.nth = nth;
     // (Measured to the friend it is about, not to the other creature.)
     if ( near !== other ) { const a = tokenOf(actor), b = tokenOf(near); ev.distance = (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null; if ( near?.type === "vehicle" ) ev.when.push("targetVehicle"); }
-    for ( const x of answering(actor, ev, { spent: spent && answer }) ) if ( !x.def.failsWeapon && !((x.def.grazes || x.def.takesWeapon) && (r.tags ?? []).some(t => String(t).toLowerCase() === x.item.name.toLowerCase())) ) out.push({ actor: actor.uuid, other: other?.uuid ?? "", item: x.item.id, index: x.index, label: offerText(actor, x.item, x.def), answer, gone: !!x.gone });
+    for ( const x of answering(actor, ev, { spent: spent && answer }) ) if ( !((x.def.triggerNth > 0) && (x.item.getFlag?.(ID, "answered") === message.id)) && !x.def.failsWeapon && !((x.def.grazes || x.def.takesWeapon) && (r.tags ?? []).some(t => String(t).toLowerCase() === x.item.name.toLowerCase())) ) out.push({ actor: actor.uuid, other: other?.uuid ?? "", item: x.item.id, index: x.index, label: offerText(actor, x.item, x.def), answer, gone: !!x.gone });
   };
   add(by, them, ["attack", ...(good ? ["landed"] : ["miss"]), ...((natural === 20) ? ["natural20"] : [])], false);
   if ( them !== by ) add(them, by, ["attacked", ...(good ? [] : ["missed", "resisted"]), ...((natural === 1) ? ["fumbled", "anyNatural1"] : [])], true);
@@ -833,6 +839,8 @@ export const useAnswer = (actor, item, index) => take(actor, item, index, null, 
 /** One of an attack card's offers is taken. */
 export async function takeCardOffer(message, o) {
   const actor = fromUuidSync(o.actor), item = actor?.items?.get(o.item), r = message.flags[ID].roll, other = o.other ? fromUuidSync(o.other) : null;
+  // (One check an attack.)
+  if ( item && (item.system.effects[o.index]?.triggerNth > 0) ) await item.setFlag(ID, "answered", message.id);
   if ( item ) return take(actor, item, o.index, other, r.item, { vars: { message: message.id, total: r.total ?? 0, defense: r.verdict?.defense ?? 0, about: r.verdict?.target ?? "", other: defensesOf(other) } });
 }
 

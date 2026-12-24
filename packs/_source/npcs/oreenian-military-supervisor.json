@@ -1455,28 +1455,9 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "reaction to an enemy's second melee attack: success gives +1 Reflex and Fortitude against it",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "reaction"
-          },
-          {
             "target": "defense.reflex",
             "value": 1,
-            "condition": "against your Warrior's Awareness target",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -1497,7 +1478,7 @@
           {
             "target": "defense.fortitude",
             "value": 1,
-            "condition": "against your Warrior's Awareness target",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -1518,25 +1499,34 @@
         ],
         "effects": [
           {
-            "label": "The check succeeded",
+            "label": "Read its tactics",
             "applies": "target",
             "duration": "encounter",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Watched by {source}.",
-            "modifiers": [],
-            "action": "",
-            "markLimit": 1
+            "trigger": "attacked",
+            "triggerWhen": [
+              "melee"
+            ],
+            "triggerNth": 2,
+            "action": "reaction",
+            "asks": true,
+            "checkSkill": "perception",
+            "checkVersus": "will",
+            "markLimit": 1,
+            "oneAtATime": true,
+            "text": "{source} knows its tactics: +1 Reflex and Fortitude Defense against it."
+          },
+          {
+            "label": "Stop watching",
+            "applies": "self",
+            "duration": "round",
+            "letsGo": true,
+            "text": "Watching nobody."
           }
         ],
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>When an enemy makes its second or later melee attack on you in an encounter, make a Perception check as a reaction. On success gain +1 Reflex and Fortitude Defense against it for the encounter. One enemy at a time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>From an enemy's second melee attack on you in an encounter, make a Perception check against its Will Defense as a reaction. On success you gain +1 Reflex and Fortitude Defense against it for the encounter. One enemy at a time, until it is down or you spend a round watching nobody.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1544,9 +1534,7 @@
         "action": "reaction",
         "actionTimes": 1,
         "shortcut": "combat",
-        "answers": [
-          "melee"
-        ]
+        "answers": []
       },
       "effects": [],
       "folder": null,

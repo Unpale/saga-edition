@@ -236,7 +236,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // Whose side gave it: what counts for "your allies" against the one carrying it goes by this.
       side: String((craftToken(vehicleOf(source)) ?? source.token ?? source.getActiveTokens?.(false, true)[0])?.disposition ?? ""),
       // What gives a mark up is not itself a mark.
-      mark: def.endsMark ? "" : (def.marksAs || item.name),
+      mark: def.endsMark ? "" : (def.marksAs || item.name), noMark: def.letsGo ? (def.marksAs || item.name) : "",
       // Whose side it sits on, what uses it up, and what it does to the one carrying it.
       applies: def.applies ?? "self", endsOn: def.endsOn ?? "", flatFootedTo: def.flatFooted ? (vars.openTo || source.uuid) : "", endsMark: def.endsMark ?? ""
     } }
@@ -956,6 +956,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     return { steps, hurt, data: (def.heal || harm || turn) ? foundry.utils.mergeObject(data, { flags: { [ID]: { heal: heal ? { formula: String(heal), data: {} } : null, harm, attitude: turn } } }, { inplace: false }) : data };
   };
   if ( def.followersToo ) for ( const a of followersOf(actor) ) if ( tokenOn(a, globalThis.canvas?.scene) && !a.statuses.has("dead") ) await applyTo(a, data, def.steps, keep, tempHp);
+  if ( def.letsGo ) for ( const h of marksHeld(actor, def.marksAs || item.name) ) await relay("endEffects", { actor: h.actor.uuid, ids: [h.e.id] });
   if ( def.applies === "self" ) { const own = await share(actor), made = await applyTo(actor, own.data, own.steps, keep, tempHp); if ( after ) await after(); return made; }
 
   const targets = aimedAt;
@@ -1028,16 +1029,25 @@ function offerPaid(actor, item, data, targets) {
     flags: { [ID]: { effect: { data, steps: 0, keep: false, tempHp: null, targets: targets.map(t => ({ scene: t.document.parent.id, token: t.id })) } } } });
 }
 
+/** Everyone in view who carries a mark of this creature's: { actor, e }. */
+export function marksHeld(actor, mark) {
+  const out = [];
+  for ( const t of (globalThis.canvas?.scene?.tokens ?? []) ) for ( const e of (t.actor?.effects ?? []) ) {
+    const f = e.flags?.[ID];
+    if ( (f?.mark === mark) && (f.fromActor === actor.uuid) && (f.applies === "target") ) out.push({ actor: t.actor, e });
+  }
+  return out;
+}
+/** Whether a mark that goes on one creature at a time is taken: its bearer still stands, or it was just let go of. */
+export const markTaken = (actor, item, def) => { const mark = def.marksAs || item.name;
+  return actor.effects.some(e => e.active && (e.flags?.[ID]?.noMark === mark)) || marksHeld(actor, mark).some(h => !["dead", "unconscious"].some(s => h.actor.statuses?.has(s)) && !h.actor.system.helpless); };
+
 /** Marks of one user's item beyond what it allows at once: the oldest are taken off. */
 async function trimMarks(actor, item, def, targets) {
   const mark = def.marksAs || item.name, tags = [item.name, def.label ?? ""].map(t => String(t).trim().toLowerCase()).filter(Boolean);
   const limit = def.markLimit + Math.max(0, rollModifiers(actor.system.modifiers?.reminders ?? [], ["mark.more"], "", { tags }).bonus);
   const aimed = new Set(targets.map(t => t.actor?.uuid));
-  const held = [];
-  for ( const t of (globalThis.canvas?.scene?.tokens ?? []) ) for ( const e of (t.actor?.effects ?? []) ) {
-    const f = e.flags?.[ID];
-    if ( (f?.mark === mark) && (f.fromActor === actor.uuid) && (f.applies === "target") && !aimed.has(t.actor.uuid) ) held.push({ actor: t.actor, e });
-  }
+  const held = marksHeld(actor, mark).filter(h => !aimed.has(h.actor.uuid));
   held.sort((a, b) => (a.e._stats?.createdTime ?? 0) - (b.e._stats?.createdTime ?? 0));
   for ( const h of held.slice(0, Math.max(0, held.length + targets.length - limit)) ) await relay("endEffects", { actor: h.actor.uuid, ids: [h.e.id] });
 }
