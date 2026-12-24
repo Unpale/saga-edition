@@ -31,13 +31,19 @@ eq("cone east: reaches 6", A.inCone(sq(5, 0), at(0, 0), 0, 6, G) && !A.inCone(sq
 eq("cone east is symmetric", count({ kind: "cone", origin: at(10, 10), direction: 0, radius: 6 }), count({ kind: "cone", origin: at(10, 10), direction: 4, radius: 6 }));
 eq("diagonal cone is a quarter of a 6-burst", count({ kind: "cone", origin: at(10, 10), direction: 1, radius: 6 }) * 4, count({ kind: "burst", centre: at(10, 10), radius: 6 }));
 // a straight cone also takes the squares its two edges run through, so it holds a few more than a diagonal one
-eq("cone sizes, straight and diagonal", [count({ kind: "cone", origin: at(10, 10), direction: 0, radius: 6 }), count({ kind: "cone", origin: at(10, 10), direction: 1, radius: 6 })], [32, 28]);
+eq("cone sizes, straight and diagonal", [count({ kind: "cone", origin: at(10, 10), direction: 0, radius: 6 }), count({ kind: "cone", origin: at(10, 10), direction: 1, radius: 6 })], [28, 24]);
+// The squares of the two cones the rules draw, a row at a time outward: a diagonal one from its corner, a straight one to either side.
+const rows = (d, list) => list.map(y => Array.from({ length: 8 }, (_, x) => A.inCone(sq(x, y), at(0, 0), d, 6, G) ? "#" : ".").join(""));
+eq("the diagonal cone as drawn", rows(1, [0, 1, 2, 3, 4, 5, 6]), ["######..", "#####...", "#####...", "####....", "###.....", "#.......", "........"]);
+eq("the straight cone as drawn", rows(0, [0, 1, 2, 3, 4]), ["######..", ".####...", "..###...", "...#....", "........"]);
+eq("and its other side", rows(0, [-1, -2, -3, -4, -5]), ["######..", ".####...", "..###...", "...#....", "........"]);
 eq("direction to", [A.directionTo(at(0, 0), at(5, 0)), A.directionTo(at(0, 0), at(5, 5)), A.directionTo(at(0, 0), at(0, 5)), A.directionTo(at(0, 0), at(-5, 0)), A.directionTo(at(0, 0), at(1, -5))], [0, 1, 2, 4, 6]);
 // splash
 eq("splash 1: all eight neighbours", count({ kind: "splash", primarySpace: sq(5, 5), radius: 1 }), 9);
 eq("splash 2", count({ kind: "splash", primarySpace: sq(5, 5), radius: 2 }), 21);
+eq("splashes as drawn", [3, 4].map(r => count({ kind: "splash", primarySpace: sq(5, 5), radius: r })), [37, 61]);
 eq("splash 1 round a large target", count({ kind: "splash", primarySpace: sq(5, 5, 2), radius: 1 }), 16);
-eq("burst counts", [1, 2, 3, 4].map(r => count({ kind: "burst", centre: at(10, 10), radius: r })), [4, 12, 32, 52]);
+eq("burst counts", [1, 2, 3, 4].map(r => count({ kind: "burst", centre: at(10, 10), radius: r })), [4, 12, 24, 44]);
 // stun and ion
 const dmg = o => { const r = D.resolveDamage({ hp: 40, threshold: 20, condition: 0, ...o }); return `${r.hp}/${r.condition}/${r.outcome}`; };
 eq("stun: half off hit points", dmg({ amount: 16, kind: "stun" }), "32/0/");

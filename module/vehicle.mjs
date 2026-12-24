@@ -648,7 +648,7 @@ export async function settle(crew, r, need, { strict = false } = {}) {
   const beats = () => strict ? (r.total > need) : (r.total >= need), actor = crew.actor;
   while ( !beats() && actor?.isOwner && r.message?.flags?.[ID]?.roll ) {
     const roll = r.message.flags[ID].roll, was = JSON.stringify([roll.total, !!roll.forced, roll.check?.rerolled]);
-    const rerolls = (roll.check && !roll.check.rerolled) ? (roll.check.rerolls ?? []).map((o, i) => ({ o, i })).filter(x => !isSpent(actor, x.o)) : [];
+    const rerolls = (roll.check && !roll.check.rerolled) ? (roll.check.rerolls ?? []).map((o, i) => ({ o, i })).filter(x => !isSpent(actor, x.o) && (!x.o.needsForce || roll.forced)) : [];
     const force = !roll.forced && ((actor.system.forcePoints?.value ?? 0) > 0);
     if ( !rerolls.length && !force ) break;
     const how = await foundry.applications.api.DialogV2.wait({ window: { title: roll.name, icon: "fa-solid fa-dice-d20" }, classes: ["saga", "saga-roll-window"], rejectClose: false,

@@ -45,6 +45,7 @@
       <div class="item-line">
         <span class="item-name plain">{{localize "SAGA.Npc.unarmed"}}</span>
         <button type="button" class="roll" data-action="rollAttack" data-attack="melee">{{localize "SAGA.Npc.melee"}} {{attack.melee}}</button>
+        {{#if unarmed}}<button type="button" class="roll" data-action="rollUnarmedDamage">{{unarmed}}</button>{{/if}}
         <button type="button" class="roll" data-action="rollAttack" data-attack="ranged">{{localize "SAGA.Npc.ranged"}} {{attack.ranged}}</button>
       </div>
     </li>

@@ -1011,6 +1011,11 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     if ( q.aim && bank ) await actor.unsetFlag(ID, "aimBank");
     const early = planOf(first, mod);
     const allPicks = [...new Map([...first.forceDie, ...early.flatMap(a => a.picks ?? [])].map(e => [`${optionKey(e)}|${e.label}`, e])).values()];
+    // One for autofire takes the weapon on that setting.
+    const idle = first.firing.autofire ? null : allPicks.find(e => e.shape && e.sprays);
+    if ( idle ) { ui.notifications.warn(game.i18n.format("SAGA.Area.needsAutofire", { name: idle.source })); return null; }
+    // The shot has one shape: a sweep is no burst fire besides.
+    if ( new Set(allPicks.filter(e => e.shape).map(e => e.source)).size > 1 ) { ui.notifications.warn("SAGA.Area.oneShape", { localize: true }); return null; }
     // One option made an action quicker: the costliest of those that take one.
     const quick = (options.quicker ?? []).find((n, i) => q[`quick.${i}`] && !isSpent(n));
     if ( quick ) {
@@ -1240,6 +1245,9 @@ async function countsAsTwenty(message, actor, option) {
   return applyToCard(message, actor, { bonus: 20 - was, line: game.i18n.format("SAGA.Check.asTwenty", { source: option.source, natural: was }) }, true);
 }
 
+/** The types of damage of the weapon a card's attack was made with. */
+const typesFor = (actor, r) => { const s = (weaponOf(actor, r.item) ?? (r.itemFrom ? fromUuidSync(r.itemFrom) : null))?.system; return s ? [s.damageType, s.damageTypeAlt].filter(Boolean) : []; };
+
 /** Use one of a check's rerolls from its chat card. */
 export async function rerollCheck(message, actor, index) {
   const check = message.flags[ID].roll.check;
@@ -1262,10 +1270,10 @@ export async function rerollCheck(message, actor, index) {
   }
   // An amount added to the result as it stands: no new die.
   if ( option.keep === "add" ) {
-    const was = message.flags[ID].roll, total = check.total + (option.bonus ?? 0);
+    const was = message.flags[ID].roll, total = (was.total ?? check.total) + (option.bonus ?? 0);
     if ( message.canUserModify(game.user, "update") ) await message.update({ [`flags.${ID}.roll.total`]: total, [`flags.${ID}.roll.rerollKeep`]: "add",
       [`flags.${ID}.roll.card.mod`]: (was.card?.mod ?? check.mod) + (option.bonus ?? 0), [`flags.${ID}.roll.check.rerolled`]: option.source,
-      [`flags.${ID}.roll.history`]: [...(was.history ?? []), { tag: game.i18n.localize("SAGA.Card.added"), line: game.i18n.format("SAGA.Check.result.add", { first: check.total, bonus: option.bonus ?? 0, total, source: option.source }) }] });
+      [`flags.${ID}.roll.history`]: [...(was.history ?? []), { tag: game.i18n.localize("SAGA.Card.added"), line: game.i18n.format("SAGA.Check.result.add", { first: was.total ?? check.total, bonus: option.bonus ?? 0, total, source: option.source }) }] });
     if ( message.flags[ID].roll.gains ) await applyGains(actor, message.flags[ID].roll.gains, total);
     if ( message.flags[ID].useResult ) await (await import("./useresults.mjs")).settleUse(actor, message, total, false);
     return;
@@ -1279,26 +1287,32 @@ export async function rerollCheck(message, actor, index) {
   if ( option.costsForce && option.forceBack && (natural === 20) ) await actor.update({ "system.forcePoints.value": (actor.system.forcePoints?.value ?? 0) + 1 });
   const lift = liftFor(check.floor, natural);
   if ( lift ) { roll = await raised(roll, lift); natural = check.floor.as; }
-  const numbers = { first: check.total, second: roll.total };
+  // What was put on the roll since it was made (a Force Point's die) counts whichever die stands.
+  const was = message.flags[ID].roll, first = was.total ?? check.total, since = first - check.total - ((was.natural ?? check.natural) - check.natural), second = roll.total + since;
+  const numbers = { first, second };
   let verdict;
   if ( option.keep === "second" ) verdict = game.i18n.format("SAGA.Check.result.second", numbers);
-  else if ( option.keep === "better" ) verdict = game.i18n.format("SAGA.Check.result.better", { ...numbers, kept: Math.max(check.total, roll.total) });
+  else if ( option.keep === "better" ) verdict = game.i18n.format("SAGA.Check.result.better", { ...numbers, kept: Math.max(first, second) });
   else verdict = game.i18n.format("SAGA.Check.result.either", numbers);
   // The result that stands goes on the same card; the first one is kept in its history.
-  const standsNew = (option.keep === "second") || (roll.total >= check.total);
-  const was = message.flags[ID].roll;
+  const standsNew = (option.keep === "second") || (second >= first), kept = standsNew ? second : first;
+  // (Everyone in an area is judged again by the result that stands.)
+  const struck = (was.areaIn && standsNew) ? resolveArea(actor, was.areaIn, { total: kept, natural, ignores: was.areaIn.ignores ?? {}, types: typesFor(actor, was) }) : null, dealt = message.flags[ID].damage;
   if ( message.canUserModify(game.user, "update") ) {
     await message.update({ rolls: [...message.rolls.map(x => x.toJSON()), roll.toJSON()],
-      [`flags.${ID}.roll.total`]: standsNew ? roll.total : check.total, [`flags.${ID}.roll.natural`]: standsNew ? natural : was.natural, [`flags.${ID}.roll.rerollKeep`]: option.keep ?? "either",
+      [`flags.${ID}.roll.total`]: kept, [`flags.${ID}.roll.natural`]: standsNew ? natural : was.natural, [`flags.${ID}.roll.rerollKeep`]: option.keep ?? "either",
       // (The new die is the one that counts: what answers a natural 19 or 20 goes by it, and an attack's 20 is a critical hit.)
       ...(standsNew ? { [`flags.${ID}.roll.offers`]: offersAfter(actor, was, natural),
         ...((natural === 20) && was.card?.attack && was.damageKinds?.length && !was.area ? { [`flags.${ID}.roll.damageKinds`]: [...new Set([...was.damageKinds, "crit"])], [`flags.${ID}.roll.card.crit`]: true } : {}) } : {}),
       [`flags.${ID}.roll.card.mod`]: standsNew ? check.mod + (option.bonus ?? 0) : was.card?.mod,
-      [`flags.${ID}.roll.history`]: [...(was.history ?? []), { tag: game.i18n.localize("SAGA.Card.rerolled"), line: `${option.label}: ${verdict}` }] });
+      [`flags.${ID}.roll.history`]: [...(was.history ?? []), { tag: game.i18n.localize("SAGA.Card.rerolled"), line: `${option.label}: ${verdict}` }],
+      ...(struck ? { [`flags.${ID}.roll.area`]: struck.targets, ...(dealt ? { [`flags.${ID}.damage.area`]: shareRows(keepMore(struck.targets, dealt.area), dealt.total) } : {}) } : {}) });
     foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
   }
+  // A miss that has become a hit is an attack that landed.
+  const v0 = was.verdict, lands = (t, n) => (n !== 1) && ((n === 20) || (t >= v0.defense));
+  if ( (v0?.kind === "attack") && standsNew && lands(kept, natural) && !lands(first, was.natural) ) { const them = fromUuidSync(v0.target); if ( them ) logEvent(actor, "attack", [them]); }
   // What the result switches on goes by the result that stands.
-  const kept = (option.keep === "second") ? roll.total : Math.max(check.total, roll.total);
   if ( message.flags[ID].roll.gains ) await applyGains(actor, message.flags[ID].roll.gains, kept);
   if ( message.flags[ID].roll.power ) {
     const v = message.flags[ID].roll.verdict, ctx = message.flags[ID].power?.ctx, F = await import("./force.mjs");
@@ -1309,7 +1323,7 @@ export async function rerollCheck(message, actor, index) {
   // What a skill use's result does is worked out again from the result that stands.
   if ( message.flags[ID].useResult ) await (await import("./useresults.mjs")).settleUse(actor, message, kept, false);
   // The second result had to stand, and it was the lower one.
-  if ( (option.keep === "second") && (roll.total < check.total) ) import("./triggers.mjs").then(T => T.tell(actor, null, ["rerolledLower"], { tags: message.flags[ID].roll.tags ?? [], total: roll.total }));
+  if ( (option.keep === "second") && (second < first) ) import("./triggers.mjs").then(T => T.tell(actor, null, ["rerolledLower"], { tags: message.flags[ID].roll.tags ?? [], total: second }));
   // One reroll per roll: the card remembers which was used.
   if ( message.canUserModify(game.user, "update") ) await message.update({ [`flags.${ID}.roll.check.rerolled`]: option.source });
 }
@@ -1391,7 +1405,7 @@ export async function applyToCard(message, actor, force, gift = false) {
   if ( r.power && !again ) { const aim = v?.target ? canvas.tokens?.placeables.find(t => t.actor?.uuid === v.target) : null;
     const line = await (await import("./force.mjs")).applyPowerResult(actor, r.power, total, (v?.kind === "versus") ? total >= v.defense : null,
       { kept: !!r.kept, margins: ((v?.kind === "versus") && aim && (total >= v.defense)) ? [{ token: aim, margin: total - v.defense }] : [] }); if ( line ) lines.push(line); }
-  const struck = r.areaIn ? resolveArea(actor, r.areaIn, { total, natural: r.natural, ignores: r.areaIn.ignores ?? {} }) : null;
+  const struck = r.areaIn ? resolveArea(actor, r.areaIn, { total, natural: r.natural, ignores: r.areaIn.ignores ?? {}, types: typesFor(actor, r) }) : null;
   if ( r.initiative && await setInitiative(actor, total) ) lines.push(game.i18n.format("SAGA.Force.initiative", { total }));
   // The same card takes the new total; what was already rolled for damage stays, shared out again over an area.
   if ( message.canUserModify(game.user, "update") ) {
@@ -1641,9 +1655,10 @@ async function placeShot(actor, item, firing, option = null) {
       if ( !at ) return false;
       const far = squaresBetween(middleOf(from), at.centre) > (limits?.[0] ?? Infinity), blind = CONFIG.Canvas.polygonBackends.sight.testCollision(middleOf(from), at.centre, { type: "sight", mode: "any" });
       if ( far || blind ) { ui.notifications.warn(game.i18n.format("SAGA.Area.coneFar", { n: limits?.[0] ?? 0 })); if ( !game.user.isGM ) return false; }
-      return (await placeArea({ kind: "cone", radius: size, token: { parent: from.parent, x: at.centre.x - (g / 2), y: at.centre.y - (g / 2), width: 1, height: 1 }, hint: pick("cone") })) ?? false;
+      const swept = await placeArea({ kind: "cone", radius: size, token: { parent: from.parent, x: at.centre.x - (g / 2), y: at.centre.y - (g / 2), width: 1, height: 1 }, hint: pick("cone") });
+      return swept ? { ...swept, sprays: true } : false;
     }
-    if ( option.shape === "single" ) return (await placeArea({ kind: "burst", radius: 0.75, token: from, hint: pick("burst") })) ?? false;
+    if ( option.shape === "single" ) return (await placeArea({ kind: "square", radius: 0.5, token: from, hint: pick("single") })) ?? false;
   }
   // The weapon's own area comes first; otherwise autofire sprays the four squares round a corner.
   // (A pack, a swarm or a squad: its ranged attacks splash 1 square, or 1 more.)
@@ -1702,7 +1717,7 @@ function resolveArea(actor, area, { total, natural, ignores = {}, types = [] }) 
     const hidden = (from && (from !== token) && (from.parent === token.parent)) ? concealmentForTokens(from, token).level : "none";
     const bared = (shedding("dodge") ? (token.actor.system.dodgeBonus ?? 0) : 0) + ((cover.level !== "none") ? Math.min(COVER_BONUS[cover.level] ?? 0, token.actor.system.modifiers?.byType?.["defense.reflex"]?.cover ?? 0) : 0) + (shedding("armor") ? (token.actor.system.defenses?.reflex?.armor ?? 0) : 0);
     if ( (cover.level !== "none") && shedding("cover") ) cover = { ...cover, level: COVER_LEVELS[Math.max(0, COVER_LEVELS.indexOf(cover.level) - shedding("cover"))] ?? cover.level };
-    const guard = (token.actor === actor) ? 0 : -bared - (from ? foeNotes(from, token) : []).reduce((n, x) => n + x.value, 0) + rollModifiers(token.actor.system.modifiers?.reminders ?? [], ["defense.reflex"], "", { skipPlain: true, when: ["area", ...((area.kind === "autofire") ? ["autofire", "ranged"] : [])], against: [actor.uuid] }).bonus;
+    const guard = (token.actor === actor) ? 0 : -bared - (from ? foeNotes(from, token) : []).reduce((n, x) => n + x.value, 0) + rollModifiers(token.actor.system.modifiers?.reminders ?? [], ["defense.reflex"], "", { skipPlain: true, when: ["area", ...(((area.kind === "autofire") || area.sprays) ? ["autofire", "ranged"] : [])], against: [actor.uuid] }).bonus;
     const sheltered = (cover.level !== "none") && token.actor.system.rules?.has("areaCover");
     // Friends of whoever made it are spared a share, where something of theirs says so.
     const friend = !!from && (token !== from) && (token.disposition === from.disposition) && !!(actor.system.modifiers?.totals?.["area.sparesAllies"]);

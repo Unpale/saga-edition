@@ -79,6 +79,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       skillUses: SagaActorSheet.#skillUses,
       rollAbility: SagaActorSheet.#rollAbility,
       rollAttack: SagaActorSheet.#rollAttack,
+      rollUnarmedDamage: SagaActorSheet.#rollUnarmedDamage,
       rollWeaponAttack: SagaActorSheet.#rollWeaponAttack,
       rollWeaponDamage: SagaActorSheet.#rollWeaponDamage,
       setCondition: SagaActorSheet.#setCondition,
@@ -434,6 +435,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       }).join(", ")
     };
     context.attack = { melee: signed(system.attack.melee), ranged: signed(system.attack.ranged) };
+    const fist = unarmedStrike(actor);
+    context.unarmed = fist ? `${fist.system.damage} ${signed(weaponNumbers(actor, fist).damage)}` : "";
     // Shortcuts: the skill uses made in a fight, those of the Force, and whatever of the character's own is used in one.
     const signedNumber = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
     context.combatUses = shortcutsFor(actor, "combat").map(u => ({ ...u, bonus: signedNumber(u.total) }));
@@ -1251,6 +1254,11 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       attack: { kind, group: "" },
       fast: event.shiftKey
     });
+  }
+
+  static #rollUnarmedDamage() {
+    const strike = unarmedStrike(this.actor);
+    if ( strike ) return rollWeaponDamage(this.actor, strike);
   }
 
   static #rollWeaponAttack(event, target) {

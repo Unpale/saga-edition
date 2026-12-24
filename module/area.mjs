@@ -23,21 +23,24 @@ export const SHARES = ["full", "half", "none"];
 export const AREA_MINIMUM = 10;
 
 /**
- * Is a creature's space caught by a burst? It is if the middle of any square it occupies lies within
- * the radius of the centre, which is the corner of a square.
+ * How many squares away the middle of a square is, the way areas are counted: the first diagonal is one square, the
+ * second two, the third one again. From the corner of a square, the squares that touch it are the first.
+ */
+function steps(from, to, grid) {
+  const a = Math.ceil((Math.abs(to.x - from.x) / grid) - 0.01), b = Math.ceil((Math.abs(to.y - from.y) / grid) - 0.01);
+  return Math.max(a, b) + Math.floor(Math.min(a, b) / 2);
+}
+
+/**
+ * Is a creature's space caught by a burst? It is if any square it occupies is within the radius of the
+ * centre, which is the corner of a square.
  * @param {{x,y,w,h}} rect       The creature's space, in pixels
  * @param {{x,y}} centre         The centre of the burst
  * @param {number} radius        The radius, in squares
  * @param {number} grid          The size of a square, in pixels
  */
 export function inBurst(rect, centre, radius, grid) {
-  const nx = Math.max(1, Math.round(rect.w / grid)), ny = Math.max(1, Math.round(rect.h / grid));
-  const reach = (radius * grid) + 1e-6;
-  for ( let i = 0; i < nx; i++ ) for ( let j = 0; j < ny; j++ ) {
-    const cx = rect.x + ((i + 0.5) * rect.w / nx), cy = rect.y + ((j + 0.5) * rect.h / ny);
-    if ( Math.hypot(cx - centre.x, cy - centre.y) <= reach ) return true;
-  }
-  return false;
+  return middles(rect, grid).some(m => steps(centre, m, grid) <= radius);
 }
 
 /** The middles of the squares a space covers. */
@@ -50,8 +53,8 @@ function middles(rect, grid) {
 
 /**
  * Is a creature's space caught by a cone? A cone starts at a corner and opens a quarter circle wide
- * towards one of eight directions. A square is in it if its middle lies within the cone's length of the
- * corner and no more than 45 degrees off the direction.
+ * towards one of eight directions. A square is in it if it is within the cone's length of the corner, counted as
+ * areas are, and its middle no more than 45 degrees off the direction.
  * @param {{x,y,w,h}} rect
  * @param {{x,y}} origin       The corner the cone starts from
  * @param {number} direction   0 to 7, in steps of 45 degrees: 0 is east, 2 south, 4 west, 6 north
@@ -59,11 +62,10 @@ function middles(rect, grid) {
  * @param {number} grid
  */
 export function inCone(rect, origin, direction, length, grid) {
-  const reach = (length * grid) + 1e-6;
   const facing = direction * Math.PI / 4;
   return middles(rect, grid).some(m => {
     const dx = m.x - origin.x, dy = m.y - origin.y;
-    if ( Math.hypot(dx, dy) > reach ) return false;
+    if ( steps(origin, m, grid) > length ) return false;
     let off = Math.abs(Math.atan2(dy, dx) - facing) % (2 * Math.PI);
     if ( off > Math.PI ) off = (2 * Math.PI) - off;
     return off <= (Math.PI / 4) + 1e-6;
@@ -71,13 +73,11 @@ export function inCone(rect, origin, direction, length, grid) {
 }
 
 /**
- * Is a creature's space caught by a splash round a primary target? It is if the middle of one of its
- * squares lies within the radius, counted from the edge of the target's space: radius 1 is every square
- * next to the target, diagonals included.
+ * Is a creature's space caught by a splash round a primary target? It is if one of its squares is
+ * within the radius of one of the target's: radius 1 is every square next to the target, diagonals included.
  */
 export function inSplash(rect, primary, radius, grid) {
-  const reach = ((radius + 0.5) * grid) + 1e-6;
-  return middles(rect, grid).some(m => middles(primary, grid).some(p => Math.hypot(m.x - p.x, m.y - p.y) <= reach));
+  return middles(rect, grid).some(m => middles(primary, grid).some(p => steps(p, m, grid) <= radius));
 }
 
 /** Is a creature's space caught by a line? It is if the middle of one of its squares lies on it. Pixels and degrees. */

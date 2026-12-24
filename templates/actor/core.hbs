@@ -35,8 +35,9 @@
       <ol class="item-list attacks">
         <li class="item-row">
           <div class="item-line">
-            <span class="item-name plain">{{localize "SAGA.Roll.unarmedMelee"}}</span>
+            <span class="item-name plain">{{#if unarmed}}{{localize "SAGA.Roll.unarmedStrike"}}{{else}}{{localize "SAGA.Roll.unarmedMelee"}}{{/if}}</span>
             <button type="button" class="roll" data-action="rollAttack" data-attack="melee">{{localize "SAGA.Roll.attack"}} {{attack.melee}}</button>
+            {{#if unarmed}}<button type="button" class="roll" data-action="rollUnarmedDamage">{{unarmed}}</button>{{/if}}
           </div>
         </li>
         <li class="item-row">

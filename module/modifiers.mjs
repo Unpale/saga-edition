@@ -582,7 +582,7 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
     if ( !r.kind && !r.condition ) continue;
     const label = r.condition ? labelled(r) : r.source;
     // Enough to find the modifier again and count its uses.
-    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.heirloom ? r.condition : r.source, costsForce: !!r.costsForce, onePoint: !!r.onePoint, raisesDark: (r.kind === "forceDie") ? 0 : (r.darkSide ?? 0) };
+    const use = { label, source: r.source, item: r.item, index: r.index, per: r.per, max: r.max, span: r.span, action: r.action, actionTimes: r.actionTimes ?? 1, replaces: !!r.replaces, shape: r.shape ?? "", shapeSize: r.value ?? 0, sprays: (r.when ?? []).includes("autofire"), skillUse: r.skillUse ?? "", shots: r.shots ?? 0, attacks: r.attacks ?? 0, short: r.heirloom ? r.condition : r.source, costsForce: !!r.costsForce, onePoint: !!r.onePoint, raisesDark: (r.kind === "forceDie") ? 0 : (r.darkSide ?? 0) };
     switch ( r.kind ) {
       // "add": no new die, an amount added to the result after seeing it (Hyperdriven).
       case "reroll": out.rerolls.push({ ...use, keep: r.keep, bonus: (r.keep === "add") ? (r.value ?? 0) : (r.rerollBonus ?? 0) + (r.value ?? 0), forceBack: !!r.forceBack, withSkill: r.rerollSkill ?? "", costsForce: !!r.costsForce, needsForce: waitsForce }); break;
