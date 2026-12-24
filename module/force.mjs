@@ -1010,8 +1010,8 @@ export function registerForce() {
       behaviors: conceals ? [{ name, type: "concealment", system: { kind: "fog" } }] : [], flags: { [ID]: { standing: { marker, placed } } } }]);
   });
   Hooks.on("deleteActiveEffect", effect => { const r = (gm() && effect.flags?.[ID]?.maintains) ? regionOf(effect) : null; if ( r ) r.delete(); });
-  Hooks.on("moveToken", async (token, movement) => {
-    if ( !gm() || !token.actor ) return;
+  Hooks.on("moveToken", async (token, movement, options) => {
+    if ( !gm() || !token.actor || options?.sagaShift ) return;
     const g = token.parent.grid.size, size = { w: token.width * g, h: token.height * g }, at = p => ({ x: p.x, y: p.y, ...size });
     for ( const r of token.parent.regions ) {
       const marker = r.flags?.[ID]?.standing?.marker ? fromUuidSync(r.flags[ID].standing.marker) : null, p = marker?.flags?.[ID]?.pulse;
