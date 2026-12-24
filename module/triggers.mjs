@@ -143,11 +143,14 @@ function ready(actor, item, index) {
   if ( (def.takesFor === "linked") && !linkedTo(actor, item) ) return false;
   if ( def.grantGroup && !weaponsFor(actor, item, def).length ) return false;
   if ( def.firstTurnOnly && !onFirstTurn(actor) ) return false;
-  // (Something that ends effects of a kind, set off with none of them on its owner, has nothing to do.)
-  if ( def.trigger && [...(def.endsKinds ?? [])].length && !actor.effects.some(e => kindsOf(e).some(k => def.endsKinds.has?.(k) ?? [...def.endsKinds].includes(k))) ) return false;
+  // (Something that ends effects of a kind, set off with none of them on its owner, has nothing to do: unless that is not all it does.)
+  if ( def.trigger && [...(def.endsKinds ?? [])].length && onlyEnds(def) && !actor.effects.some(e => kindsOf(e).some(k => def.endsKinds.has?.(k) ?? [...def.endsKinds].includes(k))) ) return false;
   const count = usesOf(actor, item, index);
   return !count || (count.left > 0);
 }
+
+/** Whether ending effects of a kind is all an effect does: it moves nobody on the track, heals, gives or changes nothing besides. */
+export const onlyEnds = def => !(def.steps || def.heal || def.tempHp || def.damage || def.grants || def.regains || def.givesAction || (def.modifiers ?? []).length || [...(def.statuses ?? [])].length);
 
 /** The kinds of effect an Active Effect is: its own, or its hazard's. */
 const kindsOf = e => [...(e.flags?.[ID]?.kinds ?? []), ...(e.flags?.[ID]?.hazard?.system?.kinds ?? [])];
@@ -178,9 +181,12 @@ function answering(actor, ev, { spent = false } = {}) {
   // (What is offered to its owner's allies is not the owner's own to take.)
   // (What an Unleashed Ability that bears on this roll does as it comes off is heard too: it is no item of its user's.)
   for ( const item of [...(actor?.items ?? []), ...(actor?.items ? unleashedNamed(ev.tags).filter(u => !actor.items.some(i => i.name === u.name)) : [])] ) for ( const [index, def] of (item.system.effects ?? []).entries() )
-    if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
+    if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) && followerBy(actor, def, ev.whom) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
   return out;
 }
+
+/** What a follower does about somebody (`grantTo` "follower") is set off only with such a follower standing beside them. */
+const followerBy = (actor, def, whom) => !((def.grantTo === "follower") && def.trigger && whom) || followersBeside(actor, whom).some(f => !def.followerSpecies || (f.itemTypes.species ?? []).some(s => s.name.trim().toLowerCase() === def.followerSpecies.trim().toLowerCase()));
 
 /** The weapon an attack was made with. Bare hands are no item: what is asked of them here is known. */
 const weaponBy = (actor, id) => actor?.items?.get(id) ?? ((id === "sagaUnarmedStrik") ? { system: { ranged: false, group: "Unarmed" } } : null);
@@ -189,7 +195,7 @@ const weaponBy = (actor, id) => actor?.items?.get(id) ?? ((id === "sagaUnarmedSt
 function eventOf(message, owner, other, keys) {
   const r = message?.flags?.[ID]?.roll ?? {}, weapon = owner && r.actor ? weaponBy(fromUuidSync(r.actor), r.item) : null, order = Object.keys(SAGA.sizes);
   const a = tokenOf(owner), b = tokenOf(other), total = r.total ?? 0;
-  return { keys, when: [...(r.when ?? []), ...(r.aimed ? ["aim"] : []), ...(r.stun ? ["stun"] : []), ...(r.forceBonus ? ["forceSpent"] : []), ...(r.area?.length ? ["area"] : []), ...(weapon ? [weapon.system.ranged ? "ranged" : "melee"] : [])], group: weapon?.system.group ?? r.group ?? "",
+  return { keys, whom: other ?? null, when: [...(r.when ?? []), ...(r.aimed ? ["aim"] : []), ...(r.stun ? ["stun"] : []), ...(r.forceBonus ? ["forceSpent"] : []), ...(r.area?.length ? ["area"] : []), ...(weapon ? [weapon.system.ranged ? "ranged" : "melee"] : [])], group: weapon?.system.group ?? r.group ?? "",
     sizeDiff: order.indexOf(other?.system.size) - order.indexOf(owner?.system.size), weapon: r.item ?? "",
     // (What was traded on the attack, and the dice of damage given up, by the item it was done with: "@paid" for that item.)
     paid: { ...Object.fromEntries((r.carried ?? []).filter(c => c.amount).map(c => [c.of, c.amount])), ...(r.damageRoll?.gaveUp ?? {}) }, natural: r.natural ?? 0,
@@ -204,7 +210,7 @@ function eventOf(message, owner, other, keys) {
 /** What has been told of by words alone (a use, a power, a turn): an event with no attack behind it. */
 function eventFrom(owner, other, keys, { tags = [], versus = "", when = [], total = 0, damage = 0, dc = 0, message = "", from = null, skill = "", power = "" } = {}) {
   const a = tokenOf(owner), b = tokenOf(other), order = Object.keys(SAGA.sizes);
-  return { keys: new Set(keys), when, damage, dc, total, message, from, skill, power, ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
+  return { keys: new Set(keys), whom: other ?? null, when, damage, dc, total, message, from, skill, power, ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
     distance: (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null,
     beats: { fortitude: total >= (other?.system.defenses?.fortitude?.total ?? Infinity), will: total >= (other?.system.defenses?.will?.total ?? Infinity),
       // (With the size bonus a larger creature has to it; and its damage threshold.)
@@ -331,7 +337,9 @@ async function take(actor, item, index, other, weapon, { note = "", attacker = n
   vars = forItem(vars, item);
   if ( def.takesReadied && game.combat?.started ) await (await import("./waiting.mjs")).takeReadied(actor);
   if ( skill && actor.system.skills?.[skill] && !["askAid", "groupCheck"].includes(def.grants) ) {
-    const got = await checkFor(actor, item, { ...def, checkSkill: skill }, vars, other);
+    // (In answer to damage it took: made as it stood before that damage, not as the blow has left it.)
+    const stood = note ? game.messages.get(note)?.flags?.[ID]?.undo : null;
+    const got = await checkFor(actor, item, { ...def, checkSkill: skill }, vars, other, { stoodAt: (stood?.actor === actor.uuid) ? (stood.condition ?? null) : null });
     if ( !got ) return;
     if ( !got.ok ) {
       await answeredWith(actor, item, def, other, vars, false);
@@ -351,11 +359,14 @@ async function take(actor, item, index, other, weapon, { note = "", attacker = n
   return done;
 }
 
+/** How much less the condition track took off a creature's checks at one step than it does at another. */
+export const trackEase = (track, then, now) => (track[then]?.penalty ?? 0) - (track[now]?.penalty ?? 0);
+
 /**
  * The check an effect hangs on: its skill, or the better or other one its user picks, against its DC or a defense of the
  * creature it is for. Null: called off, or the creature is immune to what it is.
  */
-export async function checkFor(actor, item, def, vars = {}, other = null) {
+export async function checkFor(actor, item, def, vars = {}, other = null, { stoodAt = null } = {}) {
   const { promptCheck } = await import("./rolls.mjs"), S = actor.system.skills ?? {}, words = k => game.i18n.localize(`SAGA.Skill.${k}`);
   let skill = def.checkSkill;
   if ( !S[skill] ) return { ok: true, total: 0 };
@@ -372,8 +383,10 @@ export async function checkFor(actor, item, def, vars = {}, other = null) {
   const as = def.checkUse ? (await import("./skilluse.mjs")).findUse(def.checkUse, actor) : null;
   const s = S[skill], dc = def.checkVersus ? (other.system.defenses?.[def.checkVersus]?.total ?? 10)
     : Math.floor(evalFormula(def.checkDc || "10", { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: [] }), ...vars }));
-  const rolled = await promptCheck(actor, { mod: s.total, flavor: `${item.name}: ${words(skill)}`, targets: [`skill.${skill}`, "skill.all"], untrained: !s.trained,
-    use: { tags: [item.name, ...(as ? [as.name, as.key, ...(as.tags ?? [])] : [])], when: as ? [`use:${as.key}`] : [], kinds: as ? [...new Set([...kinds, ...(as.effectKinds ?? [])])] : kinds, versus: false, resolve: () => ({ fixed: [], notes: [], dc: { value: dc, label: "" }, outcome: null, gains: null }) } });
+  // (What the condition track took off its checks since: given back for this one.)
+  const before = (stoodAt === null) ? 0 : trackEase(SAGA.conditionTrack, stoodAt, actor.system.condition ?? 0);
+  const rolled = await promptCheck(actor, { mod: s.total + before, flavor: `${item.name}: ${words(skill)}`, targets: [`skill.${skill}`, "skill.all"], untrained: !s.trained,
+    use: { tags: [item.name, ...(as ? [as.name, as.key, ...(as.tags ?? [])] : [])], when: as ? [`use:${as.key}`] : [], kinds: as ? [...new Set([...kinds, ...(as.effectKinds ?? [])])] : kinds, versus: false, resolve: () => ({ fixed: [], notes: before ? [T("asItStood")] : [], dc: { value: dc, label: "" }, outcome: null, gains: null }) } });
   if ( !rolled ) return null;
   const total = rolled.flags?.[ID]?.roll?.total ?? 0;
   return { ok: total >= dc, total };
@@ -592,7 +605,8 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( note && answersDamage(def) ) await answerDamage(actor, item, def, note, vars);
   if ( def.givesAction ) await relay("giveAction", { actor: actor.uuid, kinds: (def.givesAction === "standardMove") ? ["standard", "move"] : [def.givesAction.replace(/Next$/, "")], later: def.givesAction.endsWith("Next") });
   if ( def.restoresShield ) {
-    const shield = (actor.itemTypes.armor ?? []).find(a => (a.system.shieldRating > 0) && a.system.active);
+    // (The shield that is up, or one worn down to nothing: worn armor, or a droid's own generator.)
+    const shield = actor.items.get(actor.system.shield?.item ?? "") ?? [...(actor.itemTypes.armor ?? []), ...(actor.itemTypes.droidSystem ?? [])].find(a => (a.system.shieldRating > 0) && a.system.active);
     if ( shield ) await shield.update({ "system.shieldCurrent": Math.min(shield.system.shieldRating, (shield.system.shieldCurrent ?? 0) + def.restoresShield) });
     else ui.notifications.warn(T("noShield", { name: actor.name }));
   }
@@ -612,7 +626,11 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( def.setsInitiative || def.swapsInitiative ) await changeOrder(actor, item, def, other);
   if ( def.regainsUse ) {
     const spent = (actor.items ?? []).find(i => (i.name.toLowerCase() === def.regainsUse.trim().toLowerCase()) && ((i.system.usedCount > 0) || i.system.used));
-    if ( spent ) await spent.update({ "system.usedCount": Math.max(0, (spent.system.usedCount ?? 1) - 1), "system.used": false }); else ui.notifications.info(T("nothingUsed", { name: def.regainsUse }));
+    // (Or counted on an effect of something else its user has: a class's feature, by the name its effects go by.)
+    const back = spent ? null : usesNamed([...(actor.items ?? [])].map(i => ({ id: i.id, name: i.name, effects: i.system.effects ?? [], uses: i.flags?.[ID]?.uses ?? {} })), def.regainsUse);
+    if ( spent ) await spent.update({ "system.usedCount": Math.max(0, (spent.system.usedCount ?? 1) - 1), "system.used": false });
+    else if ( back ) await actor.items.get(back.id).setFlag(ID, `uses.${back.key}`, { ...back.had, n: back.had.n - 1 });
+    else ui.notifications.info(T("nothingUsed", { name: def.regainsUse }));
   }
   if ( def.regains === "secondWind" ) await actor.update({ "system.secondWind.used": Math.max(0, (actor.system.secondWind?.used ?? 0) - 1) });
   if ( def.regains === "forcePoint" ) await giveTempForce(actor, name, def.duration);
@@ -681,6 +699,23 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( def.grants === "secondWind" ) { const { catchSecondWind } = await import("./damage.mjs"); return catchSecondWind(actor, [], { free: true, more: def.windMore ? Math.max(0, mostOf(item.parent, item, def.windMore)) : 0 }); }
   if ( def.grants === "vehicleMove" ) { const craft = rideOf(actor); return craft ? giveMove(craft, Math.max(1, Math.floor(evalFormula(def.grantSquares || "@speed", { speed: craft.system.movement?.total ?? craft.system.speed ?? 0 }))), def.grantSafe, name) : ui.notifications.warn(T("noCraft", { name: actor.name })); }
   if ( def.grants && (def.grants !== "move") ) await giveAttack(actor, item, def, other, weapon, ["", "hurt", "hurtThreshold", "hurtCrit", "missed", "attacked", "resisted", "powered", "foeTurnStart", "foeWithdraws", "foeProvokesAlly", "allyHurt", "allyThreshold", "allyDrop", "foeMoves", "allyAttacked", "vehicleAttacked", "vehicleHurt", "mountAttacked", "foiled", "negatesAttack", "parried"].includes(def.trigger), vars);
+}
+
+/**
+ * The count of uses a name stands for, where it is no item's own: an effect labelled with it ("Independent Spirit: Reflex" for
+ * "Independent Spirit"), on its own or after its item's name, of which a use has been spent.
+ * @param {{id: string, name: string, effects: object[], uses: object}[]} items   uses: the counts kept on the item, by key
+ * @returns {{id: string, key: string, had: object}|null}
+ */
+export function usesNamed(items, name) {
+  const want = String(name ?? "").trim().toLowerCase();
+  if ( !want ) return null;
+  for ( const item of items ) for ( const [index, def] of (item.effects ?? []).entries() ) {
+    if ( !def.uses || ![def.label ?? "", `${item.name}: ${def.label ?? ""}`].some(l => l.trim().toLowerCase().startsWith(want)) ) continue;
+    const key = def.usesKey || `e${index}`, had = item.uses?.[key];
+    if ( had?.n > 0 ) return { id: item.id, key, had };
+  }
+  return null;
 }
 
 /** An attack made by an effect itself: against one defense, for damage of its own, which its user may be healed by. */
@@ -754,10 +789,27 @@ async function changeOrder(actor, item, def, other) {
   }
   const friends = entry.parent.combatants.filter(c => (c !== entry) && (c.initiative !== null) && (c.token?.disposition === entry.token?.disposition));
   const first = Math.max(entry.initiative ?? 0, ...friends.map(c => Math.round((c.initiative + SLOT) * 100) / 100));
-  const count = def.setsInitiative.includes("@first") ? first : evalFormula(def.setsInitiative, { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: [] }), initiative: actor.system.skills?.initiative?.total ?? 0 });
+  // (A place taken for one round is given back before another is taken.)
+  if ( def.oneRound && entry.getFlag(ID, "countBack") ) return ui.notifications.warn(T("notNow", { name: item.name }));
+  // ("@initiative": the count it acts on now.)
+  const count = def.setsInitiative.includes("@first") ? first : evalFormula(def.setsInitiative, { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: [] }), initiative: entry.initiative ?? 0 });
   await relay("setCount", { combat: entry.parent.id, counts: { [entry.id]: count }, back: def.oneRound ? { [entry.id]: entry.initiative } : null });
   return saysOrder(actor, T("newCount", { name: entry.name, count, why: item.name }));
 }
+/**
+ * Whether a change of counts puts somebody who had yet to act this round right ahead of whoever has the turn.
+ * @param {string[]} was     The order before, by combatant id
+ * @param {number} turn      Whose turn it was, as a place in it
+ * @param {string[]} is      The order now
+ * @param {string} acting    Who has the turn
+ * @param {string[]} moved   Whose count was changed
+ */
+export function jumpsIn(was, turn, is, acting, moved) {
+  const at = is.indexOf(acting), ahead = (at > 0) ? is[at - 1] : null;
+  return !!ahead && moved.includes(ahead) && (was.indexOf(ahead) > turn) && (was.indexOf(acting) === turn);
+}
+/** What a turn begins for whoever's it is: set in registerTriggers. */
+let turnBegins = async () => {};
 const saysOrder = (actor, text) => foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${esc(text)}</p>` });
 
 /** Damage that was dealt is answered:/** Damage that was dealt is answered: less of it, none, as stun damage, or taken by somebody else. */
@@ -791,7 +843,14 @@ async function answerDamage(actor, item, def, note, vars = {}) {
     if ( def.takesFor === "some" ) { const { chooseAmount } = await import("./effects.mjs"); share = await chooseAmount(item.name, whole, whole); if ( !share ) return; }
     Object.assign(change, { taker: (linked ?? actor).uuid, share });
   }
-  return relay("reworkDamage", { note, change });
+  // A step down the track that goes with it, for the one who was hurt: taking the damage back takes back a step moved before
+  // it, so the step is moved once the damage has been dealt again. (Once the effect itself is in place.)
+  const stepsToo = (def.steps < 0) && (def.applies === "target"), there = () => them.effects.some(e => e.origin === item.uuid);
+  for ( let i = 0; stepsToo && (i < 20) && !there(); i++ ) await new Promise(r => setTimeout(r, 100));
+  const made = await relay("reworkDamage", { note, change });
+  const at = stepsToo ? tokenOf(them) : null;
+  if ( at && ((them.system.hp?.value ?? 0) > 0) ) await relay("applyEffects", { keep: false, tempHp: null, targets: [{ scene: at.parent.id, token: at.id, data: { name: change.why, flags: { [ID]: {} } }, steps: def.steps }] });
+  return made;
 }
 
 /* -------------------------------------------- */
@@ -799,9 +858,18 @@ async function answerDamage(actor, item, def, note, vars = {}) {
 /* -------------------------------------------- */
 
 /** What an attack's card offers the one who made it and the one it was made against (`answer`). */
-export function cardOffers(message, { spent = false } = {}) {
+export function cardOffers(message, { spent = false, old = false } = {}) {
   const r = message.flags?.[ID]?.roll, v = r?.verdict;
-  if ( (v?.kind !== "attack") || (r.area?.length) || !game.messages.contents.slice(-12).includes(message) ) return [];
+  // (`old`: whoever asks has seen for themselves that it may still be answered.)
+  // An attack on an area has no one outcome and nobody it was made against. What follows the use of an option it was made with
+  // (an effect set off by an attack, narrowed by names: `triggerTags`) is still offered to whoever made it.
+  if ( r?.area?.length ) {
+    const by = (r.card?.attack && (old || game.messages.contents.slice(-12).includes(message))) ? fromUuidSync(r.actor) : null;
+    if ( !by?.isOwner || !by.items ) return [];
+    return answering(by, eventOf(message, by, null, new Set(["attack"]))).filter(x => [...(x.def.triggerTags ?? [])].length)
+      .map(x => ({ actor: by.uuid, other: "", item: x.item.id, index: x.index, label: offerText(by, x.item, x.def), answer: false, gone: false }));
+  }
+  if ( (v?.kind !== "attack") || !(old || game.messages.contents.slice(-12).includes(message)) ) return [];
   const natural = r.natural ?? 0, good = (natural !== 1) && ((natural === 20) || (r.total >= v.defense)), by = fromUuidSync(r.actor), them = v.target ? fromUuidSync(v.target) : null, out = [];
   // (Which attack of its kind on the same creature this is, in this fight.)
   const fight = String(r.round ?? "").split(".")[0], near1 = r.when?.includes("melee"), here = game.messages.contents.indexOf(message);
@@ -832,7 +900,8 @@ export function cardOffers(message, { spent = false } = {}) {
       ...(([1, 20].includes(natural) && from && (t.disposition === from.disposition)) ? ["allyNatural"] : []), ...((natural === 1) ? ["anyNatural1"] : [])];
     for ( const who of keys.length ? listenersOf(t) : [] ) if ( (who !== them) && (who !== by) && hears(who, keys) ) {
       if ( keys.includes("allyAttacked") ) add(who, by, ["allyAttacked", ...(good ? [] : ["allyMissed"])], true, them);
-      const theirs = keys.filter(k => k !== "allyAttacked");
+      // (A miss on a friend was told with the attack on it, about whoever made it: not a second time about the friend.)
+      const theirs = keys.filter(k => !["allyAttacked", "allyMissed"].includes(k));
       if ( theirs.length ) add(who, them, theirs, true, by);
     }
   }
@@ -847,10 +916,11 @@ export const useAnswer = (actor, item, index) => take(actor, item, index, null, 
 
 /** One of an attack card's offers is taken. */
 export async function takeCardOffer(message, o) {
-  const actor = fromUuidSync(o.actor), item = actor?.items?.get(o.item), r = message.flags[ID].roll, other = o.other ? fromUuidSync(o.other) : null;
+  // (What it answers may be no roll at all: a note of damage dealt, a turn that ended.)
+  const actor = fromUuidSync(o.actor), item = actor?.items?.get(o.item), r = message?.flags?.[ID]?.roll ?? {}, other = o.other ? fromUuidSync(o.other) : null;
   // (One check an attack.)
-  if ( item && (item.system.effects[o.index]?.triggerNth > 0) ) await item.setFlag(ID, "answered", message.id);
-  if ( item ) return take(actor, item, o.index, other, r.item, { vars: { message: message.id, total: r.total ?? 0, defense: r.verdict?.defense ?? 0, about: r.verdict?.target ?? "", other: defensesOf(other) } });
+  if ( item && message && (item.system.effects[o.index]?.triggerNth > 0) ) await item.setFlag(ID, "answered", message.id);
+  if ( item ) return take(actor, item, o.index, other, r.item ?? "", { vars: { message: message?.id ?? "", total: r.total ?? 0, defense: r.verdict?.defense ?? 0, about: r.verdict?.target ?? "", other: defensesOf(other) } });
 }
 
 /** One of the offers on a card of what something set off is taken, and marked there as done. */
@@ -930,6 +1000,14 @@ async function loseActions(entry) {
   if ( over.length ) await entry.actor.deleteEmbeddedDocuments("ActiveEffect", over.map(e => e.id));
 }
 
+/** The one creature a power was used on, where an option of its user's took it to those around that creature as well. */
+function widenedFrom(pw) {
+  let def = null;
+  try { def = pw?.ctx?.option?.item ? fromUuidSync(pw.ctx.option.item)?.system?.effects?.[pw.ctx.option.index] : null; } catch { def = null; }
+  const first = pw?.targets?.[0];
+  return ((def?.aroundTarget > 0) && first) ? (game.scenes.get(first.scene)?.tokens.get(first.token)?.actor?.uuid ?? null) : null;
+}
+
 /**
  * A check was settled: what its success or failure sets off, for whoever made it and whoever it was made on. Told once for
  * each way it can stand: a failure turned into a success by a reroll sets off what a success does.
@@ -945,7 +1023,9 @@ export async function afterCheck(message, actor, { success, tokens = [], tags = 
   // (A check that answered an attack: about whoever made that attack, with what is true of it.)
   const met = message?.sagaAnswers ? game.messages.get(message.sagaAnswers)?.flags?.[ID]?.roll : null;
   if ( met ) about.when = [...about.when, ...(met.when ?? [])];
-  if ( own.length ) for ( const u of (others.length ? others : [met?.actor ?? null]) ) await tell(actor, u ? fromUuidSync(u) : null, own, about);
+  // (A power that an option widened to those around its target: what its hit sets off is about that target alone.)
+  const pw = power ? message?.flags?.[ID]?.power : null, chief = widenedFrom(pw);
+  if ( own.length ) for ( const u of (others.length ? others : [met?.actor ?? null]) ) await tell(actor, u ? fromUuidSync(u) : null, (chief && (u !== chief)) ? own.filter(k => k !== "powerHit") : own, about);
   // Those it was set against, whoever runs them.
   for ( const u of others ) { const keys = [success ? "beaten" : "resisted", ...((power && !told.length) ? ["powered"] : [])]; if ( keys.length ) await relay("tellCheck", { actor: u, others: [actor.uuid], keys, about }); }
   // (Made on several, some of whom held out against it.)
@@ -1110,9 +1190,16 @@ export function registerTriggers() {
   onRelay("setCount", async ({ combat, counts, back = null }) => {
     const fight = game.combats.get(combat), now = fight?.combatant?.id;
     if ( !fight ) return;
+    const order = fight.turns.map(c => c.id), turn = fight.turn ?? 0;
     await fight.updateEmbeddedDocuments("Combatant", Object.entries(counts).map(([id, initiative]) => ({ _id: id, initiative, ...(back?.[id] !== undefined ? { [`flags.${ID}.countBack`]: { count: back[id], round: fight.round } } : {}) })));
     // (Whoever's turn it is keeps it, wherever the order now puts them.)
     const at = fight.turns.findIndex(c => c.id === now);
+    // One who had yet to act this round, and now stands right ahead of whoever has the turn, would be passed over: the turn is
+    // theirs at once, and the other's comes after it. (Nobody's turn has ended.)
+    if ( fight.started && jumpsIn(order, turn, fight.turns.map(c => c.id), now, Object.keys(counts)) ) {
+      await fight.update({ turn: at - 1 }, { diff: false, direction: -1, turnEvents: false });
+      return turnBegins(fight);
+    }
     if ( fight.started && (at >= 0) && (at !== fight.turn) ) await fight.update({ turn: at }, { direction: 0, turnEvents: false });
   });
   // A place in the order that was for one round: given back as the next begins.
@@ -1146,6 +1233,11 @@ export function registerTriggers() {
       const spent = ended.effects.filter(e => e.flags?.[ID]?.tookAction).map(e => e.id);
       if ( spent.length ) await ended.deleteEmbeddedDocuments("ActiveEffect", spent);
     }
+    return turnBegins(combat);
+  });
+  // What a turn begins for whoever's it is. (Also for one who takes the turn out of its order: see "setCount".)
+  turnBegins = async combat => {
+    const now = combat.combatant?.actor;
     if ( !now ) return;
     await loseActions(combat.combatant);
     await (await import("./charges.mjs")).chargeTurn(now);
@@ -1169,7 +1261,7 @@ export function registerTriggers() {
     }
     const mine = tokenOf(now);
     for ( const t of mine?.parent?.tokens ?? [] ) if ( t.actor && (t.disposition !== mine.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeTurnStart")) ) await tell(t.actor, now, ["foeTurnStart"]);
-  });
+  };
   onRelay("afterDamage", settled);
   // A bonus of the morale kind put on somebody.
   Hooks.on("createActiveEffect", (effect, options, userId) => {

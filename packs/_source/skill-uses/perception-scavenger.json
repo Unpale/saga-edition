@@ -25,7 +25,12 @@
     "retry": "Only once per object scavenged.",
     "success": "Raw materials worth the result x 30 credits toward building one object.",
     "failure": "",
-    "tiers": [],
+    "tiers": [
+      {
+        "dc": 1,
+        "text": "Raw materials worth the result x 30 credits, toward building one object."
+      }
+    ],
     "description": "<p>Raw materials worth the result x 30 credits toward building one object.</p>",
     "common": false,
     "granted": true,

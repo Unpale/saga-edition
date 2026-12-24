@@ -32,7 +32,6 @@
         "group": "",
         "useSkill": "",
         "when": [
-          "fullAttack",
           "thrownWeapon"
         ],
         "action": "standard",

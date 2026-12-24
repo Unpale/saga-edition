@@ -42,4 +42,7 @@ const ws = all.find(t => t.name === "Wicked Strike").system.effects[0];
 eq("Wicked Strike waits for a lightsaber critical hit", [ws.on, ws.rollTarget, ws.group, ws.steps], ["crit", "attack.melee", "Lightsabers", -2]);
 // A penalty to damage reduction is taken off the best one, never below nothing.
 eq("damage reduction: best, less a penalty, never negative", [D.applicableDR([{ value: 10 }, { value: 5 }]), D.applicableDR([{ value: 10 }, { value: -5 }]), D.applicableDR([{ value: 5 }, { value: -20 }]), D.applicableDR([{ value: -5 }])], [10, 5, 0, 0]);
+// Damage dealt again "as stun damage" (Take Them Alive): the blow stands, only a drop changes its kind; nothing for a vehicle or one immune to stun.
+eq("a drop counts as one by stun damage", [D.stunsInstead({ stun: true }, "down"), D.stunsInstead({ stun: true }, "dead"), D.stunsInstead({ stun: true }, ""), D.stunsInstead({}, "dead"), D.stunsInstead(null, "dead"), D.stunsInstead({ stun: true }, "dead", { immune: true }), D.stunsInstead({ stun: true }, "down", { vehicle: true })], [true, true, false, false, false, false, false]);
+{ const hit = D.resolveDamage({ amount: 8, hp: 5, threshold: 16, condition: 0 }); eq("and the blow itself is not halved", [hit.taken, hit.hp, hit.outcome], [8, 0, "down"]); }
 console.log(fails ? fails + " FAILED" : "all passed");

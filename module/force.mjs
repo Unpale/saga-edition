@@ -316,6 +316,18 @@ export function powerOptions(actor, item) {
   };
 }
 
+/**
+ * Whether an option is an addition at no price, from something other than the power, that only changes how the power's own result is
+ * worked out (more damage, another kind of damage, a descriptor, no taint): it is ticked beside whatever else is chosen, not chosen
+ * in its place. One that says how the power is used, stands in for what the power gives, or puts something in force of its own is not.
+ */
+const PICKED_ALONE = ["insteadOf", "sharesWithin", "waivesCost", "onVehicle", "nextDamage", "atResult", "atThreshold", "onOne", "onPulse", "grants", "maintainFor", "hurtsNear", "steps", "stepsFormula", "heal", "damage", "tempHp",
+  "attitude", "text", "regains", "pushes", "shieldRating", "lendsPower", "lendsResult", "trigger", "prone", "asAreaAttack", "plain", "alsoDestiny"];
+export const besideOthers = o => !o.own && !o.def.cost && !isShape(o.def) && !PICKED_ALONE.some(key => !!o.def[key]) && !["modifiers", "statuses", "rules", "immune"].some(key => [...(o.def[key] ?? [])].length) && !isDeed(o.def);
+
+/** Whether what was chosen for a dark side power keeps it from marking its user: something that spares them, and no Force Point or Destiny Point spent on the power through another choice. */
+export const sparesDark = defs => defs.some(d => d.sparesDarkSide) && !defs.some(d => !d.sparesDarkSide && (d.cost === "forcePoint" || d.cost === "destinyPoint" || d.alsoDestiny));
+
 /** The region on the map of a power that stays where it was put, by the marker of whoever keeps it going. */
 const regionOf = marker => marker ? [...game.scenes].flatMap(scene => [...scene.regions]).find(r => r.flags?.[ID]?.standing?.marker === marker.uuid) ?? null : null;
 /** The square such a region covers, wherever it has been moved to, as an area. */
@@ -484,13 +496,16 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   const priced = o => o.own ? (o.def.label || item.name)
     : `${o.from.name}${o.def.label ? `: ${o.def.label}` : ""}${o.def.cost ? ` (${P(o.def.alsoDestiny ? "priceBoth" : (o.def.cost === "destinyPoint") ? "priceDestiny" : "priceForce")})` : ""}`;
   // (One that only says how it is used is chosen beside what it gives.)
-  const shapes = picks.filter(o => isShape(o.def)), split = (shapes.length > 0) && (shapes.length < picks.length);
-  const pickOf = picked => ["power.cost", "power.shape"].map(key => picked?.[key]).filter(i => (i !== undefined) && (i !== "") && (i !== null)).map(i => picks[Number(i)]).filter(Boolean);
+  // (And an addition at no price that only changes how its result is worked out is ticked beside both.)
+  const ticks = picks.filter(besideOthers), one = picks.filter(o => !ticks.includes(o));
+  const shapes = one.filter(o => isShape(o.def)), split = (shapes.length > 0) && (shapes.length < one.length);
+  const pickOf = picked => [...["power.cost", "power.shape"].map(key => picked?.[key]).filter(i => (i !== undefined) && (i !== "") && (i !== null)).map(i => picks[Number(i)]).filter(Boolean), ...ticks.filter(o => !!picked?.[`power.tick.${picks.indexOf(o)}`])];
   // What was bought: what the power gives first, the way it is used after.
   let bought = [...stays];
   const list = (name, some, head) => `<div class="cover-line">${head ? `<span class="who">${escape(head)}</span>` : ""}<select name="${name}"><option value="">${escape(P("optionNo"))}</option>${some.map(o => `<option value="${picks.indexOf(o)}">${escape(priced(o))}</option>`).join("")}</select></div>`;
   const html = picks.length ? `<fieldset class="saga-use"><legend>${escape(P("optionHead"))}</legend>
-    ${split ? list("power.cost", picks.filter(o => !shapes.includes(o)), P("optionWhat")) + list("power.shape", shapes, P("optionShape")) : list("power.cost", picks, "")}
+    ${!one.length ? "" : split ? list("power.cost", one.filter(o => !shapes.includes(o)), P("optionWhat")) + list("power.shape", shapes, P("optionShape")) : list("power.cost", one, "")}
+    ${ticks.length ? `<div class="chips">${ticks.map(o => `<label class="saga-chip"><input type="checkbox" name="power.tick.${picks.indexOf(o)}"><span>${escape(priced(o))}</span></label>`).join("")}</div>` : ""}
     ${picks.some(o => o.def.cost === "forcePoint") ? `<p class="hint">${escape(P("forcePointEither"))}</p>` : ""}</fieldset>` : "";
   // Set against an attack made on its user: that attack's roll is asked for, the latest one aimed at them offered.
   const attackOn = s.versusAttack ? game.messages.contents.toReversed().find(m => { const v = m.flags?.[ID]?.roll?.verdict; return (v?.kind === "attack") && (v.target === actor.uuid); }) : null, lastAttack = attackOn?.flags[ID].roll.total ?? null;
@@ -512,6 +527,8 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
         const chosen = pickOf(picked);
         for ( const o of chosen ) {
           const destiny = actor.system.destinyPoints?.value ?? 0;
+          // (Two that take the same use of a talent: the first has it.)
+          if ( !o.own && ((usesOf(actor, o.from, o.index)?.left ?? 1) < 1) ) { ui.notifications.warn(game.i18n.format("SAGA.Effect.usedUp", { name: o.def.label || o.from.name })); continue; }
           // (One that asks a Destiny Point besides is not bought without it.)
           if ( (o.def.alsoDestiny || (o.def.cost === "destinyPoint")) && (destiny < 1) ) { ui.notifications.warn("SAGA.Destiny.none", { localize: true }); continue; }
           if ( (o.def.cost === "forcePoint") && !(await spendForcePoint(actor, { ask: false, tags: ["force power"] })) ) continue;
@@ -538,11 +555,11 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   if ( !message ) return;
   const ref = o => ({ item: o.from.uuid, index: o.index });
   // (Linked to a second power, this one is not altered by anything either.)
-  const bare = plain || bought.some(o => o.def.plain), counted = bare ? [] : always, shape = powerShape(s, counted, bought), [paid = null, shaper = null] = bought;
+  const bare = plain || bought.some(o => o.def.plain), counted = bare ? [] : always, shape = powerShape(s, counted, bought), beside = bought.filter(besideOthers), [paid = null, shaper = null] = bought.filter(o => !beside.includes(o));
   const settled = await settlePower(actor, item, message, message.rolls?.[0]?.total ?? 0, { maintain, kinds, area, incoming, incomingFrom, shot: incomingFrom ? attackOn.id : "",
     // The power's own paid option by its place among its effects; one from a technique or a secret by where it lives.
     paid: paid?.own ? paid.index : null, option: (paid && !paid.own) ? ref(paid) : null, always: counted.map(ref),
-    shaper: shaper ? ref(shaper) : null, plain: bare, last, chosen: bought.filter(o => o.def.staysChosen).map(ref),
+    shaper: shaper ? ref(shaper) : null, beside: beside.map(ref), plain: bare, last, chosen: bought.filter(o => o.def.staysChosen).map(ref),
     answers: answered ? { message: answered.message.id, scene: answered.token.parent.id, token: answered.token.id } : null,
     maintainAction: last ? "" : maintain ? keeping : shape.maintain, shape: { area: shape.area, radius: shape.radius, who: shape.who, reach: shape.reach },
     targets: [...(game.user.targets ?? [])].filter(t => t.actor).map(t => ({ scene: t.document.parent.id, token: t.id })) });
@@ -575,7 +592,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const paid = ctx.option ? where(ctx.option) : ((ctx.paid ?? null) === null) ? null : { from: item, index: ctx.paid, def: s.effects[ctx.paid] };
   const always = (ctx.always ?? []).map(where).filter(o => o?.def);
   // (Some count only for a natural 20.)
-  const shaper = ctx.shaper ? where(ctx.shaper) : null, used = [...always, ...(paid?.def ? [paid] : []), ...(shaper?.def ? [shaper] : [])].filter(o => ![...(o.def.needs ?? [])].includes("natural20") || (natural === 20));
+  const shaper = ctx.shaper ? where(ctx.shaper) : null, beside = (ctx.beside ?? []).map(where).filter(o => o?.def), used = [...always, ...(paid?.def ? [paid] : []), ...(shaper?.def ? [shaper] : []), ...beside].filter(o => ![...(o.def.needs ?? [])].includes("natural20") || (natural === 20));
   const keeps = ctx.maintainAction ?? s.maintain;
   // What halves or stops the damage of the attack it answered is marked with who made that attack.
   const markWards = async () => { if ( !ctx.incomingFrom ) return;
@@ -679,7 +696,9 @@ export async function settlePower(actor, item, message, total, ctx, first = true
       damage: had.hurt ? "" : (s.pushDamage || used.map(o => o.def.contestDamage).filter(Boolean).at(-1) || ""), extra: used.map(o => o.def.addsDamage).filter(Boolean).join(" + "), perSquare: used.some(o => o.def.contestPerSquare) });
     if ( had.line ) lines.push(had.line);
   }
-  if ( first && out.works ) {
+  // (An area attack with what was lifted: it comes down on the area, and nobody in it is carried anywhere.)
+  const wide = used.some(o => o.def.asAreaAttack);
+  if ( first && out.works && !wide ) {
     const stood = target ? { x: target.document.x, y: target.document.y } : null, note = {}, moved = await moveByPower(actor, item, total, used, target, note);
     if ( moved ) once.push(moved);
     // (In the air, it may set its own strength against the power.)
@@ -721,7 +740,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   else if ( first && ctx.plain ) await message.update({ [`flags.${ID}.roll.forced`]: true });
   // Using the dark side marks whoever does.
   // (Unless something used with it takes the taint away.)
-  if ( fresh && dark && !maintain && !used.some(o => o.def.sparesDarkSide) ) {
+  if ( fresh && dark && !maintain && !sparesDark(used.map(o => o.def)) ) {
     await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + SAGA.darkSidePowerCost });
     once.push(P("darker", { name: actor.name, score: actor.system.darkSide }));
   }
@@ -800,7 +819,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const disarm = wins ? disarmFlag(actor, struck, harms ? total : 0) : null;
   if ( disarm ) disarm.list = disarm.list.map(x => ({ ...x, done: !!before.find(b => b.token === x.token)?.done }));
   // Its damage is for what it moved and whoever that is hurled at, once it is hurled.
-  const flung = (s.hurls && out.works && dice && !ctx.hurled) ? { dice, reach: ctx.shape?.reach ?? s.range ?? 0, item: item.id, what: target ? { scene: target.document.parent.id, token: target.id } : null } : null;
+  const flung = (s.hurls && out.works && dice && !ctx.hurled && !wide) ? { dice, reach: ctx.shape?.reach ?? s.range ?? 0, item: item.id, what: target ? { scene: target.document.parent.id, token: target.id } : null } : null;
   return message.update({
     [`flags.${ID}.disarm`]: disarm,
     ...(((aside || (allLow && lows.length && (dice !== (message.flags?.[ID]?.power?.dice ?? dice)))) && rolled) ? { [`flags.${ID}.damage`]: null, [`flags.${ID}.roll.damageRoll`]: null } : {}),
@@ -811,7 +830,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     [`flags.${ID}.roll.card.special`]: s.special ?? "",
     ...(rows ? { [`flags.${ID}.roll.area`]: rows } : {}),
     [`flags.${ID}.roll.kept`]: maintain,
-    [`flags.${ID}.power`]: { actor: actor.uuid, name: item.name, dice: (later || s.hurls) ? "" : dice, half: out.half, stun: used.some(o => o.def.asStun), ion: !!s.ion, type: s.damageType ?? "", full: used.some(o => o.def.fullDamage), ignoreDR: used.some(o => o.def.ignoreDR), area: rows ?? [], areaAttack: !!(s.areaAttack || used.some(o => o.def.asAreaAttack)),
+    [`flags.${ID}.power`]: { actor: actor.uuid, name: item.name, dice: (later || (s.hurls && !wide)) ? "" : dice, half: out.half, stun: used.some(o => o.def.asStun), ion: !!s.ion, type: s.damageType ?? "", full: used.some(o => o.def.fullDamage), ignoreDR: used.some(o => o.def.ignoreDR), area: rows ?? [], areaAttack: !!(s.areaAttack || used.some(o => o.def.asAreaAttack)),
       hurl: flung, turn: back?.turn ?? null, fights: ctx.fights ? { ...ctx.fights, done: !!ctx.fought } : null, missHalf: !!s.attacksMissHalf || used.some(o => o.def.missesHalf), disarms: (s.disarms && !s.versus) ? disarmAfter(s, total, harms) : null,
       // The attacks it grants, once a result is reached (whether or not a defense was beaten), and how many were made.
       attackAs: used.some(o => o.def.atCharge) ? "charge" : "", attacks: (s.attacks && (!s.tiers?.length || regimenTier(s.toObject().tiers, reached))) ? s.attacks : 0, attacksMade: message.flags?.[ID]?.power?.attacksMade ?? 0,

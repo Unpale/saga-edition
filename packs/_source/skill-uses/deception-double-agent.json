@@ -71,6 +71,7 @@
     "effectKinds": [
       "mindAffecting"
     ],
-    "inSight": true
+    "inSight": true,
+    "everyEnemy": true
   }
 }

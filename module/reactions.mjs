@@ -110,7 +110,7 @@ const critShot = f => !!game.messages.get(f.dealt?.opts?.source?.message)?.flags
 
 /** What happened in a message, for one who saw it: the kinds of thing it can be answered as. */
 function happened(message, actor) {
-  const f = message.flags?.[ID] ?? {}, r = f.roll, out = { kinds: [], far: 0, other: null, hurt: null, farther: null };
+  const f = message.flags?.[ID] ?? {}, r = f.roll, out = { kinds: [], not: [], far: 0, other: null, hurt: null, farther: null };
   // An enemy's Stealth or Deception check.
   const sneak = SNEAK[skillOf(r)], sneaker = (sneak && r?.actor && (r.verdict?.kind !== "attack")) ? safe(r.actor) : null;
   // (Not for one already asked to set a check of their own against it.)
@@ -137,11 +137,12 @@ function happened(message, actor) {
     const weapon = by?.items?.get(r.item), ranged = weapon ? !!weapon.system.ranged : (r.when ?? []).includes("ranged") || (by?.type === "vehicle");
     const natural = r.natural ?? 0, good = !!r.verdict && (natural !== 1) && ((natural === 20) || (r.total >= r.verdict.defense));
     out.tags = [weapon?.system.group, weapon?.name, r.damageType, r.group, ...(r.tags ?? [])].filter(Boolean).map(t => String(t).toLowerCase());
-    if ( inArea.includes(actor) ) out.kinds.push("area", "attacked", ...(steedOf(actor) ? ["riding"] : []));
-    else if ( at === actor ) out.kinds.push("attacked", ranged ? "ranged" : "melee", ...(good ? ["hit"] : ["missed"]), ...(steedOf(actor) ? ["riding"] : []));
+    // (What waits for a miss has nothing to answer where the attack hit: `not` names what did not happen.)
+    if ( inArea.includes(actor) ) { out.kinds.push("area", "attacked", ...(steedOf(actor) ? ["riding"] : [])); if ( (r.area ?? []).some(x => x.hit && (game.scenes.get(x.scene)?.tokens.get(x.token)?.actor === actor)) ) out.not.push("areaMissed", "missed"); }
+    else if ( at === actor ) { out.kinds.push("attacked", ranged ? "ranged" : "melee", ...(good ? ["hit"] : ["missed"]), ...(steedOf(actor) ? ["riding"] : [])); if ( good ) out.not.push("missed", "resisted"); }
     else if ( (at?.type === "vehicle") && crewOf(at).includes(actor) ) out.kinds.push("vehicle", ...(good ? [] : ["vehicleMissed"]), ...((at.system.state?.dogfightWith && (at.system.state.dogfightWith === by?.uuid)) ? ["dogfightAttacked"] : [])), out.far = apart(by, actor);
     else if ( at && (steedOf(actor) === at) ) out.kinds.push("mount");
-    else if ( at && friends(at, actor) ) { out.kinds.push("allyAttacked", ...(ranged ? ["allyRanged"] : [])); out.far = apart(at, actor); }
+    else if ( at && friends(at, actor) ) { out.kinds.push("allyAttacked", ...(ranged ? ["allyRanged"] : [])); out.far = apart(at, actor); if ( good ) out.not.push("allyMissed"); }
     else if ( at && good && !ranged && !inArea.length && friends(by, actor) && (apart(at, actor) <= 1) ) { out.kinds.push("allyHits"); out.other = at; }
     return out;
   }
@@ -178,10 +179,12 @@ function itemAnswers(message, actor) {
   const add = (id, name, s, data, { gone = false, note = "" } = {}) => {
     const key = fits(s);
     if ( !key ) return;
+    // (Every one of its effects waits for something that did not happen here: a miss, where the attack hit.)
+    if ( what.not.length && [...(s.effects ?? [])].length && [...s.effects].every(e => what.not.includes(e.trigger)) ) return;
     // (Barred against whoever attacks: named by what is on the one attacked.)
     if ( actor.effects.some(e => e.active && (e.flags?.[ID]?.fromActor === what.other?.uuid) && (e.flags[ID].barsAnswers ?? []).some(n => String(n).toLowerCase() === name.trim().toLowerCase())) ) return;
     const full = `${message.id}:item:${actor.id}:${id}`;
-    offers.set(full, { message: message.id, how: "item", actor: actor.uuid, other: what.other?.uuid ?? "", ...data });
+    offers.set(full, { message: message.id, how: "item", kind: key, actor: actor.uuid, other: what.other?.uuid ?? "", ...data });
     out.push({ id: full, short: name, label: name, star: `${name}.`, group: kindOf(s, key), gone, note, tip: String(s.description ?? "").replace(/<[^>]+>/g, " ").trim().slice(0, 300), trigger: key });
   };
   for ( const item of actor.items ) {
@@ -253,7 +256,15 @@ async function useItem(o) {
   // A creature's own attack (a tail, spikes): made at once against whoever brought it on.
   if ( item.type === "hazard" ) { const { hazardAttack } = await import("./hazards.mjs"), t = tokenOf(other)?.object; if ( item.system.limit ) await item.update({ "system.used": true }); return hazardAttack(item, { tokens: t ? [t] : [...game.user.targets] }); }
   if ( item.type === "forcePower" ) { const { usePower } = await import("./force.mjs"); if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true }); return usePower(actor, item, { answering: item.system.rebukes ? o.message : "" }); }
-  const fx = [...(item.system.effects ?? [])];
+  const fx = [...(item.system.effects ?? [])], orders = [...(item.system.orders ?? [])];
+  // An order to its user's followers: given now, about whoever brought it on. (Its use is spent as the order is given.)
+  if ( !fx.length && orders.length ) {
+    const { giveOrder } = await import("./followers.mjs"), { pickFrom } = await import("./picker.mjs");
+    const got = (orders.length === 1) ? { id: "0" } : await pickFrom(orders.map((x, i) => ({ id: String(i), name: x.label || item.name, img: item.img, words: "" })), { title: item.name });
+    if ( !got ) return;
+    if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
+    return giveOrder(actor, item, Number(got.id));
+  }
   if ( !fx.length ) {
     await spendItemUse(item);
     return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p><strong>${esc(H("usesIt", { name: actor.name, what: item.name }))}</strong></p>${item.system.description ?? ""}` });
@@ -264,7 +275,9 @@ async function useItem(o) {
     if ( !got ) return;
     index = Number(got.id);
   }
-  return takeCardOffer(game.messages.get(o.message), { actor: o.actor, other: o.other, item: item.id, index });
+  // (What goes on "a target", taken in answer to something done to its user, is for its user: not for whoever did it.)
+  const onSelf = (fx[index].applies === "target") && !fx[index].trigger && DONE_TO.has(o.kind);
+  return takeCardOffer(game.messages.get(o.message), { actor: o.actor, other: onSelf ? o.actor : o.other, item: item.id, index });
 }
 
 /**
@@ -284,17 +297,33 @@ function forApprentice(message, them) {
   return { master, offer: { id, short: label, label, star: "apprentice.", group: "stop", gone: false, note: "", tip: "", trigger: "allyAttacked" } };
 }
 
+/** The scene something happened on: its speaker's, or that of whoever did it or had it done to them. Null: not known. */
+function sceneOf(message, at) {
+  const f = message.flags?.[ID] ?? {}, by = safe(f.roll?.actor ?? f.moved?.actor ?? f.turnEnded?.actor ?? f.dealt?.opts?.from);
+  return game.scenes.get(message.speaker?.scene) ?? at?.token?.parent ?? by?.token?.parent ?? tokenOf(at)?.parent ?? tokenOf(by)?.parent ?? null;
+}
+
+/**
+ * Whether a message is new enough to be answered: among the newest in the chat, or, in a fight, made since the turn now being
+ * played began (however much has been said since).
+ */
+export const recentAmong = (index, count, timestamp, since, fighting) => (index >= 0) && ((count - index <= 20) || (fighting && (timestamp > since) && (count - index <= 300)));
+const recent = message => { const all = game.messages.contents; return recentAmong(all.indexOf(message), all.length, message.timestamp, since, game.combats.some(c => c.started)); };
+
 function answersBy(message) {
   const r = message.flags?.[ID]?.roll, f = message.flags?.[ID] ?? {}, out = [];
-  if ( !answerable(message) || !(message.moment || game.messages.contents.slice(-20).includes(message)) ) return out;
+  if ( !answerable(message) || !(message.moment || recent(message)) ) return out;
   const at = aimedRoll(r) ? struckBy(r) : f.undo ? fromUuidSync(f.undo.actor) : null;
-  const near = game.combats.filter(c => c.started).flatMap(c => c.combatants.map(x => x.actor)).flatMap(a => (a?.type === "vehicle") ? [a, ...crewOf(a)] : [a]);
+  // (Only those in the fight on the scene it happened on.)
+  const where = sceneOf(message, at);
+  const near = game.combats.filter(c => c.started).flatMap(c => c.combatants.filter(x => !where || !x.token || (x.token.parent === where)).map(x => x.actor)).flatMap(a => (a?.type === "vehicle") ? [a, ...crewOf(a)] : [a]);
   const guard = forApprentice(message, at), seen = new Set([at, guard?.master, ...inAreaOf(r), ...(at?.type === "vehicle" ? crewOf(at) : []), ...near].filter(runs));
-  const card = (r?.verdict?.kind === "attack") ? cardOffers(message, { spent: true }).filter(o => o.answer) : [];
+  const card = (r?.verdict?.kind === "attack") ? cardOffers(message, { spent: true, old: true }).filter(o => o.answer) : [];
   for ( const actor of seen ) {
     if ( (actor !== at) && (actor.statuses?.has("dead") || actor.system.helpless) && !happened(message, actor).kinds.includes("down") ) continue;
     const own = card.map((o, i) => (o.actor === actor.uuid) ? offerFrom(message, o, i, "card") : null).filter(Boolean);
-    const all = [...((guard?.master === actor) ? [guard.offer] : []), ...own, ...itemAnswers(message, actor)].sort((a, b) => a.gone - b.gone);
+    // (What the card offers of itself is not listed a second time for the item that names it.)
+    const all = [...((guard?.master === actor) ? [guard.offer] : []), ...own, ...itemAnswers(message, actor).filter(a => !own.some(o => o.short === a.short))].sort((a, b) => a.gone - b.gone);
     if ( all.length ) out.push({ actor, offers: all });
   }
   return out;

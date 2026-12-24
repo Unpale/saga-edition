@@ -774,6 +774,15 @@ async function onHurt(vehicle, r) {
     flags: { [ID]: { vehicleHurt: { vehicle: vehicle.uuid, note: r.note?.id ?? "", taken: r.taken, steps: r.steps, kind: r.kind ?? "", types: r.types ?? [], surger: surger?.uuid ?? "", holder: holder?.uuid ?? "", gunner: gunner?.uuid ?? "", by: shot?.vehicle ?? "" } } } });
 }
 
+/**
+ * A hit of so much is made so much less after it landed: what comes back, and where. The hit came off bonus hit points first, then hit
+ * points; what is taken off it is its last points, so hit points come back first and bonus hit points only for what they had absorbed.
+ */
+export function surgeBack(taken, less, tempWas = 0) {
+  const n = Math.max(0, Math.min(less, taken)), offTemp = Math.min(taken, Math.max(0, tempWas)), hp = Math.min(n, taken - offTemp);
+  return { hp, temp: n - hp };
+}
+
 /** One of those buttons. */
 async function answerHurt(message, key) {
   const h = message.flags[ID].vehicleHurt, vehicle = lookup(h.vehicle), pilot = occupantOf(vehicle, "pilot"), gunner = lookup(h.gunner), surger = lookup(h.surger);
@@ -794,13 +803,16 @@ async function answerHurt(message, key) {
     case "shieldSurge": {
       const view = vehicleView(vehicle), gen = vehicle.items.get(view.shield?.item), most = Math.min(h.taken, gen?.system.shieldCurrent ?? 0);
       if ( !most ) return;
-      const { chooseAmount } = await import("./effects.mjs"), n = await chooseAmount(V("hurt.shieldSurge"), most, most);
+      const { chooseAmount, fightOf } = await import("./effects.mjs"), n = await chooseAmount(V("hurt.shieldSurge"), most, most);
       if ( !n ) return;
       await relay("systemChange", { vehicle: vehicle.uuid, item: gen.id, changes: { "system.shieldCurrent": gen.system.shieldCurrent - n } });
       // The hit is judged again with that much less: the points come back, and the step it cost if it no longer meets the threshold.
       const left = h.taken - n, spared = (h.steps > 0) && (left < (vehicle.system.threshold.total + 0)) && !!was;
-      await change(vehicle, { "system.hp.value": Math.min(vehicle.system.hp.max, vehicle.system.hp.value + n), ...(spared ? { "system.condition": Math.min(vehicle.system.condition, was.condition) } : {}),
-        [`flags.${ID}.noRecharge`]: game.combat?.started ? { combat: game.combat.id, round: game.combat.round } : null });
+      // (Given back where the hit took them: what came off bonus hit points returns as bonus hit points. And no recharging the shields
+      // until a full round has gone by: marked with the round of the fight the craft is in.)
+      const back = surgeBack(h.taken, n, was?.temp ?? 0), fight = fightOf(vehicle) ?? (game.combat?.started ? game.combat : null);
+      await change(vehicle, { "system.hp.value": Math.min(vehicle.system.hp.max, vehicle.system.hp.value + back.hp), ...(back.temp ? { "system.hp.temp": (vehicle.system.hp.temp ?? 0) + back.temp } : {}), ...(spared ? { "system.condition": Math.min(vehicle.system.condition, was.condition) } : {}),
+        [`flags.${ID}.noRecharge`]: fight ? { combat: fight.id, round: fight.round } : null });
       await done();
       return say(vehicle, V("hurt.surged", { name: vehicle.name, n, rating: gen.system.shieldCurrent }));
     }

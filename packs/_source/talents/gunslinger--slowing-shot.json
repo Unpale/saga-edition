@@ -50,7 +50,9 @@
         "triggerGroup": "Pistols",
         "asks": true,
         "flatFooted": false,
-        "statuses": [],
+        "statuses": [
+          "flatFooted"
+        ],
         "rules": [
           "noDexterity"
         ],
@@ -111,7 +113,9 @@
             "value": -2
           }
         ],
-        "statuses": [],
+        "statuses": [
+          "flatFooted"
+        ],
         "rules": [
           "noDexterity"
         ],

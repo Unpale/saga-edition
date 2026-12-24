@@ -54,6 +54,16 @@
         "when": [],
         "action": "",
         "skillUse": "deception-deceive-deceptive-appearance"
+      },
+      {
+        "target": "skill.stealth",
+        "value": 5,
+        "condition": "",
+        "rider": true,
+        "when": [
+          "untrainedSkill"
+        ],
+        "skillUse": "stealth-sneak"
       }
     ],
     "effects": [],

@@ -27,7 +27,10 @@
         ],
         "modifiers": [],
         "text": "{source} has concealment from you.",
-        "givesConcealment": true
+        "givesConcealment": true,
+        "triggerUnless": [
+          "autofire"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

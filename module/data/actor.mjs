@@ -34,9 +34,12 @@ const int = (initial = 0, options = {}) =>
  * Data shared by every creature: heroes and NPCs use the same rules in Saga Edition.
  * Stored values are what a player types in; everything else is worked out in prepareDerivedData.
  */
+/** Whether a suit of armor is attuned to this wearer: attuned, and to nobody else (the one who had it as it was attuned is noted on it). */
+const attunedFor = (armor, actor) => !!armor?.system?.attuned && [undefined, null, "", actor?.uuid].includes(armor.flags?.["saga-edition"]?.attunedTo);
+
 /** A species' bonus to one defense given up for +2 to another. */
 function movedBonuses(itemTypes) {
-  const of = key => (itemTypes.species ?? []).flatMap(i => i.system.modifiers ?? []).filter(m => (m.target === `defense.${key}`) && !m.condition && !m.kind && ![...(m.when ?? [])].length).reduce((sum, m) => sum + (m.value ?? 0), 0);
+  const of = key => (itemTypes.species ?? []).flatMap(i => i.system.modifiers ?? []).filter(m => [`defense.${key}`, "defense.all"].includes(m.target) && !m.condition && !m.kind && ![...(m.when ?? [])].length).reduce((sum, m) => sum + (m.value ?? 0), 0);
   return (itemTypes.feat ?? []).filter(i => i.system.rules?.has("inbornResilience") && i.system.givesUpDefense && (i.system.givesUpDefense !== i.system.chosenDefense)).map(i => ({ name: i.name, system: { modifiers: [
     { target: `defense.${i.system.givesUpDefense}`, value: -of(i.system.givesUpDefense) }, { target: `defense.${i.system.chosenDefense}`, value: Math.max(0, 2 - of(i.system.chosenDefense)) }].filter(m => m.value) } }));
 }
@@ -620,9 +623,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // Armour attuned to its wearer through the Force is 2 better, and 1 more forgiving of Dexterity.
       armor: worn ? {
         type: worn.system.armorType,
-        reflex: worn.system.reflex + (worn.system.attuned ? 2 : 0),
+        reflex: worn.system.reflex + (attunedFor(worn, this.parent) ? 2 : 0),
         fortitude: worn.system.fortitude,
-        maxDex: (worn.system.maxDex === null) ? null : worn.system.maxDex + (worn.system.attuned ? 1 : 0) + (this.modifiers?.totals?.["armor.maxDex"] ?? 0),
+        maxDex: (worn.system.maxDex === null) ? null : worn.system.maxDex + (attunedFor(worn, this.parent) ? 1 : 0) + (this.modifiers?.totals?.["armor.maxDex"] ?? 0),
         noSpeedPenalty: !!worn.system.noSpeedPenalty
       } : null,
       // Proficiency by armour type, or with this one suit by name.
@@ -673,7 +676,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.flatFooted = !!this.parent?.statuses?.has("flatFooted");
     // Helpless (unconscious): Reflex as with a Dexterity of 0, and Will as with a Wisdom of 0.
     // Overloaded, as flat-footed, a creature has no Dexterity bonus to Reflex Defense.
-    const dexToReflex = this.helpless ? -5 : ((this.flatFooted || load.overloaded || this.rules?.has("noDexterity")) ? Math.min(0, armor.dexToReflex) : armor.dexToReflex);
+    const dexToReflex = this.helpless ? -5 : (((this.flatFooted && !this.rules?.has("uncannyDodge")) || load.overloaded || this.rules?.has("noDexterity")) ? Math.min(0, armor.dexToReflex) : armor.dexToReflex);
     // The Dexterity bonus now counted: what an attacker the creature is unaware of takes away.
     d.reflex.dexBonus = Math.max(0, dexToReflex);
     d.reflex.total = 10 + armor.reflexBase + dexToReflex + (armor.shieldReflex ?? 0) + d.reflex.classBonus + d.reflex.naturalArmor

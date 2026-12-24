@@ -49,4 +49,6 @@ const labels = ["Appendage (1 hour)", "Accessory (1 hour)", "Tool or instrument 
 eq("a droid easy to modify", [checked(roche, ["mechanics", labels[0].toLowerCase()], ["use:mechanics-modify-droid"]), checked(roche, ["mechanics", "locomotion system (1 day)"], ["use:mechanics-modify-droid"])], [5, 0]);
 const rows = JSON.parse(fs.readFileSync(path.join(sys, "packs/_source/skill-uses/mechanics-modify-droid.json"))).system.dcs.map(r => r.label);
 eq("those lines are in the table", labels.every(l => rows.includes(l)), true);
+// A hit made less after it landed (Shield Surge): the points come back where the hit took them.
+eq("a hit made less", [G.surgeBack(14, 10, 20), G.surgeBack(14, 10, 6), G.surgeBack(14, 10, 0), G.surgeBack(14, 14, 6), G.surgeBack(14, 20, 6), G.surgeBack(14, 0, 6)], [{ hp: 0, temp: 10 }, { hp: 8, temp: 2 }, { hp: 10, temp: 0 }, { hp: 8, temp: 6 }, { hp: 8, temp: 6 }, { hp: 0, temp: 0 }]);
 console.log(bad ? "ships FAILED" : "ships passed"); if ( bad ) process.exitCode = 1;

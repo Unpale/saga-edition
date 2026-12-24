@@ -22,11 +22,12 @@
         "target": "damage.all",
         "value": 0,
         "condition": "",
-        "rider": true,
-        "goesWith": "Skirmisher",
         "extraDamage": "(@owned.sneakAttack)d6",
         "unless": [
           "targetFlatFooted"
+        ],
+        "when": [
+          "movedTwo"
         ]
       }
     ],

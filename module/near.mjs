@@ -46,7 +46,7 @@ export function nearOf(actor) {
       others ??= scene.tokens.filter(t => (t !== token) && !t.hidden && sameFloor(token, t)).map(t => ({ space: placeOf(t), side: t.disposition,
         get out() { return !!t.actor?.statuses?.has("dead") || !!t.actor?.statuses?.has("unconscious"); },
         has: name => !!t.actor?.items?.some(i => i.name === name),
-        is: (what, giver) => (what === "giver") ? (!!giver && (t.actor?.uuid === giver)) : (what === "squad") ? inSquad(t, giver || actor.uuid) : (what === "lightsaber") ? !!t.actor?.items?.some(i => (i.type === "weapon") && i.system.lightsaber && (i.system.carry === "held"))
+        is: (what, giver) => (what === "giver") ? (!!giver && (t.actor?.uuid === giver)) : (what === "squad") ? inSquad(t, giver || actor.uuid) : (what === "minion") ? (t.actor?.flags?.["saga-edition"]?.minionOf === actor.uuid) : (what === "lightsaber") ? !!t.actor?.items?.some(i => (i.type === "weapon") && i.system.lightsaber && (i.system.carry === "held"))
           : (what === "darker") ? ((t.actor?.system?.darkSide ?? 0) >= (actor.system.darkSide ?? 0)) : true }));
       return countNear(m, item.name, { space: placeOf(token), side: token.disposition }, others, scene.grid.size, item.giver ?? "");
     }

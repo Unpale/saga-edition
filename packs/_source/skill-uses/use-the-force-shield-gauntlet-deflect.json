@@ -53,6 +53,10 @@
       "ranged"
     ],
     "guards": true,
-    "retryCounts": true
+    "retryCounts": true,
+    "shownWhen": [
+      "wears:shield gauntlet",
+      "notFlatFooted"
+    ]
   }
 }

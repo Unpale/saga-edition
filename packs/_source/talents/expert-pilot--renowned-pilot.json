@@ -44,7 +44,9 @@
         "action": "",
         "within": 6,
         "endsWhenChosen": true,
-        "reachesCrew": true
+        "reachesCrew": true,
+        "oncePerTarget": true,
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],

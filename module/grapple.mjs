@@ -319,7 +319,11 @@ export async function settleGrapple(askId, { attack = null, defense = null } = {
     const lets = ["trip", "tripThrow"].includes(option.id);
     await drop(target.actor, holdsOn(target.actor).filter(e => holdOf(e).by === actor.uuid).map(e => e.id));
     if ( !lets ) await holdOn(actor, doc, "grapple", a.total);
-    const dealt = async formula => { const roll = await new foundry.dice.Roll(formula).evaluate(); await act(doc, { harm: Math.max(1, roll.total), fromActor: actor.uuid }, G("harm")); lines.push(G("deals", { formula, total: roll.total })); return roll; };
+    // (Damage dealt in a grapple is damage its maker dealt: whatever of theirs waits on that is told, with the one held still held or not.)
+    const dealt = async formula => { const roll = await new foundry.dice.Roll(formula).evaluate(), was = doc.actor.system.hp?.value ?? 0; await act(doc, { harm: Math.max(1, roll.total), fromActor: actor.uuid }, G("harm")); lines.push(G("deals", { formula, total: roll.total }));
+      const lost = was - (doc.actor.system.hp?.value ?? 0), { tell } = await import("./triggers.mjs");
+      if ( lost > 0 ) await tell(actor, doc.actor, ["damage"], { when: ["grapple", ...(holdsOn(doc.actor).some(e => (holdOf(e).by === actor.uuid) && (holdOf(e).kind !== "grab")) ? ["targetGrappled"] : [])], tags: ["grapple"], damage: lost });
+      return roll; };
     const rolls = [];
     if ( ["pin", "pinCrush"].includes(option.id) ) { await holdOn(actor, doc, "pin", a.total); lines.push(G("pinned", { name: doc.name })); }
     if ( (option.id === "pinCrush") && foundry.dice.Roll.validate(picked.damage || "") ) rolls.push(await dealt(picked.damage));

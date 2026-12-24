@@ -135,6 +135,9 @@ export function wardCounts(f, { from = "", message = "", isAttack = false } = {}
   return !f.nextDamageFrom || (f.nextDamageFrom === from);
 }
 
+/** Whether damage dealt again counts as stun damage for what it brought down (`again.stun`): only a drop is changed by it. */
+export const stunsInstead = (again, outcome, { vehicle = false, immune = false } = {}) => !!again?.stun && !vehicle && !immune && ["down", "dead", "disabled"].includes(outcome);
+
 /** Apply damage to an actor and say in chat what happened. */
 export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false, typed = [] } = {}) {
   const s = actor.system;
@@ -149,7 +152,6 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed } };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
-    if ( again.stun ) { kind = "stun"; types = ["stun"]; }
     if ( again.noSteps ) noThreshold = true;
   }
   // Damage of a kind that is halved for this creature.
@@ -260,6 +262,10 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // A hit that met the threshold and moves its target further (a gunner's talent, an enemy craft's tactic).
   const further = ((r.overThreshold && (r.steps > 0)) ? (extraStep + (under(actor, "extraStep") ? 1 : 0)) : 0);
   if ( further ) { const to = Math.min(CONFIG.SAGA.conditionTrack.length - 1, r.condition + further); r.steps += to - r.condition; r.furtherBy = to - r.condition; r.condition = to; }
+  // Answered so: what it brought down counts as brought to 0 hit points by stun damage, whatever dealt it. The blow stands as it
+  // was dealt; the creature is knocked out and stable, not dying or dead. (Not one that stun damage does nothing to.)
+  const takenAlive = stunsInstead(again, r.outcome, { vehicle: actor.type === "vehicle", immune: !!(s.noConstitution || s.hasDroidSystems) || !!immuneTo(s.immune, ["stun"]) });
+  if ( takenAlive ) r.outcome = "stunned";
   // Inside an area where nothing is merely disabled.
   if ( (r.outcome === "down") && (actor.type === "vehicle") && under(actor, "destroysAtZero") ) r.outcome = "dead";
   // One that regenerates does not die of damage: it lies inert (see creatures.mjs).
@@ -297,7 +303,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   else if ( worn ) { /* a battalion is not knocked out: it breaks up */ }
   else if ( (actor.type === "vehicle") && (down || (r.outcome === "dead")) ) Hooks.callAll("saga.vehicleDown", actor, { ...r, threshold: thresholdWas });
   else if ( down || (r.outcome === "dead") ) {
-    await actor.update({ "system.downAt": game.time.worldTime, "system.wakeTries": 0, "system.downBy": kind === "stun" ? "stun" : "" });
+    await actor.update({ "system.downAt": game.time.worldTime, "system.wakeTries": 0, "system.downBy": ((kind === "stun") || takenAlive) ? "stun" : "" });
     if ( !actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: true });
     const status = down ? "unconscious" : "dead";
     if ( !actor.statuses.has(status) ) await actor.toggleStatusEffect(status, { active: true, overlay: !down });
@@ -364,7 +370,8 @@ export async function undoDamage(message, { quiet = false } = {}) {
   await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy,
     ...(was.unit ? { "system.unit.lost": was.unit.lost, "system.unit.disbanded": was.unit.disbanded, "system.conditionPersistent": was.unit.persistent } : {}) }, { sagaQuiet: true, sagaUndo: true });
   if ( was.unit && !was.unit.disbanded ) await game.combat?.combatants.find(c => (c.actor === actor) && c.defeated && c.isOwner)?.update({ defeated: false });
-  for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) });
+  // (Another client may take the same mark off as the track moves: whoever is second finds it gone, and that is all right.)
+  for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) try { await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) }); } catch (err) { if ( actor.statuses.has(id) !== was.statuses.includes(id) ) throw err; }
   if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": was.shield.rating });
   for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });
   if ( message.canUserModify(game.user, "update") ) await message.update({ "flags.saga-edition.undone": true });

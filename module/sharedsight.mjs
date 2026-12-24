@@ -3,6 +3,8 @@
  * droid friends looks through all of them, and through it. Line of effect is each one's own.
  */
 const isDroid = actor => !!actor?.system?.hasDroidSystems;
+/** Whose eyes are lent: a droid's, and those of the one whose droids share their sight (what it sees, its droids see). */
+export const lendsSight = actor => isDroid(actor) || !!actor?.system?.rules?.has?.("droidsShareSight");
 const up = actor => actor && !actor.system.helpless && !actor.statuses?.has("dead") && !actor.statuses?.has("deaf");
 
 /** The sides whose droids share their sight. */
@@ -16,7 +18,7 @@ export function configureShared() {
     _isVisionSource() {
       if ( super._isVisionSource() ) return true;
       const doc = this.document;
-      if ( !canvas.visibility.tokenVision || !this.hasSight || (doc.level !== canvas.level?.id) || (doc.hidden && !game.user.isGM) || !isDroid(this.actor) || !up(this.actor) ) return false;
+      if ( !canvas.visibility.tokenVision || !this.hasSight || (doc.level !== canvas.level?.id) || (doc.hidden && !game.user.isGM) || !lendsSight(this.actor) || !up(this.actor) ) return false;
       if ( !sharing(doc.parent).has(doc.disposition) ) return false;
       const mine = t => (t !== this) && (t.document.disposition === doc.disposition) && isDroid(t.actor) && up(t.actor);
       if ( this.layer.controlled.length ) return this.layer.controlled.some(mine);

@@ -23,7 +23,7 @@
         "modifiers": [
           {
             "target": "attack.all",
-            "value": 2,
+            "value": 1,
             "type": "insight"
           }
         ],

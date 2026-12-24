@@ -14,6 +14,16 @@ import { useEffect } from "./effects.mjs";
 import { SAGA } from "./config.mjs";
 import { classKeys, rollModifiers } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
+import { formulaData } from "./formula.mjs";
+
+/**
+ * The class levels an item's amounts ask about ("@levels.sithLord"), with none for a class its user has no levels in: an amount
+ * that names such a class is still worked out, not left unread.
+ */
+export function levelsFor(effects, own = {}) {
+  const named = [...JSON.stringify(effects ?? []).matchAll(/@levels\.([A-Za-z]\w*)/g)].map(m => m[1]);
+  return named.length ? { ...Object.fromEntries(named.map(key => [key, 0])), ...own } : null;
+}
 
 const ID = "saga-edition";
 const U = (key, data) => data ? game.i18n.format(`SAGA.SkillUse.${key}`, data) : game.i18n.localize(`SAGA.SkillUse.${key}`);
@@ -36,6 +46,8 @@ const toldTags = (item, ctx) => [item.name, item.system.key, ctx.skill, ...(item
 export async function applyByResult(actor, item, { total, success = null, by = 0, tokens = [], given = null, vars = {}, leeway = 0, shield = null }) {
   const all = (item.system.effects ?? []).map((def, index) => ({ def, index }));
   const said = [];
+  const levels = levelsFor(item.system.effects, formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: [] }).levels ?? {});
+  if ( levels ) vars = { ...vars, levels };
   const give = async e => { if ( (await useEffect(actor, item, e.index, { free: true, given, vars, tokens: shield ? [shield] : tokens, asTarget: !!shield })) !== false ) said.push(e.def.label || item.name); };
   // By the total: what the highest result reached gives.
   const reached = all.filter(e => (e.def.atResult > 0) && (total >= e.def.atResult));
@@ -84,7 +96,9 @@ export async function settleUse(actor, message, total, first = true) {
   const v = message.flags?.[ID]?.roll?.verdict;
   const against = (v?.kind === "dc") ? v.dc : (v?.kind === "versus") ? v.defense : null;
   // Set against another's check, with someone to make it: nothing is settled until they have answered.
-  const waits = (item.system.against === "opposed") && item.system.opposedSkill && tokens.length;
+  // (A check that is itself the answer to a request asks nobody in turn: it stands against what was asked.)
+  const forCall = !!message.flags?.[ID]?.roll?.call;
+  const waits = (item.system.against === "opposed") && item.system.opposedSkill && tokens.length && !forCall;
   // (Made for a friend, what it gives is theirs.)
   const shield = ctx.shield ? game.scenes.get(ctx.shield.scene)?.tokens.get(ctx.shield.token)?.object : null;
   const success = (waits || (against === null)) ? null : (!!v.sure || (total >= against));
@@ -128,6 +142,9 @@ export async function settleUse(actor, message, total, first = true) {
   const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
     vars: { ...once, total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
   await drain();
+  // A result that stands in place of a defense is taken up from the card of what it answers (triggers.mjs lentButtons): the late cards
+  // set against its maker are drawn again, so that it is offered there now and not only when something else redraws them.
+  if ( (item.system.effects ?? []).some(e => e.lendsResult) ) for ( const m of game.messages.contents.slice(-12) ) { const w = m.flags?.[ID]?.roll?.verdict; if ( w && [w.target, w.on].includes(actor.uuid) ) ui.chat?.updateMessage?.(m); }
   if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker, [`flags.${ID}.nextDamageOf`]: message.sagaAnswers || message.flags?.[ID]?.answers || "" });
   // Made once a turn: this turn is remembered. A check its creature makes: asked for now.
   if ( first && item.system.oncePerTurn ) { const { turnNow } = await import("./skilluse.mjs"); if ( turnNow() ) await actor.setFlag(ID, `turnUse.${item.system.key}`, turnNow()); }
@@ -135,14 +152,19 @@ export async function settleUse(actor, message, total, first = true) {
   // A failure is remembered: some uses may not be tried again, or not yet.
   if ( first && item.system.retryWait && (success !== null) ) await rememberTry(actor, item.system, tokens, success);
   // Set against another's check: each creature it was made on is asked for theirs.
-  if ( first && (item.system.against === "opposed") && item.system.opposedSkill && tokens.length ) {
-    const { postCall } = await import("./skilluse.mjs");
+  if ( first && waits ) {
+    const { postCall, answererOf } = await import("./skilluse.mjs"), who = new Map();
+    // (For a craft its pilot answers: the answer is looked for under the pilot.)
+    for ( const t of tokens ) who.set(t, (await answererOf(t.actor)).uuid);
     await postCall({ skill: item.system.opposedSkill, alt: item.system.opposedAlt || "", use: item.system.opposedUse || "", dc: total - (item.system.opposedBonus ?? 0), hidden: false,
-      actors: tokens.map(t => t.actor), opposes: { message: message.id, actor: actor.uuid, total, tokens: tokens.map(t => ({ scene: t.document.parent.id, token: t.id, actor: t.actor.uuid })) } });
+      actors: tokens.map(t => t.actor), opposes: { message: message.id, actor: actor.uuid, total, tokens: tokens.map(t => ({ scene: t.document.parent.id, token: t.id, actor: who.get(t) })) } });
   }
   // What a look round tells: a line for each creature.
   if ( item.system.scan && (success === true) ) { const S = await import("./skilldeeds.mjs"); said.push(...S.scanLines(actor, item.system), ...(ctx.craftSeen ??= await S.scanVehicles(actor, item))); }
-  const told = { tokens, tags: toldTags(item, ctx), versus: (item.system.against === "defense") ? item.system.defense : "", total };
+  // (The defense it was judged against: the one chosen in the window where the use names none of its own.)
+  // (A check's verdict carries that defense by its name on the card; an attack's by its key.)
+  const judged = (v?.kind === "versus") ? (v.versus || ["reflex", "fortitude", "will"].find(key => game.i18n.localize(`SAGA.Defense.${key}`) === v.label) || "") : "";
+  const told = { tokens, tags: toldTags(item, ctx), versus: judged || ((item.system.against === "defense") ? item.system.defense : ""), total };
   if ( success !== null ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success, ...told })), 300);
   // (One that only measures how far or how much cannot fail: made, it is done.)
   else if ( first && (item.system.against === "result") ) setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, tokens[0]?.actor ?? null, ["useSuccess"], { tags: told.tags, total, message: message.id })), 300);

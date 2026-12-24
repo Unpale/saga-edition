@@ -28,4 +28,39 @@ const giver = { items: [{ flags: { "saga-edition": { untypes: "Born Leader" } },
 const def = { applies: "allies", duration: "encounter", modifiers: [{ target: "attack.all", value: 1, type: "morale" }] };
 const type = name => { try { return E.effectData({ name, img: "", uuid: "u", system: {} }, def, { uuid: "x", name: "X", ...giver, itemTypes: {} }, {}).flags["saga-edition"].modifiers[0].type; } catch ( err ) { return String(err); } };
 eq("bonuses with no type", [type("Born Leader"), type("Other")], ["", "morale"]);
+// What a roll uses up: an effect put on a creature by another is spent by its carrier's own roll when it changes that roll, and by the giver's when it opens the carrier to them.
+eq("opens its carrier", [E.opensCarrier({ applies: "target", modifiers: [{ target: "attack.all", value: 1 }] }, "attack"), E.opensCarrier({ applies: "target", modifiers: [] }, "attack"), E.opensCarrier({ applies: "target", flatFootedTo: "x", modifiers: [{ target: "attack.all" }] }, "attack"),
+  E.opensCarrier({ applies: "target", modifiers: [{ target: "skill.useTheForce", value: -2 }] }, "damage"), E.opensCarrier({ applies: "target", modifiers: [{ target: "damage.all" }] }, "damage"), E.opensCarrier({ applies: "allies", modifiers: [] }, "attack"),
+  E.opensCarrier({ applies: "enemies", modifiers: [{ target: "ignore.dex", marked: true }] }, "attackAction"), E.opensCarrier({ applies: "self", openToTarget: true }, "attack")], [false, true, true, true, false, false, false, true]);
+// The fight a creature is in, whichever one is in view.
+{ const fight = (id, started, ids) => ({ id, started, getCombatantsByActor: a => ids.includes(a.id) ? [{}] : [] }), a = { id: "a" }, was = [game.combat, game.combats];
+  game.combat = fight("seen", true, ["b"]); game.combats = [game.combat, fight("off", false, ["a"]), fight("mine", true, ["a"])];
+  eq("the fight a creature is in", [E.fightOf(a)?.id, E.fightOf({ id: "b" })?.id, E.fightOf({ id: "z" }), E.fightOf(null)], ["mine", "seen", null, null]);
+  [game.combat, game.combats] = was; }
+// Whom an effect for one side leaves out, and conditions that stand by themselves.
+{ const tok = (name, disposition) => ({ name, document: { disposition } }), aimed = [tok("friend", 1), tok("foe", -1), tok("bystander", 0)];
+  eq("the wrong side", [E.wrongSide(aimed, 1, "allies").map(t => t.name), E.wrongSide(aimed, 1, "enemies").map(t => t.name), E.wrongSide(aimed, undefined, "allies")], [["foe", "bystander"], ["friend"], []]);
+  const fx = [{ name: "plain", statuses: new Set(["flatFooted"]) }, { name: "carried", statuses: new Set(["flatFooted"]), flags: { "saga-edition": { from: "X" } } }, { name: "other", statuses: new Set(["prone"]) }];
+  eq("a condition by itself", E.ownStatusEffects(fx, "flatFooted").map(e => e.name), ["plain"]); }
+// Upkeep: bonus hit points that go with their effect, the same effect put on again, a bonus that is a choice.
+eq("bonus hit points left", [E.tempLeft(14, 24), E.tempLeft(30, 24), E.tempLeft(0, 24), E.tempLeft(10, 0)], [0, 6, 0, 10]);
+{ const on = [{ id: 1, origin: "i", name: "N", flags: { "saga-edition": { fromActor: "a" } } }, { id: 2, origin: "i", name: "N", flags: { "saga-edition": { fromActor: "b" } } }, { id: 3, origin: "i", name: "N (2)", flags: { "saga-edition": { fromActor: "a" } } }];
+  eq("the same effect again", [E.sameEffects(on, { origin: "i", name: "N", flags: { "saga-edition": { fromActor: "a" } } }).map(e => e.id), E.sameEffects(on, { name: "N", flags: { "saga-edition": { fromActor: "a" } } }), E.sameEffects(on, { origin: "i", name: "N", flags: {} })], [[1], [], []]); }
+{ const pick = [{ target: "skill.all", value: 5, confirm: true }], plainOne = [{ target: "skill.stealth", value: 2 }];
+  eq("used up by a check", [E.spentByCheck(pick, "perception", false), E.spentByCheck(pick, "perception", true), E.spentByCheck(plainOne, "stealth", false), E.spentByCheck(plainOne, "perception", false), E.spentByCheck([...pick, ...plainOne], "stealth", false)], [false, true, true, false, true]); }
+// The action of a Use: a line for uses, or one for activating that very thing by name.
+{ const lines = [{ target: "action.switch", action: "free", onlyFor: ["lightsaber defense"], source: "Shoto Master" }, { target: "action.switch", action: "free", source: "Any switch" }, { target: "action.effect", action: "move", onlyFor: ["safe passage"], source: "S" }];
+  eq("a Use's action", [E.useAction(lines, "swift", ["lightsaber defense"]).kind, E.useAction(lines, "swift", ["block"]).kind, E.useAction(lines, "standard", ["safe passage"]).kind, E.useAction([], "swift", ["x"]).kind], ["free", "swift", "move", "swift"]); }
+// A note about an attitude that still waits.
+{ const note = (them, toward, done, timestamp, to = "friendly") => ({ timestamp, flags: { "saga-edition": { attitudeNote: { them, toward, done, to } } } }), list = [note("t", "u", false, 1000), note("t", "u", true, 5000), note("t", "v", false, 6000), { flags: {} }];
+  eq("a note still waiting", [E.pendingAttitude(list, "t", "u", 20000)?.timestamp, E.pendingAttitude(list, "t", "u", 90000), E.pendingAttitude(list, "t", "v", 20000)?.timestamp, E.pendingAttitude(list, "x", "u", 20000)], [1000, null, 6000, null]); }
+// A move undone: the move actions of its stretch come back, the last taken first, and nothing is charged.
+{ const one = { standard: 1, move: 0, swift: 1, moving: true, moved: 3, raw: 3, gifted: 0, segStart: 0, segMoves: 1, movedFrom: ["move"] }, two = { standard: 0, move: 0, swift: 1, moving: true, moved: 9, raw: 9, gifted: 0, segStart: 0, segMoves: 2, movedFrom: ["move", "standard"] };
+  const short = p => [p.standard, p.move, p.swift, p.moved, p.segMoves, p.movedFrom, p.moving];
+  eq("a move undone", [short(E.movementUndone(one, 0, 6)), short(E.movementUndone(two, 3, 6)), short(E.movementUndone(E.movementUndone(two, 3, 6), 0, 6)), short(E.movementUndone({ ...one, moving: false, swift: 0 }, 0, 6)), short(E.movementUndone(two, 9, 6))],
+    [[1, 1, 1, 0, 0, [], false], [1, 0, 1, 3, 1, ["move"], true], [1, 1, 1, 0, 0, [], false], [1, 1, 0, 0, 0, [], false], [0, 0, 1, 9, 2, ["move", "standard"], true]]);
+  const shared = { standard: 1, move: 0, swift: 1, moving: true, moved: 12, raw: 12, segStart: 0, segMoves: 2, movedFrom: ["move"] }, run = { standard: 0, move: 0, swift: 0, running: true, runFrom: 0, moved: 20, raw: 20 };
+  eq("a shared walk and a run undone", [short(E.movementUndone(shared, 6, 6)), short(E.movementUndone(shared, 0, 6)), [E.movementUndone(run, 0, 6).standard, E.movementUndone(run, 0, 6).running, E.movementUndone(run, 8, 6).standard]], [[1, 1, 1, 6, 1, [], true], [1, 1, 1, 0, 0, [], false], [1, false, 0]]); }
+// Sight lent to droids: a droid's, and their commander's.
+{ const S = await load("sharedsight.mjs"); eq("whose eyes are lent", [S.lendsSight({ system: { hasDroidSystems: true } }), S.lendsSight({ system: { rules: new Set(["droidsShareSight"]) } }), S.lendsSight({ system: { rules: new Set() } }), S.lendsSight(null)], [true, true, false, false]); }
 console.log(bad ? "effects FAILED" : "effects passed"); process.exit(bad ? 1 : 0);

@@ -66,7 +66,10 @@
           "opportunity"
         ],
         "asks": true,
-        "losesAction": "move"
+        "losesAction": "move",
+        "triggerTags": [
+          "Tangle Up"
+        ]
       }
     ],
     "grantedSkills": [],

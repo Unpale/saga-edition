@@ -16,4 +16,11 @@ eq("needs Force Sensitivity", f.traditionRefusal({ sensitive: false }, {}), "sen
 eq("open tradition", f.traditionRefusal({ sensitive: true, species: "Human" }, { species: "", darkSide: 0 }), "");
 eq("species", [f.traditionRefusal({ sensitive: true, species: "Human" }, { species: "Miraluka" }), f.traditionRefusal({ sensitive: true, species: "miraluka" }, { species: "Miraluka" }), f.traditionRefusal({ sensitive: true, species: "Kissai" }, { species: "Massassi, Kissai" })], ["species", "", ""]);
 eq("dark side", [f.traditionRefusal({ sensitive: true, darkSide: 0 }, { darkSide: 1 }), f.traditionRefusal({ sensitive: true, darkSide: 2 }, { darkSide: 1 })], ["darkSide", ""]);
+// What is ticked beside the power's other choices, and what spares the dark side's mark.
+{ const o = (def, own = false) => ({ own, def });
+  eq("ticked beside the rest", [f.besideOthers(o({ optional: true, addsDamage: "max(1, @abilities.cha.mod)" })), f.besideOthers(o({ optional: true, sparesDarkSide: true })), f.besideOthers(o({ optional: true, asStun: true })),
+    f.besideOthers(o({ optional: true, addsDamage: "2d6" }, true)), f.besideOthers(o({ cost: "forcePoint", addsDamage: "2d6" })), f.besideOthers(o({ optional: true, setAction: "swift" })), f.besideOthers(o({ optional: true, steps: 1, insteadOf: true })),
+    f.besideOthers(o({ optional: true, modifiers: [{ target: "attack.all", value: 1 }] })), f.besideOthers(o({ optional: true, asAreaAttack: true, setArea: "square" }))], [true, true, true, false, false, false, false, false, false]);
+  eq("spares the dark side", [f.sparesDark([{ sparesDarkSide: true }]), f.sparesDark([{ sparesDarkSide: true }, { cost: "forcePoint", rangeTimes: 10 }]), f.sparesDark([{ sparesDarkSide: true }, { cost: "destinyPoint" }]), f.sparesDark([{ sparesDarkSide: true }, { alsoDestiny: true }]),
+    f.sparesDark([{ sparesDarkSide: true }, { setAction: "swift" }]), f.sparesDark([{ cost: "forcePoint" }]), f.sparesDark([])], [true, false, false, false, true, false, false]); }
 console.log(bad ? `${bad} of ${n} failed` : `force lore: ${n} pass`);

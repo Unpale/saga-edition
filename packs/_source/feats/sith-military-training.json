@@ -19,7 +19,7 @@
     "effects": [
       {
         "label": "Brutal strike",
-        "applies": "enemies",
+        "applies": "allies",
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
@@ -41,11 +41,14 @@
         "trigger": "drop",
         "asks": true,
         "within": 6,
-        "nearOther": true
+        "nearOther": true,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       },
       {
         "label": "Brutal strike",
-        "applies": "enemies",
+        "applies": "allies",
         "duration": "turnEnd",
         "modifiers": [
           {
@@ -67,7 +70,10 @@
         "trigger": "threshold",
         "asks": true,
         "within": 6,
-        "nearOther": true
+        "nearOther": true,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

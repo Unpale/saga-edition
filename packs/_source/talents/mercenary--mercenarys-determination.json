@@ -28,7 +28,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "",
+        "text": "Wait 5 rounds before using it again.",
         "modifiers": [
           {
             "target": "speed",

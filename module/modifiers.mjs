@@ -208,7 +208,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         // Tied only to a state of the character, a bonus is simply in force while the state holds: its
         // condition text is then just the name of the rule, and it goes on the sheet like any plain bonus.
         else if ( (modifier.condition && !stateOnly) || group || modifier.versus || modifier.marked || modifier.kind || whens.length || modifier.confirm || modifier.dice
-          || modifier.attacks || onlyFor.length || modifier.rider || modifier.within || modifier.extraDamage || modifier.extraType || (modifier.unless ?? []).length || either.length || weapons.length || foes.length || craft.length || modifier.perAlly || modifier.allyWithin || modifier.allyMin || [...(modifier.notSpecies ?? [])].length || modifier.holdingGroup || modifier.beyond || modifier.inLight || (modifier.versusKinds ?? []).length || OFFSET_TYPES.has(type) ) {
+          || modifier.attacks || onlyFor.length || modifier.rider || modifier.within || modifier.extraDamage || modifier.extraType || [...(modifier.unless ?? [])].length || either.length || weapons.length || foes.length || craft.length || modifier.perAlly || modifier.allyWithin || modifier.allyMin || [...(modifier.notSpecies ?? [])].length || modifier.holdingGroup || modifier.beyond || modifier.inLight || [...(modifier.versusKinds ?? [])].length || OFFSET_TYPES.has(type) ) {
           reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type,
             source: item.name, versus: modifier.versus ?? "", special: modifier.special ?? "", marked: !!modifier.marked,
             markSource: modifier.markedBy || item.name, markOwner: modifier.markOf ?? "", ...link });
@@ -316,6 +316,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   // Bonuses of a named type that come in by circumstance: the best of each type counts, as on the sheet.
   const typed = new Map();
   const add = raw => {
+    // (A reroll's number, or one added once the roll is seen, is for the card's button: never part of the roll by itself.)
+    if ( raw.kind === "reroll" ) return;
     // Counted once for each ally that stands where the rule says. With no map to count on, once.
     const kin = list => (list ?? []).filter(n => n.startsWith(raw.allyNamed)).length;
     const times = raw.perAlly ? Math.min(raw.perAllyMost || Infinity, Math.max(0, raw.allyNamed ? (allies?.named ? kin(allies.named[raw.perAlly]) : 1) : (allies?.[raw.perAlly] ?? 1))) : 1;
@@ -336,6 +338,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   const say = r => {
     const value = r.value ? `${r.value > 0 ? "+" : ""}${r.value}` : "";
     const more = [r.dice ? `${r.dice > 0 ? "+" : ""}${r.dice} ${Math.abs(r.dice) === 1 ? "die" : "dice"}` : "", r.extraDamage ? `+${r.extraDamage}` : ""].filter(Boolean).join(" ");
+    // (A line that only ties something to its item, a use's action say, has nothing to tell.)
+    if ( !value && !more && !r.condition ) return;
     const line = [`${r.source}:`, value, more, r.condition].filter(Boolean).join(" ");
     const alone = (r.value > 0) && r.type && !STACKING.has(r.type) && !OFFSET_TYPES.has(r.type) && !r.dice && !r.extraDamage;
     if ( !alone ) return notes.push(line);
@@ -419,7 +423,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     if ( r.versus ) {
       if ( against.includes(r.versus) ) {
         // Aimed at the very creature this applies against: add it, and say so.
-        const amount = (r.value ?? 0) + (r.special === "noStrength" ? -Math.max(0, abilities.str ?? 0) : 0);
+        const amount = (r.kind === "reroll") ? 0 : (r.value ?? 0) + (r.special === "noStrength" ? -Math.max(0, abilities.str ?? 0) : 0);
         bonus += amount;
         if ( amount ) notes.push(`${r.source}: ${amount > 0 ? "+" : ""}${amount} applied against this target`);
         else if ( r.condition ) notes.push(labelled(r));
@@ -442,7 +446,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     }
     // (Bonuses of one type do not add up: two Weapon Focus feats that both fit this weapon.)
     else if ( r.type && !OFFSET_TYPES.has(r.type) ) add(r);
-    else { bonus += r.value; dice += r.dice ?? 0; if ( r.extraDamage ) extra.push(r.extraDamage); if ( r.extraType ) { extraTypes.add(r.extraType); typedPart(r); } }
+    else if ( r.kind !== "reroll" ) { bonus += r.value; dice += r.dice ?? 0; if ( r.extraDamage ) extra.push(r.extraDamage); if ( r.extraType ) { extraTypes.add(r.extraType); typedPart(r); } }
   }
   // (A type this creature receives higher: what counts of it is raised.)
   const more = {};

@@ -28,7 +28,9 @@
         ],
         "action": "reaction",
         "parries": true,
-        "negates": true
+        "negates": true,
+        "needsState": "fightingDefensively",
+        "text": "Cumulative -2 on your attack rolls for each attack roll you have made since your last turn began."
       }
     ],
     "grantedSkills": [],

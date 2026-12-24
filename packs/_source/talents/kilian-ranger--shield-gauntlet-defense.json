@@ -28,7 +28,10 @@
         "addsToRoll": "-2",
         "uses": "1",
         "usesPer": "turn",
-        "needsState": "notFlatFooted"
+        "needsState": "wears:shield gauntlet",
+        "triggerUnless": [
+          "targetFlatFooted"
+        ]
       }
     ],
     "grantedSkills": [],

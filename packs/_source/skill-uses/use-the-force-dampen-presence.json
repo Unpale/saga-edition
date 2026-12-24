@@ -45,6 +45,9 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "effectKinds": [
+      "mindAffecting"
+    ]
   }
 }
