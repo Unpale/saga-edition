@@ -23,5 +23,9 @@ eq("the type alone", mods([{ target: "damage.melee", extraType: "fire" }]).typed
 const read = f => JSON.parse(fs.readFileSync(`${root}/packs/_source/${f}.json`, "utf8")).system;
 eq("worn where", [read("equipment/neural-band").wear, read("equipment/flight-suit").wear, read("equipment/neural-band").carry], ["head", "body", "worn"]);
 eq("sight and hearing", [read("force-powers/force-slam").needsSight, read("force-powers/force-scream").needsHearing, !!read("force-powers/force-scream").needsSight], [true, true, false]);
+// Bare hands are a simple weapon: what counts with those counts with them, and nothing else does.
+const { SAGA } = await at("config.mjs"); globalThis.CONFIG.SAGA = SAGA;
+const withGroup = group => M.rollModifiers(M.collectModifiers([{ name: "A", type: "talent", system: { modifiers: [{ target: "damage.melee", value: 2, group }] } }]).reminders, ["damage.melee"], "Unarmed", {}).bonus;
+eq("simple weapons take in bare hands", [withGroup("Simple Weapons"), withGroup("Unarmed"), withGroup("Lightsabers")], [2, 2, 0]);
 console.log(pass, "pass", fail, "fail");
 if ( fail ) process.exit(1);

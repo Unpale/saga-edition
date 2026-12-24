@@ -859,7 +859,7 @@ is seen (Hyperdriven). An effect may redirect an attack on an ally to its owner 
 amount through the ledger for each level completed (Wealth); the rule `untrainedKnowledge` opens Knowledge's trained uses.
 
 Weapons and proficiency, as the rules have them: natural weapons and unarmed attacks are light (so Weapon Finesse takes them);
-proficiency in a group covers the groups `SAGA.proficiencyIncludes` lists (Simple Weapons: grenades; Heavy Weapons: vehicle
+proficiency in a group covers the groups `SAGA.proficiencyIncludes` lists (Simple Weapons: unarmed attacks, grenades; Heavy Weapons: vehicle
 weapons), and so does a modifier tied to the group (`sameGroup`, read from CONFIG at run time); a species' `familiarWeapons`
 entry is a name (proficient outright) or "name|group" (the weapon counts as that group's, for proficiency and for what is tied to
 the group); a lightsaber its wielder built and is attuned to (weapon fields `selfBuilt`, `attunedTo`; `attune` in blades.mjs) gives +1 on attacks (`SAGA.coreRules`), or what its crystal gives instead.

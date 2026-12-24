@@ -899,7 +899,7 @@ SAGA.club = { damage: "1d6", group: "Simple Weapons" };
 // What a character sheet's biography asks, in order: short answers anyone looking at the character may know.
 SAGA.bioDetails = ["age", "gender", "height", "weight", "eyes", "hair", "skin", "homeworld"];
 
-SAGA.proficiencyIncludes = { "simple weapons": ["grenades", "simple weapons (melee)", "simple weapons (ranged)"], "heavy weapons": ["vehicle weapons"] };
+SAGA.proficiencyIncludes = { "simple weapons": ["unarmed", "grenades", "simple weapons (melee)", "simple weapons (ranged)"], "heavy weapons": ["vehicle weapons"] };
 
 /** Who a talent's tree is open to, besides the classes that list it. */
 SAGA.treeAccess = ["", "forceSensitive", "droid1", "droid2", "droid3", "droid4", "droid5"];
