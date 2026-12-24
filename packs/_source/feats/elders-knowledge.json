@@ -17,6 +17,20 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
+        "target": "ability.wis",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "knowledgeGalacticLore",
+        "per": "item"
+      },
+      {
+        "target": "ability.wis",
+        "keep": "second",
+        "max": 1,
+        "useSkill": "knowledgeSocialSciences",
+        "per": "item"
+      },
+      {
         "target": "skill.perception",
         "keep": "second",
         "max": 1,
@@ -63,7 +77,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, substitute a Knowledge (Galactic Lore) or Knowledge (Social Sciences) check for a Wisdom check or Wisdom-based skill check.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, substitute a Knowledge (Galactic Lore) or Knowledge (Social Sciences) check for a Wisdom check or Wisdom-based skill check. Asked as you roll, when the Knowledge skill is the better one.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

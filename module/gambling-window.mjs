@@ -593,7 +593,8 @@ async function place(id, { stake, how }) {
   const given = luck ? 0 : cheat ? more(s, ["skill.deception", "skill.all"]) : more(s, "ability.wis");
   if ( given ) use.html = `<p class="sc-given"><b>${signed(given)}</b> ${esc(T("knack"))}</p>`;
   const flavor = `${gameName(pub)}: ${T(luck ? "luck" : cheat ? "cheat" : "fair")}`;
-  const made = luck ? await promptCheck(actor, { mod: 0, flavor, targets: [], fast: true, use })
+  const stood = (luck || cheat) ? undefined : await (await import("./skilluse.mjs")).rollStandIn(actor, "ability.wis", { flavor, use });
+  const made = (stood !== undefined) ? stood : luck ? await promptCheck(actor, { mod: 0, flavor, targets: [], fast: true, use })
     : cheat ? await promptCheck(actor, { mod: s.skills.deception.total, flavor, targets: ["skill.deception", "skill.all"], use })
     : await promptCheck(actor, { mod: s.halfLevel + s.abilities.wis.mod + s.conditionPenalty + (s.modifiers.totals["ability.wis"] ?? 0), flavor, targets: ["ability.wis"], use });
   if ( !made ) await relay("gamble", { do: "back", seat: id });

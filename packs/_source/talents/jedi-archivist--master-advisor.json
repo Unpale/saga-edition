@@ -19,17 +19,18 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "The ally you advised gains a Force Point",
-        "applies": "self",
-        "duration": "manual",
-        "grantTo": "ally",
-        "regains": "forcePoint"
+        "label": "",
+        "applies": "target",
+        "duration": "encounter",
+        "withItem": "Skilled Advisor",
+        "turnForce": true,
+        "text": "Gains a Force Point at the end of its next turn, lost at the end of the encounter if unspent."
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>An ally you aid with Skilled Advisor gains a temporary Force Point at the end of its next turn, lost if unspent by the end of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>An ally you aid with Skilled Advisor gains a temporary Force Point at the end of its next turn, lost if unspent by the end of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

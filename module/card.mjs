@@ -172,7 +172,7 @@ export function drawHazard(message, html) {
   ].filter(Boolean);
   const rows = (k.rows ?? []).map(r => {
     const what = r.immune ? `${H("immune")}${r.by ? ` (${r.by})` : ""}` : a ? C(r.hit ? "hit" : "miss") : H("affected");
-    return `<div class="sc-row"><b>${esc(r.name)}</b><span class="${r.immune ? "" : r.hit ? "bad" : "good"}">${esc(what)}${(gm && a && !r.immune) ? ` <small>${r.defense}</small>` : ""}${r.amount ? ` \u00b7 ${r.amount}` : ""}${(r.more && r.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: r.more }))}</small>` : ""}${r.reason ? ` <small>${esc(game.i18n.localize(`SAGA.Area.reason.${r.reason}`))}</small>` : ""}</span></div>`;
+    return `<div class="sc-row"><b>${esc(r.name)}</b><span class="${r.immune ? "" : r.hit ? "bad" : "good"}">${esc(what)}${(gm && a && !r.immune && Number.isFinite(r.defense)) ? ` <small>${r.defense}</small>` : ""}${r.amount ? ` \u00b7 ${r.amount}` : ""}${(r.more && r.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: r.more }))}</small>` : ""}${r.reason ? ` <small>${esc(game.i18n.localize(`SAGA.Area.reason.${r.reason}`))}</small>` : ""}</span></div>`;
   }).join("") || (k.nobody ? `<p class="sc-quiet">${esc(game.i18n.localize("SAGA.Area.nobody"))}</p>` : "");
   const out = [said.onHit ? [H("onHit"), said.onHit] : null, said.onMiss ? [H("onMiss"), said.onMiss] : null, said.recurs ? [H("recurs"), said.recurs] : null].filter(Boolean);
   const foot = [

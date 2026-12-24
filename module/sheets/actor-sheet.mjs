@@ -438,7 +438,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const signedNumber = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
     context.combatUses = shortcutsFor(actor, "combat").map(u => ({ ...u, bonus: signedNumber(u.total) }));
     context.forceUses = shortcutsFor(actor, "force").map(u => ({ ...u, bonus: signedNumber(u.total) }));
-    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone));
+    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.withItem || effect.snare || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone));
     // (One that gives a skill use is there already, as that use.)
     context.combatItems = actor.items.filter(item => (item.type !== "trait") && (item.system.shortcut === "combat") && ![...(item.system.grantsUses ?? [])].length && (item.system.effects ?? []).some(e => pressed(e, item))).map(item => ({ id: item.id, name: item.name, action: item.system.action ?? "",
       effects: item.system.effects.map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) }));
@@ -565,7 +565,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     };
     context.downtime = downtimeOn() ? { day: stateNow().day, period: stateNow().period?.label ?? "" } : null;
     // What a class itself lets its character do to a creature (an assassin's mark): a button for each.
-    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
+    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.withItem || effect.snare || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
       label: (effect.label || c.name) + (usesOf(this.actor, c, index) ? ` ${usesOf(this.actor, c, index).left}/${usesOf(this.actor, c, index).max}` : ""), locked: (effect.fromLevel > 0) && ((c.system.levels ?? 0) < effect.fromLevel), tooltip: `${c.name}: ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}` })).filter(e => !e.addTo && !e.locked));
     if ( this.actor.system.suspended?.size ) context.classUses = context.classUses.filter(u => !this.actor.system.suspended.has(u.id));
     context.classGoods = goodsContext(this.actor);
@@ -948,7 +948,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         twoHanded: (item.system.hands === 2) || !this.actor.system.rules?.has("oneHandGrip") && (weaponHandling(item.system.size, this.actor.system.size, Object.keys(SAGA.sizes)) === "twoHanded"),
         hazard: (item.type === "equipment") ? (item.system.hazard ?? "") : "",
         effects: (item.system.effects ?? []).map((effect, index) => ({
-          addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
+          addTo: effect.addTo || ((effect.alongside || effect.withItem || effect.snare || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
           action: effect.action || item.system.action || "",
           index,
           label: effect.label || game.i18n.localize("SAGA.Effect.use"),
@@ -1215,6 +1215,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static async #rollAbility(event, target) {
     const key = target.dataset.ability;
     const system = this.actor.system;
+    const { rollStandIn } = await import("../skilluse.mjs"), stood = event.shiftKey ? undefined : await rollStandIn(this.actor, `ability.${key}`);
+    if ( stood !== undefined ) return stood;
     const message = await promptCheck(this.actor, {
       mod: system.halfLevel + system.abilities[key].mod + system.conditionPenalty
         + (system.modifiers.totals[`ability.${key}`] ?? 0),

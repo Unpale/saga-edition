@@ -994,6 +994,22 @@ export const automation = () => ({
     // Its mark is not placed on another while one that carries it still stands; and the effect that lets that one go, with none marked while it lasts.
     oneAtATime: new f.BooleanField(),
     letsGo: new f.BooleanField(),
+    // Its carrier is flat-footed against the creature it was used on (a Trick Step that was lost); used up by that one's next attack where endsOn says so.
+    openToTarget: new f.BooleanField(),
+    // Goes on the same creatures whenever its owner uses the item of this name; and a Force Point for the encounter at the end of its carrier's turn.
+    withItem: new f.StringField({ required: true, blank: true }),
+    turnForce: new f.BooleanField(),
+    // Offered only when the item of this name moved the creature down the track by the same blow.
+    followsSteps: new f.StringField({ required: true, blank: true }),
+    // Another effect of the same item (its label) that is given up as this one is taken: for the attack's weapon, where that one is for one weapon.
+    spendsEffect: new f.StringField({ required: true, blank: true }),
+    // A thing of this name, out of the compendiums, made on the spot.
+    makesItem: new f.StringField({ required: true, blank: true }),
+    // Strings a wire across an opening; the kinds there are, are its item's effects marked as snares: how much harder they are to see, and what blows up.
+    laysWire: new f.BooleanField(),
+    snare: new f.BooleanField(),
+    hideBonus: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+    blastOf: new f.StringField({ required: true, blank: true }),
     text: new f.StringField({ required: true, blank: true }),
     modifiers: modifierList()
   }))

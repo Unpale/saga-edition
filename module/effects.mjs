@@ -238,7 +238,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // What gives a mark up is not itself a mark.
       mark: def.endsMark ? "" : (def.marksAs || item.name), noMark: def.letsGo ? (def.marksAs || item.name) : "",
       // Whose side it sits on, what uses it up, and what it does to the one carrying it.
-      applies: def.applies ?? "self", endsOn: def.endsOn ?? "", flatFootedTo: def.flatFooted ? (vars.openTo || source.uuid) : "", endsMark: def.endsMark ?? ""
+      applies: def.applies ?? "self", endsOn: def.endsOn ?? "", flatFootedTo: def.openToTarget ? target : def.flatFooted ? (vars.openTo || source.uuid) : "", openToTarget: !!def.openToTarget, turnForce: !!def.turnForce, endsMark: def.endsMark ?? ""
     } }
   };
   // Conditions it carries are the creature's for as long as it lasts.
@@ -282,7 +282,7 @@ const countsFirst = def => (def.applies === "self") && answersDamage(def) && !!(
 /** Whether an effect definition leaves anything behind, or only acts at the moment it is used. */
 /** Whether a weapon runs on a cell, a power pack or a generator. */
 const onPower = s => !!s.lightsaber || /cell|pack|generator/i.test(s.ammoType ?? "") || (s.damageType === "energy");
-const lingers = def => !!(def.barsPower || def.keepsDie || def.lendsOwnDefense || def.cannotNotice || def.placesGun || def.roughAround || def.proneAfter || def.endsWhenStruck || def.allConcealed || [...(def.barsAnswers ?? [])].length || def.powerSteps || def.holds || def.noEscape || def.attackProvokes || def.wardsWeapon || [...(def.locksWeapons ?? [])].length || def.turnSteps || def.suffocates || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.givesTotalConcealment || def.givesConcealment || def.noOpportunityOn || def.noAttackOn || def.endsWhenTried || [...(def.losesEverywhere ?? [])].length || def.endsAtTop || def.endsAtFullHp || def.costsSwift || def.turnTempHp || def.attackSteps || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.bladeOut || def.stopsMove || def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !def.nextDamage && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
+const lingers = def => !!(def.openToTarget || def.turnForce || def.barsPower || def.keepsDie || def.lendsOwnDefense || def.cannotNotice || def.placesGun || def.roughAround || def.proneAfter || def.endsWhenStruck || def.allConcealed || [...(def.barsAnswers ?? [])].length || def.powerSteps || def.holds || def.noEscape || def.attackProvokes || def.wardsWeapon || [...(def.locksWeapons ?? [])].length || def.turnSteps || def.suffocates || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.givesTotalConcealment || def.givesConcealment || def.noOpportunityOn || def.noAttackOn || def.endsWhenTried || [...(def.losesEverywhere ?? [])].length || def.endsAtTop || def.endsAtFullHp || def.costsSwift || def.turnTempHp || def.attackSteps || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.bladeOut || def.stopsMove || def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !def.nextDamage && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
 
 /** The numbers of the one using an effect, for formulas. */
 function sourceData(source, item) {
@@ -312,6 +312,8 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
     return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
       content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Damage.delayedEffect", { name: actor.name, what: data.name, effect: delay.name }))}</p>` });
   }
+  // (With no turns to wait for, a Force Point at a turn's end is there at once.)
+  if ( data.flags?.[ID]?.turnForce && !(game.combat?.started && game.combat.getCombatantsByActor(actor).length) ) return void await (await import("./triggers.mjs")).giveTempForce(actor, data.name);
   // (Dice in them are rolled for each creature.)
   if ( /\d+d\d+/.test(tempHp?.formula ?? "") ) { let text = tempHp.formula; for ( const dice of text.match(/\d+d\d+/g) ) text = text.replace(dice, String((await new foundry.dice.Roll(dice).evaluate()).total)); tempHp = { ...tempHp, formula: text }; }
   // Bonus hit points do not add up: the larger amount stands.
@@ -437,7 +439,7 @@ export async function endSpentEffects(actor, kind, marks = [], { keep = false, r
   // (A bonus for melee attacks alone is not used by a ranged one, nor the other way round.)
   const fits = e => { if ( ranged === null ) return true; const t = (flag(e).modifiers ?? []).map(m => m.target ?? "").filter(Boolean);
     return !t.length || !t.every(x => x === (ranged ? "attack.melee" : "attack.ranged")); };
-  const onTarget = e => ["target", "enemies"].includes(flag(e).applies);
+  const onTarget = e => ["target", "enemies"].includes(flag(e).applies) || flag(e).openToTarget;
   // One tied to a marked creature is used only by a roll against that creature.
   const counted = e => { const tied = (flag(e).modifiers ?? []).filter(m => m.marked); return !tied.length || tied.some(m => marks.includes(m.markOf ? `${m.markOf}|${m.markedBy}` : m.markedBy)); };
   const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e) && fits(e) && (!tags || bearsOn(e, tags)));
@@ -923,6 +925,13 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     const made = effectData(item, other, actor, { amount, target: aimedAt[0]?.actor.uuid ?? "" });
     if ( amount ) await replace(made);
     await applyTo(actor, made, other.steps, lingers(other), other.tempHp ? { formula: other.tempHp, data: sourceData(actor, item) } : null);
+  }
+
+  // What other items of its user's bring to whoever this one is used on.
+  if ( !free ) for ( const own of actor.items ) if ( (own !== item) && !actor.system.suspended?.has?.(own.id) ) for ( const other of own.system.effects ?? [] ) {
+    if ( !other.withItem || (other.withItem.trim().toLowerCase() !== item.name.toLowerCase()) ) continue;
+    const onto = aimedAt.filter(t => t.actor && (t.actor !== actor) && t.document);
+    if ( onto.length ) await relay("applyEffects", { keep: true, tempHp: null, targets: onto.map(t => ({ scene: t.document.parent.id, token: t.document.id, steps: 0, data: effectData(own, other, actor, { target: t.actor.uuid }) })) });
   }
 
   // What it does at once to one creature (steps, hit points given back) and what that costs its user, less what an

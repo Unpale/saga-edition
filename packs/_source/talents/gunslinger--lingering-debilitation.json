@@ -32,7 +32,9 @@
         ],
         "triggerGroup": "Pistols",
         "asks": true,
-        "makesPersistent": true
+        "makesPersistent": true,
+        "followsSteps": "Debilitating Shot",
+        "text": "Persistent: gone after 4 hours of rest or a DC 25 Treat Injury check."
       },
       {
         "label": "Its condition becomes persistent",
@@ -48,13 +50,15 @@
         ],
         "triggerGroup": "Rifles",
         "asks": true,
-        "makesPersistent": true
+        "makesPersistent": true,
+        "followsSteps": "Debilitating Shot",
+        "text": "Persistent: gone after 4 hours of rest or a DC 25 Treat Injury check."
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when Debilitating Shot moves a character -1 step on the condition track, it also gains a persistent condition removed by 4 hours of rest or a DC 25 Treat Injury check.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when Debilitating Shot moves a character -1 step on the condition track, it also gains a persistent condition removed by 4 hours of rest or a DC 25 Treat Injury check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -403,6 +403,13 @@ in actor.mjs).
 - `use.sure` (a use that cannot fail) knows whom it is made on, so `unless: ["unwilling"]` works; its card says Success.
 - `triggerNth` on an effect: only from the so-manieth melee (or ranged) attack that creature makes on its owner in the fight, counted from the attack cards; one answer an attack.
 - `oneAtATime`: a mark not placed on another while its bearer still stands; `letsGo` takes it off, with none placed while that effect lasts (Warrior's Awareness).
+- `openToTarget`: its carrier is flat-footed against the creature it was used on; with `endsOn: "attack"` that one's next attack uses it up (Trick Step, lost).
+- `withItem`: put on the same creatures whenever its owner uses the item of that name; `turnForce`: a Force Point for the encounter at the end of its carrier's turn (Master Advisor).
+- `followsSteps`: offered only when the item of that name moved the target down the track by the same blow (Lingering Debilitation).
+- `spendsEffect`: gives up another effect of the same item, by its label, for the attack's weapon (Rapid Alchemy). `makesItem`: one more of a thing out of the compendiums, worth nothing (Bomb Thrower).
+- `laysWire`, with `snare` effects of the same item as the kinds to pick from (`hideBonus`, `blastOf`): a wire strung on the map (`snares.mjs`). It is a console of kind `wire` with a `snare`, gone once sprung, cut or taken down; it spares its setter's side and is no part of a station.
+- `rollStandIn` (skilluse.mjs): an ability check a skill may stand in for asks which, where the skill is the better (Elder's Knowledge: `ability.wis`).
+- Only a plain Initiative check or Start Battle (`SAGA.initiativeUse`) sets the order of a fight; a trick made with Initiative, or the answer to one, does not.
 - `retryWait` on a skill use remembers failures; with `retryCounts` a success is remembered too ("once per encounter", "once per round"), for the use as a whole with `retryPer: "use"`.
 - A hazard's `bottomBlocks`, beside `bottomStatus`: conscious at the bottom of the track, but no actions until it moves up a step (`endsOnStepUp`).
 - A hazard's `againDamage` is the damage it deals only from its first return on (a spirit that has entered a body).

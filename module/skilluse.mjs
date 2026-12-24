@@ -462,6 +462,24 @@ function tooLateFor(actor, use, aimed) {
   return (n > most) ? U("deadTooLong", { name: them.name, n, most }) : "";
 }
 
+/**
+ * An ability check that a skill may stand in for, where that skill is the better of the two: which is asked.
+ * @returns {Promise<ChatMessage|null|undefined>} undefined: the ability itself is to be rolled; null: called off
+ */
+export async function rollStandIn(actor, key, { flavor = "", use = undefined } = {}) {
+  const s = actor.system, k = key.slice(8), own = s.halfLevel + s.abilities[k].mod + s.conditionPenalty + (s.modifiers.totals[key] ?? 0), { isSpent: spent, markUsed } = await import("./effects.mjs");
+  const way = (s.useStandIns ?? []).filter(x => (x.skill === key) && s.skills[x.from] && !spent(actor, x) && (s.skills[x.from].total > own)).sort((a, b) => s.skills[b.from].total - s.skills[a.from].total)[0];
+  if ( !way ) return undefined;
+  const signed = n => `${n < 0 ? "\u2212" : "+"}${Math.abs(n)}`, skill = game.i18n.localize(`SAGA.Skill.${way.from}`), ability = game.i18n.localize(SAGA.abilities[k]);
+  const which = await foundry.applications.api.DialogV2.wait({ window: { title: way.source }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
+    buttons: [{ action: "usual", label: `${ability} ${signed(own)}`, default: true }, { action: "rare", label: `${skill} ${signed(s.skills[way.from].total)} (${way.source})` }] });
+  if ( which !== "rare" ) return which ? undefined : null;
+  const { promptCheck } = await import("./rolls.mjs");
+  const message = await promptCheck(actor, { mod: s.skills[way.from].total, flavor: flavor || `${way.source}: ${skill} (${game.i18n.format("SAGA.Roll.AbilityCheck", { ability })})`, targets: [`skill.${way.from}`, "skill.all"], untrained: !s.skills[way.from].trained, use });
+  if ( message ) await markUsed(actor, [way]);
+  return message ?? null;
+}
+
 /** How often a use that grows harder with repetition was used since the character's last turn began. Counted in a fight only. */
 function repeats(actor, use) {
   const group = use?.repeatPenalty ? (use.repeatGroup || use.key) : "";

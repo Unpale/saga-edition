@@ -15,12 +15,13 @@
 import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
-import { K, consolesOf, consoleOf, changeConsole, dcOf, stationOf, soundAlarm, silenceAlarm, pickPoint, switchLights, besideConsole, sitter, toGM, toAll } from "./consoles.mjs";
+import { K, consolesOf, consoleOf, changeConsole, deleteConsole, dcOf, stationOf, soundAlarm, silenceAlarm, pickPoint, switchLights, besideConsole, sitter, toGM, toAll } from "./consoles.mjs";
 import { camerasOf, eyeOf, seesOf } from "./cameras.mjs";
 import { spaceOf } from "./cover.mjs";
 import { hazardAttack, hazardByName, plain, applyHazard } from "./hazards.mjs";
 import { challengeDc } from "./challenge.mjs";
 import { pathOf, hiddenCharges, explode, revealCharge } from "./explosives.mjs";
+import { nearSnare, spring, takeDown } from "./snares.mjs";
 
 const ID = "saga-edition";
 const D = (key, data) => data ? game.i18n.format(`SAGA.Danger.${key}`, data) : game.i18n.localize(`SAGA.Danger.${key}`);
@@ -106,13 +107,16 @@ async function balancePower(scene) {
 /*  Checks: asked for on a card, then judged    */
 /* -------------------------------------------- */
 
-const post = (content, { actor = null, gm = true } = {}) => Msg().create({ speaker: { alias: D("title") }, content: `<div class="saga-effect-card">${content}</div>`,
+const post = (content, { actor = null, gm = true, by = "" } = {}) => Msg().create({ speaker: { alias: by || D("title") }, content: `<div class="saga-effect-card">${content}</div>`,
   whisper: [...new Set([...(gm ? Msg().getWhisperRecipients("GM") : []), ...(actor ? game.users.filter(u => actor.testUserPermission(u, "OWNER")) : [])].map(u => u.id))] });
 const button = (attrs, icon, label) => `<button type="button" ${attrs}><i class="fa-solid ${icon}" inert></i> ${esc(label)}</button>`;
 
+/** Whoever noticed a snare may step over it. */
+export const askSnare = (scene, wire, token) => ask(token, D("snareNear", { name: token.name }), "acrobatics", `danger:${scene.id}:wire:${wire.id}:${token.id}`, D("snareTitle"));
+
 /** Ask whoever plays it for a check: its call says what for. The GM may also say that it is caught. */
-const ask = (token, text, skill, call) => post(`<p>${esc(text)}</p>${button(`data-saga-slip="${esc(call)}" data-skill="${skill}" data-actor="${token.actor.uuid}"`, "fa-dice-d20", game.i18n.localize(`SAGA.Skill.${skill}`))}
-  ${button(`data-saga-caught="${esc(call)}"`, "fa-bolt", D("noCheck"))}`, { actor: token.actor });
+const ask = (token, text, skill, call, by = "") => post(`<p>${esc(text)}</p>${button(`data-saga-slip="${esc(call)}" data-by="${esc(by)}" data-skill="${skill}" data-actor="${token.actor.uuid}"`, "fa-dice-d20", game.i18n.localize(`SAGA.Skill.${skill}`))}
+  ${button(`data-saga-caught="${esc(call)}"`, "fa-bolt", D("noCheck"))}`, { actor: token.actor, by });
 
 async function rollCheck(actor, skill, call, flavor) {
   const { promptCheck } = await import("./rolls.mjs"), s = actor.system.skills?.[skill];
@@ -132,6 +136,8 @@ async function judge(message, again = false) {
   if ( !scene ) return;
   const con = consoleOf(scene, id), dc = (kind === "camera") ? dcOf(scene, con?.pans ? "hard" : "moderate") : (kind === "wire") ? wireDc(scene, con) : (kind === "cut") ? dcOf(scene, con?.off ? "moderate" : "medium")
     : (kind === "unwire") ? dcOf(scene, "easy") : (kind === "force") ? SAGA.forceUnpowered : (kind === "zone") ? (await zoneHazards(scene, zoneOf(scene, id)))[Number(i)]?.system.skills.find(s => s.avoids)?.dc : NaN;
+  // (Gone since: sprung by another, or taken down.)
+  if ( !con && ["camera", "wire", "cut", "unwire"].includes(kind) ) return;
   if ( !Number.isFinite(dc) ) return;
   const ok = r.total >= dc;
   if ( ok ) failed.delete(message.id); else failed.set(message.id, { total: r.total, alarm: before?.alarm ?? false });
@@ -142,9 +148,9 @@ async function judge(message, again = false) {
   }
   if ( !ok && before ) return;
   if ( kind === "cut" ) return ok ? changeConsole(scene, id, c => { c.off = !c.off; }) : toAll(D("cutFailed", { name, what: con.name }));
-  if ( kind === "unwire" ) return ok ? changeConsole(scene, id, c => { c.broken = "cut"; }).then(() => toAll(D("wireCut", { name }))) : toAll(D("cutFailed", { name, what: con.name }));
+  if ( kind === "unwire" ) return ok ? (con.snare ? deleteConsole(scene, id) : changeConsole(scene, id, c => { c.broken = "cut"; })).then(() => toAll(D(con.snare ? "snareCut" : "wireCut", { name }), con.snare ? D("snareTitle") : "")) : toAll(D("cutFailed", { name, what: con.name }));
   if ( kind === "force" ) { if ( ok ) await scene.walls.get(id)?.update({ ds: CONST.WALL_DOOR_STATES.OPEN }, { sagaConsole: true }); return toAll(D(ok ? "forced" : "notForced", { name })); }
-  if ( ok ) return post(`<p>${esc(D(`slipped.${kind}`, { name }))}</p>`, { actor: token?.actor });
+  if ( ok ) return post(`<p>${esc(D((kind === "wire") && con?.snare ? "slipped.snare" : `slipped.${kind}`, { name }))}</p>`, { actor: token?.actor, by: con?.snare ? D("snareTitle") : "" });
   await caught(scene, kind, id, tokenId, i, message.id);
 }
 
@@ -152,9 +158,10 @@ async function judge(message, again = false) {
 async function caught(scene, kind, id, tokenId, i, messageId = "") {
   const token = scene.tokens.get(tokenId), name = token?.name ?? "", con = consoleOf(scene, id);
   if ( kind === "zone" ) { const z = zoneOf(scene, id), h = z ? (await zoneHazards(scene, z))[Number(i)] : null; return (h && token) ? hazardAttack(h, { tokens: [token], trap: true }) : null; }
+  if ( !con ) return;
   const had = stationOf(scene).alarm?.id;
   if ( kind === "camera" ) { sfx("spotted", { gm: true }); await toGM(D("spotted", { name, what: con?.name ?? "" })); if ( con?.spots === "alarm" ) await soundAlarm(scene, SAGA.camera.alarm); }
-  if ( kind === "wire" ) await sets(scene, con, name);
+  if ( kind === "wire" ) await (con?.snare ? spring(scene, con, token) : sets(scene, con, name));
   const now = stationOf(scene).alarm?.id;
   if ( failed.has(messageId) && now && (now !== had) && !had ) failed.get(messageId).alarm = now;
 }
@@ -172,7 +179,7 @@ function sees(scene, cam, p) {
   const eye = eyeOf(scene, cam);
   return inView(eye, cam.dir ?? 90, SAGA.camera.angle, (seesOf(cam) + 0.5) * scene.grid.size, p) && !walled(scene, eye, p) && (cam.night || lit(scene, p));
 }
-const wireDc = (scene, wire) => dcOf(scene, "easy") + SAGA.wire.each * Math.min(SAGA.wire.most, Number(wire?.beams) || 0);
+const wireDc = (scene, wire) => wire?.snare ? SAGA.wire.avoid : dcOf(scene, "easy") + SAGA.wire.each * Math.min(SAGA.wire.most, Number(wire?.beams) || 0);
 
 /** A beam is broken: what it sets off. */
 async function sets(scene, wire, name) {
@@ -200,6 +207,7 @@ async function moved(token, movement) {
     await ask(token, D("cameraNear", { name: token.name }), "acrobatics", `danger:${scene.id}:camera:${cam.id}:${token.id}`);
   }
   for ( const wire of list ) {
+    if ( wire.snare ) { if ( !wire.broken ) await nearSnare(scene, wire, token, path); continue; }
     if ( (wire.kind !== "wire") || wire.broken || !wire.to || powerless(scene, wire) || (!intruder(token) && !wire.anyone) || !path.some((p, i) => i && crosses(path[i - 1], p, wire, wire.to)) ) continue;
     const call = `danger:${scene.id}:wire:${wire.id}:${token.id}`;
     if ( !wire.found ) {
@@ -303,7 +311,7 @@ async function searched(message, r) {
   for ( const w of scene.walls.filter(w => w.door === CONST.WALL_DOOR_TYPES.SECRET) ) if ( seen(near(doorAt(w)), dcOf(scene, "hard")) ) { await w.update({ door: CONST.WALL_DOOR_TYPES.DOOR }); found.push(D("found.door")); }
   for ( const c of consolesOf(scene) ) if ( (c.kind === "wire") && !c.found && !c.broken ) {
     const t = Math.max(0, Math.min(1, ((from.x - c.x) * (c.to.x - c.x) + (from.y - c.y) * (c.to.y - c.y)) / (((c.to.x - c.x) ** 2 + (c.to.y - c.y) ** 2) || 1)));
-    if ( seen({ x: c.x + (c.to.x - c.x) * t, y: c.y + (c.to.y - c.y) * t }, dcOf(scene, "medium")) ) { await changeConsole(scene, c.id, x => { x.found = true; }); found.push(D("found.wire")); }
+    if ( seen({ x: c.x + (c.to.x - c.x) * t, y: c.y + (c.to.y - c.y) * t }, c.snare ? c.snare.dc : dcOf(scene, "medium")) ) { await changeConsole(scene, c.id, x => { x.found = true; }); found.push(D("found.wire")); }
   }
   for ( const { region, centre, hazard } of hiddenCharges(scene) ) if ( seen(centre, hazard.system.skills?.find(s => s.skill === "perception")?.dc ?? dcOf(scene, "hard")) ) { await revealCharge(region); found.push(region.name); }
   for ( const region of zonesOf(scene) ) if ( !zoneData(region).seen && (zoneData(region).does === "hazard") ) {
@@ -318,7 +326,7 @@ async function searched(message, r) {
 /* -------------------------------------------- */
 
 /** On a map with a station's things on it, doors are machines. */
-const isStation = scene => consolesOf(scene).length > 0;
+const isStation = scene => consolesOf(scene).some(c => !c.snare);
 
 /** A door shut on whoever stands in it: struck as by any hazard of the station, and held there until it opens. */
 async function shutOn(wall) {
@@ -354,8 +362,9 @@ export async function atDevice(scene, con) {
   if ( !actor ) return ui.notifications.warn(K("noToken"));
   const near = (con.kind === "wire") ? through({ x: spaceOf(token).x - scene.grid.size, y: spaceOf(token).y - scene.grid.size, w: spaceOf(token).w + 2 * scene.grid.size, h: spaceOf(token).h + 2 * scene.grid.size }, [con.x, con.y, con.to.x, con.to.y], 0) : besideConsole(scene, con, token);
   if ( !near ) return ui.notifications.warn(K("tooFar", { name: con.name }));
-  const wire = con.kind === "wire", what = wire ? "cutWire" : con.off ? "restore" : "cut";
-  const go = await foundry.applications.api.DialogV2.wait({ window: { title: con.name }, classes: ["saga", "saga-roll-window"], position: { width: 380 }, rejectClose: false, content: `<p>${esc(D(wire ? "wireIs" : con.off ? "boxOff" : "boxOn"))}</p>`,
+  if ( con.snare && fromUuidSync(con.snare.actor)?.isOwner ) return takeDown(scene, con);
+  const wire = con.kind === "wire", what = wire ? (con.snare ? "cutSnare" : "cutWire") : con.off ? "restore" : "cut";
+  const go = await foundry.applications.api.DialogV2.wait({ window: { title: con.name }, classes: ["saga", "saga-roll-window"], position: { width: 380 }, rejectClose: false, content: `<p>${esc(D(con.snare ? "snareIs" : wire ? "wireIs" : con.off ? "boxOff" : "boxOn"))}</p>`,
     buttons: [{ action: "go", label: D(what), icon: `fa-solid ${wire ? "fa-scissors" : "fa-plug-circle-bolt"}` }] });
   if ( go !== "go" ) return;
   // (The box gives to a mechanic as well, as a door panel does.)
@@ -392,7 +401,7 @@ export function registerDangers() {
     for ( const b of html.querySelectorAll("[data-saga-slip]") ) {
       const actor = fromUuidSync(b.dataset.actor);
       if ( !actor?.isOwner ) { b.remove(); continue; }
-      b.addEventListener("click", async () => { const m = await rollCheck(actor, b.dataset.skill, b.dataset.sagaSlip, D("title")); if ( m ) b.disabled = true; });
+      b.addEventListener("click", async () => { const m = await rollCheck(actor, b.dataset.skill, b.dataset.sagaSlip, b.dataset.by || D("title")); if ( m ) b.disabled = true; });
     }
     for ( const b of html.querySelectorAll("[data-saga-caught]") ) {
       if ( !game.user.isGM ) { b.remove(); continue; }

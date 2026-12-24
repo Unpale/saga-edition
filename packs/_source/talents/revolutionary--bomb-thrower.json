@@ -36,16 +36,24 @@
         "skillUse": "mechanics-handle-explosives"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Put together a grenade",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "makesItem": "Frag Grenade"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+5 on Mechanics checks to handle explosives. With suitable supplies, craft the equivalent of a frag grenade as a full-round action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+5 on Mechanics checks to handle explosives. With suitable supplies at hand (an old blaster, a tool kit, what lies about in a hangar), craft the equivalent of a frag grenade as a full-round action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "fullRound",
+    "action": "",
     "actionTimes": 1
   },
   "effects": [],

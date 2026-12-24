@@ -2873,7 +2873,17 @@
       "onlyTrained": "Only on somebody trained in this skill",
       "lendsNot": "What it may not lend, by name",
       "rerollsPower": "The power's check may be rolled again",
-      "onePoint": "One Force Point pays for every copy of its item"
+      "onePoint": "One Force Point pays for every copy of its item",
+      "openToTarget": "Flat-footed against the creature it was used on",
+      "withItem": "Goes along whenever its owner uses",
+      "turnForce": "A Force Point for the encounter at the end of its carrier's turn",
+      "followsSteps": "Only when this just moved the target down the track",
+      "spendsEffect": "Gives up this other effect of the same item (its label)",
+      "makesItem": "Makes one of",
+      "laysWire": "Strings a wire across an opening",
+      "snare": "A kind of wire to string",
+      "hideBonus": "Harder to see by",
+      "blastOf": "Sets off a blast like that of"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -6961,7 +6971,9 @@
       "powerGiven": "{from} gives {to} one use of {power}.",
       "nothingCounted": "{name} has nothing that is used once an encounter.",
       "oneMore": "{name} has one more use of {what}.",
-      "tooFar": "{name} is more than {n} squares away."
+      "tooFar": "{name} is more than {n} squares away.",
+      "makes": "{name} puts together: {what}.",
+      "noThing": "There is no {what} to be found in the compendiums."
     },
     "Riding": {
       "on": "Mounting",
@@ -8034,7 +8046,8 @@
       "slipped": {
         "camera": "{name} slips past the camera.",
         "wire": "{name} steps through the beam.",
-        "zone": "{name} is not caught."
+        "zone": "{name} is not caught.",
+        "snare": "{name} steps over the wire."
       },
       "spotted": "{what} has seen {name}.",
       "tripped": "{name} breaks a beam.",
@@ -8064,7 +8077,22 @@
         "wire": "a tripwire"
       },
       "crushed": "Caught in the door",
-      "crushedEffect": "Pinned until the door opens."
+      "crushedEffect": "Pinned until the door opens.",
+      "snareTitle": "Tripwire",
+      "snareNear": "{name} spots a wire strung across the way.",
+      "snareIs": "A thin wire is strung across the way.",
+      "cutSnare": "Cut it",
+      "snareCut": "{name} cuts the wire.",
+      "snareDown": "Take it down",
+      "snared": "{name} walks into a wire!",
+      "snareWhich": "Which kind of wire?",
+      "snareFrom": "Click where the wire starts, beside {name}",
+      "snareFromBlast": "Click where the wire starts, beside {name}. The charge goes here",
+      "snareTo": "Click where it ends, up to {n} squares away",
+      "snareFar": "A wire spans {n} squares at most.",
+      "snareBeside": "One end has to be beside {name}.",
+      "snareHide": "hiding the wire",
+      "snareSet": "{name} strings a wire across the way."
     },
     "Console": {
       "title": "Station",

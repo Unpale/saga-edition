@@ -22,23 +22,26 @@
       {
         "label": "Clear a Path",
         "applies": "target",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Must move its speed to a square not adjacent to {source} on its next turn, or try to disengage from a dogfight.",
+        "text": "On its next turn it must move its speed to a square not adjacent to {source}.",
         "modifiers": [],
         "action": "",
         "uses": "1",
         "trigger": "hit",
         "triggerWhen": [
-          "ranged"
+          "ranged",
+          "aboardStarship"
         ],
         "asks": true,
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "anchor": "recipient",
+        "usesKey": "path"
       }
     ],
     "grantedSkills": [],

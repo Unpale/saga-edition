@@ -16,10 +16,10 @@
         "label": "",
         "applies": "target",
         "duration": "round",
-        "text": "Takes half of Corruption's damage again at the start of each of its turns, for 5 rounds.",
+        "text": "Corruption's half damage comes for 5 rounds.",
         "modifiers": [],
         "cost": "destinyPoint",
-        "rounds": 5,
+        "rounds": 0,
         "anchor": "recipient"
       }
     ],

@@ -168,6 +168,9 @@ const onFirstTurn = actor => { const c = game.combat, e = c?.started ? turnOf(ac
 /** Whether something is only used up: it would answer if any of its uses were left. */
 const spentOut = (actor, item, index) => { const s = item.system, count = usesOf(actor, item, index); return ((s.limit && s.used && !countsApart(item, s.effects[index])) || (count && (count.left <= 0))) && !(s.activatable && !s.active) && !((s.effects[index].fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < s.effects[index].fromLevel)); };
 
+/** The effect of its user's that one is taken in place of: with the weapon it is for, where it is for one. */
+export const givenUp = (actor, item, def, weapon) => def.spendsEffect ? actor.effects.find(e => e.active && (e.origin === item.uuid) && e.name.startsWith(`${item.name}: ${def.spendsEffect}`) && (!e.flags?.[ID]?.onWeapon || (e.flags[ID].onWeapon === weapon))) ?? null : null;
+
 /** Everything of a creature's that an event sets off: { item, index, def }. With `spent`, what is used up too, marked `gone`. */
 function answering(actor, ev, { spent = false } = {}) {
   const out = [];
@@ -175,7 +178,7 @@ function answering(actor, ev, { spent = false } = {}) {
   // (What is offered to its owner's allies is not the owner's own to take.)
   // (What an Unleashed Ability that bears on this roll does as it comes off is heard too: it is no item of its user's.)
   for ( const item of [...(actor?.items ?? []), ...(actor?.items ? unleashedNamed(ev.tags).filter(u => !actor.items.some(i => i.name === u.name)) : [])] ) for ( const [index, def] of (item.system.effects ?? []).entries() )
-    if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
+    if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
   return out;
 }
 
@@ -262,8 +265,11 @@ async function settle(actor, other, ev, { note = "", attacker = null } = {}) {
     all = all.filter(x => !pushed.includes(x));
     await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: other }), content: `<p>${esc(T("standsFirm", { name: other.name, what: pushed.map(x => x.item.name).join(", ") }))}</p>` });
   }
-  const offers = all.filter(x => isOffer(x.def, x.item)).filter(x => firstOf(x, ev, actor));
+  let offers = all.filter(x => isOffer(x.def, x.item)).filter(x => firstOf(x, ev, actor));
+  const stood = other?.system?.condition ?? 0;
   for ( const x of all ) if ( !offers.includes(x) ) await useEffect(actor, x.item, x.index, { tokens: other ? [aimAt(other)] : [aimAt(actor)], trigger: true, note, attacker, vars: forItem(varsOf(ev), x.item) });
+  // (What follows on another item's step down the track: only if that item just moved it.)
+  offers = offers.filter(x => !x.def.followsSteps || (all.some(y => y.item.name.toLowerCase() === x.def.followsSteps.trim().toLowerCase()) && ((other?.system?.condition ?? 0) > stood)));
   if ( !offers.length ) return;
   const list = offers.map(x => ({ item: x.item.id, index: x.index, label: offerText(actor, x.item, x.def) }));
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
@@ -318,7 +324,10 @@ async function take(actor, item, index, other, weapon, { note = "", attacker = n
     other = ([...(game.user.targets ?? [])].find(t => t.actor && (t.actor !== actor)) ?? await pickTarget(actor, def.label || item.name))?.actor ?? null;
     if ( !other || (other === actor) ) return;
   }
+  const gone = givenUp(actor, item, def, weapon);
+  if ( def.spendsEffect && !gone ) return ui.notifications.warn(T("notNow", { name: item.name }));
   if ( !(await payWith(actor, def)) ) return;
+  await gone?.delete();
   vars = forItem(vars, item);
   if ( def.takesReadied && game.combat?.started ) await (await import("./waiting.mjs")).takeReadied(actor);
   if ( skill && actor.system.skills?.[skill] && !["askAid", "groupCheck"].includes(def.grants) ) {
@@ -883,6 +892,7 @@ async function runOn(actor, moment) {
     const f = e.flags?.[ID] ?? {};
     // Bonus hit points at the start of each of its turns: up to so many, never added up.
     if ( (moment === "start") && f.turnTempHp && ((actor.system.hp?.temp ?? 0) < f.turnTempHp) ) await actor.update({ "system.hp.temp": f.turnTempHp });
+    if ( (moment === "end") && f.turnForce ) { await e.delete(); await giveTempForce(actor, e.name); continue; }
     if ( ((f.turnWhen ?? "start") !== moment) || !(f.turnDamage || f.turnHeal || f.turnSteps) || !actor.effects.has(e.id) ) continue;
     if ( f.turnSteps && ("condition" in (actor.system ?? {})) ) await actor.update({ "system.condition": Math.clamp((actor.system.condition ?? 0) - f.turnSteps, 0, CONFIG.SAGA.conditionTrack.length - 1) });
     if ( !(f.turnDamage || f.turnHeal) ) continue;

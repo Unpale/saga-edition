@@ -27,6 +27,7 @@ import { squaresApart } from "./threat.mjs";
 import { placeOf } from "./near.mjs";
 import { camerasOf, eyeOf, seesOf, watchedFrom, followWatch, registerCameras } from "./cameras.mjs";
 import { powerless, zonesFor, flipZone, atDevice, registerDangers } from "./dangers.mjs";
+import { registerSnares } from "./snares.mjs";
 import { COMMANDS, FRIENDLY, HELPFUL, weigh, wayTo, accessResult, alarmLevel, alertAfter, responseOf, downloadTime } from "./slicing.mjs";
 
 const ID = "saga-edition";
@@ -211,7 +212,7 @@ function say(con, key, { attitude = 0, x = "", sound = "" } = {}) {
 }
 const note = (con, text) => { con.feed = [text, ...(con.feed ?? [])]; };
 export const toGM = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
-export const toAll = text => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: K("title") }, content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
+export const toAll = (text, by = "") => foundry.documents.ChatMessage.implementation.create({ speaker: { alias: by || K("title") }, content: `<div class="saga-effect-card"><p>${esc(text)}</p></div>` });
 
 function sitNow({ scene: sid, id, token: tid, user }) {
   const scene = game.scenes.get(sid), token = scene?.tokens.get(tid);
@@ -572,6 +573,8 @@ function cameraPicture(con, s) {
 }
 function wirePicture(con, s) {
   const g = new PIXI.Graphics();
+  // (A wire strung by hand hangs on a peg.)
+  if ( con.snare ) return g.lineStyle(0).beginFill(EDGE).drawCircle(0, 0, s * 0.12).endFill();
   g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? EDGE : ALERT, 1).beginFill(HULL, 0.95).drawRoundedRect(-s * 0.2, -s * 0.28, s * 0.4, s * 0.56, s * 0.06).endFill();
   g.lineStyle(0).beginFill(con.broken ? EDGE : ALERT).drawCircle(0, 0, s * 0.08).endFill();
   return g;
@@ -604,7 +607,8 @@ export function drawConsoles() {
     box.addChild(picture(con, s));
     if ( (con.kind === "wire") && con.to ) {
       const beam = box.addChildAt(new PIXI.Graphics(), 0), x = con.to.x - con.x, y = con.to.y - con.y;
-      if ( !con.broken && !powerless(scene, con) ) for ( let i = 0; i <= Math.min(SAGA.wire.most / SAGA.wire.each, con.beams ?? 0); i++ ) beam.lineStyle(Math.max(1.5, s * 0.05), ALERT, i ? 0.4 : 0.85).moveTo(i * s * 0.14, i * s * 0.14).lineTo(x + i * s * 0.14, y + i * s * 0.14);
+      if ( con.snare ) { if ( !con.broken ) beam.lineStyle(Math.max(1.5, s * 0.035), 0xC4CFDC, 0.8).moveTo(0, 0).lineTo(x, y); }
+      else if ( !con.broken && !powerless(scene, con) ) for ( let i = 0; i <= Math.min(SAGA.wire.most / SAGA.wire.each, con.beams ?? 0); i++ ) beam.lineStyle(Math.max(1.5, s * 0.05), ALERT, i ? 0.4 : 0.85).moveTo(i * s * 0.14, i * s * 0.14).lineTo(x + i * s * 0.14, y + i * s * 0.14);
       beam.lineStyle(0).beginFill(EDGE).drawCircle(x, y, s * 0.12).endFill();
       if ( !con.found ) box.alpha = 0.65;
     }
@@ -719,6 +723,7 @@ export const consoleThing = {
 export function registerConsoles() {
   registerCameras();
   registerDangers();
+  registerSnares();
   onRelay("consoleSit", sitNow);
   onRelay("consoleLeave", leaveNow);
   onRelay("consoleLine", lineNow);

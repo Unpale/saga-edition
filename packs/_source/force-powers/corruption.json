@@ -88,6 +88,21 @@
         "text": "Takes half of Corruption's damage again at the start of its next two turns."
       },
       {
+        "label": "Half the damage again",
+        "applies": "target",
+        "duration": "turnEnd",
+        "rounds": 5,
+        "anchor": "recipient",
+        "trigger": "powerDamage",
+        "triggerTags": [
+          "Corruption"
+        ],
+        "triggerOtherHas": "Unleashed Corruption",
+        "turnDamage": "floor(@damage / 2)",
+        "turnDamageType": "force",
+        "text": "Takes half of Corruption's damage again at the start of its next five turns."
+      },
+      {
         "applies": "self",
         "duration": "manual",
         "label": "Force Point: those beside it take half",

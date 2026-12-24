@@ -167,9 +167,13 @@ SAGA.consoles = {
 };
 /** A camera: how far it sees in squares, how wide in degrees, its hit points. */
 SAGA.camera = { sees: 6, angle: 90, hp: 3, alarm: 2 };
+/** The use of Initiative whose result is one's place in a fight. */
+SAGA.initiativeUse = "initiative-start-battle";
 /** Tripwires: what each more beam beside the first adds to slipping through, and at most. Forcing a door without power (Strength). A Search: its use, how far a quick
  *  look round reaches (squares) and what it costs. The hazard a closing door is. */
-SAGA.wire = { each: 5, most: 15 };
+SAGA.wire = { each: 5, most: 15,
+  // One strung by hand: how many squares it spans, the check to step over it once seen, what having watched it set is worth, and the attack of a charge on it.
+  spans: 3, avoid: 10, watched: 10, attack: 10 };
 SAGA.forceUnpowered = 20;
 /**
  * What can have a sound, by the groups of the Sound Effects window. gap: how long (ms) several of it are one; preset: the file it has until the GM

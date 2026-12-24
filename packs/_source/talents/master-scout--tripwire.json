@@ -36,41 +36,24 @@
         "when": [],
         "action": "standard",
         "skillUse": "mechanics-tripwire"
-      },
-      {
-        "target": "skill.deception",
-        "value": 2,
-        "condition": "setting an ankle wire",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [
       {
+        "label": "String the wire",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "mechanics-tripwire"
+        ],
+        "laysWire": true
+      },
+      {
         "label": "Clothesline",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Caught by a tripwire: its actions end for this turn.",
-        "modifiers": [],
-        "action": "free",
+        "snare": true,
         "prone": true,
         "damage": "1d6"
       },
@@ -78,15 +61,22 @@
         "label": "Ankle wire",
         "applies": "target",
         "duration": "manual",
+        "snare": true,
         "prone": true,
-        "action": "free",
-        "text": "Caught by a tripwire: its actions end for this turn."
+        "hideBonus": 2
+      },
+      {
+        "label": "Electronic tripwire",
+        "applies": "target",
+        "duration": "manual",
+        "snare": true,
+        "blastOf": "Frag Grenade"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action with the materials, set a snare up to 3 squares wide with a DC 20 Mechanics check; a Deception check sets the Perception DC to notice it (-10 if seen being set). A creature that fails can make a DC 10 Acrobatics check to avoid it. Options: clothesline (prone, 1d6), electronic (mine), or ankle wire (+2 Deception, prone).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action with the materials, set a snare up to 3 squares wide with a DC 20 Mechanics check, then string it on the map. A Deception check hides it: the next enemy through needs a Perception check that high to notice it (10 easier for one who saw you set it), and then a DC 10 Acrobatics check to avoid it.</p><ul><li>Clothesline: it falls prone, takes 1d6 damage and its actions end for the turn.</li><li>Ankle wire: +2 on the Deception check; it falls prone and its actions end for the turn.</li><li>Electronic tripwire: a blast as from a frag grenade, 2 squares around the start of the wire. It hits whoever tripped it; +10 against the Reflex Defense of the others.</li></ul>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

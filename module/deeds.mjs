@@ -22,7 +22,7 @@ const D = (key, data) => data ? game.i18n.format(`SAGA.Deed.${key}`, data) : gam
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /** The fields that are deeds. */
-export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "sharesTalent", "placesCover", "failsWeapon", "packBomb", ...SKILL_DEEDS, ...ATTACK_DEEDS];
+export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "makesItem", "laysWire", "sharesTalent", "placesCover", "failsWeapon", "packBomb", ...SKILL_DEEDS, ...ATTACK_DEEDS];
 export const isDeed = def => DEEDS.some(key => !!def?.[key]);
 
 const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? null;
@@ -65,6 +65,8 @@ export async function doDeed(actor, item, def, { other = null, weapon = "", vars
   if ( def.lowerTier ) return lowerTier(actor, item, vars);
   if ( def.leads ) return leadCheck(actor, item, def);
   if ( def.buildsWeapon ) return buildWeapon(actor, item, def);
+  if ( def.makesItem ) return makeThing(actor, item, def.makesItem);
+  if ( def.laysWire ) return (await import("./snares.mjs")).layWire(actor, item);
   if ( def.sharesTalent ) return shareTalent(actor, item, def);
   if ( def.placesCover ) return placeCover(actor, item, def);
   if ( def.failsWeapon ) return failWeapon(actor, item, vars);
@@ -74,6 +76,22 @@ export async function doDeed(actor, item, def, { other = null, weapon = "", vars
     await actor.setFlag(ID, "aimBank", { n: ((had?.on === on) ? had.n : 0) + 1, on });
     return post(actor, D("aims", { name: actor.name, at: [...game.user.targets][0]?.name ?? "?" }));
   }
+}
+
+/** A thing put together from what lies about: one more of those made before, or a new one. It is worth nothing to a buyer. */
+async function makeThing(actor, item, called) {
+  const low = called.trim().toLowerCase(), had = actor.items.find(i => (i.name.toLowerCase() === low) && (i.flags?.[ID]?.made === item.name) && i.system.stackable && (i.system.carry !== "dropped"));
+  if ( had ) await had.update({ "system.quantity": (had.system.quantity ?? 0) + 1 });
+  else {
+    const entry = ["weapons", "equipment"].map(k => [game.packs.get(`${ID}.${k}`), k]).map(([pack]) => ({ pack, e: pack?.index.find(e => e.name.toLowerCase() === low) })).find(x => x.e);
+    if ( !entry ) return ui.notifications.warn(D("noThing", { what: called }));
+    const data = (await entry.pack.getDocument(entry.e._id)).toObject();
+    delete data._id; delete data.folder;
+    data.flags = { ...(data.flags ?? {}), [ID]: { ...(data.flags?.[ID] ?? {}), made: item.name } };
+    Object.assign(data.system, { cost: 0, carry: "carried", ...(data.system.stackable ? { quantity: 1 } : {}) });
+    await actor.createEmbeddedDocuments("Item", [data]);
+  }
+  return post(actor, D("makes", { name: actor.name, what: called }));
 }
 
 /** A blast from the body: an attack roll of its own against everyone in a cone or a burst. */

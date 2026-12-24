@@ -300,7 +300,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   const those = aimed.map(t => ({ scene: t.parent.id, token: t.id, name: t.name })), hurt = (h.area && damage && !again) ? await groupDice(those, h.damage) : those;
   const twice = [];
   for ( const t of aimed ) twice.push(await rolledWorse(t.actor, h, roll));
-  const rows = aimed.map((t, i) => { const mine = twice[i]?.roll ?? roll, { entry, ...j } = judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), beside: !!at?.core && !touches(spaceOf(t), at.core) }, mine, (damage?.total ?? 0) + (hurt[i].more ?? 0));
+  const rows = aimed.map((t, i) => { const mine = twice[i]?.roll ?? roll, { entry, ...j } = judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), beside: !!at?.core && !touches(spaceOf(t), at.core) }, (at?.sure === t.id) ? null : mine, (damage?.total ?? 0) + (hurt[i].more ?? 0));
     return { ...hurt[i], ...j, total: mine?.total ?? null, ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), by: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);

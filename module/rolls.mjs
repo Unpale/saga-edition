@@ -455,7 +455,9 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   }
   // An Initiative check made during an encounter is the character's place in it.
   // (Rolled as another skill that stands in for it, it is an Initiative check all the same.)
-  const initiative = targets.includes("skill.initiative") || targets.includes("initiative");
+  // (One made to trick somebody, or in answer to somebody's trick, leaves the order as it is.)
+  const asked = choices?.call ? (String(choices.call).includes(":") || !!game.messages.get(choices.call)?.flags?.[ID]?.call?.opposes) : false;
+  const initiative = (targets.includes("skill.initiative") || targets.includes("initiative")) && !asked && (!choices?.useKey || (choices.useKey === SAGA.initiativeUse));
   if ( initiative ) await setInitiative(actor, roll.total);
   // An area attack: who is in the area, and what each of them takes.
   // (What the attack leaves out of a defense is kept with its area, for when it is judged again.)
