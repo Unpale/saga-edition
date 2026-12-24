@@ -1322,6 +1322,14 @@
       "droidSalvage": {
         "name": "Optional rule: salvaging destroyed droids",
         "hint": "A destroyed droid can be rebuilt with a tool kit, spare parts worth half of what the droid cost, and a DC 20 Mechanics check. How long it takes is the GM's call."
+      },
+      "shipUpkeep": {
+        "name": "Optional rule: ship upkeep",
+        "hint": "Ships keep count of their jumps, fuel and supplies, and the crew settles docking, fuel, supplies, maintenance and loan payments in port. It is on the Details tab of a ship's sheet."
+      },
+      "shipSystemDamage": {
+        "name": "Optional rule: system damage",
+        "hint": "When a starship is disabled, the GM is offered a roll for what broke: it may lose its sensors, weapons, hyperdrive, engines or life support until they are replaced."
       }
     },
     "Progress": {
@@ -9554,6 +9562,105 @@
         "worn": "{name} is hit and has had enough: it is disabled at the bottom of the condition track.",
         "wrecked": "The hit met {name}'s damage threshold ({threshold}): 5 steps down the condition track. It is disabled."
       }
+    },
+    "Upkeep": {
+      "title": "Running Costs",
+      "jumps": "Jumps since maintenance",
+      "fuel": "Days of fuel burned",
+      "days": "Days since restocking",
+      "settle": "Settle up in port",
+      "addLoan": "Add a loan",
+      "changeLoan": "Change the loan",
+      "used": "Used starship",
+      "usedTip": "Three steps or more down the condition track, a used ship cannot reroute power to recover until it is repaired.",
+      "loanLine": "{lender}: {monthly} credits a month, {left} payments left. Next one in {days} days.",
+      "loanDue": "{lender}: {monthly} credits a month, {left} payments left. Payments due now: {n}.",
+      "stateMaintenance": "maintenance overdue",
+      "statePayment": "loan payment due",
+      "maintenanceDue": "{name} has made {n} jumps and needs routine maintenance.",
+      "port": "{name}: In Port",
+      "byStop": "Pay for this stop",
+      "byMonth": "Pay by the month",
+      "head": {
+        "n": "How many",
+        "each": "Credits each",
+        "sum": "Credits"
+      },
+      "row": {
+        "docking": "Docking, by the day",
+        "storage": "Storage, by the month",
+        "fuel": "Fuel, by the day",
+        "supplies": "Food, water and air",
+        "maintenance": "Routine maintenance",
+        "loan": "Loan payment",
+        "loanTo": "Loan payment: {lender}",
+        "month": "A month's upkeep"
+      },
+      "note": {
+        "fuel": "A jump, a day of flight, or an hour of combat or flying in atmosphere burns one.",
+        "supplies": "One for each day for each of the {people} aboard.",
+        "maintenance": "Due every {every} jumps. It has made {n}.",
+        "loan": "{left} payments left.",
+        "month": "Docking, fuel, maintenance and this month's loan payment, if there is one."
+      },
+      "replace": "Replace: {name}",
+      "total": "Total",
+      "paidBy": "Paid By",
+      "nobody": "You have no character to pay with.",
+      "short": "Not enough credits: {names}.",
+      "eachPays": "{amount} credits each.",
+      "pay": "Pay {total} credits",
+      "payFree": "Settle without paying",
+      "why": "Upkeep of {name}",
+      "whyDown": "Down payment on {name}",
+      "receipt": "{name}: settled in port",
+      "receiptBy": "{total} credits, paid by {names}.",
+      "receiptFree": "{total} credits, on the house.",
+      "loanTitle": "{name}: Loan",
+      "lender": {
+        "bank": "Bank",
+        "shark": "Loan shark"
+      },
+      "loan": {
+        "from": "Borrowed From",
+        "lender": "Lender's name",
+        "price": "Price of the ship",
+        "down": "Down payment",
+        "monthly": "Monthly payment",
+        "left": "Payments left",
+        "days": "Days to the next one",
+        "downBy": "Down Payment By",
+        "clear": "Clear the loan",
+        "save": "Save the loan",
+        "sign": "Sign the loan",
+        "signPay": "Pay {amount} credits and sign"
+      },
+      "offer": "{name} is disabled. Something aboard may have broken for good.",
+      "offerButton": "Roll for system damage",
+      "damageTitle": "{name}: system damage",
+      "twice": "It is overdue for maintenance, so it is rolled twice.",
+      "nothing": "Nothing broke.",
+      "again": "Cannot happen to this ship: rolled twice more.",
+      "broke": {
+        "used": "It now counts as a used starship.",
+        "sensors": "Communications and sensors destroyed",
+        "weapons": "Weapons destroyed",
+        "hyperdrive": "Hyperdrive destroyed",
+        "engines": "Sublight engines destroyed",
+        "lifeSupport": "Life support destroyed"
+      },
+      "part": {
+        "sensors": "communications and sensors",
+        "engines": "sublight engines",
+        "lifeSupport": "life support"
+      },
+      "gone": {
+        "sensors": "No sensors, and no word in or out, until they are replaced.",
+        "engines": "The ship cannot move until they are replaced."
+      },
+      "airLeft": "The air lasts {hours} hours.",
+      "airOut": "{name}: the air runs out",
+      "airRoll": "Hours of air left without life support"
     }
   }
 }

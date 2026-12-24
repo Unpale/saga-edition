@@ -15,6 +15,18 @@
     {{/if}}
   </div>
   {{else}}
+  {{#if upkeep}}
+  <div class="block-head"><h3>{{localize "SAGA.Upkeep.title"}}</h3>
+    {{#if upkeep.gm}}<button type="button" class="add" data-action="openLoan"><i class="fa-solid fa-file-signature" inert></i> {{localize (ifThen upkeep.loan "SAGA.Upkeep.changeLoan" "SAGA.Upkeep.addLoan")}}</button>{{/if}}
+    {{#if upkeep.mayPay}}<button type="button" class="add" data-action="openPort"><i class="fa-solid fa-anchor" inert></i> {{localize "SAGA.Upkeep.settle"}}</button>{{/if}}
+  </div>
+  <div class="vehicle-grid">
+    <label{{#if upkeep.overdue}} class="overdue"{{/if}}>{{localize "SAGA.Upkeep.jumps"}} <input type="number" name="system.upkeep.jumps" value="{{upkeep.jumps}}" min="0"> <span class="unit">/ {{upkeep.every}}</span></label>
+    <label>{{localize "SAGA.Upkeep.fuel"}} <input type="number" name="system.upkeep.fuel" value="{{upkeep.fuel}}" min="0"></label>
+    <label>{{localize "SAGA.Upkeep.days"}} <input type="number" name="system.upkeep.days" value="{{upkeep.days}}" min="0"></label>
+  </div>
+  {{#if upkeep.loan}}<p class="hint{{#if upkeep.late}} overdue{{/if}}">{{upkeep.loan}}</p>{{/if}}
+  {{/if}}
   <div class="block-head"><h3>{{localize "SAGA.Vehicle.own"}}</h3></div>
   <div class="vehicle-grid">
     {{#each abilities}}
@@ -29,6 +41,7 @@
     {{#if isStarship}}<label>{{localize "SAGA.Vehicle.spaceStarship"}} <input type="text" name="system.space.starship" value="{{system.space.starship}}"></label>{{/if}}
     <label>{{localize "SAGA.Vehicle.cover"}} <select name="system.cover">{{selectOptions covers selected=system.cover localize=true}}</select></label>
     <label class="wide">{{localize "SAGA.Vehicle.alsoKinds"}} <multi-select name="system.kinds">{{selectOptions kindChoices selected=alsoKinds}}</multi-select></label>
+    {{#if ship}}<label data-tooltip="{{localize 'SAGA.Upkeep.usedTip'}}">{{localize "SAGA.Upkeep.used"}} <input type="checkbox" name="system.used" {{checked system.used}}></label>{{/if}}
     <label>{{localize "SAGA.Vehicle.computerFriendly"}} <input type="checkbox" name="system.computerFriendly" {{checked system.computerFriendly}}></label>
   </div>
   <div class="block-head"><h3>{{localize "SAGA.Vehicle.otherSpeeds"}}</h3><button type="button" class="icon" data-action="addSpeed" data-tooltip="{{localize 'SAGA.Vehicle.addSpeed'}}"><i class="fa-solid fa-plus" inert></i></button></div>

@@ -4,7 +4,6 @@ Things decided on but not built yet.
 
 ## Rule sets to add
 
-- **Ship upkeep.** Docking, fuel, supplies, servicing after twenty jumps, financing and loans, and what breaks when a ship is disabled.
 
 ## Helpers for the GM
 

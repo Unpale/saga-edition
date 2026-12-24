@@ -230,6 +230,15 @@ SAGA.heirlooms = {
   lightSide: { effects: ["attacked", "allyAttacked", "foeCheck"].map(symbolOf) }
 };
 /**
+ * Ship upkeep (upkeep.mjs): the kinds of craft it is kept for, jumps between maintenance, days in a month, how much dearer each size above Colossal is,
+ * what things cost in port, the usual loans (shares of the ship's price), what a d20 breaks on a disabled ship, and how long the air lasts without
+ * life support. A used ship so many steps down stays there until it is repaired.
+ */
+SAGA.upkeep = { kinds: ["starfighter", "spaceTransport", "capitalShip"], jumps: 20, month: 35, perSize: 100, usedSteps: 3, airHours: "2d12",
+  prices: { docking: 20, storage: 200, fuel: 50, supplies: 10, maintenance: 200, month: 2000, monthOwing: 5000 },
+  loans: { bank: { down: 0.2, monthly: 0.02, months: 60 }, shark: { down: 0, monthly: 0.1, months: 36 } },
+  damage: [{ upTo: 10, what: "" }, { upTo: 15, what: "used" }, { upTo: 16, what: "sensors" }, { upTo: 17, what: "weapons" }, { upTo: 18, what: "hyperdrive" }, { upTo: 19, what: "engines" }, { upTo: 20, what: "lifeSupport" }] };
+/**
  * Simple droids (protocol.mjs): what each kind of order costs whoever gives it, in swift actions, and how often in a turn (0: as often as they like);
  * how many orders a droid that simple should have; what its help is worth; and what telling it to recover takes.
  */

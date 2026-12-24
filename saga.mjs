@@ -78,6 +78,7 @@ import { registerArtillery } from "./module/artillery.mjs";
 import { registerDarkSites } from "./module/darksite.mjs";
 import { registerHeirlooms } from "./module/heirloom.mjs";
 import { registerProtocol } from "./module/protocol.mjs";
+import { registerUpkeep } from "./module/upkeep.mjs";
 import { registerMissiles } from "./module/missiles.mjs";
 import { registerCargo } from "./module/cargo.mjs";
 import { registerStation } from "./module/station.mjs";
@@ -180,6 +181,7 @@ Hooks.once("init", () => {
   registerDarkSites();
   registerHeirlooms();
   registerProtocol();
+  registerUpkeep();
   registerMissiles();
   registerStation();
   registerUnleashed();

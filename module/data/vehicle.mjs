@@ -83,6 +83,12 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       emplacement: int("SAGA.Vehicle.emplacement", 1, { min: 0 }),
       // A persistent condition: regulating power does not shift it. It lasts until the vehicle is repaired.
       conditionPersistent: new f.BooleanField({ label: "SAGA.Vehicle.persistent" }),
+      // A used ship: three steps down the condition track, it stays down until it is repaired.
+      used: new f.BooleanField({ label: "SAGA.Upkeep.used" }),
+      // What a ship has run up since it was last in port, and the loan it was bought on (upkeep.mjs). due: when the next payment falls due, in world time.
+      upkeep: new f.SchemaField({ jumps: int("SAGA.Upkeep.jumps", 0, { min: 0 }), fuel: int("SAGA.Upkeep.fuel", 0, { min: 0 }), days: int("SAGA.Upkeep.days", 0, { min: 0 }),
+        loan: new f.SchemaField({ kind: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(SAGA.upkeep.loans)] }), lender: new f.StringField({ required: true, blank: true, initial: "" }),
+          monthly: int("", 0, { min: 0 }), left: int("", 0, { min: 0 }), due: int("", 0) }) }),
       // The ship's computer is friendly to its crew: its Intelligence is an equipment bonus to their Use Computer checks.
       computerFriendly: new f.BooleanField({ initial: true, label: "SAGA.Vehicle.computerFriendly" }),
       // A fighter group: the other craft this one leads, what the group does together, and the leader of the group it is in.

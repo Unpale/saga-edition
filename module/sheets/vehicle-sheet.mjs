@@ -1,3 +1,4 @@
+import { upkeepContext, isShip } from "../upkeep.mjs";
 import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA } from "../config.mjs";
 import { browseCompendium } from "../browse.mjs";
@@ -41,7 +42,9 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       removeMember: SagaVehicleSheet.#removeMember,
       addSpeed: SagaVehicleSheet.#addSpeed,
       removeSpeed: SagaVehicleSheet.#removeSpeed,
-      releaseHold: SagaVehicleSheet.#releaseHold
+      releaseHold: SagaVehicleSheet.#releaseHold,
+      openPort: SagaVehicleSheet.#openPort,
+      openLoan: SagaVehicleSheet.#openLoan
     }
   };
 
@@ -121,6 +124,10 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       view.held && "held", system.group.leader && "inGroup", view.group.length && "leadsGroup", system.conditionPersistent && "persistent"
     ].filter(Boolean).map(key => V(`state.${key}`));
     if ( context.unit ) { const o = vehicle.flags?.["saga-edition"]?.orders ?? {}; context.states.push(...["march", "charge", "defend", "balked"].filter(k => o[k]).map(k => U(`states.${k}`)), ...(unit.disbanded ? [U("states.disbanded")] : [])); }
+    // What it has run up between ports, and the loan on it.
+    context.upkeep = upkeepContext(vehicle);
+    context.ship = isShip(vehicle);
+    context.states.push(...(context.upkeep?.states ?? []));
     context.held = view.held ? view.holder.name : "";
     // The fighter group this craft leads: only craft that can dogfight form one.
     context.group = SAGA.craftIs(this.actor, "dogfight") ? {
@@ -326,6 +333,8 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
 
   static #addSpeed() { return this.actor.update({ "system.speeds": [...(this.actor.system.toObject().speeds ?? []), { mode: "walk", squares: 0 }] }); }
   static #removeSpeed(event, target) { const list = [...(this.actor.system.toObject().speeds ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.speeds": list }); }
+  static async #openPort() { return (await import("../upkeep-window.mjs")).openPort(this.actor); }
+  static async #openLoan() { return (await import("../upkeep-window.mjs")).openLoan(this.actor); }
   static #removeMember(event, target) {
     const member = fromUuidSync(target.dataset.uuid);
     return member ? editGroup(this.actor, member, { remove: true }) : this.actor.update({ "system.group.members": this.actor.system.group.members.filter(uuid => uuid !== target.dataset.uuid) });

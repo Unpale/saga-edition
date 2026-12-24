@@ -1861,6 +1861,16 @@ The figures are `SAGA.darkSites`; words under `SAGA.DarkSite`. Test: `tools/test
 - `triggerOtherDark` on an effect: only for a creature with a Dark Side Score. `roomFor` is the one modification more, in the shape `clashes` takes.
 - **A lightsaber** that is one can be attuned to by any Force-sensitive (`inherits` in `blades.mjs`); they then count as its builder. The 24 hours are said, not counted.
 
+## Ship upkeep
+
+Two optional rules, each a world setting and off by default: `shipUpkeep` and `shipSystemDamage`. Prices, terms and the damage table are in `SAGA.upkeep`; the reckoning is in `module/upkeep.mjs` (tested by `tools/tests/upk.mjs`), the bill and the loan in `module/upkeep-window.mjs`.
+
+- **Counts.** `system.upkeep` holds jumps since maintenance, days of fuel burned, days since restocking, and the loan. A jump plotted by the crew (a chat message flagged `jumped`) adds one jump, one fuel for the jump and one for each day in hyperspace, and the days to the supplies. Hours of combat or flying in atmosphere are typed in. All of it can be edited on the Details tab.
+- **In port.** One bill, by the stop or (Colossal or smaller) by the month, split evenly between the characters picked. Players see the prices, only the GM changes them. Fuel and maintenance cost a hundred times as much for each size above Colossal.
+- **Loan.** The GM's to set. `loan.due` is world time; a month is 35 days. Payments are never taken by themselves.
+- **System damage.** A starship brought to 0 hit points and not destroyed offers the GM a roll, twice if maintenance is overdue. What is destroyed has `flags.saga-edition.out.until = "destroyed"` (a system) or an effect flagged `broken` (sensors with no system of their own, engines, life support), and is replaced from the bill. Only the hyperdrive in use is destroyed; a backup still works. Life support starts a countdown, which ends when the effect goes.
+- **Used starships.** `system.used`: three steps or more down the condition track, the condition is persistent until repaired. This works with both settings off, since it is ticked ship by ship.
+
 ## Simple droids
 
 A droid run as equipment: it keeps its sheet, has no turn, and is given orders that cost its commander swift actions. `module/protocol.mjs` does the work, `module/protocol-window.mjs` is the GM's window (kept apart so that damage.mjs, which needs `trackDamage`, loads offline), `tools/tests/prt.mjs` tests the pure parts.
