@@ -123,8 +123,8 @@ class LootWindow extends foundry.applications.api.ApplicationV2 {
       if ( ammo?.counted ) out.push([T("shots", { left: ammo.left, full: ammo.capacity }), ammo.empty]);
       if ( (s.charges > 0) && ("chargesLeft" in s) ) out.push([game.i18n.format("SAGA.Item.ChargesTag", { left: s.chargesLeft, charges: s.charges })]);
       if ( s.broken ) out.push([game.i18n.localize("SAGA.Item.Broken"), true]);
-      if ( rating ) out.push([game.i18n.localize(`SAGA.Availability.${rating}`)]);
-      if ( to && (licenceFor(item, owned) === "none") ) out.push([T("unlicensed"), true]);
+      const bare = !!to && (licenceFor(item, owned) === "none"), word = rating ? game.i18n.localize(`SAGA.Availability.${rating}`) : "";
+      if ( rating ) out.push(bare ? [(rating === "licensed") ? T("unlicensed") : T("unlicensedFor", { rating: word }), true] : [word]);
       for ( const u of body.items ) if ( (u.type === "upgrade") && (u.system.fittedTo === item.id) ) out.push([u.name]);
       return out.filter(([text]) => text).map(([text, warn]) => `<span class="tag${warn ? " warn" : ""}">${esc(text)}</span>`).join("");
     };

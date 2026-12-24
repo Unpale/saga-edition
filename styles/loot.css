@@ -21,10 +21,10 @@
 .saga-loot .thing input.wide { width: 84px; }
 .saga-loot .thing small { flex: none; min-width: 26px; font-size: 11px; color: var(--saga-dim); }
 .saga-loot .thing button { flex: none; width: auto; }
-.saga-loot .form-footer { flex: none; display: flex; margin: 0; padding: 12px 16px 14px; }
+.application.saga.saga-loot .form-footer { flex: none; display: flex; margin: 0; padding: 12px 16px 14px; }
 
 /* Bodies: in the window and on a chat card. */
-.saga-bodies { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.saga-bodies, .chat-message.saga-note-message .saga-spoils ul.saga-bodies { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .saga-loot .saga-bodies { margin-top: 10px; }
 .saga-bodies li { margin: 0; }
 .saga-bodies [data-body][data-body][data-body] { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: auto; min-height: 40px; padding: 4px 10px 4px 4px; text-align: left; line-height: 1.25; }

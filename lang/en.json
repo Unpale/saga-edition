@@ -10876,6 +10876,7 @@
       "noPurse": "Credits go to a character",
       "shots": "{left}/{full} shots",
       "unlicensed": "Unlicensed",
+      "unlicensedFor": "{rating}, unlicensed",
       "licence": "Licence",
       "licences": {
         "unknown": "Not recorded",
