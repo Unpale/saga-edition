@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Allies",
+        "label": "Lead your allies against it",
         "applies": "allies",
         "duration": "encounter",
         "steps": 0,
@@ -74,10 +74,7 @@
         "text": "Damaged by {source}.",
         "modifiers": [],
         "action": "",
-        "trigger": "damage",
-        "asks": true,
-        "uses": "1",
-        "usesPer": "encounter"
+        "alongside": true
       }
     ],
     "grantedSkills": [],

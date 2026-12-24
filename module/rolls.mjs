@@ -15,7 +15,7 @@ import { SAGA } from "./config.mjs";
 import { classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
 import { mergePaid } from "./mindfields.mjs";
-import { useEffect, tradesFor, setTrade, isSpent as optionSpent, markUsed, applyRuleEffect, flatFootedTo, endSpentEffects, applyGains } from "./effects.mjs";
+import { useEffect, tradesFor, setTrade, isSpent as optionSpent, markUsed, applyRuleEffect, flatFootedTo, endSpentEffects, bearsOn, applyGains } from "./effects.mjs";
 import { applyDamageTo } from "./damage.mjs";
 import { unawareNow } from "./combat.mjs";
 import { takeAction, turnOf } from "./turn.mjs";
@@ -503,7 +503,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
 
   // What lasts for one attack is used up by this one.
   // What lasts for a whole attack action is used up by its last attack; until then it only lends its damage.
-  const carried = attack ? [...await endSpentEffects(actor, "attack", context.marks ?? [], { ranged: attack.kind === "ranged" }),
+  const carried = attack ? [...await endSpentEffects(actor, "attack", context.marks ?? [], { ranged: attack.kind === "ranged", tags: context.tags }),
     ...await endSpentEffects(actor, "attackAction", context.marks ?? [], { keep: choices?.lastOfAction === false })] : [];
   // Something that lasts while its user goes on attacking (Combat Trance): this was an attack.
   if ( attack && actor.isOwner ) for ( const e of actor.effects.filter(x => x.flags?.[ID]?.eachRound && !x.flags[ID].struck) ) await e.setFlag(ID, "struck", true);
@@ -780,9 +780,9 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   }, 0);
   const mineOnly = e => e.active && !["target", "enemies"].includes(e.flags?.[ID]?.applies);
   /** Effects on the attacker that bear on attacks or their damage: named in the dialog so it is plain they count. */
-  const inForce = () => actor.effects.filter(e => mineOnly(e) && (e.flags?.[ID]?.modifiers ?? []).some(m => /^(attack|damage)\./.test(m.target ?? "")));
+  const inForce = () => actor.effects.filter(e => mineOnly(e) && bearsOn(e, tags) && (e.flags?.[ID]?.modifiers ?? []).some(m => /^(attack|damage)\./.test(m.target ?? "")));
   /** What the first attack uses up: the attacks after it do not have it. */
-  const oneShot = () => collectModifiers(actor.effects.filter(e => mineOnly(e) && (e.flags?.[ID]?.endsOn === "attack")).map(e => ({ name: e.name, system: { modifiers: e.flags[ID].modifiers ?? [] } })));
+  const oneShot = () => collectModifiers(actor.effects.filter(e => mineOnly(e) && bearsOn(e, tags) && (e.flags?.[ID]?.endsOn === "attack")).map(e => ({ name: e.name, system: { modifiers: e.flags[ID].modifiers ?? [] } })));
   /** What one attack of the plan comes to, and what it is made of. */
   const sumAttack = (a, p, c, i = 0) => {
     const ch = a.choices, context = contextOf(ch);

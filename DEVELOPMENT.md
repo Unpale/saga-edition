@@ -1939,3 +1939,9 @@ Each has its own file, and its data field or rule switches it on:
 A move given on somebody else's turn is kept on the mover's own combatant (`entryOf` in triggers.mjs); `turnOf` only knows whoever has the turn.
 
 Still by hand, because the rule leaves it so or gives no numbers: droids and vehicles as signature devices, the square a target of Clear a Path moves to, a Kel Dor mask's harm to others, the trait of a biotech modification (the price is taken), lent defenses against area attacks, and whether a target of Creeping Approach was unaware.
+
+- `bearsOn(effect, tags)` (effects.mjs): a bonus tied by `onlyFor` to one power's attack neither adds to nor is spent by any other attack.
+- `nextDamageOf` (on a block's or half-damage ward) is the message id of the attack it answered: `wardCounts` (damage.mjs) ignores the ward for any other attack.
+- `alongside` also works on `applies: "target"`: one press puts the item's own effect and the target's in place.
+- An asked effect with `applies: "target"` whose trigger has no other creature (`initiative`) goes on whoever is targeted, or is picked on the map (`take`, triggers.mjs).
+- Rule `clearsPath` sits beside `disablingFire` and `coveringFire`: buttons on the card of a vehicle's hit (gunnery.mjs), once an encounter each.

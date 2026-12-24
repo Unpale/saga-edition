@@ -501,7 +501,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.items = rows;
     context.talentTrees = this.#group(rows.talent, row => row.item.system.tree.trim(),
       game.i18n.localize("SAGA.Talent.noTree"));
-    context.droidSystems = (context.droid?.shell ? partCategories(partsOf(actor)) : SAGA.droidSystemCategories).map(category => ({
+    context.droidSystems = SAGA.droidSystemCategories.filter(c => !context.droid?.shell || partCategories(partsOf(actor)).includes(c) || rows.droidSystem.some(row => row.item.system.category === c)).map(category => ({
       category,
       label: `SAGA.DroidSystem.${category}`,
       rows: rows.droidSystem.filter(row => row.item.system.category === category)

@@ -417,6 +417,12 @@ export function flatFootedTo(target, attacker) {
   return !!target?.effects?.some(e => e.active && (e.flags?.[ID]?.flatFootedTo === attacker?.uuid));
 }
 
+/** Whether an effect bears on a roll with these tags: one tied to other powers or uses alone (onlyFor) does not. */
+export function bearsOn(effect, tags = []) {
+  const said = tags.map(t => String(t).trim().toLowerCase()), tied = (effect.flags?.[ID]?.modifiers ?? []).map(m => [...(m.onlyFor ?? [])].map(t => String(t).trim().toLowerCase()).filter(Boolean));
+  return !tied.length || tied.some(list => !list.length || list.some(t => said.includes(t)));
+}
+
 /**
  * End what one roll uses up: the roller's own effects that last for one attack (or one damage roll) and counted
  * against the creature aimed at, and those the roller put on that creature for one attack.
@@ -426,7 +432,7 @@ export function flatFootedTo(target, attacker) {
 /**
  * @returns {Promise<object[]>}  What the ended effects said of damage: an attack that used them up still deals it.
  */
-export async function endSpentEffects(actor, kind, marks = [], { keep = false, ranged = null } = {}) {
+export async function endSpentEffects(actor, kind, marks = [], { keep = false, ranged = null, tags = null } = {}) {
   const flag = e => e.flags?.[ID] ?? {};
   // (A bonus for melee attacks alone is not used by a ranged one, nor the other way round.)
   const fits = e => { if ( ranged === null ) return true; const t = (flag(e).modifiers ?? []).map(m => m.target ?? "").filter(Boolean);
@@ -434,7 +440,7 @@ export async function endSpentEffects(actor, kind, marks = [], { keep = false, r
   const onTarget = e => ["target", "enemies"].includes(flag(e).applies);
   // One tied to a marked creature is used only by a roll against that creature.
   const counted = e => { const tied = (flag(e).modifiers ?? []).filter(m => m.marked); return !tied.length || tied.some(m => marks.includes(m.markOf ? `${m.markOf}|${m.markedBy}` : m.markedBy)); };
-  const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e) && fits(e));
+  const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e) && fits(e) && (!tags || bearsOn(e, tags)));
   const carried = ending.map(e => ({ name: e.name, ...((flag(e).amount > 0) ? { of: flag(e).of, amount: flag(e).amount } : {}), modifiers: (flag(e).modifiers ?? []).filter(m => /^(damage|ignore)\./.test(m.target ?? "")) })).filter(c => c.modifiers.length || c.amount);
   // (Asked only what they would carry to the damage roll: they are not yet used up.)
   if ( keep ) return carried;
@@ -898,7 +904,13 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( amount && (def.applies === "self") ) await replace(data);
   // What the same item puts on its user at the same time (the price of what it gives someone else).
   for ( const [i, other] of (item.system.effects ?? []).entries() ) {
-    if ( (i === index) || !other.alongside || (other.applies !== "self") ) continue;
+    if ( (i === index) || !other.alongside || !["self", "target"].includes(other.applies) ) continue;
+    // (Or on the creature it was used against.)
+    if ( other.applies === "target" ) {
+      const onto = (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor) && t.document);
+      if ( onto.length ) await relay("applyEffects", { keep: true, tempHp: null, targets: onto.map(t => ({ scene: t.document.parent.id, token: t.document.id, steps: 0, data: effectData(item, other, actor, { amount, target: t.actor.uuid }) })) });
+      continue;
+    }
     const made = effectData(item, other, actor, { amount, target: aimedAt[0]?.actor.uuid ?? "" });
     if ( amount ) await replace(made);
     await applyTo(actor, made, other.steps, lingers(other), other.tempHp ? { formula: other.tempHp, data: sourceData(actor, item) } : null);

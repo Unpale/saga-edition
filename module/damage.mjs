@@ -117,6 +117,16 @@ export function lostTo(before, hp) {
   return ((before.condition ?? 0) >= 5) ? { lost: 0, wasted: took } : { lost: took };
 }
 
+/**
+ * Whether what halves or stops "the next damage" is for this damage: made against one attack, it is for that attack's own
+ * card, and where the damage names no attack, for damage from the one who made it.
+ */
+export function wardCounts(f, { from = "", message = "", isAttack = false } = {}) {
+  if ( !f?.nextDamage ) return false;
+  if ( f.nextDamageOf && message && (isAttack || (f.nextDamageOf === message)) ) return f.nextDamageOf === message;
+  return !f.nextDamageFrom || (f.nextDamageFrom === from);
+}
+
 /** Apply damage to an actor and say in chat what happened. */
 export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false } = {}) {
   const s = actor.system;
@@ -152,8 +162,9 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
   // The threshold the hit is measured against: what it was before the hit changed anything.
   // Something on the creature halves the next damage it takes, or brings it to nothing: used up by this damage.
-  // (One that answers a particular attacker's attack is for damage from that attacker alone.)
-  const wards = (amount > 0) ? actor.effects.filter(e => e.flags?.["saga-edition"]?.nextDamage && (!e.flags["saga-edition"].nextDamageFrom || (e.flags["saga-edition"].nextDamageFrom === from))) : [];
+  // (One that answers a particular attack is for that attack's damage alone.)
+  const attackCard = message ? game.messages.get(message)?.flags?.["saga-edition"]?.roll?.verdict?.kind : "";
+  const wards = (amount > 0) ? actor.effects.filter(e => wardCounts(e.flags?.["saga-edition"], { from, message, isAttack: attackCard === "attack" })) : [];
   // (Autofire that is turned aside still comes through: half of it on a hit, none on a miss.)
   const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") || (wards.some(e => e.flags["saga-edition"].nextDamage === "autofire") && !(when.includes("autofire") && areaHit)) ? "none" : "half";
   if ( warded ) {

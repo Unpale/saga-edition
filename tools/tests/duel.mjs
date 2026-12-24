@@ -23,6 +23,14 @@ const M = await import(pathToFileURL(path.join(sys, "module/modifiers.mjs")));
 const col = type => M.collectModifiers(["a", "b"].map(name => ({ name, system: { modifiers: [{ target: "attack.all", value: 1, type, group: "Rifles" }] } })));
 t(M.rollModifiers(col("weapon focus").reminders, ["attack.ranged"], "Rifles", {}).bonus === 1, "one type counts once");
 t(M.rollModifiers(col("").reminders, ["attack.ranged"], "Rifles", {}).bonus === 2, "no type adds up");
+// A bonus tied to one power's attack is left alone by any other attack.
+const bearsOn = new Function("ID", read("module/effects.mjs").match(/export function bearsOn[\s\S]*?\n}/)[0].replace("export ", "return "))("saga-edition");
+const tied = (...lists) => ({ flags: { "saga-edition": { modifiers: lists.map(onlyFor => ({ onlyFor })) } } });
+t(!bearsOn(tied(["Some Power"]), []) && bearsOn(tied(["Some Power"]), ["some power"]) && bearsOn(tied([]), []) && bearsOn(tied(["Some Power"], []), []) && bearsOn({ flags: {} }, []), "tied to a power");
+// What stops an attack's damage leaves the same attacker's next attack alone.
+const wards = new Function(read("module/damage.mjs").match(/export function wardCounts[\s\S]*?\n}/)[0].replace("export ", "return "))();
+const w = { nextDamage: "none", nextDamageFrom: "A", nextDamageOf: "m1" };
+t(wards(w, { from: "A", message: "m1", isAttack: true }) && !wards(w, { from: "A", message: "m2", isAttack: true }) && wards(w, { from: "A", message: "dmg" }) && !wards(w, { from: "B" }) && wards({ nextDamage: "half" }, { from: "B", message: "m2", isAttack: true }) && !wards({}, {}), "blocks its own attack only");
 // Every field has its box on the item sheet and its words, and each key is known.
 const l = JSON.parse(read("lang/en.json")).SAGA, sheet = read("module/sheets/item-sheet.mjs"), item = read("module/data/item.mjs");
 for ( const k of ["amountSteps", "parriesFreely", "takesReadied", "whileWorn", "bladeOut", "bladeOutFor", "rollsGrapple", "stopsMove", "onWay", "checkUse", "givesDice", "feintFor"] )

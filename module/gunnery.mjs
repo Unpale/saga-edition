@@ -738,6 +738,7 @@ async function onHurt(vehicle, r) {
   const once = (rule, key) => !dead && !!shot && hits(rule) && !ruleItem(gunner, rule)?.flags?.[ID]?.uses?.[key], label = (rule, key) => `${ruleItem(gunner, rule).name}: ${V(`hurt.${key}`)}`;
   if ( once("disablingFire", "disabling") ) theirs.push(["disablingFire", label("disablingFire", "disabling")]);
   if ( once("coveringFire", "covering") && (occupantOf(lookup(shot.vehicle), "pilot") === gunner) ) theirs.push(["coveringFire", label("coveringFire", "covering")]);
+  if ( once("clearsPath", "path") ) theirs.push(["clearsPath", label("clearsPath", "path")]);
   if ( hits("preservingShot") && dead ) theirs.push(["preservingShot", ruleItem(gunner, "preservingShot").name]);
   for ( const [key, label] of theirs ) button(key, label);
   if ( !buttons.length ) return;
@@ -748,7 +749,7 @@ async function onHurt(vehicle, r) {
 /** One of those buttons. */
 async function answerHurt(message, key) {
   const h = message.flags[ID].vehicleHurt, vehicle = lookup(h.vehicle), pilot = occupantOf(vehicle, "pilot"), gunner = lookup(h.gunner), surger = lookup(h.surger);
-  const holder = lookup(h.holder), who = { holdTogether: holder, shieldSurge: surger, keepItTogether: pilot, shuntDamage: pilot, cripplingHit: gunner, preservingShot: gunner, disablingFire: gunner, coveringFire: gunner }[key];
+  const holder = lookup(h.holder), who = { holdTogether: holder, shieldSurge: surger, keepItTogether: pilot, shuntDamage: pilot, cripplingHit: gunner, preservingShot: gunner, disablingFire: gunner, coveringFire: gunner, clearsPath: gunner }[key];
   if ( !who?.isOwner ) return ui.notifications.warn(V("notYours", { name: who?.name ?? vehicle.name }));
   const bottom = SAGA.conditionTrack.length - 1, note = game.messages.get(h.note), was = note?.flags?.[ID]?.undo;
   if ( (h.done ?? []).includes(key) ) return;
@@ -803,6 +804,14 @@ async function answerHurt(message, key) {
       await putOn(vehicle, await craftEffect({ name: `${ruleItem(gunner, "disablingFire").name}: ${name}`, text: V(`hurt.down.${kind}`), lasts: "turnEnd", from: lookup(h.by) ?? vehicle, more: { disables: { kind, item } } }));
       await done();
       return say(vehicle, V("hurt.disabled", { name: vehicle.name, what: name }));
+    }
+    case "clearsPath": {
+      const by = lookup(h.by), name = `${ruleItem(gunner, "clearsPath").name}: ${V("hurt.path")}`;
+      if ( !by ) return;
+      await ruleItem(gunner, "clearsPath").setFlag(ID, "uses.path", { n: 1, per: "encounter" });
+      await putOn(vehicle, await craftEffect({ name, text: V("hurt.pathText", { name: by.name }), lasts: "turnEnd", from: by }));
+      await done();
+      return say(vehicle, V("hurt.pathText", { name: by.name }));
     }
     case "coveringFire": {
       const by = lookup(h.by);

@@ -571,7 +571,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const keeps = ctx.maintainAction ?? s.maintain;
   // What halves or stops the damage of the attack it answered is marked with who made that attack.
   const markWards = async () => { if ( !ctx.incomingFrom ) return;
-    for ( const e of actor.effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.incomingFrom }); };
+    for ( const e of actor.effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.incomingFrom, [`flags.${ID}.nextDamageOf`]: ctx.shot ?? "" }); };
   // How what the power gives is changed by the way it was used.
   const bent = { endsOn: used.find(o => o.def.setEndsOn)?.def.setEndsOn ?? "", asTarget: (aimed.length > 0) && used.some(o => o.def.onTarget), alsoSelf: used.some(o => o.def.alsoSelf) };
   const dark = [...(s.descriptors ?? [])].includes("darkSide") || used.some(o => o.def.addsDescriptor === "darkSide");
@@ -638,7 +638,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   if ( incoming !== null ) lines.push(P(beaten ? "beatsAttack" : "failsAttack", { roll: incoming }));
   // Aimed at someone farther than it reaches: said, not refused.
   const reach = ctx.shape?.reach, mine = actor.getActiveTokens?.()[0] ?? null;
-  if ( fresh && reach && mine && canvas?.ready ) for ( const t of aimed.filter(x => x.document.parent === mine.document.parent) ) {
+  if ( fresh && reach && (incoming === null) && mine && canvas?.ready ) for ( const t of aimed.filter(x => x.document.parent === mine.document.parent) ) {
     const n = squaresApart(placeOf(mine.document), placeOf(t.document), mine.document.parent.grid.size);
     if ( n > reach ) once.push(P("outOfReach", { name: t.name, n, reach }));
   }

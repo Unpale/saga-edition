@@ -1659,7 +1659,8 @@
       "disablingFire": "Vehicle hits may put a system out for a turn",
       "coveringFire": "Vehicle hits spoil the target's aim at one's own craft",
       "oneMove": "One move action a turn, and no run",
-      "reductionLikeArmor": "Class damage reduction holds against lightsabers when the armor's does"
+      "reductionLikeArmor": "Class damage reduction holds against lightsabers when the armor's does",
+      "clearsPath": "Vehicle hits may drive the target away from one's own craft"
     },
     "Armor": {
       "worn": "Worn",
@@ -2367,7 +2368,7 @@
       "atResultTip": "On a Force power: the roll applies the highest one reached. 0: it has a button instead.",
       "attacks": "Extra attacks in a full attack",
       "darkSide": "Raises Dark Side Score by",
-      "alongside": "Goes on the user with the item's other effect",
+      "alongside": "Goes on with the item's other effect, no button of its own",
       "effectOn": "Offered",
       "rollTarget": "On rolls of",
       "useSkill": "Or: may use this skill's modifier in its place",
@@ -5191,7 +5192,9 @@
         },
         "disabled": "{name} has lost something until the end of the shooter's next turn: {what}.",
         "covered": "-2 on attacks against {name}.",
-        "coveredNow": "{name} takes -2 on attacks against {other} until the end of this turn."
+        "coveredNow": "{name} takes -2 on attacks against {other} until the end of this turn.",
+        "path": "clear a path",
+        "pathText": "On its next turn it must move its speed to a square not beside {name}. In a dogfight it must try to disengage instead."
       },
       "escapePods": "Escape pods",
       "kind": "Type",

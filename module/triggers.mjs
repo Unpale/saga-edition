@@ -209,6 +209,16 @@ function eventFrom(owner, other, keys, { tags = [], versus = "", when = [], tota
 /** Something happened to or by a creature, and is told to whatever of its own answers it. */
 export const tell = (owner, other, keys, about = {}) => owner?.items ? settle(owner, other, eventFrom(owner, other, keys, about), about) : null;
 
+/** One check against several is told of once for each: what it gives the allies is still offered once. */
+const givenOnce = new Set();
+function firstOf({ item, index, def }, ev, actor) {
+  if ( (def.grantTo !== "allies") || !ev.message ) return true;
+  const key = [ev.message, actor.uuid, item.id, index, [...ev.keys].join()].join("|");
+  if ( givenOnce.has(key) ) return false;
+  givenOnce.add(key);
+  return true;
+}
+
 /** What it offers, in words: the attack or the move, with its name. */
 function offerText(actor, item, def) {
   const more = def.grants === "move" ? T((squaresOf(actor, def) === 1) ? "toMoveOne" : "toMove", { n: squaresOf(actor, def) }) : def.grants ? T(`to.${def.grants}`).replace(T("noAction"), def.action ? `: ${game.i18n.localize(`SAGA.Action.${def.action}`).toLowerCase()}` : T("noAction")) : def.pushes ? T((def.pushes === 1) ? "toPushOne" : "toPush", { n: def.pushes }) : def.pushesFormula ? T("toPushSome") : def.takesFor ? T(`takes.${def.takesFor}`) : ((def.cutTimes ?? null) !== null) ? T(def.cutTimes ? "cutTimes" : "cutAll", { n: def.cutTimes }) : def.cutBy ? T("cutBy") : "";
@@ -238,7 +248,7 @@ async function settle(actor, other, ev, { note = "", attacker = null } = {}) {
   // Nobody to strike back at (a fall, a trap): no attack is offered. And nothing lifts up again what the hit brought down.
   // (What answers damage needs the note of it. One brought down can only answer that.)
   const full = def => (def.holdsUpTo > 0) && other && !roomLeft(def.holdsUpTo, other.system.size, heldUnder(actor, other, def));
-  let all = answering(actor, ev).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || (x.def.trigger === "secondWind")) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
+  let all = answering(actor, ev).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || ["secondWind", "useSuccess"].includes(x.def.trigger)) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
   // What hangs on the target's Grapple check: one is rolled for it, for all of them.
   if ( other && all.some(x => x.def.rollsGrapple) ) {
     const beat = await (await import("./duel.mjs")).beatsGrapple(other, ev.total ?? 0, all.find(x => x.def.rollsGrapple).item.name);
@@ -250,7 +260,7 @@ async function settle(actor, other, ev, { note = "", attacker = null } = {}) {
     all = all.filter(x => !pushed.includes(x));
     await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: other }), content: `<p>${esc(T("standsFirm", { name: other.name, what: pushed.map(x => x.item.name).join(", ") }))}</p>` });
   }
-  const offers = all.filter(x => isOffer(x.def, x.item));
+  const offers = all.filter(x => isOffer(x.def, x.item)).filter(x => firstOf(x, ev, actor));
   for ( const x of all ) if ( !offers.includes(x) ) await useEffect(actor, x.item, x.index, { tokens: other ? [aimAt(other)] : [aimAt(actor)], trigger: true, note, attacker, vars: forItem(varsOf(ev), x.item) });
   if ( !offers.length ) return;
   const list = offers.map(x => ({ item: x.item.id, index: x.index, label: offerText(actor, x.item, x.def) }));
@@ -300,6 +310,12 @@ async function take(actor, item, index, other, weapon, { note = "", attacker = n
   if ( !ready(actor, item, index) ) return ui.notifications.warn(T("notNow", { name: item.name }));
   // Only if a check of its user's comes off. (Failed, its use is gone all the same.)
   const def = item.system.effects[index], skill = (def.checkSkill === "@skill") ? (vars.skill || "") : def.checkSkill;
+  // For somebody else, set off by nobody in particular (a fight beginning): whoever is targeted, or picked on the map now.
+  if ( !other && (def.applies === "target") ) {
+    const { pickTarget } = await import("./effects.mjs");
+    other = ([...(game.user.targets ?? [])].find(t => t.actor && (t.actor !== actor)) ?? await pickTarget(actor, def.label || item.name))?.actor ?? null;
+    if ( !other || (other === actor) ) return;
+  }
   if ( !(await payWith(actor, def)) ) return;
   vars = forItem(vars, item);
   if ( def.takesReadied && game.combat?.started ) await (await import("./waiting.mjs")).takeReadied(actor);
@@ -346,7 +362,7 @@ export async function checkFor(actor, item, def, vars = {}, other = null) {
   const s = S[skill], dc = def.checkVersus ? (other.system.defenses?.[def.checkVersus]?.total ?? 10)
     : Math.floor(evalFormula(def.checkDc || "10", { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: [] }), ...vars }));
   const rolled = await promptCheck(actor, { mod: s.total, flavor: `${item.name}: ${words(skill)}`, targets: [`skill.${skill}`, "skill.all"], untrained: !s.trained,
-    use: { tags: [item.name, ...(as ? [as.name, as.key, ...(as.tags ?? [])] : [])], when: as ? [`use:${as.key}`] : [], kinds: as ? [...new Set([...kinds, ...(as.effectKinds ?? [])])] : kinds, resolve: () => ({ fixed: [], notes: [], dc: { value: dc, label: "" }, outcome: null, gains: null }) } });
+    use: { tags: [item.name, ...(as ? [as.name, as.key, ...(as.tags ?? [])] : [])], when: as ? [`use:${as.key}`] : [], kinds: as ? [...new Set([...kinds, ...(as.effectKinds ?? [])])] : kinds, versus: false, resolve: () => ({ fixed: [], notes: [], dc: { value: dc, label: "" }, outcome: null, gains: null }) } });
   if ( !rolled ) return null;
   const total = rolled.flags?.[ID]?.roll?.total ?? 0;
   return { ok: total >= dc, total };

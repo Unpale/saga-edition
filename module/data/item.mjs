@@ -964,7 +964,7 @@ export const automation = () => ({
     oneUse: new f.BooleanField(),
     reserveForce: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     reserveFor: new f.SetField(new f.StringField()),
-    // No button of its own: it goes on the user whenever another effect of the same item is used, with the same amount.
+    // No button of its own: it goes on the user (or on the creature aimed at) whenever another effect of the same item is used, with the same amount.
     alongside: new f.BooleanField(),
     // What its user gets, each of their followers on the scene gets too.
     followersToo: new f.BooleanField(),

@@ -54,7 +54,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter after the first round, as a full-round action, make a Knowledge (Tactics) check against the Will Defense of enemies within 12 squares in sight. Those beaten reroll Initiative next round; allies in sight may choose to.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter after the first round, as a full-round action, make a Knowledge (Tactics) check against the Will Defense of enemies within 12 squares in sight. Those beaten reroll Initiative next round; allies in sight may choose to.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

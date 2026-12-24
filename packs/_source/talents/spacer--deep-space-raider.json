@@ -45,7 +45,8 @@
     "grantsFeats": [],
     "rules": [
       "disablingFire",
-      "coveringFire"
+      "coveringFire",
+      "clearsPath"
     ],
     "description": "<p>Once per encounter each:</p><p>Clear a Path: aboard a starship, make a ranged attack as a standard action. If it hits, on its next turn the target must move its speed to a square not adjacent to you; a starfighter in a dogfight must try to disengage instead.</p><p>Covering Fire: as a full-round action while piloting, move the vehicle up to twice its speed and make one ranged attack with a pilot's weapon at any point. If it damages a vehicle, that vehicle takes -2 on attacks against yours until the end of your turn.</p><p>Disabling Fire: when your vehicle weapon hits and damages a vehicle, until the end of your next turn one of its weapons stops working, or its Shield Rating is 0, or its hyperdrive is disabled, or its speed is 2 squares (character scale).</p>",
     "maxUses": 1,

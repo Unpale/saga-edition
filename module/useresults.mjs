@@ -116,7 +116,7 @@ export async function settleUse(actor, message, total, first = true) {
         when: [...classKeys(actor), `use:${item.system.key}`], tags: toldTags(item, ctx).map(x => String(x).toLowerCase()), against: [actor.uuid] }).bonus, ok = total >= d;
       const got = await applyByResult(actor, item, { total, success: ok, by: Math.abs(total - d), tokens: [t], given: ctx.given, vars: { ...once, total, margin: total - d, dc: d, skill: ctx.skill || "all" } });
       if ( first && item.system.retryWait ) await rememberTry(actor, item.system, [t], ok);
-      if ( first ) await tell(actor, t.actor, [ok ? "useSuccess" : "useFailure"], { tags: toldTags(item, ctx), total });
+      if ( first ) await tell(actor, t.actor, [ok ? "useSuccess" : "useFailure"], { tags: toldTags(item, ctx), total, message: message.id });
       if ( first ) await relay("tellCheck", { actor: t.actor.uuid, others: [actor.uuid], keys: [ok ? "beaten" : "resisted"], about: { tags: toldTags(item, ctx), versus: item.system.defense, total } });
       lines.push(`${t.name}: ${game.i18n.localize(ok ? "SAGA.Card.beats" : "SAGA.Card.fails")}${got.length ? ` (${got.join(", ")})` : ""}`);
     }
@@ -128,7 +128,7 @@ export async function settleUse(actor, message, total, first = true) {
   const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
     vars: { ...once, total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
   await drain();
-  if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker });
+  if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker, [`flags.${ID}.nextDamageOf`]: message.sagaAnswers || message.flags?.[ID]?.answers || "" });
   // Made once a turn: this turn is remembered. A check its creature makes: asked for now.
   if ( first && item.system.oncePerTurn ) { const { turnNow } = await import("./skilluse.mjs"); if ( turnNow() ) await actor.setFlag(ID, `turnUse.${item.system.key}`, turnNow()); }
   if ( first && item.system.asksTarget && tokens.length && (success !== false) ) { const { postCall } = await import("./skilluse.mjs"); await postCall({ skill: item.system.asksTarget, dc: null, hidden: false, actors: tokens.map(t => t.actor) }); }
@@ -144,6 +144,8 @@ export async function settleUse(actor, message, total, first = true) {
   if ( item.system.scan && (success === true) ) { const S = await import("./skilldeeds.mjs"); said.push(...S.scanLines(actor, item.system), ...(ctx.craftSeen ??= await S.scanVehicles(actor, item))); }
   const told = { tokens, tags: toldTags(item, ctx), versus: (item.system.against === "defense") ? item.system.defense : "", total };
   if ( success !== null ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success, ...told })), 300);
+  // (One that only measures how far or how much cannot fail: made, it is done.)
+  else if ( first && (item.system.against === "result") ) setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, tokens[0]?.actor ?? null, ["useSuccess"], { tags: told.tags, total, message: message.id })), 300);
   // An attack turned aside: whoever made it is told of to what answers that. (How it was made goes with it.)
   if ( first && success && ctx.attacker && (item.system.dcFrom === "attack") ) {
     const by = fromUuidSync(ctx.attacker), r = game.messages.contents.slice(-25).toReversed().find(m => (m.flags?.[ID]?.roll?.actor === ctx.attacker) && (m.flags[ID].roll.verdict?.kind === "attack"))?.flags[ID].roll ?? {};
