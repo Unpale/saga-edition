@@ -78,6 +78,7 @@ import { registerDice } from "./module/dice.mjs";
 import { registerGamble } from "./module/gambling-window.mjs";
 import { registerSounds } from "./module/sounds.mjs";
 import { registerSoundMenu } from "./module/sound-window.mjs";
+import { registerBackdrops } from "./module/backdrop.mjs";
 import { registerToolbar } from "./module/toolbar.mjs";
 import { registerSenses } from "./module/senses.mjs";
 import { registerProjects } from "./module/projects.mjs";
@@ -235,6 +236,7 @@ Hooks.once("init", () => {
   registerGamble();
   registerSounds();
   registerSoundMenu();
+  registerBackdrops();
   registerToolbar();
   registerSenses();
   registerFireModes();

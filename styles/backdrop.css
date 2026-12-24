@@ -1,0 +1,12 @@
+/* Space backdrops: the tab added to a scene's configuration. The window is Foundry's own, so its own look is kept. */
+.scene-config section.saga-backdrop canvas.saga-backdrop-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+  background: #000;
+  border: 1px solid var(--color-border, #36435a);
+  border-radius: 3px;
+}
+.scene-config section.saga-backdrop [data-backdrop-reseed] { flex: 0 0 auto; width: auto; padding: 0 0.75rem; }
+.scene-config section.saga-backdrop [hidden] { display: none; }
