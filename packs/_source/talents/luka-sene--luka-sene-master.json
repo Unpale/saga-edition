@@ -19,11 +19,22 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "for Farseeing, Search Your Feelings, Sense Force, or a Sense or Luka Sene talent",
+        "label": "A Force Point for your sensing arts",
         "applies": "self",
-        "duration": "manual",
+        "duration": "encounter",
         "action": "free",
-        "regains": "forcePoint"
+        "regains": "",
+        "text": "A temporary Force Point for Farseeing, Search Your Feelings, Sense Force, or a Sense or Luka Sene talent.",
+        "reserveForce": 1,
+        "reserveFor": [
+          "farseeing",
+          "search your feelings",
+          "sense force",
+          "use-the-force-search-your-feelings",
+          "use-the-force-sense-force",
+          "quickseeing",
+          "field detection"
+        ]
       }
     ],
     "grantedSkills": [],

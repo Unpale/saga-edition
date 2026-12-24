@@ -21,7 +21,7 @@
     "dcs": [],
     "adjust": [],
     "take10": true,
-    "take20": true,
+    "take20": false,
     "retry": "",
     "success": "Each target beaten threatens no squares until the end of your next turn (mind-affecting).",
     "failure": "",
@@ -63,8 +63,23 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "rules": [
+          "threatensNothing"
+        ]
+      },
+      {
+        "label": "Already confused this encounter",
+        "applies": "target",
+        "duration": "encounter",
+        "atMargin": 0,
+        "blocksUse": true
       }
+    ],
+    "reach": 6,
+    "effectKinds": [
+      "deception",
+      "mindAffecting"
     ]
   }
 }

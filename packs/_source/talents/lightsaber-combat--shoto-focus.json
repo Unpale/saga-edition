@@ -28,7 +28,7 @@
         "used": 0,
         "target": "attack.melee",
         "value": 2,
-        "condition": "also wielding a one-handed lightsaber",
+        "condition": "",
         "group": "Lightsabers",
         "useSkill": "",
         "type": "competence",
@@ -37,9 +37,9 @@
         ],
         "action": "",
         "state": [
-          "holdingTwoWeapons"
+          "holdingLongAndShort"
         ],
-        "confirm": true,
+        "confirm": false,
         "dice": 0
       }
     ],

@@ -699,7 +699,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -730,46 +730,39 @@
         "repeatable": true,
         "limit": "",
         "used": false,
-        "activatable": true,
+        "activatable": false,
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "defense.reflex",
-            "value": 1,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": "deflection",
-            "when": [],
-            "action": "",
-            "state": [
-              "holdingLightsaber"
-            ],
-            "confirm": false,
-            "dice": 0
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action with an ignited lightsaber, gain +1 Reflex Defense until your next turn. Not while flat-footed. Can be taken up to three times. Switch this on when you use it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>As a swift action with an ignited lightsaber, gain +1 deflection bonus to Reflex Defense until your next turn. Not while flat-footed or unaware of the attack. Can be taken up to three times, for +1 more each time.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
         "action": "swift",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "shortcut": "combat",
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "round",
+            "action": "swift",
+            "modifiers": [
+              {
+                "target": "defense.reflex",
+                "formula": "min(3, @owned.lightsaberDefense)",
+                "type": "deflection",
+                "state": [
+                  "holdingLightsaber",
+                  "notFlatFooted"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1126,7 +1119,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1157,7 +1150,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1188,7 +1181,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1215,6 +1208,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",

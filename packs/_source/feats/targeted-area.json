@@ -17,28 +17,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "damage.all",
+        "target": "area.one",
         "value": 5,
-        "condition": "one target hit by the area attack, before Evasion",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "area"
-        ],
-        "action": "",
-        "confirm": true,
-        "state": [],
-        "dice": 0
+        "unless": [
+          "notProficient"
+        ]
       }
     ],
     "effects": [],

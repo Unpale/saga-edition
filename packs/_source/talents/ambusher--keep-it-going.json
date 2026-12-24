@@ -31,7 +31,10 @@
         "text": "Prime Target of {source}.",
         "modifiers": [],
         "marksAs": "Ambush Specialist",
-        "action": ""
+        "action": "free",
+        "trigger": "drop",
+        "triggerOtherHas": "Ambush Specialist",
+        "landsOn": "enemy"
       }
     ],
     "grantedSkills": [],

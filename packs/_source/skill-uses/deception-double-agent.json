@@ -63,8 +63,14 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "noAttackOn": "source",
+        "endsWhenTried": "mineAll"
       }
-    ]
+    ],
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "inSight": true
   }
 }

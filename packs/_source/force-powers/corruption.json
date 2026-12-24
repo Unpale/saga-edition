@@ -51,9 +51,61 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Beaten by 5 or more",
+        "applies": "target",
+        "duration": "round",
+        "atMargin": 5,
+        "text": "Corruption's half damage comes for two rounds."
+      },
+      {
+        "label": "Half the damage again",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "trigger": "powerDamage",
+        "triggerTags": [
+          "Corruption"
+        ],
+        "turnDamage": "floor(@damage / 2)",
+        "turnDamageType": "force",
+        "text": "Takes half of Corruption's damage again at the start of its turn."
+      },
+      {
+        "label": "Half the damage again",
+        "applies": "target",
+        "duration": "turnEnd",
+        "rounds": 2,
+        "anchor": "recipient",
+        "trigger": "powerDamage",
+        "triggerTags": [
+          "Corruption"
+        ],
+        "triggerOtherHas": "Beaten by 5",
+        "turnDamage": "floor(@damage / 2)",
+        "turnDamageType": "force",
+        "text": "Takes half of Corruption's damage again at the start of its next two turns."
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Force Point: those beside it take half",
+        "cost": "forcePoint",
+        "trigger": "powerDamage",
+        "triggerTags": [
+          "Corruption"
+        ],
+        "hurtsNear": "floor(@damage / 2)",
+        "hurtsWithin": 1,
+        "hurtsCheck": true,
+        "hurtsVersus": "fortitude",
+        "hurtsType": "force"
+      }
+    ],
     "description": "<p>A bolt of dark side energy that deals Force damage now and half as much again at the start of the target's turn, if the check equals or beats its Fortitude Defense.</p>",
-    "range": 12
+    "range": 12,
+    "sizeBonus": true
   },
   "effects": [],
   "folder": null,

@@ -208,6 +208,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -636,7 +646,23 @@
             "addsDamage": "1d@die",
             "addsDescriptor": "darkSide",
             "uses": "1",
-            "usesPer": "encounter"
+            "usesPer": "encounter",
+            "usesKey": "surge"
+          },
+          {
+            "label": "6 squares further; a dark side power",
+            "applies": "self",
+            "duration": "manual",
+            "powerFor": [
+              "*"
+            ],
+            "optional": true,
+            "action": "swift",
+            "rangeMore": 6,
+            "addsDescriptor": "darkSide",
+            "uses": "1",
+            "usesPer": "encounter",
+            "usesKey": "surge"
           }
         ],
         "grantedSkills": [],
@@ -690,9 +716,21 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: −5 to resist, +2d6 on impact",
+            "applies": "self",
+            "duration": "manual",
+            "modifiers": [],
+            "cost": "forcePoint",
+            "defensePenalty": 5,
+            "addsDamage": "2d6"
+          }
+        ],
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
-        "sizeBonus": true
+        "sizeBonus": false,
+        "pushEvery": 5,
+        "pushDamage": "1d6"
       },
       "effects": [],
       "folder": null,
@@ -762,7 +800,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -776,12 +814,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,

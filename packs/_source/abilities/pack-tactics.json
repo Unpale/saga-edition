@@ -5,24 +5,14 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "description": "<p>Its allies have a +2 circumstance bonus on melee attack rolls against any opponent it is adjacent to.</p>",
-    "shortcut": "combat",
-    "effects": [
+    "shortcut": "",
+    "effects": [],
+    "modifiers": [
       {
-        "label": "Pack Tactics",
-        "applies": "allies",
-        "duration": "encounter",
-        "text": "+2 on melee attacks against an opponent next to {source}.",
-        "modifiers": [
-          {
-            "target": "attack.melee",
-            "value": 2,
-            "formula": "",
-            "condition": "Pack Tactics: the target is next to the Tuk'ata",
-            "group": "",
-            "useSkill": "",
-            "type": "circumstance"
-          }
-        ]
+        "target": "attack.melee",
+        "value": 2,
+        "type": "circumstance",
+        "lentBeside": true
       }
     ]
   },

@@ -17,18 +17,23 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
+        "label": "An ally moves",
+        "applies": "self",
+        "duration": "manual",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "May move up to your speed at once without provoking, ending adjacent to {source}.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "grantTo": "ally",
+        "within": 6,
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
       }
     ],
     "grantedSkills": [],

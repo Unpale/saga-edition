@@ -476,7 +476,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "moved by Bantha Rush",
+            "label": "",
             "applies": "target",
             "duration": "manual",
             "steps": 0,
@@ -489,15 +489,14 @@
             "modifiers": [],
             "action": "",
             "prone": true,
-            "trigger": "hit",
-            "triggerWhen": [
-              "melee"
-            ],
-            "triggerUnless": [
-              "targetGrappled"
-            ],
-            "triggerSize": 1,
-            "asks": true
+            "trigger": "pushes",
+            "triggerWhen": [],
+            "triggerUnless": [],
+            "triggerSize": null,
+            "asks": false,
+            "triggerTags": [
+              "Bantha Rush"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,
@@ -559,12 +558,15 @@
         ],
         "effects": [
           {
-            "label": "if you gave up a die",
+            "label": "",
             "applies": "target",
             "duration": "manual",
             "trigger": "hit",
-            "asks": true,
-            "pushes": 2
+            "asks": false,
+            "pushes": 2,
+            "triggerTags": [
+              "Staggering Attack"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,

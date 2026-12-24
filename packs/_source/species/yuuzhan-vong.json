@@ -91,7 +91,8 @@
     "withholdsFeats": [
       "Weapon Proficiency (Pistols)",
       "Weapon Proficiency (Rifles)",
-      "Weapon Proficiency (Heavy Weapons)"
+      "Weapon Proficiency (Heavy Weapons)",
+      "Force Sensitivity"
     ],
     "familiarWeapons": [
       "amphistaff|simple weapons"

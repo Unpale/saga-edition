@@ -74,52 +74,20 @@
         "when": [],
         "action": "fullRound",
         "skillUse": "deception-deceive-deceptive-appearance"
-      },
-      {
-        "target": "skill.deception",
-        "value": 0,
-        "condition": "",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "encounter",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "reaction",
-        "skillUse": "deception-clawdite"
       }
     ],
     "effects": [
       {
         "label": "Startle",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Startled by {source}: -5 on the attack roll you are making against it.",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -5,
-            "condition": "on the startled attack against {source}",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
-          }
-        ],
-        "action": ""
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "attacked",
+        "checkSkill": "deception",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5",
+        "text": "",
+        "modifiers": []
       }
     ],
     "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Clawdite.</p><p>Shapeshift: can change its appearance at will; while shapeshifted gains a +10 species bonus on Deception checks to disguise its appearance, and can disguise itself as a Full-Round Action with no penalty. Cannot change size without the Metamorph feat. Startle: once per encounter, as a Reaction to being attacked, makes a Deception check against the attacker's Will Defense; on success the attacker takes -5 on that attack roll.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
@@ -127,9 +95,7 @@
     "usedCount": 0,
     "action": "",
     "actionTimes": 1,
-    "grantsUses": [
-      "deception-clawdite"
-    ],
+    "grantsUses": [],
     "knows": [
       "Basic",
       "Clawdite"

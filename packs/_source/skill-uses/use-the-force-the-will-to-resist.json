@@ -67,7 +67,7 @@
             "skillUse": ""
           }
         ],
-        "atResult": 0,
+        "atResult": 1,
         "endsOn": "",
         "atMargin": null,
         "atFailBy": null,
@@ -80,10 +80,20 @@
         "attitude": 0,
         "flatFooted": false,
         "blocksUse": false
+      },
+      {
+        "label": "In place of Will Defense",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atResult": 1,
+        "lendsResult": true,
+        "text": "This result stands for your Will Defense against the one attack or check that brought it on.",
+        "lendsDefense": "will"
       }
     ],
     "answers": [
       "power"
-    ]
+    ],
+    "oncePerTurn": true
   }
 }

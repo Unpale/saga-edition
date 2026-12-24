@@ -21,7 +21,7 @@
     "dcs": [],
     "adjust": [],
     "take10": true,
-    "take20": true,
+    "take20": false,
     "retry": "",
     "success": "Hoist or toss an adjacent ally of your size or smaller who acts on your Initiative count up to 2 squares; this is a free action for the ally and ends your turn.",
     "failure": "Both of you fall prone.",
@@ -39,32 +39,6 @@
     "retryPer": "target",
     "consumes": [],
     "effects": [
-      {
-        "label": "Tossed",
-        "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Moved up to 2 squares as a free action.",
-        "modifiers": [],
-        "atResult": 0,
-        "endsOn": "",
-        "atMargin": 0,
-        "atFailBy": null,
-        "cost": "",
-        "heal": "",
-        "damage": "",
-        "persistent": false,
-        "statuses": [],
-        "prone": false,
-        "attitude": 0,
-        "flatFooted": false,
-        "blocksUse": false
-      },
       {
         "label": "Fall prone",
         "applies": "self",
@@ -117,6 +91,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "reach": 1
   }
 }

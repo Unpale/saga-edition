@@ -94,7 +94,8 @@
             ]
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 6
       },
       {
         "label": "Negate the push",

@@ -26,7 +26,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Damage reduction 10.",
+        "text": "",
         "modifiers": [
           {
             "target": "dr",
@@ -36,8 +36,10 @@
             "useSkill": ""
           }
         ],
-        "action": "",
-        "cost": "forcePoint"
+        "action": "reaction",
+        "cost": "forcePoint",
+        "trigger": "hurt",
+        "raiseThreshold": "0"
       }
     ],
     "grantedSkills": [],
@@ -48,12 +50,10 @@
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat",
-    "answers": [
-      "hurt"
-    ]
+    "answers": []
   },
   "effects": [],
   "folder": null,

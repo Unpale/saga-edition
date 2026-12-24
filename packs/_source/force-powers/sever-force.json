@@ -59,7 +59,11 @@
         "addTo": "",
         "text": "Severed by {source}: cannot spend Force Points for hours equal to own Dark Side Score.",
         "modifiers": [],
-        "atResult": 25
+        "atResult": 25,
+        "rules": [
+          "noForcePoints"
+        ],
+        "hoursFormula": "@target.darkSide"
       },
       {
         "label": "DC 30: no Force Points, -1 step per power",
@@ -73,7 +77,12 @@
         "addTo": "",
         "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -1 step each time it uses a Force power.",
         "modifiers": [],
-        "atResult": 30
+        "atResult": 30,
+        "rules": [
+          "noForcePoints"
+        ],
+        "hoursFormula": "@target.darkSide",
+        "powerSteps": -1
       },
       {
         "label": "DC 35: no Force Points, -2 steps per power",
@@ -87,7 +96,26 @@
         "addTo": "",
         "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -2 steps each time it uses a Force power.",
         "modifiers": [],
-        "atResult": 35
+        "atResult": 35,
+        "rules": [
+          "noForcePoints"
+        ],
+        "hoursFormula": "@target.darkSide",
+        "powerSteps": -2
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Force Point: twice as long",
+        "cost": "forcePoint",
+        "lastsTimes": 2
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Destiny Point: days, not hours",
+        "cost": "destinyPoint",
+        "lastsTimes": 24
       }
     ],
     "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>",

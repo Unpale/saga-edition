@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -31,7 +31,7 @@
         "used": 0,
         "target": "attack.all",
         "value": 2,
-        "condition": "Unexpected Attack (+5 instead with total concealment)",
+        "condition": "Unexpected Attack: you have concealment",
         "group": "",
         "useSkill": "",
         "when": [
@@ -56,40 +56,54 @@
         "abilityAtLeast": 0,
         "forItem": "",
         "marked": false
+      },
+      {
+        "target": "attack.all",
+        "value": 5,
+        "per": "encounter",
+        "condition": "Unexpected Attack: you have total concealment (instead of +2)",
+        "when": [
+          "concealedFromTarget"
+        ],
+        "confirm": true
       }
     ],
     "effects": [
       {
         "label": "Blinding Strike",
-        "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Total concealment against the target you damaged.",
-        "modifiers": [],
-        "action": ""
-      },
-      {
-        "label": "Confusing Strike",
         "applies": "target",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Can take only a swift action on your next turn.",
-        "modifiers": [],
-        "action": "swift",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "givesConcealment": false,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "blinding",
+        "text": "{source} has total concealment from you.",
+        "givesTotalConcealment": true
+      },
+      {
+        "label": "Confusing Strike (it is denied Dexterity, or you are concealed from it)",
+        "applies": "target",
+        "duration": "round",
+        "trigger": "hit",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
         "blocksActions": [
           "standard",
           "move"
-        ]
+        ],
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "confusing",
+        "text": "Can take only a swift action on your next turn."
       }
     ],
     "grantedSkills": [],

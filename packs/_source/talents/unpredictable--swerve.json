@@ -10,7 +10,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -21,7 +21,7 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "Negate this attack",
+        "label": "Negate this attack and move",
         "trigger": "attacked",
         "triggerWhen": [
           "opportunity"
@@ -29,7 +29,10 @@
         "grants": "move",
         "grantSquares": "floor(@speed / 2)",
         "grantSafe": true,
-        "action": "reaction"
+        "action": "reaction",
+        "negates": true,
+        "uses": "max(1, min(1, @owned.combatReflexes) * @abilities.dex.mod)",
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],

@@ -18,7 +18,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
@@ -26,10 +26,26 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Damage taken is split in half with {source}, before damage thresholds.",
+        "text": "Linked with {source}.",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "onlyKind": "living"
+      },
+      {
+        "label": "Take half of it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "allyHurt",
+        "triggerAboutHas": "Tyia Adept",
+        "takesFor": "half"
+      },
+      {
+        "label": "The linked ally takes half",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hurt",
+        "takesFor": "linked"
       }
     ],
     "grantedSkills": [],

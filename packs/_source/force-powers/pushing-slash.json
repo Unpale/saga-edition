@@ -53,18 +53,108 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Force Point: knocked prone",
+        "label": "Force Point: prone after the push",
+        "applies": "self",
+        "duration": "round",
+        "text": "The target of the slash is knocked prone at the end of the push.",
+        "cost": "forcePoint"
+      },
+      {
+        "label": "DC 15: push 2 squares",
+        "applies": "self",
+        "duration": "round",
+        "text": "On a hit the target is pushed 2 squares.",
+        "atResult": 15
+      },
+      {
+        "label": "DC 20: push 3 squares",
+        "applies": "self",
+        "duration": "round",
+        "text": "On a hit the target is pushed 3 squares.",
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: push 4 squares",
+        "applies": "self",
+        "duration": "round",
+        "text": "On a hit the target is pushed 4 squares.",
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: push 5 squares",
+        "applies": "self",
+        "duration": "round",
+        "text": "On a hit the target is pushed 5 squares.",
+        "atResult": 30
+      },
+      {
+        "label": "Push",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "cost": "forcePoint",
+        "trigger": "hit",
+        "triggerTags": [
+          "Pushing Slash"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "needsEffect": "Pushing Slash: DC 15",
+        "pushes": 2
+      },
+      {
+        "label": "Push",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Pushing Slash"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "needsEffect": "Pushing Slash: DC 20",
+        "pushes": 3
+      },
+      {
+        "label": "Push",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Pushing Slash"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "needsEffect": "Pushing Slash: DC 25",
+        "pushes": 4
+      },
+      {
+        "label": "Push",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Pushing Slash"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "needsEffect": "Pushing Slash: DC 30",
+        "pushes": 5
+      },
+      {
+        "label": "Knocked prone",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Pushing Slash"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "needsEffect": "Pushing Slash: Force Point",
         "prone": true
       }
     ],

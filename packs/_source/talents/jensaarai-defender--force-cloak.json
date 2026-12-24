@@ -31,7 +31,7 @@
         "addTo": "",
         "text": "Shielded from electronic surveillance, sensors and communications.",
         "modifiers": [],
-        "action": ""
+        "action": "swift"
       }
     ],
     "maxUses": 1,

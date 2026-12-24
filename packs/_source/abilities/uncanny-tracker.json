@@ -9,7 +9,8 @@
       {
         "target": "skill.survival",
         "value": 5,
-        "condition": "Track while moving at full speed (cancels the -5 penalty)"
+        "condition": "Track while moving at full speed (cancels the -5 penalty)",
+        "skillUse": "survival-track"
       }
     ]
   },

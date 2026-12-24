@@ -24,13 +24,21 @@
         "label": "Ignore the condition track on this attack",
         "applies": "self",
         "duration": "manual",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 0,
+            "formula": "0 - @conditionPenalty"
+          }
+        ],
         "text": "Its next attack takes no condition track penalty.",
         "endsOn": "attack",
         "max": 1,
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "uses": "1"
       }
-    ]
+    ],
+    "offerOnAttack": true
   },
   "effects": [],
   "flags": {}

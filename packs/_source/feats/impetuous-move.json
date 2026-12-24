@@ -15,36 +15,17 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "secondWind",
-        "value": 0,
-        "condition": "if you take the movement, regain only half the hit points",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
         "duration": "manual",
-        "label": "regain only half the hit points",
-        "trigger": "secondWind",
+        "label": "Half the hit points, and move",
+        "trigger": "",
         "grants": "move",
         "grantSquares": "floor(@speed / 2)",
-        "grantSafe": true
+        "grantSafe": true,
+        "windShare": "half"
       }
     ],
     "bonusTrainedSkills": 0,

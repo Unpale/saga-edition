@@ -16,7 +16,28 @@
       "kind": "vehicle",
       "summary": "Harder to repair, weekly maintenance"
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "checked",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-repair"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "mechanics-repair"
+      }
+    ],
     "rules": [],
     "immune": [],
     "effects": []

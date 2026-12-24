@@ -79,24 +79,8 @@
         "skillUse": "stealth-sneak"
       },
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Spatial Awareness: ignores all cover and concealment to Notice Targets within 10 squares",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "perception-notice-targets"
+        "target": "notice.within",
+        "value": 10
       }
     ],
     "effects": [],

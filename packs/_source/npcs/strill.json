@@ -233,7 +233,13 @@
       "type": "trait",
       "img": "icons/svg/pawprint.svg",
       "system": {
-        "description": "<p>Counts as Medium when working out how much it can carry.</p>"
+        "description": "<p>Counts as Medium when working out how much it can carry.</p>",
+        "modifiers": [
+          {
+            "target": "carry.size",
+            "value": 1
+          }
+        ]
       },
       "folder": null,
       "sort": 5000

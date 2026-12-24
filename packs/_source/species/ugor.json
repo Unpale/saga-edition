@@ -42,7 +42,7 @@
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
-        "amountMax": "5",
+        "amountMax": "max(0, min(5 - @shifted.dex, 5 + @shifted.str))",
         "text": "Amorphous Nature: DEX raised and STR lowered by the same amount, no more than 5 from where they began.",
         "modifiers": [
           {
@@ -92,7 +92,7 @@
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
-        "amountMax": "5",
+        "amountMax": "max(0, min(5 - @shifted.con, 5 + @shifted.str))",
         "text": "Amorphous Nature: CON raised and STR lowered by the same amount, no more than 5 from where they began.",
         "modifiers": [
           {
@@ -142,7 +142,7 @@
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
-        "amountMax": "5",
+        "amountMax": "max(0, min(5 - @shifted.str, 5 + @shifted.dex))",
         "text": "Amorphous Nature: STR raised and DEX lowered by the same amount, no more than 5 from where they began.",
         "modifiers": [
           {
@@ -192,7 +192,7 @@
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
-        "amountMax": "5",
+        "amountMax": "max(0, min(5 - @shifted.con, 5 + @shifted.dex))",
         "text": "Amorphous Nature: CON raised and DEX lowered by the same amount, no more than 5 from where they began.",
         "modifiers": [
           {
@@ -242,7 +242,7 @@
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
-        "amountMax": "5",
+        "amountMax": "max(0, min(5 - @shifted.str, 5 + @shifted.con))",
         "text": "Amorphous Nature: STR raised and CON lowered by the same amount, no more than 5 from where they began.",
         "modifiers": [
           {
@@ -292,7 +292,7 @@
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
-        "amountMax": "5",
+        "amountMax": "max(0, min(5 - @shifted.dex, 5 + @shifted.con))",
         "text": "Amorphous Nature: DEX raised and CON lowered by the same amount, no more than 5 from where they began.",
         "modifiers": [
           {

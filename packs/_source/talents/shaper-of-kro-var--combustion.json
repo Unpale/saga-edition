@@ -30,7 +30,13 @@
       {
         "applies": "target",
         "duration": "manual",
-        "label": "On fire"
+        "label": "It took the fire damage: it catches fire",
+        "trigger": "powerDamage",
+        "triggerUnless": [
+          "area"
+        ],
+        "asks": true,
+        "setsHazard": "Fire"
       }
     ],
     "grantedSkills": [],

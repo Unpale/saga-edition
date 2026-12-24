@@ -69,7 +69,10 @@
         "triggerWhen": [
           "melee"
         ],
-        "asks": true
+        "asks": true,
+        "triggerTags": [
+          "Staggering Attack (Melee)"
+        ]
       },
       {
         "label": "if you took -5 on this attack",
@@ -96,7 +99,10 @@
         "triggerWhen": [
           "melee"
         ],
-        "asks": true
+        "asks": true,
+        "triggerTags": [
+          "Staggering Attack (Melee)"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

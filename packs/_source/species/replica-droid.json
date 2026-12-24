@@ -54,9 +54,7 @@
       }
     ],
     "languages": "Binary, plus the native language of the imitated species (usually Basic)",
-    "rules": [
-      "darkvision"
-    ],
+    "rules": [],
     "grantsFeats": [],
     "requirements": "",
     "repeatable": false,
@@ -67,7 +65,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "languages",
+        "value": 1,
+        "condition": ""
+      }
+    ],
     "effects": [],
     "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Binary, plus the native language of the imitated species (usually Basic).</p><p>Variable Size: Small (speed 4) or Medium (speed 6), matching the species it imitates. Bonus Equipment: built with two of internal comlink, darkvision, diagnostics package, improved sensor package, internal storage, translator unit (DC 15). Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Droid Traits: functions as a 4th-degree droid with all droid immunities and traits, but needs no maintenance. Has no Constitution score.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
     "maxUses": 1,
@@ -85,10 +89,13 @@
       "stun"
     ],
     "knows": [
-      "Binary",
-      "plus the native language of the imitated species (usually Basic)"
+      "Binary"
     ],
-    "droidDegree": 4
+    "droidDegree": 4,
+    "droidSystems": [
+      "Internal Comlink | Darkvision | Diagnostics Package | Improved Sensor Package | Compartment Space (Per Kilogram) | Translator Unit, DC 15",
+      "Darkvision | Diagnostics Package | Improved Sensor Package | Compartment Space (Per Kilogram) | Translator Unit, DC 15 | Internal Comlink"
+    ]
   },
   "effects": [],
   "folder": null,

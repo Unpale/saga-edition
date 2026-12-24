@@ -32,44 +32,25 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "swift",
+        "action": "fullRound",
         "skillUse": "mechanics-droid-jammer"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "enemies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Can take only swift actions while within 6 squares of {source}'s droid jammer.",
-        "modifiers": [],
-        "action": "swift",
-        "blocksActions": [
-          "standard",
-          "move"
-        ]
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, make a Mechanics check to build a droid jammer. Droids within 6 squares whose Will Defense your result equals or beats can take only swift actions there, for the encounter. Only one jammer at a time.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a full-round action, make a Mechanics check to build a droid jammer that works for the rest of the encounter. A droid within 6 squares of you whose Will Defense your result equals or beats can take only swift actions while it stays that near. Droids immune to restraining bolts are immune. You can have only one jammer, for droids or devices, active at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "",
+    "action": "fullRound",
     "actionTimes": 1,
     "grantsUses": [
       "mechanics-droid-jammer"
     ],
-    "shortcut": "combat"
+    "shortcut": ""
   },
   "effects": [],
   "folder": null,

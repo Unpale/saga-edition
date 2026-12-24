@@ -429,7 +429,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const signedNumber = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
     context.combatUses = shortcutsFor(actor, "combat").map(u => ({ ...u, bonus: signedNumber(u.total) }));
     context.forceUses = shortcutsFor(actor, "force").map(u => ({ ...u, bonus: signedNumber(u.total) }));
-    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.afterHits);
+    const pressed = (effect, item) => !(effect.addTo || effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.atFailBy !== null && effect.atFailBy !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone));
     // (One that gives a skill use is there already, as that use.)
     context.combatItems = actor.items.filter(item => (item.type !== "trait") && (item.system.shortcut === "combat") && ![...(item.system.grantsUses ?? [])].length && (item.system.effects ?? []).some(e => pressed(e, item))).map(item => ({ id: item.id, name: item.name, action: item.system.action ?? "",
       effects: item.system.effects.map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) }));
@@ -441,6 +441,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         note: item.system.fastHealing ? A("healsNote", { healed: item.system.fastHealing }) : "",
         effects: (item.system.effects ?? []).map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show) })),
       ...(actor.itemTypes.hazard ?? []).map(item => { const h = item.system; return { id: item.id, name: item.name, action: h.action ?? "", used: !!(h.limit && h.used), hazard: true,
+        effects: (h.effects ?? []).map((effect, index) => ({ index, label: effect.label || game.i18n.localize("SAGA.ForceLore.use"), show: pressed(effect, item) })).filter(e => e.show),
         note: [[...(h.onDamage ?? [])].length ? A("onDamage", { weapons: [...h.onDamage].map(n => (n === "*") ? A("anyWeapon") : n).join(", ") }) : "", h.aura ? A("aura", { squares: h.aura }) : "",
           h.reach ? A("reach", { squares: h.reach }) : "", h.limit ? game.i18n.localize(`SAGA.Limit.${h.limit}`) : ""].filter(Boolean).join(" · "),
         label: ((h.attack !== null) && (h.attack !== undefined) && h.defense) ? `${signedNumber(h.attack)} ${A("versus")} ${game.i18n.localize(`SAGA.Defense.${h.defense}`)}` : A("use") }; })
@@ -551,7 +552,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     };
     context.downtime = downtimeOn() ? { day: stateNow().day, period: stateNow().period?.label ?? "" } : null;
     // What a class itself lets its character do to a creature (an assassin's mark): a button for each.
-    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits) ? "*" : ""),
+    context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
       label: (effect.label || c.name) + (usesOf(this.actor, c, index) ? ` ${usesOf(this.actor, c, index).left}/${usesOf(this.actor, c, index).max}` : ""), locked: (effect.fromLevel > 0) && ((c.system.levels ?? 0) < effect.fromLevel), tooltip: `${c.name}: ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}` })).filter(e => !e.addTo && !e.locked));
     if ( this.actor.system.suspended?.size ) context.classUses = context.classUses.filter(u => !this.actor.system.suspended.has(u.id));
     context.classGoods = goodsContext(this.actor);
@@ -919,7 +920,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         expanded,
         spent: !!item.system.spent,
         // A power being kept going: the action that keeps it going another round.
-        maintain: (item.type === "forcePower") ? (kept => kept ? (kept.flags["saga-edition"].maintainAction || item.system.maintain) : "")(this.actor.effects.find(e => e.flags?.["saga-edition"]?.maintains === item.id)) : "",
+        maintain: (item.type === "forcePower") ? (kept => (kept && !kept.flags["saga-edition"].last) ? (kept.flags["saga-edition"].maintainAction || item.system.maintain) : "")(this.actor.effects.find(e => e.flags?.["saga-edition"]?.maintains === item.id)) : "",
         limit: item.system.limit ?? "",
         used: !!item.system.used,
         action: item.system.action ?? "", actionTimes: item.system.actionTimes ?? 1,
@@ -932,7 +933,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         twoHanded: (item.system.hands === 2) || !this.actor.system.rules?.has("oneHandGrip") && (weaponHandling(item.system.size, this.actor.system.size, Object.keys(SAGA.sizes)) === "twoHanded"),
         hazard: (item.type === "equipment") ? (item.system.hazard ?? "") : "",
         effects: (item.system.effects ?? []).map((effect, index) => ({
-          addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits) ? "*" : ""),
+          addTo: effect.addTo || ((effect.alongside || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has(item.type)) || effect.trigger || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
           action: effect.action || item.system.action || "",
           index,
           label: effect.label || game.i18n.localize("SAGA.Effect.use"),
@@ -1053,12 +1054,25 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       // Bonus feats chosen from a few: each asked now, and then held by name.
       for ( const entry of [...(data.system.featChoices ?? [])] ) {
         const options = entry.split("|").map(text => text.trim()).filter(Boolean);
-        const pick = (options.length < 2) ? options[0] : await foundry.applications.api.DialogV2.wait({ window: { title: game.i18n.localize("SAGA.Species.chooseFeat") },
+        const pick = (options.length < 2) ? options[0] : (options.length > 5) ? (await (await import("../picker.mjs")).pickFrom(options.map(name => ({ id: name, name, img: "icons/svg/book.svg", words: "" })), { title: item.name }))?.id : await foundry.applications.api.DialogV2.wait({ window: { title: game.i18n.localize("SAGA.Species.chooseFeat") },
           content: `<p>${foundry.utils.escapeHTML(item.name)}</p>`, buttons: options.map((option, i) => ({ action: `f${i}`, label: option, callback: () => option })), rejectClose: false });
         if ( !pick ) return null;
         data.system.grantsFeats = [...(data.system.grantsFeats ?? []), pick];
       }
+      // One exotic weapon it is at home with ("@chosen" among those): picked from the compendium, by name.
+      if ( !data.system.weaponGroup && [...(data.system.familiarWeapons ?? [])].some(name => String(name).startsWith("@chosen")) ) {
+        const all = await game.packs.get("saga-edition.weapons")?.getIndex({ fields: ["img", "system.group"] }) ?? [];
+        const usual = ["grenades", "pistols", "rifles", "lightsabers", "simple weapons", "heavy weapons", "advanced melee weapons", "vehicle weapons"];
+        const got = await (await import("../picker.mjs")).pickFrom([...new Map([...all].filter(e => e.system?.group && !usual.includes(e.system.group.toLowerCase())).map(e => [e.system.group, e])).values()].map(e => ({ id: e.system.group, name: e.system.group, img: e.img, words: "" })), { title: item.name });
+        if ( !got ) return null;
+        data.system.weaponGroup = got.id;
+      }
+      // Scores all its members have: written over the character's own only when told to.
+      const scores = Object.fromEntries([...String(data.system.startingScores ?? "").matchAll(/\b(str|dex|con|int|wis|cha)\s+(\d+)/gi)].map(m => [m[1].toLowerCase(), Number(m[2])]));
+      const setScores = Object.keys(scores).length && await foundry.applications.api.DialogV2.confirm({ window: { title: item.name }, rejectClose: false,
+        content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Species.scoresAsk", { scores: Object.entries(scores).map(([k, v]) => `${game.i18n.localize(`SAGA.Ability.${k}`)} ${v}`).join(", ") }))}</p>` });
       const made = await this.actor.createEmbeddedDocuments("Item", [data]);
+      if ( setScores ) await this.actor.update(Object.fromEntries(Object.entries(scores).map(([k, v]) => [`system.abilities.${k}.value`, v])));
       old.push(...this.actor.itemTypes.weapon.filter(w => w.getFlag("saga-edition", "fromSpecies")).map(w => w.id));
       if ( old.length ) await this.actor.deleteEmbeddedDocuments("Item", old);
       const wanted = [...(item.system.naturalWeapons ?? [])].map(name => name.trim().toLowerCase()).filter(Boolean);

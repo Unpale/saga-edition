@@ -42,18 +42,28 @@
     ],
     "effects": [
       {
-        "label": "",
+        "label": "It could not get away: 2 more",
         "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Terrified: spend a move action moving away from {source} on your next turn, or your Inspire Fear penalty doubles.",
-        "modifiers": [],
-        "action": "move"
+        "duration": "round",
+        "action": "free",
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ],
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -2,
+            "condition": "against {source}",
+            "versus": "source"
+          },
+          {
+            "target": "skill.all",
+            "value": -2,
+            "condition": "opposed checks and Use the Force checks against {source}",
+            "versus": "source"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

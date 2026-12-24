@@ -21,7 +21,7 @@
     "effects": [
       {
         "label": "Treat a poison in place of its usual effect",
-        "applies": "self",
+        "applies": "target",
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
@@ -34,7 +34,12 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "",
-        "optional": true
+        "optional": true,
+        "endsHazards": [
+          "poison"
+        ],
+        "meetsDc": true,
+        "insteadOf": true
       }
     ],
     "action": "",

@@ -97,6 +97,11 @@
         "versusKinds": [
           "persuasion"
         ]
+      },
+      {
+        "target": "languages",
+        "value": 3,
+        "condition": ""
       }
     ],
     "effects": [],
@@ -106,8 +111,7 @@
     "action": "",
     "actionTimes": 1,
     "knows": [
-      "Basic",
-      "plus three bonus languages chosen at 1st level"
+      "Basic"
     ]
   },
   "effects": [],

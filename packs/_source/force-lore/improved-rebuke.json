@@ -17,23 +17,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Improved Rebuke: may use Rebuke when an ally within 12 squares and line of sight is targeted by a Force power, as if you were the target",
-        "group": "",
-        "useSkill": "",
-        "onlyFor": [
-          "Rebuke"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
     "description": "<p>When an ally within 12 squares and in your line of sight is targeted by a Force power, you may use Rebuke as if that power had targeted you.</p>",
-    "rules": []
+    "rules": [],
+    "answers": [
+      "allyPower"
+    ],
+    "answersWithin": 12
   },
   "effects": [],
   "folder": null,

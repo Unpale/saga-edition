@@ -37,7 +37,8 @@
           "opportunity"
         ],
         "asks": true,
-        "flatFooted": true
+        "flatFooted": true,
+        "cutTimes": 0.5
       }
     ],
     "grantedSkills": [],

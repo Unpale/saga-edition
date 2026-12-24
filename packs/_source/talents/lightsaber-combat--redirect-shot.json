@@ -16,14 +16,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "keep": "second",
-        "max": 1,
-        "condition": "redirected bolt: normal range penalties from your position, with the blaster's own damage"
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -42,9 +35,14 @@
         "triggerTags": [
           "use-the-force-deflect"
         ],
-        "grants": "rangedAttack",
+        "grants": "theirAttack",
         "uses": "1",
-        "usesPer": "round"
+        "usesPer": "round",
+        "triggerUnless": [
+          "autofire",
+          "area"
+        ],
+        "asks": true
       }
     ]
   },

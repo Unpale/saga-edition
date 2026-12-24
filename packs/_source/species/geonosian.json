@@ -101,6 +101,9 @@
     "knows": [
       "Basic",
       "Geonosian"
+    ],
+    "noPersistentFrom": [
+      "radiation"
     ]
   },
   "effects": [],

@@ -28,16 +28,18 @@
         "used": 0,
         "target": "attack.melee",
         "value": 0,
-        "formula": "@abilities.str.mod",
-        "condition": "holding nothing in either hand",
+        "formula": "max(0, @abilities.str.mod)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
           "unarmed"
         ],
         "action": "",
-        "confirm": true,
-        "state": [],
+        "confirm": false,
+        "state": [
+          "emptyHands"
+        ],
         "dice": 0
       }
     ],

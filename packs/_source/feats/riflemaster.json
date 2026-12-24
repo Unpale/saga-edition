@@ -44,12 +44,13 @@
         ]
       },
       {
-        "target": "attack.ranged",
-        "keep": "second",
-        "max": 1,
-        "condition": "a Light Repeating Blaster counts as Medium",
+        "target": "weapon.smaller",
+        "value": 1,
         "weaponNames": [
           "Light Repeating Blaster"
+        ],
+        "unless": [
+          "notProficient"
         ]
       }
     ],

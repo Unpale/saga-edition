@@ -38,6 +38,18 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Stealth in place of Reflex Defense",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atResult": 1,
+        "lendsResult": true,
+        "text": "Against one attack of opportunity for leaving a threatened square, if higher than Reflex Defense."
+      }
+    ],
+    "answers": [
+      "attacked"
+    ]
   }
 }

@@ -5,13 +5,23 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "description": "<p>Once per round, when it hits and moves a target with the Bantha Rush feat, it may move the target 3 squares in any direction instead of 1.</p>",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "attack.melee",
-        "value": 0,
-        "per": "round",
-        "max": 1,
-        "condition": "Enemy Slinger: Bantha Rush moves the target 3 squares in any direction instead of 1"
+        "applies": "target",
+        "duration": "manual",
+        "label": "Bantha Rush: 3 squares",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerUnless": [
+          "targetGrappled"
+        ],
+        "triggerSize": 1,
+        "pushes": 3,
+        "uses": "1",
+        "usesPer": "round"
       }
     ]
   },

@@ -46,7 +46,54 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "DC 15: fly 2",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 15,
+        "text": "Straight up or down only. You fall at the start of your next turn if you are not standing on or holding something solid.",
+        "modifiers": [
+          {
+            "target": "moves.fly",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "label": "DC 20: fly 4",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 20,
+        "text": "Straight up or down only. You fall at the start of your next turn if you are not standing on or holding something solid.",
+        "modifiers": [
+          {
+            "target": "moves.fly",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "label": "DC 25: fly 6",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 25,
+        "text": "Straight up or down only. You fall at the start of your next turn if you are not standing on or holding something solid.",
+        "modifiers": [
+          {
+            "target": "moves.fly",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "label": "Force Point: as a reaction while falling",
+        "setAction": "reaction"
+      }
+    ],
     "description": "<p>Lets you float straight up or down. You may move up to the fly speed as part of activating it, then step 1 square onto an adjacent horizontal surface as a free action. If you are not standing on or holding a solid surface at the start of your next turn, you fall.</p>",
     "maintain": "move",
     "maintainHurt": true,

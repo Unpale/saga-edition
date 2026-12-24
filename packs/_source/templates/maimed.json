@@ -5,7 +5,7 @@
   "type": "trait",
   "img": "icons/svg/blood.svg",
   "system": {
-    "description": "<p>Crippled instead of killed: a hand, an arm or a leg is lost (as with Severing Strike), with a persistent step down the condition track that lasts until surgery or a cybernetic prosthesis. Strength and Dexterity −5, and −5 on Acrobatics, Climb, Initiative, Jump, Pilot, Ride, Stealth and Swim.</p>",
+    "description": "<p>Crippled instead of killed: part of an arm or a leg is lost (as with Severing Strike), with a persistent step down the condition track that lasts until surgery.</p><p>-5 on Strength and Dexterity checks and on skill checks that use them (Acrobatics, Climb, Initiative, Jump, Pilot, Ride, Stealth and Swim). Without the hand it cannot hold a weapon or tool there; without the leg it falls prone, and moves and carries half as much. A cybernetic prosthesis takes these penalties away.</p>",
     "template": {
       "kind": "maim",
       "fits": [

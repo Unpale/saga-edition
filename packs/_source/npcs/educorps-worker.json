@@ -680,18 +680,22 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Advised by {source}. Remove after your next skill check.",
+            "text": "Advised by {source}.",
             "modifiers": [
               {
                 "target": "skill.all",
                 "value": 5,
                 "type": "",
-                "condition": "next skill check only, then remove Skilled Advisor",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "endsOn": "check",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           },
           {
             "label": "+10 (Force Point)",
@@ -703,18 +707,23 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Advised by {source}. Remove after your next skill check.",
+            "text": "Advised by {source}.",
             "modifiers": [
               {
                 "target": "skill.all",
                 "value": 10,
                 "type": "",
-                "condition": "next skill check only, then remove Skilled Advisor",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "endsOn": "check",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           }
         ],
         "maxUses": 1,

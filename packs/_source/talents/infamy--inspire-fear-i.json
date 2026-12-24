@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Opponents of your level or lower take -1 on attack rolls, opposed skill checks and Use the Force checks against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Opponents of your level or lower take -1 on attack rolls and opposed skill checks against you, and on Use the Force checks to use Force powers against you. Mind-affecting fear.</p>",
     "effects": [
       {
         "label": "",
@@ -29,30 +29,38 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+        "text": "Shaken by {source}'s reputation.",
         "modifiers": [
           {
             "target": "attack.all",
-            "value": -1,
+            "value": 0,
             "type": "",
             "condition": "against {source}",
             "group": "",
             "useSkill": "",
             "versus": "source",
-            "special": ""
+            "special": "",
+            "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
           },
           {
             "target": "skill.all",
-            "value": -1,
+            "value": 0,
             "type": "",
             "condition": "opposed checks and Use the Force checks against {source}",
             "group": "",
             "useSkill": "",
             "versus": "source",
-            "special": ""
+            "special": "",
+            "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "initiative",
+        "within": 99,
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ]
       }
     ],
     "maxUses": 1,

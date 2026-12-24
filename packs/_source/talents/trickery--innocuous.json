@@ -36,32 +36,7 @@
         "skillUse": "deception-innocuous"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -5,
-            "condition": "against {source}",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
-          }
-        ],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
@@ -75,7 +50,7 @@
     "grantsUses": [
       "deception-innocuous"
     ],
-    "shortcut": "combat"
+    "shortcut": ""
   },
   "effects": [],
   "folder": null,

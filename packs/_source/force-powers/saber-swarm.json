@@ -176,6 +176,15 @@
         "text": "",
         "modifiers": [],
         "atResult": 35
+      },
+      {
+        "label": "Force Point: move 2 squares",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
       }
     ],
     "description": "<p>Lightsaber form power. You make two lightsaber melee attacks against the same enemy, both at a penalty that shrinks as the check rises.</p>",

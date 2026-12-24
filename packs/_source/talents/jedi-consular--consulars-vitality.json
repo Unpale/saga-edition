@@ -28,7 +28,9 @@
         "addTo": "",
         "text": "Vitality from {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "uses": "1",
+        "usesPer": "round"
       },
       {
         "label": "Self penalty",
@@ -50,7 +52,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "alongside": true
       }
     ],
     "grantedSkills": [],

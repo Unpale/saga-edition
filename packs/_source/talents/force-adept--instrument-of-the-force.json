@@ -14,34 +14,18 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "a success gives a temporary Force Point (Use on the Talents tab); unfavorable use raises Dark Side Score by 1, a dark side action by 2",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "use-the-force-search-your-feelings"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
-        "label": "Search Your Feelings succeeded",
+        "label": "A Force Point for this encounter",
         "applies": "self",
-        "duration": "manual",
-        "regains": "forcePoint"
+        "duration": "encounter",
+        "regains": "forcePoint",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-search-your-feelings"
+        ],
+        "text": "Spent toward an unfavorable end, it raises your Dark Side Score by 1; on an act that would raise the score anyway, by 2 instead."
       }
     ],
     "grantedSkills": [],

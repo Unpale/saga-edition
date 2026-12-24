@@ -80,6 +80,12 @@ export function concealmentBetween({ attacker, target, grid, melee = false, zone
   return { level: CONCEALMENT_LEVELS[level], sources: sources.filter(s => s.level === Math.max(...sources.map(x => x.level))) };
 }
 
+/** What a creature's own concealment comes to that goes by distance and light: { value, beyond, inLight } each. Light not judged is ordinary light. */
+export function concealedBy(list, distance, light) {
+  const poor = ["dim", "dark"].includes(light);
+  return Math.max(0, ...list.filter(m => (distance > (m.beyond ?? 0)) && (!m.inLight || ((m.inLight === "dim") === poor))).map(m => m.value ?? 0));
+}
+
 /** The light falling on a point of the viewed scene: null where lighting is not judged. */
 export function lightAt(scene, point) {
   try {
@@ -149,14 +155,21 @@ export function concealmentForTokens(from, target, { melee = false } = {}) {
   const eyeless = kinds.includes("sightless") || kinds.includes("forceSight");
   const distance = squaresApart(rect(from), space, grid);
   // (Something on the one looking that says the other is concealed from them: Flash and Clear.)
-  const marked = !!me?.effects?.some(e => e.active && e.flags?.[ID]?.givesConcealment && them && (e.flags[ID].fromActor === them.uuid));
-  const own = Math.max(marked ? 1 : 0, them?.statuses?.has("totalConcealment") ? 2 : 0, them?.statuses?.has("concealed") ? 1 : 0,
-    Math.min(2, them?.system.modifiers?.totals?.concealment ?? 0));
+  const hides = f => (f.fromActor === them.uuid) || ((f.concealsAlso === "side") && (String(target.disposition) === String(f.side)))
+    || ((f.concealsAlso === "marked") && !!them.effects?.some(x => x.active && (x.flags?.[ID]?.fromActor === f.fromActor) && (x.flags[ID].mark === f.mark)));
+  const marked = !!me?.effects?.some(e => e.active && them && ((e.flags?.[ID]?.allConcealed === "concealment") || (e.flags?.[ID]?.givesConcealment && hides(e.flags[ID]))));
+  if ( rules.has("ignoresConcealment") || them?.system.rules?.has("noConcealment") ) return { level: "none", why: [], distance };
+  const lost = !!me?.effects?.some(e => e.active && them && ((e.flags?.[ID]?.allConcealed === "total") || (e.flags?.[ID]?.givesTotalConcealment && hides(e.flags[ID]))));
+  // (At home in the dark: in poor light nobody without darkvision sees it at all.)
+  const light = lightOn(scene, space, grid, target.elevation ?? 0), gloom = ["dim", "dark"].includes(light) && !!them?.system.rules?.has("hidesInPoorLight") && !kinds.includes("darkvision");
+  const own = Math.max((lost || gloom) ? 2 : 0, marked ? 1 : 0, them?.statuses?.has("totalConcealment") ? 2 : 0, them?.statuses?.has("concealed") ? 1 : 0,
+    Math.min(2, them?.system.modifiers?.totals?.concealment ?? 0),
+    concealedBy((them?.system.modifiers?.reminders ?? []).filter(r => (r.target === "concealment") && (r.beyond || r.inLight)), distance, light));
   const found = concealmentBetween({
     attacker: rect(from), target: space, grid, melee, zones: concealmentZones(scene, target.elevation ?? 0),
     senses: kinds, distance, limited: reachOf(sensed, "limitedVision"),
     unseen: kinds.includes("forceSight") && !!them?.system.rules?.has("forceInvisible") && !rules.has("perceiveForceInvisible"),
-    light: lightOn(scene, space, grid, target.elevation ?? 0),
+    light,
     own, blind: !!me?.statuses?.has("blind") && !eyeless, upgrade: !!them?.system.rules?.has("totalConcealment") });
   const why = found.sources.map(s => s.name ? `${game.i18n.localize(`SAGA.Concealment.kind.${s.kind}`)} (${s.name})` : game.i18n.localize(`SAGA.Concealment.kind.${s.kind}`));
   return { level: found.level, why: [...new Set(why)], distance };

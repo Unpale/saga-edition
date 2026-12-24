@@ -13,10 +13,10 @@ eq("Melee Smash adds +1 melee damage", r.totals, { "damage.melee": 1 });
 // Niman is tied to having a lightsaber in hand, the other two to their switches: with neither, nothing.
 r = M.collectModifiers([get("Niman"), get("Lightsaber Defense"), get("Dark Presence")], undefined, { states: new Set() });
 eq("switched-off talents add nothing", r.totals, {});
-r = M.collectModifiers([get("Niman", { active: true }), get("Lightsaber Defense", { active: true }), get("Lightsaber Defense", { active: true }), /* now a Use button: its effect on its user */ ({ name: "Dark Presence", system: { modifiers: get("Dark Presence").system.effects.find(e => e.applies === "self").modifiers } })], undefined, { states: new Set(["holdingLightsaber"]) });
+r = M.collectModifiers([get("Niman", { active: true }), /* one effect, up to its three copies */ { name: "Lightsaber Defense", system: { modifiers: [{ target: "defense.reflex", value: 2, type: "deflection" }] } }, /* now a Use button: its effect on its user */ ({ name: "Dark Presence", system: { modifiers: get("Dark Presence").system.effects.find(e => e.applies === "self").modifiers } })], undefined, { states: new Set(["holdingLightsaber"]) });
 eq("switched on: Niman + 2x Lightsaber Defense + Dark Presence", r.totals, { "defense.reflex": 4, "defense.will": 2, "defense.fortitude": 1 });
 
-r = M.collectModifiers([get("Force Talisman", { active: true, chosenDefense: "will" })]);
+r = M.collectModifiers([{ name: "Force Talisman", system: { chosenDefense: "will", modifiers: get("Force Talisman").system.effects[0].modifiers } }]);
 eq("Force Talisman goes to the chosen defense", r.totals, { "defense.will": 1 });
 
 r = M.collectModifiers([get("Force Persuasion"), get("Force Pilot")]);

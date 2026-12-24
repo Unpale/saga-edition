@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -48,13 +48,14 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "uses": "1"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a swift action: an ally moves +5 steps and gets +2 on attacks and skills; roll a d20 to later replace anyone's d20 roll; or later swap an ally's targeted defense for yours.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a swift action on your turn:</p><p>Demand Recovery: an ally in sight within 5 squares moves +5 steps and gets a +2 morale bonus on attack rolls and skill checks until the end of your next turn.</p><p>Exceptional Control: roll a d20 and note it; once this encounter, as a reaction, it replaces the d20 roll of an enemy or ally in sight.</p><p>Word of Warning: pick an ally in sight within 5 squares; once this encounter, as a reaction when one of its defenses is targeted, your same defense counts in its place.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

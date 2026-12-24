@@ -9,7 +9,7 @@
  * at the price of a Destiny Point (see powerOptions in force.mjs). Any other is used from the Destiny tab.
  */
 import { SAGA } from "./config.mjs";
-import { useEffect } from "./effects.mjs";
+import { useEffect, pickTarget } from "./effects.mjs";
 import { takeAction } from "./turn.mjs";
 
 const ID = "saga-edition";
@@ -47,6 +47,12 @@ export function unleashedOf(actor) {
 /** One by its uuid, whether it is on a character, in the world or in a compendium. */
 export const unleashedAt = uuid => known.get(uuid) ?? null;
 
+/** Those named among the words of a roll (what counted on it, what it used up): what they do as the roll comes off is heard then. */
+export function unleashedNamed(tags) {
+  const words = new Set((tags ?? []).map(low));
+  return words.size ? [...known.values()].filter(item => words.has(low(item.name)) && (item.system.effects ?? []).some(e => e.trigger)) : [];
+}
+
 /** Use one: its action, a Destiny Point, what it does said to the table and put in place. */
 export async function useUnleashed(actor, uuid) {
   const item = unleashedOf(actor).find(i => i.uuid === uuid);
@@ -59,7 +65,13 @@ export async function useUnleashed(actor, uuid) {
   const ChatMessage = foundry.documents.ChatMessage.implementation;
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="saga-destiny-card"><p><strong>${escape(item.name)}</strong> <small>(${escape(game.i18n.localize("SAGA.ForceLore.spentDestiny"))})</small></p>${item.system.description ?? ""}</div>` });
-  for ( const index of (item.system.effects ?? []).keys() ) await useEffect(actor, item, index, { free: true });
+  // (What waits for something to set it off is left for then.)
+  const { giveBesides } = await import("./triggers.mjs"), now = [...(item.system.effects ?? []).entries()].filter(([, def]) => !def.trigger);
+  if ( now.some(([, def]) => def.applies === "target") && !game.user.targets.size ) await pickTarget(actor, item.name);
+  for ( const [index, def] of now ) {
+    await useEffect(actor, item, index, { free: true });
+    await giveBesides(actor, item, def, { other: [...game.user.targets][0]?.actor ?? null });
+  }
 }
 
 /** The lines of the Destiny tab. */

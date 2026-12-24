@@ -8,7 +8,7 @@
     "grantsFeats": [],
     "requirements": "",
     "repeatable": true,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -16,7 +16,14 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Choose what has one more use",
+        "applies": "self",
+        "duration": "manual",
+        "addsUse": true
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

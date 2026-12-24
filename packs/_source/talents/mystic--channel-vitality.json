@@ -19,16 +19,17 @@
       {
         "label": "",
         "applies": "self",
-        "duration": "manual",
+        "duration": "thisTurn",
         "steps": -1,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Temporary Force Point, lost at the end of this turn.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "regains": "forcePoint"
       }
     ],
     "grantedSkills": [],

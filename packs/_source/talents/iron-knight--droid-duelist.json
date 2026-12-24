@@ -19,7 +19,7 @@
       {
         "label": "",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -29,7 +29,9 @@
         "text": "Flat-footed against {source}'s next lightsaber attack this turn.",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "flatFooted": true,
+        "endsOn": "attack"
       }
     ],
     "grantedSkills": [],

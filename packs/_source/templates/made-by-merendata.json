@@ -16,7 +16,23 @@
       "kind": "droid",
       "summary": "Intimidating: it adds its Wisdom bonus to Persuasion checks to intimidate, and i"
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "formula": "max(0, @abilities.wis.mod)",
+        "skillUse": "persuasion-intimidate"
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "formula": "max(0, @abilities.cha.mod)",
+        "skillUse": "persuasion-intimidate",
+        "when": [
+          "targetDroid"
+        ]
+      }
+    ],
     "rules": [],
     "immune": [],
     "effects": []

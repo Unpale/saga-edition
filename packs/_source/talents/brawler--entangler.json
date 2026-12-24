@@ -24,26 +24,32 @@
     ],
     "effects": [
       {
-        "label": "",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Grabbed by {source} until you break the grab, even natural and light weapons suffer.",
+        "trigger": "holds",
+        "triggerTags": [
+          "grab"
+        ],
+        "whileHeld": true,
+        "text": "-5 on attack rolls in all until the grab is broken, natural and light weapons included.",
         "modifiers": [
           {
             "target": "attack.all",
+            "value": -3,
+            "unless": [
+              "natural",
+              "light"
+            ]
+          },
+          {
+            "target": "attack.all",
             "value": -5,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "whenAny": [
+              "natural",
+              "light"
+            ]
           }
-        ],
-        "action": ""
+        ]
       }
     ],
     "grantedSkills": [],

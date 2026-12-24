@@ -28,7 +28,7 @@
         "used": 0,
         "target": "attack.all",
         "value": 1,
-        "condition": "target is a beast",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "force",
@@ -36,9 +36,12 @@
           "targetDarkSide"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
-        "dice": 0
+        "dice": 0,
+        "targetClasses": [
+          "Beast"
+        ]
       },
       {
         "kind": "",
@@ -53,16 +56,19 @@
         "used": 0,
         "target": "damage.melee",
         "value": 0,
-        "condition": "target is a beast",
+        "condition": "",
         "group": "Lightsabers",
         "useSkill": "",
         "when": [
           "targetDarkSide"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "dice": 1,
-        "state": []
+        "state": [],
+        "targetClasses": [
+          "Beast"
+        ]
       }
     ],
     "effects": [],

@@ -30,16 +30,19 @@
         "used": 0,
         "target": "damage.all",
         "value": 0,
-        "condition": "a redirected blaster bolt that hits",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
           "ranged"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "dice": 1,
-        "state": []
+        "state": [],
+        "onlyFor": [
+          "Redirect Shot"
+        ]
       }
     ],
     "effects": [],

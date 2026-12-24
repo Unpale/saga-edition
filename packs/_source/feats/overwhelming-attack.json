@@ -20,7 +20,7 @@
       {
         "label": "",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",

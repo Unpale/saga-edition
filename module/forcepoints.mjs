@@ -112,6 +112,8 @@ export function spentThisRound(actor) {
  */
 export async function spendForcePoint(actor, { ask = true, uncounted = false, tags = [], item = null } = {}) {
   const have = actor.system.forcePoints?.value ?? 0;
+  // Kept from spending any.
+  if ( actor.system.rules?.has("noForcePoints") ) { ui.notifications.warn("SAGA.Force.none", { localize: true }); return false; }
   // One that is for this alone, and gone with the day: spent before any other.
   const kept = (actor.items ?? []).find(i => !i.system.used && (i.system.modifiers ?? []).some(m => (m.target === "force.reserve") && (m.value > 0) && [...(m.onlyFor ?? [])].some(t => tags.includes(String(t).toLowerCase()))));
   if ( kept ) {
@@ -120,7 +122,7 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
     return true;
   }
   // One kept by an effect for rolls of a kind (a regimen's): used up first.
-  const lowered = tags.map(t => String(t).toLowerCase());
+  const lowered = [...tags, ...(item ? [item.name] : [])].map(t => String(t).toLowerCase());
   const reserve = actor.effects?.find(e => e.active && (e.flags?.[ID]?.reserve?.left > 0) && (!(e.flags[ID].reserve.onlyFor ?? []).length || e.flags[ID].reserve.onlyFor.some(t => lowered.includes(t))));
   if ( reserve ) {
     const left = reserve.flags[ID].reserve.left - 1;
@@ -150,6 +152,8 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
   await actor.update({ "system.forcePoints.value": have - 1 });
   const mine = combatantOf(actor);
   if ( mine?.isOwner && !uncounted ) await mine.setFlag(ID, "fpRound", mine.parent.round);
+  // (Once what it was spent on is settled.)
+  setTimeout(() => import("./triggers.mjs").then(T => T.fire(actor, "forcePointSpent")), 400);
   return true;
 }
 
@@ -158,13 +162,15 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
  * die when they call on the dark side.
  * @returns {Promise<{bonus: number, line: string}>}
  */
-export async function rollForceBonus(actor, { dark = false, more = 0, darkSide = 0, source = "", step = 0, atLeast = 0, fixed = null } = {}) {
+export async function rollForceBonus(actor, { dark = false, more = 0, darkSide = 0, source = "", step = 0, atLeast = 0, fixed = null, plus = 0, plusFrom = "", adds = 0, addsFrom = "" } = {}) {
+  // (Dice of something else's that are added whatever the Force Point's own come to.)
+  const added = plus ? await new foundry.dice.Roll(`${plus}d6`).evaluate() : null, addedLine = added ? ` ${game.i18n.format("SAGA.Force.cardPlus", { bonus: added.total, source: plusFrom })}` : "";
   const count = forceDice(actor.system.level ?? 1) + Math.max(0, more);
   // (Larger dice, or low ones rolled again, where something of theirs says so.)
   const size = Math.min(12, 6 + (2 * Math.max(0, step)));
   const roll = await new foundry.dice.Roll(`${count}d${size}${atLeast > 1 ? `rr<${atLeast}` : ""}kh`).evaluate();
   // (A number that stands in for the roll, or the most the die can show.)
-  if ( fixed ) { const bonus = fixed.value || size; return { bonus, line: game.i18n.format("SAGA.Force.cardFixed", { bonus, source: fixed.source }) }; }
+  if ( fixed ) { const bonus = fixed.value || size; return { bonus: bonus + (added?.total ?? 0) + adds, line: game.i18n.format("SAGA.Force.cardFixed", { bonus, source: fixed.source }) + addedLine }; }
   const faces = roll.dice[0].results.filter(r => !r.rerolled).map(r => r.result);
   let bonus = roll.total;
   let line = game.i18n.format(count > 1 ? "SAGA.Force.cardBest" : "SAGA.Force.card", { bonus: roll.total, rolled: faces.join(", ") });
@@ -174,6 +180,9 @@ export async function rollForceBonus(actor, { dark = false, more = 0, darkSide =
     line += ` ${game.i18n.format("SAGA.Force.cardDark", { bonus: more.total })}`;
     await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + 1 });
   }
+  if ( added ) { bonus += added.total; line += addedLine; }
+  // (A plain number a friend's talent puts on it.)
+  if ( adds ) { bonus += adds; line += ` ${game.i18n.format("SAGA.Force.cardPlus", { bonus: adds, source: addsFrom })}`; }
   // More dice from something of theirs, and what calling on it costs.
   if ( more && source ) line += ` (${source})`;
   if ( darkSide ) await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + darkSide });
@@ -235,10 +244,12 @@ export async function useForcePoint(actor) {
   const powers = (actor.itemTypes.forcePower ?? []).filter(item => item.system.spent && !item.flags?.[ID]?.borrowed);
   // Optional rule: atoning takes a day, once at each level.
   const slow = !!SAGA.options?.slowAtonement, atoned = slow && !thisLevel(actor.getFlag(ID, "atoned"), s.level), lost = lostToDark(s.darkSide ?? 0, s.abilities.wis.value);
+  // What lowering the score by 1 costs: a point, and more for some.
+  const price = 1 + Math.max(0, s.modifiers?.totals?.["darkSide.price"] ?? 0), poor = (s.forcePoints?.value ?? 0) < price;
   const option = (value, label, hint, off = false) => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${label}<small>${hint}</small></span></label>`;
   const content = `<div class="saga-roll-dialog">
     <p class="hint">${F("useHint")}</p>
-    ${option("darkSide", F("lower"), F(lost ? "lowerLost" : atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint"), !(s.darkSide > 0) || lost || atoned || (slow && !!combatantOf(actor)))}
+    ${option("darkSide", F("lower"), `${F(lost ? "lowerLost" : atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint")}${(price > 1) ? ` ${game.i18n.format("SAGA.Force.lowerPrice", { n: price })}` : ""}`, !(s.darkSide > 0) || poor || lost || atoned || (slow && !!combatantOf(actor)))}
     ${option("death", F("death"), F("deathHint"))}
     ${option("power", F("power"), F("powerHint"), !powers.length)}
     ${powers.length ? `<div class="form-group"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
@@ -255,6 +266,7 @@ export async function useForcePoint(actor) {
   // Lowering the Dark Side Score is a swift action; the other two are reactions.
   if ( (picked.use === "darkSide") && !slow && !(await takeAction(actor, "swift", { what: F("lower") })) ) return;
   if ( !(await spendForcePoint(actor, { ask: false })) ) return;
+  for ( let n = 1; (picked.use === "darkSide") && (n < price); n++ ) await spendForcePoint(actor, { ask: false, uncounted: true });
   if ( picked.use === "darkSide" ) {
     await actor.update({ "system.darkSide": Math.max(0, (s.darkSide ?? 0) - 1) });
     if ( slow ) { await actor.setFlag(ID, "atoned", s.level); await (await import("./clock.mjs")).spendTime(actor, { name: F("atoning"), takes: "1", takesUnit: "day" }); }

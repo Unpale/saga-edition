@@ -18,10 +18,10 @@
       {
         "target": "skill.@chosen",
         "value": 0,
-        "condition": "one use that takes a round or less takes one action less (minimum swift)",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "kind": "",
+        "kind": "quicker",
         "keep": "second",
         "rerollBonus": 0,
         "dropCompetence": false,

@@ -410,7 +410,8 @@
         "conditionalFeats": [],
         "languages": "Basic, Dosh",
         "rules": [
-          "darkvision"
+          "darkvision",
+          "regrowsLimbs"
         ],
         "grantsFeats": [
           "Toughness"

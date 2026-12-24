@@ -24,7 +24,7 @@
         "label": "Target is higher level than you",
         "value": 5,
         "to": "dc",
-        "auto": ""
+        "auto": "targetHigherLevel"
       }
     ],
     "take10": true,
@@ -70,8 +70,16 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "strikeKinds": [
+          "mindAffecting"
+        ],
+        "bottomAttitude": "indifferent"
       }
-    ]
+    ],
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "inSight": true
   }
 }

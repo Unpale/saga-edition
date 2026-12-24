@@ -7,11 +7,11 @@
     "description": "<p>Anything set against its Will Defense is rolled twice, and the lower result is used.</p>",
     "modifiers": [
       {
-        "target": "defense.will",
-        "value": 0,
-        "kind": "rollTwice",
-        "keep": "better",
-        "condition": "Dual Mind: rolls against its Will Defense are made twice, keeping the lower"
+        "target": "checkedWorst",
+        "value": 1,
+        "onlyFor": [
+          "will"
+        ]
       }
     ]
   },

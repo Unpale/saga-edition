@@ -315,7 +315,7 @@ export async function shareDeed(actor, deed) {
  * @param {string} [o.deed]   What sort of thing it is, where a leader and followers do it together on one action (see leading.mjs)
  * @returns {Promise<boolean>} Always true: callers go on. (Kept as an answer so that one could ever call it off.)
  */
-export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "" } = {}) {
+export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false } = {}) {
   // Pinned, a creature takes no action until its holder's next turn begins.
   if ( actor?.statuses?.has("pinned") && ["standard", "move", "swift", "fullRound"].includes(kind) ) {
     ui.notifications.warn(game.i18n.format(game.user.isGM ? "SAGA.Grapple.pinnedGM" : "SAGA.Grapple.pinnedNo", { name: actor.name }));
@@ -358,6 +358,9 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
   }
   await entry.setFlag(ID, "actions", noted(had, spent.pool, what));
   await note();
+  // Something on it makes a standard action, or an attack made with one, cost its swift action too.
+  const slowed = (kind === "standard") ? actor.effects.find(e => e.active && ((e.flags?.[ID]?.costsSwift === "standard") || (attack && (e.flags?.[ID]?.costsSwift === "attack")))) : null;
+  if ( slowed ) await takeAction(actor, "swift", { what: slowed.name });
   return true;
 }
 
@@ -405,9 +408,19 @@ export async function takeMovement(entry, movement = null) {
   const was = pool.moved ?? 0, raw = squaresMoved(entry.token, movement, pool.raw ?? was), given = entry.getFlag(ID, "freeMove");
   const free = (given && (given.left > 0) && (given.round === entry.parent.round) && (given.turn === entry.parent.turn)) ? Math.min(given.left, Math.max(0, raw - (pool.raw ?? was))) : 0;
   if ( free ) await entry.setFlag(ID, "freeMove", { ...given, left: given.left - free });
-  const net = raw - (pool.gifted ?? 0) - free;
-  pool.raw = raw; pool.gifted = (pool.gifted ?? 0) + free;
-  if ( free && (net <= was) ) return entry.setFlag(ID, "actions", pool);
+  // Withdrawing as a swift action, for one who may: each swift action covers a move's worth.
+  let quick = 0;
+  if ( (entry.token?.movementAction === "sagaWithdraw") || movement?.passed?.waypoints?.some?.(w => w.action === "sagaWithdraw") ) {
+    if ( actionFor(entry.actor?.system.modifiers?.reminders ?? [], "withdraw", "move").kind === "swift" ) {
+      const want = Math.max(0, raw - (pool.raw ?? was) - free);
+      let left = pool.quickLeft ?? 0;
+      while ( want > left ) { const paid = spendAction(pool, "swift", 1); if ( !paid.ok ) break; Object.assign(pool, paid.pool); left += speed; }
+      quick = Math.min(want, left); pool.quickLeft = left - quick;
+    }
+  }
+  const net = raw - (pool.gifted ?? 0) - free - quick;
+  pool.raw = raw; pool.gifted = (pool.gifted ?? 0) + free + quick;
+  if ( (free || quick) && (net <= was) ) return entry.setFlag(ID, "actions", pool);
   // Movement taken up again after the attack is the same move, for one who can break it off and go on.
   if ( !pool.moving && pool.segMoves && leader?.system.rules?.has("splitMove") && ((net - (pool.segStart ?? 0)) <= (pool.segMoves * speed)) ) pool.moving = true;
   const charged = chargeMovement(pool, net, speed, credit);

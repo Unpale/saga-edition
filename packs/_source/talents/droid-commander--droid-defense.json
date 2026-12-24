@@ -17,27 +17,46 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Reflex Defense",
         "applies": "allies",
+        "within": 99,
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "onlyKind": "droid",
         "modifiers": [
           {
-            "target": "defense.all",
+            "target": "defense.reflex",
             "value": 0,
-            "formula": "@abilities.int.mod",
-            "condition": "to the one defense {source} chose only",
-            "group": "",
-            "useSkill": ""
+            "formula": "@abilities.int.mod"
           }
-        ],
-        "action": ""
+        ]
+      },
+      {
+        "label": "Fortitude Defense",
+        "applies": "allies",
+        "within": 99,
+        "duration": "round",
+        "onlyKind": "droid",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "@abilities.int.mod"
+          }
+        ]
+      },
+      {
+        "label": "Will Defense",
+        "applies": "allies",
+        "within": 99,
+        "duration": "round",
+        "onlyKind": "droid",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 0,
+            "formula": "@abilities.int.mod"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

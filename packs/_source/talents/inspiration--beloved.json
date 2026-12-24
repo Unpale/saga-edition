@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -39,21 +39,19 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "swift",
+        "uses": "1",
+        "usesPer": "encounter"
       },
       {
         "label": "Reprisal",
         "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "If you attack {source} before the end of their next turn, one of their allies within 6 squares may attack you as a reaction.",
-        "modifiers": [],
-        "action": "reaction"
+        "duration": "turnEnd",
+        "trigger": "hit",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "text": "If you attack {source} before the end of their next turn, one of their allies within 6 squares may attack you as a reaction."
       },
       {
         "label": "To Me!",
@@ -65,9 +63,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "If you take damage before your next turn, allies within 6 squares may move 2 squares without provoking.",
+        "text": "When you take damage before your next turn, allies in sight may move 2 squares without provoking.",
         "modifiers": [],
-        "action": "reaction"
+        "action": "swift",
+        "uses": "1",
+        "usesPer": "encounter"
       },
       {
         "label": "Reprisal",
@@ -79,7 +79,8 @@
         "trigger": "attacked",
         "triggerOtherHas": "Reprisal",
         "grantTo": "ally",
-        "grants": "attack"
+        "grants": "attack",
+        "within": 6
       },
       {
         "label": "To Me!",
@@ -90,7 +91,7 @@
         "action": "reaction",
         "trigger": "hurt",
         "grantTo": "allies",
-        "within": 6,
+        "within": 99,
         "grants": "move",
         "grantSquares": "2",
         "grantSafe": true,
@@ -100,7 +101,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: as a swift action choose an ally and gain +2 Reflex Defense until your next turn while within 6 squares of it; make an attack as a standard action so that an ally may attack the target if it attacks you; or as a swift action let allies move 2 squares as a reaction when you take damage.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each. Guardian: as a swift action choose an ally and gain +2 Reflex Defense until your next turn while within 6 squares of it. Reprisal: make an attack as a standard action; if it hits and the target attacks you before the end of your next turn, one ally within 6 squares can attack it as a reaction. To Me!: as a swift action; whenever you take damage before your next turn, each ally in sight can move 2 squares as a reaction without provoking.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

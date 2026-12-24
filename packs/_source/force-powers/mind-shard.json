@@ -64,7 +64,10 @@
         "addTo": "",
         "text": "Cannot improve its own condition; others may still improve it.",
         "modifiers": [],
-        "atResult": 15
+        "atResult": 15,
+        "rules": [
+          "cannotRecover"
+        ]
       },
       {
         "label": "Force Point: +2d8 damage",

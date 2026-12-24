@@ -40,7 +40,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, spend a Force Point to hide up to your class level in creatures for 1 minute. Make a Use the Force check against the Will Defense of anyone who would see them; if you succeed the hidden creatures have total concealment. Ends if a hidden creature attacks.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, spend a Force Point to hide up to your class level in creatures in sight for up to 1 minute. Make a Use the Force check against the Will Defense of each opponent who comes to see any of them; if you equal or beat it, all the hidden creatures have total concealment from that opponent. It ends at once if a hidden creature attacks.</p><p>You can instead hide one vehicle you are aboard, if its size penalty is no greater than your heroic level.</p>",
     "effects": [
       {
         "label": "",
@@ -57,7 +57,8 @@
         "action": "",
         "endsOn": "attack",
         "endsTogether": true,
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "marksAs": "Force Haze"
       }
     ],
     "maxUses": 1,

@@ -21,7 +21,7 @@
         "applies": "allies",
         "duration": "turnEnd",
         "steps": 0,
-        "text": "+2 morale bonus on damage rolls.",
+        "text": "",
         "modifiers": [
           {
             "target": "damage.all",
@@ -29,6 +29,20 @@
             "condition": "",
             "group": "",
             "useSkill": "",
+            "type": "morale"
+          }
+        ],
+        "squad": "squad",
+        "squadMost": "max(1, @levels.eliteTrooper + @abilities.cha.mod)"
+      },
+      {
+        "applies": "self",
+        "duration": "turnEnd",
+        "alongside": true,
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 2,
             "type": "morale"
           }
         ]

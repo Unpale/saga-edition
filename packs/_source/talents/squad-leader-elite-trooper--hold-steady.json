@@ -19,10 +19,18 @@
       {
         "label": "",
         "applies": "allies",
-        "duration": "turnEnd",
+        "duration": "manual",
         "steps": 1,
-        "text": "Moved 1 step up the condition track.",
-        "modifiers": []
+        "text": "",
+        "modifiers": [],
+        "squad": "squad",
+        "squadMost": "max(1, @levels.eliteTrooper + @abilities.cha.mod)"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "alongside": true,
+        "steps": 1
       }
     ],
     "grantedSkills": [],

@@ -26,6 +26,10 @@
         "per": "round",
         "max": 1,
         "used": 0
+      },
+      {
+        "target": "unarmed.step",
+        "formula": "min(1, @owned.terSKSiBasics)"
       }
     ],
     "effects": [],

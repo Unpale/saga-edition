@@ -29,7 +29,7 @@
         "used": 0,
         "target": "damage.all",
         "value": 0,
-        "formula": "@halfLevel",
+        "formula": "@heroicLevel - floor(@heroicLevel / 2)",
         "condition": "Advantageous Attack",
         "group": "",
         "useSkill": "",

@@ -41,7 +41,8 @@
             ]
           }
         ],
-        "action": ""
+        "action": "",
+        "markLimit": 1
       }
     ],
     "grantedSkills": [],

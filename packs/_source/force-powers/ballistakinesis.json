@@ -52,13 +52,21 @@
           }
         ],
         "atResult": 1
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Force Point: half damage on a miss",
+        "cost": "forcePoint",
+        "missesHalf": true
       }
     ],
     "description": "<p>An area attack of flying debris. Each target whose Reflex Defense the check equals or beats takes bludgeoning, piercing or slashing damage (your choice) and -2 on all attack rolls until your next turn begins.</p>",
     "areaAttack": true,
     "area": "square",
     "areaRadius": 1,
-    "range": 12
+    "range": 12,
+    "damageType": "bludgeoning"
   },
   "effects": [],
   "folder": null,

@@ -18,16 +18,16 @@
     "modifiers": [
       {
         "target": "skill.persuasion",
-        "value": 0,
+        "value": 2,
         "formula": "",
-        "type": "",
-        "condition": "Scarred: favorable circumstances",
+        "type": "circumstance",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "skillUse": "persuasion-intimidate"
       }
     ],
     "grantsFeats": [],
-    "description": "<p>A Persuasion check to intimidate always has favorable circumstances.</p><p>One of its relevant skills becomes a class skill.</p>"
+    "description": "<p>You have a +2 circumstance bonus on Persuasion checks to intimidate a creature.</p><p>One of its relevant skills becomes a class skill.</p>"
   }
 }

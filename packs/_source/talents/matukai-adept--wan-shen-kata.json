@@ -26,6 +26,13 @@
           "twoWeapons",
           "doubleWeapon"
         ]
+      },
+      {
+        "target": "weapon.smaller",
+        "value": 1,
+        "weaponNames": [
+          "Wan-Shen"
+        ]
       }
     ],
     "effects": [],

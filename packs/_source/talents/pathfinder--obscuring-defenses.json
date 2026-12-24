@@ -33,12 +33,13 @@
           {
             "target": "attack.all",
             "value": -2,
-            "condition": "attacking into {source}'s Safe Zone",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "inZone": "shields"
       }
     ],
     "grantedSkills": [],

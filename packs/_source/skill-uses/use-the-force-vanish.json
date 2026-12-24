@@ -41,7 +41,7 @@
     "effects": [
       {
         "label": "Total concealment from the target",
-        "applies": "self",
+        "applies": "target",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -49,7 +49,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Total concealment from the target; ends early if you attack it or make a skill check against it.",
+        "text": "{source} has total concealment from you until {source} attacks you or makes a skill check against you.",
         "modifiers": [],
         "atResult": 0,
         "endsOn": "",
@@ -63,8 +63,14 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "givesConcealment": false,
+        "givesTotalConcealment": true,
+        "concealsAlso": "marked",
+        "endsWhenTried": "mine",
+        "marksAs": "Vanish"
       }
-    ]
+    ],
+    "inSight": true
   }
 }

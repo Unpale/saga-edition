@@ -29,21 +29,30 @@
         "text": "Next attack only, against a target in sight at point-blank range or in reach. Lost if you take another action first.",
         "modifiers": [
           {
-            "target": "attack.all",
+            "target": "attack.ranged",
             "value": 2,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "when": [
+              "pointBlank"
+            ]
           },
           {
-            "target": "damage.all",
+            "target": "damage.ranged",
             "value": 2,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "when": [
+              "pointBlank"
+            ]
+          },
+          {
+            "target": "attack.melee",
+            "value": 2
+          },
+          {
+            "target": "damage.melee",
+            "value": 2
           }
         ],
-        "action": ""
+        "action": "",
+        "endsOn": "attack"
       }
     ],
     "grantedSkills": [],

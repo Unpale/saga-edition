@@ -38,6 +38,17 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "",
+        "applies": "target",
+        "duration": "manual",
+        "atMargin": 0,
+        "damage": "floor(@negated / 2)",
+        "damageKind": "energy"
+      }
+    ],
+    "reach": 6,
+    "inSight": true
   }
 }

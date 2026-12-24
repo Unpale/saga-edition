@@ -36,8 +36,10 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "encounter",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "reach": 6,
+    "inSight": true
   }
 }

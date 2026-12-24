@@ -208,6 +208,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1247,7 +1257,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less. If you succeed it surrenders. It gets +5 if higher level than you, and the effect ends if your side attacks it.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less (+5 if it is higher level than you). If you succeed it surrenders, drops its weapons and takes no hostile action; this ends if your side attacks it. Mind-affecting.</p><p>You can hail a vehicle at half hit points or less that is no more than one size larger than yours. Roll against its commander (Will Defense 10 for a nonheroic crew), with +5 if its CL is above your heroic level or your vehicle's CL.</p>",
         "effects": [
           {
             "label": "",
@@ -1261,7 +1271,11 @@
             "addTo": "",
             "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "strikeKinds": [
+              "mindAffecting"
+            ],
+            "endsWhenHurt": true
           }
         ],
         "maxUses": 1,
@@ -1457,25 +1471,18 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees for 1 minute. No effect on targets of your level or higher.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees from you at top speed for 1 minute and cannot take standard, swift or full-round actions; this ends if it is wounded. It can spend a Force Point as a free action or reaction to negate it. No effect on targets of your level or higher. Mind-affecting fear.</p><p>Against a vehicle, roll against its commander (Will Defense 10 for a nonheroic crew). No effect if its CL is above your heroic level or your vehicle's CL. You can ready this for when a gunner on your vehicle deals such damage.</p>",
         "effects": [
           {
-            "label": "",
-            "applies": "target",
-            "duration": "minute",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Fleeing from {source} at top speed. Cannot take standard, swift or full-round actions. Ends if wounded.",
-            "modifiers": [],
-            "action": "fullRound",
-            "blocksActions": [
-              "standard",
-              "swift"
-            ]
+            "label": "Weaken its resolve",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "threshold",
+            "triggerLower": true,
+            "grants": "use",
+            "grantUse": "persuasion-weaken-resolve",
+            "uses": "1",
+            "usesPer": "round"
           }
         ],
         "maxUses": 1,
@@ -1546,6 +1553,16 @@
         "actionTimes": 1,
         "grantsUses": [
           "use-the-force-lightsaber-throw"
+        ],
+        "effects": [
+          {
+            "label": "Throw your lightsaber",
+            "applies": "self",
+            "duration": "manual",
+            "action": "standard",
+            "grants": "thrownAttack",
+            "strikeWithin": 12
+          }
         ]
       },
       "effects": [],
@@ -1608,7 +1625,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1639,7 +1656,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1670,7 +1687,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1697,6 +1714,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
@@ -1905,7 +1943,7 @@
           }
         ],
         "damage": "",
-        "halfOnMiss": false,
+        "halfOnMiss": true,
         "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
         "action": "standard",
         "actionTimes": 1,
@@ -1962,7 +2000,8 @@
         "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
         "sizeBonus": true,
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "keepNeedsHit": true
       },
       "effects": [],
       "folder": null,
@@ -2006,7 +2045,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,

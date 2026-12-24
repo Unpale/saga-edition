@@ -53,7 +53,15 @@
             "markOf": "source"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "meCovered"
+        ],
+        "within": 99
       },
       {
         "label": "Target",
@@ -67,13 +75,20 @@
         "addTo": "",
         "text": "Damaged by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "meCovered"
+        ]
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage a target with a ranged attack while lacking cover from it, allies get +2 on attacks and +5 on opposed Initiative checks against it until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a target with a ranged attack and have no cover from it, all your allies gain a +2 morale bonus on attack rolls and a +5 circumstance bonus on opposed Initiative checks against it until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

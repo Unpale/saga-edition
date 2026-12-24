@@ -10,7 +10,7 @@
     ],
     "requirements": "Any talent from the Influence, Inspiration, or Leadership talent tree",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -20,45 +20,69 @@
     "effects": [
       {
         "label": "Combat Support",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Aided by {source} on this attack (+3 instead of +2 if {source} has Weapon Focus).",
-        "modifiers": [],
-        "action": ""
+        "applies": "target",
+        "duration": "round",
+        "onlyKind": "droid",
+        "action": "standard",
+        "endsOn": "attack",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "combat",
+        "text": "Aided by {source} on its next attack.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "formula": "min(1, @owned.weaponFocus)"
+          }
+        ]
       },
       {
         "label": "Director",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Aided by {source} on this skill check (+5 instead of +2 if {source} has Skill Focus in it).",
-        "modifiers": [],
-        "action": ""
+        "applies": "target",
+        "duration": "round",
+        "onlyKind": "droid",
+        "action": "standard",
+        "endsOn": "check",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "director",
+        "text": "Aided by {source} on a check with a skill {source} is trained in.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 2
+          }
+        ]
       },
       {
         "label": "Instant Action",
-        "applies": "allies",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May take a swift action now as a free action.",
-        "modifiers": [],
-        "action": "swift"
+        "action": "swift",
+        "grantTo": "ally",
+        "givesAction": "swift",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "instant"
+      },
+      {
+        "label": "Director, with your Skill Focus",
+        "applies": "target",
+        "duration": "round",
+        "onlyKind": "droid",
+        "action": "standard",
+        "endsOn": "check",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "director",
+        "text": "Aided by {source} on a check with a skill {source} has Skill Focus in.",
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "value": 5
+          }
+        ]
       }
     ],
     "grantedSkills": [],

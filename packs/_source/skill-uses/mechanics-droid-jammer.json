@@ -67,8 +67,11 @@
         "blocksActions": [
           "standard",
           "move"
-        ]
+        ],
+        "onlyKind": "droid"
       }
-    ]
+    ],
+    "reach": 6,
+    "targetKind": "droid"
   }
 }

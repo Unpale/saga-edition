@@ -30,9 +30,13 @@
         "addTo": "",
         "text": "Cannot take standard or full-round actions on its next turn.",
         "modifiers": [],
-        "action": "fullRound",
+        "action": "",
         "blocksActions": [
           "standard"
+        ],
+        "trigger": "threshold",
+        "triggerWhen": [
+          "melee"
         ]
       }
     ],
@@ -44,7 +48,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "fullRound",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

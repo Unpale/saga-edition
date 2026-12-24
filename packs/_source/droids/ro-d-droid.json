@@ -623,7 +623,9 @@
             "duration": "round",
             "text": "No morale or insight bonuses.",
             "modifiers": [],
-            "losesTypes": [
+            "losesTypes": [],
+            "within": 99,
+            "losesEverywhere": [
               "morale",
               "insight"
             ]
@@ -689,7 +691,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 6
           }
         ],
         "maxUses": 1,

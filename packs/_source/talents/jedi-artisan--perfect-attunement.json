@@ -23,8 +23,11 @@
         "keep": "second",
         "max": 1,
         "group": "Lightsabers",
-        "confirm": true,
-        "condition": "a lightsaber you built: the Force Point counts for damage too"
+        "confirm": false,
+        "condition": "",
+        "when": [
+          "selfBuilt"
+        ]
       }
     ],
     "effects": [],

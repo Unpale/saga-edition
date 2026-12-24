@@ -42,22 +42,7 @@
     "grantedSkills": [],
     "rules": [],
     "description": "<p>As a standard action, make a DC 15 Knowledge (Tactics) check. Opponents in sight lose competence, insight and morale bonuses on attacks and dodge bonuses to Reflex Defense until your next turn. An enemy officer can oppose the check.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
-    "effects": [
-      {
-        "label": "",
-        "applies": "enemies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Loses competence, insight and morale bonuses on attack rolls, and dodge bonuses to Reflex Defense.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

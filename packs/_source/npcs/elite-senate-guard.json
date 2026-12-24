@@ -471,6 +471,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1255,7 +1265,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 6
           }
         ],
         "grantedSkills": [],
@@ -1268,7 +1279,10 @@
         "openTo": "",
         "action": "swift",
         "actionTimes": 1,
-        "shortcut": "combat"
+        "shortcut": "combat",
+        "addsClassSkills": [
+          "persuasion"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1300,17 +1314,23 @@
         "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Take an attack on an ally beside you",
+            "label": "Shield an ally beside you",
+            "applies": "target",
+            "duration": "round",
+            "action": "swift",
+            "uses": "1",
+            "usesPer": "round",
+            "usesKey": "shield",
+            "text": "Attacks on you may target {source} instead."
+          },
+          {
+            "label": "Take this attack on the ally you shield",
             "applies": "self",
             "duration": "manual",
-            "text": "",
-            "modifiers": [],
             "trigger": "allyAttacked",
-            "within": 1,
-            "action": "swift",
-            "redirects": "me",
-            "uses": "1",
-            "usesPer": "round"
+            "triggerAboutHas": "Harm's Way",
+            "asks": true,
+            "redirects": "me"
           }
         ],
         "maxUses": 1,

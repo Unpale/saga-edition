@@ -46,6 +46,39 @@
         "cost": "",
         "atMargin": 0,
         "nextDamage": "half"
+      },
+      {
+        "applies": "target",
+        "duration": "round",
+        "cost": "forcePoint",
+        "label": "Force Point: attacker flat-footed",
+        "flatFooted": true,
+        "endsOn": "attack",
+        "text": "Flat-footed against {source}'s lightsaber attack."
+      },
+      {
+        "label": "Step round the attacker",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Fluid Riposte"
+        ],
+        "needsEffect": "Half damage from the attack",
+        "grants": "move",
+        "grantSquares": "4",
+        "grantSafe": true
+      },
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "label": "Djem So: a Force Point for the talent",
+        "atMargin": 0,
+        "needsItem": "Djem So",
+        "reserveForce": 1,
+        "reserveFor": [
+          "Djem So"
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. Used as a reaction when an adjacent enemy makes a melee attack against you. If your check equals or exceeds the incoming attack roll, that attack deals half damage on a hit. You may then move to any other square adjacent to the attacker without provoking attacks of opportunity and make one lightsaber melee attack against it.</p>",

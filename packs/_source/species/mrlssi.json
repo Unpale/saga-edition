@@ -20,7 +20,7 @@
     "size": "small",
     "speed": 4,
     "bonusFeats": 0,
-    "bonusTrainedSkills": 1,
+    "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "conditionalFeats": [
       {
@@ -50,6 +50,9 @@
     "knows": [
       "Basic",
       "Mrlsstese"
+    ],
+    "featChoices": [
+      "Skill Training (Knowledge (Bureaucracy)) | Skill Training (Knowledge (Galactic Lore)) | Skill Training (Knowledge (Life Sciences)) | Skill Training (Knowledge (Physical Sciences)) | Skill Training (Knowledge (Social Sciences)) | Skill Training (Knowledge (Tactics)) | Skill Training (Knowledge (Technology))"
     ]
   },
   "effects": [],

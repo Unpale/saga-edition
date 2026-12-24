@@ -37,7 +37,7 @@
           "grapple"
         ],
         "action": "reaction",
-        "grants": "meleeAttack"
+        "grants": "grab"
       }
     ],
     "bonusTrainedSkills": 0,

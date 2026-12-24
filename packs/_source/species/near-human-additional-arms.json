@@ -57,10 +57,12 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [
-          "fullAttack"
-        ],
-        "action": ""
+        "when": [],
+        "action": "",
+        "whenAny": [
+          "fullAttack",
+          "twoWeapons"
+        ]
       }
     ],
     "effects": [],

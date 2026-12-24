@@ -21,18 +21,14 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "One of your minions: no step down, hit points back",
+        "applies": "self",
         "duration": "manual",
-        "steps": 1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": ""
+        "trigger": "allyThreshold",
+        "action": "reaction",
+        "asks": true,
+        "noSteps": true,
+        "cutBy": "@heroicLevel"
       }
     ],
     "grantedSkills": [],
@@ -43,12 +39,10 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat",
-    "answers": [
-      "allyHurt"
-    ]
+    "answers": []
   },
   "effects": [],
   "folder": null,

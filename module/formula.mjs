@@ -87,6 +87,7 @@ export function formulaData({ system, classes = [], talents = [], feats = [], fo
   return {
     level: system.level,
     halfLevel: system.halfLevel ?? Math.floor(system.level / 2),
+    hpMax: system.hp?.max ?? 0,
     heroicLevel: system.heroicLevel ?? system.level,
     // Levels in each class; talents and feats that are switched on now.
     levels: classes.reduce((all, c) => { const key = oneWord(c.name); all[key] = (all[key] ?? 0) + (c.system.levels ?? 0); return all; }, {}),

@@ -241,7 +241,8 @@
             "text": "Removes the burrowed droch.",
             "ends": true
           }
-        ]
+        ],
+        "setsHazard": "Death Seed Plague"
       },
       "folder": null,
       "sort": 5000

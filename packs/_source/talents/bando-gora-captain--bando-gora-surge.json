@@ -21,14 +21,15 @@
         "applies": "self",
         "duration": "encounter",
         "steps": 0,
-        "tempHp": "5 + @level",
+        "tempHp": "5 + @heroicLevel",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Bando Gora surge.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "conditionUp"
       }
     ],
     "grantedSkills": [],

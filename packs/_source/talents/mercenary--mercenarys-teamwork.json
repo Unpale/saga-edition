@@ -22,7 +22,8 @@
         "value": 2,
         "keep": "second",
         "max": 1,
-        "perAlly": "targetDamagedByAlly"
+        "perAlly": "targetDamagedByAlly",
+        "perAllyMost": 5
       }
     ],
     "effects": [],

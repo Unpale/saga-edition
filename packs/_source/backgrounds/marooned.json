@@ -17,24 +17,18 @@
     "language": "",
     "modifiers": [
       {
-        "target": "skill.treatInjury",
-        "value": 5,
+        "target": "use.noSelf",
+        "value": 1,
         "formula": "",
         "type": "",
-        "condition": "first aid on yourself: no penalty",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "skillUse": "treat-injury-first-aid"
-      },
-      {
-        "target": "skill.mechanics",
-        "value": 5,
-        "formula": "",
-        "type": "",
-        "condition": "a droid repairing itself: no penalty",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "mechanics-repair"
+        "skillUse": "",
+        "onlyFor": [
+          "treat-injury-first-aid",
+          "mechanics-repair"
+        ]
       }
     ],
     "grantsFeats": [],

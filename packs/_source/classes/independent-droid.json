@@ -66,83 +66,98 @@
       {
         "label": "Independent Spirit: Reflex",
         "applies": "self",
-        "duration": "round",
+        "duration": "manual",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Against a single attack roll or skill check.",
-        "modifiers": [
-          {
-            "target": "defense.reflex",
-            "value": 0,
-            "formula": "floor(@classLevel / 2)",
-            "type": "morale",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "text": "",
+        "modifiers": [],
         "action": "reaction",
         "uses": "1",
         "usesKey": "independent-spirit",
-        "fromLevel": 2
+        "fromLevel": 2,
+        "trigger": "attacked",
+        "triggerVersus": "reflex",
+        "addsToRoll": "-floor(@classLevel / 2)"
       },
       {
         "label": "Independent Spirit: Fortitude",
         "applies": "self",
-        "duration": "round",
+        "duration": "manual",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Against a single attack roll or skill check.",
-        "modifiers": [
-          {
-            "target": "defense.fortitude",
-            "value": 0,
-            "formula": "floor(@classLevel / 2)",
-            "type": "morale",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "text": "",
+        "modifiers": [],
         "action": "reaction",
         "uses": "1",
         "usesKey": "independent-spirit",
-        "fromLevel": 2
+        "fromLevel": 2,
+        "trigger": "attacked",
+        "triggerVersus": "fortitude",
+        "addsToRoll": "-floor(@classLevel / 2)"
       },
       {
         "label": "Independent Spirit: Will",
         "applies": "self",
-        "duration": "round",
+        "duration": "manual",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Against a single attack roll or skill check.",
-        "modifiers": [
-          {
-            "target": "defense.will",
-            "value": 0,
-            "formula": "floor(@classLevel / 2)",
-            "type": "morale",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "text": "",
+        "modifiers": [],
         "action": "reaction",
         "uses": "1",
         "usesKey": "independent-spirit",
-        "fromLevel": 2
+        "fromLevel": 2,
+        "trigger": "attacked",
+        "triggerVersus": "will",
+        "addsToRoll": "-floor(@classLevel / 2)"
+      },
+      {
+        "label": "Independent Spirit: Reflex",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "uses": "1",
+        "usesKey": "independent-spirit",
+        "fromLevel": 2,
+        "trigger": "beaten",
+        "triggerVersus": "reflex",
+        "addsToRoll": "-floor(@classLevel / 2)"
+      },
+      {
+        "label": "Independent Spirit: Fortitude",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "uses": "1",
+        "usesKey": "independent-spirit",
+        "fromLevel": 2,
+        "trigger": "beaten",
+        "triggerVersus": "fortitude",
+        "addsToRoll": "-floor(@classLevel / 2)"
+      },
+      {
+        "label": "Independent Spirit: Will",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "uses": "1",
+        "usesKey": "independent-spirit",
+        "fromLevel": 2,
+        "trigger": "beaten",
+        "triggerVersus": "will",
+        "addsToRoll": "-floor(@classLevel / 2)"
       }
     ],
     "rules": [

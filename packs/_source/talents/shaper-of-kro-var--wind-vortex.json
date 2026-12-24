@@ -26,19 +26,26 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Concealment from all targets.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
             "value": 2,
-            "condition": "against thrown weapons",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": "circumstance"
+            "type": "circumstance",
+            "whenAny": [
+              "thrown",
+              "thrownWeapon"
+            ]
           }
         ],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "statuses": [
+          "concealed"
+        ]
       }
     ],
     "grantedSkills": [],

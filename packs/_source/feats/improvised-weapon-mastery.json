@@ -40,36 +40,14 @@
         "confirm": false,
         "state": [],
         "dice": 0
-      },
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "Improvised Weapon Mastery: counts as a simple weapon, no penalty",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "improvised"
-        ],
-        "action": "",
-        "state": [],
-        "confirm": false,
-        "dice": 0
       }
     ],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
-    "rules": [],
+    "rules": [
+      "improvisedProficient"
+    ],
     "description": "<p>Improvised weapons count as simple weapons for you: no penalty, and talents and feats for simple weapons apply. They deal +1d6 damage on a hit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

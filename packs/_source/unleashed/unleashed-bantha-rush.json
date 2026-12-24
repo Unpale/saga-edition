@@ -11,7 +11,15 @@
     "power": "",
     "action": "",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Pushed 5 squares farther, knocked prone",
+        "applies": "target",
+        "duration": "manual",
+        "pushes": 5,
+        "prone": true
+      }
+    ],
     "description": "<p>Use it with Bantha Rush: you move the target 5 squares farther and it is knocked prone.</p>"
   },
   "effects": [],

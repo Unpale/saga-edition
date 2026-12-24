@@ -18,26 +18,20 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "{source} aided you: +5 on your next attack roll against that opponent.",
+        "label": "Aid an attack for +5",
+        "applies": "self",
+        "duration": "thisTurn",
+        "action": "free",
+        "text": "Aid Another on an attack gives +5 in place of +2.",
         "modifiers": [
           {
-            "target": "attack.all",
-            "value": 5,
-            "condition": "next attack roll against the opponent {source} aided against",
-            "group": "",
-            "useSkill": ""
+            "target": "aid.given",
+            "value": 3,
+            "onlyFor": [
+              "attack"
+            ]
           }
-        ],
-        "action": ""
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

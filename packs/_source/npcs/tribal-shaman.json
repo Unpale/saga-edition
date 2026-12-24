@@ -207,6 +207,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -354,6 +364,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -920,7 +940,9 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "clearsPersistent": true
           }
         ],
         "maxUses": 1,
@@ -988,6 +1010,18 @@
         "actionTimes": 1,
         "grantsUses": [
           "use-the-force-force-focus"
+        ],
+        "effects": [
+          {
+            "label": "Regain a spent power",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "use-the-force-force-focus"
+            ],
+            "regains": "power"
+          }
         ]
       },
       "effects": [],
@@ -1187,7 +1221,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -1204,6 +1243,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",

@@ -40,7 +40,12 @@
             "special": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "slashing"
+        ],
+        "triggerGroup": "@specialized"
       }
     ],
     "grantedSkills": [],

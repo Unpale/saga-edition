@@ -29,7 +29,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Roll With It damage reduction.",
+        "text": "",
         "modifiers": [
           {
             "target": "dr",
@@ -40,7 +40,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "tookForAlly"
       }
     ],
     "grantedSkills": [],

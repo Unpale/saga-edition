@@ -21,28 +21,19 @@
         "condition": "drawn and ignited at no action",
         "group": "Lightsabers",
         "per": "turn"
-      },
-      {
-        "target": "skill.initiative",
-        "value": 0,
-        "condition": "surprised while carrying a lightsaber: you may still draw, ignite and make one attack in the surprise round",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Draw, ignite and make one attack",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "surprised",
+        "actsSurprised": true,
+        "asks": true,
+        "text": "Only with a lightsaber in hand or at the belt: one attack and nothing else in the surprise round."
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

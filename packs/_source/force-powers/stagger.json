@@ -40,6 +40,15 @@
           "Stagger"
         ],
         "pushes": 1
+      },
+      {
+        "label": "Force Point: every adjacent enemy",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "setArea": "adjacent",
+        "setAreaRadius": 1,
+        "setAreaWho": "enemies"
       }
     ],
     "description": "<p>A telekinetic shove against a creature next to you. If your Use the Force check equals or beats its Fortitude Defense, it takes Force damage and is pushed 1 square away from you. The push does not provoke attacks of opportunity.</p>",

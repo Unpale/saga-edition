@@ -15,7 +15,30 @@
     "weaponGroup": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "The squad moves 2 squares",
+        "applies": "self",
+        "duration": "manual",
+        "action": "move",
+        "grantTo": "allies",
+        "within": 99,
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true,
+        "squad": "squad",
+        "squadMost": "max(1, @levels.eliteTrooper + @abilities.cha.mod)"
+      },
+      {
+        "label": "You move with them",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

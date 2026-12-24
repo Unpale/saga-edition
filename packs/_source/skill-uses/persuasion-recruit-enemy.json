@@ -72,6 +72,10 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "targetKind": "living",
+    "effectKinds": [
+      "mindAffecting"
     ]
   }
 }

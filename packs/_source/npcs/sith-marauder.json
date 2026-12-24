@@ -1068,7 +1068,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1299,7 +1299,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1330,7 +1330,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1361,7 +1361,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1388,6 +1388,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",

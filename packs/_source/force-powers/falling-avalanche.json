@@ -63,7 +63,155 @@
         "text": "",
         "modifiers": [],
         "cost": "forcePoint",
-        "prone": true
+        "prone": true,
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "triggerSize": 1
+      },
+      {
+        "label": "DC 15: push up to 1",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 15,
+        "text": "If your lightsaber attack deals damage, push the target up to 1 square and follow it."
+      },
+      {
+        "label": "DC 20: push up to 2",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 20,
+        "text": "If your lightsaber attack deals damage, push the target up to 2 squares and follow it."
+      },
+      {
+        "label": "DC 25: push up to 3",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 25,
+        "text": "If your lightsaber attack deals damage, push the target up to 3 squares and follow it."
+      },
+      {
+        "label": "DC 30: push up to 4",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 30,
+        "text": "If your lightsaber attack deals damage, push the target up to 4 squares and follow it."
+      },
+      {
+        "label": "Push it 1 square",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 15: push",
+        "triggerSize": 1,
+        "pushes": 1
+      },
+      {
+        "label": "Follow it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 15: push",
+        "triggerSize": 1,
+        "grants": "move",
+        "grantSquares": "1",
+        "grantSafe": true
+      },
+      {
+        "label": "Push it 2 squares",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 20: push",
+        "triggerSize": 1,
+        "pushes": 2
+      },
+      {
+        "label": "Follow it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 20: push",
+        "triggerSize": 1,
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
+      },
+      {
+        "label": "Push it 3 squares",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 25: push",
+        "triggerSize": 1,
+        "pushes": 3
+      },
+      {
+        "label": "Follow it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 25: push",
+        "triggerSize": 1,
+        "grants": "move",
+        "grantSquares": "3",
+        "grantSafe": true
+      },
+      {
+        "label": "Push it 4 squares",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 30: push",
+        "triggerSize": 1,
+        "pushes": 4
+      },
+      {
+        "label": "Follow it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerTags": [
+          "Falling Avalanche"
+        ],
+        "needsEffect": "DC 30: push",
+        "triggerSize": 1,
+        "grants": "move",
+        "grantSquares": "4",
+        "grantSafe": true
+      },
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "label": "Djem So: a Force Point for the talent",
+        "atResult": 1,
+        "needsItem": "Djem So",
+        "reserveForce": 1,
+        "reserveFor": [
+          "Djem So"
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack against an enemy no more than one size category larger than you. If it deals damage you may push the enemy back and follow it. Neither movement provokes attacks of opportunity. A grabbed or grappled target cannot be moved.</p>",

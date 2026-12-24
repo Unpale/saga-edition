@@ -58,18 +58,35 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "target",
+        "label": "Dark Side Score +1",
+        "applies": "self",
         "duration": "manual",
-        "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Persistent condition from {source}; removed only by 8 hours of rest.",
-        "modifiers": [],
-        "action": ""
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-drain-knowledge"
+        ],
+        "raisesDarkSide": 1
+      },
+      {
+        "label": "Dark Side Score +1",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "use-the-force-drain-knowledge"
+        ],
+        "raisesDarkSide": 1
+      },
+      {
+        "label": "Drained knowledge",
+        "applies": "self",
+        "duration": "day",
+        "takesSkill": true,
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-drain-knowledge"
+        ],
+        "text": "Trained in it for a day, or Skill Focus in it if already trained."
       }
     ],
     "grantedSkills": [],

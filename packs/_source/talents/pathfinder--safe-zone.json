@@ -45,13 +45,16 @@
             "type": "circumstance"
           }
         ],
-        "action": ""
+        "action": "",
+        "placesZone": 4,
+        "inZone": "start",
+        "anchor": "recipient"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, mark a 4 by 4 square area that includes your square. Allies starting their turn inside get +2 to Fortitude and Will Defense until their next turn. Lasts the encounter; one zone at a time, and a new one cannot overlap the old.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, mark a 4 by 4 square area that includes your square. Allies who start their turn inside get a +2 circumstance bonus to Fortitude and Will Defense until the start of their next turn. The zone lasts until the end of the encounter and you can have only one: a new one replaces the old, may not share a square with it, and may not overlap another Pathfinder's zone.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

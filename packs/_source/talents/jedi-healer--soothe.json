@@ -17,32 +17,22 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Target",
-        "applies": "allies",
+        "label": "+1 step in place of the healing; you move -1 step",
+        "applies": "target",
         "duration": "manual",
         "steps": 1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": ""
+        "powerFor": [
+          "Vital Transfer"
+        ],
+        "optional": true,
+        "insteadOf": true
       },
       {
-        "label": "Self",
+        "label": "What it costs you",
         "applies": "self",
         "duration": "manual",
         "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": ""
+        "alongside": true
       }
     ],
     "grantedSkills": [],

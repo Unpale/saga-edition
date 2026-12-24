@@ -220,6 +220,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -867,7 +877,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -928,7 +939,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less. If you succeed it surrenders. It gets +5 if higher level than you, and the effect ends if your side attacks it.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less (+5 if it is higher level than you). If you succeed it surrenders, drops its weapons and takes no hostile action; this ends if your side attacks it. Mind-affecting.</p><p>You can hail a vehicle at half hit points or less that is no more than one size larger than yours. Roll against its commander (Will Defense 10 for a nonheroic crew), with +5 if its CL is above your heroic level or your vehicle's CL.</p>",
         "effects": [
           {
             "label": "",
@@ -942,7 +953,11 @@
             "addTo": "",
             "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "strikeKinds": [
+              "mindAffecting"
+            ],
+            "endsWhenHurt": true
           }
         ],
         "maxUses": 1,
@@ -1000,7 +1015,7 @@
             "max": 1,
             "used": 0,
             "when": [],
-            "action": "swift",
+            "action": "",
             "skillUse": "persuasion-fluster"
           }
         ],
@@ -1017,10 +1032,13 @@
             "addTo": "",
             "text": "Can take only a single swift action on its next turn.",
             "modifiers": [],
-            "action": "swift",
+            "action": "standard",
             "blocksActions": [
               "standard",
               "move"
+            ],
+            "strikeKinds": [
+              "mindAffecting"
             ]
           }
         ],
@@ -1369,25 +1387,18 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees for 1 minute. No effect on targets of your level or higher.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees from you at top speed for 1 minute and cannot take standard, swift or full-round actions; this ends if it is wounded. It can spend a Force Point as a free action or reaction to negate it. No effect on targets of your level or higher. Mind-affecting fear.</p><p>Against a vehicle, roll against its commander (Will Defense 10 for a nonheroic crew). No effect if its CL is above your heroic level or your vehicle's CL. You can ready this for when a gunner on your vehicle deals such damage.</p>",
         "effects": [
           {
-            "label": "",
-            "applies": "target",
-            "duration": "minute",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Fleeing from {source} at top speed. Cannot take standard, swift or full-round actions. Ends if wounded.",
-            "modifiers": [],
-            "action": "fullRound",
-            "blocksActions": [
-              "standard",
-              "swift"
-            ]
+            "label": "Weaken its resolve",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "threshold",
+            "triggerLower": true,
+            "grants": "use",
+            "grantUse": "persuasion-weaken-resolve",
+            "uses": "1",
+            "usesPer": "round"
           }
         ],
         "maxUses": 1,

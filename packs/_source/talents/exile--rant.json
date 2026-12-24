@@ -27,7 +27,20 @@
         "triggerNear": 6,
         "asks": true,
         "losesAction": "move",
-        "text": "Instead of the usual result; one ally takes a move action at once."
+        "text": ""
+      },
+      {
+        "label": "An ally takes a move action",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-intimidate"
+        ],
+        "triggerNear": 6,
+        "asks": true,
+        "grantTo": "ally",
+        "givesAction": "move"
       }
     ],
     "grantedSkills": [],

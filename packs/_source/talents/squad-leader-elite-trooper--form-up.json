@@ -21,7 +21,7 @@
         "applies": "allies",
         "duration": "turnEnd",
         "steps": 0,
-        "text": "+2 morale bonus to Reflex Defense while within 6 squares of another member of the squad.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -29,7 +29,27 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "type": "morale"
+            "type": "morale",
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "squad"
+          }
+        ],
+        "squad": "squad",
+        "squadMost": "max(1, @levels.eliteTrooper + @abilities.cha.mod)"
+      },
+      {
+        "applies": "self",
+        "duration": "turnEnd",
+        "alongside": true,
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "type": "morale",
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "squad"
           }
         ]
       }

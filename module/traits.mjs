@@ -10,7 +10,7 @@ import { SAGA } from "./config.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 
 /** The weapon.… modifiers there are. */
-export const TRAITS = ["accurate", "steady", "closer", "pointBlank", "bands", "asPistol", "autofire", "brace", "opportunity", "dieStep", "light", "canAutofire", "double", "clubEnd", "throwRange"];
+export const TRAITS = ["accurate", "steady", "closer", "pointBlank", "bands", "asPistol", "autofire", "brace", "opportunity", "dieStep", "light", "canAutofire", "double", "clubEnd", "throwRange", "smaller"];
 
 /** Dice of a formula so many sizes larger: d4, d6, d8, d10, d12 and no further. */
 export function largerDice(formula, steps) {
@@ -34,6 +34,8 @@ export function traitsOn(s, of) {
   if ( of("canAutofire") && s.ranged && !s.autofire ) out.autofire = true;
   if ( of("clubEnd") && !s.damage2 ) out.damage2 = SAGA.club.damage;
   if ( of("throwRange") ) { const n = Math.max(1, of("throwRange")); out.ranges = `${n}/${n}/${n}/${n}`; }
+  // (So many sizes smaller in these hands.)
+  if ( of("smaller") && s.size ) { const order = Object.keys(SAGA.sizes); out.size = order[Math.max(0, order.indexOf(s.size) - of("smaller"))] ?? s.size; }
   if ( of("double") && !s.damage2 ) out.damage2 = largerDice(s.damage, of("dieStep"));
   if ( of("dieStep") ) { out.damage = largerDice(s.damage, of("dieStep")); if ( s.damage2 ) out.damage2 = largerDice(s.damage2, of("dieStep")); }
   return out;

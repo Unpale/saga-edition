@@ -939,49 +939,7 @@
         "grantedSkills": [],
         "rules": [],
         "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check to designate a target. You and allies who can hear you deal +1d6 damage to it until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
-        "effects": [
-          {
-            "label": "Allies",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Assaulting {source}'s designated target.",
-            "modifiers": [
-              {
-                "target": "damage.all",
-                "value": 0,
-                "type": "",
-                "condition": "against {source}'s designated target: +1d6",
-                "group": "",
-                "useSkill": "",
-                "marked": true,
-                "markedBy": "Assault Tactics",
-                "markOf": "source",
-                "extraDamage": "1d6"
-              }
-            ],
-            "action": ""
-          },
-          {
-            "label": "Target",
-            "applies": "target",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Designated by {source}.",
-            "modifiers": [],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1104,7 +1062,13 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "attack",
+            "triggerWhen": [
+              "ranged"
+            ],
+            "triggerGroup": "Pistols, Rifles",
+            "within": 6
           }
         ],
         "maxUses": 1,
@@ -1165,57 +1129,93 @@
         "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check. You and allies gain +1 on attacks against flanked opponents or +1 Reflex Defense against attacks of opportunity until your next turn. +2 if you have Born Leader or Battle Analysis.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Flank attack",
+            "label": "Flank attack: allies",
             "applies": "allies",
+            "within": 99,
             "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "knowledge-deployment-tactics"
+            ],
+            "asks": true,
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": 1,
                 "type": "competence",
-                "condition": "against flanked opponents (+2 if {source} has Born Leader or Battle Analysis)",
-                "group": "",
-                "useSkill": ""
+                "formula": "1 + min(1, @owned.bornLeader + @owned.battleAnalysis)",
+                "when": [
+                  "flanking"
+                ]
               }
-            ],
-            "action": ""
+            ]
           },
           {
-            "label": "Dodge",
-            "applies": "allies",
+            "label": "Flank attack: you",
+            "applies": "self",
             "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "knowledge-deployment-tactics"
+            ],
+            "asks": true,
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "type": "competence",
+                "formula": "1 + min(1, @owned.bornLeader + @owned.battleAnalysis)",
+                "when": [
+                  "flanking"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Dodge: allies",
+            "applies": "allies",
+            "within": 99,
+            "duration": "round",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "knowledge-deployment-tactics"
+            ],
+            "asks": true,
             "modifiers": [
               {
                 "target": "defense.reflex",
-                "value": 1,
                 "type": "dodge",
-                "condition": "against attacks of opportunity (+2 if {source} has Born Leader or Battle Analysis)",
-                "group": "",
-                "useSkill": ""
+                "formula": "1 + min(1, @owned.bornLeader + @owned.battleAnalysis)",
+                "when": [
+                  "opportunity"
+                ]
               }
+            ]
+          },
+          {
+            "label": "Dodge: you",
+            "applies": "self",
+            "duration": "round",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "knowledge-deployment-tactics"
             ],
-            "action": ""
+            "asks": true,
+            "modifiers": [
+              {
+                "target": "defense.reflex",
+                "type": "dodge",
+                "formula": "1 + min(1, @owned.bornLeader + @owned.battleAnalysis)",
+                "when": [
+                  "opportunity"
+                ]
+              }
+            ]
           }
         ],
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "move",
+        "action": "",
         "actionTimes": 1,
         "grantsUses": [
           "knowledge-deployment-tactics"

@@ -27,19 +27,20 @@
         "on": "",
         "rollTarget": "",
         "group": "",
-        "addTo": "Safe Zone",
+        "addTo": "",
         "text": "Catching a second wind here restores extra hit points equal to {source}'s class level.",
         "modifiers": [
           {
             "target": "secondWind",
             "value": 0,
             "formula": "@classLevel",
-            "condition": "extra hit points in {source}'s Safe Zone",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "inZone": "secondWind"
       }
     ],
     "grantedSkills": [],

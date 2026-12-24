@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -23,60 +23,61 @@
         "label": "Blurring Burst",
         "applies": "self",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "action": "move",
+        "uses": "1",
+        "usesPer": "encounter",
+        "grants": "move",
+        "grantSquares": "@speed",
         "modifiers": [
           {
             "target": "defense.reflex",
-            "value": 2,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "value": 2
           }
-        ],
-        "action": ""
+        ]
       },
       {
         "label": "Sudden Assault",
         "applies": "self",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "No Reflex Defense penalty for this charge.",
-        "modifiers": [],
-        "action": ""
+        "action": "free",
+        "uses": "1",
+        "usesPer": "encounter",
+        "text": "Your charge costs you no Reflex Defense.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2
+          }
+        ]
       },
       {
         "label": "Weaving Stride",
         "applies": "self",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "action": "move",
+        "uses": "1",
+        "usesPer": "encounter",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "text": "+2 dodge bonus to Reflex Defense for each attack of opportunity made against you on the way."
+      },
+      {
+        "label": "One more attack of opportunity",
+        "applies": "self",
+        "duration": "round",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "opportunity"
+        ],
+        "needsEffect": "Weaving Stride",
+        "stackTo": 20,
         "modifiers": [
           {
             "target": "defense.reflex",
             "value": 2,
-            "condition": "for each attack of opportunity made against you during the move (cumulative)",
-            "group": "",
-            "useSkill": "",
             "type": "dodge"
           }
-        ],
-        "action": ""
+        ]
       }
     ],
     "grantedSkills": [],

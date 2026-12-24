@@ -51,7 +51,11 @@
         "addTo": "",
         "text": "Cannot attack {source} or any vehicle {source} occupies. Ends if you are attacked. Mind-affecting.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "strikeKinds": [
+          "mindAffecting"
+        ],
+        "endsWhenHurt": true
       }
     ],
     "grantedSkills": [],

@@ -37,7 +37,13 @@
           }
         ],
         "action": "",
-        "endsOn": "attack"
+        "endsOn": "attack",
+        "trigger": "allyDealt",
+        "triggerWhen": [
+          "lightsaber"
+        ],
+        "nearDealer": true,
+        "triggerNear": 12
       }
     ],
     "grantedSkills": [],

@@ -26,9 +26,16 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Denied Dexterity bonus to Reflex Defense.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "statuses": [],
+        "rules": [
+          "noDexterity"
+        ],
+        "trigger": "allySecondWind",
+        "nearOther": true,
+        "within": 2
       }
     ],
     "grantedSkills": [],

@@ -20,11 +20,10 @@
       {
         "applies": "enemies",
         "duration": "encounter",
-        "label": "Coup de grace: all opponents in sight are shaken",
-        "trigger": "drop",
+        "label": "All opponents in sight: -1 step",
+        "trigger": "hit",
         "triggerWhen": [
-          "targetHelpless",
-          "melee"
+          "coupDeGrace"
         ],
         "asks": true,
         "within": 30,

@@ -19,27 +19,11 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Moved by {source} to a legal square adjacent to them; this movement does not provoke attacks of opportunity.",
-        "modifiers": [],
-        "action": "reaction"
-      },
-      {
-        "applies": "self",
+        "label": "Change places with the ally you shield",
+        "applies": "target",
         "duration": "manual",
-        "label": "Move into the ally's square",
         "action": "reaction",
-        "grants": "move",
-        "grantSquares": "1",
-        "grantSafe": true
+        "swaps": true
       }
     ],
     "grantedSkills": [],

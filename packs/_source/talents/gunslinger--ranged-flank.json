@@ -22,7 +22,8 @@
         "label": "Flank it from here",
         "action": "swift",
         "flanksFrom": true,
-        "text": "Flanked at range by {source}."
+        "text": "Flanked at range by {source}.",
+        "markLimit": 1
       }
     ],
     "grantedSkills": [],

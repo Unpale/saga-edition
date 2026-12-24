@@ -28,9 +28,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Power of Hatred bonus hit points (only for allies below half hit points).",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "belowHalfOnly": true,
+        "within": 99
       }
     ],
     "grantedSkills": [],

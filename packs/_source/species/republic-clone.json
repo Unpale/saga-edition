@@ -109,7 +109,8 @@
     "actionTimes": 1,
     "knows": [
       "Basic"
-    ]
+    ],
+    "startingScores": "str 15, dex 13, con 10, int 12, wis 10, cha 8"
   },
   "effects": [],
   "folder": null,

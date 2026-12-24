@@ -27,7 +27,7 @@
         "trigger": "miss",
         "triggerWhen": [
           "ranged",
-          "cover"
+          "softCover"
         ],
         "grants": "rangedAttack",
         "uses": "1",

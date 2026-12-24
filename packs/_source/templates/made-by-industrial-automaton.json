@@ -16,7 +16,16 @@
       "kind": "droid",
       "summary": "Familiar to technicians: trained in Mechanics, it adds its Intelligence bonus (a"
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "aid.given",
+        "value": 0,
+        "formula": "max(1, @abilities.int.mod)",
+        "onlyFor": [
+          "mechanics"
+        ]
+      }
+    ],
     "rules": [],
     "immune": [],
     "effects": []

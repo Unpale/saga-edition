@@ -487,12 +487,10 @@
       "type": "hazard",
       "img": "icons/svg/hazard.svg",
       "system": {
-        "description": "<p>A Large or smaller creature it pinned and crushed last round that has not escaped the grapple is enveloped: it takes 2d8+30 damage and can neither try to break the grapple nor escape on its own afterward.</p>",
+        "description": "<p>A Large or smaller creature it pinned and crushed last round that has not escaped the grapple is enveloped: it takes 2d8+30 damage and can neither try to break the grapple nor escape on its own afterward.</p><p>It can envelop one Large creature, two Medium, or four Small or smaller at a time.</p>",
         "defense": "",
-        "damage": "2d8+30",
-        "statuses": [
-          "grappled"
-        ],
+        "damage": "",
+        "statuses": [],
         "trigger": "A Large or smaller creature it pinned and crushed last round is still in the grapple.",
         "effect": "Enveloped: cannot try to break the grapple or escape on its own.",
         "effects": [
@@ -510,7 +508,10 @@
             "label": "Envelop",
             "trigger": "holdingTurnStart",
             "damage": "2d8+30",
-            "triggerOtherHas": "Crushed by"
+            "triggerOtherHas": "Crushed by",
+            "sizeUpTo": "large",
+            "noEscape": true,
+            "whileHeld": true
           }
         ]
       },

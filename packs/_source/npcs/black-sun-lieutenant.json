@@ -212,6 +212,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1023,7 +1033,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, allies in sight gain a +1 morale bonus on attack rolls and skill checks for the rest of the encounter, or until you are unconscious or dead. They need not stay in sight. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -1035,7 +1045,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Inspired by {source}.",
+            "text": "Inspired by {source}. Ends if {source} falls unconscious or dies.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1054,7 +1064,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1100,7 +1111,9 @@
             "duration": "round",
             "text": "No morale or insight bonuses.",
             "modifiers": [],
-            "losesTypes": [
+            "losesTypes": [],
+            "within": 99,
+            "losesEverywhere": [
               "morale",
               "insight"
             ]
@@ -1157,7 +1170,7 @@
             "modifiers": [
               {
                 "target": "aid.given",
-                "value": 1,
+                "value": 0,
                 "condition": "",
                 "group": "",
                 "useSkill": "",
@@ -1172,10 +1185,12 @@
                 "max": 1,
                 "used": 0,
                 "when": [],
-                "action": ""
+                "action": "",
+                "formula": "min(5, @owned.coordinate)"
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1450,7 +1465,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 6
           }
         ],
         "maxUses": 1,

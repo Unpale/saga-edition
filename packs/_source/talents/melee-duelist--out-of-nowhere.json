@@ -17,11 +17,15 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "after a successful feint, with a light melee weapon or lightsaber",
+        "label": "With a light melee weapon or lightsaber",
         "applies": "self",
         "duration": "manual",
         "action": "free",
-        "grants": "meleeAttack"
+        "grants": "meleeAttack",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "deception-feint"
+        ]
       }
     ],
     "grantedSkills": [],

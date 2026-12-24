@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "You have no cover against an enemy who sees you",
         "applies": "self",
         "duration": "encounter",
         "steps": 0,
@@ -30,13 +30,15 @@
         "addTo": "",
         "text": "Bonus hit points from Luck Favors the Bold.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "turnStart",
+        "asks": true
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>If an aware enemy in sight has no cover against you, at the start of your turn you gain bonus hit points equal to 5 + half your heroic level. They do not stack and vanish at the end of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>At the start of your turn, if you are conscious and at least one enemy in sight is aware of you and you have no cover against it, gain bonus hit points equal to 5 + half your heroic level. They do not stack and are lost at the end of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

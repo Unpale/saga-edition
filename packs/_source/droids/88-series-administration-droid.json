@@ -255,6 +255,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -637,7 +647,7 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "",
+        "action": "swift",
         "actionTimes": 1
       },
       "effects": [],

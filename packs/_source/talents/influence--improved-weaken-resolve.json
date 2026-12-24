@@ -23,22 +23,22 @@
     "description": "<p>A target fleeing from your Weaken Resolve does not stop when it is wounded.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
-        "label": "",
+        "label": "Flees even when wounded",
         "applies": "target",
         "duration": "minute",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Fleeing from {source} at top speed. Cannot take standard, swift or full-round actions. Does not end when wounded.",
-        "modifiers": [],
-        "action": "fullRound",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-weaken-resolve"
+        ],
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ],
         "blocksActions": [
           "standard",
           "swift"
-        ]
+        ],
+        "text": "Fleeing from {source} at top speed. Being wounded does not end it."
       }
     ],
     "maxUses": 1,
@@ -47,7 +47,7 @@
     "openTo": "",
     "action": "",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": ""
   },
   "effects": [],
   "folder": null,

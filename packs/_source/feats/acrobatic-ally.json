@@ -39,18 +39,14 @@
     ],
     "effects": [
       {
-        "label": "Tossed",
-        "applies": "allies",
+        "label": "Toss up to 2 squares",
+        "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "{source} tosses you up to 2 squares to a square of their choice; this is a free action for you.",
-        "modifiers": [],
-        "action": ""
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "acrobatics-acrobatic-ally"
+        ],
+        "pushes": 2
       }
     ],
     "bonusTrainedSkills": 0,

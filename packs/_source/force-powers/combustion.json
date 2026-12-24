@@ -30,18 +30,21 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "On fire",
-        "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "On fire from {source}: the fire attacks each round with the power's Use the Force check result as its attack bonus.",
-        "modifiers": [],
-        "atResult": 1
+        "label": "Its fires use the check",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 1,
+        "text": "Fires this power starts attack with its Use the Force check result.",
+        "modifiers": [
+          {
+            "target": "hazard.attack",
+            "value": 0,
+            "formula": "@total",
+            "onlyFor": [
+              "Combustion"
+            ]
+          }
+        ]
       },
       {
         "label": "Force Point: -1 step",
@@ -55,14 +58,26 @@
         "addTo": "",
         "text": "One target hit by the power moves 1 step down the condition track.",
         "modifiers": [],
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "onOne": true
+      },
+      {
+        "label": "It catches fire",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "powerHit",
+        "triggerTags": [
+          "Combustion"
+        ],
+        "setsHazard": "Fire"
       }
     ],
     "description": "<p>An area attack of sparks. Each target whose Fortitude Defense the check equals or beats takes fire damage and catches fire. The fire uses your Use the Force check result as its attack bonus each round it burns, in place of its normal one.</p>",
     "areaAttack": true,
     "area": "square",
     "areaRadius": 1,
-    "range": 12
+    "range": 12,
+    "damageType": "fire"
   },
   "effects": [],
   "folder": null,

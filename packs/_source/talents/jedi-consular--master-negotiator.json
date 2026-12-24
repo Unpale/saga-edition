@@ -33,7 +33,15 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-adept-negotiator"
+        ],
+        "strikeKinds": [
+          "mindAffecting"
+        ],
+        "bottomAttitude": "indifferent"
       }
     ],
     "maxUses": 1,

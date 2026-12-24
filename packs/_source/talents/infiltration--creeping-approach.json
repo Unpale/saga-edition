@@ -28,7 +28,9 @@
         "addTo": "",
         "text": "Cannot make Perception checks to notice {source}. Ends if {source} or an ally attacks you.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "within": 12,
+        "endsWhenStruck": true
       }
     ],
     "grantedSkills": [],

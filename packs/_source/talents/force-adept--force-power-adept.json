@@ -18,7 +18,7 @@
       {
         "target": "skill.useTheForce",
         "value": 0,
-        "condition": "chosen power: spend a Force Point to roll twice and keep the better",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "rollTwice",
@@ -34,7 +34,7 @@
         "when": [],
         "action": "",
         "onlyFor": [
-          "force power"
+          "@chosenPower"
         ],
         "costsForce": true
       }

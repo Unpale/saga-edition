@@ -31,16 +31,17 @@
         "used": 0,
         "target": "attack.ranged",
         "value": 2,
-        "condition": "Mandalorian Training (Charging Fire)",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "when": [
-          "charge"
-        ],
+        "when": [],
         "action": "",
         "state": [],
         "confirm": false,
-        "dice": 0
+        "dice": 0,
+        "onlyFor": [
+          "Charging Fire"
+        ]
       }
     ],
     "effects": [
@@ -65,7 +66,11 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "attack",
+        "triggerTags": [
+          "Charging Fire"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

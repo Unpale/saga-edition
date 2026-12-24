@@ -277,7 +277,7 @@
         "effects": [
           {
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "action": "free",
             "uses": "floor(@classLevel / 2)",
             "usesKey": "movement",
@@ -1301,57 +1301,34 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "attack.melee",
-            "value": 1,
-            "condition": "with your attuned weapon (tag it: attuned)",
-            "group": "",
-            "useSkill": "",
-            "type": "force",
-            "when": [],
-            "action": "",
-            "marked": false,
-            "allyMin": 0,
-            "allyWithin": 0,
-            "whenAny": [],
-            "stateAny": [],
-            "weaponNames": [
-              "attuned"
-            ],
-            "perAlly": "",
-            "unless": [],
-            "state": [],
-            "confirm": false,
-            "rider": false,
-            "dice": 0,
-            "within": 0,
-            "extraDamage": "",
-            "ability": "",
-            "abilityBelow": 0,
-            "abilityAtLeast": 0,
-            "forItem": ""
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Spend a Force Point and a full-round action to attune a melee weapon. You gain +1 on attack rolls while wielding it. Switch this on while you wield the attuned weapon.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>Spend a Force Point and a full-round action to attune a melee weapon. From then on you gain a +1 Force bonus on attack rolls with it. Nobody else gains the bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "fullRound",
-        "actionTimes": 1
+        "action": "",
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Attune a weapon",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "action": "fullRound",
+            "text": "A melee weapon is attuned to you.",
+            "marksWeapon": true,
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 1,
+                "type": "force"
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1438,30 +1415,7 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "damage.melee",
-            "value": 0,
-            "condition": "with your empowered weapon",
-            "group": "",
-            "useSkill": "",
-            "when": [],
-            "action": "",
-            "confirm": true,
-            "dice": 1,
-            "state": []
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>Spend a Force Point and a full-round action to empower a melee weapon. In your hands it deals one extra die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -1469,8 +1423,26 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "fullRound",
-        "actionTimes": 1
+        "action": "",
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Empower a weapon",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "action": "fullRound",
+            "text": "A melee weapon is empowered in your hands.",
+            "marksWeapon": true,
+            "modifiers": [
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "dice": 1
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1513,7 +1485,9 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "clearsPersistent": true
           }
         ],
         "maxUses": 1,
@@ -1598,51 +1572,44 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
             "target": "damage.melee",
-            "value": 0,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
             "when": [
               "light"
             ],
-            "action": "",
-            "confirm": false,
-            "state": [],
-            "dice": 0,
-            "formula": "max(0, @abilities.dex.mod - @abilities.str.mod)",
             "unless": [
               "lightsaber"
-            ]
+            ],
+            "formula": "max(0, @abilities.dex.mod - @abilities.str.mod)",
+            "keep": "second",
+            "max": 1
           },
           {
             "target": "damage.melee",
-            "formula": "max(0, 2 * @abilities.dex.mod - max(@abilities.str.mod, @abilities.dex.mod))",
             "when": [
               "light",
               "twoHanded"
             ],
             "unless": [
               "lightsaber"
-            ]
+            ],
+            "formula": "max(0, 2 * @abilities.dex.mod - max(@abilities.str.mod, @abilities.dex.mod))"
           },
           {
             "target": "damage.melee",
-            "condition": "with a light lightsaber: Dexterity instead of Strength (double if two-handed)",
             "when": [
               "light",
               "lightsaber"
-            ]
+            ],
+            "formula": "max(0, @abilities.dex.mod - @abilities.str.mod) * (1 - min(1, @owned.ataru))"
+          },
+          {
+            "target": "damage.melee",
+            "when": [
+              "light",
+              "twoHanded",
+              "lightsaber"
+            ],
+            "formula": "max(0, 2 * @abilities.dex.mod - max(@abilities.str.mod, @abilities.dex.mod)) * (1 - min(1, @owned.ataru))"
           }
         ],
         "effects": [],
@@ -2131,7 +2098,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -2162,7 +2129,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -2193,7 +2160,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -2220,6 +2187,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
@@ -2264,7 +2252,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",

@@ -63,8 +63,11 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "noAttackOn": "marked",
+        "marksAs": "Protection"
       }
-    ]
+    ],
+    "inSight": true
   }
 }

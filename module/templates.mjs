@@ -85,6 +85,7 @@ export async function applyTemplate(base, template) {
   const set = (path, value) => { if ( !(path in undo) ) undo[path] = { old: foundry.utils.deepClone(foundry.utils.getProperty(actor._source, path)) }; undo[path].now = value; upd[path] = value; };
   const said = [];
   // Size, and the space its token takes.
+  let topThreshold = 0;
   if ( tp.sizeStep ) {
     const to = stepSize(actor, s.size, tp.sizeStep);
     if ( to.size !== s.size ) set("system.size", to.size);
@@ -92,6 +93,7 @@ export async function applyTemplate(base, template) {
     set("prototypeToken.width", side); set("prototypeToken.height", side);
     // Already as big as it gets: stronger instead.
     if ( to.top && (actor.type !== "vehicle") ) for ( const [key, n] of [["str", tp.topStr], ["con", tp.topCon]] ) if ( n ) set(`system.abilities.${key}.value`, (src.abilities[key]?.value ?? 10) + n);
+    if ( to.top ) topThreshold = tp.topThreshold ?? 0;
   }
   // Hit points: times a number, a share more, so many per level. Kept as typed extra where levels decide them.
   if ( tp.hpTimes || tp.hpPercent || tp.hpPerLevel ) {
@@ -124,7 +126,11 @@ export async function applyTemplate(base, template) {
   if ( tp.noConstitution && ("noConstitution" in s) ) set("system.noConstitution", true);
   if ( tp.darkSideIsWisdom && ("darkSide" in s) ) set("system.darkSide", upd["system.abilities.wis.value"] ?? s.abilities?.wis?.value ?? 0);
   // Speed, damage reduction.
-  if ( tp.speedPlus && (actor.type !== "vehicle") ) set("system.speed", (src.speed ?? 6) + tp.speedPlus);
+  if ( tp.speedPlus && (actor.type !== "vehicle") ) {
+    set("system.speed", (src.speed ?? 6) + tp.speedPlus);
+    // Its other ways of moving too.
+    if ( src.speeds?.length ) set("system.speeds", src.speeds.map(w => ({ ...w, squares: w.squares ? w.squares + tp.speedPlus : 0 })));
+  }
   if ( tp.speedPlus && (actor.type === "vehicle") ) set("system.speed.starship", (src.speed?.starship ?? 0) + tp.speedPlus);
   if ( tp.drPlus || tp.drAtLeast ) set("system.damageReduction", Math.max((src.damageReduction ?? 0) + (tp.drPlus || 0), tp.drAtLeast || 0));
   // From now on only the GM runs it (what the players had is kept, to give back if the trait is taken off).
@@ -146,13 +152,13 @@ export async function applyTemplate(base, template) {
   // Prototypes: one benefit and one drawback, rolled, in different places.
   const lines = [];
   let rolled = null;
-  if ( tp.rollsPrototype ) rolled = await rollPrototype(actor, set, lines);
+  if ( tp.rollsPrototype ) rolled = await rollPrototype(actor, set, lines, upd);
   // The trait itself, with what it changed.
   const data = template.toObject(); delete data._id;
   data.flags = { ...(data.flags ?? {}), [ID]: { ...(data.flags?.[ID] ?? {}), templateUndo: { changes: [] } } };
-  if ( rolled ) data.system.description = `${data.system.description ?? ""}<p>${esc(rolled)}</p>`;
-  // A threshold lowered by a share of what it is, or by an amount for the size: a modifier of the trait's own.
-  const less = (tp.thresholdPercent ? Math.trunc((s.threshold?.total ?? 0) * tp.thresholdPercent / 100) : 0) + (row?.threshold ?? 0);
+  if ( rolled ) data.system.description = `${data.system.description ?? ""}<p>${esc(rolled.text)}</p>`;
+  // A threshold changed by a share of what it is, by an amount for the size, or for one that cannot grow: a modifier of the trait's own.
+  const less = topThreshold + (tp.thresholdPercent ? Math.trunc((s.threshold?.total ?? 0) * tp.thresholdPercent / 100) : 0) + (row?.threshold ?? 0);
   if ( less ) data.system.modifiers = [...(data.system.modifiers ?? []), { target: "threshold", value: less, formula: "", type: "", condition: "", group: "", useSkill: "" }];
   if ( Object.keys(upd).length ) await actor.update(upd);
   const [made] = await actor.createEmbeddedDocuments("Item", [data]);
@@ -172,6 +178,11 @@ export async function applyTemplate(base, template) {
     for ( const g of gens ) { extras.systems.push({ id: g.id, shieldRating: g.system.shieldRating }); await g.update({ "system.shieldRating": g.system.shieldRating + sr, "system.shieldCurrent": g.system.shieldRating + sr }); }
     if ( !gens.length ) { const [g] = await actor.createEmbeddedDocuments("Item", [{ name: T("shields"), type: "vehicleSystem", system: { category: "shield", shieldRating: (2 * sr) + 10, shieldCurrent: (2 * sr) + 10, active: true } }]); if ( g ) extras.items.push(g.id); }
   }
+  // A prototype's shields, better or worse by a quarter.
+  if ( rolled?.shields ) for ( const g of actor.itemTypes.vehicleSystem.filter(i => i.system.shieldRating > 0) ) {
+    const rating = Math.max(0, g.system.shieldRating + Math.trunc(g.system.shieldRating * rolled.shields / 100));
+    extras.systems.push({ id: g.id, shieldRating: g.system.shieldRating }); await g.update({ "system.shieldRating": rating, "system.shieldCurrent": rating });
+  }
   // What it brings: abilities, feats.
   for ( const want of (tp.brings ?? []) ) {
     const [pack, name] = String(want).split(":").map(x => x.trim());
@@ -190,21 +201,25 @@ export async function applyTemplate(base, template) {
 }
 
 /** A prototype's benefit and drawback: two rolls, never the same line. What can be changed on the ship is. */
-async function rollPrototype(actor, set, lines) {
+export async function rollPrototype(actor, set, lines, upd = {}, roll = null) {
   const table = ["armor", "hp", "shields", "speed", "crew", "passengers", "cargo", "carried", "weapons"];
-  const pick = async () => { for ( ;; ) { const r = (await new foundry.dice.Roll("1d20").evaluate()).total; if ( r <= 18 ) return table[Math.ceil(r / 2) - 1]; } };
+  const d20 = roll ?? (async () => (await new foundry.dice.Roll("1d20").evaluate()).total);
+  const pick = async () => { for ( ;; ) { const r = await d20(); if ( r <= 18 ) return table[Math.ceil(r / 2) - 1]; } };
   const good = await pick();
   let bad = await pick();
   while ( bad === good ) bad = await pick();
-  const s = actor.system;
+  // (On top of what the template itself has already changed: its own faster speed stays.)
+  const s = actor.system, now = path => upd[`system.${path}`] ?? foundry.utils.getProperty(actor._source.system, path) ?? 0;
+  let shields = 0;
   for ( const [key, up] of [[good, true], [bad, false]] ) {
     const sign = up ? 1 : -1;
-    if ( (key === "armor") && ("armor" in s) ) set("system.armor", (s.armor ?? 0) + (2 * sign));
-    if ( key === "hp" ) { const n = Math.trunc((s.hp.max ?? 0) * 0.1) * sign; set("system.hp.max", (src.hp.max ?? 0) + n); set("system.hp.value", Math.max(0, (src.hp.value ?? 0) + n)); }
-    if ( key === "speed" ) set("system.speed.starship", Math.max(0, (src.speed?.starship ?? 0) + sign));
+    if ( (key === "armor") && ("armor" in s) ) set("system.armor", now("armor") + (2 * sign));
+    if ( key === "hp" ) { const n = Math.trunc((s.hp.max ?? 0) * 0.1) * sign; set("system.hp.max", now("hp.max") + n); set("system.hp.value", Math.max(0, now("hp.value") + n)); }
+    if ( key === "speed" ) set("system.speed.starship", Math.max(0, now("speed.starship") + sign));
+    if ( key === "shields" ) shields = 25 * sign;
     lines.push(T(`proto.${up ? "good" : "bad"}.${key}`));
   }
-  return lines.join(" ");
+  return { text: lines.join(" "), shields };
 }
 
 /** A template taken off: what it changed goes back, and what it brought goes with it. */

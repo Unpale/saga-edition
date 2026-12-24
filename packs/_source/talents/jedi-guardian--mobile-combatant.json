@@ -29,12 +29,21 @@
         "text": "If you move or withdraw, {source} may follow you up to its speed.",
         "modifiers": [],
         "action": ""
+      },
+      {
+        "label": "Follow it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "foeMoves",
+        "triggerOtherHas": "Mobile Combatant",
+        "grants": "move",
+        "grantSquares": "@speed"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After ending your move adjacent to an opponent, spend a swift action: if it moves or withdraws before your next turn you may follow it up to your speed. Its first square provokes an attack of opportunity unless it withdraws or uses Acrobatics.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you end your move adjacent to an opponent, you can spend a swift action: if it moves or withdraws before your next turn, you may move with it, up to your speed. You must end closer to it than you began. Its first square provokes an attack of opportunity from you unless it withdraws or uses Acrobatics to avoid it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

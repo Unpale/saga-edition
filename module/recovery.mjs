@@ -43,10 +43,10 @@ export function wakeOutcome({ total, natural, dc = WAKE_DC }) {
  * @param {number} swifts   Swift actions that can be taken now
  * @returns {{count: number, spend: number, done: boolean}}
  */
-export function recoverProgress(progress, round, swifts) {
+export function recoverProgress(progress, round, swifts, of = RECOVER_SWIFTS) {
   const had = (progress && ((round - progress.round) <= 1)) ? progress.count : 0;
-  const spend = Math.max(0, Math.min(RECOVER_SWIFTS - had, swifts));
-  return { count: had + spend, spend, done: (had + spend) >= RECOVER_SWIFTS };
+  const spend = Math.max(0, Math.min(of - had, swifts));
+  return { count: had + spend, spend, done: (had + spend) >= of };
 }
 
 /**
@@ -69,22 +69,29 @@ export function swiftsLeft(pool) {
 
 /* -------------------------------------------- */
 
+/** Told to whatever answers it, once it is done. */
+const fire = (actor, key) => setTimeout(() => import("./triggers.mjs").then(T => T.fire(actor, key)), 60);
+
 /** The Recover action: three swift actions, in one round or over consecutive ones, to move one step toward normal. */
 export async function recover(actor) {
   const s = actor.system;
   if ( !(s.condition > 0) ) return ui.notifications.info(R("normal"));
   if ( s.helpless ) return ui.notifications.warn(R("helpless"));
   if ( s.conditionPersistent ) return ui.notifications.warn(R("persistent"));
+  if ( s.rules?.has("cannotRecover") ) return ui.notifications.warn(R("barred", { name: actor.name }));
   const entry = turnOf(actor);
   // Out of a fight there is time enough.
   if ( !entry ) {
     await actor.update({ "system.condition": s.condition - 1 });
+    fire(actor, "recovered");
     return say(actor, R("done", { name: actor.name }));
   }
   if ( !entry.isOwner ) return;
   // A leader and followers recover together, on the same three swift actions.
-  if ( await joinDeed(actor, "recover") ) { await actor.update({ "system.condition": s.condition - 1 }); return say(actor, R("done", { name: actor.name })); }
+  if ( await joinDeed(actor, "recover") ) { await actor.update({ "system.condition": s.condition - 1 }); fire(actor, "recovered"); return say(actor, R("done", { name: actor.name })); }
   const pool = entry.getFlag(ID, "actions") ?? freshActions({ surprise: !!entry.parent.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") });
+  // How many it takes this one (Shake It Off: one fewer).
+  const of = Math.max(1, RECOVER_SWIFTS - (s.modifiers?.totals?.["recover.swift"] ?? 0));
   // A Force Point in place of one of the three, for one who may.
   let had = entry.getFlag(ID, "recover") ?? null;
   if ( (s.modifiers?.totals?.["recover.less"] > 0) && !had?.eased && ((s.forcePoints?.value ?? 0) > 0)
@@ -92,13 +99,14 @@ export async function recover(actor) {
     const { spendForcePoint } = await import("./forcepoints.mjs");
     if ( await spendForcePoint(actor) ) had = { count: (((had?.round ?? -9) >= entry.parent.round - 1) ? had.count : 0) + 1, round: entry.parent.round, eased: true };
   }
-  const step = recoverProgress(had, entry.parent.round, swiftsLeft(pool));
+  const step = recoverProgress(had, entry.parent.round, swiftsLeft(pool), of);
   if ( !step.spend && !step.done ) return ui.notifications.warn(R("noSwift"));
   await entry.update({ [`flags.${ID}.actions`]: noted(pool, spendAction(pool, "swift", step.spend).pool, game.i18n.localize("SAGA.Follower.recover")),
     [`flags.${ID}.recover`]: step.done ? null : { count: step.count, round: entry.parent.round, ...(had?.eased ? { eased: true } : {}) } });
-  if ( !step.done ) return say(actor, R("progress", { name: actor.name, count: step.count, of: RECOVER_SWIFTS }));
+  if ( !step.done ) return say(actor, R("progress", { name: actor.name, count: step.count, of }));
   await shareDeed(actor, "recover");
   await actor.update({ "system.condition": s.condition - 1 });
+  fire(actor, "recovered");
   return say(actor, R("done", { name: actor.name }));
 }
 

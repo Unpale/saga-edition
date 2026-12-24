@@ -32,10 +32,10 @@
         ]
       },
       {
-        "label": "another dropped an enemy you damaged",
+        "label": "",
         "applies": "self",
         "duration": "encounter",
-        "action": "free",
+        "action": "",
         "endsOn": "attack",
         "text": "+1 die of damage on your next attack.",
         "modifiers": [
@@ -43,6 +43,10 @@
             "target": "damage.all",
             "dice": 1
           }
+        ],
+        "trigger": "foeDrop",
+        "triggerWhen": [
+          "damagedByMe"
         ]
       }
     ],

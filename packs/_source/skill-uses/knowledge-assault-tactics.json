@@ -38,6 +38,32 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "The target",
+        "applies": "target",
+        "duration": "round",
+        "atMargin": 0,
+        "text": "Designated by {source}."
+      },
+      {
+        "label": "Your allies",
+        "applies": "allies",
+        "within": 99,
+        "duration": "round",
+        "atMargin": 0,
+        "text": "Assaulting {source}'s designated target.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "condition": "against {source}'s designated target: +1d6",
+            "marked": true,
+            "markedBy": "Assault Tactics",
+            "markOf": "source",
+            "extraDamage": "1d6"
+          }
+        ]
+      }
+    ]
   }
 }

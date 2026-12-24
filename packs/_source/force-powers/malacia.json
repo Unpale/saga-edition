@@ -53,10 +53,11 @@
         ],
         "anchor": "recipient",
         "atMargin": 0,
-        "whenKept": "first"
+        "whenKept": "first",
+        "onlyKind": "living"
       },
       {
-        "label": "Force Point: -1 step, threshold -10",
+        "label": "Force Point: threshold -10 in all",
         "applies": "target",
         "duration": "turnEnd",
         "steps": 0,
@@ -77,7 +78,8 @@
           }
         ],
         "cost": "forcePoint",
-        "anchor": "recipient"
+        "anchor": "recipient",
+        "onlyKind": "living"
       },
       {
         "label": "Maintained: threshold -5",
@@ -101,7 +103,8 @@
         ],
         "anchor": "recipient",
         "atMargin": 0,
-        "whenKept": "kept"
+        "whenKept": "kept",
+        "onlyKind": "living"
       }
     ],
     "description": "<p>Upsets a living creature's balance. If the check equals or beats its Fortitude Defense, it moves 1 step down the condition track and takes -5 to its damage threshold until the end of its next turn.</p>",

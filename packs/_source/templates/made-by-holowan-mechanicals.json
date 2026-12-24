@@ -39,9 +39,11 @@
         "text": "Its next damage roll has one more die.",
         "endsOn": "damage",
         "max": 1,
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "uses": "1"
       }
-    ]
+    ],
+    "offerOnAttack": true
   },
   "effects": [],
   "flags": {}

@@ -1,11 +1,12 @@
 import { thingFigures } from "./things.mjs";
+import { hasItem } from "../powerfields.mjs";
 import { siteOf, siteBonus } from "../darksite.mjs";
 import { applyTraits } from "../traits.mjs";
 import { sensesOf } from "../senses.mjs";
 import { nearOf, besideWall, wallWatched, guardOf } from "../near.mjs";
 import { immunitiesOf } from "../immunity.mjs";
 import { gainedBy } from "../prestige.mjs";
-import { carryLoad, weightOf } from "../carry.mjs";
+import { carryLoad, carrySize, weightOf } from "../carry.mjs";
 import { upgradeSources } from "../upgrades.mjs";
 import { occupantPenalty } from "../vehicle.mjs";
 import { SAGA, hpMode } from "../config.mjs";
@@ -13,7 +14,7 @@ import { SAGA, hpMode } from "../config.mjs";
 /** A character's backgrounds, where the world uses that rule. */
 const backgroundsOf = itemTypes => (SAGA.options?.backgrounds ? (itemTypes.background ?? []) : []);
 import { armorEffects, ARMOR_CHECK_SKILLS } from "../armor.mjs";
-import { namedFeat, splitChoice } from "../registry.mjs";
+import { namedFeat, namedFeatSources, splitChoice } from "../registry.mjs";
 import { weaponHandling } from "../range.mjs";
 import { collectModifiers } from "../modifiers.mjs";
 import { evalFormula, formulaData } from "../formula.mjs";
@@ -47,7 +48,7 @@ function plainPowers(actor) {
   for ( const p of actor.itemTypes?.forcePower ?? [] ) {
     const had = wasDark.get(p.system);
     if ( had ) { p.system.descriptors = had; wasDark.delete(p.system); }
-    if ( !named.has(p.name.trim().toLowerCase()) ) continue;
+    if ( !named.has(p.name.trim().toLowerCase()) && !(p.system.notDarkWith && hasItem(actor.items, p.system.notDarkWith)) ) continue;
     wasDark.set(p.system, p.system.descriptors);
     p.system.descriptors = new Set([...p.system.descriptors].filter(d => !["darkSide", "lightSide"].includes(d)));
   }
@@ -270,22 +271,33 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // Starting feats the species never gets; weapons it knows.
     const withheld = new Set(kinds.flatMap(sp => [...(sp.system.withholdsFeats ?? [])]).map(n => String(n).trim().toLowerCase()));
     const kept = names => names.filter(n => !withheld.has(String(n).trim().toLowerCase()));
-    this.familiarWeapons = new Set(kinds.flatMap(sp => [...(sp.system.familiarWeapons ?? [])].map(n => (n === "@chosen") ? (sp.system.weaponGroup ?? "") : n)).map(n => String(n).trim().toLowerCase()).filter(Boolean));
+    this.familiarWeapons = new Set(kinds.flatMap(sp => [...(sp.system.familiarWeapons ?? [])].map(n => !String(n).startsWith("@chosen") ? n : sp.system.weaponGroup ? String(n).replace("@chosen", sp.system.weaponGroup) : "")).map(n => String(n).trim().toLowerCase()).filter(Boolean));
+    // What an ability score will come to, near enough to weigh a feat by: typed, raised by level and by species.
+    const raised = abilityIncreases(this.progression, id => !!items?.get(id)?.system.nonheroic), form = kinds[0]?.system.variants?.find(v => v.label === kinds[0].system.variant);
+    const scoreOf = key => (this.abilities?.[key]?.value ?? 0) + (raised[key] ?? 0) + (kinds[0]?.system.abilities?.[key] ?? 0) + (form?.abilities?.[key] ?? 0);
+    // How many times over it can carry what its size and Strength allow.
+    const carryTimes = [...(this.parent?.items ?? []), ...effectSources(this.parent)].filter(i => !(i.system.activatable && !i.system.active)).flatMap(i => [...(i.system.modifiers ?? [])]).filter(m => (m.target === "carry.times") && (m.value > 0)).reduce((n, m) => n * m.value, 1);
+    // Trained in a skill, whatever makes it so: ticked, given by an item or an effect, or by a feat held by name for that skill.
+    const givenSkills = new Set([...(itemTypes.species ?? []), ...(itemTypes.feat ?? []), ...(itemTypes.talent ?? []), ...moldFor("skill")].flatMap(item => [...(item.system.grantedSkills ?? [])]));
+    const lentSkills = (this.parent?.effects ?? []).filter(e => e.active).map(e => e.flags?.["saga-edition"]?.trainsSkill).filter(Boolean);
+    const trainedIn = key => !!this.skills[key]?.trained || givenSkills.has(key) || lentSkills.includes(key)
+      || namedFeatSources(featNames.slice((itemTypes.feat ?? []).length), [], SAGA.featBrings).some(n => n.system.grantedSkills.includes(key));
+    const earned = c => !!c.feat && (!c.skill || trainedIn(c.skill)) && (!c.needsFeat || featNames.some(n => n.trim().toLowerCase() === c.needsFeat.trim().toLowerCase()))
+      && (!c.ability || (scoreOf(c.ability) >= (c.atLeast ?? 0))) && (!c.bab || ((this.bab ?? 0) >= c.bab));
     for ( const row of prog.rows ) {
+      // Starting feats a class gives only to those fit for them (Linguist, with Intelligence 13).
+      const terms = row.cls?.system.conditionalFeats ?? [], picked = row.entry.choices?.startingFeat;
+      if ( row.first ) { featNames.push(...kept(terms.filter(earned).map(c => c.feat))); }
+      else if ( picked && terms.some(c => c.feat === picked) ) { if ( terms.some(c => (c.feat === picked) && earned(c)) ) featNames.push(picked); continue; }
       // The first class gives all its starting feats, or those chosen from its list where it gives only so many.
       if ( row.first && row.cls && row.cls.system.startingFeatPicks ) featNames.push(...kept((row.entry.choices?.startingFeats ?? []).filter(Boolean)));
       else if ( row.first && row.cls ) featNames.push(...kept([...(row.cls.system.startingFeats ?? [])]));
       else if ( row.entry.choices?.startingFeat ) featNames.push(row.entry.choices.startingFeat);
     }
     // A species feat held while a skill is trained, another feat is held, or an ability score is high enough.
-    for ( const item of kinds ) {
-      for ( const c of (item.system.conditionalFeats ?? []) ) {
-        if ( !c.feat || (c.skill && !this.skills[c.skill]?.trained) ) continue;
-        if ( c.needsFeat && !featNames.some(n => n.trim().toLowerCase() === c.needsFeat.trim().toLowerCase()) ) continue;
-        if ( c.ability && ((this.abilities?.[c.ability]?.value ?? 0) < (c.atLeast ?? 0)) ) continue;
-        if ( c.bab && ((this.bab ?? 0) < c.bab) ) continue;
-        featNames.push(c.feat);
-      }
+    // (A background's too.)
+    for ( const item of [...kinds, ...backgrounds] ) {
+      for ( const c of (item.system.conditionalFeats ?? []) ) if ( earned(c) ) featNames.push(c.feat);
     }
     this.featNames = featNames;
 
@@ -300,6 +312,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       const found = namedFeat(name, SAGA.featRules);
       if ( found ) held.push(found);
     }
+    // The modifiers, skill uses and trained skills of those held by name.
+    this.namedFeats = namedFeatSources(featNames.slice(featItems.length), featItems.map(item => item.name), SAGA.featBrings);
     const choicesOf = rule => held.filter(h => h.rules.has(rule) && h.choice).map(h => h.choice.trim().toLowerCase());
     // Gear in use: armor while worn, anything else while carried.
     // Gear in use: armor while worn, anything else while it is on the body (held, worn or carried, not stowed or dropped).
@@ -321,6 +335,10 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // One of them is a light weapon for this wielder: by its size against theirs, or its own Light box.
     const isLight = item => { const how = weaponHandling(item.system.size, this.size, Object.keys(SAGA.sizes)); return how ? (how === "light") : !!item.system.light; };
     if ( sabers.some(isLight) ) states.add("holdingLightLightsaber");
+    // A short one beside one of the usual length; one alone, held in one hand; one its wielder built.
+    if ( sabers.some(isLight) && sabers.some(item => !isLight(item)) ) states.add("holdingLongAndShort");
+    if ( (sabers.length === 1) && ((sabers[0].system.hands ?? 1) === 1) ) states.add("holdingOneSaber");
+    if ( sabers.some(item => item.system.selfBuilt) ) states.add("holdingBuiltLightsaber");
     if ( weaponsInHand.some(item => !item.system.ranged) ) states.add("holdingMelee");
     if ( weaponsInHand.some(item => item.system.ranged) ) states.add("holdingRanged");
     if ( weaponsInHand.length >= 2 ) states.add("holdingTwoWeapons");
@@ -329,9 +347,11 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const handsOwned = (itemTypes.species?.[0]?.system.hands ?? SAGA.defaultHands);
     if ( inHands.reduce((sum, item) => sum + (item.system.hands ?? 1), 0) < handsOwned ) states.add("handFree");
     const has = id => !!this.parent.statuses?.has(id);
+    if ( !inHands.length && !wornNow.some(item => item.system.armorType === "shield") ) states.add("emptyHands");
     if ( has("raging") ) states.add("raging");
     if ( has("grabbed") || has("grappled") ) states.add("grappling");
     if ( has("prone") ) states.add("prone");
+    if ( has("unconscious") ) states.add("unconscious");
     if ( has("concealed") ) states.add("concealed");
     states.add(has("flatFooted") ? "flatFooted" : "notFlatFooted");
     if ( this.condition > 0 ) states.add("conditionDown");
@@ -371,7 +391,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // Bonuses to an ability score itself (a powered suit's Strength), from anything owned. They are worked
     // out ahead of everything else, since every other number rests on the scores. A formula cannot be
     // used for one: formulas read the scores.
-    const scoreBonus = collectModifiers([...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...(itemTypes.feat ?? []), ...gear], () => 0, { states }).totals;
+    const scoreBonus = collectModifiers([...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...(itemTypes.feat ?? []), ...this.namedFeats, ...gear, ...effectSources(this.parent)], () => 0, { states }).totals;
 
     // Ability increases chosen at every fourth level are added to the typed scores.
     const increases = abilityIncreases(this.progression, id => !!items?.get(id)?.system.nonheroic);
@@ -428,7 +448,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const dark = siteBonus(this.darkSite, this.darkSide ?? 0, this.abilities.wis.value);
     // Under a heavy load or not (worked out the same way below, with the speeds): flying, for one, cannot be done under one.
     {
-      const early = carryLoad({ str: this.abilities.str.value, weight: weightOf([...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system)), size: (SAGA.carry.size[this.size] ?? 1) * (gravity?.carry ?? 1) }, SAGA.carry);
+      const early = carryLoad({ str: this.abilities.str.value, weight: weightOf([...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system)), size: (SAGA.carry.size[carrySize(this.size, this.parent?.items ?? [], SAGA.carry.size)] ?? 1) * (gravity?.carry ?? 1) * carryTimes }, SAGA.carry);
       states.add((early.heavy || early.overloaded) ? "heavyLoad" : "notHeavyLoad");
     }
     // Bonuses from talents and feats. Those with a condition or a weapon group are kept as reminders.
@@ -442,7 +462,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.forceSecretsAllowed = classes.reduce((sum, c) => sum + gainedBy(c.system.secretLevels, c.system.levels), 0);
     // An apprentice close to its master is guarded by them.
     const guard = guardOf(this.parent);
-    const mods = collectModifiers([...(guard ? [{ name: guard.name, system: { modifiers: [{ target: "defense.all", value: guard.bonus }] } }] : []), ...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...(itemTypes.feat ?? []), ...gear,
+    const adding = [...(guard ? [{ name: guard.name, system: { modifiers: [{ target: "defense.all", value: guard.bonus }] } }] : []), ...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...(itemTypes.feat ?? []), ...this.namedFeats, ...gear,
       // What a class's features add as plain numbers.
       ...standing.filter(c => c.system.modifiers?.length),
       ...effectSources(this.parent), ...movedBonuses(itemTypes),
@@ -453,13 +473,26 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // Where the dark side is strong, its powers come easier to the dark.
       ...(dark ? [{ name: globalThis.game?.i18n?.localize(`SAGA.DarkSite.${this.darkSite}`) ?? this.darkSite, system: { modifiers: [{ target: "skill.useTheForce", value: dark, onlyFor: ["darkSide"] }] } }] : []),
       // The rules of combat that are plain bonuses and penalties: see SAGA.coreRules.
-      ...SAGA.coreRules.map(rule => ({ name: globalThis.game?.i18n?.localize(rule.name) ?? rule.name, system: { modifiers: rule.modifiers } }))], resolve, { states, scores: Object.fromEntries(Object.entries(this.abilities).map(([key, ability]) => [key, ability.value])),
+      ...SAGA.coreRules.map(rule => ({ name: globalThis.game?.i18n?.localize(rule.name) ?? rule.name, system: { modifiers: rule.modifiers } }))];
+    const gather = () => collectModifiers(adding, resolve, { states, trained: trainedIn, scores: Object.fromEntries(Object.entries(this.abilities).map(([key, ability]) => [key, ability.value])),
       // An enemy craft's effect that robs those near it of their morale and insight bonuses.
       near: nearOf(this.parent),
       without: this.parent.effects.some(e => e.active && e.flags?.["saga-edition"]?.fleet?.includes("noMorale")) ? ["morale", "insight"] : [],
       // Denied its Dexterity bonus, a creature has no dodge bonuses either.
       ...((this.parent.statuses?.has("flatFooted") && !this.rules.has("uncannyDodge")) || this.helpless ? { without: ["dodge", ...(this.parent.effects.some(e => e.active && e.flags?.["saga-edition"]?.fleet?.includes("noMorale")) ? ["morale", "insight"] : [])] } : {}),
-      robbed: this.parent.effects.filter(e => e.active).flatMap(e => e.flags?.["saga-edition"]?.losesTypes ?? []) });
+      robbed: this.parent.effects.filter(e => e.active).flatMap(e => e.flags?.["saga-edition"]?.losesTypes ?? []),
+      // (And those lost on everything.)
+      lost: this.parent.effects.filter(e => e.active).flatMap(e => e.flags?.["saga-edition"]?.losesEverywhere ?? []) });
+    let mods = gather();
+    // The most hit points it can have, with so many from feats and talents. Down to half of them, or below: what only holds then is gathered again.
+    const hardened = this.hasDroidSystems ? Math.max(1, ...(itemTypes.droidSystem ?? []).map(item => item.system.hardened ?? 0)) : 1;
+    const hpFrom = more => this.isFollower ? Math.max(1, 10 + this.heroicLevel + this.hp.bonus + more) : this.hasProgression ? Math.max(0, prog.hpWith(this.noConstitution ? 0 : mod("con")) + this.hp.bonus + more) : this.hp.max;
+    const most = hpFrom((mods.totals.hp ?? 0) + (this.hasDroidSystems ? (SAGA.droidSizes[this.size]?.hp ?? 0) * hardened : 0));
+    if ( (most > 0) && ((this.hp.value * 2) <= most) ) {
+      states.add("halfHp");
+      if ( (this.hp.value * 2) < most ) states.add("belowHalf");
+      if ( adding.some(s => [...(s.system?.modifiers ?? [])].some(m => [...(m.state ?? []), ...(m.stateAny ?? [])].some(k => (k === "halfHp") || (k === "belowHalf")))) ) mods = gather();
+    }
     this.modifiers = mods;
     this.hasNear = !!masterOf(this.parent) || wallWatched(this.parent) || [...(this.parent.items ?? [])].some(i => (i.system?.modifiers ?? []).some(m => m.nearSquares > 0)) || this.parent.effects.some(e => (e.flags?.["saga-edition"]?.modifiers ?? []).some(m => m.nearSquares > 0));
     const bonus = key => mods.totals[key] ?? 0;
@@ -516,7 +549,6 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // Hit points from feats and talents (Toughness: 1 per level).
     // A big droid has extra hit points for its size.
     // Hardened systems multiply what its size gives to hit points and to damage threshold.
-    const hardened = this.hasDroidSystems ? Math.max(1, ...(itemTypes.droidSystem ?? []).map(item => item.system.hardened ?? 0)) : 1;
     this.droidHardened = hardened;
     const bonusHp = bonus("hp") + (this.hasDroidSystems ? (SAGA.droidSizes[this.size]?.hp ?? 0) * hardened : 0);
     this.hp.fromFeats = bonusHp;
@@ -603,7 +635,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.armor = { ...armor, name: worn?.name ?? "", id: worn?.id ?? null };
     // What is borne, against what Strength and size allow: weapons, armor and equipment not dropped.
     const borne = [...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system);
-    this.load = carryLoad({ str: this.abilities.str.value, weight: weightOf(borne), size: (SAGA.carry.size[this.size] ?? 1) * (gravity?.carry ?? 1) }, SAGA.carry);
+    this.load = carryLoad({ str: this.abilities.str.value, weight: weightOf(borne), size: (SAGA.carry.size[carrySize(this.size, this.parent?.items ?? [], SAGA.carry.size)] ?? 1) * (gravity?.carry ?? 1) * carryTimes }, SAGA.carry);
     const load = this.load;
     // Running covers four times speed, three in heavy armor.
     // Far down the condition track a creature moves at half speed.
@@ -614,7 +646,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const halved = !!step.halfSpeed || ((this.modifiers?.totals?.["halfSpeed"] ?? 0) > 0);
     const paced = load.overloaded ? laden : halved ? Math.max(1, Math.floor(laden / 2)) : laden;
     // (Gravity makes every speed faster or slower: a quarter more, a quarter less, never under 1.)
-    const pulled = gravity ? Math.max(1, Math.floor(paced * gravity.speed)) : paced;
+    // (And something on it may keep it to so many squares, whatever its speed.)
+    const cap = this.modifiers?.totals?.["speed.cap"] ?? 0, drawn = gravity ? Math.max(1, Math.floor(paced * gravity.speed)) : paced, pulled = (cap > 0) ? Math.min(drawn, cap) : drawn;
     this.movement = { base: this.speed, total: pulled, halved, laden: load.heavy && (paced < armor.speed),
       run: (load.overloaded ? pulled : pulled * ((armor.type === "heavy") || load.heavy ? SAGA.runMultiplier.heavy : SAGA.runMultiplier.normal + (this.rules?.has("sprint") ? 1 : 0))) * Math.max(1, this.modifiers?.totals?.["run.times"] || 1) };
     // Speeds of other kinds: the best it has of each, and whatever adds to one it has.
@@ -623,12 +656,14 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     if ( gravity?.fly ) this.movement.modes.fly = Math.max(this.movement.modes.fly ?? 0, pulled);
 
     d.reflex.armor = armor.worn ? armor.armorBonus : 0;
+    // (Something on it may strip its equipment of what it gives Fortitude Defense.)
+    if ( (this.modifiers?.totals?.["equipment.noFortitude"] ?? 0) > 0 ) armor.fortEquipment = 0;
     d.fortitude.armor = armor.fortEquipment;
     // Flat-footed: no Dexterity bonus to Reflex Defense (a penalty still counts).
     this.flatFooted = !!this.parent?.statuses?.has("flatFooted");
     // Helpless (unconscious): Reflex as with a Dexterity of 0, and Will as with a Wisdom of 0.
     // Overloaded, as flat-footed, a creature has no Dexterity bonus to Reflex Defense.
-    const dexToReflex = this.helpless ? -5 : ((this.flatFooted || load.overloaded) ? Math.min(0, armor.dexToReflex) : armor.dexToReflex);
+    const dexToReflex = this.helpless ? -5 : ((this.flatFooted || load.overloaded || this.rules?.has("noDexterity")) ? Math.min(0, armor.dexToReflex) : armor.dexToReflex);
     // The Dexterity bonus now counted: what an attacker the creature is unaware of takes away.
     d.reflex.dexBonus = Math.max(0, dexToReflex);
     d.reflex.total = 10 + armor.reflexBase + dexToReflex + (armor.shieldReflex ?? 0) + d.reflex.classBonus + d.reflex.naturalArmor
@@ -650,12 +685,15 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const skillKeys = new Map(Object.keys(SAGA.skills).map(key => [key.toLowerCase(), key]));
     for ( const choice of choicesOf("skillFocus") ) {
       const key = skillKeys.get(choice.replace(/[^a-z]/g, ""));
-      if ( key ) focusSkills.add(key);
+      // (Held by name, it counts only while that skill is trained.)
+      if ( key && trainedIn(key) ) focusSkills.add(key);
     }
     // Skills an item grants are trained whatever the checkbox says, and cost no pick.
     const types = this.parent?.itemTypes ?? {};
     const granters = [...(types.species ?? []), ...(types.feat ?? []), ...(types.talent ?? []), ...moldFor("skill")];
-    const granted = new Set(granters.flatMap(item => [...(item.system.grantedSkills ?? [])]));
+    const granted = new Set([...granters, ...this.namedFeats].flatMap(item => [...(item.system.grantedSkills ?? [])]));
+    // One lent for a while: training in it, or for one trained already, Skill Focus.
+    for ( const key of lentSkills ) if ( granted.has(key) || this.skills[key]?.trained ) focusSkills.add(key); else granted.add(key);
 
     // A trained skill given up for another, while that is on: the new one is used untrained.
     const swaps = (types.feat ?? []).filter(i => i.system.rules?.has("skillSwap") && i.system.active && i.system.chosenSkill && i.system.givesUpSkill).map(i => ({ lost: i.system.givesUpSkill, got: i.system.chosenSkill }));
@@ -706,7 +744,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       sources.push({ label: firstClass.name, value: firstClass.system.trainedSkills });
       const fromInt = Math.max(1, firstClass.system.trainedSkills + mod("int")) - firstClass.system.trainedSkills;
       sources.push({ ability: "int", value: fromInt });
-      for ( const item of [...(types.species ?? []), ...(types.feat ?? [])] ) {
+      for ( const item of [...(types.species ?? []), ...(types.feat ?? []), ...this.namedFeats] ) {
         if ( item.system.bonusTrainedSkills ) sources.push({ label: item.name, value: item.system.bonusTrainedSkills });
       }
     }

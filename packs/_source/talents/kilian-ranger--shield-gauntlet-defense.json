@@ -14,34 +14,23 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "defense.reflex",
-        "value": 2,
-        "condition": "once per turn, active shield gauntlet, aware and not flat-footed",
-        "group": "",
-        "useSkill": "",
-        "type": "deflection",
-        "when": [
+        "label": "+2 Reflex Defense against this attack",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerWhen": [
           "ranged"
         ],
-        "action": "",
-        "confirm": true,
-        "state": [],
-        "dice": 0
+        "action": "reaction",
+        "addsToRoll": "-2",
+        "uses": "1",
+        "usesPer": "turn",
+        "needsState": "notFlatFooted"
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
@@ -50,11 +39,9 @@
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
-    "answers": [
-      "ranged"
-    ]
+    "answers": []
   },
   "effects": [],
   "folder": null,

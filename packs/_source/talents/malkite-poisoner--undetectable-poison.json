@@ -16,23 +16,13 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "Malkite Techniques",
-        "text": "The Treat Injury DC to cure the poison is 5 higher.",
-        "modifiers": [],
-        "action": ""
+        "target": "poison.dc",
+        "value": 5
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

@@ -64,7 +64,8 @@
             "dice": 0,
             "extraDamage": "",
             "kind": "",
-            "skillUse": ""
+            "skillUse": "",
+            "versus": "source"
           }
         ],
         "atResult": 0,
@@ -81,6 +82,8 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "reach": 6,
+    "inSight": true
   }
 }

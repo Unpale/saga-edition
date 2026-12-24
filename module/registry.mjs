@@ -32,6 +32,33 @@ export function namedFeat(name, registry) {
   return plain ? { rules: plain, choice } : null;
 }
 
+/** The skill a choice in brackets names: "Knowledge (Technology)" is knowledgeTechnology. Empty: it names none. */
+export function skillNamed(choice) {
+  const bare = String(choice ?? "").toLowerCase().replace(/[^a-z]/g, "");
+  return bare ? (Object.keys(SAGA.skills ?? {}).find(key => key.toLowerCase() === bare) ?? "") : "";
+}
+
+/**
+ * The feats held only by name that bring more than rules (Toughness from a species, Point-Blank Shot from a class): each
+ * as something modifiers can be collected from, like an item. One that is there as an item too counts once, unless it may be taken again.
+ * @param {string[]} names      Names of feats held without an item
+ * @param {string[]} owned      Names of the feat items held
+ * @param {Map<string, object>} brings
+ */
+export function namedFeatSources(names, owned, brings) {
+  const had = new Set(owned.map(n => n.trim().toLowerCase())), out = [];
+  for ( const name of names ) {
+    const { base, choice } = splitChoice(name), key = String(name ?? "").trim().toLowerCase();
+    const found = brings?.get(key) ?? brings?.get(base.toLowerCase());
+    if ( !found || (!found.repeatable && had.has(key)) ) continue;
+    had.add(key);
+    // (One that trains a skill, with that skill named: it trains that one, and leaves nothing to pick.)
+    const skill = skillNamed(choice), trains = !!skill && (found.bonusTrainedSkills > 0);
+    out.push({ name, type: "feat", system: { ...found, weaponGroup: choice, chosenSkill: skill, grantedSkills: [...(found.grantedSkills ?? []), ...(trains ? [skill] : [])], ...(trains ? { bonusTrainedSkills: 0 } : {}) } });
+  }
+  return out;
+}
+
 /**
  * Which weapon groups are one exotic weapon's own, and which are of lightsabers: read from the weapons in the
  * compendiums, the world and on its characters.
@@ -57,16 +84,24 @@ export function weaponGroupsOf(weapons) {
 
 /** Read every feat's built-in rules, then work every character out again now that they are known. */
 export async function loadFeatRegistry() {
-  const registry = new Map();
-  const add = (name, rules) => { if ( name && [...(rules ?? [])].length ) registry.set(name.trim().toLowerCase(), new Set(rules)); };
+  const registry = new Map(), brings = new Map();
+  const add = (name, system) => {
+    if ( !name ) return;
+    const key = name.trim().toLowerCase();
+    if ( [...(system?.rules ?? [])].length ) registry.set(key, new Set(system.rules));
+    if ( system?.modifiers?.length || [...(system?.grantsUses ?? [])].length || system?.bonusTrainedSkills || [...(system?.grantedSkills ?? [])].length )
+      brings.set(key, { modifiers: system.modifiers ?? [], grantsUses: [...(system.grantsUses ?? [])], grantedSkills: [...(system.grantedSkills ?? [])], bonusTrainedSkills: system.bonusTrainedSkills ?? 0, repeatable: !!system.repeatable });
+    else brings.delete(key);
+  };
   for ( const pack of game.packs ) {
     if ( pack.documentName !== "Item" ) continue;
-    const index = await pack.getIndex({ fields: ["system.rules"] });
-    for ( const entry of index ) if ( entry.type === "feat" ) add(entry.name, entry.system?.rules);
+    const index = await pack.getIndex({ fields: ["system.rules", "system.modifiers", "system.grantsUses", "system.bonusTrainedSkills", "system.grantedSkills", "system.repeatable"] });
+    for ( const entry of index ) if ( entry.type === "feat" ) add(entry.name, entry.system);
   }
   // A feat in the world wins over a compendium feat of the same name.
-  for ( const item of game.items ) if ( item.type === "feat" ) add(item.name, item.system.rules);
+  for ( const item of game.items ) if ( item.type === "feat" ) add(item.name, item.system.toObject());
   SAGA.featRules = registry;
+  SAGA.featBrings = brings;
   await readWeaponGroups();
   for ( const actor of game.actors ) { actor.reset(); actor.sheet?.rendered && actor.sheet.render(); }
 }

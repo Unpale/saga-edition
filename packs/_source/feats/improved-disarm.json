@@ -77,6 +77,15 @@
           "disarm"
         ],
         "action": ""
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 5,
+        "type": "",
+        "condition": "",
+        "onlyFor": [
+          "Force Disarm"
+        ]
       }
     ],
     "effects": [],

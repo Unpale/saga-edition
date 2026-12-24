@@ -29,14 +29,15 @@
         "used": 0,
         "target": "damage.all",
         "value": 0,
-        "condition": "an earlier attack in this full attack hit this target",
+        "condition": "",
         "group": "@chosen",
         "useSkill": "",
         "when": [
-          "fullAttack"
+          "fullAttack",
+          "firstHit"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "dice": 1,
         "state": []
       }

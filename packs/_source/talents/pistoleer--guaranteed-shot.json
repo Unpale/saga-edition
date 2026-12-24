@@ -31,7 +31,8 @@
           "opportunity"
         ],
         "asks": true,
-        "damage": "@halfLevel"
+        "damage": "floor(@heroicLevel / 2)",
+        "needsState": "holdingTwoWeapons"
       }
     ],
     "grantedSkills": [],

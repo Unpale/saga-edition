@@ -285,6 +285,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -833,6 +843,13 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "kind": "reroll",
+            "keep": "second",
+            "condition": "only to perceive ships with sensors; the second result stands"
           }
         ],
         "grantedSkills": [],

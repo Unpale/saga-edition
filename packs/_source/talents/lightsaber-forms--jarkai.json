@@ -17,17 +17,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "defense.reflex",
-        "value": 0,
-        "condition": "",
-        "formula": "@active.lightsaberDefense",
-        "state": [
-          "holdingTwoLightsabers"
-        ]
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>While wielding two lightsabers, Lightsaber Defense gives twice its normal bonus.</p>",
@@ -36,7 +26,28 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "addTo": "Lightsaber Defense",
+        "modifiers": [
+          {
+            "value": 0,
+            "formula": "min(3, @owned.lightsaberDefense)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "defense.reflex",
+            "state": [
+              "holdingTwoLightsabers"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "effects": [],
   "folder": null,

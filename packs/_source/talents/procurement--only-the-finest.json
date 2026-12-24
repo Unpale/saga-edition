@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Black market goods you buy can come with Tech Specialist modifications at no added base value.</p><p><em>Not automated.</em></p>",
+    "description": "<p>When you buy goods on the black market you can get items already modified with the Tech Specialist feat, without raising their base value.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -209,16 +209,13 @@
         "description": "<p>Its Bite ignores the damage reduction of unattended, immobile objects.</p>",
         "modifiers": [
           {
-            "target": "damage.melee",
-            "value": 0,
-            "formula": "",
-            "condition": "Gnaw: against an unattended, immobile object, ignores its damage reduction",
-            "group": "",
-            "useSkill": "",
-            "type": "",
+            "target": "ignore.dr",
+            "value": 1000,
             "weaponNames": [
               "Bite"
-            ]
+            ],
+            "confirm": true,
+            "condition": "an unattended object that does not move"
           }
         ]
       },

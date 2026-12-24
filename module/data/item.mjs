@@ -149,11 +149,13 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   nearBase: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
   nearSame: new f.BooleanField(),
   // ... only those with a lightsaber in hand, or with a Dark Side Score at least one's own.
-  nearOnly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "lightsaber", "darker"] }),
+  nearOnly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "lightsaber", "darker", "giver", "squad"] }),
   // Circumstances of the attack it is tied to: all must hold. See SAGA.modifierWhen.
   when: new f.SetField(new f.StringField({ choices: SAGA.modifierWhen })),
   // Counted once for each ally next to the target ("allyNearTarget") or next to the attacker ("allyAdjacent").
-  perAlly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "allyNearTarget", "allyAdjacent", "allyBoth", "followerArmed"] }),
+  perAlly: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "allyNearTarget", "allyAdjacent", "allyBoth", "followerArmed", "targetDamagedByAlly"] }),
+  // ... and for no more than so many of them. 0: for all.
+  perAllyMost: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Only allies whose name begins so ("Womp Rat"): its own kind, for what counts allies or needs some near.
   allyNamed: new f.StringField({ required: true, blank: true, initial: "" }),
   // Either/or: at least one of these circumstances must hold ("flanked or flat-footed"), and at least
@@ -167,6 +169,16 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   weaponNames: new f.SetField(new f.StringField()),
   // Only on rolls that carry one of these tags: the name of a Force power or of a skill use, or a tag either has.
   onlyFor: new f.SetField(new f.StringField()),
+  // Not against creatures of these species, by name (a Zeltron's charm on another Zeltron). Only while its owner is trained in this skill.
+  notSpecies: new f.SetField(new f.StringField()),
+  needsTrained: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(SAGA.skills)] }),
+  // Only while a weapon of this group is in hand besides the one attacked with ("Pistols").
+  holdingGroup: new f.StringField({ required: true, blank: true, initial: "" }),
+  // On a reroll that takes a Force Point: the point comes back at once when the new die shows a natural 20.
+  forceBack: new f.BooleanField(),
+  // A reroll made with this skill in place of the one rolled. Another action for a check: once on each creature a day.
+  rerollSkill: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(SAGA.skills)] }),
+  perTarget: new f.BooleanField(),
   // Only against a creature with levels in one of these classes, by name.
   targetClasses: new f.SetField(new f.StringField()),
   // Only against a droid of the degree chosen on the item.
@@ -183,6 +195,11 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   allyMin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Not for its owner: for each ally within this many squares of them, and in their sight, at the moment it matters (0: its owner's own).
   lentWithin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  // ... and only on attacks against a creature next to its owner (Pack Tactics); being in sight is then not asked.
+  lentBeside: new f.BooleanField(),
+  // For concealment: only from a creature more than so many squares away; only in ordinary light, or only in poor light.
+  beyond: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  inLight: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "bright", "dim"] }),
   // Only while an ally is within this many squares of the attacker. 0: no such limit.
   allyWithin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Only for a character whose ability score is below, or at least, a number (0: no such limit).
@@ -196,6 +213,10 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   goesWith: new f.StringField({ required: true, blank: true }),
   // For damage: extra dice of a fixed kind added to the roll ("1d6" for Sneak Attack).
   extraDamage: new f.StringField({ required: true, blank: true }),
+  // ... and the damage type that comes with it ("fire"), which the hit then has as well.
+  extraType: new f.StringField({ required: true, blank: true }),
+  // Only for one who also has the feat or talent of this name.
+  needsOwned: new f.StringField({ required: true, blank: true }),
   // For the kind "widen": the item whose distance limit this raises to "value" squares.
   forItem: new f.StringField({ required: true, blank: true }),
   // States of the character it needs: the armor worn, what is in hand. See SAGA.wielderStates.
@@ -314,6 +335,13 @@ export const automation = () => ({
     heal: new f.StringField({ required: true, blank: true }),
     // On a Force power's paid option: dice added to the power's own damage roll.
     addsDamage: new f.StringField({ required: true, blank: true }),
+    // As a way of using a power: it also drives its target back on a Strength check (a square more for every so many points; the damage of
+    // being stopped by something larger); a bonus for size is no help against it; driven so many times as far; that damage once for each square.
+    contestEvery: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    contestDamage: new f.StringField({ required: true, blank: true }),
+    contestNoSize: new f.BooleanField(),
+    contestTimes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    contestPerSquare: new f.BooleanField(),
     // How many rounds it lasts, when not one (with a duration counted in rounds).
     rounds: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // Whose turn its end is counted on: its user's, or the creature it is on.
@@ -327,14 +355,14 @@ export const automation = () => ({
     // Chosen in the power's dialog though it has no price. (With a price it is always a choice.)
     optional: new f.BooleanField(),
     // The powers it fits, and what must be true of its user: damaging, area, cone, maintained, single, notLight,
-    // notDark, noDarkSide, darkSideIsWisdom, standardOrMove.
+    // notDark, noDarkSide, darkSideIsWisdom, standardOrMove, fromSelf (its area is measured from its user).
     needs: new f.SetField(new f.StringField()),
     // What it changes: the action the power takes, the action that keeps it going, its area.
     setAction: new f.StringField({ required: true, blank: true, initial: "", choices: SAGA.actions }),
     setMaintain: new f.StringField({ required: true, blank: true, initial: "", choices: SAGA.actions }),
     setArea: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "cone", "line", "chosen", "square", "burst", "around", "adjacent"] }),
     setAreaRadius: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
-    setAreaWho: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "enemies", "allies", "darkSide"] }),
+    setAreaWho: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "enemies", "allies", "darkSide", "droids"] }),
     // The area's reach and the damage dice are multiplied by these (0: unchanged).
     areaTimes: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
     damageTimes: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
@@ -363,7 +391,7 @@ export const automation = () => ({
     // A Shield Rating its carrier has while it lasts. It is worn down as an energy shield is, and is not recharged.
     shieldRating: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // The next damage its carrier takes is halved, or comes to nothing; that damage uses the effect up.
-    nextDamage: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "half", "none"] }),
+    nextDamage: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "half", "none", "autofire"] }),
     // On a Force power that grants attacks: given only once every one of them has hit.
     afterHits: new f.BooleanField(),
     // Steps down the condition track it gives are persistent.
@@ -436,6 +464,114 @@ export const automation = () => ({
     endsWhenHurt: new f.BooleanField(),
     // On whoever carries it, its source counts as concealed from them (Flash and Clear).
     givesConcealment: new f.BooleanField(),
+    // ... or as totally concealed; and it makes no attacks of opportunity against its source.
+    givesTotalConcealment: new f.BooleanField(),
+    // ... and besides its source: the source's whole side, or whoever carries the source's mark of the same name.
+    concealsAlso: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "side", "marked"] }),
+    noOpportunityOn: new f.BooleanField(),
+    // ... or only against movement that ends beside its carrier.
+    noOpportunityBeside: new f.BooleanField(),
+    // Whom its carrier may not attack: its source; whoever else its source marked with the same item; anyone but its source within so many
+    // squares of the source; the source's whole side; the source, while a friend of the source's is that near; or nobody at all in melee, with the
+    // source that near. Attacks of opportunity may be left free, and so may those the source has cover from.
+    noAttackOn: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "source", "marked", "others", "side", "companion", "melee"] }),
+    noAttackWithin: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    stillOpportunity: new f.BooleanField(),
+    coverFrees: new f.BooleanField(),
+    // It is over once its source attacks its carrier (or makes a check against it), or anyone of the carrier's side; once anyone of the source's
+    // side attacks the carrier; or once its source attacks anyone or moves.
+    endsWhenTried: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "mine", "mineAll", "side", "any"] }),
+    // Used in place of an attack of opportunity somebody provokes: offered then.
+    sacrifices: new f.BooleanField(),
+    // Its user may act in the surprise round though caught by surprise.
+    actsSurprised: new f.BooleanField(),
+    // An attack that missed deals half its damage all the same.
+    halfOnMiss: new f.BooleanField(),
+    // The thrown weapon that lies where it fell is back in its user's hand.
+    recallsWeapon: new f.BooleanField(),
+    // What answers damage by cutting it moves its owner so many steps down the condition track.
+    cutSteps: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Bonuses of these types do nothing for its carrier, on any roll or number.
+    losesEverywhere: new f.SetField(new f.StringField()),
+    // A spent encounter use of another item of its user's, by name, comes back.
+    regainsUse: new f.StringField({ required: true, blank: true }),
+    // Over once its carrier is back at the top of the condition track.
+    endsAtTop: new f.BooleanField(),
+    // ... or back at full hit points.
+    endsAtFullHp: new f.BooleanField(),
+    // Tied to a skill check: another skill its user may roll instead, and the defense of whoever it is for that is its DC. Failed, its use is kept.
+    checkSkillAlt: new f.StringField({ required: true, blank: true }),
+    checkVersus: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "reflex", "fortitude", "will"] }),
+    keepsUse: new f.BooleanField(),
+    // Set off by one creature, it goes on another: an ally or an enemy its user points at, or the ally it was about ("about": the one attacked).
+    landsOn: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "ally", "enemy", "about"] }),
+    // How many allies its user picks (a formula; empty: all of them). The attack it gives: with a weapon of this group or name ("@chosen": what its item was taken for).
+    grantMost: new f.StringField({ required: true, blank: true }),
+    grantGroup: new f.StringField({ required: true, blank: true }),
+    // (On the attack roll, where what it gives is a vehicle's.)
+    grantBonus: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+    // For the squad its user leads, on foot, or its squadron of craft: named once in a fight, at most so many (a formula). Those aboard a craft in its place.
+    squad: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "squad", "squadron"] }),
+    squadMost: new f.StringField({ required: true, blank: true }),
+    reachesCrew: new f.BooleanField(),
+    // Only on those below half their hit points. Offered on its user's first turn of a fight alone. Used once its actions were spent on so many turns running.
+    belowHalfOnly: new f.BooleanField(),
+    firstTurnOnly: new f.BooleanField(),
+    turnsRunning: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Bonus hit points at the start of each of its carrier's turns, never added up. A standard action of its carrier's, or an attack made with one, costs its swift action too.
+    turnTempHp: new f.StringField({ required: true, blank: true }),
+    costsSwift: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "attack"] }),
+    // The other creature loses a Force Point. It is put down anywhere so many squares beyond its user's reach. Enemies beside the ally its item marks move so many squares off.
+    takesForce: new f.BooleanField(),
+    placesBeyond: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    pushesAround: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Another way of catching a second wind: half its hit points, or none. The second wind it gives somebody restores so many more (a formula of its giver's).
+    windShare: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "half", "none"] }),
+    windMore: new f.StringField({ required: true, blank: true }),
+    // Its user picks a talent of theirs of this tree: the bonuses it gives have no type from then on.
+    untypes: new f.StringField({ required: true, blank: true }),
+    // A poison for a blade in hand: its attack against Fortitude Defense on each of the creature's turns, its damage, the DC to cure it (formulas).
+    poisonAttack: new f.StringField({ required: true, blank: true }),
+    poisonDamage: new f.StringField({ required: true, blank: true }),
+    poisonDc: new f.StringField({ required: true, blank: true }),
+    // "Within so many squares" is measured to the friend who did it, not to the creature it was done to.
+    nearDealer: new f.BooleanField(),
+    // The hit points it gives back each turn stop at this number (a formula), and it is over once they reach it.
+    turnHealMost: new f.StringField({ required: true, blank: true }),
+    // Its carrier moves so many steps on the condition track when it next attacks, and the effect is over.
+    attackSteps: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+    // Initiative rolled again: the new result stands, or the better one, or a new roll as the next round begins. Friends surprised who are not
+    // after all: how many (a formula), within the effect's reach. See skilldeeds.mjs.
+    rerollsInitiative: new f.StringField({ required: true, blank: true, initial: "", choices: ["","stands","better","nextRound"] }),
+    wakesSurprised: new f.StringField({ required: true, blank: true, initial: "" }),
+    // One use of a Force power handed to a friend, or taken from one. One of its user's own secrets or techniques lent to its target.
+    givesPower: new f.StringField({ required: true, blank: true, initial: "", choices: ["","ally","from"] }),
+    lendsLore: new f.StringField({ required: true, blank: true, initial: "", choices: ["","forceSecret","forceTechnique"] }),
+    // One owned talent or feat of once an encounter, chosen, has one more use.
+    addsUse: new f.BooleanField(),
+    // A skill is chosen when it is used, for a modifier on "skill.@picked"; or one its target is trained in, which its carrier then is too.
+    picksSkill: new f.BooleanField(),
+    takesSkill: new f.BooleanField(),
+    // Its carrier may use its user's modifier for any skill but Use the Force.
+    lendsSkills: new f.BooleanField(),
+    // Added to another item's effect: only for a target who has this same feat or talent.
+    onlyShared: new f.BooleanField(),
+    // Its uses are counted for each creature by itself. Bonus hit points only for one at half its hit points or fewer.
+    oncePerTarget: new f.BooleanField(),
+    tempHalf: new f.BooleanField(),
+    // It takes one of the uses of another item's effect, by name (Rage).
+    spendsUse: new f.StringField({ required: true, blank: true, initial: "" }),
+    // It goes on what its user rides.
+    onMount: new f.BooleanField(),
+    // With a Force power: using a dark one does not raise the Dark Side Score; so many squares further.
+    sparesDarkSide: new f.BooleanField(),
+    rangeMore: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // A result lent to somebody (lendsResult) may only stand in for this defense.
+    lendsDefense: new f.StringField({ required: true, blank: true, initial: "", choices: ["","reflex","fortitude","will"] }),
+    // Its bonuses are for one melee weapon of its user's, chosen when it is used.
+    marksWeapon: new f.BooleanField(),
+    // ... of which kind: any weapon, one that runs on power, a melee weapon that does not. Empty: a melee weapon.
+    marksWhich: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "any", "powered", "unpowered"] }),
     // Given to a follower: only one of this species (Protective Reaction: the akk dog).
     followerSpecies: new f.StringField({ required: true, blank: true }),
     // Not for these (a power with the Light Side descriptor); only when the other creature carries an effect of this name.
@@ -466,7 +602,7 @@ export const automation = () => ({
     // An action it costs whoever it is on, on their next turn; and one it gives at once.
     losesAction: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "move", "swift"] }),
     // "...Next": on the receiver's next turn rather than at once.
-    givesAction: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "move", "swift", "standardNext", "moveNext", "swiftNext"] }),
+    givesAction: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "move", "swift", "standardNext", "moveNext", "swiftNext", "standardMove"] }),
     // Actions whoever it is on cannot take for as long as it lasts. ("Only a swift action": standard and move.)
     blocksActions: new f.SetField(new f.StringField({ choices: ["standard", "move", "swift"] })),
     // Answering damage that was dealt (see damage.mjs): it is taken back and dealt again, less so much, times so much, with
@@ -479,7 +615,8 @@ export const automation = () => ({
     raiseThreshold: new f.StringField({ required: true, blank: true }),
     addsTaken: new f.StringField({ required: true, blank: true }),
     leavesAt: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
-    takesFor: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "all", "half", "some"] }),
+    // ("linked": not its user but the ally carrying an effect of the same item takes half.)
+    takesFor: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "all", "half", "some", "linked"] }),
     // On a talent or feat: a way of using these Force powers, by name or descriptor ("*": any). See powerOptions in force.mjs.
     powerFor: new f.SetField(new f.StringField()),
     // Shield Rating given back to an energy shield that is up. How many spent powers come back, where one would.
@@ -506,7 +643,7 @@ export const automation = () => ({
     addsToRoll: new f.StringField({ required: true, blank: true }),
     negates: new f.BooleanField(),
     regainsTimes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 1 }),
-    triggerDefense: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "fortitude", "will"] }),
+    triggerDefense: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "fortitude", "fortitudeSize", "will", "threshold"] }),
     // Its user's place in the turn order: the count it becomes (a formula; @initiative, @first: ahead of every ally), for good or for
     // this round alone, not before the second round; or it changes counts with the creature it is for.
     setsInitiative: new f.StringField({ required: true, blank: true }),
@@ -593,11 +730,28 @@ export const automation = () => ({
     needsHold: new f.BooleanField(),
     // Ends when its user no longer holds the one it is on (a devouring, a garrote).
     whileHeld: new f.BooleanField(),
+    // Its carrier cannot break or slip the holds on it; its user cannot attack with these weapons, by name, until its carrier is at 0 hit points.
+    noEscape: new f.BooleanField(),
+    locksWeapons: new f.SetField(new f.StringField()),
+    // Once its carrier is at 0 hit points: this damage each turn in place of turnDamage, and what kind it is.
+    turnDamageDown: new f.StringField({ required: true, blank: true }),
+    turnDamageDownType: new f.StringField({ required: true, blank: true }),
+    // Brought to the bottom of the condition track by it: this condition (a status id), one step short of unconscious.
+    bottomStatus: new f.StringField({ required: true, blank: true }),
+    // A zone on the map round its user: a square so many squares a side, one for each user, until the encounter ends. Taking it away
+    // again. What something does in its user's zone: to allies who start their turn in it, to those same allies once outside it, to
+    // attacks against whoever is in it, to a second wind caught in it. See module/zone.mjs.
+    placesZone: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    endsZone: new f.BooleanField(),
+    inZone: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "start", "left", "shields", "secondWind", "rough"] }),
     // A free trip on whoever it goes on, with so much on the grapple check (0: none); a pull closer on an opposed check,
     // so many squares (99: next to its user), answered with Strength where "pullsStrength" says so.
     trips: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     pulls: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     pullsStrength: new f.BooleanField(),
+    // ... into its user's own space. A free trip with nothing added to the check.
+    pullsInto: new f.BooleanField(),
+    freeTrip: new f.BooleanField(),
     // A shove back on an opposed grapple check, a square for every so many points it is lost by (0: none).
     shoves: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     triggerFailBy: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
@@ -684,9 +838,10 @@ export const automation = () => ({
     // what its result moves, so many squares, up to a size, or anywhere in sight; a lent power kept to the end of the
     // encounter; a Destiny Point spent besides the Force Point; what it gives its user going on their vehicle instead.
     moreTargets: new f.StringField({ required: true, blank: true }),
-    rangeTimes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    rangeTimes: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
     rangeAny: new f.BooleanField(),
     movesTarget: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // (Set off by something: only by, or on, a creature no larger than this.)
     sizeUpTo: new f.StringField({ required: true, blank: true }),
     moveAnywhere: new f.BooleanField(),
     moveTimes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
@@ -694,6 +849,39 @@ export const automation = () => ({
     lendKeeps: new f.BooleanField(),
     alsoDestiny: new f.BooleanField(),
     onVehicle: new f.BooleanField(),
+    // Only for one who has this talent or feat (by name; several, any of them): the special use of a lightsaber form.
+    needsItem: new f.StringField({ required: true, blank: true }),
+    // A way of using a power: whoever its check fails against takes half; it is in force again, free, each time the power is kept going; the
+    // weapon a disarm takes is damaged instead.
+    missesHalf: new f.BooleanField(),
+    staysChosen: new f.BooleanField(),
+    harmsWeapon: new f.BooleanField(),
+    // Given with the damage a power holds back for later: to each creature as that damage reaches it, not when the power is used.
+    onPulse: new f.BooleanField(),
+    // Its change of attitude is a step more for every so many points the check beats the defense by.
+    attitudePer: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Goes only on creatures of a lower level than its user's; not on a vehicle with anybody aboard.
+    onlyLower: new f.BooleanField(),
+    // On a Force power's option: on one creature the check beat, picked, not on all of them.
+    onOne: new f.BooleanField(),
+    notCrewed: new f.BooleanField(),
+    // Its carrier falls prone when it ends, however it ends. It ends once its giver's side attacks, damages or wears down its carrier.
+    proneAfter: new f.BooleanField(),
+    endsWhenStruck: new f.BooleanField(),
+    // Everyone else is concealed from its carrier ("concealment", "total").
+    allConcealed: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "concealment", "total"] }),
+    // Damage to those near: the defense the check must reach (empty: Reflex), and its type.
+    hurtsVersus: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "reflex", "fortitude", "will"] }),
+    hurtsType: new f.StringField({ required: true, blank: true }),
+    // Uses of these names cannot answer the attacks its carrier suffers from its giver.
+    barsAnswers: new f.SetField(new f.StringField()),
+    // Lasts so many hours, worked out from its carrier ("@target.darkSide"); a paid option makes what the power gives last so many times as long.
+    hoursFormula: new f.StringField({ required: true, blank: true }),
+    lastsTimes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Steps its carrier moves on the condition track with each Force power it uses (a negative number: down).
+    powerSteps: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+    // On a Force power: empties a powered thing of its target's, up to the size named.
+    drainsItem: new f.BooleanField(),
     // Used, it primes the weapon it is on: see ammo.mjs useShots.
     primesWeapon: new f.BooleanField(),
     // It ends once a roll is made with its bonus ticked.
@@ -742,6 +930,17 @@ export const automation = () => ({
 });
 
 /** Skills an item makes trained on its own, with no pick spent. */
+const conditionalFeats = () => new f.ArrayField(new f.SchemaField({
+  feat: new f.StringField({ required: true, blank: true }),
+  skill: new f.StringField({ required: true, blank: true }),
+  // ...or while another feat is held, or while an ability score is at least so much.
+  needsFeat: new f.StringField({ required: true, blank: true }),
+  ability: new f.StringField({ required: true, blank: true }),
+  atLeast: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  // ...and a base attack bonus of at least so much.
+  bab: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 })
+}), { label: "SAGA.Species.conditionalFeats" });
+
 const grantedSkills = () => new f.SetField(
   new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.skills).map(key => [key, `SAGA.Skill.${key}`])) }),
   { label: "SAGA.Item.GrantedSkills" });
@@ -771,6 +970,8 @@ export class SpeciesData extends BaseItemData {
       followerTrade: new f.BooleanField({ label: "SAGA.Species.followerTrade" }),
       // As a follower, its ability scores are set: the template's ability bonus is not added (the akk dog).
       setScores: new f.BooleanField({ label: "SAGA.Species.setScores" }),
+      // The ability scores its members all have ("str 15, dex 13"): offered when a character takes it.
+      startingScores: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Species.startingScores" }),
       // Skills that are class skills for this species whatever its classes.
       classSkills: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.skills).map(key => [key, `SAGA.Skill.${key}`])) }),
         { label: "SAGA.Species.classSkills" }),
@@ -792,22 +993,15 @@ export class SpeciesData extends BaseItemData {
       bonusTrainedSkills: int("SAGA.Item.BonusTrainedSkills", 0, { min: 0 }),
       grantedSkills: grantedSkills(),
       // Feats gained only while trained in a skill: Skill Focus (Stealth) if trained in Stealth.
-      conditionalFeats: new f.ArrayField(new f.SchemaField({
-        feat: new f.StringField({ required: true, blank: true }),
-        skill: new f.StringField({ required: true, blank: true }),
-        // ...or while another feat is held, or while an ability score is at least so much.
-        needsFeat: new f.StringField({ required: true, blank: true }),
-        ability: new f.StringField({ required: true, blank: true }),
-        atLeast: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
-        // ...and a base attack bonus of at least so much.
-        bab: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 })
-      }), { label: "SAGA.Species.conditionalFeats" }),
+      conditionalFeats: conditionalFeats(),
       // Bonus feats chosen from a few when the species is taken: one entry per feat, its choices split by "|".
       featChoices: new f.SetField(new f.StringField(), { label: "SAGA.Species.featChoices" }),
       // Gear its members start with, by name from the armor and equipment compendiums.
       givesGear: new f.SetField(new f.StringField(), { label: "SAGA.Species.givesGear" }),
       // Starting feats of a first class its members never get (Primitive).
       withholdsFeats: new f.SetField(new f.StringField(), { label: "SAGA.Species.withholdsFeats" }),
+      // Steps down the condition track from hazards of these kinds are never persistent for its members.
+      noPersistentFrom: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.effectKinds.map(key => [key, `SAGA.EffectKind.${key}`])) }), { label: "SAGA.Species.noPersistentFrom" }),
       // Weapons it knows as its own: a name, or the start of one ("Gand"), counted as proficient and not exotic.
       familiarWeapons: new f.SetField(new f.StringField(), { label: "SAGA.Species.familiarWeapons" }),
       languages: text("SAGA.Species.languages"),
@@ -864,6 +1058,8 @@ export class ClassData extends BaseItemData {
       trainedSkills: int("SAGA.Class.trainedSkills", 0, { min: 0 }),
       classSkills: new f.SetField(new f.StringField({ choices: skills }), { label: "SAGA.Class.classSkills" }),
       startingFeats: new f.SetField(new f.StringField(), { label: "SAGA.Class.startingFeats" }),
+      // Starting feats only for those fit for them (an ability score, a trained skill).
+      conditionalFeats: conditionalFeats(),
       // How many of the starting feats a character of this class chooses at 1st level (0: all of them).
       startingFeatPicks: int("SAGA.Class.startingFeatPicks", 0, { min: 0 }),
       talentTrees: new f.SetField(new f.StringField(), { label: "SAGA.Class.talentTrees" }),
@@ -917,6 +1113,18 @@ export class ClassData extends BaseItemData {
       grantsUses: new f.SetField(new f.StringField(), { label: "SAGA.Item.GrantsUses" }),
       ...super.defineSchema()
     };
+  }
+
+  /** Two starting feats used to carry their terms in their names. */
+  static migrateData(source) {
+    const terms = { "Linguist (requires Intelligence 13)": { feat: "Linguist", ability: "int", atLeast: 13 },
+      "Shake It Off (requires Constitution 13 and trained in Endurance)": { feat: "Shake It Off", skill: "endurance", ability: "con", atLeast: 13 } };
+    if ( Array.isArray(source?.startingFeats) && source.startingFeats.some(n => n in terms) ) {
+      const old = source.startingFeats.filter(n => n in terms);
+      source.startingFeats = source.startingFeats.filter(n => !(n in terms));
+      source.conditionalFeats = [...(source.conditionalFeats ?? []), ...old.map(n => terms[n]).filter(t => !(source.conditionalFeats ?? []).some(c => c.feat === t.feat))];
+    }
+    return super.migrateData(source);
   }
 
   /** Base attack bonus these class levels contribute. */
@@ -1081,7 +1289,7 @@ export class ForcePowerData extends BaseItemData {
       areaRadius: int("SAGA.Item.AreaRadius", 1, { min: 1 }),
       // Whom an area round its user takes in.
       areaWho: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.ForcePower.areaWho",
-        choices: { "": "SAGA.ForcePower.who.all", enemies: "SAGA.ForcePower.who.enemies", allies: "SAGA.ForcePower.who.allies", darkSide: "SAGA.ForcePower.who.darkSide" } }),
+        choices: { "": "SAGA.ForcePower.who.all", enemies: "SAGA.ForcePower.who.enemies", allies: "SAGA.ForcePower.who.allies", darkSide: "SAGA.ForcePower.who.darkSide", droids: "SAGA.ForcePower.who.droids" } }),
       // Kept going from round to round with this action and a new check. Empty: it cannot be.
       maintain: new f.StringField({ required: true, blank: true, initial: "", choices: Object.fromEntries(SAGA.actions.filter(Boolean).map(key => [key, `SAGA.Action.${key}`])), label: "SAGA.ForcePower.maintain" }),
       // Damage taken while keeping it going calls for a Use the Force check (DC 15 + the damage) or it ends.
@@ -1092,6 +1300,24 @@ export class ForcePowerData extends BaseItemData {
       maintainHurt: new f.BooleanField({ label: "SAGA.ForcePower.maintainHurt" }),
       // Creatures larger than Medium add to the defense it is set against (Large +5, Huge +10, Gargantuan +20, Colossal +50).
       sizeBonus: new f.BooleanField({ label: "SAGA.ForcePower.sizeBonus" }),
+      // What every target adds to that defense (a disarm: 10); an effect tied to a result may take some of it off ("defensePenalty").
+      versusBonus: int("SAGA.ForcePower.versusBonus", 0, { min: 0 }),
+      // Its check stands for a disarm: at once where it is set against a defense, else once an attack it grants has done damage.
+      disarms: new f.BooleanField({ label: "SAGA.ForcePower.disarms" }),
+      // Cannot be kept going after a check that failed against the target.
+      keepNeedsHit: new f.BooleanField({ label: "SAGA.ForcePower.keepNeedsHit" }),
+      // The attacks it grants do half damage when they miss.
+      attacksMissHalf: new f.BooleanField({ label: "SAGA.ForcePower.attacksMissHalf" }),
+      // Set against the check of the Force power it answers: equalled, that power does nothing; beaten by 5, it may be turned on its user.
+      rebukes: new f.BooleanField({ label: "SAGA.ForcePower.rebukes" }),
+      // Its damage is done by hurling what it moved at a second creature, whose Reflex Defense the check must reach. That ends the power.
+      hurls: new f.BooleanField({ label: "SAGA.ForcePower.hurls" }),
+      // Not of the dark side for one with this talent (by name).
+      notDarkWith: text("SAGA.ForcePower.notDarkWith"),
+      // Set against the target's Strength check instead of a defense: beaten, it is driven back a square and one more for every so many points
+      // (0: its check is not set against Strength), and takes this damage if something larger stops it.
+      pushEvery: int("SAGA.ForcePower.pushEvery", 0, { min: 0 }),
+      pushDamage: text("SAGA.ForcePower.pushDamage"),
       // The rest of its rule: what a Force Point or Destiny Point adds, how it is maintained.
       special: text("SAGA.ForcePower.special"),
       // Its Use is offered in the attack dialog (a power used as part of making an attack).
@@ -1297,6 +1523,8 @@ export class BackgroundData extends BaseItemData {
       language: text("SAGA.Background.language"),
       // Languages of the character's choice it adds (a planet whose language is one of two).
       extraLanguages: int("SAGA.Background.extraLanguages", 0, { min: 0 }),
+      // Feats held only while their condition is met (trained in a skill, say).
+      conditionalFeats: conditionalFeats(),
       ...automation(),
       rules: rules(), immune: immune(),
       ...super.defineSchema()
@@ -1326,7 +1554,7 @@ export class TraitData extends BaseItemData {
         unit: new f.StringField({ required: true, blank: true, initial: "" }),
         fits: new f.SetField(new f.StringField({ choices: ["beast", "character", "droid", "vehicle"] })),
         newActor: new f.BooleanField(), rename: new f.StringField({ required: true, blank: true }), summary: new f.StringField({ required: true, blank: true }),
-        sizeStep: n(), topStr: n(), topCon: n(),
+        sizeStep: n(), topStr: n(), topCon: n(), topThreshold: n(),
         hpTimes: n(), hpPercent: n(), hpPerLevel: n(), hpRoundUp: new f.BooleanField(),
         clPlus: n(), clPercent: n(), clRoundUp: new f.BooleanField(),
         abilities: new f.SchemaField(Object.fromEntries(["str", "dex", "con", "int", "wis", "cha"].map(k => [k, n()]))), abilityFloor: n(), choosesAbility: n(),
@@ -1401,11 +1629,27 @@ export class HazardData extends BaseItemData {
       // When it comes back. "turnStart" attacks a creature it has hit again at the start of each of its turns;
       // "initiative" acts on a count of its own, with this bonus. The rest are said, not counted.
       recurs: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.recurs",
-        choices: Object.fromEntries(["", "turnStart", "ownerTurn", "initiative", "minute", "hour", "day", "once", "other"].map(key => [key, `SAGA.Hazard.recursKind.${key || "none"}`])) }),
+        choices: Object.fromEntries(["", "turnStart", "ownerTurn", "initiative", "forcePoint", "minute", "hour", "day", "once", "other"].map(key => [key, `SAGA.Hazard.recursKind.${key || "none"}`])) }),
       recurrence: text("SAGA.Hazard.field.recurrence"),
       initiative: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, label: "SAGA.Hazard.field.initiative" }),
       // One miss is the end of it for that creature (a poison).
       endsOnMiss: new f.BooleanField({ label: "SAGA.Hazard.field.endsOnMiss" }),
+      // Only a miss by at least so much is the end of it, and any lesser miss, the first too, leaves it to come back (0: not so). So many
+      // misses in a row are the end of it (0: not so).
+      endsOnMissBy: int("SAGA.Hazard.field.endsOnMissBy", 0, { min: 0 }),
+      endsAfterMisses: int("SAGA.Hazard.field.endsAfterMisses", 0, { min: 0 }),
+      // When it comes back, where that differs from the first time: with no attack roll; with this attack bonus, against this defense;
+      // with neither damage nor steps; raising the Dark Side Score by so much on a hit.
+      againSure: new f.BooleanField({ label: "SAGA.Hazard.field.againSure" }),
+      againAttack: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, label: "SAGA.Hazard.field.againAttack" }),
+      againDefense: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.againDefense",
+        choices: { "": "SAGA.Hazard.sameDefense", reflex: "SAGA.Defense.reflex", fortitude: "SAGA.Defense.fortitude", will: "SAGA.Defense.will" } }),
+      againHarmless: new f.BooleanField({ label: "SAGA.Hazard.field.againHarmless" }),
+      againDarkSide: int("SAGA.Hazard.field.againDarkSide", 0, { min: 0 }),
+      // A hit puts another hazard on the creature too, by name, as if that one had hit.
+      setsHazard: text("SAGA.Hazard.field.setsHazard"),
+      // A living creature at 0 hit points once it has struck dies, whatever its threshold (a Force Point still saves it).
+      killsAtZero: new f.BooleanField({ label: "SAGA.Hazard.field.killsAtZero" }),
       // Only the living are harmed: droids and vehicles are immune.
       livingOnly: new f.BooleanField({ label: "SAGA.Hazard.field.livingOnly" }),
       ignoresEquipment: new f.BooleanField({ label: "SAGA.Hazard.field.ignoresEquipment" }),
@@ -1418,8 +1662,10 @@ export class HazardData extends BaseItemData {
       // Brought to the bottom of the condition track by it: this condition, one step short of unconscious.
       bottomStatus: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.bottomStatus" }),
       // The skills suggested against it: the check, what it needs, what success does, and whether success ends it.
+      // ("strength" is a plain Strength check. An action is charged as the check is made.)
       skills: new f.ArrayField(new f.SchemaField({
-        skill: new f.StringField({ required: true, blank: false, initial: "treatInjury", choices: skills }),
+        skill: new f.StringField({ required: true, blank: false, initial: "treatInjury", choices: { ...skills, strength: "SAGA.Skill.strength" } }),
+        action: new f.StringField({ required: true, blank: true, initial: "", choices: SAGA.actions }),
         dc: int("", 15, { min: 0 }),
         requires: new f.StringField({ required: true, blank: true, initial: "" }),
         text: new f.StringField({ required: true, blank: true, initial: "" }),
@@ -1432,13 +1678,17 @@ export class HazardData extends BaseItemData {
       crushDamage: text("SAGA.Trait.crushDamage"),
       // ---- Owned by a creature, it is something that creature does ----
       // How often it may be used, and whether it has been.
-      limit: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Limit", choices: { encounter: "SAGA.Limit.encounter", day: "SAGA.Limit.day" } }),
+      limit: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Limit", choices: { round: "SAGA.Limit.round", encounter: "SAGA.Limit.encounter", day: "SAGA.Limit.day" } }),
       used: new f.BooleanField(),
       // Used, it is set against everyone within this many squares of its owner (0: whoever is targeted); and by
       // itself against whoever begins a turn within this many squares. "enemies" leaves the owner's own side out.
       reach: int("SAGA.Hazard.field.reach", 0, { min: 0 }),
       aura: int("SAGA.Hazard.field.aura", 0, { min: 0 }),
       who: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.who", choices: { "": "SAGA.Hazard.whoKind.all", enemies: "SAGA.Hazard.whoKind.enemies", unlike: "SAGA.Hazard.whoKind.unlike" } }),
+      // What else it does to whoever it holds, or because of what happens to its owner: effects, as an ability's (see effects.mjs).
+      effects: automation().effects,
+      // Following damage, and taking hold: only of a creature no larger than this.
+      sizeUpTo: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.sizeUpTo", choices: { "": "SAGA.Hazard.anySize", ...Object.fromEntries(Object.keys(SAGA.sizes).map(key => [key, SAGA.sizes[key].label])) } }),
       // It follows damage dealt with these weapons of its owner, by name ("*": any of them).
       onDamage: new f.SetField(new f.StringField(), { label: "SAGA.Hazard.field.onDamage" }),
       // Following damage: only when the attack roll also reaches this defense; its damage so many dice of the weapon's.
@@ -1494,6 +1744,13 @@ export class SkillUseData extends BaseItemData {
       opposedAlt: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.opposedAlt", choices: { "": "SAGA.Versus.none", ...skills } }),
       opposedUse: text("SAGA.SkillUse.opposedUse"),
       opposedBonus: int("SAGA.SkillUse.opposedBonus", 0),
+      // Their check counts as at least this.
+      opposedLeast: int("SAGA.SkillUse.opposedLeast", 0, { min: 0 }),
+      // Made on every enemy within its reach at once.
+      everyEnemy: new f.BooleanField({ label: "SAGA.SkillUse.everyEnemy" }),
+      // What a success tells of those in sight: how badly hurt each living creature is, or who is at half its hit points or fewer.
+      scan: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.scan", choices: { "": "SAGA.SkillUse.scanKind.none", triage: "SAGA.SkillUse.scanKind.triage", wounds: "SAGA.SkillUse.scanKind.wounds" } }),
+      scanWithin: int("SAGA.SkillUse.scanWithin", 0, { min: 0 }),
       // After a failure: when it may be tried again, and whether that is counted for each target or for the use.
       retryWait: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.retryWait",
         choices: Object.fromEntries(["", "round", "encounter", "day", "never"].map(key => [key, `SAGA.SkillUse.retryKind.${key || "free"}`])) }),
@@ -1507,6 +1764,9 @@ export class SkillUseData extends BaseItemData {
       price: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.price" }),
       // The check itself takes a Force Point, whatever it comes to.
       costsForce: new f.BooleanField({ label: "SAGA.SkillUse.costsForce" }),
+      // It takes a use of this Force power, too. Its user regains this share of all the damage it deals (0.5: half).
+      spendsPower: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.spendsPower" }),
+      drains: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.SkillUse.drains" }),
       lockOnTie: new f.BooleanField({ label: "SAGA.SkillUse.lockOnTie" }),
       bringsQuirk: new f.BooleanField({ label: "SAGA.SkillUse.bringsQuirk" }),
       wipesQuirks: new f.BooleanField({ label: "SAGA.SkillUse.wipesQuirks" }),
@@ -1568,7 +1828,9 @@ export class SkillUseData extends BaseItemData {
       // What a higher result gives: each from that result up.
       // rules: switched on for whoever reaches that result, until the start of their next turn. trained: only for the trained.
       tiers: new f.ArrayField(new f.SchemaField({ dc: int("", 0), text: new f.StringField({ required: true, blank: true }),
-        rules: new f.SetField(new f.StringField({ choices: SAGA.rules })), trained: new f.BooleanField() })),
+        rules: new f.SetField(new f.StringField({ choices: SAGA.rules })), trained: new f.BooleanField(),
+        // One that comes easier to those with "use.coverTier" (a result about cover).
+        covered: new f.BooleanField() })),
       // A common use: listed before the others until a character's own rolls say otherwise.
       common: new f.BooleanField({ label: "SAGA.SkillUse.common" }),
       // On the sheet's combat block only while these hold: the character's states (prone, grappling, holdingLightsaber,
@@ -1598,13 +1860,22 @@ export class ManeuverData extends BaseItemData {
       // modifiers, each from the result it is first reached at ("atResult"): of several, the highest reached counts.
       // The numbers of a result are for what the maneuver does: on the attack it makes, dice of damage more, on the opposed
       // check, squares of speed, points of shield, on handling (Reflex Defense, Initiative and Pilot checks), damage of its own.
+      // A result may also give the pilot an action, taken there and then ("gives").
       tiers: new f.ArrayField(new f.SchemaField({ dc: int("", 15, { min: 0 }), text: new f.StringField({ required: true, blank: true }),
-        attack: int("", 0), dice: int("", 0), check: int("", 0), speed: int("", 0), shield: int("", 0), handling: int("", 0), damage: new f.StringField({ required: true, blank: true }) }), { label: "SAGA.Maneuver.tiers" }),
+        gives: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "swift", "move", "standard"] }), attack: int("", 0), dice: int("", 0), check: int("", 0), speed: int("", 0), shield: int("", 0), handling: int("", 0), damage: new f.StringField({ required: true, blank: true }) }), { label: "SAGA.Maneuver.tiers" }),
       // What using it does, besides its modifiers: see useManeuver in vehicle.mjs.
       does: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Maneuver.does", choices: Object.fromEntries(["", "attack", "strike", "next", "allOut", "attackRun", "dogfight", "disengage", "hinder",
         "redirect", "explode", "cripple", "angle", "focus", "reflex", "weave", "charisma", "lock"].map(key => [key, `SAGA.Maneuver.doing.${key || "none"}`])) }),
       ignoresShield: new f.BooleanField({ label: "SAGA.Maneuver.ignoresShield" }),
       spreads: new f.BooleanField({ label: "SAGA.Maneuver.spreads" }),
+      // It flies at its target: they collide when its check fails, or then and whenever its attack does not destroy the target.
+      collides: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Maneuver.collides", choices: { "": "SAGA.Maneuver.colliding.none", failed: "SAGA.Maneuver.colliding.failed", undestroyed: "SAGA.Maneuver.colliding.undestroyed" } }),
+      // Gunners aboard who readied an attack fire with the pilot: at its attack's penalty, past the shields as it is.
+      gunnersToo: new f.BooleanField({ label: "SAGA.Maneuver.gunnersToo" }),
+      // Squares it moves toward the target once the dogfight it starts is won.
+      closesIn: int("SAGA.Maneuver.closesIn", 0, { min: 0 }),
+      // As an answer to the end of its turn: only for a target it is farther from than when the turn began.
+      answersFarther: new f.BooleanField({ label: "SAGA.Maneuver.answersFarther" }),
       special: text("SAGA.Maneuver.special"),
       // Used from a station, its modifiers apply to the vehicle until the pilot's next turn.
       ...automation(),
@@ -1788,6 +2059,8 @@ export class WeaponData extends BaseItemData {
       // The defense its attacks are set against, when not Reflex Defense.
       attackDefense: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.AttackDefense",
         choices: { "": "SAGA.Defense.reflex", fortitude: "SAGA.Defense.fortitude", will: "SAGA.Defense.will" } }),
+      // The kinds of effect its attacks are: a creature immune to one of them is untouched.
+      effectKinds: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.effectKinds.map(key => [key, `SAGA.EffectKind.${key}`])) }), { label: "SAGA.SkillUse.effectKinds" }),
       // Its wielder adds nothing to its damage.
       plainDamage: new f.BooleanField({ label: "SAGA.Item.PlainDamage" }),
       // Not made as a weapon: a chair, a bottle, a rock.

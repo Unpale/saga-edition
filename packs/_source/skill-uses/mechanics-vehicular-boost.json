@@ -43,7 +43,8 @@
         "label": "Bonus hit points",
         "applies": "target",
         "duration": "encounter",
-        "tempHp": "5 * @classLevel"
+        "tempHp": "5 * @classLevel",
+        "atMargin": 0
       }
     ],
     "shownWhen": [

@@ -26,8 +26,17 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Anyone trying to move you involuntarily takes -5 on that attack or check.",
-        "modifiers": [],
+        "text": "-5 on a Bantha Rush or any other attack roll made to move it.",
+        "modifiers": [
+          {
+            "target": "steady",
+            "value": 5
+          },
+          {
+            "target": "grapple.versusPull",
+            "value": 5
+          }
+        ],
         "action": ""
       }
     ],

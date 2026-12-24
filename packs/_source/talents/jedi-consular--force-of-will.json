@@ -59,7 +59,8 @@
           }
         ],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "within": 6
       }
     ],
     "grantedSkills": [],

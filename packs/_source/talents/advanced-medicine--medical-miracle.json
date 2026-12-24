@@ -36,7 +36,19 @@
         "skillUse": "treat-injury-medical-miracle"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Second wind at once",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "treat-injury-medical-miracle"
+        ],
+        "grantTo": "other",
+        "grants": "secondWind"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

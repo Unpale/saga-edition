@@ -76,9 +76,20 @@
         "value": 0,
         "formula": "floor(@classLevel / 2)",
         "type": "",
-        "condition": "Shaper Lore: checks concerning biotech",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "skillUse": "treat-injury-biotech-repair"
+      },
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "treat-injury-biotech-surgery"
       }
     ],
     "description": "<p>A Yuuzhan Vong biotech expert who builds, alters and repairs living technology with growing skill, and never gains Force Points.</p>"

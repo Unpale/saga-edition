@@ -20,7 +20,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -30,7 +30,10 @@
         "addTo": "",
         "text": "Keeps its Dexterity bonus to Reflex Defense during the surprise round.",
         "modifiers": [],
-        "action": ""
+        "action": "free",
+        "rules": [
+          "uncannyDodge"
+        ]
       }
     ],
     "grantedSkills": [],

@@ -11,7 +11,23 @@
     "power": "",
     "action": "",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Allies in sight",
+        "applies": "allies",
+        "duration": "encounter",
+        "within": 999,
+        "endsOn": "damage",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "damage.all",
+            "formula": "@recipient.level"
+          }
+        ]
+      }
+    ],
     "description": "<p>Use it with Ignite Fervor: every ally within line of sight gets its damage bonus.</p>"
   },
   "effects": [],

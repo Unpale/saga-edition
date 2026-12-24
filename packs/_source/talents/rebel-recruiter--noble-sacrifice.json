@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Allies in sight",
         "applies": "allies",
         "duration": "encounter",
         "steps": 0,
@@ -34,12 +34,22 @@
         "asks": true,
         "within": 99,
         "triggerAboutHas": "Recruit Enemy"
+      },
+      {
+        "label": "Yourself",
+        "applies": "self",
+        "duration": "encounter",
+        "tempHp": "10 + @classLevel",
+        "action": "free",
+        "trigger": "allyDrop",
+        "asks": true,
+        "triggerAboutHas": "Recruit Enemy"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>If an enemy you recruited is dropped by someone other than your side, as a reaction you and allies in sight gain bonus hit points equal to 10 + your class level until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When an enemy you won over with Recruit Enemy drops to 0 hit points or to the bottom of the condition track, as a reaction you and all allies in sight gain bonus hit points equal to 10 + your class level until the encounter ends. Not if you or an ally brought it down. They do not stack with other bonus hit points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

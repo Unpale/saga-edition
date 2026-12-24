@@ -378,6 +378,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -820,7 +830,7 @@
             "used": 0,
             "target": "attack.ranged",
             "value": 1,
-            "condition": "not with heavy or vehicle weapons",
+            "condition": "not with a heavy weapon",
             "group": "",
             "useSkill": "",
             "when": [
@@ -829,7 +839,10 @@
             "action": "",
             "confirm": true,
             "state": [],
-            "dice": 0
+            "dice": 0,
+            "unless": [
+              "vehicleWeapon"
+            ]
           },
           {
             "kind": "",
@@ -844,7 +857,7 @@
             "used": 0,
             "target": "damage.ranged",
             "value": 0,
-            "condition": "not with heavy or vehicle weapons, Burst Fire or Rapid Shot",
+            "condition": "not with a heavy weapon, Burst Fire or Rapid Shot",
             "group": "",
             "useSkill": "",
             "when": [
@@ -853,7 +866,10 @@
             "action": "",
             "confirm": true,
             "dice": 1,
-            "state": []
+            "state": [],
+            "unless": [
+              "vehicleWeapon"
+            ]
           }
         ],
         "effects": [],
@@ -1022,7 +1038,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Until the end of {source}'s next turn.",
+            "text": "",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1036,21 +1052,12 @@
                 "markOf": "source"
               }
             ],
-            "action": ""
-          },
-          {
-            "label": "Target",
-            "applies": "target",
-            "duration": "turnEnd",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Under {source}'s surveillance.",
-            "modifiers": [],
-            "action": ""
+            "action": "",
+            "within": 99,
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "perception-surveillance"
+            ]
           }
         ],
         "grantedSkills": [],

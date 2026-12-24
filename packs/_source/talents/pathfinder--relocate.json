@@ -38,7 +38,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "endsZone": true
       }
     ],
     "grantedSkills": [],

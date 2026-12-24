@@ -19,13 +19,15 @@
     "effects": [
       {
         "applies": "self",
-        "duration": "manual",
+        "duration": "turnEnd",
         "trigger": "resisted",
         "triggerTags": [
           "mindAffecting",
           "fear"
         ],
-        "regains": "forcePoint"
+        "regains": "",
+        "reserveForce": 1,
+        "text": "A Force Point to spend before this ends."
       }
     ],
     "bonusTrainedSkills": 0,

@@ -436,7 +436,8 @@
             "removes": [
               "helpless"
             ],
-            "endsOn": "attackOrCheck"
+            "endsOn": "attackOrCheck",
+            "needsEffect": "Serenity"
           }
         ],
         "anyForceTree": true
@@ -1225,6 +1226,18 @@
         "actionTimes": 1,
         "grantsUses": [
           "use-the-force-force-focus"
+        ],
+        "effects": [
+          {
+            "label": "Regain a spent power",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "use-the-force-force-focus"
+            ],
+            "regains": "power"
+          }
         ]
       },
       "effects": [],
@@ -1264,12 +1277,13 @@
         "effects": [
           {
             "label": "A critical hit becomes a normal hit",
-            "trigger": "attacked",
             "applies": "self",
-            "duration": "round",
+            "duration": "manual",
+            "trigger": "hurtCrit",
             "action": "reaction",
             "cost": "forcePoint",
-            "nextDamage": "half"
+            "uncountedWith": "Force Fortification",
+            "cutTimes": 0.5
           }
         ]
       },
@@ -1374,7 +1388,9 @@
             "max": 1,
             "used": 0,
             "when": [],
-            "action": ""
+            "action": "",
+            "costsForce": true,
+            "forceBack": true
           }
         ],
         "grantedSkills": [],
@@ -1730,7 +1746,7 @@
         ],
         "form": "",
         "target": "One target within 12 squares and in line of sight",
-        "versus": "",
+        "versus": "reflex",
         "tiers": [],
         "damage": "",
         "halfOnMiss": false,
@@ -1750,8 +1766,18 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
-        "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>"
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Force Point: damage the weapon instead",
+            "cost": "forcePoint",
+            "harmsWeapon": true
+          }
+        ],
+        "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>",
+        "versusBonus": 10,
+        "disarms": true
       },
       "effects": [],
       "folder": null,
@@ -1886,7 +1912,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -1903,6 +1934,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -1963,7 +2017,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -1980,6 +2039,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -2055,7 +2137,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -2069,12 +2151,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -2118,7 +2250,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,
@@ -2162,7 +2295,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,
@@ -2233,7 +2367,11 @@
             "addTo": "",
             "text": "Severed by {source}: cannot spend Force Points for hours equal to own Dark Side Score.",
             "modifiers": [],
-            "atResult": 25
+            "atResult": 25,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide"
           },
           {
             "label": "DC 30: no Force Points, -1 step per power",
@@ -2247,7 +2385,12 @@
             "addTo": "",
             "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -1 step each time it uses a Force power.",
             "modifiers": [],
-            "atResult": 30
+            "atResult": 30,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide",
+            "powerSteps": -1
           },
           {
             "label": "DC 35: no Force Points, -2 steps per power",
@@ -2261,7 +2404,26 @@
             "addTo": "",
             "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -2 steps each time it uses a Force power.",
             "modifiers": [],
-            "atResult": 35
+            "atResult": 35,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide",
+            "powerSteps": -2
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Force Point: twice as long",
+            "cost": "forcePoint",
+            "lastsTimes": 2
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Destiny Point: days, not hours",
+            "cost": "destinyPoint",
+            "lastsTimes": 24
           }
         ],
         "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>"
@@ -2335,7 +2497,11 @@
             "addTo": "",
             "text": "Severed by {source}: cannot spend Force Points for hours equal to own Dark Side Score.",
             "modifiers": [],
-            "atResult": 25
+            "atResult": 25,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide"
           },
           {
             "label": "DC 30: no Force Points, -1 step per power",
@@ -2349,7 +2515,12 @@
             "addTo": "",
             "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -1 step each time it uses a Force power.",
             "modifiers": [],
-            "atResult": 30
+            "atResult": 30,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide",
+            "powerSteps": -1
           },
           {
             "label": "DC 35: no Force Points, -2 steps per power",
@@ -2363,7 +2534,26 @@
             "addTo": "",
             "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -2 steps each time it uses a Force power.",
             "modifiers": [],
-            "atResult": 35
+            "atResult": 35,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide",
+            "powerSteps": -2
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Force Point: twice as long",
+            "cost": "forcePoint",
+            "lastsTimes": 2
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Destiny Point: days, not hours",
+            "cost": "destinyPoint",
+            "lastsTimes": 24
           }
         ],
         "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>"
@@ -2407,7 +2597,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",

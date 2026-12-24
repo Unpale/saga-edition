@@ -62,6 +62,18 @@
         "dice": 1,
         "state": [],
         "confirm": false
+      },
+      {
+        "target": "attack.all",
+        "value": 1,
+        "weaponNames": [
+          "Net",
+          "Riot Shield",
+          "Stun Baton"
+        ],
+        "unless": [
+          "stun"
+        ]
       }
     ],
     "effects": [],

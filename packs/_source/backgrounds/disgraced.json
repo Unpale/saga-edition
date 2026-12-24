@@ -18,16 +18,26 @@
     "modifiers": [
       {
         "target": "skill.deception",
-        "value": 0,
+        "value": 5,
         "formula": "",
         "type": "",
-        "condition": "a deceptive appearance for yourself is one step simpler",
+        "condition": "for yourself, one step simpler: moderate, difficult or incredible",
+        "group": "",
+        "useSkill": "",
+        "skillUse": "deception-deceive-deceptive-appearance"
+      },
+      {
+        "target": "skill.deception",
+        "value": 10,
+        "formula": "",
+        "type": "",
+        "condition": "for yourself, one step simpler: outrageous",
         "group": "",
         "useSkill": "",
         "skillUse": "deception-deceive-deceptive-appearance"
       }
     ],
     "grantsFeats": [],
-    "description": "<p>Making a deceptive appearance for yourself counts as one step simpler.</p><p>One of its relevant skills becomes a class skill.</p>"
+    "description": "<p>When you make a deceptive appearance for yourself, it counts as one step simpler, so a difficult one is treated as moderate, in the time it takes too.</p><p>One of its relevant skills becomes a class skill.</p>"
   }
 }

@@ -37,12 +37,16 @@
             "target": "defense.will",
             "value": 5,
             "type": "morale",
-            "condition": "against fear effects",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "versusKinds": [
+              "fear"
+            ]
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 99
       }
     ],
     "maxUses": 1,

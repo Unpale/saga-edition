@@ -19,10 +19,14 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "After a successful feint",
+        "label": "Move up to half your speed",
         "grants": "move",
         "grantSquares": "floor(@speed / 2)",
-        "action": "free"
+        "action": "free",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "deception-feint"
+        ]
       }
     ],
     "grantedSkills": [],

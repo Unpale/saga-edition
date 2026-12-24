@@ -35,7 +35,7 @@
     "opposedSkill": "",
     "opposedUse": "",
     "opposedBonus": 0,
-    "retryWait": "round",
+    "retryWait": "",
     "retryPer": "target",
     "consumes": [],
     "effects": [
@@ -65,6 +65,12 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "oncePerTurn": true,
+    "reach": 12,
+    "inSight": true,
+    "effectKinds": [
+      "mindAffecting"
     ]
   }
 }

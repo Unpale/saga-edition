@@ -18,7 +18,7 @@
       {
         "target": "skill.useTheForce",
         "value": 0,
-        "condition": "Telepathy as a swift action; auto-success on a willing target on the same planet",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -33,6 +33,11 @@
         "used": 0,
         "when": [],
         "action": "swift",
+        "skillUse": "use-the-force-telepathy"
+      },
+      {
+        "target": "skill.useTheForce",
+        "condition": "a willing target on the same planet: no roll needed",
         "skillUse": "use-the-force-telepathy"
       }
     ],

@@ -41,7 +41,8 @@
           "perceiveConcealed",
           "perceiveThrough"
         ],
-        "trained": false
+        "trained": false,
+        "covered": true
       },
       {
         "dc": 30,
@@ -62,7 +63,8 @@
           "perceiveForceInvisible",
           "perceiveForceInvisibleThrough"
         ],
-        "trained": true
+        "trained": true,
+        "covered": true
       }
     ],
     "description": "<p>Ignore the effects of cover and concealment on your Perception checks to detect or observe targets until the start of your next turn. The DC is 5 higher against targets with total cover. Detecting Yuuzhan Vong targets this way requires being trained in the skill and a DC 30 check, with the same effect.</p>",

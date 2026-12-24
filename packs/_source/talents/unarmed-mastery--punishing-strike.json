@@ -19,14 +19,16 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "Unarmed, in light or no armor",
+        "label": "Another unarmed attack",
         "trigger": "crit",
         "triggerWhen": [
           "unarmed"
         ],
         "grants": "meleeAttack",
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "needsState": "armorLightOrNone",
+        "grantUnarmed": true
       }
     ],
     "grantedSkills": [],

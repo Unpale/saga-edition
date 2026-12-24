@@ -17,18 +17,12 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Holds one extra use of a Force Power from {source}; lost if unused.",
-        "modifiers": [],
-        "action": ""
+        "label": "Give an ally one use of a power",
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "givesPower": "ally",
+        "within": 12
       }
     ],
     "grantedSkills": [],

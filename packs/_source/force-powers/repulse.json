@@ -30,13 +30,25 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Force Point: −5 to resist, +2d6 on impact",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "cost": "forcePoint",
+        "defensePenalty": 5,
+        "addsDamage": "2d6"
+      }
+    ],
     "description": "<p>Each target opposes your Use the Force check with a Strength check plus its base attack bonus. Beat it and the target is pushed 1 square, plus 1 more per 5 points of margin. A target pushed into a larger object takes 1d6 damage.</p>",
-    "sizeBonus": true,
+    "sizeBonus": false,
     "area": "adjacent",
     "areaRadius": 1,
     "areaWho": "",
-    "range": 1
+    "range": 1,
+    "pushEvery": 5,
+    "pushDamage": "1d6"
   },
   "effects": [],
   "folder": null,

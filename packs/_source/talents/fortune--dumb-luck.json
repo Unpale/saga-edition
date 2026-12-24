@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -23,69 +23,52 @@
         "label": "Elude Enemy",
         "applies": "self",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "trigger": "damage",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
         "modifiers": [
           {
             "target": "defense.reflex",
             "value": 2,
-            "condition": "against the target you damaged",
-            "group": "",
-            "useSkill": ""
+            "versus": "target"
           }
-        ],
-        "action": ""
+        ]
       },
       {
         "label": "Escape",
-        "applies": "self",
+        "applies": "target",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "If the target damages you before your next turn, move 2 squares as a reaction without provoking.",
-        "modifiers": [],
-        "action": "reaction"
+        "trigger": "attack",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "marksAs": "Escape",
+        "text": "If you damage {source} before their next turn, they may move 2 squares as a reaction without provoking."
       },
       {
         "label": "Make your Own Luck",
         "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "trigger": "miss",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "endsOn": "attack",
         "modifiers": [
           {
             "target": "attack.all",
-            "value": 2,
-            "condition": "next attack roll after the missed attack",
-            "group": "",
-            "useSkill": ""
+            "value": 2
           }
-        ],
-        "action": ""
+        ]
       },
       {
-        "label": "Escape",
+        "label": "Move 2 squares",
         "applies": "self",
         "duration": "manual",
-        "modifiers": [],
-        "text": "",
         "action": "reaction",
         "trigger": "hurt",
-        "needsEffect": "Escape",
+        "triggerOtherHas": "Escape",
         "grants": "move",
         "grantSquares": "2",
         "grantSafe": true
@@ -94,7 +77,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action, make one attack: on damage gain +2 Reflex Defense against that target until your next turn; or move 2 squares as a reaction if it damages you before your next turn; or on a miss gain +2 on your next attack roll.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action, make one melee or ranged attack. Elude Enemy: if you damage the target, gain +2 Reflex Defense against it until your next turn. Escape: if the target damages you before your next turn, move 2 squares as a reaction without provoking. Make your Own Luck: if you miss, gain +2 on your next attack roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

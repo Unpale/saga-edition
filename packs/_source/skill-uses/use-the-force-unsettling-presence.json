@@ -40,7 +40,7 @@
     "consumes": [],
     "effects": [
       {
-        "label": "-2 attacks and skill checks",
+        "label": "",
         "applies": "target",
         "duration": "encounter",
         "steps": 0,
@@ -52,34 +52,18 @@
         "text": "",
         "modifiers": [
           {
-            "type": "",
             "target": "attack.all",
             "value": -2,
-            "condition": "while within 6 squares of the user",
-            "group": "",
-            "useSkill": "",
-            "when": [],
-            "onlyFor": [],
-            "formula": "",
-            "dice": 0,
-            "extraDamage": "",
-            "kind": "",
-            "skillUse": ""
+            "nearSquares": 6,
+            "nearWho": "any",
+            "nearSame": true
           },
           {
-            "type": "",
             "target": "skill.all",
             "value": -2,
-            "condition": "while within 6 squares of the user",
-            "group": "",
-            "useSkill": "",
-            "when": [],
-            "onlyFor": [],
-            "formula": "",
-            "dice": 0,
-            "extraDamage": "",
-            "kind": "",
-            "skillUse": ""
+            "nearSquares": 6,
+            "nearWho": "any",
+            "nearSame": true
           }
         ],
         "atResult": 0,

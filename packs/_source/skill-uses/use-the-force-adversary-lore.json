@@ -81,6 +81,8 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "reach": 12,
+    "inSight": true
   }
 }

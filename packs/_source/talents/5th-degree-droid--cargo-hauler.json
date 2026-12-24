@@ -71,6 +71,15 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "target": "carry.times"
       }
     ],
     "effects": [],

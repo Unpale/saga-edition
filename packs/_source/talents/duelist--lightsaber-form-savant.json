@@ -20,7 +20,8 @@
         "label": "Regain a spent lightsaber form power",
         "applies": "self",
         "duration": "manual",
-        "regains": "power"
+        "regains": "power",
+        "regainsOnly": "lightsaber form"
       }
     ],
     "grantedSkills": [],

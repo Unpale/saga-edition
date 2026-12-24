@@ -15,33 +15,23 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "the Force Point gained this way is only for Perception checks",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
-        "duration": "manual",
-        "label": "the kept second result was lower",
-        "regains": "forcePoint"
+        "duration": "encounter",
+        "label": "",
+        "regains": "",
+        "reserveForce": 1,
+        "reserveFor": [
+          "perception"
+        ],
+        "trigger": "rerolledLower",
+        "triggerTags": [
+          "perception"
+        ],
+        "text": "A Force Point for a Perception check.",
+        "stackTo": 99
       }
     ],
     "bonusTrainedSkills": 0,

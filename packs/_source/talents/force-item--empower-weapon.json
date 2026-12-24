@@ -14,30 +14,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "with your empowered weapon",
-        "group": "",
-        "useSkill": "",
-        "when": [],
-        "action": "",
-        "confirm": true,
-        "dice": 1,
-        "state": []
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>Spend a Force Point and a full-round action to empower a melee weapon. In your hands it deals one extra die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -45,8 +22,26 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "fullRound",
-    "actionTimes": 1
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Empower a weapon",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "action": "fullRound",
+        "text": "A melee weapon is empowered in your hands.",
+        "marksWeapon": true,
+        "modifiers": [
+          {
+            "target": "damage.melee",
+            "value": 0,
+            "dice": 1
+          }
+        ]
+      }
+    ]
   },
   "effects": [],
   "folder": null,

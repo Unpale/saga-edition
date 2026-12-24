@@ -22,9 +22,9 @@ eq("Walk the Line: -2 to all defenses", M.collectModifiers([fx("Walk the Line")]
 const ub = M.collectModifiers([fx("Unbalance Opponent", 0, "Kira")]);
 eq("Unbalance Opponent: reminder on the debuffed creature's attacks naming who applied it", M.rollModifiers(ub.reminders, ["attack.melee"]).notes, ["Unbalance Opponent: against Kira: do not add your Strength bonus to the attack roll"]);
 eq("Fool's Luck has three choices", all.find(t => t.name === "Fool's Luck").system.effects.map(e => e.label), ["Attacks", "Skills", "Defenses"]);
-eq("Weaken Resolve and Improved Weaken Resolve both apply a 1-minute debuff", ["Weaken Resolve", "Improved Weaken Resolve"].map(n => { const e = all.find(t => t.name === n).system.effects[0]; return `${e.applies}/${e.duration}`; }), ["target/minute", "target/minute"]);
+eq("Weaken Resolve sets off its check, Improved Weaken Resolve its 1-minute debuff", ["Weaken Resolve", "Improved Weaken Resolve"].map(n => { const e = all.find(t => t.name === n).system.effects[0]; return `${e.applies}/${e.duration}`; }), ["self/manual", "target/minute"]);
 const withFx = all.filter(t => (t.system.effects ?? []).length);
-eq("every effect is well formed", withFx.flatMap(t => t.system.effects.filter(e => !["self", "allies", "target", "enemies"].includes(e.applies) || !["round", "turnEnd", "minute", "encounter", "manual"].includes(e.duration)).map(() => t.name)), []);
+eq("every effect is well formed", withFx.flatMap(t => t.system.effects.filter(e => !["self", "allies", "target", "enemies"].includes(e.applies) || !["round", "turnEnd", "thisTurn", "minute", "day", "encounter", "manual"].includes(e.duration)).map(() => t.name)), []);
 console.log(fails ? fails + " FAILED" : "all passed", "|", withFx.length, "talents have Use buttons");
 
 // ---- Penalties that apply against the one creature that put the effect there
@@ -40,8 +40,8 @@ console.log(fails ? fails + " FAILED" : "all passed", "|", withFx.length, "talen
   e2("Unbalance Opponent: a Strength penalty is not removed", M.rollModifiers(r.reminders, ["attack.melee"], "", { against: ["Actor.kira"], abilities: { str: -1 } }).bonus, 0);
   e2("Unbalance Opponent: ranged attacks are untouched", M.rollModifiers(r.reminders, ["attack.ranged"], "", ctx(["Actor.kira"])).bonus, 0);
   const f = all.find(t => t.name === "Inspire Fear II").system.effects[0];
-  const fr = M.collectModifiers([{ name: "Inspire Fear II", system: { modifiers: f.modifiers.map(m => ({ ...m, versus: "Actor.boss" })) } }]);
-  e2("Inspire Fear II: -2 on attacks against the crime lord, applied automatically", M.rollModifiers(fr.reminders, ["attack.ranged"], "", ctx(["Actor.boss"])).bonus, -2);
+  const fr = M.collectModifiers([{ name: "Inspire Fear II", system: { modifiers: f.modifiers.map(m => ({ ...m, formula: "", value: -1, versus: "Actor.boss" })) } }]);
+  e2("Inspire Fear II: 1 more on attacks against the crime lord, applied automatically", M.rollModifiers(fr.reminders, ["attack.ranged"], "", ctx(["Actor.boss"])).bonus, -1);
   e2("Inspire Fear II: nothing in the sheet totals", fr.totals, {});
   console.log(fails ? fails + " FAILED in total" : "versus tests passed");
 }

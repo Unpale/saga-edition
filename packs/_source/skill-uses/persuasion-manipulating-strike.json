@@ -9,7 +9,7 @@
     ],
     "key": "persuasion-manipulating-strike",
     "trained": false,
-    "action": "swift",
+    "action": "free",
     "actionTimes": 1,
     "time": "",
     "needs": [],
@@ -63,8 +63,14 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
+    ],
+    "effectKinds": [
+      "mindAffecting"
     ]
   }
 }

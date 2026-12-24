@@ -29,7 +29,12 @@
         "group": "",
         "addTo": "",
         "text": "Your cover counts as improved cover.",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "cover.more",
+            "value": 5
+          }
+        ],
         "action": ""
       }
     ],

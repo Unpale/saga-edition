@@ -1383,7 +1383,9 @@
             "max": 1,
             "used": 0,
             "when": [],
-            "action": ""
+            "action": "",
+            "costsForce": true,
+            "forceBack": true
           }
         ],
         "grantedSkills": [],

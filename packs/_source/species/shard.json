@@ -53,8 +53,7 @@
     ],
     "knows": [
       "Basic",
-      "Binary",
-      "communicates only through a computer or vocabulator"
+      "Binary"
     ]
   },
   "effects": [],

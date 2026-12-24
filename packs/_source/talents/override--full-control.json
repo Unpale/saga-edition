@@ -21,18 +21,31 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May take a full attack now, using {source}'s Intelligence modifier on attack rolls.",
-        "modifiers": [],
-        "action": ""
+        "label": "A droid makes a full attack",
+        "applies": "target",
+        "onlyKind": "droid",
+        "duration": "round",
+        "text": "May take a full attack now.",
+        "modifiers": [
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.str.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "attack.melee"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.dex.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "attack.ranged"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

@@ -54,7 +54,8 @@
             "markOf": "source"
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 99
       },
       {
         "label": "Target",
@@ -68,7 +69,8 @@
         "addTo": "",
         "text": "The target of {source}'s wrath.",
         "modifiers": [],
-        "action": ""
+        "action": "free",
+        "markLimit": 1
       }
     ],
     "grantedSkills": [],

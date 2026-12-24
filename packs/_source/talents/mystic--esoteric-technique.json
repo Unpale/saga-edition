@@ -25,9 +25,10 @@
         "on": "",
         "rollTarget": "",
         "group": "",
-        "text": "Bonus hit points from Esoteric Technique.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "lorePaid"
       }
     ],
     "grantedSkills": [],

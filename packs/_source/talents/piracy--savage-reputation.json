@@ -21,7 +21,7 @@
       {
         "label": "",
         "applies": "enemies",
-        "duration": "manual",
+        "duration": "encounter",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -38,7 +38,12 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 6,
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ]
       }
     ],
     "grantedSkills": [],

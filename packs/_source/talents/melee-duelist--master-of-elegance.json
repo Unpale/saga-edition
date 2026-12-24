@@ -16,51 +16,44 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
         "target": "damage.melee",
-        "value": 0,
-        "condition": "",
-        "group": "",
-        "useSkill": "",
         "when": [
           "light"
         ],
-        "action": "",
-        "confirm": false,
-        "state": [],
-        "dice": 0,
-        "formula": "max(0, @abilities.dex.mod - @abilities.str.mod)",
         "unless": [
           "lightsaber"
-        ]
+        ],
+        "formula": "max(0, @abilities.dex.mod - @abilities.str.mod)",
+        "keep": "second",
+        "max": 1
       },
       {
         "target": "damage.melee",
-        "formula": "max(0, 2 * @abilities.dex.mod - max(@abilities.str.mod, @abilities.dex.mod))",
         "when": [
           "light",
           "twoHanded"
         ],
         "unless": [
           "lightsaber"
-        ]
+        ],
+        "formula": "max(0, 2 * @abilities.dex.mod - max(@abilities.str.mod, @abilities.dex.mod))"
       },
       {
         "target": "damage.melee",
-        "condition": "with a light lightsaber: Dexterity instead of Strength (double if two-handed)",
         "when": [
           "light",
           "lightsaber"
-        ]
+        ],
+        "formula": "max(0, @abilities.dex.mod - @abilities.str.mod) * (1 - min(1, @owned.ataru))"
+      },
+      {
+        "target": "damage.melee",
+        "when": [
+          "light",
+          "twoHanded",
+          "lightsaber"
+        ],
+        "formula": "max(0, 2 * @abilities.dex.mod - max(@abilities.str.mod, @abilities.dex.mod)) * (1 - min(1, @owned.ataru))"
       }
     ],
     "effects": [],

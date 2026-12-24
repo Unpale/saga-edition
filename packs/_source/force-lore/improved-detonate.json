@@ -30,7 +30,8 @@
         "hurtsNear": "floor(@damage / 2)",
         "hurtsWithin": 2,
         "hurtsWho": "enemies",
-        "hurtsCheck": true
+        "hurtsCheck": true,
+        "hurtsType": "slashing"
       }
     ],
     "action": "",

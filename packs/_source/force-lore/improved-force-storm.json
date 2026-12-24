@@ -17,16 +17,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "for a Destiny Point the lightning deals 6d6",
-        "onlyFor": [
-          "Force Storm (Acid Rain)"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
@@ -34,6 +25,17 @@
         "label": "Filled with lightning",
         "cost": "forcePoint",
         "hurtsNear": "3d6",
+        "hurtsWithin": 1,
+        "hurtsWho": "enemies",
+        "hurtsOne": true,
+        "hurtsCheck": true
+      },
+      {
+        "label": "Filled with stronger lightning",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "destinyPoint",
+        "hurtsNear": "6d6",
         "hurtsWithin": 1,
         "hurtsWho": "enemies",
         "hurtsOne": true,

@@ -32,9 +32,9 @@
     "shortcut": "combat",
     "dcFrom": "",
     "dcFormula": "",
-    "opposedSkill": "",
+    "opposedSkill": "initiative",
     "opposedUse": "",
-    "opposedBonus": 0,
+    "opposedBonus": -1,
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
@@ -42,7 +42,7 @@
       {
         "label": "Flat-footed against your next attack",
         "applies": "target",
-        "duration": "turnEnd",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -68,15 +68,21 @@
       {
         "label": "Flat-footed against its next attack",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "You are flat-footed against the enemy's next attack.",
-        "modifiers": [],
+        "text": "Flat-footed against the next attack of the enemy that beat you.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "formula": "0 - max(0, @abilities.dex.mod)",
+            "versus": "target"
+          }
+        ],
         "atResult": 0,
         "endsOn": "",
         "atMargin": null,
@@ -91,6 +97,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "inSight": true
   }
 }

@@ -403,6 +403,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1286,7 +1296,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1349,7 +1360,13 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "attack",
+            "triggerWhen": [
+              "ranged"
+            ],
+            "triggerGroup": "Pistols, Rifles",
+            "within": 6
           }
         ],
         "maxUses": 1,
@@ -1501,7 +1518,7 @@
         ],
         "effects": [
           {
-            "label": "Target",
+            "label": "The check succeeded",
             "applies": "target",
             "duration": "encounter",
             "steps": 0,
@@ -1512,7 +1529,8 @@
             "addTo": "",
             "text": "Watched by {source}.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "markLimit": 1
           }
         ],
         "grantedSkills": [],

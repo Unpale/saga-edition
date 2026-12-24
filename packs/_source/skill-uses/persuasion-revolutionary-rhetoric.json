@@ -52,7 +52,7 @@
         "text": "Can take only move and swift actions, unless you attack it.",
         "modifiers": [],
         "atResult": 0,
-        "endsOn": "",
+        "endsOn": "attack",
         "atMargin": 0,
         "atFailBy": null,
         "cost": "",
@@ -68,6 +68,11 @@
           "standard"
         ]
       }
+    ],
+    "reach": 12,
+    "inSight": true,
+    "effectKinds": [
+      "mindAffecting"
     ]
   }
 }

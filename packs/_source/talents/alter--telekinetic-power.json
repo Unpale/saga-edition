@@ -14,32 +14,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "type": "",
-        "condition": "you may use that power again at once as a free action",
-        "group": "",
-        "useSkill": "",
-        "on": "natural20",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "onlyFor": [
-          "telekinetic"
-        ]
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>When you roll a natural 20 to activate a [Telekinetic] power, you may use it again at once as a free action.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
@@ -48,7 +23,22 @@
     "forceTalent": true,
     "openTo": "forceSensitive",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Use that telekinetic power again",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "natural20"
+        ],
+        "asks": true,
+        "regains": "power",
+        "regainsOnly": "telekinetic",
+        "grants": "power"
+      }
+    ]
   },
   "effects": [],
   "folder": null,

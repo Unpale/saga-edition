@@ -250,7 +250,9 @@
       "holdsOnFlavor": "Grapple check to keep hold of {name}",
       "stillHeld": "{name} is still held by {who}.",
       "pulled": "{name} is pulled closer ({mine} against {theirs}).",
-      "notPulled": "{name} holds its ground ({theirs} against {mine})."
+      "notPulled": "{name} holds its ground ({theirs} against {mine}).",
+      "heldFast": "{name} cannot break or slip this hold.",
+      "weaponBusy": "{name} has a creature in its {weapon}: no attack with it until it lets go or has swallowed."
     },
     "Language": {
       "title": "Languages",
@@ -375,7 +377,8 @@
       "swim": "Swim",
       "treatInjury": "Treat Injury",
       "useComputer": "Use Computer",
-      "useTheForce": "Use the Force"
+      "useTheForce": "Use the Force",
+      "strength": "Strength check"
     },
     "Roll": {
       "unarmedStrike": "Unarmed strike",
@@ -895,7 +898,8 @@
       "rechargeFailed": "{name} does not recharge.",
       "wakeDue": "{name} has been unconscious long enough to try to wake.",
       "persistentWake": "Failed to wake",
-      "endCause": "This cause is dealt with"
+      "endCause": "This cause is dealt with",
+      "barred": "{name} cannot improve their own condition now."
     },
     "Squares": "squares",
     "HPCurrent": "Current hit points",
@@ -958,7 +962,9 @@
       "lowerDone": "Already done at this level",
       "lowerLost": "Lost to the dark side: only a truly heroic act can lower it now",
       "atoning": "Atonement",
-      "didAtone": "{name} spends a day in meditation and a Force Point: Dark Side Score lowered to {score}."
+      "didAtone": "{name} spends a day in meditation and a Force Point: Dark Side Score lowered to {score}.",
+      "cardPlus": "+{bonus} ({source})",
+      "lowerPrice": "It costs {n} Force Points."
     },
     "Starship": {
       "maneuvers": "Starship maneuvers",
@@ -1087,7 +1093,10 @@
       "featChoices": "Bonus feats to choose from (one line each, choices split by |)",
       "givesGear": "Gear it starts with (armor or equipment, by name)",
       "featChoiceLine": "Bonus feat, chosen when taken: {feats}",
-      "chooseFeat": "Choose a bonus feat"
+      "chooseFeat": "Choose a bonus feat",
+      "noPersistentFrom": "Steps from these are never persistent",
+      "startingScores": "Ability scores all its members have",
+      "scoresAsk": "All its members have the same scores: {scores}. Write them over the character's own?"
     },
     "Droid": {
       "degree": "Degree",
@@ -1449,8 +1458,7 @@
       "slipsAway": "Withdraws at full speed while it dodges somebody",
       "hazeStays": "What ends for all together ends for the one alone",
       "holdTogether": "Aboard a craft: a Force Point puts its damage off to the end of the round",
-      "wingmanRetribution": "Aboard a craft: told when a friend's craft is hit",
-      "quickTrigger": "Aboard a craft: told when an enemy craft leaves its side",
+      "quickTrigger": "Aboard a craft: offered an attack when an enemy craft leaves its side",
       "keepsCount": "A readied action leaves its initiative alone",
       "springsTrap": "A surprise round when its whole side acts first",
       "inbornResilience": "One species defense bonus given up for another",
@@ -1599,7 +1607,22 @@
       "foundsOrganization": "Founds an organization that grows with them, and starts at a score of 10 in it",
       "officerTraining": "+2 score in a military organization, and no limit to how high they rise",
       "makesHolocrons": "Holocron Loremaster: can finish a holocron, and add what they know to one they own",
-      "hologram": "A projection: attacks and damage pass through it"
+      "hologram": "A projection: attacks and damage pass through it",
+      "threatensNothing": "Threatens no squares",
+      "ignoresConcealment": "Ignores all concealment",
+      "hidesInPoorLight": "Totally concealed in poor light from all without darkvision",
+      "firstRoundSurprise": "The first round counts as a surprise round",
+      "secondWindUnconscious": "Second wind while unconscious, at no action",
+      "cannotRecover": "Cannot improve its own condition",
+      "livingCraft": "A living craft: heals half its Fortitude Defense in hit points for each day it is not used",
+      "onlySelfPowers": "Uses only Force powers that affect itself alone",
+      "noDexterity": "No Dexterity bonus to Reflex Defense",
+      "poisonDeniesDex": "Whoever carries its poison has no Dexterity bonus to Reflex Defense",
+      "wingmanRetribution": "Answers damage to an ally's craft with a vehicle weapon",
+      "noOpportunities": "Makes no attacks of opportunity",
+      "noConcealment": "Nothing conceals it",
+      "watchesBacks": "Nobody gains from flanking it beside a friend, or a friend beside it",
+      "betterSoftCover": "Its own body is improved cover for friends within 3 squares"
     },
     "Armor": {
       "worn": "Worn",
@@ -1627,7 +1650,8 @@
       "switch": "Switch on while it applies; its bonuses count only while on",
       "newEncounter": "New encounter",
       "newDay": "New day",
-      "hint": "Encounter uses come back when initiative is rolled; what is limited per day, when the GM starts a new day."
+      "hint": "Encounter uses come back when initiative is rolled; what is limited per day, when the GM starts a new day.",
+      "round": "Once per round"
     },
     "Target": {
       "languages": "Languages known",
@@ -1720,6 +1744,7 @@
       "throw.returns": "Comes back to hand on a miss (1)",
       "withdraw.more": "Squares more when withdrawing",
       "withdraw.full": "Withdraws at full speed (1)",
+      "recover.swift": "Swift actions fewer to recover",
       "recover.less": "Recovers with one swift action less, for a Force Point (1)",
       "charge.safe": "Explosives and mines: never go off while being set (1)",
       "charge.breach": "Explosives and mines: past the damage threshold of doors and walls (1)",
@@ -1752,6 +1777,7 @@
       "use.noNeeds": "A use needs no tools (1)",
       "use.repeat": "Penalty for repeating a use",
       "action.secondWind": "Action: second wind",
+      "action.coupDeGrace": "Action: a coup de grace",
       "action.aim": "Action: aiming",
       "action.brace": "Action: bracing",
       "action.reload": "Action: reloading",
@@ -1799,7 +1825,37 @@
       "credits.perLevel": "Credits for each level gained",
       "market.feeFree": "Licence fees waived, up to so many credits in all",
       "halfSpeed": "Speed halved",
-      "rough.first": "First square of difficult ground each move as plain"
+      "rough.first": "First square of difficult ground each move as plain",
+      "steady": "Strength checks against being pushed over or back (stable, more than two legs)",
+      "carry.size": "Sizes larger for what it can carry",
+      "use.dcHalf": "Half the DC of a use",
+      "use.noTake20": "A use cannot take 20",
+      "use.halfAdjust": "A use's penalties halved for a swift action",
+      "use.coverTier": "Results about cover, easier by",
+      "aid.swift": "Helping it from beside it is a swift action",
+      "aid.damage": "Help with an attack adds damage, for the ally with this effect",
+      "aid.hinder": "Penalty when hindering attacks, until the end of the next turn",
+      "carry.times": "What it can carry, times",
+      "equipment.noFortitude": "Armor adds nothing to Fortitude Defense",
+      "darkSide.price": "More Force Points to lower the Dark Side Score",
+      "install.time": "Time to fit a vehicle system, percent less",
+      "ride.vehicles": "Speeders and bikes count as mounts",
+      "grab.size": "Sizes larger it may grab",
+      "effect.within": "Range of an effect, squares",
+      "poison.attack": "Attack of its poisons",
+      "poison.dc": "DC to cure its poisons",
+      "action.withdraw": "Action: withdrawing",
+      "skill.@picked": "The skill picked when it is used",
+      "ignore.shield": "Shield Rating ignored",
+      "ignore.drBeaten": "All damage reduction ignored when the damage is more than it (1)",
+      "area.one": "Damage to one creature an area attack hit",
+      "damage.perFive": "Damage for every 5 points the attack beats the defense by",
+      "damage.ones": "Damage dice showing 1 rolled again (1: once, 2: until they show another number)",
+      "crit.dieStep": "Damage dice of a critical hit, sizes larger",
+      "redirect.defense": "Defense of a friend its attacks are sent to",
+      "weapon.smaller": "Sizes smaller the weapon counts as",
+      "shop.less": "Per cent off a vendor's prices",
+      "speedCap": "Speed no higher than"
     },
     "SkillVia": "via",
     "Effect": {
@@ -1827,7 +1883,7 @@
       "steps": "{steps} steps on the condition track",
       "applied": "Applied to {names}.",
       "notYet": "{name} comes at class level {level}.",
-      "usedUp": "{name} is used up for now.",
+      "usedUp": "No use of {name} is left.",
       "amountAsk": "How much (1 to {max})",
       "amountOk": "Use",
       "amountNone": "{name}: there is nothing to trade.",
@@ -1852,7 +1908,21 @@
       "pay": "Spend a Force Point",
       "payDefense": "Spend a Force Point: {defense}",
       "payNone": "{name} has no Force Point to spend.",
-      "paidAlready": "{name} already has {effect}."
+      "paidAlready": "{name} already has {effect}.",
+      "noMelee": "{name} has no melee weapon to choose.",
+      "noLore": "{name} has none to lend.",
+      "noMount": "{name} is not riding anything.",
+      "hadAlready": "{names} already had {what}.",
+      "lentSkill": "with {name}'s modifier",
+      "notAlly": "{name} is not an ally.",
+      "notFoe": "{name} is not an enemy.",
+      "noneBelowHalf": "{name}: nobody below half their hit points.",
+      "rowTwice": "{name}: already used this turn.",
+      "rowNow": "{name}: turn {n} of {most}.",
+      "untyped": "Bonuses from {name} now have no type.",
+      "noBlade": "{name} holds no blade that takes poison.",
+      "poisoned": "{name} is poisoned ({poison}).",
+      "noSuchWeapon": "{name} has no weapon of that kind."
     },
     "Grip": {
       "one": "1 hand",
@@ -1909,7 +1979,8 @@
       "dieRerolled": "{source}: a {was} rolled again came up {now}; the damage is now {total}.",
       "join": "Add it to an ally’s hit",
       "joined": "added to the hit of {name}",
-      "nothingToJoin": "No earlier hit by an ally on that creature to add it to."
+      "nothingToJoin": "No earlier hit by an ally on that creature to add it to.",
+      "byMargin": "+{n} for how far the attack beat the defense"
     },
     "SecondWind": {
       "label": "Second wind",
@@ -1944,7 +2015,8 @@
         "second": "the second",
         "better": "the better",
         "either": "either",
-        "add": "nothing rerolled, an amount added"
+        "add": "nothing rerolled, an amount added",
+        "ten": "turn it to a 10"
       },
       "bonuses": "Optional",
       "notes": "Options",
@@ -1980,7 +2052,8 @@
       "alreadyUsed": "{source} was already {when}.",
       "notForUse": "Not allowed for this use.",
       "addButton": "Add: {source} (+{bonus})",
-      "forAPoint": "{source} (a Force Point)"
+      "forAPoint": "{source} (a Force Point)",
+      "asTen": "{source}: the {natural} rolled becomes a 10."
     },
     "SkillNotClass": "Not a class skill for this character, so it cannot be trained",
     "Edit": {
@@ -2033,7 +2106,11 @@
         "forceReroll": "Force Point dice below this are rolled again",
         "forceInstead": "Stands in for a Force Point's roll (0: the most it can show)",
         "rerollDie": "Reroll one damage die",
-        "rerollLowest": "Reroll the lowest damage die"
+        "rerollLowest": "Reroll the lowest damage die",
+        "asTen": "Turn the die to a 10 after seeing it",
+        "forcePlus": "Dice added to a Force Point's result (the value is how many d6)",
+        "untrained": "An untrained skill used as if trained (the value is added)",
+        "forceAdds": "A number added to a Force Point's result"
       },
       "keeps": {
         "second": "the second result",
@@ -2178,7 +2255,7 @@
       "unchanged": "As the weapon",
       "optionTip": "As a way of using a Force power: on the power itself, on a Force technique for it, or on a Force secret",
       "optional": "A choice when the power is used",
-      "needs": "Fits only (damaging, area, cone, maintained, single, notLight, notDark, noDarkSide, darkSideIsWisdom, standardOrMove)",
+      "needs": "Fits only (damaging, area, cone, maintained, single, notLight, notDark, noDarkSide, darkSideIsWisdom, standardOrMove, fromSelf)",
       "setAction": "The power's action becomes",
       "setMaintain": "Kept going as",
       "setArea": "Its area becomes",
@@ -2433,7 +2510,7 @@
       "rangeTimes": "Multiplies its range",
       "rangeAny": "Reaches anywhere in sight",
       "movesTarget": "Moves its target so many squares",
-      "sizeUpTo": "Moves nothing bigger than (a size)",
+      "sizeUpTo": "Nothing bigger than (a size)",
       "moveAnywhere": "Moves it anywhere in sight",
       "lendKeeps": "The lent power is kept to the end of the encounter",
       "alsoDestiny": "Costs a Destiny Point besides",
@@ -2485,7 +2562,212 @@
       "ownRough": "The difficult ground it makes is plain ground to its maker",
       "onTheirTurn": "{action}, on their next turn",
       "theyPay": "Its receiver spends a Force Point for it, as a reaction",
-      "triggerOtherDark": "Only one with a Dark Side Score"
+      "triggerOtherDark": "Only one with a Dark Side Score",
+      "contestEvery": "Drives back on a Strength check: a square more for every so many points",
+      "contestDamage": "Damage when something larger stops it",
+      "contestNoSize": "A bonus for size is no help against it",
+      "contestTimes": "Driven back so many times as far",
+      "contestPerSquare": "That damage once for each square",
+      "notSpecies": "Not against species",
+      "needsTrained": "Only while trained in (skill key)",
+      "holdingGroup": "With a weapon of this group in the other hand",
+      "forceBack": "A natural 20 on the reroll gives the Force Point back",
+      "nearOnlyGiver": "the one who gave this effect",
+      "givesTotalConcealment": "Whoever carries it sees its source as totally concealed",
+      "noOpportunityOn": "No attacks of opportunity against its source",
+      "regainsUse": "Gives back a use of",
+      "endsAtTop": "Ends at the top of the condition track",
+      "nearDealer": "Distance measured to the ally who did it",
+      "turnHealMost": "Heals no further than",
+      "attackSteps": "Steps when its carrier attacks",
+      "marksWeapon": "For one melee weapon, chosen when used",
+      "lentBeside": "... and only on attacks against a creature next to the owner",
+      "beyond": "Concealment only from more than so many squares away",
+      "inLight": "Concealment only in this light",
+      "noEscape": "Whoever carries it cannot break or slip the hold",
+      "locksWeapons": "Its user cannot attack with these meanwhile (names)",
+      "turnDamageDown": "At 0 hit points: this damage each turn instead",
+      "turnDamageDownType": "... of this type",
+      "bottomStatus": "At the end of the condition track: this condition, not unconscious",
+      "placesZone": "Marks a zone on the map, so many squares a side",
+      "endsZone": "Takes its user's zone away; what it gives goes to allies inside",
+      "inZone": "What it does in its user's zone",
+      "pullsInto": "... into its user's own space",
+      "freeTrip": "A free trip, nothing added to the check",
+      "pick": {
+        "inZone": {
+          "none": "Nothing",
+          "start": "For allies who start their turn in it",
+          "left": "For allies who started their turn in it",
+          "shields": "Counts on attacks against anyone in it",
+          "secondWind": "Adds to a second wind caught in it",
+          "rough": "Is difficult ground for the other side"
+        },
+        "inLight": {
+          "none": "Any",
+          "bright": "Ordinary light",
+          "dim": "Poor light or darkness"
+        },
+        "rerollsInitiative": {
+          "none": "No",
+          "stands": "The new result stands",
+          "better": "The better result stands",
+          "nextRound": "As the next round begins"
+        },
+        "givesPower": {
+          "none": "No",
+          "ally": "From you to an ally",
+          "from": "From an ally to you"
+        },
+        "lendsLore": {
+          "none": "Nothing",
+          "forceSecret": "A Force secret",
+          "forceTechnique": "A Force technique"
+        },
+        "lendsDefense": {
+          "none": "Any defense",
+          "reflex": "Reflex Defense",
+          "fortitude": "Fortitude Defense",
+          "will": "Will Defense"
+        },
+        "checkVersus": {
+          "none": "The DC below",
+          "reflex": "Reflex Defense",
+          "fortitude": "Fortitude Defense",
+          "will": "Will Defense"
+        },
+        "landsOn": {
+          "none": "Whoever set it off",
+          "ally": "An ally its user points at",
+          "enemy": "An enemy its user points at",
+          "about": "The ally it was about"
+        },
+        "squad": {
+          "none": "Nobody in particular",
+          "squad": "The squad, on foot",
+          "squadron": "The squadron, with their craft"
+        },
+        "costsSwift": {
+          "none": "Nothing",
+          "standard": "Every standard action",
+          "attack": "Attacks"
+        },
+        "windShare": {
+          "none": "Not a second wind"
+        },
+        "noAttackOn": {
+          "none": "Nobody barred",
+          "source": "Its source",
+          "marked": "Those its source protects with the same item",
+          "others": "Anyone near its source but its source",
+          "side": "Its source or its source's side",
+          "companion": "Its source while a friend is near it",
+          "melee": "Anyone in melee while beside its source"
+        },
+        "endsWhenTried": {
+          "none": "Its time is up",
+          "mine": "Its source attacks it or makes a check against it",
+          "mineAll": "Its source attacks it or its side",
+          "side": "Its source's side attacks it",
+          "any": "Its source attacks anyone or moves"
+        },
+        "marksWhich": {
+          "none": "A melee weapon",
+          "any": "Any weapon",
+          "powered": "A weapon that runs on power",
+          "unpowered": "A melee weapon without power"
+        },
+        "concealsAlso": {
+          "none": "Nobody else",
+          "side": "Its source's whole side",
+          "marked": "Those its source marked with the same item"
+        }
+      },
+      "needsItem": "Only for one who has the talent or feat",
+      "missesHalf": "Those its check fails against take half damage",
+      "staysChosen": "In force again each time the power is kept going",
+      "harmsWeapon": "The disarm damages the weapon instead",
+      "onPulse": "Goes on each creature the power's later damage reaches",
+      "attitudePer": "One attitude step more for every so many points over the defense",
+      "onlyLower": "Only on creatures of a lower level",
+      "notCrewed": "Not on a vehicle with a crew aboard",
+      "proneAfter": "Its carrier falls prone when it ends",
+      "endsWhenStruck": "Ends when its giver's side attacks or hurts its carrier",
+      "allConcealed": "Everyone else has from its carrier",
+      "hurtsVersus": "Damage to those near: set against",
+      "hurtsType": "Damage to those near: its type",
+      "barsAnswers": "Its carrier cannot answer the giver's attack with",
+      "hoursFormula": "Lasts so many hours",
+      "lastsTimes": "Lasts so many times as long",
+      "powerSteps": "Condition steps with each Force power its carrier uses",
+      "drainsItem": "Empties a powered thing, up to the size named",
+      "rerollsInitiative": "Initiative rolled again",
+      "wakesSurprised": "Surprised allies who are not, how many",
+      "givesPower": "One use of a Force power changes hands",
+      "lendsLore": "Lends one of your own",
+      "addsUse": "One more use of a talent or feat used once an encounter",
+      "picksSkill": "Choose a skill for skill.@picked",
+      "takesSkill": "Trained in a skill its target is trained in",
+      "lendsSkills": "May use your modifier for any skill but Use the Force",
+      "onlyShared": "Only for a target who has it too",
+      "oncePerTarget": "Uses are counted for each target",
+      "tempHalf": "Bonus hit points only at half hit points or fewer",
+      "spendsUse": "Takes one use of",
+      "onMount": "Goes on your mount",
+      "sparesDarkSide": "A dark power leaves the Dark Side Score alone",
+      "rangeMore": "Squares added to the power's range",
+      "lendsDefense": "The lent result stands in for",
+      "rerollSkill": "Rerolled with this skill instead (skill key)",
+      "perTarget": "Once a day on each target",
+      "endsAtFullHp": "Ends at full hit points",
+      "checkSkillAlt": "Or this skill, as its user picks",
+      "checkVersus": "The check is against",
+      "keepsUse": "A failed check keeps the use",
+      "landsOn": "Goes on",
+      "grantMost": "How many allies its user picks (empty: all)",
+      "grantGroup": "Only with a weapon of this group or name",
+      "squad": "For those its user leads",
+      "squadMost": "How many others can be named",
+      "reachesCrew": "Goes on everyone aboard, not the craft",
+      "belowHalfOnly": "Only on those below half their hit points",
+      "firstTurnOnly": "Only on its user's first turn of a fight",
+      "turnsRunning": "Used on so many turns running before it works",
+      "turnTempHp": "Bonus hit points at the start of each turn",
+      "costsSwift": "Also costs the swift action",
+      "takesForce": "The other creature loses a Force Point",
+      "placesBeyond": "Put down so many squares beyond reach",
+      "pushesAround": "Moves enemies beside the marked ally, squares",
+      "windShare": "In place of a second wind's usual hit points",
+      "windMore": "More hit points from the second wind it gives",
+      "untypes": "Untyped bonuses for a chosen talent of this tree",
+      "poisonAttack": "Blade poison: attack against Fortitude",
+      "poisonDamage": "Blade poison: damage",
+      "poisonDc": "Blade poison: DC to cure",
+      "givesBoth": "Standard and move",
+      "takesLinked": "half of it is taken by the linked ally",
+      "nearOnlySquad": "others of the same squad",
+      "onOne": "Only on one of those the check beat",
+      "grantBonus": "Bonus on the vehicle attack it gives",
+      "noOpportunityBeside": "... only if the movement ends beside its carrier",
+      "noAttackOn": "Its carrier may not attack",
+      "noAttackWithin": "... within this many squares (0: at any distance)",
+      "stillOpportunity": "... attacks of opportunity are still allowed",
+      "coverFrees": "... unless its source has cover from the carrier",
+      "endsWhenTried": "Ends when",
+      "losesEverywhere": "Bonuses that do nothing for it at all",
+      "sacrifices": "Offered in place of an attack of opportunity",
+      "actsSurprised": "Acts in the surprise round though surprised",
+      "halfOnMiss": "The missed attack deals half damage",
+      "recallsWeapon": "A dropped weapon comes back to hand",
+      "cutSteps": "Steps down the condition track for cutting the damage",
+      "marksWhich": "Which weapon",
+      "needsOwned": "Only with this feat or talent as well",
+      "extraType": "Damage type it adds to the hit",
+      "perAllyMost": "Counted for no more than (0: all)",
+      "versusNot": "Against anyone but its source",
+      "nextAutofire": "Stopped; half damage from autofire that hit",
+      "fortitudeSize": "Fortitude Defense with its size bonus",
+      "concealsAlso": "... and besides its source"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -2845,7 +3127,23 @@
       "notProficient": "with a weapon it is not proficient with",
       "selfBuilt": "with a weapon its wielder built",
       "attuned": "with a lightsaber its wielder built and is attuned to",
-      "coupDeGrace": "a coup de grace"
+      "coupDeGrace": "a coup de grace",
+      "targetObject": "target is an object",
+      "meHalfHp": "at half hit points or fewer",
+      "meBelowHalf": "below half hit points",
+      "meFlanked": "the attacker is flanked",
+      "outsideZone": "the attacker stands outside its side's zones",
+      "targetFlanksMe": "the target flanks the attacker",
+      "darkSidePower": "with a dark side power",
+      "movedTwo": "you have moved at least 2 squares this turn, to another square",
+      "awayTwo": "at least 2 squares from where your turn began",
+      "awayThree": "at least 3 squares from where your turn began",
+      "hitBefore": "your last attack this turn hit the same target",
+      "hitBeforeMelee": "your last attack this turn was a melee attack and hit the same target",
+      "hitBeforeRanged": "your last attack this turn was a ranged attack and hit the same target",
+      "firstHit": "your first attack this turn hit the same target",
+      "beatsFortitude": "the attack beats its Fortitude Defense too",
+      "softCover": "the target's only cover comes from creatures"
     },
     "State": {
       "armorNone": "wearing no armor",
@@ -2872,7 +3170,14 @@
       "holdingLightLightsaber": "holding a light lightsaber",
       "fightingDefensively": "fighting defensively",
       "heavyLoad": "Carrying a heavy load",
-      "notHeavyLoad": "Not carrying a heavy load"
+      "notHeavyLoad": "Not carrying a heavy load",
+      "emptyHands": "nothing in hand and no shield",
+      "halfHp": "at half hit points or fewer",
+      "belowHalf": "below half hit points",
+      "unconscious": "unconscious",
+      "holdingLongAndShort": "holding a short and a longer lightsaber",
+      "holdingOneSaber": "holding one lightsaber, in one hand",
+      "holdingBuiltLightsaber": "holding a lightsaber it built"
     },
     "Chat": {
       "private": "Private",
@@ -4297,7 +4602,8 @@
       "line": "{name} rested: {hp} hit points regained, condition back to normal.",
       "lineOne": "{name} rested: 1 hit point regained, condition back to normal.",
       "lineNone": "{name} rested: condition back to normal, no hit points regained.",
-      "lineBlocked": "{name} rested, but a persistent condition stops any recovery."
+      "lineBlocked": "{name} rested, but a persistent condition stops any recovery.",
+      "lineCraft": "{name} heals {hp} hit points on its own."
     },
     "Downtime": {
       "title": "Calendar",
@@ -4408,7 +4714,8 @@
       "inert": "{name} lies inert, regenerating: it begins to heal in {n} rounds.",
       "regenerates": "{name} regenerates 1 hit point.",
       "nullified": "{name} cannot use the Force here: {by} empties it of the Force within 6 squares.",
-      "nullifiedGM": "{name} cannot use the Force here: {by} empties it of the Force within 6 squares (going on, as the GM)."
+      "nullifiedGM": "{name} cannot use the Force here: {by} empties it of the Force within 6 squares (going on, as the GM).",
+      "powersEnd": "{name} is where the Force fails: {powers} ends."
     },
     "Hazard": {
       "zone": {
@@ -4506,7 +4813,8 @@
         "hour": "Each hour",
         "day": "Each day",
         "once": "Once more",
-        "other": "As its words say"
+        "other": "As its words say",
+        "forcePoint": "Each time whoever it hit spends a Force Point"
       },
       "field": {
         "cl": "Challenge Level",
@@ -4559,7 +4867,17 @@
         "grabs": "A hit takes hold",
         "blocksActions": "Cannot take",
         "versusAttackRoll": "Only when the attack roll also reaches this defense",
-        "weaponDice": "Its damage: so many of the weapon's dice"
+        "weaponDice": "Its damage: so many of the weapon's dice",
+        "endsOnMissBy": "A miss by so much ends it; a lesser miss does not (0: no such rule)",
+        "endsAfterMisses": "So many misses in a row end it (0: no such rule)",
+        "againSure": "Coming back, it needs no attack roll",
+        "againAttack": "Coming back: its attack bonus, if another",
+        "againDefense": "Coming back: the defense it is set against",
+        "againHarmless": "Coming back, it deals no damage and no steps",
+        "againDarkSide": "Coming back, a hit raises the Dark Side Score by",
+        "setsHazard": "A hit also puts this hazard on the creature",
+        "killsAtZero": "A living creature at 0 hit points after it dies",
+        "sizeUpTo": "Only creatures no larger than"
       },
       "grabsKind": {
         "none": "no",
@@ -4577,7 +4895,14 @@
       "coatAsk": "Use {name} on whoever is targeted, or put it on a weapon for its next hit that deals damage?",
       "useNow": "Use it now",
       "coatOn": "Put it on {weapon}",
-      "coated": "{name} puts {poison} on {weapon}."
+      "coated": "{name} puts {poison} on {weapon}.",
+      "sameDefense": "The same as the first time",
+      "anySize": "Any size",
+      "skillAction": "Action",
+      "skillNoAction": "None of its own",
+      "kills": "{name} is at 0 hit points: {what} kills it.",
+      "rolledTwice": "rolled twice, the lower counts",
+      "darkens": "{name}: {what} raises its Dark Side Score by {n}."
     },
     "Run": {
       "heading": "Powered upgrades",
@@ -4737,7 +5062,6 @@
         "surged": "{name} takes {n} damage less. Its shields fall to {rating}.",
         "putOff": "{name} holds together: that damage waits for the end of the round.",
         "landsNow": "having been put off until the end of the round",
-        "retribution": "{name} may answer with a vehicle weapon against {at}, at -5 ({what}).",
         "quickTrigger": "{name} may make an attack of opportunity: {at} leaves their side.",
         "shuntTo": "Which craft takes the damage instead?",
         "notShunted": "{name} cannot pass the hit on.",
@@ -5179,7 +5503,10 @@
         "shareMiss": "missed: half damage",
         "secondPass": "Second pass",
         "noPending": "That missile has already made its second pass.",
-        "selfDestructs": "It misses again and destroys itself."
+        "selfDestructs": "It misses again and destroys itself.",
+        "offered": "{name}: fire now",
+        "wornShield": "{name}: Shield Rating worn down to {rating}.",
+        "heldShield": "{name}: its Shield Rating of {rating} holds."
       },
       "weaponGone": "That weapon is no longer fitted.",
       "destroyed": "{name} is destroyed. Everyone aboard takes {amount} damage: half of what went over its damage threshold. Aboard: {names}.",
@@ -5224,7 +5551,13 @@
         "reachedBy": "Beaten by {dc} or more:",
         "done": "Done:",
         "holdsPattern": "What it gives the craft holds until the fight is over, or another attack pattern replaces it.",
-        "natural20": "A natural 20: every spent maneuver comes back when this turn ends."
+        "natural20": "A natural 20: every spent maneuver comes back when this turn ends.",
+        "leaving": "{name} tries to break off from {other}, whose pilot may answer before the checks are made.",
+        "leaveNow": "Break off",
+        "stillThere": "{name} fails to break off: {by} may make an attack of opportunity.",
+        "notBeside": "{name}: the craft that missed is not next to this one.",
+        "nobodyElse": "{name}: no other opponent is next to this craft.",
+        "gunnersToo": "{name}: gunners who readied an attack may fire with the pilot."
       },
       "unskilled": "Not proficient with this weapon's group: −5",
       "group": {
@@ -5310,7 +5643,8 @@
         },
         "slower": "Its starship speed is 1 square less until then.",
         "dimmer": "Until then, Perception and Use Computer checks with its equipment take −5."
-      }
+      },
+      "collisionNoAvoid": "{name} cannot try to avoid this collision."
     },
     "VehicleSystem": {
       "category": "Kind of system",
@@ -5372,7 +5706,8 @@
       "costBySize": "A base cost, multiplied for the size of the vehicle",
       "stock": "Part of the stock design (uses no spare emplacement points)",
       "driveSpeed": "Speed it gives at starship scale (0: none)",
-      "armorAdds": "Armor bonus it adds to the vehicle's own"
+      "armorAdds": "Armor bonus it adds to the vehicle's own",
+      "wearsShield": "Only wears shields down, by this much (0: ordinary damage)"
     },
     "Maneuver": {
       "does": "What it does",
@@ -5398,7 +5733,7 @@
         "charisma": "Aims by the Force",
         "lock": "Better against one craft in a dogfight"
       },
-      "tiersHint": "20: The text of the result | attack 1 | dice 2",
+      "tiersHint": "20: The text of the result | attack 1 | dice 2 | gives swift",
       "descriptors": "Descriptors",
       "descriptor": {
         "attackPattern": "Attack pattern",
@@ -5421,7 +5756,16 @@
       "crew": {
         "pilot": "A pilot (of a starfighter or airspeeder)",
         "gunner": "A gunner"
-      }
+      },
+      "collides": "Collides with its target",
+      "colliding": {
+        "none": "Never",
+        "failed": "When the check fails",
+        "undestroyed": "When the check fails, or the target is not destroyed"
+      },
+      "gunnersToo": "Gunners with a readied attack fire along",
+      "closesIn": "Squares moved toward the target once a dogfight is won",
+      "answersFarther": "Only for a target now farther away than when the turn began"
     },
     "Practice": {
       "title": "Force Practice",
@@ -5556,7 +5900,8 @@
         "all": "everyone",
         "enemies": "enemies",
         "allies": "allies",
-        "darkSide": "those with a Dark Side Score of 1 or more"
+        "darkSide": "those with a Dark Side Score of 1 or more",
+        "droids": "droids"
       },
       "maintain": "Kept going each round as",
       "maintainHurt": "Damage taken while keeping it going: a check (DC 15 + the damage) or it ends",
@@ -5651,7 +5996,45 @@
       "movedBy": "{name} is moved {n} squares.",
       "notAboard": "{name} is aboard no vehicle of theirs: the Shield Rating stays on them.",
       "onVehicle": "The Shield Rating goes on {name}.",
-      "priceBoth": "Force Point and Destiny Point"
+      "priceBoth": "Force Point and Destiny Point",
+      "pushEvery": "Set against Strength: one square more for every so many points (0: not)",
+      "pushDamage": "Damage when something larger stops it",
+      "versusBonus": "Every target adds to that defense",
+      "disarms": "Its check disarms the target",
+      "keepNeedsHit": "Kept going only after a check that beat the target",
+      "attacksMissHalf": "The attacks it grants do half damage on a miss",
+      "rebukes": "Turns aside the Force power it answers",
+      "hurls": "Its damage is done by hurling what it moved at a second creature",
+      "notDarkWith": "Not Dark Side for one with the talent",
+      "optionWhat": "What it adds",
+      "optionShape": "How",
+      "halfOnMissLine": "A miss, for half damage.",
+      "disarmFails": "{name} keeps hold: {total} against {defense}.",
+      "disarmWins": "{name} can be disarmed: {total} against {defense}.",
+      "disarmNothing": "{name} holds nothing to take.",
+      "toGround": "It drops to the ground",
+      "toHand": "It flies to {name}'s hand",
+      "tookWeapon": "The {weapon} flies from {them} to {name}.",
+      "harmButton": "Damage {name}'s weapon ({n})",
+      "weaponHurt": "{name}'s {weapon} takes {n} damage.",
+      "weaponBroken": "{name}'s {weapon} takes {n} damage and is ruined.",
+      "hurlButton": "Hurl it at somebody",
+      "hurlTooFar": "{name} is {n} squares away: the power reaches {reach}.",
+      "hurlHits": "{thing} is hurled at {name}: both take the damage.",
+      "hurlMisses": "{thing} is hurled at {name} and misses: {total} against Reflex Defense {defense}.",
+      "rebukeAgainst": "Set against {name}: {total}",
+      "rebuked": "{name} is turned aside from {target}.",
+      "rebukeFails": "{name} is not turned aside: {total}.",
+      "turnButton": "Turn it on {name}",
+      "turnedOn": "{power}, turned back by {name}",
+      "rebukedTitle": "Turned back",
+      "spareButton": "Force Point: {name} is spared",
+      "spared": "{name} is spared.",
+      "drained": "{name}'s {item} is drained.",
+      "drainNothing": "{name} has nothing it can drain.",
+      "stepForPower": "{name} moves {n} down the condition track for using a Force power.",
+      "onlySelf": "{name} uses only powers that affect themselves alone.",
+      "drainWhich": "What is drained"
     },
     "Blade": {
       "light": "Ignite",
@@ -6000,7 +6383,7 @@
       "adjust": "Modifiers by circumstance",
       "adjustHint": "Target is at your mercy: +5",
       "tiers": "What a higher result gives",
-      "tiersHint": "20: Also behind walls | rules: perceiveThrough | trained",
+      "tiersHint": "20: Also behind walls | rules: perceiveThrough | trained | covered",
       "plain": "A plain check",
       "needsTraining": "trained only",
       "missing": "You have no {name}",
@@ -6154,7 +6537,23 @@
       "shownWhen": "On the combat block only while",
       "or": "or",
       "lowersDarkSide": "Lowers the target's Dark Side Score by",
-      "oncePerLevel": "Once at each of the target's levels"
+      "oncePerLevel": "Once at each of the target's levels",
+      "opposedLeast": "Their check counts as at least",
+      "everyEnemy": "Made on every enemy within reach",
+      "scan": "A success tells",
+      "scanWithin": "Within this many squares (0: in sight)",
+      "scanKind": {
+        "none": "Nothing more",
+        "triage": "How badly hurt each living creature is",
+        "wounds": "Who is at half hit points or fewer"
+      },
+      "halved": "Halve its penalties for a swift action",
+      "untrainedAsk": "{name} is only for the trained.",
+      "asUntrained": "Untrained",
+      "asTrained": "{source} (+{bonus})",
+      "noEnemies": "No enemy is near enough for {name}.",
+      "spendsPower": "Takes a use of this Force power",
+      "drains": "Its user regains this share of the damage"
     },
     "Load": {
       "state": {
@@ -6367,7 +6766,20 @@
       "sentHits": "It goes to {name}, and hits.",
       "sentMisses": "It goes to {name}, and misses.",
       "disarm": "Knock {name}'s weapon away",
-      "disarmed": "{name} drops {weapon}."
+      "disarmed": "{name} drops {weapon}.",
+      "noOrder": "{name} has no place in the turn order yet.",
+      "rollsNext": "{name} rolls Initiative again as the next round begins.",
+      "rollsAgain": "{why}: Initiative again, {was} becomes {now}",
+      "noSurprise": "No ally near enough is surprised.",
+      "woken": "{name} warns {who}: no longer surprised.",
+      "noLink": "{name} is linked to nobody here.",
+      "noFriend": "Target the ally for {name}.",
+      "notTrainedForce": "{name} is not trained in Use the Force.",
+      "noPowers": "{name} has no Force power left to give.",
+      "powerGiven": "{from} gives {to} one use of {power}.",
+      "nothingCounted": "{name} has nothing that is used once an encounter.",
+      "oneMore": "{name} has one more use of {what}.",
+      "tooFar": "{name} is more than {n} squares away."
     },
     "Riding": {
       "on": "Mounting",
@@ -6682,7 +7094,8 @@
       "takes": {
         "all": "take all of it for them",
         "half": "take half of it for them",
-        "some": "take some of it for them"
+        "some": "take some of it for them",
+        "linked": "half goes to the linked ally"
       },
       "cutTimes": "times {n}",
       "cutAll": "negate it",
@@ -6763,7 +7176,34 @@
         "mountAttacked": "The owner's mount is attacked",
         "hurtCrit": "The owner takes damage from a critical hit",
         "conditionStep": "The owner is moved down the condition track by something other than damage",
-        "negated": "A hit of the owner’s was negated"
+        "negated": "A hit of the owner’s was negated",
+        "conditionUp": "The owner moved up the condition track",
+        "encounterEnd": "The encounter ended",
+        "forcePointSpent": "The owner spent a Force Point",
+        "allySecondWind": "An ally in sight caught a second wind",
+        "tookForAlly": "The owner took damage in an ally's place",
+        "moraleGained": "The owner received a morale bonus",
+        "surprised": "A fight began with the owner surprised",
+        "hitAgain": "The owner's second hit with the same weapon on the same creature in one full attack",
+        "powerThreshold": "Its damage goes over the target's damage threshold (the owner's power)",
+        "knockedProne": "Knocked prone",
+        "recovered": "Took the Recover action",
+        "rerolledLower": "A reroll that had to stand came out lower",
+        "defends": "The owner fights defensively",
+        "pushes": "The owner drives someone back",
+        "throws": "The owner throws someone",
+        "negatesAttack": "The owner negates an attack",
+        "lorePaid": "The owner pays a Force Point for a technique or secret",
+        "gaveAction": "The owner gives an ally an action",
+        "stateBegins": "The owner enters a state (Raging)",
+        "foeHalf": "An enemy falls to half its hit points",
+        "allyMovesFoe": "An ally's attack moves an enemy down the condition track",
+        "allyNatural": "An ally rolls a natural 1 or 20 on an attack",
+        "anyNatural1": "Anyone rolls a natural 1 on an attack",
+        "allyMoves": "An ally moves",
+        "areaEach": "One of its area attacks took in an enemy",
+        "areaMissed": "An area attack missed it",
+        "allyMissed": "An attack missed a friend"
       },
       "to": {
         "none": "Nothing",
@@ -6777,7 +7217,12 @@
         "mountAttack": "an attack by what its user rides",
         "thrownAttack": "a melee weapon thrown",
         "move": "movement at no action",
-        "secondWind": "Catch a second wind"
+        "secondWind": "Catch a second wind",
+        "charge": "a charge at no action",
+        "grab": "a grab or grapple at no action",
+        "vehicleMove": "movement for the vehicle at no action",
+        "vehicleAttack": "an attack with a vehicle weapon at no action",
+        "theirAttack": "send the shot on"
       },
       "back": {
         "none": "Nothing",
@@ -6807,7 +7252,13 @@
       "noKinds": "Nothing of that kind is on {name}.",
       "strikeAttitude": "{name} is {attitude}: this does not work on it.",
       "strikeImmune": "{name} is immune to {what}.",
-      "strikeImmuneName": "Immune to {what}"
+      "strikeImmuneName": "Immune to {what}",
+      "nothingUsed": "No use of {name} to give back.",
+      "givesUp": "Which power is given up?",
+      "noOne": "{name}: nobody is targeted.",
+      "noCraft": "{name} is not aboard a vehicle.",
+      "chargeAttack": "attack at the end of the charge",
+      "noShot": "There is no shot to send on."
     },
     "Shop": {
       "title": "Shops",
@@ -7147,7 +7598,8 @@
       "turnEnd": "Its owner's turn ending",
       "foeStealth": "An enemy's Stealth check",
       "foeDeceives": "An enemy's Deception check",
-      "jump": "A ship jumping to hyperspace nearby"
+      "jump": "A ship jumping to hyperspace nearby",
+      "allyPower": "A Force power used on an ally"
     },
     "Charge": {
       "none": "{name} has no charges left.",
@@ -7216,7 +7668,7 @@
         "good": {
           "armor": "Benefit: armor +2.",
           "hp": "Benefit: hit points +10%.",
-          "shields": "Benefit: Shield Rating +25% (on its generators by hand).",
+          "shields": "Benefit: Shield Rating +25%.",
           "speed": "Benefit: starship speed +1.",
           "crew": "Benefit: it needs 70% less crew.",
           "passengers": "Benefit: 50% more passengers.",
@@ -7227,7 +7679,7 @@
         "bad": {
           "armor": "Drawback: armor −2.",
           "hp": "Drawback: hit points −10%.",
-          "shields": "Drawback: Shield Rating −25% (on its generators by hand).",
+          "shields": "Drawback: Shield Rating −25%.",
           "speed": "Drawback: starship speed −1.",
           "crew": "Drawback: it needs 30% more crew.",
           "passengers": "Drawback: 50% fewer passengers.",
@@ -9974,6 +10426,48 @@
       "nobody": "Target somebody who has a Dark Side Score.",
       "notAgain": "Somebody has already tried to turn {name} at this level.",
       "turned": "{name} hears the plea. Their Dark Side Score falls to {score}."
+    },
+    "Contest": {
+      "rolled": "Strength {total} ({die} {mod})",
+      "driven": "{name} is driven back {n} squares.",
+      "drivenOne": "{name} is driven back 1 square.",
+      "holds": "{name} is not moved.",
+      "struck": "{name} is driven into {what}: {power}",
+      "wall": "a wall",
+      "hurt": "It takes {n} damage from what it struck."
+    },
+    "Zone": {
+      "place": "Mark {name}: the square must take in your own space.",
+      "mustHold": "{name}: the zone must take in at least one square of your own.",
+      "overlapsOwn": "{name}: the new zone may not share a square with the old one.",
+      "overlapsOther": "{name}: this overlaps another's zone ({other}).",
+      "notYet": "{name}: no new zone until the start of your next turn.",
+      "none": "{name} has no zone on this map.",
+      "noToken": "{name} has no token on this map.",
+      "placed": "{name} marks a zone: {zone}.",
+      "ended": "{name} gives up the zone.",
+      "secondWind": "{zone}: {n} more hit points"
+    },
+    "Scan": {
+      "below": "{name}: below half its hit points. {step}",
+      "above": "{name}: at half its hit points or more. {step}",
+      "atHalf": "At half hit points or fewer: {names}",
+      "nobody": "Nobody in sight is at half hit points or fewer.",
+      "nobodyLiving": "No living creature in sight is near enough."
+    },
+    "Squad": {
+      "noCraft": "No craft of {name}'s side in sight to form a squadron with.",
+      "nobody": "No ally of {name}'s in sight to name for the squad.",
+      "noneMarked": "Nobody on this map carries the mark of {what}."
+    },
+    "Attacking": {
+      "refused": "{name} cannot attack {target} ({why}).",
+      "noMelee": "{name} cannot make melee attacks here ({why}).",
+      "acts": "{name} acts in the surprise round all the same.",
+      "nothingDown": "{name} has no weapon lying where it fell.",
+      "whichBack": "Which weapon comes back?",
+      "halfAnyway": "{name} takes half damage from the miss ({why}).",
+      "instead": "{name}: {what} instead"
     }
   }
 }

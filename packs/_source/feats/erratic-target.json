@@ -20,7 +20,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "-1 square",
+        "label": "Squares given up",
         "applies": "self",
         "duration": "round",
         "steps": 0,
@@ -29,41 +29,20 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+1 dodge to Reflex Defense for 1 square of speed given up.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
-            "value": 1,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
+            "formula": "@amount",
             "type": "dodge"
-          }
-        ],
-        "action": ""
-      },
-      {
-        "label": "-2 squares",
-        "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "+2 dodge to Reflex Defense for 2 squares of speed given up.",
-        "modifiers": [
+          },
           {
-            "target": "defense.reflex",
-            "value": 2,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": "dodge"
+            "target": "speed",
+            "formula": "-@amount"
           }
         ],
-        "action": ""
+        "action": "",
+        "amountMax": "2"
       }
     ],
     "bonusTrainedSkills": 0,

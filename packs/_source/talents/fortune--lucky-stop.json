@@ -20,11 +20,11 @@
     "effects": [
       {
         "label": "Negate damage that would bring you to 0 hit points",
-        "trigger": "attacked",
-        "action": "reaction",
         "applies": "self",
-        "duration": "round",
-        "nextDamage": "none"
+        "duration": "manual",
+        "trigger": "hurtDrop",
+        "action": "reaction",
+        "cutTimes": 0
       }
     ],
     "grantedSkills": [],
@@ -35,7 +35,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

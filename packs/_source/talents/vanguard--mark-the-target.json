@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Mark the target",
         "applies": "target",
         "duration": "round",
         "steps": 0,
@@ -28,7 +28,32 @@
         "addTo": "",
         "text": "Flat-footed against the first attack of the ally {source} designated.",
         "modifiers": [],
-        "action": ""
+        "action": "swift",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "area"
+        ],
+        "asks": true
+      },
+      {
+        "label": "The ally you name",
+        "applies": "allies",
+        "duration": "round",
+        "action": "free",
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "target": "ignore.dex",
+            "value": 1,
+            "condition": "against the target {source} marked",
+            "marked": true,
+            "markedBy": "Mark the Target",
+            "markOf": "source"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

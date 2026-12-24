@@ -18,7 +18,7 @@
       {
         "target": "skill.all",
         "value": 0,
-        "condition": "untrained checks (not Use the Force): may reroll; the second result stands",
+        "condition": "not Use the Force; the second result stands",
         "group": "",
         "useSkill": "",
         "kind": "reroll",
@@ -31,7 +31,9 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
+        "when": [
+          "untrainedSkill"
+        ],
         "action": ""
       },
       {

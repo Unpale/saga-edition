@@ -37,40 +37,7 @@
         "skillUse": "persuasion-distracting-droid"
       }
     ],
-    "effects": [
-      {
-        "label": "Distracted",
-        "applies": "enemies",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Distracted by {source}: lose one move action on your next turn.",
-        "modifiers": [],
-        "action": "move",
-        "losesAction": "move"
-      },
-      {
-        "label": "Distracted (by 10)",
-        "applies": "enemies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Distracted by {source}: lose one move action on your next turn and flat-footed until the start of {source}'s next turn.",
-        "modifiers": [],
-        "action": "move",
-        "blocksActions": [
-          "move"
-        ]
-      }
-    ],
+    "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

@@ -28,11 +28,12 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": "swift",
+        "action": "",
         "grantTo": "allies",
         "grants": "move",
         "grantSquares": "2",
-        "grantSafe": true
+        "grantSafe": true,
+        "grantMost": "2"
       }
     ],
     "grantedSkills": [],
@@ -43,8 +44,8 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "",
-    "actionTimes": 1,
+    "action": "swift",
+    "actionTimes": 2,
     "shortcut": "combat"
   },
   "effects": [],

@@ -21,7 +21,7 @@
     "dcs": [],
     "adjust": [],
     "take10": true,
-    "take20": true,
+    "take20": false,
     "retry": "",
     "success": "Each enemy within 6 squares that can see or hear you and is beaten loses a move action on its next turn; beaten by 10 or more, it is also flat-footed until the start of your next turn.",
     "failure": "",
@@ -94,6 +94,11 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "reach": 6,
+    "everyEnemy": true
   }
 }

@@ -16,23 +16,13 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "Malkite Techniques",
-        "text": "The poison gets +2 on its attacks against your Fortitude Defense.",
-        "modifiers": [],
-        "action": ""
+        "target": "poison.attack",
+        "value": 2
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

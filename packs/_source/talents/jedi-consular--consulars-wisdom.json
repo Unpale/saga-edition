@@ -34,9 +34,12 @@
             "target": "defense.will",
             "value": 0,
             "formula": "@abilities.wis.mod",
-            "condition": "against mind-affecting effects (Consular's Wisdom)",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "versusKinds": [
+              "mindAffecting"
+            ]
           }
         ],
         "action": ""

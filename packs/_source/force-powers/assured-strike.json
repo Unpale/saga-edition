@@ -237,6 +237,18 @@
         "atResult": 0,
         "endsOn": "attack",
         "cost": "forcePoint"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Juyo: the power is not spent",
+        "trigger": "miss",
+        "triggerTags": [
+          "Assured Strike"
+        ],
+        "needsItem": "Juyo",
+        "regains": "power",
+        "regainsOnly": "Assured Strike"
       }
     ],
     "description": "<p>You make one melee attack with a lightsaber, rolling the attack twice and keeping the higher roll, at the cost of a penalty on the damage roll that shrinks as the check rises.</p>",

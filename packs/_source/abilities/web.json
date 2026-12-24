@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>As a standard action it makes an area attack against the Reflex Defense of every creature in a 4x4-square area, no square farther than 20 squares away. Creatures hit are immobilized until they escape.</p>",
+    "description": "<p>As a standard action it makes an area attack against the Reflex Defense of every creature in a 4x4-square area, no square farther than 20 squares away. Creatures hit are immobilized until they escape: a DC 20 Strength or Acrobatics check as a standard action.</p><p>Energy or fire damage to a webbed square destroys the web in it, and deals 1d6 damage to a creature held there, which is then free.</p>",
     "action": "standard",
     "attack": 7,
     "defense": "reflex",
@@ -18,7 +18,24 @@
     "effect": "Immobilized until it escapes.",
     "area": "square",
     "areaRadius": 4,
-    "areaWithin": 20
+    "areaWithin": 20,
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 20,
+        "text": "Gets free of the web.",
+        "ends": true,
+        "action": "standard"
+      },
+      {
+        "skill": "strength",
+        "dc": 20,
+        "action": "standard",
+        "requires": "",
+        "text": "Tears free of the web.",
+        "ends": true
+      }
+    ]
   },
   "flags": {
     "saga-edition": {

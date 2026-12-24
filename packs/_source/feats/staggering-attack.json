@@ -40,12 +40,15 @@
     ],
     "effects": [
       {
-        "label": "if you gave up a die",
+        "label": "",
         "applies": "target",
         "duration": "manual",
         "trigger": "hit",
-        "asks": true,
-        "pushes": 2
+        "asks": false,
+        "pushes": 2,
+        "triggerTags": [
+          "Staggering Attack"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

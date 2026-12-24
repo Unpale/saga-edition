@@ -27,8 +27,17 @@
         "group": "",
         "addTo": "",
         "text": "May take the Recover action as two swift actions instead of three.",
-        "modifiers": [],
-        "action": "swift"
+        "modifiers": [
+          {
+            "target": "recover.swift",
+            "value": 1
+          }
+        ],
+        "action": "swift",
+        "within": 99,
+        "onlyKind": "droid",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],
@@ -40,7 +49,7 @@
     "forceTalent": false,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 2,
+    "actionTimes": 1,
     "shortcut": "combat"
   },
   "effects": [],

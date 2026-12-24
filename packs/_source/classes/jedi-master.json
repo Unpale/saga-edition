@@ -135,7 +135,8 @@
         "removes": [
           "helpless"
         ],
-        "endsOn": "attackOrCheck"
+        "endsOn": "attackOrCheck",
+        "needsEffect": "Serenity"
       }
     ],
     "anyForceTree": true

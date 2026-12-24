@@ -20,32 +20,26 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "text": "May reroll any attack or check made during that action, keeping the better result.",
-        "modifiers": [],
-        "addTo": "Impel Ally I",
-        "action": ""
-      },
-      {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "text": "May reroll any attack or check made during that action, keeping the better result.",
-        "modifiers": [],
-        "addTo": "Impel Ally II",
-        "action": ""
+        "applies": "target",
+        "duration": "thisTurn",
+        "trigger": "gaveAction",
+        "triggerTags": [
+          "Impel Ally I",
+          "Impel Ally II",
+          "Impel Ally III"
+        ],
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "kind": "reroll",
+            "keep": "better"
+          },
+          {
+            "target": "skill.all",
+            "kind": "reroll",
+            "keep": "better"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

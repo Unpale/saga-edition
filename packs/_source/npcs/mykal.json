@@ -249,25 +249,21 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>A creature it damages with a charge cannot make attacks of opportunity against it until the end of that creature's next turn.</p>",
-        "offerOnAttack": true,
+        "offerOnAttack": false,
         "shortcut": "combat",
-        "modifiers": [
-          {
-            "target": "attack.melee",
-            "value": 0,
-            "when": [
-              "charge"
-            ],
-            "condition": "Confusing Swoop: if this deals damage, the target cannot make attacks of opportunity against you until the end of its next turn"
-          }
-        ],
+        "modifiers": [],
         "effects": [
           {
             "label": "Confusing Swoop",
             "applies": "target",
             "duration": "turnEnd",
             "anchor": "recipient",
-            "text": "Cannot make attacks of opportunity against {source}."
+            "text": "Cannot make attacks of opportunity against {source}.",
+            "trigger": "damage",
+            "triggerWhen": [
+              "charge"
+            ],
+            "noOpportunityOn": true
           }
         ]
       },

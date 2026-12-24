@@ -20,7 +20,8 @@
     },
     "modifiers": [],
     "rules": [
-      "livingShield"
+      "livingShield",
+      "livingCraft"
     ],
     "immune": [],
     "effects": []

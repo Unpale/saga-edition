@@ -20,10 +20,35 @@
         "applies": "self",
         "duration": "manual",
         "label": "Begin the fight",
-        "trigger": "",
-        "triggerTags": [],
+        "trigger": "useFailure",
+        "triggerTags": [
+          "deception-deceive-deceptive-information"
+        ],
         "startsFight": true,
         "action": "free"
+      },
+      {
+        "label": "Then a free unarmed attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "deception-deceive-deceptive-information"
+        ],
+        "grants": "meleeAttack",
+        "grantUnarmed": true
+      },
+      {
+        "label": "Or, with Quick Draw, an attack with a weapon",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "deception-deceive-deceptive-information"
+        ],
+        "grants": "attack"
       }
     ],
     "grantedSkills": [],

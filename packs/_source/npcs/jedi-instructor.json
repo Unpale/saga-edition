@@ -853,7 +853,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent that can understand you. If you succeed it moves 1 step down the condition track. It gets +5 if higher level than you. At the bottom of the track it stops attacking your side instead of falling unconscious.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent with Intelligence 3 or higher that can see, hear and understand you (+5 if it is higher level than you). If you succeed it moves 1 step down the condition track. At the bottom of the track it does not fall unconscious: it cannot attack you or your allies for the encounter unless your side attacks it or one of its allies first. Mind-affecting.</p><p>Aboard a vehicle it works on the person, usually the commander, not on the ship.</p>",
         "effects": [
           {
             "label": "",
@@ -867,7 +867,11 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "bottomAttitude": "indifferent",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           }
         ],
         "maxUses": 1,
@@ -908,7 +912,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -989,46 +993,39 @@
         "repeatable": true,
         "limit": "",
         "used": false,
-        "activatable": true,
+        "activatable": false,
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "defense.reflex",
-            "value": 1,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": "deflection",
-            "when": [],
-            "action": "",
-            "state": [
-              "holdingLightsaber"
-            ],
-            "confirm": false,
-            "dice": 0
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action with an ignited lightsaber, gain +1 Reflex Defense until your next turn. Not while flat-footed. Can be taken up to three times. Switch this on when you use it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>As a swift action with an ignited lightsaber, gain +1 deflection bonus to Reflex Defense until your next turn. Not while flat-footed or unaware of the attack. Can be taken up to three times, for +1 more each time.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
         "action": "swift",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "shortcut": "combat",
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "round",
+            "action": "swift",
+            "modifiers": [
+              {
+                "target": "defense.reflex",
+                "formula": "min(3, @owned.lightsaberDefense)",
+                "type": "deflection",
+                "state": [
+                  "holdingLightsaber",
+                  "notFlatFooted"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1069,18 +1066,22 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Advised by {source}. Remove after your next skill check.",
+            "text": "Advised by {source}.",
             "modifiers": [
               {
                 "target": "skill.all",
                 "value": 5,
                 "type": "",
-                "condition": "next skill check only, then remove Skilled Advisor",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "endsOn": "check",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           },
           {
             "label": "+10 (Force Point)",
@@ -1092,18 +1093,23 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Advised by {source}. Remove after your next skill check.",
+            "text": "Advised by {source}.",
             "modifiers": [
               {
                 "target": "skill.all",
                 "value": 10,
                 "type": "",
-                "condition": "next skill check only, then remove Skilled Advisor",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "endsOn": "check",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           }
         ],
         "maxUses": 1,
@@ -1208,7 +1214,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -1225,6 +1236,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -1300,7 +1334,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -1314,12 +1348,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -1363,7 +1447,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,

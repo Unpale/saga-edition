@@ -19,10 +19,16 @@
     "modifiers": [],
     "effects": [
       {
-        "addTo": "Manipulating Strike",
         "applies": "target",
         "duration": "turnEnd",
-        "text": "The user also decides its move action on its next turn, but cannot move it into a hazard."
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-manipulating-strike"
+        ],
+        "strikeKinds": [
+          "mindAffecting"
+        ],
+        "text": "{source} also decides your move action on your next turn, but cannot move you into a hazard."
       }
     ],
     "grantedSkills": [],

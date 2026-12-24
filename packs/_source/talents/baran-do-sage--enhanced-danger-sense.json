@@ -36,7 +36,17 @@
         "skillUse": "perception-avoid-surprise"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Act in the surprise round",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "surprised",
+        "cost": "forcePoint",
+        "actsSurprised": true,
+        "asks": true
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

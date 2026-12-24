@@ -17,7 +17,7 @@
     "classSkills": [],
     "size": "medium",
     "speed": 6,
-    "bonusFeats": 1,
+    "bonusFeats": 0,
     "bonusTrainedSkills": 0,
     "grantedSkills": [
       "persuasion"
@@ -54,6 +54,9 @@
     "knows": [
       "Basic",
       "Binary"
+    ],
+    "featChoices": [
+      "Skill Training (Knowledge (Bureaucracy)) | Skill Training (Knowledge (Galactic Lore)) | Skill Training (Knowledge (Social Sciences))"
     ]
   },
   "effects": [],

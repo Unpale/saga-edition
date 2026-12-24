@@ -68,7 +68,8 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "when": [
+            "when": [],
+            "against": [
               "energy"
             ]
           }
@@ -93,7 +94,8 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "when": [
+            "when": [],
+            "against": [
               "energy"
             ]
           }
@@ -118,7 +120,8 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "when": [
+            "when": [],
+            "against": [
               "energy"
             ]
           }
@@ -143,12 +146,20 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "when": [
+            "when": [],
+            "against": [
               "energy"
             ]
           }
         ],
         "atResult": 35
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "label": "Force Point: as a swift action",
+        "setAction": "swift"
       }
     ],
     "description": "<p>You gain damage reduction against energy damage until the beginning of your next turn. The check result sets the amount.</p>",

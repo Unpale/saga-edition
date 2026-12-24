@@ -79,7 +79,16 @@
         "group": "",
         "addTo": "",
         "text": "One more square next to the autofire's area for each follower whose weapon is on autofire and who sees the area.",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "area.squares",
+            "value": 0,
+            "formula": "@followersArmed",
+            "when": [
+              "autofire"
+            ]
+          }
+        ],
         "action": "free",
         "endsOn": "attack"
       }

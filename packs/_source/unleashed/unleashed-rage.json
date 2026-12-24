@@ -15,8 +15,8 @@
       {
         "label": "",
         "applies": "self",
-        "duration": "manual",
-        "text": "Take this off when the rage ends, then move 2 persistent steps down the condition track (20 minutes of rest to recover).",
+        "duration": "round",
+        "text": "With the rage's own step: 2 persistent steps down the condition track when it ends (20 minutes of rest to recover).",
         "modifiers": [
           {
             "target": "attack.melee",
@@ -39,7 +39,10 @@
             "group": "",
             "useSkill": ""
           }
-        ]
+        ],
+        "roundsFormula": "5 + @abilities.con.mod",
+        "stepsAfter": -1,
+        "persistent": true
       }
     ],
     "description": "<p>Use it as you begin to rage: while the rage lasts you have a further +10 on melee attack and damage rolls and +5 to Fortitude Defense. When it ends you move 2 persistent steps down the condition track, which take at least 20 minutes of rest to recover from.</p>"

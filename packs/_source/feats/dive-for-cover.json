@@ -35,33 +35,26 @@
         "when": [],
         "action": "reaction",
         "skillUse": "jump-dive-for-cover"
-      },
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "defense.reflex",
-        "value": 0,
-        "condition": "Dive for Cover: reaction Long Jump into cover against this ranged attack (land prone)",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "ranged"
-        ],
-        "action": "reaction",
-        "state": [],
-        "confirm": false,
-        "dice": 0
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "landed behind cover",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "cover"
+        ],
+        "asks": true,
+        "addsToRoll": "-5",
+        "uses": "1",
+        "usesPer": "turn"
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

@@ -18,26 +18,10 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "defense.reflex",
+        "target": "cover.more",
         "value": 2,
-        "condition": "while adjacent to a minion",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [
-          "cover"
-        ],
-        "action": "",
-        "confirm": true
+        "nearWho": "ally",
+        "nearSquares": 1
       }
     ],
     "effects": [],

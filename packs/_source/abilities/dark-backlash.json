@@ -6,10 +6,23 @@
   "system": {
     "description": "<p>A creature that targets it with a [Mind-Affecting] Force power takes 3d8 Force damage at once.</p>",
     "defense": "",
-    "damage": "3d8",
+    "damage": "",
     "trigger": "It is targeted by a [Mind-Affecting] Force power: set against the power's user.",
     "keywords": [
       "Force"
+    ],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Dark Backlash",
+        "trigger": "powered",
+        "triggerTags": [
+          "mindAffecting"
+        ],
+        "damage": "3d8",
+        "damageKind": "force"
+      }
     ]
   },
   "flags": {

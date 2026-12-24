@@ -64,34 +64,9 @@
         "attitude": 0,
         "flatFooted": false,
         "blocksUse": false
-      },
-      {
-        "label": "Drained knowledge",
-        "applies": "self",
-        "duration": "day",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Trained in one of the target's trained skills (or Skill Focus in it).",
-        "modifiers": [],
-        "atResult": 0,
-        "endsOn": "",
-        "atMargin": 0,
-        "atFailBy": null,
-        "cost": "",
-        "heal": "",
-        "damage": "",
-        "persistent": false,
-        "statuses": [],
-        "prone": false,
-        "attitude": 0,
-        "flatFooted": false,
-        "blocksUse": false
       }
     ],
-    "costsForce": true
+    "costsForce": true,
+    "reach": 1
   }
 }

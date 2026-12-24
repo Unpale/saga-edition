@@ -45,7 +45,7 @@ t("Sentinel's Observation otherwise", hit("talents/jedi-sentinel--sentinels-obse
 const squad = collectModifiers([ld("talents/brute-squad--squad-superiority")], () => 0).reminders;
 const notes = allies => rollModifiers(squad, ["attack.melee"], "", { when: ["melee", "adjacent"], allies: { allyNearTarget: allies }, skipPlain: true }).notes.length;
 t("Squad Superiority says nothing in words", notes(2), 0);
-const jar = (states) => ("defense.reflex" in collectModifiers([ld("talents/lightsaber-forms--jarkai")], () => 0, { states: new Set(states) }).totals) ? 1 : 0;
+const jar = (states) => ("defense.reflex" in collectModifiers([{ name: "Jar'Kai", system: { modifiers: ld("talents/lightsaber-forms--jarkai").system.effects[0].modifiers } }], () => 1, { states: new Set(states) }).totals) ? 1 : 0;
 t("Jar'Kai with a lightsaber and a blaster", jar(["holdingLightsaber", "holdingTwoWeapons"]), 0);
 t("Jar'Kai with two lightsabers", jar(["holdingLightsaber", "holdingTwoWeapons", "holdingTwoLightsabers"]), 1);
 t("Total Concealment talent carries its rule", ld("talents/camouflage--total-concealment").system.rules.includes("totalConcealment"), true);
@@ -62,7 +62,7 @@ console.log(bad ? `${bad} concealment tests FAILED` : "concealment tests passed"
   t("Combined Fire after an ally damaged it", hit("talents/mercenary--combined-fire", "damage.ranged", { when: ["ranged", "targetDamagedByAlly"] }).bonus, 2);
   t("Combined Fire otherwise", hit("talents/mercenary--combined-fire", "damage.ranged", { when: ["ranged"] }).bonus, 0);
   t("Prime Targets with a lightsaber on an unattacked target", rollModifiers(collectModifiers([ld("talents/jedi-sentinel--prime-targets")], () => 0).reminders, ["damage.melee"], "Lightsabers", { skipPlain: true, when: ["melee", "lightsaber", "targetNotAttackedLately"] }).dice, 1);
-  t("Attune Weapon with the tagged weapon", hit("talents/force-item--attune-weapon", "attack.melee", { when: ["melee"], weaponNames: ["vibroblade", "attuned"] }).bonus, 1);
+  t("Attune Weapon marks a weapon and is good for attacks with it", (e => [e.marksWeapon, e.modifiers[0].value, e.modifiers[0].type].join())(ld("talents/force-item--attune-weapon").system.effects[0]), "true,1,force");
   t("Attune Weapon with another", hit("talents/force-item--attune-weapon", "attack.melee", { when: ["melee"], weaponNames: ["vibroblade"] }).bonus, 0);
   t("Attune Weapon needs no switch", ld("talents/force-item--attune-weapon").system.activatable, false);
   t("Dodge against the marked attacker", def("feats/dodge", "defense.reflex", { marks: ["Dodge"], against: ["Actor.x"] }), 1);

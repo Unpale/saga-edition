@@ -19,18 +19,17 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May trade its move action for an extra standard action on its next turn.",
-        "modifiers": [],
-        "action": ""
+        "label": "An ally trades its next move action for a standard action",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-force-delay"
+        ],
+        "asks": true,
+        "grantTo": "ally",
+        "within": 6,
+        "givesAction": "standardNext"
       }
     ],
     "grantedSkills": [],

@@ -18,7 +18,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "beats Fortitude, +5 for Large, +10 Huge, +20 Gargantuan, +50 Colossal",
+        "label": "",
         "applies": "target",
         "duration": "manual",
         "steps": 0,
@@ -36,8 +36,8 @@
           "surpriseRound",
           "targetFlatFooted"
         ],
-        "triggerDefense": "fortitude",
-        "asks": true
+        "triggerDefense": "fortitudeSize",
+        "asks": false
       }
     ],
     "bonusTrainedSkills": 0,

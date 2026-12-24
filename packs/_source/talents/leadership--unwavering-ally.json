@@ -28,7 +28,12 @@
         "addTo": "",
         "text": "Immune to effects that make you flat-footed or deny your Dexterity bonus to Reflex Defense.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "rules": [
+          "uncannyDodge"
+        ],
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

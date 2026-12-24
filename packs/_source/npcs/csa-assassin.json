@@ -743,27 +743,46 @@
             "used": 0,
             "target": "attack.all",
             "value": 1,
-            "condition": "moved at least 2 squares and ended in a different square",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "when": [
-              "moved"
+              "movedTwo"
             ],
             "action": "",
-            "confirm": true,
+            "confirm": false,
             "state": [],
             "dice": 0
           }
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you move at least 2 squares before attacking and end in a different square, you gain +1 on attack rolls until your next turn. Switch this on when it applies.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>If you move at least 2 squares before attacking and end in a different square than you started, you gain +1 on attack rolls until the start of your next turn. With vehicle weapons only if you are the pilot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "round",
+            "trigger": "attack",
+            "triggerWhen": [
+              "movedTwo"
+            ],
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "unless": [
+                  "movedTwo"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,

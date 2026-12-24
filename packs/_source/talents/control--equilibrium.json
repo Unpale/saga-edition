@@ -32,7 +32,8 @@
         "text": "",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "clearsPersistent": true
       }
     ],
     "maxUses": 1,

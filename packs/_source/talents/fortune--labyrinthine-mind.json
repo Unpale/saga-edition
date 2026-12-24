@@ -31,6 +31,9 @@
         "action": "",
         "immune": [
           "mindAffecting"
+        ],
+        "endsKinds": [
+          "mindAffecting"
         ]
       }
     ],

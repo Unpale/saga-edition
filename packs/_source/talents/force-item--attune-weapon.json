@@ -14,57 +14,34 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.melee",
-        "value": 1,
-        "condition": "with your attuned weapon (tag it: attuned)",
-        "group": "",
-        "useSkill": "",
-        "type": "force",
-        "when": [],
-        "action": "",
-        "marked": false,
-        "allyMin": 0,
-        "allyWithin": 0,
-        "whenAny": [],
-        "stateAny": [],
-        "weaponNames": [
-          "attuned"
-        ],
-        "perAlly": "",
-        "unless": [],
-        "state": [],
-        "confirm": false,
-        "rider": false,
-        "dice": 0,
-        "within": 0,
-        "extraDamage": "",
-        "ability": "",
-        "abilityBelow": 0,
-        "abilityAtLeast": 0,
-        "forItem": ""
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend a Force Point and a full-round action to attune a melee weapon. You gain +1 on attack rolls while wielding it. Switch this on while you wield the attuned weapon.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "description": "<p>Spend a Force Point and a full-round action to attune a melee weapon. From then on you gain a +1 Force bonus on attack rolls with it. Nobody else gains the bonus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "fullRound",
-    "actionTimes": 1
+    "action": "",
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "Attune a weapon",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "action": "fullRound",
+        "text": "A melee weapon is attuned to you.",
+        "marksWeapon": true,
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": 1,
+            "type": "force"
+          }
+        ]
+      }
+    ]
   },
   "effects": [],
   "folder": null,

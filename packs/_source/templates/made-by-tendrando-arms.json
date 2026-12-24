@@ -16,7 +16,20 @@
       "kind": "droid",
       "summary": "Made against the Yuuzhan Vong: +2 circumstance bonus to Reflex and Will Defense "
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "against Yuuzhan Vong"
+      },
+      {
+        "target": "defense.will",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "against Yuuzhan Vong"
+      }
+    ],
     "rules": [],
     "immune": [],
     "effects": []

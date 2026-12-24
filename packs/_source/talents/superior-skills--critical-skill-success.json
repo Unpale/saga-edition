@@ -19,14 +19,14 @@
       {
         "label": "",
         "applies": "self",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "natural20",
         "rollTarget": "skill.all",
         "group": "",
         "addTo": "",
-        "text": "Lasts until used or the end of your next turn.",
+        "text": "",
         "modifiers": [
           {
             "target": "skill.all",
@@ -34,10 +34,12 @@
             "condition": "once, on the other skill you chose",
             "group": "",
             "useSkill": "",
-            "type": "competence"
+            "type": "competence",
+            "confirm": true
           }
         ],
-        "action": ""
+        "action": "",
+        "endsOn": "check"
       }
     ],
     "grantedSkills": [],

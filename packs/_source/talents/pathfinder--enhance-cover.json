@@ -26,8 +26,13 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Improved cover against enemies you already have cover from.",
-        "modifiers": [],
+        "text": "",
+        "modifiers": [
+          {
+            "target": "cover.more",
+            "value": 5
+          }
+        ],
         "action": ""
       }
     ],

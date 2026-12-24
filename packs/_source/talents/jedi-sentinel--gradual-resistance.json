@@ -36,7 +36,8 @@
         "versusKinds": [
           "forcePower"
         ],
-        "confirm": true
+        "confirm": true,
+        "type": "force"
       }
     ],
     "effects": [],

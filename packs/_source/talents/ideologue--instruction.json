@@ -18,7 +18,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "encounter",
         "steps": 0,
         "tempHp": "",
@@ -26,9 +26,12 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "May make one skill check using {source}'s skill modifier (not Use the Force) before the encounter ends.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "lendsSkills": true,
+        "endsWhenChosen": true,
+        "within": 6
       }
     ],
     "grantedSkills": [],

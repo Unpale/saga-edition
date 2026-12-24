@@ -20,15 +20,17 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "after an Unarmed Parry, unarmed",
+        "label": "",
         "applies": "self",
         "duration": "manual",
-        "trigger": "attacked",
-        "triggerWhen": [
-          "melee"
-        ],
+        "trigger": "negatesAttack",
+        "triggerWhen": [],
         "action": "reaction",
-        "grants": "meleeAttack"
+        "grants": "meleeAttack",
+        "grantUnarmed": true,
+        "triggerTags": [
+          "Unarmed Parry"
+        ]
       }
     ],
     "grantedSkills": [],

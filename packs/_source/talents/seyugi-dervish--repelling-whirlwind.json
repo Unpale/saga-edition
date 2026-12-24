@@ -16,30 +16,27 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "defense.reflex",
+        "value": 2,
+        "type": "circumstance",
+        "condition": "against those your Whirlwind Attack hit",
+        "marked": true
+      }
+    ],
     "effects": [
       {
-        "label": "",
-        "applies": "self",
+        "label": "Hit by your Whirlwind Attack",
+        "applies": "target",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "defense.reflex",
-            "value": 2,
-            "condition": "against targets hit by your whirlwind attack",
-            "group": "",
-            "useSkill": "",
-            "type": "circumstance"
-          }
+        "trigger": "hit",
+        "triggerTags": [
+          "Whirlwind Attack",
+          "Seyugi Cyclone",
+          "Sudden Storm"
         ],
-        "action": ""
+        "text": "{source} has a +2 circumstance bonus to Reflex Defense against you."
       }
     ],
     "grantedSkills": [],

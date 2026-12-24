@@ -23,7 +23,8 @@
             "value": 5,
             "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "within": 6
           },
           {
             "target": "damage.all",
@@ -31,7 +32,8 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "extraDamage": "5d6"
+            "extraDamage": "5d6",
+            "within": 6
           }
         ],
         "endsOn": "attack"

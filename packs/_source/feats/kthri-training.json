@@ -56,14 +56,6 @@
       },
       {
         "target": "attack.melee",
-        "condition": "once per encounter a miss deals half damage",
-        "group": "Unarmed",
-        "state": [
-          "armorLightOrNone"
-        ]
-      },
-      {
-        "target": "attack.melee",
         "kind": "reroll",
         "keep": "second",
         "per": "encounter",
@@ -74,7 +66,22 @@
         "condition": "K'thri Expertise: one unarmed attack of a full attack"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Half damage all the same",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "miss",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "needsState": "armorLightOrNone",
+        "halfOnMiss": true,
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

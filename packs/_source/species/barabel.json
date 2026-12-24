@@ -184,6 +184,9 @@
       "Weapon Proficiency (Pistols)",
       "Weapon Proficiency (Rifles)",
       "Weapon Proficiency (Heavy Weapons)"
+    ],
+    "noPersistentFrom": [
+      "radiation"
     ]
   },
   "effects": [],

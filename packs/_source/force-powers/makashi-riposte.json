@@ -40,12 +40,14 @@
         "group": "",
         "addTo": "",
         "text": "With the Makashi talent: making an attack while within reach of {source} provokes an attack of opportunity from {source}.",
-        "modifiers": []
+        "modifiers": [],
+        "needsItem": "Makashi",
+        "atResult": 1
       },
       {
         "label": "Force Point: no damage from the attack",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -56,7 +58,8 @@
         "modifiers": [],
         "atResult": 0,
         "endsOn": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "nextDamage": "none"
       },
       {
         "label": "Half damage from the attack",
@@ -83,7 +86,8 @@
     "answers": [
       "melee"
     ],
-    "range": 1
+    "range": 1,
+    "attacksMissHalf": true
   },
   "effects": [],
   "folder": null,

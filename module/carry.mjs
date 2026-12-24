@@ -29,6 +29,12 @@ export function carryLoad({ str = 10, weight = 0, size = 1 }, rules) {
   return { weight: w, heavyAt, lift, strain, state, heavy: state !== "light", overloaded: ["overloaded", "tooMuch"].includes(state) };
 }
 
+/** The size a creature counts as when what it can carry is worked out: its own, moved by so many steps ("carry.size"). */
+export function carrySize(size, items, sizes) {
+  const order = Object.keys(sizes), at = order.indexOf(size), steps = [...items].filter(i => !(i.system.activatable && !i.system.active)).flatMap(i => [...(i.system.modifiers ?? [])]).filter(m => m.target === "carry.size").reduce((n, m) => n + (m.value ?? 0), 0);
+  return (at < 0) ? size : order[Math.max(0, Math.min(order.length - 1, at + steps))];
+}
+
 /** What a set of things weighs: each one's weight times how many there are. Dropped things are not borne. */
 export function weightOf(items) {
   return items.reduce((sum, item) => sum + ((item.carry === "dropped") ? 0 : (item.weight ?? 0) * (item.quantity ?? 1)), 0);

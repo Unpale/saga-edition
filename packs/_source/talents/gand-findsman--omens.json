@@ -21,7 +21,7 @@
       {
         "label": "Attack",
         "applies": "self",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -33,13 +33,17 @@
           {
             "target": "attack.all",
             "value": 2,
-            "condition": "next attack roll before the end of your next turn",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "insight"
           }
         ],
-        "action": ""
+        "action": "",
+        "endsOn": "attack",
+        "trigger": "allyNatural",
+        "triggerNear": 10,
+        "asks": true
       },
       {
         "label": "Reflex",
@@ -51,7 +55,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Until the end of your next turn.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -62,13 +66,16 @@
             "type": "insight"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "allyNatural",
+        "triggerNear": 10,
+        "asks": true
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When an ally within 10 squares in sight rolls a natural 1 or 20 on an attack, gain +2 insight on your next attack before the end of your next turn or +2 Reflex Defense until then.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When an ally in sight within 10 squares rolls a natural 1 or 20 on an attack roll, gain one of these: +2 insight bonus on your next attack roll before the end of your next turn, or +2 insight bonus to Reflex Defense until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

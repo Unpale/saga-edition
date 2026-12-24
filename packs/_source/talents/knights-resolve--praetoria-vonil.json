@@ -28,16 +28,20 @@
         "used": 0,
         "target": "damage.melee",
         "value": 0,
-        "condition": "moved at least 1 square this turn before attacking",
+        "condition": "",
         "group": "Lightsabers",
         "useSkill": "",
         "when": [
-          "twoHanded"
+          "twoHanded",
+          "moved"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "dice": 1,
-        "state": []
+        "state": [],
+        "unless": [
+          "twoWeapons"
+        ]
       }
     ],
     "effects": [],

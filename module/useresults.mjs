@@ -12,11 +12,15 @@
 
 import { useEffect } from "./effects.mjs";
 import { SAGA } from "./config.mjs";
+import { classKeys, rollModifiers } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
 
 const ID = "saga-edition";
 const U = (key, data) => data ? game.i18n.format(`SAGA.SkillUse.${key}`, data) : game.i18n.localize(`SAGA.SkillUse.${key}`);
 const has = value => (value !== null) && (value !== undefined);
+
+/** The words a use goes by when what came of it is told: its name, its key, the skill, its tags, the kinds of effect it is. */
+const toldTags = (item, ctx) => [item.name, item.system.key, ctx.skill, ...(item.system.tags ?? []), ...(item.system.effectKinds ?? [])].filter(Boolean);
 
 /**
  * Give whatever of an item's effects a result calls for.
@@ -81,6 +85,15 @@ export async function settleUse(actor, message, total, first = true) {
   // (Made for a friend, what it gives is theirs.)
   const shield = ctx.shield ? game.scenes.get(ctx.shield.scene)?.tokens.get(ctx.shield.token)?.object : null;
   const success = (waits || (against === null)) ? null : (!!v.sure || (total >= against));
+  // (Damage it stopped of an attack on its user just before; and dice rolled once for everyone it is made on.)
+  const { lastHurt } = await import("./allies.mjs"), once = { negated: (ctx.negated ??= lastHurt(actor)), dice: (ctx.dice ??= {}) };
+  // Its user is given back a share of all the damage it did.
+  const drain = async () => {
+    if ( !(item.system.drains > 0) ) return;
+    const whole = Math.floor(tokens.reduce((n, t) => n + (ctx.given[t.actor.token?.id ?? t.actor.id]?.harm ?? 0), 0) * item.system.drains), more = whole - (ctx.drained ?? 0);
+    ctx.drained = whole;
+    if ( more > 0 ) await actor.update({ "system.hp.value": Math.min(actor.system.hp.max, actor.system.hp.value + more) });
+  };
   // Optional rule: a block that exactly equals the attack locks the blades.
   if ( first && success && item.system.lockOnTie && SAGA.options?.saberLock && (against !== null) && (total === against) && ctx.attacker ) import("./sabers.mjs").then(m => m.saberLock(actor, fromUuidSync(ctx.attacker)));
   // Optional rule, droid quirks: a quirk waiting on a droid comes with its repair; a memory wipe takes its software quirks.
@@ -94,18 +107,22 @@ export async function settleUse(actor, message, total, first = true) {
   if ( (item.system.against === "defense") && (tokens.length > 1) ) {
     const lines = [], { tell } = await import("./triggers.mjs");
     for ( const t of tokens ) {
-      const d = t.actor.system.defenses?.[item.system.defense]?.total ?? 10, ok = total >= d;
-      const got = await applyByResult(actor, item, { total, success: ok, by: Math.abs(total - d), tokens: [t], given: ctx.given, vars: { total, margin: total - d, dc: d, skill: ctx.skill || "all" } });
+      const d = (t.actor.system.defenses?.[item.system.defense]?.total ?? 10) + rollModifiers(t.actor.system.modifiers?.reminders ?? [], [`defense.${item.system.defense}`], "", { skipPlain: true, kinds: [...(item.system.effectKinds ?? [])],
+        when: [...classKeys(actor), `use:${item.system.key}`], tags: toldTags(item, ctx).map(x => String(x).toLowerCase()), against: [actor.uuid] }).bonus, ok = total >= d;
+      const got = await applyByResult(actor, item, { total, success: ok, by: Math.abs(total - d), tokens: [t], given: ctx.given, vars: { ...once, total, margin: total - d, dc: d, skill: ctx.skill || "all" } });
       if ( first && item.system.retryWait ) await rememberTry(actor, item.system, [t], ok);
-      if ( first ) await tell(actor, t.actor, [ok ? "useSuccess" : "useFailure"], { tags: [item.name, item.system.key, ctx.skill].filter(Boolean), total });
+      if ( first ) await tell(actor, t.actor, [ok ? "useSuccess" : "useFailure"], { tags: toldTags(item, ctx), total });
+      if ( first ) await relay("tellCheck", { actor: t.actor.uuid, others: [actor.uuid], keys: [ok ? "beaten" : "resisted"], about: { tags: toldTags(item, ctx), versus: item.system.defense, total } });
       lines.push(`${t.name}: ${game.i18n.localize(ok ? "SAGA.Card.beats" : "SAGA.Card.fails")}${got.length ? ` (${got.join(", ")})` : ""}`);
     }
+    await drain();
     const was = message.flags?.[ID]?.roll?.card ?? {}, kept = first ? (was.outcome ?? []) : (ctx.base ?? []);
     ctx.base = kept;
     return message.canUserModify(game.user, "update") ? message.update({ [`flags.${ID}.useResult`]: ctx, [`flags.${ID}.roll.card.outcome`]: [...kept, ...lines] }) : null;
   }
   const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
-    vars: { total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
+    vars: { ...once, total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
+  await drain();
   if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker });
   // Made once a turn: this turn is remembered. A check its creature makes: asked for now.
   if ( first && item.system.oncePerTurn ) { const { turnNow } = await import("./skilluse.mjs"); if ( turnNow() ) await actor.setFlag(ID, `turnUse.${item.system.key}`, turnNow()); }
@@ -118,8 +135,15 @@ export async function settleUse(actor, message, total, first = true) {
     await postCall({ skill: item.system.opposedSkill, alt: item.system.opposedAlt || "", use: item.system.opposedUse || "", dc: total - (item.system.opposedBonus ?? 0), hidden: false,
       actors: tokens.map(t => t.actor), opposes: { message: message.id, actor: actor.uuid, total, tokens: tokens.map(t => ({ scene: t.document.parent.id, token: t.id, actor: t.actor.uuid })) } });
   }
-  const told = { tokens, tags: [item.name, item.system.key, ctx.skill, ...(item.system.tags ?? [])].filter(Boolean), versus: (item.system.against === "defense") ? item.system.defense : "", total };
+  // What a look round tells: a line for each creature.
+  if ( item.system.scan && (success === true) ) said.push(...(await import("./skilldeeds.mjs")).scanLines(actor, item.system));
+  const told = { tokens, tags: toldTags(item, ctx), versus: (item.system.against === "defense") ? item.system.defense : "", total };
   if ( success !== null ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success, ...told })), 300);
+  // An attack turned aside: whoever made it is told of to what answers that. (How it was made goes with it.)
+  if ( first && success && ctx.attacker && (item.system.dcFrom === "attack") ) {
+    const by = fromUuidSync(ctx.attacker), r = game.messages.contents.slice(-25).toReversed().find(m => (m.flags?.[ID]?.roll?.actor === ctx.attacker) && (m.flags[ID].roll.verdict?.kind === "attack"))?.flags[ID].roll ?? {};
+    if ( by ) setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, by, ["negatesAttack"], { tags: toldTags(item, ctx), when: [...(r.when ?? []), ...(r.area?.length ? ["area"] : [])] })), 350);
+  }
   const card = message.flags?.[ID]?.roll?.card ?? {};
   const base = first ? (card.outcome ?? []) : (ctx.base ?? []);
   ctx.base = base;
@@ -171,16 +195,17 @@ export async function answerOpposed(call, roll) {
   const item = ctx?.use ? await fromUuid(ctx.use) : null;
   if ( !roller || !token || !item ) return;
   // The one who made the use wins only by beating the answer: an answer that equals it stops them.
-  const success = o.total > roll.total + (item.system.opposedBonus ?? 0);
-  const theirs = roll.total + (item.system.opposedBonus ?? 0);
+  // (Some are never easier than a number of their own.)
+  const theirs = Math.max(roll.total + (item.system.opposedBonus ?? 0), item.system.opposedLeast ?? 0);
+  const success = o.total > theirs || (theirs > roll.total + (item.system.opposedBonus ?? 0)) && (o.total === theirs);
   const given = foundry.utils.deepClone(ctx.given ?? {});
   const said = await applyByResult(roller, item, { total: o.total, success, by: Math.abs(o.total - theirs), tokens: [token], given,
     vars: { total: o.total, margin: o.total - theirs, dc: theirs, skill: ctx.skill || "all" } });
   if ( item.system.retryWait ) await rememberTry(roller, item.system, [token], success);
   import("./triggers.mjs").then(async T => {
-    await T.tell(roller, token.actor, [success ? "useSuccess" : "useFailure"], { tags: [item.name, item.system.key, ctx.skill].filter(Boolean), total: o.total });
+    await T.tell(roller, token.actor, [success ? "useSuccess" : "useFailure"], { tags: toldTags(item, ctx), total: o.total });
     // (What answers an enemy who failed against one's own check: told to the one who stopped them.)
-    if ( !success ) await T.tell(token.actor, roller, ["foiled"], { tags: [item.name, item.system.key, ctx.skill].filter(Boolean), total: theirs });
+    if ( !success ) await T.tell(token.actor, roller, ["foiled"], { tags: toldTags(item, ctx), total: theirs });
   });
   const card = origin.flags?.[ID]?.roll?.card ?? {};
   const line = `${token.name}: ${U(success ? "opposedWon" : "opposedLost", { total: theirs })}${said.length ? ` ${game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })}` : ""}`;

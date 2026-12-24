@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction with an empowered weapon drawn, negate a melee attack with a Use the Force check against the attack roll; -5 cumulative per use since your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character. Against melee area attacks, success halves damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a reaction with an empowered weapon drawn, negate a melee attack you are aware of with a Use the Force check against the attack roll; -5 cumulative for each use since the start of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character. Against a melee area attack, success means half damage if it hit and none if it missed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

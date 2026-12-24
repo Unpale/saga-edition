@@ -26,7 +26,7 @@
     "grantsFeats": [],
     "requirements": "",
     "repeatable": false,
-    "limit": "day",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,

@@ -23,7 +23,8 @@
         "action": "standard",
         "steps": 3,
         "heal": "1d8",
-        "text": "At the end of the scene or encounter it moves -5 steps and is Disabled again."
+        "text": "",
+        "stepsAfter": -5
       }
     ],
     "grantedSkills": [],

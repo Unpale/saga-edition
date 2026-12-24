@@ -30,7 +30,11 @@
         "addsTaken": "10 + 5 * @used",
         "uses": "20",
         "usesPer": "encounter",
-        "text": "Not for damage of the Force. Each further use in the encounter adds 5 more."
+        "text": "Not for damage of the Force. Each further use in the encounter adds 5 more.",
+        "triggerNotTags": [
+          "force power",
+          "force"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

@@ -17,25 +17,12 @@
     "weaponGroup": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [
-      {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Soft cover {source} provides within 3 squares counts as improved cover.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "betterSoftCover"
+    ],
     "description": "<p>Soft cover you provide to an ally within 3 squares counts as improved cover.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

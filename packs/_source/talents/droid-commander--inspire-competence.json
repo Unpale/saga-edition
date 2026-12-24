@@ -20,7 +20,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -34,13 +34,17 @@
             "target": "attack.all",
             "value": 0,
             "formula": "floor(@classLevel / 2)",
-            "condition": "on its next attack roll",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "competence"
           }
         ],
-        "action": ""
+        "action": "",
+        "onlyKind": "droid",
+        "endsOn": "attack",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

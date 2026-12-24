@@ -40,27 +40,58 @@
     ],
     "effects": [
       {
-        "label": "",
+        "label": "+2 Fortitude Defense against it",
         "applies": "self",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "knowledge-galactic-lore-knowledge-is-life"
+        ],
+        "asks": true,
         "modifiers": [
           {
-            "target": "defense.@chosen",
+            "target": "defense.fortitude",
             "value": 2,
-            "condition": "against your Knowledge is Life target",
-            "group": "",
-            "useSkill": "",
-            "type": "morale"
+            "type": "morale",
+            "versus": "target"
           }
+        ]
+      },
+      {
+        "label": "+2 Reflex Defense against it",
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "knowledge-galactic-lore-knowledge-is-life"
         ],
-        "action": ""
+        "asks": true,
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "type": "morale",
+            "versus": "target"
+          }
+        ]
+      },
+      {
+        "label": "+2 Will Defense against it",
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "knowledge-galactic-lore-knowledge-is-life"
+        ],
+        "asks": true,
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 2,
+            "type": "morale",
+            "versus": "target"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

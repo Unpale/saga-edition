@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Enemy",
+        "label": "An enemy: +1",
         "applies": "target",
         "duration": "round",
         "steps": 0,
@@ -31,16 +31,17 @@
           {
             "target": "attack.all",
             "value": 1,
-            "condition": "on its next attack roll",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "swift",
+        "endsOn": "attack"
       },
       {
-        "label": "Ally",
-        "applies": "allies",
+        "label": "With it, an ally: +2",
+        "applies": "target",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -53,12 +54,13 @@
           {
             "target": "attack.all",
             "value": 2,
-            "condition": "on its next attack roll",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "free",
+        "endsOn": "attack"
       }
     ],
     "grantedSkills": [],

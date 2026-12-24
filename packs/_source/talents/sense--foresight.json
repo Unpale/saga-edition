@@ -35,7 +35,8 @@
         "used": 0,
         "when": [],
         "action": "",
-        "costsForce": true
+        "costsForce": true,
+        "forceBack": true
       }
     ],
     "grantedSkills": [],

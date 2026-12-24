@@ -32,35 +32,74 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Force Point: -5 to attacks",
+        "label": "-5 on this attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerNear": 12,
+        "spendsPower": "Obscure",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5"
+      },
+      {
+        "label": "-5 on this attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "allyAttacked",
+        "triggerNear": 12,
+        "spendsPower": "Obscure",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5"
+      },
+      {
+        "label": "Force Point: -5 on all its attacks",
         "applies": "target",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
+        "anchor": "recipient",
+        "cost": "forcePoint",
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerNear": 12,
+        "spendsPower": "Obscure",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5",
         "text": "-5 on all attack rolls until the start of its next turn.",
         "modifiers": [
           {
             "target": "attack.all",
-            "value": -5,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": ""
+            "value": -5
           }
-        ],
+        ]
+      },
+      {
+        "label": "Force Point: -5 on all its attacks",
+        "applies": "target",
+        "duration": "round",
+        "anchor": "recipient",
         "cost": "forcePoint",
-        "anchor": "recipient"
+        "action": "reaction",
+        "trigger": "allyAttacked",
+        "triggerNear": 12,
+        "spendsPower": "Obscure",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5",
+        "text": "-5 on all attack rolls until the start of its next turn.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -5
+          }
+        ]
       }
     ],
     "description": "<p>Used when a creature has just made an attack roll. If your Use the Force check equals or beats its Will Defense, that attack roll takes -5. If the attack then misses, you may force the attacker to reroll it against another creature adjacent to the attacker, also at -5.</p>",
-    "answers": [
-      "attacked",
-      "allyAttacked"
-    ],
+    "answers": [],
     "range": 12
   },
   "effects": [],

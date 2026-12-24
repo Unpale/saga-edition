@@ -40,7 +40,8 @@
             "special": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 6
       }
     ],
     "grantedSkills": [],

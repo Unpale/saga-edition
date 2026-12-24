@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Denied its Dexterity bonus to Reflex Defense against {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "flatFooted": true
       }
     ],
     "grantedSkills": [],

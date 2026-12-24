@@ -39,10 +39,12 @@ export function grappleModifier({ bab = 0, str = 0, dex = 0, size = "medium", bo
 }
 
 /** Whether a creature of one size may grab or grapple one of another: up to one size category larger. */
-export function mayHold(size, theirs) {
+export function mayHold(size, theirs, more = 0) {
   const order = Object.keys(SAGA.grappleSize), a = order.indexOf(size), b = order.indexOf(theirs);
-  return (a < 0) || (b < 0) || (b - a <= 1);
+  return (a < 0) || (b < 0) || (b - a <= 1 + more);
 }
+/** Sizes larger something of a creature's makes it for whom it may hold. */
+const holdsLarger = actor => actor.system.modifiers?.totals?.["grab.size"] ?? 0;
 
 /** What the attacker may do with a grapple won, by the rule flags their feats give. */
 export function grappleOptions(rules, lightWeapons = []) {
@@ -123,7 +125,7 @@ function aimFor(actor, what) {
   if ( targets.length !== 1 ) { ui.notifications.warn(G("oneTarget", { what })); return null; }
   const target = targets[0];
   if ( target.actor.system.rules?.has("noGrapple") ) { ui.notifications.warn(game.i18n.format("SAGA.Template.noGrapple", { name: target.name })); return null; }
-  if ( !mayHold(actor.system.size, target.actor.system.size) ) { ui.notifications.warn(G("tooLarge", { name: target.name })); return null; }
+  if ( !mayHold(actor.system.size, target.actor.system.size, holdsLarger(actor)) ) { ui.notifications.warn(G("tooLarge", { name: target.name })); return null; }
   const others = heldBy(actor, target.document.parent).filter(t => t.id !== target.id);
   if ( others.length > (actor.system.modifiers?.totals?.["grab.more"] ?? 0) ) { ui.notifications.warn(G("oneAtATime", { name: others[0].name })); return null; }
   return target;
@@ -153,12 +155,12 @@ async function holdAttack(actor, target, { penalty = 0, label, free = false, wea
 }
 
 /** Grab the creature targeted: a standard action, an unarmed attack at -5 that deals no damage. */
-export async function grab(actor, { weapon = null } = {}) {
+export async function grab(actor, { weapon = null, free = false } = {}) {
   const penalty = Math.min(0, SAGA.grabPenalty + (actor.system.modifiers?.totals?.["grab.ease"] ?? 0));
   // Two at once: one action, an attack against each.
   const pair = [...game.user.targets].filter(t => t.actor);
   if ( (pair.length === 2) && actor.system.rules?.has("multiGrab") ) {
-    const big = pair.find(t => !mayHold(actor.system.size, t.actor.system.size));
+    const big = pair.find(t => !mayHold(actor.system.size, t.actor.system.size, holdsLarger(actor)));
     if ( big ) return ui.notifications.warn(G("tooLarge", { name: big.name }));
     if ( !(await takeAction(actor, "standard", { what: G("grab") })) ) return;
     const caught = [];
@@ -175,7 +177,7 @@ export async function grab(actor, { weapon = null } = {}) {
   // One already held is not grabbed again.
   if ( holdsOn(target.actor).some(e => holdOf(e).by === actor.uuid) ) return ui.notifications.info(G("alreadyHeld", { name: target.name }));
   const via = weapon ?? holdWeapon(actor, "grab");
-  const hit = await holdAttack(actor, target, { penalty, weapon: via, label: G("grabAttack", { name: target.name }) });
+  const hit = await holdAttack(actor, target, { free, penalty, weapon: via, label: G("grabAttack", { name: target.name }) });
   // (A net or a whip's coil is slipped at its own DC.)
   if ( hit ) await holdOn(actor, target.document, "grab", holdDcOf(via), via);
   return hit;
@@ -240,7 +242,7 @@ export async function grapple(actor, { free = false, held = false, token = null,
   if ( !free && !(await takeAction(actor, cost.kind, { times: cost.times, what: G("grapple") })) ) return;
   // The attack that begins it, unless the creature is in hand already.
   if ( !already && !held ) {
-    const hit = await holdAttack(actor, target, { label: G("grappleAttack", { name: target.name }), weapon: holdWeapon(actor, "grapple") });
+    const hit = await holdAttack(actor, target, { free, label: G("grappleAttack", { name: target.name }), weapon: holdWeapon(actor, "grapple") });
     if ( !hit ) return hit;
   }
   const option = options.find(o => o.id === picked.option) ?? options[0];
@@ -331,6 +333,7 @@ export async function settleGrapple(askId, { attack = null, defense = null } = {
     }
     if ( lets ) { await act(doc, { prone: true, fromActor: actor.uuid }, G("tripped")); lines.push(G(option.id === "tripThrow" ? "thrown" : "tripped", { name: doc.name })); }
     if ( (option.id === "tripThrow") && foundry.dice.Roll.validate(picked.damage || "") ) rolls.push(await dealt(picked.damage));
+    if ( option.id === "tripThrow" ) import("./triggers.mjs").then(T => T.tell(actor, doc.actor, ["throws"], { tags: ["throw"] }));
     if ( option.weapon ) rolls.push(await dealt(`${option.weapon.system.damage} + ${(actor.system.abilities?.str?.mod ?? 0) + (actor.system.halfLevel ?? 0)}`));
     if ( option.id === "hold" ) lines.push(G("grappled", { name: doc.name }));
     a._extra = rolls;
@@ -342,12 +345,27 @@ export async function settleGrapple(askId, { attack = null, defense = null } = {
   return won;
 }
 
+/** The hold of one who has it for good (enveloped): not to be broken or slipped by the one held. */
+const heldFast = (actor, e) => (actor.effects ?? []).some(x => x.active && x.flags?.[ID]?.noEscape && (x.flags[ID].fromActor === holdOf(e).by));
+/** The weapon a creature has somebody in, so it has no attack with it: until it lets go, or has them at 0 hit points (swallowed). */
+export function weaponBusy(actor, name) {
+  const is = n => { const a = String(n).trim().toLowerCase(); return !!a && name.trim().toLowerCase().startsWith(a); };
+  return heldBy(actor).some(t => ((t.actor.system.hp?.value ?? 0) > 0) && t.actor.effects.some(e => e.active && (e.flags?.[ID]?.fromActor === actor.uuid) && (e.flags[ID].locksWeapons ?? []).some(is)));
+}
+/** The same for an attack about to be made: a player is refused, the GM only told. */
+export function mayAttackWith(actor, name) {
+  if ( !weaponBusy(actor, name) ) return true;
+  ui.notifications.warn(G("weaponBusy", { name: actor.name, weapon: name }));
+  return game.user.isGM;
+}
+
 /** Break the grabs on a creature: a standard action that clears one grabber for each of its levels. */
 export async function breakGrab(actor) {
   const all = holdsOn(actor).filter(e => holdOf(e).kind === "grab"), netted = all.filter(e => holdOf(e).check), grabs = all.filter(e => !holdOf(e).check);
   if ( !all.length ) return ui.notifications.info(G("notGrabbed", { name: actor.name }));
   // (A net, a whip's coil: slipped with Acrobatics at its DC, not broken.)
   if ( !grabs.length ) return ui.notifications.info(G("netted", { name: actor.name, dc: Math.max(...netted.map(e => holdOf(e).check)) }));
+  if ( grabs.some(e => heldFast(actor, e)) ) { ui.notifications.warn(G("heldFast", { name: actor.name })); if ( !game.user.isGM ) return; }
   const slow = grabs.some(e => holdOf(e).breakAction === "fullRound");
   if ( !(await takeAction(actor, slow ? "fullRound" : "standard", { what: G("breakGrab") })) ) return;
   const tried = grabs.slice(0, Math.max(1, actor.system.level ?? 1)), cleared = [], held = [];
@@ -374,7 +392,9 @@ export const escapeDc = actor => Math.max(0, ...holdsOn(actor).filter(e => (hold
 
 /** A creature has slipped free: every grapple and pin on it ends. */
 export async function slipFree(actor) {
-  return drop(actor, holdsOn(actor).filter(e => (holdOf(e).kind !== "grab") || holdOf(e).check).map(e => e.id));
+  const all = holdsOn(actor).filter(e => (holdOf(e).kind !== "grab") || holdOf(e).check), loose = all.filter(e => !heldFast(actor, e));
+  if ( loose.length < all.length ) ui.notifications.warn(G("heldFast", { name: actor.name }));
+  return drop(actor, loose.map(e => e.id));
 }
 
 /** A trip given at no action, with a bonus on its check (Unleashed Mighty Swing). */
@@ -384,7 +404,7 @@ export const freeTrip = (actor, token, bonus = 0) => token?.actor ? grapple(acto
  * Pull a held creature closer: an opposed grapple check (the held one may answer with Strength instead, where the
  * puller's effect says so), and on a win it is moved so many squares toward the puller (0: next to it). Pushed: nothing provoked.
  */
-export async function pull(actor, token, squares = 0, { strength = false } = {}) {
+export async function pull(actor, token, squares = 0, { strength = false, into = false } = {}) {
   const doc = token?.document ?? token, them = doc?.actor, mine = tokenOf(actor);
   if ( !them || !mine || (mine.parent !== doc.parent) ) return;
   const a = await new foundry.dice.Roll("1d20 + @mod", { mod: actor.system.grapple?.total ?? 0 }).evaluate();
@@ -400,6 +420,8 @@ export async function pull(actor, token, squares = 0, { strength = false } = {})
       if ( (nx + g > mine.x) && (nx < mine.x + w) && (ny + g > mine.y) && (ny < mine.y + h) ) break;
       x = nx; y = ny;
     }
+    // (Into its own space.)
+    if ( into ) { x = mine.x; y = mine.y; }
     if ( (x !== doc.x) || (y !== doc.y) ) await relay("pushToken", { uuid: doc.uuid, x, y });
   }
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [a, d],

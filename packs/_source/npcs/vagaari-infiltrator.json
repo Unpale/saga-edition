@@ -438,28 +438,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.deception",
-            "value": 0,
-            "condition": "Force Point: lasts until the end of the encounter",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "swift",
-            "skillUse": "deception-combat-trickery"
-          }
-        ],
+        "modifiers": [],
         "effects": [
           {
             "label": "Tricked (Force Point)",
@@ -473,8 +452,14 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": "free",
-            "flatFooted": true
+            "action": "",
+            "flatFooted": true,
+            "cost": "forcePoint",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "deception-combat-trickery"
+            ],
+            "asks": true
           }
         ],
         "bonusTrainedSkills": 0,

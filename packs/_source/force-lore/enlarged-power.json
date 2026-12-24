@@ -18,18 +18,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Enlarged Power: on an area power, spend a Force Point to double the distance the area extends or a Destiny Point to multiply it by 5",
-        "group": "",
-        "useSkill": "",
-        "onlyFor": [
-          "force power"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "The area reaches twice as far",
@@ -48,7 +37,8 @@
         "cost": "forcePoint",
         "areaTimes": 2,
         "needs": [
-          "area"
+          "area",
+          "fromSelf"
         ]
       },
       {
@@ -68,7 +58,8 @@
         "cost": "destinyPoint",
         "areaTimes": 5,
         "needs": [
-          "area"
+          "area",
+          "fromSelf"
         ]
       }
     ],

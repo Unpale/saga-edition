@@ -23,6 +23,23 @@
         "when": [
           "ranged"
         ]
+      },
+      {
+        "target": "attack.ranged",
+        "value": 3,
+        "rider": true,
+        "goesWith": "Burst Fire"
+      },
+      {
+        "target": "attack.ranged",
+        "value": 5,
+        "rider": true,
+        "goesWith": "Burst Fire",
+        "ability": "str",
+        "abilityBelow": 13,
+        "unless": [
+          "vehicleWeapon"
+        ]
       }
     ],
     "grantedSkills": [],

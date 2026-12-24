@@ -72,6 +72,10 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "inSight": true,
+    "effectKinds": [
+      "mindAffecting"
     ]
   }
 }

@@ -18,7 +18,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
@@ -26,7 +26,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Guarded by {source} while adjacent.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -34,10 +34,14 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "type": "deflection"
+            "type": "deflection",
+            "nearSquares": 1,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ],
-        "action": ""
+        "action": "",
+        "markLimit": 1
       }
     ],
     "grantedSkills": [],

@@ -86,7 +86,7 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.
@@ -137,7 +137,7 @@ SAGA.rules = ["foundsOrganization", "makesHolocrons", "hologram", "officerTraini
   // proficiency; withdrawing at full speed from one it dodges.
   "gentleImplants", "improvisedProficient", "slipsAway",
   // Aboard a craft: its damage put off to the end of the round; an answer to a wingman being hit, and to a craft that leaves its side.
-  "openMind", "noBolt", "untrainedKnowledge", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "quickTrigger"];
+  "openMind", "noBolt", "untrainedKnowledge", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "noDexterity", "poisonDeniesDex", "quickTrigger"];
 
 /** Skill challenges: successes for each complexity, the failures that end one, and the DCs by challenge level. */
 SAGA.challenge = { successes: [5, 8, 11], failures: 3, aidDc: 10, aid: 2, aidMost: 10, costs: ["none", "wind", "force", "condition", "damage"],
@@ -310,23 +310,38 @@ SAGA.powerSizeBonus = { large: 5, huge: 10, gargantuan: 20, colossal: 50 };
 SAGA.auraDoes = ["destroysAtZero", "noDogfight", "halfShield", "halfReduction", "critMore", "extraStep", "drawsFire", "stopsEntry", "shootsEntry", "halts", "bonusHpOnHit", "missileSteady", "quickPower", "biggerDice", "noMorale", "ignoresReduction"];
 /** How a creature stands toward the party, from worst to best. */
 SAGA.attitudes = ["hostile", "unfriendly", "indifferent", "friendly", "helpful"];
-SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "widen", "forceDie", "forceStep", "forceReroll", "forceInstead", "dieUp", "asTwenty", "fixed", "quicker",
+SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "widen", "forceDie", "forceAdds", "forcePlus", "forceStep", "forceReroll", "forceInstead", "dieUp", "asTwenty", "asTen", "fixed", "quicker",
+  // An untrained skill used as if trained (the value: what is added).
+  "untrained",
   // On damage: one die of the roll rolled again (chosen, or the lowest), the new result standing.
   "rerollDie", "rerollLowest"];
 /** What sets an effect off by itself: see triggers.mjs. */
 // (useSuccess, useFailure: a skill use. power…: a Force power of its owner's; powered: one aimed at its owner. resisted: an attack or a
 // check that failed against a defense of its owner's. ally…: one on its side, near enough.)
-SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "powerHit", "powerDamage", "powerDrop", "powered", "resisted", "hurtDrop", "allyHurt", "allyThreshold", "allyDrop", "foeDrop", "turnStart", "turnEnd", "foeTurnStart", "foeWithdraws", "foeProvokesAlly", "pushed", "initiative", "attack", "landed", "hit", "miss", "crit", "natural20", "damage", "threshold", "drop", "destroyed", "attacked", "fumbled", "missed", "hurt", "hurtThreshold", "secondWind",
+SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "powerHit", "powerDamage", "powerThreshold", "powerDrop", "powered", "resisted", "hurtDrop", "allyHurt", "allyThreshold", "allyDrop", "foeDrop", "turnStart", "turnEnd", "foeTurnStart", "foeWithdraws", "foeProvokesAlly", "pushed", "initiative", "attack", "landed", "hit", "miss", "crit", "natural20", "damage", "threshold", "drop", "destroyed", "attacked", "fumbled", "missed", "hurt", "hurtThreshold", "secondWind",
   // Near its owner: an enemy moves; an ally or an enemy makes a check (an ally fails one); an enemy's check set against the owner's fails;
   // an ally is attacked, misses, damages an enemy, is pushed. Aboard: the vehicle is attacked, critically hit, damaged. Riding: the mount is attacked.
   "foeMoves", "allyCheck", "allyFails", "foeCheck", "foiled", "allyAttacked", "allyMiss", "allyDealt", "allyPushed",
   "vehicleAttacked", "vehicleCrit", "vehicleHurt", "vehicleThreshold", "mountAttacked", "hurtCrit",
   // The owner is moved down the condition track by something other than damage; a hit of the owner's was negated.
   "conditionStep", "negated",
+  // ... back up it, by any means; the encounter is over; the owner spent a Force Point; an ally in sight caught a second wind; the
+  // owner took damage in an ally's place; a morale bonus was put on the owner; a fight began with the owner surprised.
+  // ... knocked prone; it took the Recover action; a reroll whose second result had to stand came out lower.
+  "knockedProne", "recovered", "rerolledLower",
+  "conditionUp", "encounterEnd", "forcePointSpent", "allySecondWind", "tookForAlly", "moraleGained", "surprised",
   // Holds: the owner grabs or grapples someone, pins someone, is grabbed or grappled, grabs two at once; a turn of the
   // owner's begins while it holds someone ("holdingTurnStart", told for each held) or ends while in any hold ("holdingTurnEnd").
-  "holds", "pins", "heldBy", "grabsTwo", "holdingTurnStart", "holdingTurnEnd"];
-SAGA.effectGrants = ["", "attack", "meleeAttack", "rangedAttack", "move", "power", "use", "askAid", "groupCheck", "mountAttack", "thrownAttack", "secondWind"];
+  "holds", "pins", "heldBy", "grabsTwo", "holdingTurnStart", "holdingTurnEnd",
+  // The second hit of the owner's with the same weapon on the same creature in one full attack.
+  "hitAgain",
+  // An area attack its owner made, once for each enemy in it, hit or not; one that missed its owner; a friend an attack missed.
+  "areaEach", "areaMissed", "allyMissed",
+  // The owner: fights defensively; drives someone back; throws someone; negated an attack; paid a Force Point for a technique or a secret;
+  // gave an ally an action; entered a state (a rage). A foe is brought to half its hit points; an ally's attack moved a foe down the
+  // track; an ally rolls a natural 1 or 20 on an attack, anyone a natural 1; an ally moves.
+  "defends", "pushes", "throws", "negatesAttack", "lorePaid", "gaveAction", "stateBegins", "foeHalf", "allyMovesFoe", "allyNatural", "anyNatural1", "allyMoves"];
+SAGA.effectGrants = ["", "attack", "meleeAttack", "rangedAttack", "move", "power", "use", "askAid", "groupCheck", "mountAttack", "thrownAttack", "secondWind", "theirAttack", "charge", "grab", "vehicleMove", "vehicleAttack"];
 SAGA.effectRegains = ["", "power", "allPowers", "forcePoint", "lastingPoint", "secondWind"];
 /** How freely a piece of gear can be bought and owned. Any of these may apply together ("restricted, rare"). */
 SAGA.availabilities = ["licensed", "restricted", "military", "illegal", "rare"];
@@ -397,11 +412,15 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   melee, ranged, unarmed, lightsaber, exotic, light, oneHanded, twoHanded (held in two hands),
  *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
  */
-SAGA.modifierWhen = ["natural1", "damagedByMe", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
+SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "damagedByMe", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
   "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
   "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "noAllyCloser", "shortOrCloser",
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
   "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
+  // The target is a thing (a door, a wall, a console); the attacker is at half its hit points or fewer, below half, flanked.
+  "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
+  // The attacker stands outside every zone its own side has placed (see zone.mjs).
+  "outsideZone",
   "thrownWeapon", "improvised",
   // Haggling at a vendor's, and over goods that need no more than a licence.
   "atVendor", "openGoods",
@@ -483,7 +502,7 @@ SAGA.statuses = [
  * other's threshold, or destroyed it; an enemy ending its move near (within "answersWithin" squares, 1 if none); its owner's turn ending;
  * an enemy's Stealth or Deception check; a ship jumping to hyperspace nearby.
  */
-SAGA.answers = ["attacked", "melee", "ranged", "area", "hit", "power", "hurt", "vehicle", "allyAttacked", "allyRanged", "allyHurt", "allyDrop", "allyHits", "foeDrop",
+SAGA.answers = ["attacked", "melee", "ranged", "area", "hit", "power", "hurt", "vehicle", "allyAttacked", "allyRanged", "allyPower", "allyHurt", "allyDrop", "allyHits", "foeDrop",
   "missed", "down", "mount", "riding", "ridingHurt", "mountDown", "vehicleHurt", "vehicleMissed", "dogfightAttacked", "dogfightFoeFailed", "dogfightFoeLeaves",
   "vehicleHit", "vehicleDestroys", "foeNear", "turnEnd", "foeStealth", "foeDeceives", "jump"];
 
@@ -657,13 +676,18 @@ SAGA.gravity = {
 };
 
 SAGA.wielderStates = ["fightingDefensively", "armorNone", "armorLight", "armorMedium", "armorHeavy", "armorAny", "armorLightOrNone", "shieldUp",
-  "holdingLightsaber", "holdingTwoLightsabers", "holdingLightLightsaber", "holdingMelee", "holdingRanged", "holdingTwoWeapons", "handFree",
+  "holdingLightsaber", "holdingTwoLightsabers", "holdingLightLightsaber", "holdingLongAndShort", "holdingOneSaber", "holdingBuiltLightsaber", "holdingMelee", "holdingRanged", "holdingTwoWeapons", "handFree",
   // From the character's statuses and condition: raging, grabbed or grappled, prone, has concealment, down the condition track.
   "raging", "grappling", "prone", "concealed", "conditionDown", "flatFooted", "notFlatFooted",
   // Next to a wall or a barrier on the map.
   "besideWall",
   // Carrying a heavy load (or more), or not.
-  "heavyLoad", "notHeavyLoad"];
+  "heavyLoad", "notHeavyLoad",
+  // Nothing in either hand and no shield.
+  "emptyHands",
+  // At half its hit points or fewer; below half: for what may only be used then.
+  "halfHp", "belowHalf",
+  "unconscious"];
 
 /**
  * Two bonus types that are not bonuses at all but work against a penalty, and can never do more than cancel it:
@@ -726,10 +750,10 @@ SAGA.usePeriods = ["", "item", "encounter", "day", "round", "turn"];
 SAGA.bonusTypes = ["competence", "insight", "morale", "force", "equipment", "deflection", "dodge", "circumstance", "rage",
   "species", "luck", "enhancement", "cover"];
 /** Targets whose words go by another key: Foundry reads a dotted key as a group, and a group cannot also be words. */
-SAGA.targetWords = { grapple: "grappleAll", "dr.more": "drMore", "threshold.half": "thresholdHalf", "threshold.killTimes": "thresholdKillTimes" };
+SAGA.targetWords = { "speed.cap": "speedCap", grapple: "grappleAll", "dr.more": "drMore", "threshold.half": "thresholdHalf", "threshold.killTimes": "thresholdKillTimes" };
 /** Numbers and rolls a modifier can apply to, besides one per skill, defense and ability. */
 SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.melee", "attack.ranged", "damage.all", "damage.melee",
-  "damage.ranged", "skill.all", "skill.@chosen", "speed", "reach", "armor.maxDex", "run.times",
+  "damage.ranged", "skill.all", "skill.@chosen", "skill.@picked", "speed", "reach", "armor.maxDex", "run.times",
   // What a penalty for lacking proficiency is lessened by (weapons), and how many steps lighter armor's check penalty is taken as.
   "nonProficient.less", "armorCheck.step",
   // How many more creatures may carry a mark of the item named in onlyFor; how many rounds an effect named in onlyFor goes on once ended by hand.
@@ -747,14 +771,19 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // The DC to haggle in a shop.
   "haggle.dc",
   // How much of a target's damage reduction and damage threshold an attack's damage ignores.
-  "ignore.dr", "ignore.threshold",
+  "ignore.dr", "ignore.threshold", "ignore.shield",
+  // ... all of its damage reduction, where the damage is more than that; the hit on one creature in an area, so much harder; so much more for
+  // every 5 points the attack beat the defense by; dice that show a 1 rolled again (once, or 2: until they show another number).
+  "ignore.drBeaten", "area.one", "damage.perFive", "damage.ones",
   // What an attack leaves out of its target's defense: steps of cover, the cover creatures give, the armor worn, dodge and
   // deflection bonuses; and what is added for one denied its Dexterity bonus.
   "ignore.cover", "ignore.softCover", "ignore.armor", "ignore.dodge", "ignore.dex", "defense.denied",
   // What a weapon is in these hands: see traits.mjs.
-  "weapon.accurate", "weapon.steady", "weapon.closer", "weapon.pointBlank", "weapon.bands", "weapon.asPistol", "weapon.autofire", "weapon.brace", "weapon.opportunity", "weapon.dieStep", "weapon.light", "weapon.canAutofire", "weapon.double", "weapon.clubEnd", "weapon.throwRange",
+  "weapon.accurate", "weapon.steady", "weapon.closer", "weapon.pointBlank", "weapon.bands", "weapon.asPistol", "weapon.autofire", "weapon.brace", "weapon.opportunity", "weapon.dieStep", "weapon.light", "weapon.canAutofire", "weapon.double", "weapon.clubEnd", "weapon.throwRange", "weapon.smaller",
   // A critical hit: so many more times the damage, and a wider threat range (added to whatever it is).
-  "crit.times", "crit.wider",
+  "crit.times", "crit.wider", "crit.dieStep",
+  // Its speed is no more than so many squares. The defense of the friend its owner sends an attack to is so much higher for that attack.
+  "speed.cap", "redirect.defense",
   // The damage is stun damage; what a Force Point added to the attack goes on the damage too (so many times over).
   "damage.stun", "force.toDamage",
   // Damage taken: halved (by type or by what it is), and the threshold when it is taken in another's place.
@@ -767,17 +796,25 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // One never sets them off by mistake; walls' and doors' damage threshold does not stop them; a mine is placed as a standard action.
   "charge.radius", "charge.dice", "charge.shape", "charge.ground", "charge.safe", "charge.breach", "charge.quickMine",
   // An effect that strikes: so much further, and half on a miss. A thrown weapon back in hand on a miss. Withdrawing at full speed; recovering for less.
-  "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less",
+  "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less", "recover.swift",
   // Offered on an attack: the area it is made over (the modifier's own "shape").
   "attack.shape",
   // A Force Point of one's own for an ally's roll, within so many squares (the value).
   "force.lend",
   // Skill uses: hit points added, the minutes it takes; what Aid Another gives from one, and to one; and that it cannot fail.
   "use.heal", "use.healMargin", "aid.given", "aid.sure", "aid.toMe",
+  // Helping this creature from beside it is a swift action. On a friend its owner looks after, help with an attack adds damage; hindering an
+  // enemy's attacks is so heavy a penalty, on all of them till the end of its owner's next turn.
+  "aid.swift", "aid.damage", "aid.hinder",
   // Grabbing: how much of its penalty is taken off; creatures held at once beyond the first.
   "grab.ease", "grab.more", "grab.strong", "grab.opposed", "pin.lasts", "grapple.latched", "grapple.versusTrip", "grapple.versusPull",
   // A check made on one: so much better or worse for whoever makes it, or rolled twice and the worse kept. The DC of an answer to one's attack.
   "checked", "checkedWorst", "answer.dc",
+  // So many sizes larger (or smaller) when what it can carry is worked out.
+  "carry.size", "carry.times",
+  // Its armor adds nothing to its Fortitude Defense. Lowering the Dark Side Score costs so many more Force Points. Fitting a system to a
+  // vehicle takes so many percent less time. Speeders and bikes count as mounts.
+  "equipment.noFortitude", "darkSide.price", "install.time", "ride.vehicles",
   // Speeds of other kinds, and what adds to one a creature has.
   "moves.fly", "moves.swim", "moves.climb", "moves.burrow", "moves.flyMore", "moves.swimMore", "moves.climbMore", "moves.burrowMore",
   // Cover one has counts for so much more; concealment and cover cost a Perception check nothing within so many squares.
@@ -789,9 +826,9 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // A grapple won: the other's Strength modifier as damage; steps for a pin that crushes.
   "grapple.theirStr", "grapple.crushSteps",
   // Bonus hit points one is given come to so much more. Being moved by the Force: only half as far.
-  "temp.more", "push.half",
+  "temp.more", "push.half", "steady", "grab.size", "effect.within", "poison.attack", "poison.dc",
   // What the black market multiplies a price by, less so much. Force regimens one may know.
-  "market.less", "market.feeFree", "credits.perLevel", "halfSpeed", "rough.first", "forceRegimens",
+  "market.less", "shop.less", "market.feeFree", "credits.perLevel", "halfSpeed", "rough.first", "forceRegimens",
   // Dice of a blast of one's own; a hazard one sets on somebody: its attack; steps down an effect of one's own costs, fewer.
   "blast.dice", "hazard.attack", "effect.steps",
   // A skill use made on everyone in a cone of so many squares; squares added to an area; dice for each ally whose help lets them count by margin.
@@ -810,9 +847,11 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "use.dc", "use.failBy", "use.noNeeds", "use.repeat",
   // ... the minutes it takes, or half its time; it cannot fail; its penalties left out; more tries on one creature; steps on the track it gives,
   // and those it takes when it ends; bonus hit points of its total; rounds since the creature died.
+  // ... half its DC; no taking 20; its penalties halved for a swift action; results about cover, so much easier.
+  "use.dcHalf", "use.noTake20", "use.halfAdjust", "use.coverTier",
   "use.minutes", "use.halfTime", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.temp", "use.deadWithin",
   // What something costs of the turn (the modifier's action, so many times).
-  "action.secondWind", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch",
+  "action.secondWind", "action.withdraw", "action.coupDeGrace", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch",
   // The reach of a sense, in squares: the widest counts.
   "sense.scent", "sense.heatSense", "sense.tremorsense", "sense.limitedVision"];
 
@@ -838,6 +877,8 @@ SAGA.treeAccess = ["", "forceSensitive", "droid1", "droid2", "droid3", "droid4",
 
 /** Feat rules by name, for feats a character holds without an item: filled in by module/registry.mjs. */
 SAGA.featRules = new Map();
+/** What else they bring: modifiers, skill uses, trained skills. */
+SAGA.featBrings = new Map();
 
 SAGA.droidSystemCategories = ["locomotion", "processor", "appendage", "accessory", "quirk"];
 /** A droid runs this many hours before it must recharge. */

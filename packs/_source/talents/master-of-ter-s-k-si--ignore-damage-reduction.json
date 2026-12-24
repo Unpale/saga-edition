@@ -18,15 +18,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "ignore.dr",
-        "value": 100,
-        "keep": "second",
-        "max": 1,
+        "target": "ignore.drBeaten",
+        "value": 1,
         "when": [
           "unarmed"
-        ],
-        "confirm": true,
-        "condition": "only when the damage is more than it"
+        ]
       }
     ],
     "effects": [],

@@ -26,9 +26,16 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Knocked prone by {source}.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "charge",
+          "melee"
+        ],
+        "triggerSize": 1,
+        "prone": true
       }
     ],
     "grantedSkills": [],

@@ -67,7 +67,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+3 competence bonus on Acrobatics checks, +1 more per ally within 12 squares who also has this feat (max +7). When you Tumble, you can Tumble 1 extra square.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+3 competence bonus on Acrobatics checks, +1 more per ally within 12 squares who also has this feat (max +7). When you Tumble, you can Tumble 1 extra square.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -15,29 +15,17 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "Attack roll",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "{source} aids you: extra +2 insight on the aided attack roll (not with Coordinate).",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": 2,
-            "type": "insight",
-            "condition": "on the attack {source} aids"
-          }
-        ],
-        "action": ""
-      },
+        "target": "aid.given",
+        "value": 2,
+        "type": "insight",
+        "onlyFor": [
+          "attack"
+        ]
+      }
+    ],
+    "effects": [
       {
         "applies": "target",
         "addTo": "Aid Another",

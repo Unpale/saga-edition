@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>As a standard action it attacks an adjacent creature at +9 against Reflex Defense; on a hit it enters and possesses that creature's body.</p>",
+    "description": "<p>As a standard action it attacks an adjacent creature at +9 against Reflex Defense; on a hit it enters that creature's body, and can no longer be targeted by attacks or skill checks.</p><p>Each round on its turn it makes one attack at +9 against the creature's Will Defense: 3d8 Force damage, half on a miss. At 0 hit points the creature is not down: it is restored to full hit points and the Derriphan controls all its actions.</p><p>It may use both its own and its host's Force powers, and the better of the two Use the Force bonuses; the host's Dark Side Score equals its Wisdom while possessed. When the host is brought to 0 hit points, the Derriphan comes out as a reaction, in an adjacent square of its choice.</p>",
     "action": "standard",
     "attack": 9,
     "defense": "reflex",

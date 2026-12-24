@@ -95,6 +95,7 @@
     <div class="mod-row"><div class="mod-line">
       <label class="grow"><span>{{localize "SAGA.Hazard.skillWhich"}}</span><select data-path="{{path}}.skill">{{selectOptions @root.hazardSkills selected=s.skill}}</select></label>
       <label><span>DC</span><input type="number" min="0" data-path="{{path}}.dc" data-dtype="Number" value="{{s.dc}}"></label>
+      <label><span>{{localize "SAGA.Hazard.skillAction"}}</span><select data-path="{{path}}.action">{{selectOptions @root.hazardActions selected=s.action}}</select></label>
       <label class="check"><input type="checkbox" data-path="{{path}}.ends" data-dtype="Boolean" {{checked s.ends}}><span>{{localize "SAGA.Hazard.skillEnds"}}</span></label>
       <label class="check"><input type="checkbox" data-path="{{path}}.avoids" data-dtype="Boolean" {{checked s.avoids}}><span>{{localize "SAGA.Hazard.skillAvoids"}}</span></label>
       <a class="mod-delete" data-action="deleteRow" data-list="skills" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
@@ -209,7 +210,11 @@
       <a class="mod-delete" data-action="deleteRow" data-list="variants" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div></div>
     {{/each}}
+  </section>
+  {{/if}}
 
+  {{#if conditionalRows}}
+  <section class="saga-editor">
     <div class="editor-head">
       <h3>{{localize "SAGA.Edit.conditionalFeats"}}</h3>
       <a class="editor-add" data-action="addRow" data-list="conditionalFeats"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Edit.addConditionalFeat"}}</a>
@@ -341,7 +346,7 @@
         <label><span>{{localize "SAGA.Edit.grantTo"}}</span><select data-path="{{path}}.grantTo">{{selectOptions @root.choices.grantTo selected=e.grantTo}}</select></label></div>{{/if}}
       <details class="mod-tied"{{#if extraSet}} open{{/if}}>
         <summary>{{localize "SAGA.Edit.rarer"}}</summary>
-        <div class="mod-line">{{#each extraFields}}{{#if check}}<label class="check"><input type="checkbox" data-path="{{path}}" data-dtype="Boolean" {{checked value}}><span>{{label}}</span></label>{{else}}<label><span>{{label}}</span><input type="{{#if number}}number{{else}}text{{/if}}" data-path="{{path}}"{{#if number}} step="1" data-dtype="Number"{{/if}}{{#if list}} data-dtype="List"{{/if}} value="{{value}}" placeholder="{{place}}"></label>{{/if}}{{/each}}</div>
+        <div class="mod-line">{{#each extraFields}}{{#if check}}<label class="check"><input type="checkbox" data-path="{{path}}" data-dtype="Boolean" {{checked value}}><span>{{label}}</span></label>{{else if choices}}<label><span>{{label}}</span><select data-path="{{path}}">{{selectOptions choices selected=value}}</select></label>{{else}}<label><span>{{label}}</span><input type="{{#if number}}number{{else}}text{{/if}}" data-path="{{path}}"{{#if number}} step="1" data-dtype="Number"{{/if}}{{#if list}} data-dtype="List"{{/if}} value="{{value}}" placeholder="{{place}}"></label>{{/if}}{{/each}}</div>
       </details>
       <details class="mod-tied"{{#if moreSet}} open{{/if}}>
         <summary>{{localize "SAGA.Edit.more"}}</summary>

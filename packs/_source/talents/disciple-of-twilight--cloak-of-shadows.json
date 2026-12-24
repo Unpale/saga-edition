@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Veil",
         "applies": "self",
         "duration": "encounter",
         "steps": 0,
@@ -30,6 +30,17 @@
         "modifiers": [],
         "action": "",
         "cost": "forcePoint"
+      },
+      {
+        "label": "Moved 3 squares or more",
+        "applies": "self",
+        "duration": "round",
+        "action": "free",
+        "needsEffect": "Veil",
+        "statuses": [
+          "concealed"
+        ],
+        "text": "Concealment from everyone."
       }
     ],
     "grantedSkills": [],

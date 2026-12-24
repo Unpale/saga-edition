@@ -22,23 +22,30 @@
     "description": "<p>Spend two swift actions to let one ally take a standard or move action immediately.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
-        "label": "An ally acts now",
+        "label": "A standard action for an ally",
         "applies": "self",
         "duration": "manual",
         "text": "",
         "modifiers": [],
-        "action": "swift",
+        "action": "",
         "actionTimes": 2,
         "grantTo": "ally",
         "givesAction": "standard"
+      },
+      {
+        "label": "A move action for an ally",
+        "applies": "self",
+        "duration": "manual",
+        "grantTo": "ally",
+        "givesAction": "move"
       }
     ],
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "",
-    "actionTimes": 1,
+    "action": "swift",
+    "actionTimes": 2,
     "shortcut": "combat"
   },
   "effects": [],

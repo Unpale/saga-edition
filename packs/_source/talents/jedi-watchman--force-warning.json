@@ -17,32 +17,24 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Reroll Initiative",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May reroll its Initiative check at the start of combat; the reroll stands.",
-        "modifiers": [],
-        "action": ""
+        "label": "Allies may roll Initiative again",
+        "applies": "self",
+        "duration": "manual",
+        "action": "",
+        "grantTo": "allies",
+        "within": 12,
+        "rerollsInitiative": "stands",
+        "uses": "1",
+        "usesPer": "encounter"
       },
       {
-        "label": "Not surprised",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "No longer surprised; acts normally in the surprise round.",
-        "modifiers": [],
-        "action": ""
+        "label": "Warn surprised allies",
+        "applies": "self",
+        "duration": "manual",
+        "within": 12,
+        "wakesSurprised": "max(1, @abilities.wis.mod)",
+        "uses": "1",
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],
@@ -54,7 +46,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "shortcut": "combat"
   },
   "effects": [],
   "folder": null,

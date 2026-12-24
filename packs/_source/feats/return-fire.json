@@ -30,7 +30,8 @@
         "action": "reaction",
         "grants": "rangedAttack",
         "uses": "max(1, min(1, @owned.combatReflexes) * @abilities.dex.mod)",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "grantGroup": "@chosen"
       }
     ],
     "bonusTrainedSkills": 0,

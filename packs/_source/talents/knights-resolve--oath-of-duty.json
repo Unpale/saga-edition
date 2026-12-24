@@ -25,9 +25,15 @@
         "on": "",
         "rollTarget": "",
         "group": "",
-        "text": "Bonus hit points from Oath of Duty.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "allyDealt",
+        "triggerWhen": [
+          "lightsaber"
+        ],
+        "nearDealer": true,
+        "triggerNear": 12
       }
     ],
     "grantedSkills": [],

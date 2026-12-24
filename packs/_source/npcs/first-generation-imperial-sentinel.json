@@ -604,7 +604,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "moved by Bantha Rush",
+            "label": "",
             "applies": "target",
             "duration": "manual",
             "steps": 0,
@@ -617,15 +617,14 @@
             "modifiers": [],
             "action": "",
             "prone": true,
-            "trigger": "hit",
-            "triggerWhen": [
-              "melee"
-            ],
-            "triggerUnless": [
-              "targetGrappled"
-            ],
-            "triggerSize": 1,
-            "asks": true
+            "trigger": "pushes",
+            "triggerWhen": [],
+            "triggerUnless": [],
+            "triggerSize": null,
+            "asks": false,
+            "triggerTags": [
+              "Bantha Rush"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,
@@ -1404,57 +1403,34 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "attack.melee",
-            "value": 1,
-            "condition": "with your attuned weapon (tag it: attuned)",
-            "group": "",
-            "useSkill": "",
-            "type": "force",
-            "when": [],
-            "action": "",
-            "marked": false,
-            "allyMin": 0,
-            "allyWithin": 0,
-            "whenAny": [],
-            "stateAny": [],
-            "weaponNames": [
-              "attuned"
-            ],
-            "perAlly": "",
-            "unless": [],
-            "state": [],
-            "confirm": false,
-            "rider": false,
-            "dice": 0,
-            "within": 0,
-            "extraDamage": "",
-            "ability": "",
-            "abilityBelow": 0,
-            "abilityAtLeast": 0,
-            "forItem": ""
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Spend a Force Point and a full-round action to attune a melee weapon. You gain +1 on attack rolls while wielding it. Switch this on while you wield the attuned weapon.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>Spend a Force Point and a full-round action to attune a melee weapon. From then on you gain a +1 Force bonus on attack rolls with it. Nobody else gains the bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "fullRound",
-        "actionTimes": 1
+        "action": "",
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Attune a weapon",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "action": "fullRound",
+            "text": "A melee weapon is attuned to you.",
+            "marksWeapon": true,
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 1,
+                "type": "force"
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1556,7 +1532,8 @@
             "triggerUnless": [
               "stun",
               "ion"
-            ]
+            ],
+            "raisesDarkSide": 1
           },
           {
             "applies": "self",
@@ -1567,7 +1544,8 @@
             "cost": "forcePoint",
             "triggerWhen": [
               "stun"
-            ]
+            ],
+            "raisesDarkSide": 1
           },
           {
             "applies": "self",
@@ -1581,7 +1559,8 @@
             ],
             "triggerUnless": [
               "stun"
-            ]
+            ],
+            "raisesDarkSide": 1
           },
           {
             "label": "stay where you were on the condition track; raise your Dark Side Score by 1",
@@ -1628,30 +1607,7 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "damage.melee",
-            "value": 0,
-            "condition": "with your empowered weapon",
-            "group": "",
-            "useSkill": "",
-            "when": [],
-            "action": "",
-            "confirm": true,
-            "dice": 1,
-            "state": []
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>Spend a Force Point and a full-round action to empower a melee weapon. In your hands it deals one extra die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -1659,8 +1615,26 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "fullRound",
-        "actionTimes": 1
+        "action": "",
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Empower a weapon",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "action": "fullRound",
+            "text": "A melee weapon is empowered in your hands.",
+            "marksWeapon": true,
+            "modifiers": [
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "dice": 1
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1867,7 +1841,8 @@
               "melee"
             ],
             "damage": "max(1, @abilities.str.mod)",
-            "action": "reaction"
+            "action": "reaction",
+            "triggerNear": 1
           }
         ],
         "grantedSkills": [],

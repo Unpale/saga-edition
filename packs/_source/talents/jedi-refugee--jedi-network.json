@@ -82,7 +82,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per game session in a civilized area, call on Jedi sympathizers to get restricted gear or credits up to Jedi Knight level x 500, auto-succeed a Gather Information check of DC 20 or less, get up to 24 hours of private medical care, or get a safe house for days equal to your Jedi Knight level.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per game session in a civilized area, call on Jedi sympathizers for one of these: gear that is hard to get legally, or credits, worth up to 500 x your Jedi Knight level; an automatic success on a Gather Information check of DC 20 or less, its cost paid; up to 24 hours of free, private medical care for you and up to three allies; or a safe house for you and up to three allies for days equal to your Jedi Knight level.</p><p>For each day you stay in the safe house beyond that, the GM rolls 1d20: on 15 or higher it is discovered.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

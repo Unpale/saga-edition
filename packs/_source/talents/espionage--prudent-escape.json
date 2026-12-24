@@ -17,18 +17,15 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Two allies within 6 squares",
-        "applies": "allies",
+        "label": "First ally",
+        "trigger": "drop",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May move up to your speed now as a reaction without provoking.",
-        "modifiers": [],
-        "action": "reaction"
+        "grantTo": "ally",
+        "within": 6,
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
       },
       {
         "label": "You",
@@ -36,6 +33,17 @@
         "action": "reaction",
         "applies": "self",
         "duration": "manual",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
+      },
+      {
+        "label": "Second ally",
+        "trigger": "drop",
+        "applies": "self",
+        "duration": "manual",
+        "grantTo": "ally",
+        "within": 6,
         "grants": "move",
         "grantSquares": "@speed",
         "grantSafe": true

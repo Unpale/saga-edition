@@ -35,7 +35,8 @@
         "endsOn": "",
         "cost": "",
         "optional": true,
-        "setAction": "fullRound"
+        "setAction": "fullRound",
+        "defensePenalty": 10
       }
     ],
     "action": "",

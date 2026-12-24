@@ -17,7 +17,7 @@
     "classSkills": [],
     "size": "medium",
     "speed": 6,
-    "bonusFeats": 2,
+    "bonusFeats": 0,
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "conditionalFeats": [],
@@ -54,6 +54,10 @@
     "knows": [
       "Basic",
       "Binary"
+    ],
+    "featChoices": [
+      "Armor Proficiency (Light) | Armor Proficiency (Medium) | Armor Proficiency (Heavy)",
+      "Weapon Proficiency (Advanced Melee Weapons) | Weapon Proficiency (Heavy Weapons) | Weapon Proficiency (Lightsabers) | Weapon Proficiency (Pistols) | Weapon Proficiency (Rifles) | Weapon Proficiency (Simple Weapons)"
     ]
   },
   "effects": [],

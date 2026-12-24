@@ -36,7 +36,8 @@
         "uses": "1",
         "usesPer": "round",
         "grantTo": "ally",
-        "grants": "meleeAttack"
+        "grants": "charge",
+        "grantSquares": "@speed"
       }
     ],
     "grantedSkills": [],

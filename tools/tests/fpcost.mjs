@@ -8,7 +8,7 @@ const asks = s => /\bspend(ing)? (a|one) Force Point/i.test(s.description.replac
 const settled = {
   code: ["Block", "Deflect", "Hardiness", "Primitive Block", "Shield Gauntlet Deflect", "Apprentice Boon", "Fast Attack Specialist", "Hold Together"],
   roll: ["Tactical Savvy", "Dark Side Manipulation", "Taint of the Dark Side", "Expanded Horizon", "Risk Taker"],
-  made: ["Attune Weapon", "Empower Weapon", "Empower Siang Lance", "Infuse Weapon", "Force Talisman", "Dark Side Talisman", "Cause Mutation", "Sith Alchemy Specialist"],
+  made: ["Attune Weapon", "Empower Weapon", "Empower Siang Lance", "Infuse Weapon", "Force Talisman", "Dark Side Talisman", "Cause Mutation", "Sith Alchemy Specialist", "Weaken Resolve"],
   said: ["Enhanced Danger Sense", "Long Call", "Retreating Fire"]
 };
 const known = new Set(Object.values(settled).flat());

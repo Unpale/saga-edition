@@ -227,6 +227,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -619,12 +629,26 @@
             "grantVersus": "fortitude",
             "grantSizeBonus": true,
             "grantUnarmed": true
+          },
+          {
+            "label": "Echani Expertise: knocked prone",
+            "applies": "target",
+            "duration": "manual",
+            "prone": true,
+            "trigger": "crit",
+            "triggerWhen": [
+              "unarmed"
+            ],
+            "triggerSize": 1,
+            "asks": true,
+            "uses": "min(1, @owned.echaniExpertise)",
+            "usesPer": "turn"
           }
         ],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you make only one unarmed attack this turn, double your Strength bonus to its damage (minimum +1). Once per encounter, after dealing unarmed damage, make a free unarmed attack against its Fortitude Defense to knock it prone if it is at most one size larger. Size bonuses: Large +5, Huge +10, Gargantuan +20, Colossal +50; stable creatures +5.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+        "description": "<p>If you make only one unarmed attack this turn, double your Strength bonus to its damage (minimum +1). Once per encounter, after dealing unarmed damage, make a free unarmed attack against its Fortitude Defense to knock it prone if it is at most one size larger. Size bonuses: Large +5, Huge +10, Gargantuan +20, Colossal +50; stable creatures +5. Echani Expertise: an unarmed critical hit knocks a target up to one size larger prone.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

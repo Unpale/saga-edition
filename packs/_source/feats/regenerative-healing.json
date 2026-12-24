@@ -20,11 +20,13 @@
       {
         "applies": "self",
         "duration": "encounter",
-        "label": "Instead of a second wind's hit points",
+        "label": "5 hit points at the end of each turn instead",
         "turnHeal": "5",
         "turnWhen": "end",
         "uses": "1",
-        "usesPer": "day"
+        "usesPer": "day",
+        "windShare": "none",
+        "endsAtFullHp": true
       }
     ],
     "bonusTrainedSkills": 0,

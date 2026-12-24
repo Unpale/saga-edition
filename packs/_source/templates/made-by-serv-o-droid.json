@@ -5,7 +5,7 @@
   "type": "trait",
   "img": "icons/svg/cog.svg",
   "system": {
-    "description": "<p>Traits of a droid of this maker (optional).</p><p>Reliable: recharging, once a day it removes one persistent condition that needs repairs, and moves 1 step up its condition track.</p>",
+    "description": "<p>Traits of a droid of this maker (optional).</p><p>Reliable: when it recharges, once a day, it removes one persistent condition that needs repairs and so moves 1 step up its condition track.</p>",
     "template": {
       "abilities": {},
       "bySize": [],
@@ -19,7 +19,17 @@
     "modifiers": [],
     "rules": [],
     "immune": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Recharged: one persistent condition gone",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 1,
+        "clearsPersistent": true,
+        "uses": "1",
+        "usesPer": "day"
+      }
+    ]
   },
   "effects": [],
   "flags": {}

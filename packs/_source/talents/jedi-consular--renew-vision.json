@@ -20,7 +20,8 @@
         "label": "Farseeing",
         "applies": "self",
         "duration": "manual",
-        "regains": "power"
+        "regains": "allPowers",
+        "regainsOnly": "Farseeing"
       }
     ],
     "grantedSkills": [],

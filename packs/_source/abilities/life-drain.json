@@ -12,7 +12,8 @@
     "onDamage": [
       "Sting"
     ],
-    "special": "Reduced to 0 hit points by the Sting: killed, unless it spends a Force Point to be unconscious instead."
+    "special": "",
+    "killsAtZero": true
   },
   "flags": {
     "saga-edition": {

@@ -34,7 +34,7 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "swift",
+        "action": "",
         "skillUse": "persuasion-fluster"
       }
     ],
@@ -51,10 +51,13 @@
         "addTo": "",
         "text": "Can take only a single swift action on its next turn.",
         "modifiers": [],
-        "action": "swift",
+        "action": "standard",
         "blocksActions": [
           "standard",
           "move"
+        ],
+        "strikeKinds": [
+          "mindAffecting"
         ]
       }
     ],

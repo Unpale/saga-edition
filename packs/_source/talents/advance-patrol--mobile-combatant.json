@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -23,50 +23,63 @@
         "label": "Evasive Assault",
         "applies": "self",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "evasive",
         "modifiers": [
           {
             "target": "defense.reflex",
             "value": 5,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
             "type": "dodge"
           }
-        ],
-        "action": ""
+        ]
       },
       {
         "label": "Yielding Assault",
         "applies": "self",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "duration": "turnEnd",
+        "action": "reaction",
+        "trigger": "hurt",
+        "triggerUnless": [
+          "area"
+        ],
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "yielding",
+        "endsOn": "attack",
         "modifiers": [
           {
             "target": "attack.all",
             "value": 2,
-            "condition": "first attack next turn against the enemy that damaged you",
-            "group": "",
-            "useSkill": "",
-            "type": "circumstance"
+            "type": "circumstance",
+            "versus": "target"
           }
+        ]
+      },
+      {
+        "label": "Expeditious Attack",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attack",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
         ],
-        "action": "reaction",
-        "trigger": "hurt",
         "grants": "move",
-        "grantSquares": "floor(@speed / 2)"
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "expeditious"
       }
     ],
     "grantedSkills": [],

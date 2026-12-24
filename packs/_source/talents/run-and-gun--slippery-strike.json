@@ -32,7 +32,8 @@
         "modifiers": [],
         "action": "reaction",
         "trigger": "damage",
-        "asks": true
+        "asks": true,
+        "noOpportunityOn": true
       }
     ],
     "grantedSkills": [],

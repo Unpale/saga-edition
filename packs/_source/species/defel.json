@@ -23,7 +23,8 @@
     "conditionalFeats": [],
     "languages": "Basic, Defel",
     "rules": [
-      "darkvision"
+      "darkvision",
+      "hidesInPoorLight"
     ],
     "grantsFeats": [],
     "requirements": "",
@@ -36,25 +37,6 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [
-      {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Partial Invisibility: total concealment in shadowy illumination or darker; no concealment against darkvision",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
       {
         "target": "skill.perception",
         "value": 0,
@@ -76,7 +58,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Defel.</p><p>Partial Invisibility: has total concealment in shadowy illumination or darker, but none against creatures with darkvision. Special Equipment: sees only ultraviolet light and is blind without an ultraviolet visor (2,000 credits; starts play with one free).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p>Ability modifiers: +2 Int, -2 Str. Size: Small. Speed: 6 squares. Languages: Basic, Defel.</p><p>Partial Invisibility: has total concealment in shadowy illumination or darker, but is fully visible to opponents with darkvision. Special Equipment: sees only ultraviolet light and counts as blind in normal light without an ultraviolet visor (2,000 credits; starts play with one free).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

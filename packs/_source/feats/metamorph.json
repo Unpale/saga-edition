@@ -15,29 +15,25 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.deception",
-        "value": 0,
-        "condition": "for as many rounds a day as your Constitution score"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "label": "Small",
         "action": "fullRound",
         "sizeStep": -1,
-        "text": "A size smaller."
+        "text": "A size smaller.",
+        "roundsFormula": "@abilities.con.value"
       },
       {
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "label": "Large",
         "action": "fullRound",
         "sizeStep": 1,
-        "text": "A size larger."
+        "text": "A size larger.",
+        "roundsFormula": "@abilities.con.value"
       }
     ],
     "bonusTrainedSkills": 0,

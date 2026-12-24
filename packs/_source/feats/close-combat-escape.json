@@ -29,11 +29,15 @@
         "addTo": "",
         "text": "Flat-footed until the start of its next turn after {source} slipped its grapple.",
         "modifiers": [],
-        "action": "free",
+        "action": "",
         "statuses": [
           "flatFooted"
         ],
-        "anchor": "recipient"
+        "anchor": "recipient",
+        "trigger": "landed",
+        "triggerTags": [
+          "Close Combat Escape"
+        ]
       },
       {
         "applies": "self",

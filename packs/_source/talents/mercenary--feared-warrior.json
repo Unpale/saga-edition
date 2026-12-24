@@ -40,26 +40,13 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "enemies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Mind-affecting fear.",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -2,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "label": "Those within 6 squares, against Will Defense",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "drop",
+        "action": "free",
+        "grants": "use",
+        "grantUse": "persuasion-feared-warrior"
       }
     ],
     "grantedSkills": [],

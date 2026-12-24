@@ -64,6 +64,95 @@
         "modifiers": [],
         "flatFooted": true,
         "endsOn": "attack"
+      },
+      {
+        "label": "DC 20: move half your speed",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move half your speed.",
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: move your speed",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed.",
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: move your speed +2",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed +2.",
+        "atResult": 30
+      },
+      {
+        "label": "DC 35: move your speed +4",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed +4.",
+        "atResult": 35
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Swift Flank"
+        ],
+        "needsEffect": "Swift Flank: DC 20",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Swift Flank"
+        ],
+        "needsEffect": "Swift Flank: DC 25",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Swift Flank"
+        ],
+        "needsEffect": "Swift Flank: DC 30",
+        "grants": "move",
+        "grantSquares": "@speed + 2",
+        "grantSafe": true
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Swift Flank"
+        ],
+        "needsEffect": "Swift Flank: DC 35",
+        "grants": "move",
+        "grantSquares": "@speed + 4",
+        "grantSafe": true
+      },
+      {
+        "label": "Force Point: move 2 more squares",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
       }
     ],
     "description": "<p>Lightsaber form power. You move a distance set by the check without provoking attacks of opportunity, then make one lightsaber melee attack against an adjacent enemy. If the space you started in and the space you end in would flank that enemy, it counts as flanked for the attack.</p>",

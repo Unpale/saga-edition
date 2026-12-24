@@ -51,7 +51,13 @@
         "group": "",
         "addTo": "",
         "text": "Must withdraw on its next action, or take -1 on attacks for the encounter.",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -1,
+            "condition": "unless you withdrew on your next action"
+          }
+        ],
         "atResult": 0,
         "endsOn": "",
         "atMargin": 0,
@@ -66,6 +72,10 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "inSight": true
   }
 }

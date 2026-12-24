@@ -17,28 +17,12 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "the weapon was poisoned",
-        "applies": "target",
+        "label": "Poison a blade",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Poisoned by {source}: each round 1d20 + heroic level vs Fortitude; on a hit 1d6 + half heroic level damage and -1 step.",
-        "modifiers": [],
-        "action": "",
-        "trigger": "hit",
-        "triggerWhen": [
-          "melee"
-        ],
-        "triggerUnless": [
-          "energy",
-          "area"
-        ],
-        "triggerDefense": "fortitude",
-        "asks": true
+        "poisonAttack": "@heroicLevel",
+        "poisonDamage": "1d6 + floor(@heroicLevel / 2)",
+        "poisonDc": "10 + @heroicLevel"
       }
     ],
     "grantedSkills": [],

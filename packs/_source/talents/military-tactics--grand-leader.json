@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "Rallied by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "within": 20
       }
     ],
     "grantedSkills": [],

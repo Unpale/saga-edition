@@ -56,34 +56,11 @@
         "skillUse": "persuasion-raiders-surge"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "enemies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Withdraw on your next action, or take -1 on attack rolls for the encounter.",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -1,
-            "condition": "unless you withdrew on your next action",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, make a Deception or Persuasion check against the Will Defense of each enemy in sight. Those beaten must withdraw on their next action or take -1 on attacks for the encounter. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, make a Deception or Persuasion check against the Will Defense of each enemy in sight. Each one you equal or beat must withdraw on its next action or take -1 on attack rolls until the end of the encounter. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

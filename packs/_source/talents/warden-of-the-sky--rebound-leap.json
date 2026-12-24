@@ -36,7 +36,20 @@
         "skillUse": "jump-rebound-leap"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Leap",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "trigger": "drop",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "grants": "use",
+        "grantUse": "jump-rebound-leap"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

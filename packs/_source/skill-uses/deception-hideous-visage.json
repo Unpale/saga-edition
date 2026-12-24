@@ -21,7 +21,7 @@
     "dcs": [],
     "adjust": [],
     "take10": true,
-    "take20": true,
+    "take20": false,
     "retry": "",
     "success": "The opponent moves 1 square away from you and takes -1 on all attacks until the start of your next turn (mind-affecting fear).",
     "failure": "",
@@ -49,7 +49,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Moves 1 square away from you.",
+        "text": "",
         "modifiers": [
           {
             "type": "",
@@ -81,6 +81,10 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "effectKinds": [
+      "mindAffecting",
+      "fear"
     ]
   }
 }

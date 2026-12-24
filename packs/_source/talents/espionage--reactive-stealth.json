@@ -38,10 +38,44 @@
     ],
     "effects": [
       {
-        "label": "If you have cover or concealment from the attacker",
+        "label": "Slip away behind cover",
         "trigger": "missed",
         "triggerWhen": [
-          "ranged"
+          "ranged",
+          "cover"
+        ],
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)"
+      },
+      {
+        "label": "Slip away in concealment",
+        "trigger": "missed",
+        "triggerWhen": [
+          "ranged",
+          "targetConcealed"
+        ],
+        "triggerUnless": [
+          "cover"
+        ],
+        "action": "reaction",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)"
+      },
+      {
+        "label": "Slip away in total concealment",
+        "trigger": "missed",
+        "triggerWhen": [
+          "ranged",
+          "targetTotalConcealment"
+        ],
+        "triggerUnless": [
+          "cover",
+          "targetConcealed"
         ],
         "action": "reaction",
         "applies": "self",

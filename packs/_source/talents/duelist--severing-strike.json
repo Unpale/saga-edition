@@ -17,102 +17,120 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When a lightsaber hit would kill the target, you may instead deal half damage, move it 1 step down the condition track and sever a hand, arm or leg, which is a persistent condition.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When damage you deal with a lightsaber equals or exceeds both the target's current hit points and its damage threshold, you may deal half damage instead, move it 1 step down the condition track and sever part of an arm or leg. Arm: that hand holds no weapon or tool. Leg: it falls prone, with half speed and half carrying capacity. Either: -5 on Strength and Dexterity checks and skills. The condition is persistent until surgery; a cybernetic prosthesis ends the penalties.</p>",
     "effects": [
       {
-        "label": "",
         "applies": "target",
         "duration": "manual",
         "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Lost part of a limb. Persistent until surgery or a cybernetic prosthesis.",
+        "persistent": true,
+        "trigger": "destroyed",
+        "triggerGroup": "Lightsabers",
+        "asks": true,
+        "cutTimes": 0.5,
+        "label": "Half damage, sever part of an arm",
+        "text": "Cannot hold a weapon or use tools in that hand. Until surgery; a prosthesis ends the penalties.",
         "modifiers": [
           {
             "target": "ability.str",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "value": -5
           },
           {
             "target": "ability.dex",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.acrobatics",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "value": -5
           },
           {
             "target": "skill.climb",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.initiative",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "value": -5
           },
           {
             "target": "skill.jump",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.pilot",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.ride",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.stealth",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "value": -5
           },
           {
             "target": "skill.swim",
-            "value": -5,
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
+            "value": -5
+          },
+          {
+            "target": "skill.acrobatics",
+            "value": -5
+          },
+          {
+            "target": "skill.initiative",
+            "value": -5
+          },
+          {
+            "target": "skill.pilot",
+            "value": -5
+          },
+          {
+            "target": "skill.ride",
+            "value": -5
+          },
+          {
+            "target": "skill.stealth",
+            "value": -5
           }
-        ],
-        "action": ""
+        ]
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "steps": -1,
+        "persistent": true,
+        "trigger": "destroyed",
+        "triggerGroup": "Lightsabers",
+        "asks": true,
+        "cutTimes": 0.5,
+        "label": "Half damage, sever part of a leg",
+        "prone": true,
+        "text": "Half speed and half carrying capacity. Until surgery; a prosthesis ends the penalties.",
+        "modifiers": [
+          {
+            "target": "ability.str",
+            "value": -5
+          },
+          {
+            "target": "ability.dex",
+            "value": -5
+          },
+          {
+            "target": "skill.climb",
+            "value": -5
+          },
+          {
+            "target": "skill.jump",
+            "value": -5
+          },
+          {
+            "target": "skill.swim",
+            "value": -5
+          },
+          {
+            "target": "skill.acrobatics",
+            "value": -5
+          },
+          {
+            "target": "skill.initiative",
+            "value": -5
+          },
+          {
+            "target": "skill.pilot",
+            "value": -5
+          },
+          {
+            "target": "skill.ride",
+            "value": -5
+          },
+          {
+            "target": "skill.stealth",
+            "value": -5
+          },
+          {
+            "target": "halfSpeed",
+            "value": 1
+          }
+        ]
       }
     ],
     "maxUses": 1,

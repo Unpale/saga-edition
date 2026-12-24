@@ -36,7 +36,8 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "perception-notice-targets"
+        "skillUse": "perception-notice-targets",
+        "markedBy": "Target Acquisition"
       }
     ],
     "effects": [
@@ -52,7 +53,8 @@
         "addTo": "",
         "text": "Locked on by {source} (Target Lock).",
         "modifiers": [],
-        "action": "reaction"
+        "action": "reaction",
+        "marksAs": "Target Acquisition"
       }
     ],
     "grantedSkills": [],

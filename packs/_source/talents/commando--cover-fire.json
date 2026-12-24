@@ -42,7 +42,13 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "attack",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerGroup": "Pistols, Rifles",
+        "within": 6
       }
     ],
     "maxUses": 1,

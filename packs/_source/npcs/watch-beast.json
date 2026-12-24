@@ -496,7 +496,10 @@
       "type": "trait",
       "img": "icons/svg/pawprint.svg",
       "system": {
-        "description": "<p>It cannot be flanked.</p>"
+        "description": "<p>It cannot be flanked.</p>",
+        "rules": [
+          "noFlank"
+        ]
       },
       "folder": null,
       "sort": 9000

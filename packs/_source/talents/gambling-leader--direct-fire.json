@@ -10,7 +10,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "The ally",
         "applies": "allies",
         "duration": "round",
         "steps": 0,
@@ -29,8 +29,27 @@
         "group": "",
         "addTo": "",
         "text": "Ignore the cover bonuses to Reflex Defense of the target {source} chose.",
-        "modifiers": [],
-        "action": ""
+        "modifiers": [
+          {
+            "target": "ignore.cover",
+            "value": 9,
+            "marked": true,
+            "markedBy": "Direct Fire",
+            "markOf": "source"
+          }
+        ],
+        "action": "",
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "label": "The target",
+        "applies": "target",
+        "duration": "round",
+        "action": "free",
+        "uses": "1",
+        "usesPer": "encounter",
+        "text": "An ally of {source} ignores your cover."
       }
     ],
     "grantedSkills": [],

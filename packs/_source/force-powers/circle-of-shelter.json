@@ -64,6 +64,16 @@
             "group": "",
             "useSkill": "",
             "type": "deflection"
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "formula": "1 * min(1, @owned.soresu)",
+            "type": "deflection",
+            "onlyFor": [
+              "Block",
+              "Deflect"
+            ]
           }
         ],
         "atResult": 20
@@ -110,6 +120,16 @@
             "group": "",
             "useSkill": "",
             "type": "deflection"
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "formula": "2 * min(1, @owned.soresu)",
+            "type": "deflection",
+            "onlyFor": [
+              "Block",
+              "Deflect"
+            ]
           }
         ],
         "atResult": 25
@@ -156,6 +176,16 @@
             "group": "",
             "useSkill": "",
             "type": "deflection"
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "formula": "5 * min(1, @owned.soresu)",
+            "type": "deflection",
+            "onlyFor": [
+              "Block",
+              "Deflect"
+            ]
           }
         ],
         "atResult": 30
@@ -193,15 +223,24 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Adjacent allies also add the power's deflection bonus to their Fortitude Defense.",
-        "modifiers": [],
+        "text": "The power's deflection bonus counts for Fortitude Defense too.",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "min(1, floor(@total / 20)) + min(1, floor(@total / 25)) + 3 * min(1, floor(@total / 30))",
+            "type": "deflection"
+          }
+        ],
         "atResult": 0,
         "endsOn": "",
         "cost": "forcePoint"
       }
     ],
     "description": "<p>Lightsaber form power. You and every ally adjacent to you gain a deflection bonus to Reflex Defense until the end of your next turn; the size of the bonus depends on the check.</p>",
-    "range": 1
+    "range": 1,
+    "area": "adjacent",
+    "areaWho": "allies"
   },
   "effects": [],
   "folder": null,

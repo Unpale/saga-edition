@@ -17,12 +17,18 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "ignore.dr",
+        "value": 100,
+        "marked": true
+      }
+    ],
     "effects": [
       {
         "label": "",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",

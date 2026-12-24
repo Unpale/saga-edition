@@ -40,28 +40,14 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -5,
-            "condition": "on the current attack against {source}",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
-          }
-        ],
-        "action": ""
+        "label": "Unnerve the attacker: -5 on this attack",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "action": "reaction",
+        "checkSkill": "persuasion",
+        "checkDc": "@other.will + 5 * min(1, max(0, @other.level - @level))",
+        "addsToRoll": "-5"
       }
     ],
     "grantedSkills": [],
@@ -72,7 +58,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
     "grantsUses": [
       "persuasion-intimidating-defense"

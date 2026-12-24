@@ -54,11 +54,13 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "encounter",
+        "per": "item",
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "swift"
+        "action": "swift",
+        "replaces": true,
+        "confirm": true
       },
       {
         "target": "skill.useComputer",
@@ -73,11 +75,13 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "encounter",
+        "per": "item",
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "swift"
+        "action": "swift",
+        "replaces": true,
+        "confirm": true
       },
       {
         "target": "skill.endurance",
@@ -92,7 +96,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "item",
+        "per": "",
         "max": 1,
         "used": 0,
         "when": [],
@@ -109,6 +113,9 @@
       "Skakoverbal (spoken)",
       "Skakoform (written)",
       "Basic"
+    ],
+    "givesGear": [
+      "Light Pressure Suit"
     ]
   },
   "effects": [],

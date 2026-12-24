@@ -23,7 +23,8 @@
         "action": "swift",
         "regains": "power",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "regainsOnly": "mindAffecting"
       }
     ],
     "grantedSkills": [],

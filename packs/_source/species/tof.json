@@ -45,7 +45,7 @@
       {
         "target": "defense.will",
         "value": 5,
-        "condition": "against fear effects and Intimidate",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "species",
@@ -62,9 +62,18 @@
         "when": [],
         "action": "",
         "versusKinds": [
-          "persuasion",
           "fear"
         ]
+      },
+      {
+        "value": 5,
+        "formula": "",
+        "type": "species",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "target": "defense.will",
+        "skillUse": "persuasion-intimidate"
       }
     ],
     "effects": [],

@@ -38,6 +38,43 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Half price, or three quarters for restricted and rare goods",
+        "applies": "self",
+        "duration": "manual",
+        "atMargin": 0,
+        "text": "Ended by hand when the buying is done.",
+        "modifiers": [
+          {
+            "value": 50,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "shop.less",
+            "when": [
+              "openGoods"
+            ]
+          },
+          {
+            "value": 25,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "shop.less",
+            "when": [
+              "atVendor"
+            ],
+            "unless": [
+              "openGoods"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

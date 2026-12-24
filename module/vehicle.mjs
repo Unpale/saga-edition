@@ -593,6 +593,7 @@ export function aboardContext(actor) {
  * @returns {Promise<{total: number, pass: boolean|null, natural: number, message: ChatMessage}|null>}  null: called off
  */
 export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra = 0, dc = null, title, lines = [], computer = false, use = "", tags = [], role = "", against = [], quiet = false, aiding = false }) {
+  if ( skill && crew.actor && !crew.trained(skill) ) tags = [...tags, "untrained"];
   let bonus = (mod ?? crew.skill(skill)) + extra;
   const said = [...lines], targets = skill ? [`skill.${skill}`, "skill.all"] : [], when = [...craftWhen(vehicle, { role }), ...(use ? [`use:${use}`] : [])];
   // A friendly ship's computer lends its Intelligence to Use Computer checks, as an equipment bonus.
@@ -791,6 +792,9 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
     case "ram": return ram(vehicle, crew, view, state);
     case "avoidCollision": {
       if ( s.state.allOut ) return ui.notifications.warn(V("refuse.avoidAllOut"));
+      // Its own maneuver brought the collision about, this very turn.
+      const bound = vehicle.flags?.[ID]?.noAvoid, fight = game.combat?.started ? game.combat : null;
+      if ( bound && fight && (bound.combat === fight.id) && (bound.round === fight.round) && (bound.turn === fight.turn) ) { ui.notifications.warn(V("collisionNoAvoid", { name: vehicle.name })); if ( !game.user.isGM ) return; }
       const r = await crewCheck(vehicle, crew, { skill: "pilot", role, extra: crew.handling, dc: R().avoidCollision, title: label, tags: ["Avoid collision"] });
       if ( !r ) return;
       return say(vehicle, V(r.pass ? (view.starship ? "did.avoidedNone" : "did.avoidedHalf") : "did.notAvoided", { name: vehicle.name }));
@@ -802,7 +806,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       return say(vehicle, V("did.surged", { name: vehicle.name, more }));
     }
     case "repairHit": {
-      const r = await crewCheck(vehicle, crew, { skill: "mechanics", role, dc: mend.dc, title: `${label}: ${mend.label}` });
+      const r = await crewCheck(vehicle, crew, { skill: "mechanics", role, dc: mend.dc, use: "mechanics-repair", title: `${label}: ${mend.label}` });
       if ( !r?.pass ) return;
       if ( mend.effect ) await vehicle.deleteEmbeddedDocuments("ActiveEffect", [mend.effect]); else await vehicle.items.get(mend.item)?.unsetFlag(ID, "out");
       return say(vehicle, V("did.repaired", { name: vehicle.name, what: mend.label }));
@@ -857,13 +861,17 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
 
 /** Ram whatever is targeted: a Pilot check against its Reflex Defense, then the collision. */
 async function ram(vehicle, crew, view, state) {
-  const s = vehicle.system, target = targetToken();
+  const target = targetToken();
   const defense = reflexOf(target?.actor);
   const r = await crewCheck(vehicle, crew, { skill: "pilot", role: "pilot", extra: crew.handling + R().ram, dc: defense, title: V("act.ram") + (target ? `: ${target.name}` : ""), tags: ["Ram"] });
   if ( !r ) return;
   await state({ moved: true, fullStop: false });
-  const hit = (r.pass === null) ? true : r.pass;
-  const c = collisionDamage(s.size, view.str, { allOut: s.state.allOut || s.state.allOutLast });
+  return collide(vehicle, crew, target?.document ?? null, { hit: (r.pass === null) ? true : r.pass, view });
+}
+
+/** A craft runs into another: what both take, on a card. `hit`: false for half of it. */
+export async function collide(vehicle, crew, target, { hit = true, view = vehicleView(vehicle), lines = [] } = {}) {
+  const s = vehicle.system, c = collisionDamage(s.size, view.str, { allOut: s.state.allOut || s.state.allOutLast });
   const roll = await new foundry.dice.Roll(`(${c.dice} + @bonus) * @times`, c).evaluate();
   const dealt = Math.max(1, hit ? roll.total : Math.floor(roll.total / 2));
   // Clip: the craft takes what one two sizes smaller would deal. Intentional Crash: half, and what it struck goes nowhere for a round.
@@ -881,14 +889,14 @@ async function ram(vehicle, crew, view, state) {
   return roll.toMessage({ speaker: speakerOf(vehicle),
     flavor: `${escape(V("collision", { name: vehicle.name }))}
       <p class="saga-banner">${escape(V(hit ? "collisionFull" : "collisionHalf", { dealt }))}</p>
-      ${notes([V("collisionBoth"), s.cover === "none" ? V("collisionAboardAll", { dealt: own }) : V("collisionAboard", { amount: aboardTakes, threshold: view.threshold }), ...(c.times > 1 ? [V("collisionDoubled")] : [])])}
+      ${notes([V("collisionBoth"), s.cover === "none" ? V("collisionAboardAll", { dealt: own }) : V("collisionAboard", { amount: aboardTakes, threshold: view.threshold }), ...(c.times > 1 ? [V("collisionDoubled")] : []), ...lines])}
       <div class="saga-card-buttons">
         ${target ? `<button type="button" data-saga-apply-damage="full" data-who="targets">${escape(game.i18n.format("SAGA.Damage.applyTargets", { names: target.name }))}</button>` : ""}
         <button type="button" data-saga-apply-damage="full" data-who="selected">${escape(game.i18n.localize("SAGA.Damage.applySelected"))}</button>
         <button type="button" data-saga-vehicle-self="${own}">${escape(V("applySelf", { name: vehicle.name }))}${(own !== dealt) ? ` (${own})` : ""}</button>
       </div>`,
     flags: { [ID]: { damage: { total: dealt, ignoreDR: false, kind: "", types: ["bludgeoning"], area: [], actor: vehicle.uuid, when: [],
-      targets: target ? [{ scene: target.document.parent.id, token: target.id }] : [] }, vehicleSelf: vehicle.uuid } } });
+      targets: target ? [{ scene: target.parent.id, token: target.id }] : [] }, vehicleSelf: vehicle.uuid } } });
 }
 
 /** Plot a jump through hyperspace: a Use Computer check, and what comes of it. */
@@ -1111,7 +1119,7 @@ export function registerVehicle({ applyDamageTo }) {
     for ( const v of new Set(combat.combatants.map(c => isVehicle(c.actor) ? c.actor : aboard(c.actor)?.vehicle).filter(Boolean)) ) {
       const f = v.flags?.[ID] ?? {};
       if ( f.focus ) await clearSquares(v);
-      for ( const key of ["maneuvers", "tactic", "holdFire", "assault", "aid", "missiles", "evaded", "cheered", "noRecharge"] ) if ( f[key] !== undefined ) await v.unsetFlag(ID, key);
+      for ( const key of ["maneuvers", "tactic", "holdFire", "assault", "aid", "missiles", "evaded", "cheered", "noRecharge", "noAvoid"] ) if ( f[key] !== undefined ) await v.unsetFlag(ID, key);
       if ( v.system.hp.temp ) await v.update({ "system.hp.temp": 0 });
     }
   });

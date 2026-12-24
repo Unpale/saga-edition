@@ -33,7 +33,9 @@
         "grantTo": "allies",
         "within": 12,
         "grants": "move",
-        "grantSquares": "@speed"
+        "grantSquares": "@speed",
+        "grantMost": "2",
+        "firstTurnOnly": true
       }
     ],
     "grantedSkills": [],

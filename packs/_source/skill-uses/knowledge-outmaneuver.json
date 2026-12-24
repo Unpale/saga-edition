@@ -38,6 +38,23 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Opponents in sight",
+        "applies": "enemies",
+        "within": 99,
+        "duration": "round",
+        "atMargin": 0,
+        "losesTypes": [
+          "competence",
+          "insight",
+          "morale"
+        ],
+        "text": "",
+        "losesEverywhere": [
+          "dodge"
+        ]
+      }
+    ]
   }
 }

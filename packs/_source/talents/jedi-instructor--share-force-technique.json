@@ -18,7 +18,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
@@ -28,7 +28,11 @@
         "addTo": "",
         "text": "May use {source}'s shared Force Technique.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "uses": "1",
+        "usesPer": "turn",
+        "within": 12,
+        "lendsLore": "forceTechnique"
       }
     ],
     "grantedSkills": [],

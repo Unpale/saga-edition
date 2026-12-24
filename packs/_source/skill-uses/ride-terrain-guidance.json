@@ -38,7 +38,18 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Your mount crosses difficult terrain freely",
+        "applies": "self",
+        "duration": "round",
+        "atMargin": 0,
+        "onMount": true,
+        "rules": [
+          "surefooted"
+        ]
+      }
+    ],
     "shownWhen": [
       "mounted"
     ]

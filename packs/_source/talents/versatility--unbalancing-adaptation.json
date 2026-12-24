@@ -19,9 +19,9 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "It loses its morale bonus",
         "applies": "target",
-        "duration": "round",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -30,7 +30,19 @@
         "addTo": "",
         "text": "Loses the morale or insight bonus that triggered {source}'s Adapt and Survive.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "losesTypes": [
+          "morale"
+        ]
+      },
+      {
+        "label": "It loses its insight bonus",
+        "applies": "target",
+        "duration": "turnEnd",
+        "losesTypes": [
+          "insight"
+        ],
+        "text": "Loses the insight bonus that triggered {source}'s Adapt and Survive."
       }
     ],
     "grantedSkills": [],

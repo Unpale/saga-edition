@@ -37,7 +37,8 @@
         "dice": 1,
         "state": [],
         "weaponNames": [
-          "Grenades"
+          "Grenades",
+          "Explosives"
         ]
       }
     ],

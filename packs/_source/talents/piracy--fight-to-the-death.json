@@ -28,9 +28,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Heal damage equal to {source}'s heroic level.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "heal": "@heroicLevel",
+        "within": 6
       }
     ],
     "grantedSkills": [],

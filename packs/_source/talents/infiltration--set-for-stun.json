@@ -43,16 +43,19 @@
     ],
     "effects": [
       {
-        "label": "Set for Stun was used: 1 step more",
+        "label": "One step more",
         "trigger": "threshold",
         "triggerWhen": [
           "ranged",
           "stun"
         ],
-        "asks": true,
+        "asks": false,
         "applies": "target",
         "duration": "manual",
-        "steps": -1
+        "steps": -1,
+        "triggerTags": [
+          "Set for Stun"
+        ]
       }
     ],
     "grantedSkills": [],

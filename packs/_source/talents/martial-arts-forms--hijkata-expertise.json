@@ -17,27 +17,21 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "label": "The creature you damaged: worse next attack",
+        "applies": "allies",
+        "duration": "encounter",
+        "endsOn": "attack",
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "text": "Penalty on its next attack roll from {source}'s Hijkata technique.",
         "modifiers": [
           {
             "target": "attack.all",
-            "value": 0,
-            "formula": "-1 * @abilities.str.mod",
-            "condition": "next attack roll only (penalty from {source}'s Strength bonus)",
-            "group": "",
-            "useSkill": ""
+            "formula": "0 - max(0, @abilities.str.mod)"
           }
-        ],
-        "action": ""
+        ]
       }
     ],
     "grantedSkills": [],

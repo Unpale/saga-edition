@@ -142,6 +142,19 @@
         "action": "swift",
         "actionTimes": 2,
         "fromLevel": 8
+      },
+      {
+        "target": "damage.times",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "fromLevel": 2,
+        "when": [
+          "targetObject"
+        ]
       }
     ],
     "description": "<p>An expert at breaking equipment: enemy weapons fail against them, they deal double damage to objects and vehicles, and they disable devices in moments.</p>",

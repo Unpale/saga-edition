@@ -34,9 +34,11 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "forcePoint",
-        "setAction": "reaction",
+        "setAction": "",
         "trigger": "pushed",
-        "stopsPush": true
+        "stopsPush": true,
+        "action": "reaction",
+        "spendsPower": "Levitate"
       }
     ],
     "action": "",

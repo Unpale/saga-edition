@@ -36,7 +36,9 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "asks": true
       }
     ],
     "grantedSkills": [],

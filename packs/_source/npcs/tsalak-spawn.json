@@ -307,7 +307,8 @@
         "kinds": [
           "mindAffecting"
         ],
-        "effect": "If the attack roll equalled or beat its Will Defense: it must at once attack its nearest ally, if possible."
+        "effect": "It must at once attack its nearest ally, if possible.",
+        "versusAttackRoll": "will"
       },
       "folder": null,
       "sort": 6000

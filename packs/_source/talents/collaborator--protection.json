@@ -40,18 +40,13 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "enemies",
+        "label": "The ally you protect",
+        "applies": "allies",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Cannot attack the ally {source} is protecting.",
-        "modifiers": [],
-        "action": ""
+        "action": "free",
+        "markLimit": 1,
+        "marksAs": "Protection",
+        "text": "Under {source}'s protection."
       }
     ],
     "grantedSkills": [],

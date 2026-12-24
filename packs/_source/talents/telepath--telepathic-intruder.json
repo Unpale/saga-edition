@@ -31,16 +31,21 @@
           {
             "target": "skill.useTheForce",
             "value": 2,
-            "condition": "against the target you just affected",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "force",
             "onlyFor": [
               "mindaffecting"
-            ]
+            ],
+            "versus": "target"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "powerHit",
+        "triggerTags": [
+          "mindAffecting"
+        ]
       }
     ],
     "grantedSkills": [],

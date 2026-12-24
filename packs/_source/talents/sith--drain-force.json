@@ -27,7 +27,20 @@
           "targetForce"
         ],
         "regains": "power",
-        "action": "reaction"
+        "action": "reaction",
+        "takesForce": true
+      },
+      {
+        "label": "A power damaged a Force-sensitive: regain a Force power; it loses a Force Point",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerDamage",
+        "regains": "power",
+        "action": "reaction",
+        "takesForce": true,
+        "triggerWhen": [
+          "targetForce"
+        ]
       }
     ],
     "grantedSkills": [],

@@ -79,6 +79,7 @@ const FINDERS = [
   [/\.onlyFor$/, ["forcePower", "skillUse"]],
   [/\.targetClasses$/, ["class"]],
   [/\.(addTo|endsMark)$/, ["talent", "feat"]],
+  [/\.lendsTalent$/, ["talent"]],
   [/^system\.(grantsFeats|needFeats)$/, ["feat"]],
   [/^system\.needTalentNames$/, ["talent"]],
   [/^system\.needs$/, ["talent", "feat", "forcePower", "equipment", "weapon"]],
@@ -93,7 +94,7 @@ const FINDERS = [
   [/\.needsEffect$/, ["talent", "feat", "forcePower"]],
   [/^system\.givesWeapons$/, ["weapon"]],
   [/^system\.givesGear$/, ["equipment"]],
-  [/\.(goesWith|uncountedWith|forItem)$/, ["talent", "feat"]],
+  [/\.(goesWith|uncountedWith|forItem|spendsUse)$/, ["talent", "feat"]],
   [/^system\.(follower\.(feats|allFeats)|feats)$/, ["feat"]],
   [/^system\.follower\.(species|allSpecies)$/, ["species"]]
 ];

@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, probe the mind of an adjacent living creature with Intelligence 3 or more, using Use the Force (against Will Defense if unwilling) for Gather Information news, secrets or locating someone. No bribes; failing by 5 is not noticed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a full-round action, touch an adjacent living creature with Intelligence 3 or higher and make a Use the Force check to search its mind, as Gather Information does for news and rumors, secret information or locating someone. The check must meet those DCs and, if the creature is unwilling, its Will Defense. You pay no bribes and learn it within the action. Failing by 5 or more is not noticed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

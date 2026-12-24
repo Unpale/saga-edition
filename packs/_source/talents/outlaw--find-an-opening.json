@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Seize the Moment given up",
+        "label": "In place of the Seize the Moment swift action",
         "applies": "self",
         "duration": "turnEnd",
         "endsOn": "attack",
@@ -31,7 +31,11 @@
             "action": "swift",
             "actionTimes": 1
           }
-        ]
+        ],
+        "trigger": "allyDealt",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "round"
       }
     ],
     "grantedSkills": [],

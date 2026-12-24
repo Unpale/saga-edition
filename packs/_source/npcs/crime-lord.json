@@ -357,6 +357,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -567,10 +577,14 @@
           {
             "label": "Tumbled past",
             "applies": "target",
-            "duration": "round",
+            "duration": "thisTurn",
             "endsOn": "attack",
             "text": "{source} tumbled past: +2 competence bonus on their next attack against this creature this turn.",
-            "modifiers": []
+            "modifiers": [],
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "acrobatics-tumble"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,

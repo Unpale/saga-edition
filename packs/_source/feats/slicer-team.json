@@ -41,33 +41,34 @@
         "nearSame": true,
         "nearMax": "4",
         "nearBase": 3
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Aid Another for an ally with Slicer Team: you grant +4 instead of +2",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "aid-another"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "encounter",
+        "addTo": "Aid Another",
+        "onlyShared": true,
+        "triggerTags": [
+          "useComputer"
+        ],
+        "modifiers": [
+          {
+            "value": 2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.@skill"
+          }
+        ]
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+3 competence bonus on Use Computer checks, +1 more per ally within 12 squares who also has this feat (max +7). Aid Another on Use Computer for an ally with this feat grants +4 instead of +2.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+3 competence bonus on Use Computer checks, +1 more per ally within 12 squares who also has this feat (max +7). Aid Another on Use Computer for an ally with this feat grants +4 instead of +2.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

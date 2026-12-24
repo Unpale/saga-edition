@@ -19,32 +19,20 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Allies",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May take one extra move action in the surprise round.",
-        "modifiers": [],
-        "action": "move"
+        "label": "Your allies: an extra move action",
+        "applies": "self",
+        "duration": "manual",
+        "grantTo": "allies",
+        "within": 99,
+        "givesAction": "move",
+        "uses": "1"
       },
       {
-        "label": "Self",
+        "label": "You: an extra move action",
         "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "You may take one extra move action in the surprise round.",
-        "modifiers": [],
-        "action": "move"
+        "duration": "manual",
+        "givesAction": "move",
+        "uses": "1"
       }
     ],
     "grantedSkills": [],
@@ -55,7 +43,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "move",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

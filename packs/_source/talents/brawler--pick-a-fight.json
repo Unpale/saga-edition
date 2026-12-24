@@ -38,7 +38,7 @@
     ],
     "effects": [
       {
-        "label": "",
+        "label": "Allies within 6 squares, in a surprise round",
         "applies": "allies",
         "duration": "encounter",
         "steps": 0,
@@ -68,7 +68,10 @@
             "confirm": true
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 6,
+        "trigger": "initiative",
+        "asks": true
       }
     ],
     "grantedSkills": [],

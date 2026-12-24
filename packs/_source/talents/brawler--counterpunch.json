@@ -19,13 +19,14 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "while fighting defensively",
+        "label": "Attack of opportunity",
         "trigger": "attacked",
         "triggerNear": 1,
         "asks": true,
         "grants": "meleeAttack",
         "uses": "1",
-        "usesPer": "round"
+        "usesPer": "round",
+        "needsState": "fightingDefensively"
       }
     ],
     "grantedSkills": [],

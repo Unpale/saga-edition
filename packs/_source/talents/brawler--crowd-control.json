@@ -27,7 +27,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "multiGrab"
+    ],
     "description": "<p>You can grab two adjacent creatures at once.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

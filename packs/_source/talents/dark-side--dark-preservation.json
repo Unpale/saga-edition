@@ -28,7 +28,8 @@
         "triggerUnless": [
           "stun",
           "ion"
-        ]
+        ],
+        "raisesDarkSide": 1
       },
       {
         "applies": "self",
@@ -39,7 +40,8 @@
         "cost": "forcePoint",
         "triggerWhen": [
           "stun"
-        ]
+        ],
+        "raisesDarkSide": 1
       },
       {
         "applies": "self",
@@ -53,7 +55,8 @@
         ],
         "triggerUnless": [
           "stun"
-        ]
+        ],
+        "raisesDarkSide": 1
       },
       {
         "label": "stay where you were on the condition track; raise your Dark Side Score by 1",

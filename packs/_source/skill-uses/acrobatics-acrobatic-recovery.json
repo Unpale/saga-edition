@@ -64,6 +64,15 @@
         "attitude": 0,
         "flatFooted": false,
         "blocksUse": false
+      },
+      {
+        "label": "Stays standing",
+        "applies": "self",
+        "duration": "manual",
+        "atMargin": 0,
+        "removes": [
+          "prone"
+        ]
       }
     ]
   }

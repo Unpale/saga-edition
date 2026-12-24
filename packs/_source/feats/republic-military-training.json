@@ -20,12 +20,15 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "With cover from it: 10 less",
+        "label": "10 less",
         "trigger": "hurt",
         "action": "reaction",
         "cutBy": "10",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "triggerWhen": [
+          "cover"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

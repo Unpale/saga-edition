@@ -20,7 +20,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Full-round: may push the target (its Strength check against yours)",
+        "label": "Full-round: pushes the target",
         "applies": "self",
         "duration": "manual",
         "steps": 0,
@@ -35,7 +35,9 @@
         "endsOn": "",
         "cost": "",
         "optional": true,
-        "setAction": "fullRound"
+        "setAction": "fullRound",
+        "contestEvery": 5,
+        "contestDamage": "1d6"
       }
     ],
     "action": "",

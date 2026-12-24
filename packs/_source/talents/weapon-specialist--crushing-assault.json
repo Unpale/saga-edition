@@ -16,48 +16,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.all",
-        "value": 2,
-        "condition": "next attack against the target of your Crushing Assault",
-        "group": "",
-        "useSkill": "",
-        "marked": true,
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
-        "target": "damage.all",
-        "value": 2,
-        "condition": "next attack against the target of your Crushing Assault",
-        "group": "",
-        "useSkill": "",
-        "marked": true,
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "",
@@ -69,16 +28,43 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Marked by {source} (Crushing Assault) until {source}'s next damage roll against you.",
+        "text": "Struck by {source}'s Crushing Assault.",
         "modifiers": [],
         "action": "",
         "trigger": "damage",
         "triggerWhen": [
           "bludgeoning"
         ],
-        "asks": true,
-        "endsOn": "damage",
+        "asks": false,
+        "endsOn": "",
         "triggerGroup": "@specialized"
+      },
+      {
+        "label": "Your next attack against it",
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "damage",
+        "triggerWhen": [
+          "bludgeoning"
+        ],
+        "triggerGroup": "@specialized",
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": 2,
+            "condition": "next attack against the target of your Crushing Assault",
+            "marked": true,
+            "markedBy": "Crushing Assault"
+          },
+          {
+            "target": "damage.all",
+            "value": 2,
+            "condition": "next attack against the target of your Crushing Assault",
+            "marked": true,
+            "markedBy": "Crushing Assault"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

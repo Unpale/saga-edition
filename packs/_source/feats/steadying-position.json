@@ -27,8 +27,11 @@
           "ranged",
           "aim"
         ],
-        "confirm": true,
-        "condition": "you are prone"
+        "confirm": false,
+        "condition": "",
+        "state": [
+          "prone"
+        ]
       }
     ],
     "effects": [],

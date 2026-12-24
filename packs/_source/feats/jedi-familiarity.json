@@ -15,27 +15,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "forcePoints",
-        "value": 0,
-        "condition": "targeted by an ally's Force power or talent that does not harm you: press Use for 1 temporary Force Point",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Temporary Force Point",
@@ -52,7 +32,19 @@
         "action": "",
         "regains": "forcePoint",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "usesKey": "point"
+      },
+      {
+        "label": "An ally's power that did not harm you",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powered",
+        "asks": true,
+        "regains": "forcePoint",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "point"
       }
     ],
     "bonusTrainedSkills": 0,

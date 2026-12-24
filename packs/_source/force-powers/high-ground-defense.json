@@ -206,6 +206,19 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "forcePoint"
+      },
+      {
+        "label": "Move 1 square",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attack",
+        "triggerWhen": [
+          "opportunity"
+        ],
+        "needsEffect": "Force Point: move 1 square",
+        "grants": "move",
+        "grantSquares": "1",
+        "grantSafe": true
       }
     ],
     "description": "<p>Lightsaber form power. Until the start of your next turn, while you stand on a low object or in difficult terrain, any creature that moves adjacent to you provokes an attack of opportunity from you. Higher checks add a Force bonus on your attacks of opportunity.</p>",

@@ -36,11 +36,15 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "hinder"
+        ]
       },
       {
         "label": "Autofire area",
-        "applies": "enemies",
+        "applies": "target",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -58,7 +62,11 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "areaEach",
+        "triggerWhen": [
+          "autofire"
+        ]
       }
     ],
     "grantedSkills": [],

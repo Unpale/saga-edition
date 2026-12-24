@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a full-round action, spend a Force Point: you and allies within 6 squares gain +1 on attack rolls until the encounter ends. Allies must stay within 6 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a full-round action, spend a Force Point: you and allies within 6 squares gain a +1 insight bonus on attack rolls until the encounter ends. Allies lose it if they go farther than 6 squares from you, or if you are knocked unconscious or killed; coming closer later does not give it. Mind-affecting. Allied gunners within 6 squares at starship scale gain it too.</p>",
     "effects": [
       {
         "label": "Allies",
@@ -29,7 +29,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Lasts while within 6 squares of {source}.",
+        "text": "Lasts while within 6 squares of {source}, and until {source} falls unconscious.",
         "modifiers": [
           {
             "target": "attack.all",

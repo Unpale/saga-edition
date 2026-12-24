@@ -28,7 +28,23 @@
         "addsDamage": "1d@die",
         "addsDescriptor": "darkSide",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "usesKey": "surge"
+      },
+      {
+        "label": "6 squares further; a dark side power",
+        "applies": "self",
+        "duration": "manual",
+        "powerFor": [
+          "*"
+        ],
+        "optional": true,
+        "action": "swift",
+        "rangeMore": 6,
+        "addsDescriptor": "darkSide",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "surge"
       }
     ],
     "grantedSkills": [],

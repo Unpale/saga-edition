@@ -40,6 +40,22 @@
         "confirm": false,
         "dice": 0,
         "extraDamage": "1d6"
+      },
+      {
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "target": "power.damage",
+        "extraDamage": "1d6",
+        "when": [
+          "targetFlatFooted"
+        ],
+        "unless": [
+          "darkSidePower"
+        ]
       }
     ],
     "effects": [],

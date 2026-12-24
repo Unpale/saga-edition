@@ -38,6 +38,17 @@
     "retryWait": "encounter",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Initiative again next round",
+        "applies": "target",
+        "duration": "manual",
+        "atMargin": 0,
+        "rerollsInitiative": "nextRound"
+      }
+    ],
+    "reach": 12,
+    "inSight": true,
+    "everyEnemy": true
   }
 }

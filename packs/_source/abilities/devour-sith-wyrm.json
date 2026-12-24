@@ -4,14 +4,36 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>When its bite hits a Gargantuan or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature.</p>",
+    "description": "<p>When its bite hits a Gargantuan or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature, which takes 4d6+30 damage at the start of each of its turns, before it acts. At 0 hit points the creature is swallowed, and takes 3d6 acid damage at the start of each of its turns instead.</p><p>It cannot bite while devouring: only once it lets go (a free action) or has swallowed the creature.</p>",
     "defense": "",
     "onDamage": [
       "Bite"
     ],
     "grabs": "grapple",
     "trigger": "Its bite hits a creature small enough to swallow.",
-    "special": "With the grapple won, it begins to devour the creature."
+    "special": "With the grapple won, it begins to devour the creature.",
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Being devoured",
+        "trigger": "holds",
+        "triggerTags": [
+          "grapple"
+        ],
+        "turnDamage": "4d6+30",
+        "turnWhen": "start",
+        "whileHeld": true,
+        "sizeUpTo": "gargantuan",
+        "turnDamageType": "none",
+        "turnDamageDown": "3d6",
+        "turnDamageDownType": "acid",
+        "locksWeapons": [
+          "Bite"
+        ]
+      }
+    ],
+    "sizeUpTo": "gargantuan"
   },
   "flags": {
     "saga-edition": {

@@ -28,8 +28,18 @@
         "group": "",
         "addTo": "",
         "text": "While within 12 squares of {source}: +2 competence bonus on {source}'s chosen skill if untrained in it.",
-        "modifiers": [],
-        "action": ""
+        "modifiers": [
+          {
+            "target": "skill.@chosen",
+            "value": 2,
+            "type": "competence",
+            "when": [
+              "untrainedSkill"
+            ]
+          }
+        ],
+        "action": "",
+        "within": 12
       }
     ],
     "bonusTrainedSkills": 0,

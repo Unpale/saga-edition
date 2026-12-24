@@ -28,14 +28,15 @@
         "used": 0,
         "target": "attack.melee",
         "value": 2,
-        "condition": "while you are flanked",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
-          "unarmed"
+          "unarmed",
+          "meFlanked"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
         "dice": 0
       },
@@ -52,14 +53,15 @@
         "used": 0,
         "target": "damage.melee",
         "value": 2,
-        "condition": "while you are flanked",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
-          "unarmed"
+          "unarmed",
+          "meFlanked"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
         "dice": 0
       }

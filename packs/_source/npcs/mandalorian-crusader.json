@@ -896,7 +896,8 @@
             "blastDefense": "reflex",
             "blastHalf": true,
             "blastArea": "cone",
-            "blastSize": 6
+            "blastSize": 6,
+            "spendsCharge": "jet pack"
           }
         ],
         "grantedSkills": [],

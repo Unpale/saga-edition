@@ -214,6 +214,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1143,7 +1153,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1204,7 +1215,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less. If you succeed it surrenders. It gets +5 if higher level than you, and the effect ends if your side attacks it.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less (+5 if it is higher level than you). If you succeed it surrenders, drops its weapons and takes no hostile action; this ends if your side attacks it. Mind-affecting.</p><p>You can hail a vehicle at half hit points or less that is no more than one size larger than yours. Roll against its commander (Will Defense 10 for a nonheroic crew), with +5 if its CL is above your heroic level or your vehicle's CL.</p>",
         "effects": [
           {
             "label": "",
@@ -1218,7 +1229,11 @@
             "addTo": "",
             "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "strikeKinds": [
+              "mindAffecting"
+            ],
+            "endsWhenHurt": true
           }
         ],
         "maxUses": 1,
@@ -1366,7 +1381,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Opponents of your level or lower take -1 on attack rolls, opposed skill checks and Use the Force checks against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Opponents of your level or lower take -1 on attack rolls and opposed skill checks against you, and on Use the Force checks to use Force powers against you. Mind-affecting fear.</p>",
         "effects": [
           {
             "label": "",
@@ -1378,30 +1393,38 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+            "text": "Shaken by {source}'s reputation.",
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": -1,
+                "value": 0,
                 "type": "",
                 "condition": "against {source}",
                 "group": "",
                 "useSkill": "",
                 "versus": "source",
-                "special": ""
+                "special": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
               },
               {
                 "target": "skill.all",
-                "value": -1,
+                "value": 0,
                 "type": "",
                 "condition": "opposed checks and Use the Force checks against {source}",
                 "group": "",
                 "useSkill": "",
                 "versus": "source",
-                "special": ""
+                "special": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "initiative",
+            "within": 99,
+            "strikeKinds": [
+              "mindAffecting",
+              "fear"
+            ]
           }
         ],
         "maxUses": 1,
@@ -1461,28 +1484,14 @@
         ],
         "effects": [
           {
-            "label": "",
-            "applies": "target",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
-            "modifiers": [
-              {
-                "target": "attack.all",
-                "value": -5,
-                "condition": "on the current attack against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
-              }
-            ],
-            "action": ""
+            "label": "Unnerve the attacker: -5 on this attack",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "attacked",
+            "action": "reaction",
+            "checkSkill": "persuasion",
+            "checkDc": "@other.will + 5 * min(1, max(0, @other.level - @level))",
+            "addsToRoll": "-5"
           }
         ],
         "grantedSkills": [],
@@ -1493,7 +1502,7 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "reaction",
+        "action": "",
         "actionTimes": 1,
         "grantsUses": [
           "persuasion-intimidating-defense"

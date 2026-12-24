@@ -17,19 +17,28 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "First chosen talent",
         "applies": "self",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "You have the benefits of one of your two chosen Done It All talents until the end of your next turn.",
-        "modifiers": [],
-        "action": "",
-        "cost": "forcePoint"
+        "action": "free",
+        "cost": "forcePoint",
+        "uses": "1",
+        "usesPer": "turn",
+        "usesKey": "doneItAll",
+        "lendsTalent": "",
+        "text": ""
+      },
+      {
+        "label": "Second chosen talent",
+        "applies": "self",
+        "duration": "turnEnd",
+        "action": "free",
+        "cost": "forcePoint",
+        "uses": "1",
+        "usesPer": "turn",
+        "usesKey": "doneItAll",
+        "lendsTalent": "",
+        "text": ""
       }
     ],
     "grantedSkills": [],

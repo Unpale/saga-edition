@@ -49,7 +49,10 @@
         "label": "Trip",
         "trigger": "hit",
         "trips": 5,
-        "needsEffect": "Unleashed Mighty Swing"
+        "needsEffect": "",
+        "triggerTags": [
+          "Unleashed Mighty Swing"
+        ]
       }
     ],
     "description": "<p>Use it with Mighty Swing: you have +5 on the attack and damage rolls, and make an automatic trip attack against the target, as with the Trip feat, with +5 on its grapple check.</p>"

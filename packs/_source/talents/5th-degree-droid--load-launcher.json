@@ -19,7 +19,7 @@
         "target": "weapon.throwRange",
         "value": 0,
         "condition": "",
-        "formula": "2 * @abilities.str.mod",
+        "formula": "max(1, 2 * @abilities.str.mod)",
         "when": [
           "improvised"
         ]

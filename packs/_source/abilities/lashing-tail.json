@@ -13,7 +13,8 @@
     "answers": [
       "melee"
     ],
-    "answersWithin": 0
+    "answersWithin": 0,
+    "limit": "round"
   },
   "flags": {
     "saga-edition": {

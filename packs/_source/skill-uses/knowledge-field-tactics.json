@@ -38,6 +38,32 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Allies within 10 squares",
+        "applies": "allies",
+        "within": 10,
+        "duration": "round",
+        "atMargin": 0,
+        "modifiers": [
+          {
+            "target": "cover.more",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "label": "You",
+        "applies": "self",
+        "duration": "round",
+        "atMargin": 0,
+        "modifiers": [
+          {
+            "target": "cover.more",
+            "value": 5
+          }
+        ]
+      }
+    ]
   }
 }

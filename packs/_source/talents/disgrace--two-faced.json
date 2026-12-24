@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -26,7 +26,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "",
+        "per": "encounter",
         "max": 1,
         "used": 0,
         "target": "attack.all",
@@ -65,7 +65,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "",
+        "per": "encounter",
         "max": 1,
         "used": 0,
         "target": "damage.all",
@@ -110,7 +110,16 @@
         "addTo": "",
         "text": "If you attack {source}, {source} may attack you as a reaction.",
         "modifiers": [],
-        "action": "reaction"
+        "action": "free",
+        "trigger": "attack",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "false",
+        "asks": true
       },
       {
         "label": "Nonthreatening",
@@ -124,7 +133,21 @@
         "addTo": "",
         "text": "You can make only attacks of opportunity against {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "free",
+        "trigger": "attack",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "harmless",
+        "asks": true,
+        "strikeKinds": [
+          "mindAffecting"
+        ],
+        "noAttackOn": "source",
+        "stillOpportunity": true
       },
       {
         "label": "Strike back",
@@ -135,7 +158,10 @@
         "action": "reaction",
         "trigger": "attacked",
         "triggerOtherHas": "False Security",
-        "grants": "attack"
+        "grants": "attack",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "strike"
       }
     ],
     "grantedSkills": [],

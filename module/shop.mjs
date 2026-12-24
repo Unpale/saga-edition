@@ -45,7 +45,7 @@ export function licenceOf(av = []) {
  * @returns {{was: number, full: number, price: number, fee: number}}   was: before any discount; full: before haggling
  */
 export function priceFor({ list, price = null, times = 1, licence = "", law = "none", discount = 0, won = false, less = 0 }) {
-  const rule = SAGA.shop.licences[licence], base = (price ?? list) * times * ((law === "black" && rule) ? Math.max(1, rule.black - (["restricted", "military"].includes(licence) ? less : 0)) : 1);
+  const rule = SAGA.shop.licences[licence], base = (price ?? list) * times * ((law === "black" && rule) ? Math.max(1, rule.black - less) : 1);
   const full = round(base * (1 - (Math.min(100, Math.max(0, discount)) / 100)));
   return { was: round(base), full, price: won ? round(full * SAGA.shop.haggled) : full, fee: ((law === "fee") && rule) ? round(list * times * rule.fee) : 0 };
 }
@@ -293,7 +293,10 @@ export function waiveFees(actor, lines) {
 export function costTo(actor, v, product, size = "") {
   if ( v.issue ) { const price = (v.issue.free && / armor$/.test(product.shelf)) ? 0 : Math.round(product.price * (product.sizes?.[size || product.size] ?? 1)); return { was: price, full: price, price, fee: 0 }; }
   const s = v.stock.find(x => x.k === product.key);
-  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: actor?.system?.modifiers?.totals?.["market.less"] ?? 0, discount: v.discount + favor.discount, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
+  // What the buyer knows whom to ask for: so much per cent off, by whether the goods are hard to come by.
+  const plain = ["", "licensed"].includes(licenceOf(product.av)) && !(product.av ?? []).includes("rare");
+  const cheaper = actor ? (actor.system.modifiers?.totals?.["shop.less"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["shop.less"], "", { when: ["atVendor", ...(plain ? ["openGoods"] : [])] }).bonus : 0;
+  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: actor?.system?.modifiers?.totals?.["market.less"] ?? 0, discount: v.discount + favor.discount + cheaper, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
   if ( favor.free.includes(licenceOf(product.av)) ) out.fee = 0;
   return out;
 }

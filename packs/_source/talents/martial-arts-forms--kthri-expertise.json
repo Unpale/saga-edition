@@ -23,7 +23,8 @@
         "triggerNear": 1,
         "asks": true,
         "damage": "max(1, @abilities.str.mod)",
-        "text": "In light or no armor, when you could make an attack of opportunity."
+        "text": "When you could make an attack of opportunity against it.",
+        "needsState": "armorLightOrNone"
       }
     ],
     "grantedSkills": [],

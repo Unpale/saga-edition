@@ -36,7 +36,17 @@
         "skillUse": "use-the-force-recall-discblade"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-recall-discblade"
+        ],
+        "recallsWeapon": true
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

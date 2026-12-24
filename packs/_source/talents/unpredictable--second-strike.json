@@ -31,7 +31,7 @@
         "grantSquares": "floor(@speed / 2)",
         "grantSafe": true,
         "action": "free",
-        "uses": "1",
+        "uses": "max(1, min(1, @owned.combatReflexes) * @abilities.dex.mod)",
         "usesPer": "encounter"
       },
       {
@@ -45,7 +45,7 @@
         ],
         "grants": "attack",
         "action": "free",
-        "uses": "1",
+        "uses": "max(1, min(1, @owned.combatReflexes) * @abilities.dex.mod)",
         "usesPer": "encounter"
       }
     ],

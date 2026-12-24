@@ -24,7 +24,7 @@
         "label": "Target is higher level than you",
         "value": 5,
         "to": "dc",
-        "auto": ""
+        "auto": "targetHigherLevel"
       }
     ],
     "take10": true,
@@ -43,13 +43,13 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "encounter",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
     "effects": [
       {
         "label": "Surrendered",
         "applies": "target",
-        "duration": "manual",
+        "duration": "encounter",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -70,8 +70,15 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "strikeKinds": [
+          "mindAffecting"
+        ],
+        "endsWhenHurt": true
       }
+    ],
+    "effectKinds": [
+      "mindAffecting"
     ]
   }
 }

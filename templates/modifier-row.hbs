@@ -148,7 +148,7 @@
       <label class="grow"><span>{{localize "SAGA.Edit.targetClasses"}}</span>
         <input type="text" data-path="{{path}}.targetClasses" data-dtype="List" value="{{targetClassesText}}" placeholder="Jedi, Jedi Knight"></label>
     </div>
-    <div class="mod-line">{{#each extraFields}}{{#if check}}<label class="check"><input type="checkbox" data-path="{{path}}" data-dtype="Boolean" {{checked value}}><span>{{label}}</span></label>{{else}}<label><span>{{label}}</span><input type="{{#if number}}number{{else}}text{{/if}}" data-path="{{path}}"{{#if number}} step="1" data-dtype="Number"{{/if}}{{#if list}} data-dtype="List"{{/if}} value="{{value}}" placeholder="{{place}}"></label>{{/if}}{{/each}}</div>
+    <div class="mod-line">{{#each extraFields}}{{#if check}}<label class="check"><input type="checkbox" data-path="{{path}}" data-dtype="Boolean" {{checked value}}><span>{{label}}</span></label>{{else if choices}}<label><span>{{label}}</span><select data-path="{{path}}">{{selectOptions choices selected=value}}</select></label>{{else}}<label><span>{{label}}</span><input type="{{#if number}}number{{else}}text{{/if}}" data-path="{{path}}"{{#if number}} step="1" data-dtype="Number"{{/if}}{{#if list}} data-dtype="List"{{/if}} value="{{value}}" placeholder="{{place}}"></label>{{/if}}{{/each}}</div>
     <div class="mod-line">
       <label class="grow"><span>{{localize "SAGA.Edit.weaponNames"}}</span>
         <input type="text" data-path="{{path}}.weaponNames" data-dtype="List" value="{{weaponNamesText}}" placeholder="Sporting Blaster Rifle, Atlatl"></label>
@@ -230,6 +230,8 @@
   <div class="mod-line">
     <label class="check"><input type="checkbox" data-path="{{path}}.versus" data-dtype="Versus" {{checked m.versus}}>
       <span>{{localize "SAGA.Edit.versus"}}</span></label>
+    {{#unless m.versus}}<label class="check"><input type="checkbox" data-path="{{path}}.versus" data-dtype="VersusNot" {{checked m.versusNot}}>
+      <span>{{localize "SAGA.Edit.versusNot"}}</span></label>{{/unless}}
     {{#if m.versus}}
     <label class="check"><input type="checkbox" data-path="{{path}}.special" data-dtype="Word" data-word="noStrength" {{checked m.noStrength}}>
       <span>{{localize "SAGA.Edit.noStrength"}}</span></label>

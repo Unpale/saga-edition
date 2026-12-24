@@ -36,40 +36,11 @@
         "skillUse": "initiative-trick-step"
       }
     ],
-    "effects": [
-      {
-        "label": "Won",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Flat-footed against the next attack by {source} this turn.",
-        "modifiers": [],
-        "action": ""
-      },
-      {
-        "label": "Lost",
-        "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Flat-footed against the next attack by your Trick Step target.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make an Initiative check opposed by an enemy in sight. If you tie or win it is flat-footed against your next attack this turn; if you lose you are flat-footed against its next attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, make an Initiative check opposed by the Initiative check of an enemy in sight. If you tie or win, it is flat-footed against your next attack before the end of your turn. If you lose, you are flat-footed against its next attack before the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

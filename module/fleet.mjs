@@ -205,6 +205,9 @@ export function fittedNumbers(vehicle) {
 
 const collected = vehicle => collectModifiers(sourcesOf(vehicle), undefined, { without: lostTypes(vehicle) });
 
+/** Its modifiers as a creature's are kept, for a check that somebody makes on it. */
+export const craftModifiers = vehicle => collected(vehicle);
+
 /** Numbers of a craft that a modifier tied to circumstances can change. */
 const STANDING = ["defense.reflex", "defense.fortitude", "threshold", "dr", "speed", "speedStarship", "shieldRating"];
 

@@ -49,7 +49,97 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "DC 25: phasing speed 2",
+        "applies": "self",
+        "duration": "round",
+        "text": "Phasing speed 2.",
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: phasing speed 4",
+        "applies": "self",
+        "duration": "round",
+        "text": "Phasing speed 4.",
+        "atResult": 30
+      },
+      {
+        "label": "DC 35: phasing speed 6",
+        "applies": "self",
+        "duration": "round",
+        "text": "Phasing speed 6.",
+        "atResult": 35
+      },
+      {
+        "label": "DC 40: phasing speed 8",
+        "applies": "self",
+        "duration": "round",
+        "text": "Phasing speed 8.",
+        "atResult": 40
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 25",
+        "grants": "move",
+        "grantSquares": "min(@speed, 2)",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 30",
+        "grants": "move",
+        "grantSquares": "min(@speed, 4)",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 35",
+        "grants": "move",
+        "grantSquares": "min(@speed, 6)",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 40",
+        "grants": "move",
+        "grantSquares": "min(@speed, 8)",
+        "grantSafe": false
+      },
+      {
+        "label": "Force Point: phasing speed 2 higher",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": false
+      }
+    ],
     "description": "<p>Lets you move through enemies' spaces, walls, vehicles, large objects and other obstructions until your next turn begins. You must end in a legal, unoccupied space and may move up to the phasing speed as part of activating it.</p>",
     "maintain": "move",
     "maintainHurt": true,

@@ -28,9 +28,14 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Speed doubled (Mercenary's Determination).",
-        "modifiers": [],
-        "action": "",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "speed",
+            "formula": "@speed"
+          }
+        ],
+        "action": "free",
         "cost": "forcePoint"
       }
     ],

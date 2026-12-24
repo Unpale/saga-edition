@@ -186,7 +186,10 @@
       "type": "trait",
       "img": "icons/svg/pawprint.svg",
       "system": {
-        "description": "<p>It can fly in vacuum and manoeuvres there without hindrance or penalty.</p>"
+        "description": "<p>It can fly in vacuum and manoeuvres there without hindrance or penalty.</p>",
+        "rules": [
+          "zeroGravityNative"
+        ]
       },
       "folder": null,
       "sort": 4000

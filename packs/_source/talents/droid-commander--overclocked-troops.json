@@ -19,18 +19,15 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May immediately move up to its speed, on {source}'s turn.",
-        "modifiers": [],
-        "action": ""
+        "label": "Your networked allies move",
+        "applies": "self",
+        "duration": "manual",
+        "action": "swift",
+        "grantTo": "allies",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

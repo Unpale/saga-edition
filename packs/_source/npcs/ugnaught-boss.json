@@ -269,6 +269,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -818,7 +828,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1176,7 +1187,7 @@
         "grantsFeats": [],
         "requirements": "",
         "repeatable": false,
-        "limit": "",
+        "limit": "encounter",
         "used": false,
         "activatable": false,
         "active": false,
@@ -1197,7 +1208,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "encounter",
+            "per": "item",
             "max": 1,
             "used": 0,
             "when": [],
@@ -1218,7 +1229,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "encounter",
+            "per": "item",
             "max": 1,
             "used": 0,
             "when": [],

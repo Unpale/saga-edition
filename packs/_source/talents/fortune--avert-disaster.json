@@ -20,11 +20,10 @@
     "effects": [
       {
         "label": "A critical hit becomes a normal hit",
-        "trigger": "attacked",
-        "asks": true,
         "applies": "self",
-        "duration": "round",
-        "nextDamage": "half"
+        "duration": "manual",
+        "trigger": "hurtCrit",
+        "cutTimes": 0.5
       }
     ],
     "grantedSkills": [],

@@ -55,7 +55,11 @@
         ],
         "grants": "rangedAttack",
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "triggerTags": [
+          "Rapid Shot"
+        ],
+        "grantDamage": "floor(@damage / 2)"
       }
     ],
     "bonusTrainedSkills": 0,

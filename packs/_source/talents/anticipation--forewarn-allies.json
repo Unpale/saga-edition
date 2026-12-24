@@ -31,21 +31,22 @@
           {
             "target": "attack.all",
             "value": 2,
-            "condition": "attacks of opportunity",
-            "group": "",
-            "useSkill": "",
-            "type": "insight"
+            "type": "insight",
+            "when": [
+              "opportunity"
+            ]
           },
           {
             "target": "damage.all",
             "value": 2,
-            "condition": "attacks of opportunity",
-            "group": "",
-            "useSkill": "",
-            "type": "insight"
+            "type": "insight",
+            "when": [
+              "opportunity"
+            ]
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 12
       }
     ],
     "grantedSkills": [],

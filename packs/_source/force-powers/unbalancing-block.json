@@ -7,8 +7,8 @@
     "spent": false,
     "descriptors": [],
     "form": "Trakata",
-    "target": "Yourself",
-    "versus": "will",
+    "target": "Yourself and the adjacent enemy who attacks you",
+    "versus": "",
     "tiers": [],
     "damage": "",
     "halfOnMiss": false,
@@ -30,30 +30,58 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Flat-footed (check beat Will Defense)",
+        "label": "Flat-footed",
         "applies": "target",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "flatFooted": false,
+        "trigger": "powerHit",
+        "triggerTags": [
+          "Unbalancing Block"
+        ],
+        "triggerDefense": "will",
         "statuses": [
           "flatFooted"
-        ],
-        "atMargin": 0
+        ]
+      },
+      {
+        "label": "Half damage from the attack",
+        "applies": "self",
+        "duration": "round",
+        "atMargin": 0,
+        "nextDamage": "half"
+      },
+      {
+        "label": "Force Point: no damage from the attack",
+        "applies": "self",
+        "duration": "round",
+        "cost": "forcePoint",
+        "nextDamage": "none"
+      },
+      {
+        "label": "Trakata talent: +2 dice against the attacker",
+        "applies": "self",
+        "duration": "turnEnd",
+        "text": "The first attack on your next turn against the attacker deals +2 dice of damage.",
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "damage.melee",
+            "dice": 2,
+            "when": [
+              "lightsaber"
+            ]
+          }
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. Used as a reaction when an adjacent enemy makes a melee attack against you. If your check equals or exceeds the incoming attack roll, that attack deals half damage on a hit. If your check also equals or exceeds the attacker's Will Defense, the attacker is flat-footed until the end of your next turn.</p>",
-    "selfOnly": true,
+    "selfOnly": false,
     "answers": [
       "melee"
     ],
-    "range": 0
+    "range": 1,
+    "versusAttack": true
   },
   "effects": [],
   "folder": null,

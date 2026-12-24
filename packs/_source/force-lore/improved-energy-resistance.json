@@ -35,7 +35,8 @@
         "endsOn": "",
         "cost": "",
         "optional": true,
-        "onTarget": true
+        "onTarget": true,
+        "staysChosen": true
       }
     ],
     "action": "",

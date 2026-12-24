@@ -84,6 +84,101 @@
         "endsOn": "",
         "cost": "forcePoint",
         "nextDamage": "none"
+      },
+      {
+        "label": "DC 15: move your speed",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed.",
+        "atResult": 15
+      },
+      {
+        "label": "DC 20: move your speed +2",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed +2.",
+        "atResult": 20
+      },
+      {
+        "label": "DC 25: move your speed +4",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed +4.",
+        "atResult": 25
+      },
+      {
+        "label": "DC 30: move your speed +6",
+        "applies": "self",
+        "duration": "round",
+        "text": "Move your speed +6.",
+        "atResult": 30
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Shien Deflection"
+        ],
+        "needsEffect": "Shien Deflection: DC 15",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Shien Deflection"
+        ],
+        "needsEffect": "Shien Deflection: DC 20",
+        "grants": "move",
+        "grantSquares": "@speed + 2",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Shien Deflection"
+        ],
+        "needsEffect": "Shien Deflection: DC 25",
+        "grants": "move",
+        "grantSquares": "@speed + 4",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Shien Deflection"
+        ],
+        "needsEffect": "Shien Deflection: DC 30",
+        "grants": "move",
+        "grantSquares": "@speed + 6",
+        "grantSafe": false
+      },
+      {
+        "label": "Shien talent: no penalty for repeated Deflect",
+        "applies": "self",
+        "duration": "round",
+        "modifiers": [
+          {
+            "value": 5,
+            "condition": "",
+            "target": "use.repeat",
+            "onlyFor": [
+              "Deflect"
+            ]
+          }
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. Used as a reaction when an enemy makes a ranged attack against you that is not an area attack. You may halve that attack's damage, then move toward the attacker; if you end within reach of it you may make one lightsaber melee attack against it. The check sets how far you can move.</p>",

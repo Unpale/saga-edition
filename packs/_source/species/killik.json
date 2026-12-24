@@ -67,8 +67,8 @@
         "max": 1,
         "used": 0,
         "target": "attack.all",
-        "value": 0,
-        "condition": "Multiple Limbs: reduce the penalty for making multiple attacks by 2",
+        "value": 2,
+        "condition": "Multiple Limbs",
         "group": "",
         "useSkill": "",
         "when": [],
@@ -79,7 +79,8 @@
         ],
         "state": [],
         "confirm": false,
-        "dice": 0
+        "dice": 0,
+        "type": "multiattack"
       },
       {
         "target": "defense.reflex",
@@ -147,10 +148,11 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "onlyKind": "living"
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Killik, Sy Bisti.</p><p>Hive Mind: telepathic contact with any Killik within 1 kilometer. Joiners: after reducing a helpless living creature (Int 3+) to 0 hit points or unconsciousness, may spend 1 minute to make it a Joiner: Friendly to the Killiks and their allies, with +10 Will Defense against Persuasion to change that view; it may try a DC 20 Intelligence check once per day to break free (mind-affecting). Low-Light Vision. Multiple Limbs: reduces multiple-attack penalties by 2. Natural armor +1 to Reflex Defense. Natural Weapons: claws, 1d6 slashing in place of unarmed damage; always armed. Size may vary by individual.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p>Ability modifiers: +2 Con, -2 Int. Size: Medium. Speed: 6 squares. Languages: Killik, Sy Bisti.</p><p>Hive Mind: telepathic contact with any Killik within 1 kilometer. Joiners: when it has brought a living creature (Intelligence 3 or more) to 0 hit points or knocked it unconscious, and that creature is helpless, it may spend 1 minute to make it a Joiner: Friendly to the Killik and its allies, with +10 Will Defense against Persuasion used to change that view. The Joiner may try a DC 20 Intelligence check once per day to break free (mind-affecting). Low-Light Vision: ignores concealment (not total) from darkness. Multiple Limbs: four limbs that serve as arms and hands; the penalty for making several attacks is 2 smaller. Natural Armor: +1 to Reflex Defense, stacking with armor. Natural Weapons: claws, 1d6 slashing in place of unarmed damage; always armed.</p><p>The Gamemaster may make Killiks of other sizes.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
@@ -161,7 +163,8 @@
     "knows": [
       "Killik",
       "Sy Bisti"
-    ]
+    ],
+    "hands": 4
   },
   "effects": [],
   "folder": null,

@@ -47,6 +47,16 @@
     "actionTimes": 1,
     "grantsUses": [
       "acrobatics-acrobatic-recovery"
+    ],
+    "effects": [
+      {
+        "label": "Stay on your feet",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "knockedProne",
+        "grants": "use",
+        "grantUse": "acrobatics-acrobatic-recovery"
+      }
     ]
   },
   "effects": [],

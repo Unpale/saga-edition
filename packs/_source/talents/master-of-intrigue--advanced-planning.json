@@ -20,7 +20,9 @@
         "applies": "target",
         "duration": "manual",
         "label": "Swap results with an ally",
-        "swapsInitiative": true
+        "swapsInitiative": true,
+        "trigger": "initiative",
+        "asks": true
       }
     ],
     "grantedSkills": [],

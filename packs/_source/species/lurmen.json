@@ -54,23 +54,30 @@
         "action": ""
       },
       {
-        "target": "skill.treatInjury",
-        "value": 0,
-        "condition": "Mender: if trained, the DC of every Treat Injury use is lowered by your Wisdom modifier",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "target": "use.dc",
+        "formula": "0 - @abilities.wis.mod",
+        "onlyFor": [
+          "treat-injury-biotech-repair",
+          "treat-injury-biotech-surgery",
+          "treat-injury-critical-care",
+          "treat-injury-cybernetic-surgery",
+          "treat-injury-dull-the-pain",
+          "treat-injury-first-aid",
+          "treat-injury-long-term-care",
+          "treat-injury-medical-miracle",
+          "treat-injury-perform-surgery",
+          "treat-injury-revivify",
+          "treat-injury-temporary-mending",
+          "treat-injury-treat-acid",
+          "treat-injury-treat-disease",
+          "treat-injury-treat-poison",
+          "treat-injury-treat-radiation",
+          "treat-injury-treat-space-sickness",
+          "treat-injury-triage-scan"
+        ],
+        "unless": [
+          "untrainedSkill"
+        ]
       }
     ],
     "effects": [

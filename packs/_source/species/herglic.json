@@ -38,28 +38,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "secondWind",
-        "value": 0,
-        "condition": "Sturdy: regain an additional 5 + half your level hit points",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "label": "Sturdy",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "secondWind",
+        "heal": "5 + @halfLevel"
       }
     ],
-    "effects": [],
     "description": "<p><strong>Ability modifiers:</strong> +4 Str, -4 Dex. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Herglic.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Sturdy: when catching a second wind, regains an extra 5 + half its level hit points.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

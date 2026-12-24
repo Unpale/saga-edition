@@ -47,7 +47,16 @@
         "statuses": [
           "flatFooted"
         ],
-        "atMargin": 0
+        "atMargin": 0,
+        "givesConcealment": false,
+        "allConcealed": "concealment"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "label": "Force Point: as a free action",
+        "setAction": "free"
       }
     ],
     "description": "<p>You fling debris into a creature's eyes. If your Use the Force check equals or beats its Reflex Defense, it is flat-footed and every other creature has concealment from it until the start of your next turn.</p>",

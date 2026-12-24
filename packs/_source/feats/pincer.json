@@ -24,6 +24,10 @@
         "value": 0,
         "condition": "",
         "action": "swift"
+      },
+      {
+        "target": "pin.lasts",
+        "value": 1
       }
     ],
     "effects": [],

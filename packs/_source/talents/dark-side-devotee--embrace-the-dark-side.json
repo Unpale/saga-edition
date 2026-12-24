@@ -42,7 +42,9 @@
       }
     ],
     "grantedSkills": [],
-    "rules": [],
+    "rules": [
+      "noLightSide"
+    ],
     "description": "<p>Reroll Use the Force checks for [Dark Side] powers, accepting the second result. You can no longer use [Light Side] powers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

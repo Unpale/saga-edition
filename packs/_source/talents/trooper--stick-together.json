@@ -31,6 +31,15 @@
         "text": "When an ally moves, you may immediately move up to your speed, ending within 3 squares of it.",
         "modifiers": [],
         "action": ""
+      },
+      {
+        "label": "Move with the ally",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "allyMoves",
+        "needsEffect": "Stick Together",
+        "grants": "move",
+        "grantSquares": "@speed"
       }
     ],
     "grantedSkills": [],

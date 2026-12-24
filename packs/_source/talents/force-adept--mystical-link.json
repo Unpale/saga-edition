@@ -36,7 +36,48 @@
         "skillUse": "use-the-force-mystical-link"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "A Force power returns",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-mystical-link"
+        ],
+        "asks": true,
+        "regains": "power"
+      },
+      {
+        "label": "A Force Point for this encounter",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-mystical-link"
+        ],
+        "asks": true,
+        "regains": "forcePoint"
+      },
+      {
+        "label": "An extra die on one Use the Force check",
+        "applies": "self",
+        "duration": "encounter",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-mystical-link"
+        ],
+        "asks": true,
+        "endsWhenChosen": true,
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "kind": "rollTwice",
+            "keep": "better"
+          }
+        ]
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

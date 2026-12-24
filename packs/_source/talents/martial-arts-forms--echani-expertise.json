@@ -16,8 +16,8 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "critRange",
-        "value": 19,
+        "target": "crit.wider",
+        "value": 1,
         "condition": "",
         "group": "Unarmed",
         "useSkill": "",

@@ -362,6 +362,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1113,30 +1123,7 @@
             "skillUse": "persuasion-hesitate"
           }
         ],
-        "effects": [
-          {
-            "label": "",
-            "applies": "target",
-            "duration": "manual",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Hesitating until the end of your next turn: taking a standard action also costs your swift action.",
-            "modifiers": [
-              {
-                "target": "speed",
-                "value": -2,
-                "condition": "",
-                "group": "",
-                "useSkill": ""
-              }
-            ],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
@@ -1304,26 +1291,6 @@
             "versusKinds": [
               "persuasion"
             ]
-          },
-          {
-            "target": "skill.deception",
-            "value": 0,
-            "condition": "after a successful feint, the target is flat-footed against you until the end of your next turn",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "deception-feint"
           }
         ],
         "effects": [
@@ -1340,7 +1307,11 @@
             "text": "",
             "modifiers": [],
             "action": "",
-            "flatFooted": true
+            "flatFooted": true,
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "deception-feint"
+            ]
           }
         ],
         "grantedSkills": [],

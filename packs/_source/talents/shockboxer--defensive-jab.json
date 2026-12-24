@@ -23,7 +23,11 @@
         "duration": "manual",
         "label": "Unarmed and fighting defensively",
         "grants": "meleeAttack",
-        "action": "free"
+        "action": "free",
+        "needsState": "fightingDefensively",
+        "grantUnarmed": true,
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

@@ -81,6 +81,99 @@
         "atResult": 0,
         "endsOn": "attack",
         "cost": "forcePoint"
+      },
+      {
+        "label": "DC 15: move 2",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atResult": 15,
+        "text": "Move up to 2 squares without provoking attacks of opportunity, then one lightsaber attack on an adjacent enemy."
+      },
+      {
+        "label": "DC 20: move 4",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atResult": 20,
+        "text": "Move up to 4 squares without provoking attacks of opportunity, then one lightsaber attack on an adjacent enemy."
+      },
+      {
+        "label": "DC 25: move 6",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atResult": 25,
+        "text": "Move up to 6 squares without provoking attacks of opportunity, then one lightsaber attack on an adjacent enemy."
+      },
+      {
+        "label": "DC 30: move 8",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atResult": 30,
+        "text": "Move up to 8 squares without provoking attacks of opportunity, then one lightsaber attack on an adjacent enemy."
+      },
+      {
+        "label": "Swoop",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Hawk-Bat Swoop"
+        ],
+        "needsEffect": "DC 15: move",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
+      },
+      {
+        "label": "Swoop",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Hawk-Bat Swoop"
+        ],
+        "needsEffect": "DC 20: move",
+        "grants": "move",
+        "grantSquares": "4",
+        "grantSafe": true
+      },
+      {
+        "label": "Swoop",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Hawk-Bat Swoop"
+        ],
+        "needsEffect": "DC 25: move",
+        "grants": "move",
+        "grantSquares": "6",
+        "grantSafe": true
+      },
+      {
+        "label": "Swoop",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Hawk-Bat Swoop"
+        ],
+        "needsEffect": "DC 30: move",
+        "grants": "move",
+        "grantSquares": "8",
+        "grantSafe": true
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Ataru: move 2 squares",
+        "trigger": "attack",
+        "triggerTags": [
+          "Hawk-Bat Swoop"
+        ],
+        "needsItem": "Ataru",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
       }
     ],
     "description": "<p>Lightsaber form power. You move a number of squares set by the check without provoking attacks of opportunity; if you end adjacent to an enemy you may make one lightsaber melee attack against it.</p>",

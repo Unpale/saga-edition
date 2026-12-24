@@ -18,29 +18,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "once per turn, instead of an attack of opportunity: target -5 Reflex Defense",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [
-          "opportunity"
-        ],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "",
@@ -65,7 +43,8 @@
         "action": "",
         "anchor": "recipient",
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "sacrifices": true
       }
     ],
     "bonusTrainedSkills": 0,

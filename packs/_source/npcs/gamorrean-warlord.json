@@ -460,6 +460,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -561,9 +571,8 @@
         "action": "",
         "actionTimes": 1,
         "knows": [
-          "Gamorrean (spoken only)",
-          "understands",
-          "reads and writes Basic but cannot speak it"
+          "Gamorrean",
+          "Basic (cannot speak)"
         ],
         "withholdsFeats": [
           "Weapon Proficiency (Pistols)",
@@ -952,31 +961,7 @@
         "grantedSkills": [],
         "rules": [],
         "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
-        "effects": [
-          {
-            "label": "",
-            "applies": "enemies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Cannot attack anyone within 6 squares of {source} except {source}.",
-            "modifiers": [
-              {
-                "target": "attack.all",
-                "value": 0,
-                "type": "",
-                "condition": "you may not attack anyone within 6 squares of {source} except {source}",
-                "group": "",
-                "useSkill": ""
-              }
-            ],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1015,7 +1000,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, allies in sight gain a +1 morale bonus on attack rolls and skill checks for the rest of the encounter, or until you are unconscious or dead. They need not stay in sight. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -1027,7 +1012,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Inspired by {source}.",
+            "text": "Inspired by {source}. Ends if {source} falls unconscious or dies.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1046,7 +1031,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,

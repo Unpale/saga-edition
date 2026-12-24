@@ -20,7 +20,7 @@
       {
         "target": "skill.useTheForce",
         "value": 2,
-        "condition": "with a lightsaber you built",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "morale",
@@ -39,6 +39,9 @@
         "onlyFor": [
           "Block",
           "Deflect"
+        ],
+        "state": [
+          "holdingBuiltLightsaber"
         ]
       }
     ],

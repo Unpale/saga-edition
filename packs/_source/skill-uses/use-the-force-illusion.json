@@ -91,6 +91,9 @@
         "blocksUse": false
       }
     ],
-    "costsForce": true
+    "costsForce": true,
+    "effectKinds": [
+      "mindAffecting"
+    ]
   }
 }

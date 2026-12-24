@@ -22,7 +22,7 @@
     "description": "<p>Your Force Cloak can cover a number of creatures, including you, equal to your character level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
-        "label": "",
+        "label": "Cover you and your allies",
         "applies": "allies",
         "duration": "round",
         "steps": 0,
@@ -33,7 +33,13 @@
         "addTo": "",
         "text": "Inside {source}'s Force Cloak: shielded from electronic surveillance, sensors and communications.",
         "modifiers": [],
-        "action": ""
+        "action": "swift"
+      },
+      {
+        "applies": "self",
+        "duration": "round",
+        "alongside": true,
+        "text": "Shielded from electronic surveillance, sensors and communications."
       }
     ],
     "maxUses": 1,

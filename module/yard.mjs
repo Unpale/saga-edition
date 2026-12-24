@@ -178,7 +178,7 @@ export function yardNeed(p, step, actor, crafter) {
     const weapon = (step.weapon && R.droid.weaponDegrees.includes(actor.system.droid?.degree)) ? R.droid.weapon : 0;
     return { dc: row.dc + own + weapon, hours: row.hours, take10: true, shared: false, skills: row.skills ?? ["mechanics"] };
   }
-  if ( step.kind === "vfit" ) { const n = vfitNeed(p, step, actor, crafter); return { dc: n.dc, hours: Math.max(1, Math.round(n.days * day)), take10: true, shared: false }; }
+  if ( step.kind === "vfit" ) { const n = vfitNeed(p, step, actor, crafter); return { dc: n.dc, hours: Math.max(1, Math.round(n.days * day * (1 - Math.min(90, crafter?.system.modifiers?.totals?.["install.time"] ?? 0) / 100))), take10: true, shared: false }; }
   if ( step.kind === "vremove" ) { const n = installNeed({ ep: step.ep, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.ep }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
   // Giving up cargo or pods is taking something out: half as long as fitting what it frees would take, with no check and no cost.
   if ( step.kind === "vgain" ) { const n = installNeed({ ep: step.n ?? 0, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.n ?? 0 }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }

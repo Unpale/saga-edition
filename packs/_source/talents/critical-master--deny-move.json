@@ -21,7 +21,7 @@
       {
         "label": "",
         "applies": "target",
-        "duration": "round",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "crit",
@@ -30,7 +30,11 @@
         "addTo": "",
         "text": "Cannot move on its next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "statuses": [
+          "immobilized"
+        ],
+        "anchor": "recipient"
       }
     ],
     "grantedSkills": [],

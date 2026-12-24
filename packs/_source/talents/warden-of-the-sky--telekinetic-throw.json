@@ -17,20 +17,11 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "After a successful Throw",
+        "label": "Put them down",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": "",
-        "prone": true,
-        "pushes": 3
+        "trigger": "throws",
+        "placesBeyond": 3
       }
     ],
     "grantedSkills": [],

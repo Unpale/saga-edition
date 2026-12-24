@@ -17,11 +17,19 @@
     "weaponGroup": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Trait finished (an hour's work)",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "raisesDarkSide": 1
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point and 1 hour to give an object one trait from the Sith Alchemy table (armor, weapon or abomination traits), raising your Dark Side Score by 1. One modification at a time, one benefit per object.</p><p><em>Not automated.</em></p>",
+    "description": "<p>Spend a Force Point and an hour of uninterrupted work to give dark armor, a Sith weapon or a Sith abomination one trait from the Sith Alchemy table. Your Dark Side Score rises by 1. One modification at a time, normally one trait for each object, and never the same trait twice.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -42,7 +42,7 @@
       {
         "label": "Second wind",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -63,8 +63,12 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "rules": [
+          "secondWindAnytime"
+        ]
       }
-    ]
+    ],
+    "reach": 1
   }
 }

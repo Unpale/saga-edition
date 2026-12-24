@@ -27,6 +27,13 @@
         "action": "standard",
         "grantTo": "allies",
         "givesAction": "move"
+      },
+      {
+        "label": "Initiative again in place of the move action, the better counts",
+        "applies": "self",
+        "duration": "manual",
+        "grantTo": "allies",
+        "rerollsInitiative": "better"
       }
     ],
     "grantedSkills": [],

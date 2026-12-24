@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, you and allies within 6 squares gain +1 to all defenses until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, you and allies within 6 squares gain +1 Force bonus to all defenses until the encounter ends. An ally has it only while within 6 squares of you. It ends if you fall unconscious or die.</p>",
     "effects": [
       {
         "label": "Allies",
@@ -31,7 +31,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Lasts while within 6 squares of {source}.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.all",
@@ -39,7 +39,10 @@
             "type": "force",
             "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ],
         "action": "",

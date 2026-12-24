@@ -16,28 +16,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "with a light lightsaber against a melee attack",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "use-the-force-block"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Blocked with a light lightsaber",
@@ -49,23 +28,20 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Cannot make melee attacks while adjacent to {source}; ends if {source} moves, attacks or acts.",
-        "modifiers": [
-          {
-            "target": "attack.melee",
-            "value": 0,
-            "condition": "cannot make melee attacks while adjacent to {source}",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "text": "",
+        "modifiers": [],
         "action": "",
-        "trigger": "attacked",
-        "triggerWhen": [
-          "melee",
-          "adjacent"
+        "trigger": "useSuccess",
+        "triggerWhen": [],
+        "asks": false,
+        "anchor": "recipient",
+        "needsState": "holdingLightLightsaber",
+        "triggerTags": [
+          "use-the-force-block"
         ],
-        "asks": true
+        "noAttackOn": "melee",
+        "noAttackWithin": 1,
+        "endsWhenTried": "any"
       }
     ],
     "grantedSkills": [],

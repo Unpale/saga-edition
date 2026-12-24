@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Gear you buy has 50% more hit points and +5 DR. Allies get +2 on Mechanics checks on items you bought.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>All gear you buy has 50% more hit points than normal and 5 more DR. An ally who makes a Mechanics check on an object you bought gains a +2 equipment bonus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

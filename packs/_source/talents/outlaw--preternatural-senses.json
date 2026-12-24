@@ -19,7 +19,7 @@
       {
         "label": "Reflex",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -42,7 +42,7 @@
       {
         "label": "Fortitude",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -65,7 +65,7 @@
       {
         "label": "Will",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",

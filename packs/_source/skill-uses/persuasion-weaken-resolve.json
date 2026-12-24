@@ -36,7 +36,7 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "round",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
     "effects": [
       {
@@ -49,7 +49,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Flees from the user.",
+        "text": "Flees from the user at top speed. Ends if wounded, or at once for a Force Point.",
         "modifiers": [],
         "atResult": 0,
         "endsOn": "",
@@ -63,8 +63,21 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ],
+        "blocksActions": [
+          "standard",
+          "swift"
+        ],
+        "endsWhenHurt": true
       }
+    ],
+    "effectKinds": [
+      "mindAffecting",
+      "fear"
     ]
   }
 }

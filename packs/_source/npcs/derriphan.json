@@ -318,7 +318,7 @@
           }
         ],
         "damage": "",
-        "halfOnMiss": false,
+        "halfOnMiss": true,
         "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
         "action": "standard",
         "actionTimes": 1,
@@ -375,7 +375,8 @@
         "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
         "sizeBonus": true,
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "keepNeedsHit": true
       },
       "effects": [],
       "folder": null,
@@ -416,7 +417,7 @@
           }
         ],
         "damage": "",
-        "halfOnMiss": false,
+        "halfOnMiss": true,
         "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
         "action": "standard",
         "actionTimes": 1,
@@ -473,7 +474,8 @@
         "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
         "sizeBonus": true,
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "keepNeedsHit": true
       },
       "effects": [],
       "folder": null,
@@ -608,7 +610,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -625,6 +632,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -728,10 +758,23 @@
       "system": {
         "description": "<p>A creature that targets it with a [Mind-Affecting] Force power takes 3d8 Force damage at once.</p>",
         "defense": "",
-        "damage": "3d8",
+        "damage": "",
         "trigger": "It is targeted by a [Mind-Affecting] Force power: set against the power's user.",
         "keywords": [
           "Force"
+        ],
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "label": "Dark Backlash",
+            "trigger": "powered",
+            "triggerTags": [
+              "mindAffecting"
+            ],
+            "damage": "3d8",
+            "damageKind": "force"
+          }
         ]
       },
       "folder": null,
@@ -743,7 +786,7 @@
       "type": "hazard",
       "img": "icons/svg/hazard.svg",
       "system": {
-        "description": "<p>As a standard action it attacks an adjacent creature at +9 against Reflex Defense; on a hit it enters and possesses that creature's body.</p>",
+        "description": "<p>As a standard action it attacks an adjacent creature at +9 against Reflex Defense; on a hit it enters that creature's body, and can no longer be targeted by attacks or skill checks.</p><p>Each round on its turn it makes one attack at +9 against the creature's Will Defense: 3d8 Force damage, half on a miss. At 0 hit points the creature is not down: it is restored to full hit points and the Derriphan controls all its actions.</p><p>It may use both its own and its host's Force powers, and the better of the two Use the Force bonuses; the host's Dark Side Score equals its Wisdom while possessed. When the host is brought to 0 hit points, the Derriphan comes out as a reaction, in an adjacent square of its choice.</p>",
         "action": "standard",
         "attack": 9,
         "defense": "reflex",

@@ -32,11 +32,14 @@ export function configureGround() {
     static getMovementCostFunction(token, options) {
       const base = super.getMovementCostFunction(token, options);
       // (Ground that cannot be crossed at all is no easier for the sure-footed.)
-      let usual = token?.actor?.system?.rules?.has?.("surefooted") ? (from, to, distance, segment) => Number.isFinite(segment?.terrain?.difficulty ?? 1) ? distance * Math.min(1, segment?.terrain?.difficulty ?? 1) : Infinity : base;
+      let usual = (token?.actor?.system?.rules?.has?.("surefooted") || token?.actor?.effects?.some(e => e.active && [...(e.flags?.[ID]?.rules ?? [])].includes("surefooted"))) ? (from, to, distance, segment) => Number.isFinite(segment?.terrain?.difficulty ?? 1) ? distance * Math.min(1, segment?.terrain?.difficulty ?? 1) : Infinity : base;
       const scene = token?.parent, grid = globalThis.canvas?.grid, at = to => { try { const p = grid.getCenterPoint(to); return { x: p.x, y: p.y, elevation: to.k ?? token.elevation ?? 0 }; } catch { return null; } };
       // Difficult ground of its own making: as plain ground to it.
       const own = token?.actor ? (scene?.regions ?? []).filter(r => r.flags?.[ID]?.maker === token.actor.uuid) : [];
       if ( own.length && grid ) { const was = usual; usual = (from, to, distance, segment) => { const p = at(to); return (p && own.some(r => r.testPoint?.(p))) ? distance : was(from, to, distance, segment); }; }
+      // Somebody's zone that is difficult ground for the other side: a square of it costs twice, once however rough it was.
+      const hard = (token?.actor && grid && !(token.actor.system.rules?.has?.("surefooted") || token.actor.effects.some(e => e.active && [...(e.flags?.[ID]?.rules ?? [])].includes("surefooted")))) ? (globalThis.SAGA_roughZones?.(token) ?? []) : [];
+      if ( hard.length ) { const was = usual; usual = (from, to, distance, segment) => { const p = at(to), cost = was(from, to, distance, segment); return (p && hard.some(z => (p.x > z.x) && (p.x < z.x + z.w) && (p.y > z.y) && (p.y < z.y + z.h))) ? Math.max(cost, distance * 2) : cost; }; }
       // The first square of difficult ground in a move as plain ground (Trailblazer).
       if ( (token?.actor?.system?.modifiers?.totals?.["rough.first"] ?? 0) > 0 ) {
         const was = usual; let spared = false;

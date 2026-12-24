@@ -65,6 +65,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "inSight": true
   }
 }

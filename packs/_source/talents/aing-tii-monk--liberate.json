@@ -30,7 +30,7 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": "",
+        "action": "swift",
         "removes": [
           "grabbed",
           "grappled",

@@ -39,7 +39,8 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 99
       }
     ],
     "grantedSkills": [],

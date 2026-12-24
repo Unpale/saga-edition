@@ -38,6 +38,19 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Shields read",
+        "applies": "self",
+        "duration": "thisTurn",
+        "atMargin": 0,
+        "modifiers": [
+          {
+            "target": "ignore.shield",
+            "value": 5
+          }
+        ]
+      }
+    ]
   }
 }

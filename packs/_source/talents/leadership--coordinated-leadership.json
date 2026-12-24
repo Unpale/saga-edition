@@ -20,18 +20,10 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "Choose the talent",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Bonuses from {source}'s chosen Leadership talent are untyped and stack with other leaders' bonuses.",
-        "modifiers": [],
-        "action": ""
+        "untypes": "Leadership"
       }
     ],
     "grantedSkills": [],

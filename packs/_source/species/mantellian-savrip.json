@@ -77,30 +77,6 @@
         "confirm": false,
         "dice": 0,
         "weaponNames": []
-      },
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "Poison: if claws damage a living target, roll 1d20 + character level vs its Fortitude; hit moves it -1 condition step",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "natural"
-        ],
-        "action": "",
-        "confirm": true,
-        "state": [],
-        "dice": 0
       }
     ],
     "effects": [
@@ -148,14 +124,24 @@
         "applies": "target",
         "duration": "manual",
         "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Poisoned by {source}'s claws: -1 step on the condition track; at the end of the track you are immobilized, not unconscious.",
-        "modifiers": [],
-        "action": ""
+        "text": "Poisoned by {source}'s claws: -1 step on the condition track. At the end of the track you are immobilized, not unconscious.",
+        "trigger": "damage",
+        "triggerWhen": [
+          "natural"
+        ],
+        "triggerUnless": [
+          "targetDroid",
+          "targetVehicle"
+        ],
+        "asks": true,
+        "strikeOnHit": true,
+        "strikeAttack": "@level",
+        "strikeVersus": "fortitude",
+        "strikeWithin": 1,
+        "strikeKinds": [
+          "poison"
+        ],
+        "bottomStatus": "immobilized"
       }
     ],
     "description": "<p><strong>Ability modifiers:</strong> +4 Str, +4 Con, -2 Dex, -4 Int, -4 Wis, -4 Cha. <strong>Size:</strong> Large. <strong>Speed:</strong> 8 squares. <strong>Languages:</strong> Savrip.</p><p>Natural Armor: +2 natural armor bonus to Reflex Defense, stacking with armor. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Poison: a living target damaged by the claws is attacked with 1d20 + character level against Fortitude Defense; on a hit it moves -1 step on the condition track, and at the end of the track it is immobilized rather than unconscious. Primitive: no starting proficiency with pistols, rifles or heavy weapons. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage for 5 + Con modifier rounds; no patient skills; afterwards -1 persistent step until 10 minutes of rest.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",

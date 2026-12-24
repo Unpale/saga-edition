@@ -19,18 +19,11 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "Skilled Advisor",
-        "text": "Gains a temporary Force Point at the end of its next turn; lost if unspent when the encounter ends.",
-        "modifiers": [],
-        "action": ""
+        "label": "The ally you advised gains a Force Point",
+        "applies": "self",
+        "duration": "manual",
+        "grantTo": "ally",
+        "regains": "forcePoint"
       }
     ],
     "grantedSkills": [],

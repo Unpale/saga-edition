@@ -939,7 +939,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -970,7 +970,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1001,7 +1001,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1028,6 +1028,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
@@ -1093,7 +1114,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1124,7 +1145,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1155,7 +1176,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1182,6 +1203,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
@@ -1226,7 +1268,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",

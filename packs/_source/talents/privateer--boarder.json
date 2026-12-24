@@ -22,10 +22,11 @@
         "max": 1,
         "when": [
           "ranged",
-          "cover"
+          "cover",
+          "aboardStarship"
         ],
         "confirm": true,
-        "condition": "aboard a starship or station, against cover that is not improved"
+        "condition": "against cover that is not improved"
       }
     ],
     "effects": [],

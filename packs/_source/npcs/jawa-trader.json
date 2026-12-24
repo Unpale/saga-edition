@@ -238,16 +238,20 @@
             "target": "damage.all",
             "value": 0,
             "formula": "@halfLevel",
-            "condition": "Scavenger: against a droid or vehicle",
+            "condition": "Scavenger",
             "group": "",
             "useSkill": "",
             "when": [
               "ion"
             ],
             "action": "",
-            "confirm": true,
+            "confirm": false,
             "state": [],
-            "dice": 0
+            "dice": 0,
+            "whenAny": [
+              "targetDroid",
+              "targetVehicle"
+            ]
           },
           {
             "target": "skill.mechanics",

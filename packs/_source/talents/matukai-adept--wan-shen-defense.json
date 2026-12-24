@@ -30,11 +30,21 @@
         "modifiers": [
           {
             "target": "defense.reflex",
-            "value": 1,
-            "condition": "against melee attacks, +1 per time this talent is taken (max +3); not when flat-footed",
+            "value": 0,
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": "deflection"
+            "type": "deflection",
+            "formula": "min(3, @owned.wanShenDefense)",
+            "when": [
+              "melee"
+            ],
+            "holding": [
+              "Wan-Shen"
+            ],
+            "state": [
+              "notFlatFooted"
+            ]
           }
         ],
         "action": ""

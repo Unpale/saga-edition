@@ -36,22 +36,7 @@
         "skillUse": "use-the-force-revelation"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Silhouetted: loses concealment bonuses to Reflex Defense.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

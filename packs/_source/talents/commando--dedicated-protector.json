@@ -20,7 +20,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "target",
         "duration": "encounter",
         "steps": 0,
         "tempHp": "",
@@ -33,19 +33,19 @@
           {
             "target": "defense.reflex",
             "value": 1,
-            "condition": "while adjacent to {source}",
-            "group": "",
-            "useSkill": "",
-            "type": "morale"
+            "type": "morale",
+            "nearSquares": 1,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ],
-        "action": ""
+        "action": "free"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, pick an ally within 6 squares. For the encounter it gets +1 Reflex Defense while adjacent to you. Each creature can be chosen once per encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, pick an ally within 6 squares. For the encounter it gains +1 morale bonus to Reflex Defense while adjacent to you. Each creature can be chosen once per encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

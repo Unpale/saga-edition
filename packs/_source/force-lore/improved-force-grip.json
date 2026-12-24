@@ -25,9 +25,10 @@
         "label": "One more round without concentrating",
         "cost": "forcePoint",
         "action": "free",
-        "trigger": "",
+        "trigger": "turnStart",
         "extendsPower": "Force Grip",
-        "powerFor": []
+        "powerFor": [],
+        "needsEffect": "Maintaining Force Grip"
       }
     ],
     "action": "",

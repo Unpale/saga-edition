@@ -23,39 +23,46 @@
     "description": "<p>The Inspire Fear penalty becomes -5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
-        "label": "",
         "applies": "enemies",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+        "addTo": "Inspire Fear I",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "formula": "0 - 3 * min(1, max(0, @level - @recipient.level + 1))",
+            "condition": "against {source}",
+            "versus": "source"
+          },
+          {
+            "target": "skill.all",
+            "formula": "0 - 3 * min(1, max(0, @level - @recipient.level + 1))",
+            "condition": "opposed checks and Use the Force checks against {source}",
+            "versus": "source"
+          }
+        ]
+      },
+      {
+        "label": "Terrified and unable to get away: 5 more",
+        "applies": "target",
+        "duration": "round",
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ],
         "modifiers": [
           {
             "target": "attack.all",
             "value": -5,
-            "type": "",
             "condition": "against {source}",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
+            "versus": "source"
           },
           {
             "target": "skill.all",
             "value": -5,
-            "type": "",
             "condition": "opposed checks and Use the Force checks against {source}",
-            "group": "",
-            "useSkill": "",
-            "versus": "source",
-            "special": ""
+            "versus": "source"
           }
-        ],
-        "action": ""
+        ]
       }
     ],
     "maxUses": 1,

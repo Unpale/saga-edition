@@ -178,7 +178,8 @@
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack that becomes a critical hit if the attack roll beats the target's Reflex Defense by a margin set by the check.</p>",
     "attacks": 1,
-    "range": 1
+    "range": 1,
+    "notDarkWith": "Vaapad"
   },
   "effects": [],
   "folder": null,

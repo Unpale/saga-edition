@@ -18,26 +18,14 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "enemies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Within 10 squares of {source}: -2 on Stealth checks.",
-        "modifiers": [
-          {
-            "target": "skill.stealth",
-            "value": -2,
-            "condition": "within 10 squares of {source} (does not stack with other Darkness Dweller penalties)",
-            "group": "",
-            "useSkill": ""
-          }
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "foeCheck",
+        "triggerTags": [
+          "stealth"
         ],
-        "action": ""
+        "triggerNear": 10,
+        "addsToRoll": "0 - 2"
       }
     ],
     "bonusTrainedSkills": 0,

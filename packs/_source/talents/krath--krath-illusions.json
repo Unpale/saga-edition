@@ -18,26 +18,14 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Illusion: swift action to halve the size penalty (minimum -1)",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "swift",
-        "onlyFor": [
-          "use-the-force-illusion"
-        ]
+        "target": "use.halfAdjust",
+        "skillUse": "use-the-force-illusion"
       }
     ],
     "effects": [],
@@ -49,7 +37,7 @@
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "",
-    "action": "swift",
+    "action": "",
     "actionTimes": 1
   },
   "effects": [],

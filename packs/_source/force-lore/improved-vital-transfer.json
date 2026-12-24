@@ -34,7 +34,8 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "",
-        "saysTarget": "One creature within 6 squares and in line of sight, not yourself"
+        "saysTarget": "One creature within 6 squares and in line of sight, not yourself",
+        "rangeTimes": 6
       }
     ],
     "action": "",

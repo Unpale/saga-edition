@@ -221,6 +221,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1127,23 +1137,30 @@
         "description": "<p>Spend two swift actions to let one ally take a standard or move action immediately.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "An ally acts now",
+            "label": "A standard action for an ally",
             "applies": "self",
             "duration": "manual",
             "text": "",
             "modifiers": [],
-            "action": "swift",
+            "action": "",
             "actionTimes": 2,
             "grantTo": "ally",
             "givesAction": "standard"
+          },
+          {
+            "label": "A move action for an ally",
+            "applies": "self",
+            "duration": "manual",
+            "grantTo": "ally",
+            "givesAction": "move"
           }
         ],
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "",
-        "actionTimes": 1,
+        "action": "swift",
+        "actionTimes": 2,
         "shortcut": "combat"
       },
       "effects": [],
@@ -1173,7 +1190,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, allies in sight gain a +1 morale bonus on attack rolls and skill checks for the rest of the encounter, or until you are unconscious or dead. They need not stay in sight. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -1185,7 +1202,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Inspired by {source}.",
+            "text": "Inspired by {source}. Ends if {source} falls unconscious or dies.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1204,7 +1221,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1242,7 +1260,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Opponents of your level or lower take -1 on attack rolls, opposed skill checks and Use the Force checks against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Opponents of your level or lower take -1 on attack rolls and opposed skill checks against you, and on Use the Force checks to use Force powers against you. Mind-affecting fear.</p>",
         "effects": [
           {
             "label": "",
@@ -1254,30 +1272,38 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+            "text": "Shaken by {source}'s reputation.",
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": -1,
+                "value": 0,
                 "type": "",
                 "condition": "against {source}",
                 "group": "",
                 "useSkill": "",
                 "versus": "source",
-                "special": ""
+                "special": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
               },
               {
                 "target": "skill.all",
-                "value": -1,
+                "value": 0,
                 "type": "",
                 "condition": "opposed checks and Use the Force checks against {source}",
                 "group": "",
                 "useSkill": "",
                 "versus": "source",
-                "special": ""
+                "special": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "initiative",
+            "within": 99,
+            "strikeKinds": [
+              "mindAffecting",
+              "fear"
+            ]
           }
         ],
         "maxUses": 1,
@@ -1319,39 +1345,23 @@
         "description": "<p>The Inspire Fear penalty becomes -2.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "",
             "applies": "enemies",
             "duration": "encounter",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+            "addTo": "Inspire Fear I",
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": -2,
-                "type": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))",
                 "condition": "against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
+                "versus": "source"
               },
               {
                 "target": "skill.all",
-                "value": -2,
-                "type": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))",
                 "condition": "opposed checks and Use the Force checks against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
+                "versus": "source"
               }
-            ],
-            "action": ""
+            ]
           }
         ],
         "maxUses": 1,
@@ -1394,39 +1404,46 @@
         "description": "<p>The Inspire Fear penalty becomes -5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "",
             "applies": "enemies",
             "duration": "encounter",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+            "addTo": "Inspire Fear I",
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "formula": "0 - 3 * min(1, max(0, @level - @recipient.level + 1))",
+                "condition": "against {source}",
+                "versus": "source"
+              },
+              {
+                "target": "skill.all",
+                "formula": "0 - 3 * min(1, max(0, @level - @recipient.level + 1))",
+                "condition": "opposed checks and Use the Force checks against {source}",
+                "versus": "source"
+              }
+            ]
+          },
+          {
+            "label": "Terrified and unable to get away: 5 more",
+            "applies": "target",
+            "duration": "round",
+            "strikeKinds": [
+              "mindAffecting",
+              "fear"
+            ],
             "modifiers": [
               {
                 "target": "attack.all",
                 "value": -5,
-                "type": "",
                 "condition": "against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
+                "versus": "source"
               },
               {
                 "target": "skill.all",
                 "value": -5,
-                "type": "",
                 "condition": "opposed checks and Use the Force checks against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
+                "versus": "source"
               }
-            ],
-            "action": ""
+            ]
           }
         ],
         "maxUses": 1,
@@ -1504,7 +1521,7 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "",
+        "action": "swift",
         "actionTimes": 1
       },
       "effects": [],
@@ -1645,38 +1662,31 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.persuasion",
-            "value": 0,
-            "type": "",
-            "condition": "your minions may reroll their intimidate checks; the second result stands",
-            "group": "",
-            "useSkill": "",
-            "kind": "reroll",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "persuasion-intimidate"
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Your minions may reroll Persuasion checks made to intimidate, accepting the second result.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>Your minions may reroll Persuasion checks made to intimidate, accepting the second result even if it is worse.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "One of your minions",
+            "applies": "allies",
+            "duration": "manual",
+            "modifiers": [
+              {
+                "target": "skill.persuasion",
+                "kind": "reroll",
+                "condition": "the second result stands",
+                "skillUse": "persuasion-intimidate"
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,

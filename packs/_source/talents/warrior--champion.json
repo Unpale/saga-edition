@@ -19,48 +19,17 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "secondWind",
-        "value": 0,
-        "condition": "Champion's Pride: also remove one fear or mind-affecting effect",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "Masterful Strike: +2 per 5 points the attack beats Reflex Defense",
-        "group": "",
-        "useSkill": "",
-        "when": [],
-        "action": "",
+        "target": "damage.perFive",
+        "value": 2,
         "unless": [
           "lightsaber"
         ],
+        "when": [
+          "melee"
+        ],
         "confirm": true,
-        "state": [],
-        "dice": 0
+        "per": "encounter",
+        "condition": "Masterful Strike: +2 for every 5 points over Reflex Defense"
       }
     ],
     "effects": [
@@ -79,7 +48,12 @@
         "action": "",
         "trigger": "secondWind",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "endsKinds": [
+          "fear",
+          "mindAffecting"
+        ],
+        "endsCount": 1
       },
       {
         "applies": "self",

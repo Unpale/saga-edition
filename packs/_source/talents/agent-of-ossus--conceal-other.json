@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Buried Presence",
         "applies": "allies",
         "duration": "manual",
         "steps": 0,
@@ -28,9 +28,26 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Shares the effect of {source}'s Buried Presence or Vanish.",
-        "modifiers": [],
-        "action": ""
+        "text": "Shares {source}'s Buried Presence for 1 hour, or until it makes a Use the Force check.",
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 0
+          }
+        ],
+        "action": "free",
+        "immune": [
+          "senseForce"
+        ],
+        "endsOn": "check"
+      },
+      {
+        "label": "Vanish",
+        "applies": "allies",
+        "duration": "round",
+        "action": "free",
+        "text": "Shares {source}'s Vanish: total concealment from the creature {source} vanished from.",
+        "marksAs": "Vanish"
       }
     ],
     "grantedSkills": [],

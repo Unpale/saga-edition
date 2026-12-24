@@ -14,36 +14,13 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.all",
-        "value": 0,
-        "condition": "Improvised Weapon Mastery: no penalty",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "improvised"
-        ],
-        "action": "",
-        "state": [],
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "improvisedProficient"
+    ],
     "description": "<p>No attack penalty with improvised weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

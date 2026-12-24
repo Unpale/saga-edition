@@ -26,9 +26,15 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "May use the withdraw action as a swift action.",
-        "modifiers": [],
-        "action": "swift"
+        "text": "",
+        "modifiers": [
+          {
+            "target": "action.withdraw",
+            "action": "swift"
+          }
+        ],
+        "action": "",
+        "within": 6
       }
     ],
     "grantedSkills": [],

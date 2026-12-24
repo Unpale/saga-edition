@@ -82,21 +82,12 @@
             "markOf": "source"
           }
         ],
-        "action": ""
-      },
-      {
-        "label": "Target",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Spotted by {source}.",
-        "modifiers": [],
-        "action": ""
+        "action": "",
+        "within": 99,
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "perception-spotter"
+        ]
       }
     ],
     "grantedSkills": [],

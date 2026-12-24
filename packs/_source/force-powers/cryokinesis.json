@@ -64,7 +64,8 @@
         "modifiers": [],
         "atResult": 1,
         "onlyKind": "mechanical",
-        "whenKept": "first"
+        "whenKept": "first",
+        "notCrewed": true
       },
       {
         "label": "DC 20: DR -5",

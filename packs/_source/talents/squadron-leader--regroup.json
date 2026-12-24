@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "squad": "squadron"
       }
     ],
     "grantedSkills": [],

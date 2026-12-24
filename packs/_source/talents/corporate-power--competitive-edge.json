@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Allies",
+        "label": "You and the allies you target",
         "applies": "allies",
         "duration": "encounter",
         "steps": 0,
@@ -28,7 +28,10 @@
         "addTo": "",
         "text": "Has the benefits of the Quick Draw feat this encounter.",
         "modifiers": [],
-        "action": ""
+        "action": "free",
+        "rules": [
+          "quickDraw"
+        ]
       },
       {
         "label": "Self",
@@ -42,7 +45,11 @@
         "addTo": "",
         "text": "You have the benefits of the Quick Draw feat this encounter.",
         "modifiers": [],
-        "action": ""
+        "action": "free",
+        "rules": [
+          "quickDraw"
+        ],
+        "alongside": true
       }
     ],
     "grantedSkills": [],

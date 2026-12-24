@@ -1,0 +1,23 @@
+// What the fields of Force powers come to: who has an option, disarms, rebukes, attitudes, and an area that does nothing on a miss.
+import fs from "node:fs"; import path from "node:path";
+const sys = process.argv[2]; let bad = 0; const t = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } };
+const load = async (f, before = "") => import("data:text/javascript," + encodeURIComponent(before + fs.readFileSync(path.join(sys, f), "utf8").replace(/^import .*$/gm, "")));
+const M = await load("module/powerfields.mjs");
+const items = [{ type: "talent", name: "Vaapad" }, { type: "forcePower", name: "Juyo" }];
+t(M.hasItem(items, "vaapad"), "a talent by name"); t(!M.hasItem(items, "Juyo"), "a power is no talent"); t(M.hasItem(items, "Juyo, Vaapad"), "any of several"); t(M.hasItem([], ""), "nothing asked");
+t(M.isShape({ setAction: "fullRound", setArea: "cone" }), "a cone is a way of using it"); t(M.isShape({ onTarget: true, staysChosen: true, modifiers: [] }), "on an ally too");
+t(!M.isShape({ setAction: "free", steps: -1 }), "one that gives something is not"); t(!M.isShape({ onTarget: true, modifiers: [{}] }), "nor one with a bonus"); t(!M.isShape({}), "nor an empty one");
+const slash = { versusBonus: 10, effects: [{ atResult: 20, defensePenalty: 5 }, { atResult: 25, defensePenalty: 8 }, { atResult: 30, defensePenalty: 10 }] };
+t([15, 20, 27, 30, 40].map(n => M.guardOf(slash, n)).join() === "10,5,2,0,0", "what a target adds against a disarm"); t(M.guardOf({}, 20) === 0, "no bonus, none added");
+t(M.guardOf({ versusBonus: 10, effects: [{ cost: "forcePoint", atResult: 1, defensePenalty: 10 }] }, 20) === 10, "a paid option counts only when bought");
+t([19, 20, 24, 25].map(n => M.rebukeOf(n, 20)).join() === ",negates,negates,turns", "a rebuke");
+t([0, 4, 5, 12].map(n => M.attitudeSteps({ attitude: 1, attitudePer: 5 }, n)).join() === "1,1,2,3", "attitude by the margin"); t(M.attitudeSteps({ attitude: 2 }, 20) === 2, "a fixed attitude");
+t(M.thingLeft({ hp: 10, dr: 5 }, 12) === 3, "a weapon hurt"); t(M.thingLeft({ hp: 0, dr: 5 }, 12) === null, "no hit points to lose");
+t(!M.goesOn({ onlyLower: true }, { level: 5 }, { level: 5 }) && M.goesOn({ onlyLower: true }, { level: 5 }, { level: 4 }), "only on a lower level"); t(!M.goesOn({ notCrewed: true }, {}, { crewed: true }), "not a crewed vehicle");
+t(M.underAll("A & B", n => ["A", "B"].includes(n)) && !M.underAll("A & C", n => n === "A"), "under both effects");
+const order = ["tiny", "small", "medium", "large"], thing = (size, s) => ({ system: { size, ...s } });
+t(M.drainable([thing("small", { ammoLeft: 4 }), thing("large", { runLeft: 2 }), thing("small", { ammoLeft: 0 })], "medium", order).length === 1, "what can be drained");
+const A = await load("module/area.mjs", "const COVER_BONUS = { none: 0, cover: 5, improved: 10 }; const ID = '';\n");
+const miss = o => A.areaOutcome({ total: 12, natural: null, minimum: 0, reflex: 20, ...o }).share;
+t(miss({}) === "half", "half on a miss"); t(miss({ halfOnMiss: false }) === "none", "none on a miss"); t(A.areaOutcome({ total: 25, natural: null, minimum: 0, reflex: 20, halfOnMiss: false }).share === "full", "all on a hit");
+console.log(bad ? "force FAILED" : "force passed"); process.exitCode = bad ? 1 : 0;

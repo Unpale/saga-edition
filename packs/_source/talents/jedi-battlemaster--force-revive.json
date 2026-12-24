@@ -20,19 +20,15 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "The ally catches a second wind",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May catch its second wind at once as a reaction, though it still falls unconscious first.",
-        "modifiers": [],
+        "trigger": "allyDrop",
+        "triggerAboutHas": "Battle Meditation",
         "action": "reaction",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "grantTo": "ally",
+        "grants": "secondWind"
       }
     ],
     "grantedSkills": [],
@@ -43,12 +39,10 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat",
-    "answers": [
-      "allyDrop"
-    ]
+    "answers": []
   },
   "effects": [],
   "folder": null,

@@ -54,26 +54,6 @@
         "action": ""
       },
       {
-        "target": "skill.persuasion",
-        "value": 0,
-        "condition": "",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "standard",
-        "skillUse": "persuasion-caamasi"
-      },
-      {
         "target": "skill.useTheForce",
         "value": 0,
         "condition": "Memory Sharing: Force users receive a Caamasi memory with DC 15 as a Reaction",
@@ -93,22 +73,7 @@
         "action": "reaction"
       }
     ],
-    "effects": [
-      {
-        "label": "Pacifism",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "If you make any attack before the start of {source}'s next turn, you move -1 step on the condition track. Mind-affecting.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "description": "<p><strong>Ability modifiers:</strong> +4 Wis, -2 Str, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Caamasi.</p><p>Memory Sharing: can share immersive memories (Memnii) with an adjacent willing Caamasi after a Full-Round Action; a recipient gains favorable circumstances on Knowledge checks about the memory; Force users may receive one with a DC 15 Use the Force check as a Reaction. Pacifism: Standard Action, Persuasion check against the Will Defense of a target in sight that can hear and understand it; if it succeeds, the target moves -1 step on the condition track if it attacks before the Caamasi's next turn (mind-affecting; one Caamasi per target at a time). Silver Tongued: may reroll Persuasion checks, keeping the better result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

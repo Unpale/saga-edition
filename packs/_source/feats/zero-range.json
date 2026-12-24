@@ -31,7 +31,7 @@
         "used": 0,
         "target": "attack.ranged",
         "value": 1,
-        "condition": "not with heavy or vehicle weapons",
+        "condition": "not with a heavy weapon",
         "group": "",
         "useSkill": "",
         "when": [
@@ -40,7 +40,10 @@
         "action": "",
         "confirm": true,
         "state": [],
-        "dice": 0
+        "dice": 0,
+        "unless": [
+          "vehicleWeapon"
+        ]
       },
       {
         "kind": "",
@@ -55,7 +58,7 @@
         "used": 0,
         "target": "damage.ranged",
         "value": 0,
-        "condition": "not with heavy or vehicle weapons, Burst Fire or Rapid Shot",
+        "condition": "not with a heavy weapon, Burst Fire or Rapid Shot",
         "group": "",
         "useSkill": "",
         "when": [
@@ -64,7 +67,10 @@
         "action": "",
         "confirm": true,
         "dice": 1,
-        "state": []
+        "state": [],
+        "unless": [
+          "vehicleWeapon"
+        ]
       }
     ],
     "effects": [],

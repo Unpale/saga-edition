@@ -27,8 +27,13 @@
         "triggerTags": [
           "use-the-force-shield-gauntlet-deflect"
         ],
-        "grants": "rangedAttack",
-        "text": "Within 6 squares; not a bolt of autofire."
+        "grants": "theirAttack",
+        "text": "At a target within 6 squares.",
+        "triggerUnless": [
+          "autofire",
+          "area"
+        ],
+        "asks": true
       }
     ],
     "grantedSkills": [],

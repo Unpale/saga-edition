@@ -9,13 +9,19 @@
       {
         "target": "attack.all",
         "value": 2,
-        "condition": "below half its hit points"
+        "condition": "",
+        "state": [
+          "belowHalf"
+        ]
       },
       {
         "target": "damage.all",
         "value": 0,
         "dice": 1,
-        "condition": "below half its hit points"
+        "condition": "",
+        "state": [
+          "belowHalf"
+        ]
       }
     ]
   },

@@ -29,7 +29,10 @@
         "text": "Ignores all concealment.",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "rules": [
+          "ignoresConcealment"
+        ]
       }
     ],
     "grantedSkills": [],

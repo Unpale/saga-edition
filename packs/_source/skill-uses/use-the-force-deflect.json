@@ -60,7 +60,7 @@
         "attitude": 0,
         "flatFooted": false,
         "blocksUse": false,
-        "nextDamage": "none"
+        "nextDamage": "autofire"
       }
     ],
     "guards": true,

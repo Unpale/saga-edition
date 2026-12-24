@@ -32,7 +32,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Rallied by {source}. Only for allies below half hit points.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -59,7 +59,9 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "belowHalfOnly": true,
+        "within": 99
       }
     ],
     "maxUses": 1,

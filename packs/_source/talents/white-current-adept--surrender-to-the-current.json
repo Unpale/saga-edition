@@ -26,9 +26,23 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Can only use Force Powers that target only you; once per turn as a swift action, recover one such spent power.",
+        "text": "Can use only Force powers whose sole target is {source}.",
         "modifiers": [],
-        "action": "swift"
+        "action": "swift",
+        "rules": [
+          "onlySelfPowers"
+        ]
+      },
+      {
+        "label": "Recover a spent power on yourself",
+        "applies": "self",
+        "duration": "manual",
+        "action": "swift",
+        "needsEffect": "Surrender to the Current",
+        "regains": "power",
+        "uses": "1",
+        "usesPer": "turn",
+        "regainsOnly": "selfOnly"
       }
     ],
     "grantedSkills": [],

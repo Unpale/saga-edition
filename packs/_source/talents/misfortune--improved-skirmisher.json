@@ -19,14 +19,14 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "moved at least 2 squares to a new square",
+        "label": "",
         "applies": "self",
         "duration": "round",
         "trigger": "attack",
         "triggerWhen": [
-          "moved"
+          "movedTwo"
         ],
-        "asks": true,
+        "asks": false,
         "modifiers": [
           {
             "target": "defense.all",

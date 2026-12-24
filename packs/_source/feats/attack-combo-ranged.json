@@ -34,7 +34,12 @@
             "dice": 1
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "ranged",
+          "hitBeforeRanged"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

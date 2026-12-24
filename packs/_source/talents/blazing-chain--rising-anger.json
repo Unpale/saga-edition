@@ -17,27 +17,22 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
         "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "trigger": "allyHurt",
+        "asks": true,
+        "action": "reaction",
+        "uses": "1",
+        "usesPer": "round",
+        "endsOn": "attack",
+        "stackTo": 5,
         "modifiers": [
           {
             "target": "attack.all",
             "value": 1,
-            "condition": "next attack only; +1 more per further use before attacking, maximum +5",
-            "group": "",
-            "useSkill": "",
             "type": "morale"
           }
-        ],
-        "action": ""
+        ]
       }
     ],
     "grantedSkills": [],
@@ -51,9 +46,7 @@
     "action": "reaction",
     "actionTimes": 1,
     "shortcut": "combat",
-    "answers": [
-      "allyHurt"
-    ]
+    "answers": []
   },
   "effects": [],
   "folder": null,

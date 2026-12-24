@@ -10,42 +10,37 @@
     "repeatable": false,
     "limit": "",
     "used": false,
-    "activatable": true,
+    "activatable": false,
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "defense.@chosen",
-        "value": 1,
-        "condition": "",
-        "group": "",
-        "useSkill": "",
-        "type": "force",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it you gain +1 to one defense of your choice. One at a time; if destroyed you must wait 24 hours. Switch this on while you carry it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you wear or carry it you gain a +1 Force bonus to one defense of your choice. You can have only one at a time. If it is destroyed, you cannot make another for 24 hours.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "fullRound",
+    "action": "",
     "actionTimes": 1,
-    "practice": true
+    "practice": true,
+    "effects": [
+      {
+        "label": "Talisman",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.@chosen",
+            "value": 1,
+            "type": "force"
+          }
+        ]
+      }
+    ]
   },
   "effects": [],
   "folder": null,

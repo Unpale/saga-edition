@@ -29,7 +29,7 @@
         "used": 0,
         "target": "damage.all",
         "value": 2,
-        "condition": "Droid Hunter (ion weapon: +4, add 2 more)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
@@ -38,7 +38,11 @@
         "action": "",
         "state": [],
         "confirm": false,
-        "dice": 0
+        "dice": 0,
+        "unless": [
+          "ion",
+          "notProficient"
+        ]
       },
       {
         "kind": "",
@@ -53,16 +57,20 @@
         "used": 0,
         "target": "damage.all",
         "value": 4,
-        "condition": "against droids (instead of +2)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
-          "ion"
+          "ion",
+          "targetDroid"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
-        "dice": 0
+        "dice": 0,
+        "unless": [
+          "notProficient"
+        ]
       }
     ],
     "effects": [],

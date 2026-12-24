@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "the attack roll met the damage threshold",
+        "label": "",
         "applies": "target",
         "duration": "manual",
         "steps": -1,
@@ -33,9 +33,10 @@
         "triggerWhen": [
           "unarmed"
         ],
-        "asks": true,
+        "asks": false,
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "triggerDefense": "threshold"
       }
     ],
     "grantedSkills": [],

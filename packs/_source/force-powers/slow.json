@@ -367,9 +367,16 @@
           }
         ],
         "atResult": 30
+      },
+      {
+        "label": "Force Point: -5 to its Fortitude Defense",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "defensePenalty": 5
       }
     ],
-    "description": "<p>Weighs a target down so it moves less far and counts as carrying a heavy load until your next turn begins.</p>",
+    "description": "<p>If your Use the Force check equals or beats the target's Fortitude Defense, its speed drops by an amount set by the result and it counts as carrying a heavy load, until your next turn begins.</p>",
     "sizeBonus": true,
     "range": 12
   },

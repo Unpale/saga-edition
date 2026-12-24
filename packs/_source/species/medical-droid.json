@@ -22,16 +22,7 @@
     "grantedSkills": [
       "treatInjury"
     ],
-    "conditionalFeats": [
-      {
-        "feat": "Skill Focus (Knowledge (Life Sciences))",
-        "skill": "knowledgeLifeSciences"
-      },
-      {
-        "feat": "Skill Focus (Treat Injury)",
-        "skill": "treatInjury"
-      }
-    ],
+    "conditionalFeats": [],
     "languages": "Basic, Binary",
     "rules": [],
     "naturalWeapons": [],
@@ -56,7 +47,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p>Droid chassis, taken in place of a species. A Medium 1st-degree droid. Trained in Treat Injury as a bonus trained skill. If trained in Knowledge (Life Sciences) or Treat Injury it may take Skill Focus in one of them as a bonus feat (only one).</p><p><em>Comes with: Walking, Heuristic Processor, Hand x2, Tool, Improved Sensor Package, Vocabulator.</em></p>",
+    "description": "<p>Droid chassis, taken in place of a species. A Medium 1st-degree droid.</p><p>Ability modifiers: +2 Int, -2 Str; no Constitution score. Speed: 6 squares. Languages: Basic, Binary.</p><p>Hardwired Design: trained in Treat Injury as a bonus trained skill. Conditional Bonus Feat: Skill Focus in Treat Injury or in Knowledge (Life Sciences), whichever is chosen, if trained in that skill; only one of the two.</p><p>Comes with: Walking, Heuristic Processor, Hand x2, Tool, Improved Sensor Package, Vocabulator.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
@@ -64,6 +55,9 @@
     "knows": [
       "Basic",
       "Binary"
+    ],
+    "featChoices": [
+      "Skill Focus (Treat Injury) | Skill Focus (Knowledge (Life Sciences))"
     ]
   },
   "effects": [],

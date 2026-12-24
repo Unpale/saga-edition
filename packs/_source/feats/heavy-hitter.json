@@ -22,7 +22,7 @@
     "rules": [
       "heavyHitter"
     ],
-    "description": "<p>With a weapon emplacement or weapon system, deal +1 damage for every 5 points your attack roll exceeds the target's Reflex Defense. If you exceed its damage threshold, on its next turn it cannot attack and its speed drops by 2 squares (1 at starship scale).</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>With a weapon emplacement or weapon system, deal +1 damage for every 5 points your attack roll exceeds the target's Reflex Defense. If you exceed its damage threshold, on its next turn it cannot attack and its speed drops by 2 squares (1 at starship scale).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

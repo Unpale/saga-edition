@@ -4,7 +4,7 @@
   "type": "trait",
   "img": "icons/svg/pawprint.svg",
   "system": {
-    "description": "<p>When her pups are threatened she rages for 5 + her Constitution modifier rounds (7): +2 on melee attack and damage rolls, +2 Fortitude and Will Defense, -2 Reflex Defense. Afterwards she moves -1 persistent step down the condition track, removed only by 10 minutes of rest.</p>",
+    "description": "<p>When her pups are threatened she rages for 5 + her Constitution modifier rounds: +2 on melee attack and damage rolls, +2 Fortitude and Will Defense, -2 Reflex Defense. Afterwards she moves -1 persistent step down the condition track, removed only by 10 minutes of rest.</p>",
     "shortcut": "combat",
     "effects": [
       {
@@ -64,7 +64,8 @@
           }
         ],
         "stepsAfter": -1,
-        "persistent": true
+        "persistent": true,
+        "roundsFormula": "5 + @abilities.con.mod"
       }
     ]
   },

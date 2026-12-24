@@ -34,7 +34,8 @@
         "group": "",
         "useSkill": "",
         "when": [
-          "fullAttack"
+          "fullAttack",
+          "exotic"
         ],
         "action": "",
         "unless": [],

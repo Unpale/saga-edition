@@ -406,6 +406,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -971,7 +981,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,
@@ -1011,18 +1022,24 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "May make an immediate attack as a reaction against the enemy that just attacked, at {source}'s direction.",
-            "modifiers": [],
-            "action": "reaction"
+            "label": "An ally within 6 squares strikes back",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "attacked",
+            "action": "reaction",
+            "grantTo": "ally",
+            "within": 6,
+            "grants": "attack"
+          },
+          {
+            "label": "An ally within 6 squares strikes back",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "allyAttacked",
+            "action": "reaction",
+            "grantTo": "ally",
+            "within": 6,
+            "grants": "attack"
           }
         ],
         "grantedSkills": [],
@@ -1033,14 +1050,11 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "reaction",
+        "action": "",
         "actionTimes": 1,
         "shortcut": "combat",
-        "answers": [
-          "attacked",
-          "allyAttacked"
-        ],
-        "answersWithin": 6
+        "answers": [],
+        "answersWithin": 0
       },
       "effects": [],
       "folder": null,

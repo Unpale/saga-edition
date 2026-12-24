@@ -19,14 +19,14 @@
       {
         "label": "",
         "applies": "self",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Lasts until your next attack or the end of your next turn.",
+        "text": "",
         "modifiers": [
           {
             "target": "attack.all",
@@ -38,13 +38,14 @@
           }
         ],
         "action": "",
-        "trigger": "missed"
+        "trigger": "missed",
+        "endsOn": "attack"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When an attack misses you, gain +2 on your next attack roll before the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When an attack misses you, gain a +2 morale bonus on your next attack roll before the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -40,7 +40,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 99
       }
     ],
     "maxUses": 1,

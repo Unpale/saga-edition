@@ -17,7 +17,7 @@
     "modifiers": [
       {
         "target": "skill.perception",
-        "formula": "@abilities.cha.mod",
+        "formula": "max(0, @abilities.cha.mod)",
         "keep": "second",
         "max": 1,
         "confirm": true,

@@ -16,42 +16,35 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "round",
-        "max": 1,
-        "used": 0,
-        "target": "attack.ranged",
-        "value": -5,
-        "condition": "Wingman Retribution: reaction vehicle weapon attack against whoever damaged an ally's vehicle",
-        "group": "",
-        "useSkill": "",
-        "when": [],
+        "label": "",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "allyHurt",
+        "triggerWhen": [
+          "targetVehicle"
+        ],
+        "triggerUnless": [
+          "targetCapital"
+        ],
         "action": "reaction",
-        "confirm": true,
-        "state": [],
-        "dice": 0
+        "uses": "1",
+        "usesPer": "round",
+        "grants": "vehicleAttack",
+        "grantBonus": -5
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [
-      "wingmanRetribution"
-    ],
+    "rules": [],
     "description": "<p>Once per round, when an attack damages an ally-piloted vehicle of Colossal size or smaller, make a vehicle weapon attack at -5 against the attacker as a reaction.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1
   },
   "effects": [],

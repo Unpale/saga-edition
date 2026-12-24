@@ -156,7 +156,7 @@
         "applies": "allies",
         "duration": "encounter",
         "steps": 0,
-        "tempHp": "",
+        "tempHp": "2d6",
         "on": "",
         "rollTarget": "",
         "group": "",

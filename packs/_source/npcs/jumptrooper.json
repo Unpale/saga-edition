@@ -291,6 +291,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -832,32 +842,21 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
-        "effects": [
+        "modifiers": [
           {
-            "label": "",
-            "applies": "self",
-            "duration": "manual",
-            "steps": 1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Spent two swift actions to move +1 step on the condition track.",
-            "modifiers": [],
-            "action": "swift"
+            "target": "recover.swift",
+            "value": 1
           }
         ],
+        "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p>",
         "maxUses": 1,
         "usedCount": 0,
-        "action": "swift",
-        "actionTimes": 2,
-        "shortcut": "combat"
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,
@@ -1159,6 +1158,13 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "kind": "reroll",
+            "keep": "second",
+            "condition": "only to perceive ships with sensors; the second result stands"
           }
         ],
         "grantedSkills": [],

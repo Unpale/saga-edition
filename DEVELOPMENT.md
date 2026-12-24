@@ -711,6 +711,11 @@ salvage's `price` (a formula, @cost the droid's) is paid as it is made. A repair
 
 ### Techniques and secrets
 
+What some powers do besides (powerdeeds.mjs, arithmetic in powerfields.mjs): `disarms` with `versusBonus` (buttons to drop, take or damage
+the weapon), `hurls`, `rebukes` (settles the answered power again with `ctx.spared`, or a copy of it with `ctx.reflected`), `drainsItem`,
+`proneAfter`, `endsWhenStruck`. An option that only shapes the use (`isShape`) has its own list beside what the power gives; one with
+`staysChosen` holds each time the power is kept going; `onPulse` waits for the damage of `damageWhen`; `needsItem` asks for a talent.
+
 Fields on a power option's effect (force.mjs, powerShape and settlePower): `moreTargets` (a formula; chosen in a list of
 those within reach, chooseTargets, also for a cone made "chosen"); `rangeTimes`/`rangeAny` against the power's own `range`
 (squares, 0 unmeasured; beyond it is a line on the card); `movesTarget`/`sizeUpTo` on a power's bands and `moveAnywhere`,

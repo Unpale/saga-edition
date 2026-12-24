@@ -66,8 +66,6 @@
         "blocksUse": false
       }
     ],
-    "shownWhen": [
-      "aboard"
-    ]
+    "shownWhen": []
   }
 }

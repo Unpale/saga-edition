@@ -30,7 +30,8 @@
         "addTo": "",
         "text": "Treat {source}'s Safe Zone as difficult terrain.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "inZone": "rough"
       }
     ],
     "grantedSkills": [],

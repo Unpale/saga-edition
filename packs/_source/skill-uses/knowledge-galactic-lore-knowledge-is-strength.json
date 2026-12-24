@@ -41,7 +41,7 @@
     "effects": [
       {
         "label": "+2 attacks against the target",
-        "applies": "self",
+        "applies": "target",
         "duration": "encounter",
         "steps": 0,
         "tempHp": "",
@@ -49,24 +49,8 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "type": "morale",
-            "target": "attack.all",
-            "value": 2,
-            "condition": "against the target of Knowledge is Strength",
-            "group": "",
-            "useSkill": "",
-            "when": [],
-            "onlyFor": [],
-            "formula": "",
-            "dice": 0,
-            "extraDamage": "",
-            "kind": "",
-            "skillUse": ""
-          }
-        ],
+        "text": "{source} has +2 on attack rolls against you.",
+        "modifiers": [],
         "atResult": 0,
         "endsOn": "",
         "atMargin": 0,
@@ -81,6 +65,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "inSight": true
   }
 }

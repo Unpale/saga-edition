@@ -4,11 +4,12 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>When it is killed, it leaves a 2x2-square area of Tibanna gas. Each time a creature enters the area, the gas attacks its Fortitude Defense (+10).</p>",
+    "description": "<p>When it is killed, it leaves a 2x2-square area of Tibanna gas. Each time a creature enters the area, the gas attacks its Fortitude Defense (+10) for 2d6 damage; other Tibanna Mynocks are immune.</p><p>A blaster shot into the cloud (Reflex Defense 10 for one of its squares) burns it up: 4d6 energy damage to every creature in it or next to it.</p>",
     "attack": 10,
     "defense": "fortitude",
     "trigger": "A creature enters the gas area left where it was killed.",
-    "recurrence": "Each time a creature enters the area."
+    "recurrence": "Each time a creature enters the area.",
+    "damage": "2d6"
   },
   "flags": {
     "saga-edition": {

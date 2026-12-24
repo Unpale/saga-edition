@@ -141,6 +141,15 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "forcePoint"
+      },
+      {
+        "label": "Jar'Kai talent: move 2 squares",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": true
       }
     ],
     "description": "<p>Lightsaber form power. You make two lightsaber melee attacks, each against a different enemy. If both hit you gain bonus hit points set by the check. Damage comes off bonus hit points first, and any left vanish at the end of the encounter.</p>",

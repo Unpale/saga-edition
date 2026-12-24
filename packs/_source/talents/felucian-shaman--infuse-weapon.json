@@ -14,20 +14,28 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "force.toDamage",
-        "value": 2,
-        "keep": "second",
-        "max": 1,
-        "when": [
-          "melee"
-        ],
-        "confirm": true,
-        "condition": "an infused weapon: twice the Force Point to damage"
+        "label": "Infuse a weapon",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "action": "fullRound",
+        "text": "An unpowered melee weapon is infused.",
+        "marksWeapon": true,
+        "marksWhich": "unpowered",
+        "modifiers": [
+          {
+            "target": "force.toDamage",
+            "value": 2,
+            "when": [
+              "melee"
+            ]
+          }
+        ]
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

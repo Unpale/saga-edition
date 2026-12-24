@@ -39,23 +39,30 @@
         "extraDamage": "1d6",
         "state": [],
         "confirm": false,
-        "dice": 0
+        "dice": 0,
+        "markedBy": "Adversary Lore"
       }
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "target",
+        "label": "Allies",
+        "applies": "allies",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Takes +1d6 damage from each hit by {source} or allies who can hear {source}.",
-        "modifiers": [],
-        "action": ""
+        "within": 99,
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-adversary-lore"
+        ],
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "extraDamage": "1d6",
+            "condition": "against the target of {source}'s Adversary Lore",
+            "marked": true,
+            "markedBy": "Adversary Lore",
+            "markOf": "source"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

@@ -22,16 +22,7 @@
     "grantedSkills": [
       "perception"
     ],
-    "conditionalFeats": [
-      {
-        "feat": "Skill Focus (Perception)",
-        "skill": "perception"
-      },
-      {
-        "feat": "Skill Focus (Stealth)",
-        "skill": "stealth"
-      }
-    ],
+    "conditionalFeats": [],
     "languages": "Binary (speaks); Basic (understands)",
     "rules": [],
     "naturalWeapons": [],
@@ -66,6 +57,9 @@
     "knows": [
       "Binary (speaks)",
       "Basic (understands)"
+    ],
+    "featChoices": [
+      "Skill Focus (Perception) | Skill Focus (Stealth)"
     ]
   },
   "effects": [],

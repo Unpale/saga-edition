@@ -31,12 +31,17 @@
           {
             "target": "attack.all",
             "value": -2,
-            "condition": "against anyone other than {source}",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "versus": "notSource"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "lightsaber"
+        ]
       }
     ],
     "grantedSkills": [],

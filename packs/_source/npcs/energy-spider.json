@@ -306,7 +306,8 @@
         "onDamage": [
           "Sting"
         ],
-        "special": "Reduced to 0 hit points by the Sting: killed, unless it spends a Force Point to be unconscious instead."
+        "special": "",
+        "killsAtZero": true
       },
       "folder": null,
       "sort": 6000
@@ -350,7 +351,18 @@
         ],
         "effect": "Webbed; it can be pulled into the spider's square (standard action, opposed Grapple check).",
         "special": "Range 6 squares. Webbing: 5 hit points, DR 15/slashing, break DC 25. Escape: opposed Grapple check.",
-        "grabs": "grab"
+        "grabs": "grab",
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "label": "Pull it in",
+            "action": "standard",
+            "needsHold": true,
+            "pulls": 99,
+            "pullsInto": true
+          }
+        ]
       },
       "folder": null,
       "sort": 8000

@@ -36,12 +36,27 @@
         "onlyFor": [
           "Retreating Fire"
         ]
+      },
+      {
+        "target": "attack.ranged",
+        "value": 5,
+        "onlyFor": [
+          "No penalty"
+        ]
       }
     ],
     "effects": [
       {
         "label": "While running or moving twice away from a pursuer",
         "action": "free",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "rangedAttack"
+      },
+      {
+        "label": "No penalty",
+        "action": "free",
+        "cost": "forcePoint",
         "applies": "self",
         "duration": "manual",
         "grants": "rangedAttack"

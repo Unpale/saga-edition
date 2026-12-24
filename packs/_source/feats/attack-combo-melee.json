@@ -37,7 +37,12 @@
             ]
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee",
+          "hitBeforeMelee"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

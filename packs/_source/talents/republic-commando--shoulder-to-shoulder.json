@@ -17,18 +17,20 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "You start your turn beside an ally",
         "applies": "self",
         "duration": "encounter",
         "steps": 0,
-        "tempHp": "@level",
+        "tempHp": "@heroicLevel",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Shoulder to shoulder.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "turnStart",
+        "asks": true
       }
     ],
     "grantedSkills": [],

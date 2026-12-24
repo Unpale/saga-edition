@@ -732,26 +732,20 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "",
             "applies": "target",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Suppressed by {source}.",
+            "duration": "manual",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "hinder"
+            ],
+            "endsOn": "attack",
+            "text": "With the usual -2 for being suppressed: -5 on the next attack.",
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": -5,
-                "condition": "on its next attack (suppressed)",
-                "group": "",
-                "useSkill": ""
+                "value": -3
               }
-            ],
-            "action": ""
+            ]
           }
         ],
         "grantedSkills": [],

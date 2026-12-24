@@ -38,7 +38,19 @@
         "skillUse": "deception-distracting-shout"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "The ally defends with your check",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "allyAttacked",
+        "checkSkill": "deception",
+        "checkDc": "@total + 1",
+        "negates": true,
+        "keepsUse": true
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

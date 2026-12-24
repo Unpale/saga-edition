@@ -12,7 +12,41 @@
       "wis": -2,
       "cha": -2
     },
-    "variants": [],
+    "variants": [
+      {
+        "label": "Younger than middle age",
+        "abilities": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "Middle age (+1 Str, +1 Con)",
+        "abilities": {
+          "str": 1,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      },
+      {
+        "label": "Old or venerable (+2 Str, +2 Con)",
+        "abilities": {
+          "str": 2,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
+      }
+    ],
     "variant": "",
     "classSkills": [],
     "size": "medium",
@@ -23,7 +57,8 @@
     "conditionalFeats": [],
     "languages": "Basic, Feeorin",
     "rules": [
-      "lowLightVision"
+      "lowLightVision",
+      "secondWindUnconscious"
     ],
     "grantsFeats": [],
     "requirements": "",
@@ -57,25 +92,6 @@
         "action": ""
       },
       {
-        "target": "secondWind",
-        "value": 0,
-        "condition": "Inborn Resilience: may catch a Second Wind while unconscious (no action, on its turn); doing so also moves +3 steps on the condition track",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "item",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "skill.perception",
         "value": 0,
         "condition": "Low-light vision: ignores concealment (not total concealment) from darkness",
@@ -88,7 +104,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "item",
+        "per": "",
         "max": 1,
         "used": 0,
         "when": [],
@@ -113,6 +129,14 @@
             "value": 5
           }
         ]
+      },
+      {
+        "label": "Second wind while unconscious",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "turnStart",
+        "needsState": "unconscious",
+        "grants": "secondWind"
       }
     ],
     "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Feeorin.</p><p>Brutal: once per encounter, after a successful melee attack, treats the target's damage threshold as 5 lower for that attack. Great Fortitude: +2 species bonus to Fortitude Defense. Inborn Resilience: may catch a Second Wind while unconscious (no action, on its turn), which also moves it +3 steps on the condition track. Low-Light Vision. Stronger by Age: +1 species bonus to Strength and Constitution at Middle Age, +2 at Old; its Int, Wis and Cha do not rise and its Str, Dex and Con do not fall with age.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",

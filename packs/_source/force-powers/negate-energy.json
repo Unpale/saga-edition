@@ -28,12 +28,40 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
-    "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",
-    "answers": [
-      "attacked",
-      "hurt"
+    "effects": [
+      {
+        "label": "Negate the attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "energy"
+        ],
+        "needsState": "notFlatFooted",
+        "spendsPower": "Negate Energy",
+        "checkSkill": "useTheForce",
+        "checkDc": "@damage",
+        "cutTimes": 0
+      },
+      {
+        "label": "Negate the attack",
+        "applies": "self",
+        "duration": "manual",
+        "action": "reaction",
+        "trigger": "hurtDrop",
+        "triggerWhen": [
+          "energy"
+        ],
+        "needsState": "notFlatFooted",
+        "spendsPower": "Negate Energy",
+        "checkSkill": "useTheForce",
+        "checkDc": "@damage",
+        "cutTimes": 0
+      }
     ],
+    "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",
+    "answers": [],
     "range": 0
   },
   "effects": [],

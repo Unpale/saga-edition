@@ -14,24 +14,17 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "beside an object that gives cover from the target",
-        "applies": "self",
-        "duration": "round",
-        "endsOn": "attack",
-        "action": "free",
-        "text": "Aiming takes a move action.",
-        "modifiers": [
-          {
-            "target": "action.aim",
-            "action": "move",
-            "actionTimes": 1
-          }
+        "target": "action.aim",
+        "action": "move",
+        "actionTimes": 1,
+        "state": [
+          "besideWall"
         ]
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

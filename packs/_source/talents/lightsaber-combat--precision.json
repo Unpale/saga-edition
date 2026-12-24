@@ -26,8 +26,13 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Speed reduced to 2 squares by {source}.",
-        "modifiers": [],
+        "text": "",
+        "modifiers": [
+          {
+            "target": "speed.cap",
+            "value": 2
+          }
+        ],
         "action": "",
         "trigger": "hit",
         "triggerGroup": "Lightsabers",

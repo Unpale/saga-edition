@@ -63,8 +63,12 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "noAttackOn": "companion",
+        "noAttackWithin": 6
       }
-    ]
+    ],
+    "oncePerTurn": true,
+    "inSight": true
   }
 }

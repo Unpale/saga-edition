@@ -29,7 +29,9 @@
             "value": 1,
             "type": "morale"
           }
-        ]
+        ],
+        "nearDealer": true,
+        "triggerNear": 12
       }
     ],
     "grantedSkills": [],

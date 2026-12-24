@@ -60,7 +60,7 @@
       {
         "label": "Unflinching: Fortitude",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -68,7 +68,17 @@
         "group": "",
         "addTo": "",
         "text": "",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "@classLevel",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
         "action": "reaction",
         "uses": "floor(@classLevel / 2)",
         "usesKey": "unflinching",
@@ -80,7 +90,7 @@
       {
         "label": "Unflinching: Will",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -88,7 +98,17 @@
         "group": "",
         "addTo": "",
         "text": "",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 0,
+            "formula": "@classLevel",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
         "action": "reaction",
         "uses": "floor(@classLevel / 2)",
         "usesKey": "unflinching",
@@ -100,8 +120,18 @@
       {
         "label": "Unflinching: Fortitude",
         "applies": "self",
-        "duration": "manual",
-        "modifiers": [],
+        "duration": "round",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "@classLevel",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
         "text": "",
         "steps": 0,
         "tempHp": "",
@@ -120,8 +150,18 @@
       {
         "label": "Unflinching: Will",
         "applies": "self",
-        "duration": "manual",
-        "modifiers": [],
+        "duration": "round",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 0,
+            "formula": "@classLevel",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
         "text": "",
         "steps": 0,
         "tempHp": "",
@@ -136,6 +176,26 @@
         "trigger": "beaten",
         "triggerVersus": "will",
         "addsToRoll": "-@classLevel"
+      },
+      {
+        "label": "Unflinching: Fortitude and damage threshold",
+        "applies": "self",
+        "duration": "round",
+        "action": "reaction",
+        "uses": "floor(@classLevel / 2)",
+        "usesKey": "unflinching",
+        "fromLevel": 2,
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 0,
+            "formula": "@classLevel",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
       }
     ]
   }

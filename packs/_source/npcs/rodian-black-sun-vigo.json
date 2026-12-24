@@ -687,10 +687,14 @@
           {
             "label": "Tumbled past",
             "applies": "target",
-            "duration": "round",
+            "duration": "thisTurn",
             "endsOn": "attack",
             "text": "{source} tumbled past: +2 competence bonus on their next attack against this creature this turn.",
-            "modifiers": []
+            "modifiers": [],
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "acrobatics-tumble"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,
@@ -1448,7 +1452,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Opponents of your level or lower take -1 on attack rolls, opposed skill checks and Use the Force checks against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Opponents of your level or lower take -1 on attack rolls and opposed skill checks against you, and on Use the Force checks to use Force powers against you. Mind-affecting fear.</p>",
         "effects": [
           {
             "label": "",
@@ -1460,30 +1464,38 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+            "text": "Shaken by {source}'s reputation.",
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": -1,
+                "value": 0,
                 "type": "",
                 "condition": "against {source}",
                 "group": "",
                 "useSkill": "",
                 "versus": "source",
-                "special": ""
+                "special": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
               },
               {
                 "target": "skill.all",
-                "value": -1,
+                "value": 0,
                 "type": "",
                 "condition": "opposed checks and Use the Force checks against {source}",
                 "group": "",
                 "useSkill": "",
                 "versus": "source",
-                "special": ""
+                "special": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))"
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "initiative",
+            "within": 99,
+            "strikeKinds": [
+              "mindAffecting",
+              "fear"
+            ]
           }
         ],
         "maxUses": 1,
@@ -1525,39 +1537,23 @@
         "description": "<p>The Inspire Fear penalty becomes -2.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "",
             "applies": "enemies",
             "duration": "encounter",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Shaken by {source}'s reputation, if of {source}'s level or lower.",
+            "addTo": "Inspire Fear I",
             "modifiers": [
               {
                 "target": "attack.all",
-                "value": -2,
-                "type": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))",
                 "condition": "against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
+                "versus": "source"
               },
               {
                 "target": "skill.all",
-                "value": -2,
-                "type": "",
+                "formula": "0 - min(1, max(0, @level - @recipient.level + 1))",
                 "condition": "opposed checks and Use the Force checks against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
+                "versus": "source"
               }
-            ],
-            "action": ""
+            ]
           }
         ],
         "maxUses": 1,
@@ -1804,25 +1800,18 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees for 1 minute. No effect on targets of your level or higher.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per round, when you deal damage at or above a target's damage threshold, make a Persuasion check as a free action against its Will Defense. If you succeed it flees from you at top speed for 1 minute and cannot take standard, swift or full-round actions; this ends if it is wounded. It can spend a Force Point as a free action or reaction to negate it. No effect on targets of your level or higher. Mind-affecting fear.</p><p>Against a vehicle, roll against its commander (Will Defense 10 for a nonheroic crew). No effect if its CL is above your heroic level or your vehicle's CL. You can ready this for when a gunner on your vehicle deals such damage.</p>",
         "effects": [
           {
-            "label": "",
-            "applies": "target",
-            "duration": "minute",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Fleeing from {source} at top speed. Cannot take standard, swift or full-round actions. Ends if wounded.",
-            "modifiers": [],
-            "action": "fullRound",
-            "blocksActions": [
-              "standard",
-              "swift"
-            ]
+            "label": "Weaken its resolve",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "threshold",
+            "triggerLower": true,
+            "grants": "use",
+            "grantUse": "persuasion-weaken-resolve",
+            "uses": "1",
+            "usesPer": "round"
           }
         ],
         "maxUses": 1,

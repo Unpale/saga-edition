@@ -228,6 +228,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1326,7 +1336,9 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "clearsPersistent": true
           }
         ],
         "maxUses": 1,
@@ -1394,6 +1406,18 @@
         "actionTimes": 1,
         "grantsUses": [
           "use-the-force-force-focus"
+        ],
+        "effects": [
+          {
+            "label": "Regain a spent power",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "use-the-force-force-focus"
+            ],
+            "regains": "power"
+          }
         ]
       },
       "effects": [],
@@ -1416,41 +1440,36 @@
         "repeatable": false,
         "limit": "",
         "used": false,
-        "activatable": true,
+        "activatable": false,
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "defense.@chosen",
-            "value": 1,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": "force",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it you gain +1 to one defense of your choice. One at a time; if destroyed you must wait 24 hours. Switch this on while you carry it.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you wear or carry it you gain a +1 Force bonus to one defense of your choice. You can have only one at a time. If it is destroyed, you cannot make another for 24 hours.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "fullRound",
-        "actionTimes": 1
+        "action": "",
+        "actionTimes": 1,
+        "effects": [
+          {
+            "label": "Talisman",
+            "applies": "self",
+            "duration": "manual",
+            "action": "fullRound",
+            "cost": "forcePoint",
+            "modifiers": [
+              {
+                "target": "defense.@chosen",
+                "value": 1,
+                "type": "force"
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1600,27 +1619,46 @@
             "used": 0,
             "target": "attack.all",
             "value": 1,
-            "condition": "moved at least 2 squares and ended in a different square",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "when": [
-              "moved"
+              "movedTwo"
             ],
             "action": "",
-            "confirm": true,
+            "confirm": false,
             "state": [],
             "dice": 0
           }
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you move at least 2 squares before attacking and end in a different square, you gain +1 on attack rolls until your next turn. Switch this on when it applies.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+        "description": "<p>If you move at least 2 squares before attacking and end in a different square than you started, you gain +1 on attack rolls until the start of your next turn. With vehicle weapons only if you are the pilot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "round",
+            "trigger": "attack",
+            "triggerWhen": [
+              "movedTwo"
+            ],
+            "modifiers": [
+              {
+                "target": "attack.all",
+                "value": 1,
+                "unless": [
+                  "movedTwo"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1782,7 +1820,7 @@
         ],
         "form": "",
         "target": "One target within 12 squares and in line of sight",
-        "versus": "",
+        "versus": "reflex",
         "tiers": [],
         "damage": "",
         "halfOnMiss": false,
@@ -1802,8 +1840,18 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
-        "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>"
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Force Point: damage the weapon instead",
+            "cost": "forcePoint",
+            "harmsWeapon": true
+          }
+        ],
+        "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>",
+        "versusBonus": 10,
+        "disarms": true
       },
       "effects": [],
       "folder": null,
@@ -1845,9 +1893,21 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: −5 to resist, +2d6 on impact",
+            "applies": "self",
+            "duration": "manual",
+            "modifiers": [],
+            "cost": "forcePoint",
+            "defensePenalty": 5,
+            "addsDamage": "2d6"
+          }
+        ],
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
-        "sizeBonus": true
+        "sizeBonus": false,
+        "pushEvery": 5,
+        "pushDamage": "1d6"
       },
       "effects": [],
       "folder": null,
@@ -1917,7 +1977,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -1931,12 +1991,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -1977,7 +2087,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",

@@ -118,7 +118,7 @@ export function lostTo(before, hp) {
 }
 
 /** Apply damage to an actor and say in chat what happened. */
-export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false } = {}) {
+export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
   // A projection: there is nothing there to hurt.
@@ -128,7 +128,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
-  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole } };
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten } };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
     if ( again.stun ) { kind = "stun"; types = ["stun"]; }
@@ -137,7 +137,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Damage of a kind that is halved for this creature.
   // (Not when the damage is all of the types it spares: a weapon of energy alone.)
   const eased = (amount > 0) ? (s.modifiers?.softened ?? []).find(x => (!x.only.length || x.only.some(t => types.includes(t))) && x.when.every(k => when.includes(k))
-    && !((x.except ?? []).length && types.length && types.filter(t => !t.startsWith("tag:")).every(t => x.except.includes(t)))) : null;
+    && !((x.except ?? []).length && types.some(t => !t.startsWith("tag:")) && types.filter(t => !t.startsWith("tag:")).every(t => x.except.includes(t)))) : null;
   if ( eased ) amount = Math.floor(amount / 2);
   // Something on the creature puts its next damage off: kept on that effect until the end of its next turn.
   const delay = (amount > 0) ? actor.effects.find(e => e.flags?.["saga-edition"]?.delaysDamage && !e.flags["saga-edition"].held) : null;
@@ -154,7 +154,8 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Something on the creature halves the next damage it takes, or brings it to nothing: used up by this damage.
   // (One that answers a particular attacker's attack is for damage from that attacker alone.)
   const wards = (amount > 0) ? actor.effects.filter(e => e.flags?.["saga-edition"]?.nextDamage && (!e.flags["saga-edition"].nextDamageFrom || (e.flags["saga-edition"].nextDamageFrom === from))) : [];
-  const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") ? "none" : "half";
+  // (Autofire that is turned aside still comes through: half of it on a hit, none on a miss.)
+  const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") || (wards.some(e => e.flags["saga-edition"].nextDamage === "autofire") && !(when.includes("autofire") && areaHit)) ? "none" : "half";
   if ( warded ) {
     amount = (warded === "none") ? 0 : Math.floor(amount / 2);
     await actor.deleteEmbeddedDocuments("ActiveEffect", wards.map(e => e.id));
@@ -175,7 +176,10 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     // (A vehicle's may be angled toward one attacker; a creature's is halved by an enemy craft's shield breaker. Either way what
     // a hit wears off comes off the shield's own rating.)
     const facing = (!s.shield.angled && (actor.type !== "vehicle") && under(actor, "halfShield")) ? Math.floor(s.shield.rating / 2) : angledShield(s.shield.rating, s.shield.angled, attackers);
-    shielded = applyShield(amount, facing);
+    // (What the attack ignores of it is not stopped by it, and not worn off it either.)
+    const pierced = Math.min(facing, lessShield);
+    shielded = applyShield(amount, facing - pierced);
+    shielded.rating += pierced;
     // A living craft's shield is not worn down by one hit, only by autofire. An archaic one, overcome by a modern craft, may fail outright.
     if ( hasRule(actor, "livingShield") && !(when ?? []).includes("autofire") ) shielded.rating = facing;
     if ( oldAgainstNew && (shielded.rating < facing) && ((await new foundry.dice.Roll("1d2").evaluate()).total === 1) ) { shielded.rating = 0; failedShield = true; }
@@ -201,6 +205,8 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
       }
     }
   }
+  // An attack that ignores damage reduction it does more damage than.
+  if ( drBeaten && !ignoreDR && s.reductions && (amount > Math.max(0, applicableDR(s.reductions, types, when) - lessDR)) ) ignoreDR = true;
   // An attack that ignores damage reduction still meets whatever of it holds against such attacks.
   const firm = ignoreDR ? applicableDR((s.reductions ?? []).filter(x => x.firm || (x.value < 0)), types, when) : 0;
   if ( firm ) ignoreDR = false;
@@ -307,7 +313,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const escape = foundry.utils.escapeHTML;
   const note = await foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    flags: { "saga-edition": { undo: before, dealt, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
+    flags: { "saga-edition": { undo: before, dealt, came: { outcome: r.outcome ?? "", over: !!r.overThreshold }, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
     content: `<div class="saga-damage-result">${lines.map(line => `<p>${escape(line)}</p>`).join("")}
       ${sacrifice ? `<div class="saga-card-buttons"><button type="button" data-saga-sacrifice="1"><i class="fa-solid fa-hand" inert></i> ${game.i18n.localize("SAGA.Droid.sacrifice")}</button></div>` : ""}
       ${holds.length ? `<div class="saga-card-buttons">${holds.map((h, i) => `<button type="button" data-saga-hold-on="${i}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.ForcePower.holdOn", h))}</button>`).join("")}</div>` : ""}
@@ -351,7 +357,11 @@ export function secondWindHealing({ hpMax, conScore }) {
 }
 
 /** Catch a second wind: only at half hit points or less, and only while uses remain. */
-export async function catchSecondWind(actor, notes = []) {
+/**
+ * @param {string[]} [notes]   Lines for its card
+ * @param {object} [gift]      Given by somebody: { free: at no action, more: hit points besides }
+ */
+export async function catchSecondWind(actor, notes = [], { free = false, more = 0 } = {}) {
   const s = actor.system;
   if ( s.secondWind.spent && !s.rules?.has("secondWindRepeat") ) return ui.notifications.warn("SAGA.SecondWind.thisEncounter", { localize: true });
   if ( (s.hp.value > Math.floor(s.hp.max / 2)) && !s.rules?.has("secondWindAnytime") ) return ui.notifications.warn("SAGA.SecondWind.tooHealthy", { localize: true });
@@ -364,15 +374,32 @@ export async function catchSecondWind(actor, notes = []) {
       content: `<p>${game.i18n.localize("SAGA.SecondWind.exhaustAsk")}</p>`, rejectClose: false }));
     if ( !exhausted ) return;
   }
+  // Other ways its creature has of catching one: half the hit points or none of them, for something else.
+  const { useEffect, usesOf } = await import("./effects.mjs");
+  const ways = [...actor.items].flatMap(item => (item.system.effects ?? []).map((def, index) => ({ item, index, def })))
+    .filter(w => w.def.windShare && !((usesOf(actor, w.item, w.index)?.left ?? 1) <= 0) && !(w.item.system.limit && w.item.system.used));
+  let way = null;
+  if ( ways.length ) {
+    const usual = game.i18n.localize("SAGA.SecondWind.label"), picked = await foundry.applications.api.DialogV2.wait({ window: { title: usual }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
+      buttons: [{ action: "usual", label: usual, default: true }, ...ways.map((w, i) => ({ action: `way${i}`, label: w.def.label ? `${w.item.name}: ${w.def.label}` : w.item.name }))] });
+    if ( !picked ) return;
+    way = ways[Number(picked.slice(3))] ?? null;
+  }
   // Catching a second wind is a swift action.
   const cost = actionFor(s.modifiers?.reminders, "secondWind", "swift");
-  if ( !(await takeAction(actor, cost.kind, { times: cost.times, what: game.i18n.localize("SAGA.SecondWind.label") })) ) return;
-  setTimeout(() => import("./triggers.mjs").then(T => T.fire(actor, "secondWind")), 400);
-  const heal = secondWindHealing({ hpMax: s.hp.max, conScore: s.noConstitution ? 0 : s.abilities.con.value });
+  // (Lying unconscious, some catch one all the same: at no action, and it brings them up the track.)
+  const lying = actor.statuses?.has("unconscious") && s.rules?.has("secondWindUnconscious");
+  if ( !lying && !free && !(await takeAction(actor, cost.kind, { times: cost.times, what: game.i18n.localize("SAGA.SecondWind.label") })) ) return;
+  setTimeout(() => import("./triggers.mjs").then(T => T.fire(actor, "secondWind").then(() => T.friendsHear(actor, "allySecondWind"))), 400);
+  const zoned = (await import("./zone.mjs")).secondWindIn(actor);
+  notes = [...notes, ...zoned.notes];
+  const whole = zoned.n + secondWindHealing({ hpMax: s.hp.max, conScore: s.noConstitution ? 0 : s.abilities.con.value }) + Math.max(0, more);
+  const heal = !way ? whole : (way.def.windShare === "half") ? Math.floor(whole / 2) : 0;
   const hp = Math.min(s.hp.max, s.hp.value + heal);
   await actor.update(exhausted
     ? { "system.hp.value": hp, "system.secondWind.spent": true, "system.condition": Math.min(SAGA.conditionTrack.length - 1, s.condition + 1 + (s.implantStep ? 1 : 0)), "system.conditionPersistent": true, "system.persistentFrom": [...new Set([...(s.persistentFrom ?? []), game.i18n.localize("SAGA.SecondWind.label")])] }
-    : { "system.hp.value": hp, "system.secondWind.used": s.secondWind.used + 1, "system.secondWind.spent": true });
+    : { "system.hp.value": hp, "system.secondWind.used": s.secondWind.used + 1, "system.secondWind.spent": true, ...(lying ? { "system.condition": Math.max(0, s.condition - 3) } : {}) });
+  if ( way ) await useEffect(actor, way.item, way.index, { trigger: true });
   const escape = foundry.utils.escapeHTML;
   return foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
@@ -393,9 +420,12 @@ export async function reworkDamage(id, change) {
   const { amount, opts } = f.dealt, taker = change.taker ? fromUuidSync(change.taker) : null, share = taker ? Math.min(amount, Math.max(0, change.share ?? amount)) : 0;
   await undoDamage(note, { quiet: true });
   const made = await applyDamageTo(actor, amount, { ...opts, again: { ...change, less: (change.less ?? 0) + share } });
+  // The step it costs whoever cut it so.
+  if ( (change.steps > 0) && !actor.system.helpless ) await actor.update({ "system.condition": Math.min(CONFIG.SAGA.conditionTrack.length - 1, (actor.system.condition ?? 0) + change.steps) });
   if ( taker && share ) {
     const more = (taker.system.modifiers?.totals?.["taken.forAlly"] ?? 0);
     await applyDamageTo(taker, share, { ...opts, again: { why: change.why, threshold: more } });
+    await import("./triggers.mjs").then(T => T.fire(taker, "tookForAlly"));
   }
   return made;
 }

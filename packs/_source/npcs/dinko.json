@@ -205,34 +205,11 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>Several creatures that move and fight as one. Its melee attacks are area attacks on every square within its reach, sparing an allied pack or swarm beside it; its ranged attacks have a 1-square splash. An area attack against it deals 2 more dice of damage.</p>",
-        "modifiers": [
-          {
-            "target": "damageTaken",
-            "value": 0,
-            "formula": "",
-            "condition": "an area attack deals +2 dice of damage to it",
-            "group": "",
-            "useSkill": "",
-            "type": ""
-          },
-          {
-            "target": "attack.melee",
-            "value": 0,
-            "formula": "",
-            "condition": "an area attack against every square within reach",
-            "group": "",
-            "useSkill": "",
-            "type": ""
-          },
-          {
-            "target": "attack.ranged",
-            "value": 0,
-            "formula": "",
-            "condition": "1-square splash",
-            "group": "",
-            "useSkill": "",
-            "type": ""
-          }
+        "modifiers": [],
+        "rules": [
+          "unitMelee",
+          "unitSplash",
+          "areaHurtsMore"
         ]
       },
       "folder": null,

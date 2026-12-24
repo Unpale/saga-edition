@@ -28,7 +28,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Flat-footed, no Dexterity bonus to Reflex; ends early when back to normal on the condition track.",
+        "text": "",
         "modifiers": [
           {
             "target": "speed",
@@ -49,7 +49,12 @@
         ],
         "triggerGroup": "Pistols",
         "asks": true,
-        "flatFooted": true
+        "flatFooted": false,
+        "statuses": [],
+        "rules": [
+          "noDexterity"
+        ],
+        "endsAtTop": true
       },
       {
         "label": "2 squares more (pistol)",
@@ -61,11 +66,12 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Speed reduced by 4 in all, or by half if that is more; ends early when back to normal on the condition track.",
+        "text": "",
         "modifiers": [
           {
             "target": "speed",
-            "value": -2
+            "value": 0,
+            "formula": "2 - max(4, floor((@recipient.speed + 2) / 2))"
           }
         ],
         "action": "",
@@ -79,7 +85,9 @@
         ],
         "triggerGroup": "Pistols",
         "cost": "forcePoint",
-        "flatFooted": true
+        "flatFooted": false,
+        "statuses": [],
+        "endsAtTop": true
       },
       {
         "label": "Slowed (rifle)",
@@ -95,14 +103,19 @@
         "asks": true,
         "applies": "target",
         "duration": "encounter",
-        "flatFooted": true,
-        "text": "Flat-footed, no Dexterity bonus to Reflex; ends early when back to normal on the condition track.",
+        "flatFooted": false,
+        "text": "",
         "modifiers": [
           {
             "target": "speed",
             "value": -2
           }
-        ]
+        ],
+        "statuses": [],
+        "rules": [
+          "noDexterity"
+        ],
+        "endsAtTop": true
       },
       {
         "label": "2 squares more (rifle)",
@@ -118,14 +131,17 @@
         "cost": "forcePoint",
         "applies": "target",
         "duration": "encounter",
-        "flatFooted": true,
-        "text": "Speed reduced by 4 in all, or by half if that is more; ends early when back to normal on the condition track.",
+        "flatFooted": false,
+        "text": "",
         "modifiers": [
           {
             "target": "speed",
-            "value": -2
+            "value": 0,
+            "formula": "2 - max(4, floor((@recipient.speed + 2) / 2))"
           }
-        ]
+        ],
+        "statuses": [],
+        "endsAtTop": true
       }
     ],
     "grantedSkills": [],

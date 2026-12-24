@@ -20,7 +20,7 @@
       {
         "label": "",
         "applies": "allies",
-        "duration": "manual",
+        "duration": "encounter",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -29,7 +29,11 @@
         "addTo": "",
         "text": "Chosen droids may ignore mind-affecting immunity to receive {source}'s beneficial effect.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "rules": [
+          "openMind"
+        ],
+        "onlyKind": "droid"
       }
     ],
     "bonusTrainedSkills": 0,

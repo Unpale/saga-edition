@@ -14,7 +14,12 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "action.coupDeGrace",
+        "action": "move"
+      }
+    ],
     "effects": [
       {
         "label": "",
@@ -37,7 +42,12 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "drop",
+        "triggerWhen": [
+          "coupDeGrace"
+        ],
+        "within": 99
       }
     ],
     "grantedSkills": [],
@@ -48,9 +58,9 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "move",
+    "action": "",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": ""
   },
   "effects": [],
   "folder": null,

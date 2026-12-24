@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Unfriendly to indifferent",
         "applies": "target",
         "duration": "manual",
         "steps": 0,
@@ -30,7 +30,8 @@
         "addTo": "",
         "text": "Attitude toward {source} shifted from Unfriendly to Indifferent.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "attitude": 1
       }
     ],
     "grantedSkills": [],

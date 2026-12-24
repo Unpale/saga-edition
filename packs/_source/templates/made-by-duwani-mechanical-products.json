@@ -28,7 +28,11 @@
         "text": "",
         "tempHp": "5",
         "max": 1,
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "uses": "1",
+        "usesKey": "duwani",
+        "action": "reaction",
+        "needsState": "halfHp"
       },
       {
         "label": "Damage threshold +5",
@@ -47,7 +51,11 @@
         ],
         "text": "",
         "max": 1,
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "uses": "1",
+        "usesKey": "duwani",
+        "action": "reaction",
+        "needsState": "halfHp"
       }
     ]
   },

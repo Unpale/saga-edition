@@ -236,9 +236,8 @@
         "action": "",
         "actionTimes": 1,
         "knows": [
-          "Gamorrean (spoken only)",
-          "understands",
-          "reads and writes Basic but cannot speak it"
+          "Gamorrean",
+          "Basic (cannot speak)"
         ],
         "withholdsFeats": [
           "Weapon Proficiency (Pistols)",

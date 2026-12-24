@@ -36,22 +36,7 @@
         "skillUse": "use-the-force-rising-panic"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "target",
-        "duration": "manual",
-        "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "At the bottom of the track, flees {source} for 1 minute instead of falling unconscious.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

@@ -164,6 +164,7 @@ export function useChoices() {
 export function grantedKeys(actor) {
   const out = new Set();
   for ( const item of (actor?.items ?? []) ) for ( const key of (item.system.grantsUses ?? []) ) out.add(key);
+  for ( const feat of (actor?.system?.namedFeats ?? []) ) for ( const key of feat.system.grantsUses ) out.add(key);
   return out;
 }
 
@@ -175,8 +176,11 @@ export function shownNow(actor, use) {
   const want = [...(use.shownWhen ?? [])];
   if ( !want.length ) return true;
   const states = new Set(actor.system.states ?? []);
-  if ( mountOf(actor) ) states.add("mounted");
-  if ( vehicleOf(actor) ) states.add("aboard");
+  const craft = vehicleOf(actor);
+  if ( mountOf(actor) && !craft ) states.add("mounted");
+  if ( craft ) states.add("aboard");
+  // (A speeder or a swoop ridden like a mount, by one who can.)
+  if ( craft && (((actor.system.modifiers?.totals?.["ride.vehicles"] ?? 0) > 0) ? SAGA.craftKinds(craft).some(kind => ["speeder", "speederBike"].includes(kind)) : !!actor.flags?.[ID]?.mount) ) states.add("mounted");
   return want.every(key => key.startsWith("!") ? !states.has(key.slice(1)) : states.has(key));
 }
 
@@ -191,7 +195,7 @@ export function shortcutsFor(actor, where) {
     const skill = [...(use.skills ?? [])].find(key => actor.system.skills?.[key]);
     if ( !skill ) continue;
     const s = actor.system.skills[skill];
-    if ( !given.has(use.key) && (use.granted || !use.common || (use.trained && !s.trained)) ) continue;
+    if ( !given.has(use.key) && (use.granted || !use.common || (use.trained && !s.trained && !untrainedWays(actor, skill).length)) ) continue;
     if ( !shownNow(actor, use) ) continue;
     out.set(use.key, { key: use.key, name: use.name, skill, action: use.action ?? "", total: s.total, label: game.i18n.localize(`SAGA.Skill.${s.via ?? skill}`) });
   }
@@ -212,6 +216,7 @@ function autoHolds(auto, actor, them) {
   if ( kind === "targetDroid" ) return them ? !!(them.system.hasDroidSystems || them.system.noConstitution) : null;
   // Asked only of a droid of one of these degrees: of any other droid it does not hold.
   if ( kind === "askIfDegree" ) return (them?.system.hasDroidSystems && !what.split(",").map(n => Number(n.trim())).includes(them.system.droid?.degree)) ? false : null;
+  if ( kind === "targetHigherLevel" ) return them ? (them.system.level ?? 0) > (actor.system.level ?? 0) : null;
   if ( kind === "always" ) return true;
   if ( kind === "targetLiving" ) return them ? !(them.system.hasDroidSystems || them.system.noConstitution) : null;
   return null;
@@ -220,7 +225,16 @@ function autoHolds(auto, actor, them) {
 /** What something of a character's changes about one use of a skill: "dc", "failBy", "noNeeds", "repeat". */
 export function useChange(actor, use, what) {
   const tags = [use.name, use.key, ...(use.tags ?? [])].map(t => String(t).toLowerCase());
-  return (actor.system.modifiers?.totals?.[`use.${what}`] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], [`use.${what}`], "", { when: [`use:${use.key}`], tags }).bonus;
+  return (actor.system.modifiers?.totals?.[`use.${what}`] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], [`use.${what}`], "", { when: [`use:${use.key}`, ...([...(use.skills ?? [])].some(key => actor.system.skills?.[key]?.trained) ? [] : ["untrainedSkill"])], tags }).bonus;
+}
+
+/**
+ * What lets a character untrained in a skill do what only the trained may, or be as good as trained for one check: so
+ * often, or whenever they like. Nobody uses the Force that way without being sensitive to it.
+ */
+export function untrainedWays(actor, skill, spent = () => false) {
+  if ( !actor || actor.system.skills?.[skill]?.trained || ((skill === "useTheForce") && !actor.system.rules?.has("forceSensitivity")) ) return [];
+  return (actor.system.modifiers?.reminders ?? []).filter(r => (r.kind === "untrained") && [`skill.${skill}`, "skill.all"].includes(r.target) && (!r.onlyFor?.length || r.onlyFor.includes(skill.toLowerCase())) && !spent(actor, r));
 }
 
 /** Whether help with one of a creature's skills cannot fail, because of something of theirs. */
@@ -304,7 +318,7 @@ export function missingItems(actor, use) {
  * @param {object} use
  * @param {object} [call]  The GM's request this answers: { id, dc, hidden }
  */
-function useForDialog(actor, use, call = null, trained = false, them = null, skill = "") {
+function useForDialog(actor, use, call = null, trained = false, them = null, skill = "", spent = () => false) {
   const missing = (use && !useChange(actor, use, "noNeeds")) ? missingItems(actor, use) : [];
   const change = what => use ? useChange(actor, use, what) : 0;
   const minutes = change("minutes"), spanNow = !use ? "" : minutes ? U("takesMinutes", { n: minutes }) : (use.time && change("halfTime")) ? U("halfTime", { time: use.time }) : use.time;
@@ -343,7 +357,16 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   // What the character has that lets this use take another action (a talent, a technique). Many of them
   // hold only in some case, so it is a choice; the one made last time is offered first.
   const about = factsAbout(actor, them, { trained });
-  const others = use ? (actor.system.modifiers?.reminders ?? []).filter(r => (r.skillUse === `use:${use.key}`) && r.action && !r.kind && (r.action !== use.action) && (r.when ?? []).every(k => (k === r.skillUse) || about.includes(k))) : [];
+  const others = use ? (actor.system.modifiers?.reminders ?? []).filter(r => (r.skillUse === `use:${use.key}`) && r.action && !r.kind && (r.action !== use.action) && (!r.onlyFor?.length || r.onlyFor.includes(skill.toLowerCase())) && (r.when ?? []).every(k => (k === r.skillUse) || about.includes(k))) : [];
+  // One use a creature a day of doing it that way: not on one it was done to today.
+  const doneTo = r => `onTarget.${r.item}-${r.index}.${String(them?.uuid ?? "").replaceAll(".", "_")}`;
+  for ( let i = others.length - 1; i >= 0; i-- ) if ( others[i].perTarget && them && (game.time.worldTime < (actor.getFlag(ID, doneTo(others[i])) ?? -Infinity) + 86400) ) others.splice(i, 1);
+  // Anything done with the skill as a standard action, in another way (one that stands in the action's place).
+  if ( use?.action === "standard" ) others.push(...(actor.system.modifiers?.reminders ?? []).filter(r => r.replaces && r.action && (r.action !== "standard") && !r.kind && !r.skillUse && [`skill.${skill}`, "skill.all"].includes(r.target)
+    && (!r.onlyFor?.length || r.onlyFor.includes(skill.toLowerCase())) && (r.when ?? []).every(k => about.includes(k)) && !spent(actor, r)));
+  // Helping somebody beside one who makes help easy to give.
+  const eager = (use && them && about.includes("adjacent") && [...(use.tags ?? [])].includes("aid")) ? (them.system.modifiers?.reminders ?? []).find(r => (r.target === "aid.swift") && (!r.onlyFor?.length || r.onlyFor.includes(skill.toLowerCase()))) : null;
+  if ( eager ) others.push({ source: `${them.name}, ${eager.source}`, action: "swift", actionTimes: 1, condition: "" });
   // One step quicker, for anything done with the skill; what takes no action of the turn, in half its time at a penalty.
   if ( use ) for ( const r of (actor.system.modifiers?.reminders ?? []).filter(x => (x.kind === "quicker") && ((x.target === `skill.${skill}`) || (x.target === "skill.all"))) ) {
     const n = use.actionTimes ?? 1, step = (use.action === "swift") ? ((n > 1) ? { action: "swift", actionTimes: n - 1 } : null) : { fullRound: { action: "standard" }, standard: { action: "move" }, move: { action: "swift" } }[use.action] ?? null;
@@ -352,7 +375,12 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   if ( use?.costsForce ) facts.push(U("costsForce"));
   const tagOf = r => `${r.source}|${r.action}`;
   const last = use ? actor.getFlag(ID, `useActions.${use.key}`) : null;
-  const usual = Math.max(-1, others.findIndex(r => tagOf(r) === last));
+  // (Never chosen yet: the quickest there is, of those that cost the check nothing.)
+  const speed = key => ["reaction", "free", "swift", "move", "standard", "fullRound"].indexOf(key), quick = others.map((r, i) => i).filter(i => !others[i].hurried && !others[i].per && !others[i].perTarget && !(others[i].value < 0) && (speed(others[i].action) >= 0) && (speed(others[i].action) < speed(use?.action))).sort((a, b) => speed(others[a].action) - speed(others[b].action));
+  const usual = (last === null || last === undefined) ? (quick[0] ?? -1) : Math.max(-1, others.findIndex(r => (tagOf(r) === last) && !r.per && !r.perTarget));
+  let took = others[usual] ?? null;
+  // Its penalties halved for a swift action.
+  const halves = !!use && !!change("halfAdjust") && adjust.some(a => (a.value < 0) && (a.to !== "dc"));
   const actionOf = picked => { const i = (picked?.["use.action"] === undefined) ? usual : Number(picked["use.action"]); return others[i]?.action ?? use?.action ?? ""; };
   const actionName = key => key ? game.i18n.localize(`SAGA.Action.${key}`) : U("noAction");
   const html = !use ? "" : `<fieldset class="saga-use"><legend>${escape(use.name)} ${actionIcon(use.action)}</legend>
@@ -363,9 +391,15 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       ${dcRows.map((r, i) => `<option value="${i}"${i === rowNow ? " selected" : ""}>${escape(r.label)} (${r.dc})</option>`).join("")}</select></div>` : ""}
     ${asksDc ? `<div class="cover-line"><span class="who">${U((use.dcFrom === "attack") ? "attackRoll" : dcRows.length ? "otherDc" : "dc")}</span><input type="number" name="use.typed" value="${offered}" step="1"></div>` : ""}
     ${adjust.map(a => `<label class="saga-tick"><input type="checkbox" name="use.adjust.${a.i}"><span>${signed(a.value)} ${escape(a.to === "dc" ? U("toDc") : "")} ${escape(a.label)}</span></label>`).join("")}
+    ${halves ? `<label class="saga-tick"><input type="checkbox" name="use.halved"><span>${escape(U("halved"))}</span></label>` : ""}
     ${(use.against === "opposed") ? `<p class="hint">${escape(U("opposed", { what: use.opposed }))}</p>` : ""}
   </fieldset>`;
+  // Results that come easier to some: the row's own number is lower for them.
+  const tiers = (use?.tiers ?? []).map(t => (t.covered && use) ? { ...t, dc: t.dc - change("coverTier") } : t);
   return {
+    key: use?.key ?? "", took: () => took,
+    // (Done that way to this creature today.)
+    done: async () => { if ( took?.perTarget && them && actor.isOwner ) await actor.setFlag(ID, doneTo(took), game.time.worldTime); },
     when: [...(use ? [`use:${use.key}`] : []), ...about], action: actionOf(null), actionOf, actionTimes: use?.actionTimes ?? 1,
     // Paid as the check is made, by whatever gives the use (a dark side site may pay for a dark side talent).
     costsForce: !!use?.costsForce, payer: use?.costsForce ? (actor.items.find(i => i.system.grantsUses?.has?.(use.key) ?? [...(i.system.grantsUses ?? [])].includes(use.key)) ?? null) : null,
@@ -373,11 +407,13 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
     // What modifiers may ask for by name: the use, and any tags it has.
     tags: use ? [use.name, use.key, ...(use.tags ?? [])] : [],
     // The choice is kept for next time.
-    remember: picked => {
+    remember: async picked => {
+      if ( picked?.["use.action"] !== undefined ) took = others[Number(picked["use.action"])] ?? null;
+      if ( picked?.["use.halved"] ) await (await import("./turn.mjs")).takeAction(actor, "swift", { what: use.name });
       if ( !use || !others.length || (picked?.["use.action"] === undefined) || !actor.isOwner ) return null;
       const tag = others[Number(picked["use.action"])] ? tagOf(others[Number(picked["use.action"])]) : "";
-      return (tag !== (last ?? "")) ? actor.setFlag(ID, `useActions.${use.key}`, tag) : null;
-    }, take10: use ? use.take10 !== false : true, take20: use ? use.take20 !== false : true,
+      return (tag !== last) ? actor.setFlag(ID, `useActions.${use.key}`, tag) : null;
+    }, take10: use ? use.take10 !== false : true, take20: use ? (use.take20 !== false) && !change("noTake20") : true,
     // (One with a DC of its own is set against no defense: false. Null leaves it to what is usual for the skill.)
     versus: (use?.against === "defense") ? use.defense : (use?.against === "dc") ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null,
     resolve: (picked = {}) => {
@@ -386,21 +422,25 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       // The GM's DC stands; one they kept to themselves is not put on the card.
       const hurry = (picked?.["use.action"] === undefined) ? others[usual] : others[Number(picked["use.action"])];
       // What the creature it is made on makes of it.
-      const tags = use ? [use.name, use.key, ...(use.tags ?? [])].map(t => String(t).toLowerCase()) : [], theirs = (them && (them !== actor)) ? rollModifiers(them.system.modifiers?.reminders ?? [], ["checked"], "", { tags, when: [...(use ? [`use:${use.key}`] : []), ...classKeys(actor)] }) : { bonus: 0, notes: [] };
-      const onThem = theirs.bonus + ((them && (them !== actor)) ? (them.system.modifiers?.totals?.checked ?? 0) : 0);
+      const tags = use ? [use.name, use.key, ...(use.tags ?? [])].map(t => String(t).toLowerCase()) : [];
+      // (It may ask for a skill, or for a line of the use's table.)
+      const its = (them?.type === "vehicle") ? them.system.craftModifiers : them?.system.modifiers, theirs = (them && (them !== actor)) ? rollModifiers(its?.reminders ?? [], ["checked"], "", { tags: [...tags, String(skill).toLowerCase(), String(d.label ?? "").toLowerCase()], when: [...(use ? [`use:${use.key}`] : []), ...classKeys(actor)] }) : { bonus: 0, notes: [] };
+      const onThem = theirs.bonus + ((them && (them !== actor)) ? (its?.totals?.checked ?? 0) : 0);
       const eased = (use && !given && (d.dc !== null)) ? useChange(actor, use, "dc") : 0;
       if ( eased ) d.dc += eased;
+      if ( use && !given && (d.dc !== null) && change("dcHalf") ) d.dc = Math.floor(d.dc / 2);
+      if ( picked["use.halved"] ) for ( const c of d.check ) if ( c.value < 0 ) c.value = Math.min(-1, Math.ceil(c.value / 2));
       const dc = given ? (call.hidden ? null : call.dc) : d.dc;
       const judged = given ? call.dc : d.dc;
       return {
         fixed: [...d.check, ...(hurry?.hurried ? [{ value: hurry.hurried, label: hurry.source }] : []), ...(onThem ? [{ value: onThem, label: them.name }] : []), ...(times ? [{ value: Math.min(0, use.repeatPenalty + useChange(actor, use, "repeat")) * times, label: U("repeated", { times }) }] : [])], notes: [...(use?.against === "opposed" ? [U("opposed", { what: use.opposed })] : []), ...missing.map(name => U("missing", { name }))],
         // (Help that cannot fail counts whatever was rolled.)
         dc: (dc === null) ? null : { value: dc, label: given ? "" : d.label, sure: !!change("sure") || !!use && [...(use.tags ?? [])].includes("aid") && ((actor.system.modifiers?.totals?.["aid.sure"] ?? 0) > 0 || helpedSurely(them, skill)) },
-        outcome: use ? total => useOutcome(use, change("sure") ? Math.max(total, Math.min(...(use.tiers ?? []).map(t => t.dc), Infinity) === Infinity ? total : Math.min(...use.tiers.map(t => t.dc))) : total, (given && call.hidden) ? null : judged) : null,
+        outcome: use ? total => useOutcome({ ...use, tiers }, change("sure") ? Math.max(total, Math.min(...tiers.map(t => t.dc), Infinity) === Infinity ? total : Math.min(...tiers.map(t => t.dc))) : total, (given && call.hidden) ? null : judged) : null,
         // What succeeding switches on for a while.
-        gains: (use && ([...(use.successRules ?? [])].length || (use.tiers ?? []).some(t => [...(t.rules ?? [])].length)))
-          ? { name: use.name, text: use.success ?? "", least: (change("sure") && use.tiers?.length) ? Math.min(...use.tiers.map(t => t.dc)) : 0, dc: judged ?? null, rules: [...(use.successRules ?? [])], trained: !!trained,
-            tiers: (use.tiers ?? []).filter(t => [...(t.rules ?? [])].length).map(t => ({ dc: t.dc, text: t.text, rules: [...t.rules], trained: !!t.trained })) } : null
+        gains: (use && ([...(use.successRules ?? [])].length || tiers.some(t => [...(t.rules ?? [])].length)))
+          ? { name: use.name, text: use.success ?? "", least: (change("sure") && tiers.length) ? Math.min(...tiers.map(t => t.dc)) : 0, dc: judged ?? null, rules: [...(use.successRules ?? [])], trained: !!trained,
+            tiers: tiers.filter(t => [...(t.rules ?? [])].length).map(t => ({ dc: t.dc, text: t.text, rules: [...t.rules], trained: !!t.trained })) } : null
       };
     }
   };
@@ -443,6 +483,14 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     for ( const t of [...game.user.targets] ) t.setTarget(false, { releaseOthers: false });
     for ( const t of canvas.tokens.placeables ) if ( t.actor && (t.document !== me) && !t.document.hidden && (t.document.disposition !== me.disposition) && inArea(placeOf(t.document), area, canvas.grid.size) ) t.setTarget(true, { releaseOthers: false });
   }
+  // Made on every enemy within its reach at once: they are targeted now.
+  if ( use?.everyEnemy && me && canvas?.ready ) {
+    const { nearTo } = await import("./triggers.mjs"), seen = t => !use.inSight || !CONFIG.Canvas.polygonBackends.sight.testCollision(me.object.center, t.object.center, { type: "sight", mode: "any" });
+    const foes = nearTo(actor, use.reach || 999, "enemies").map(t => t.document ?? t).filter(t => t.object && !t.hidden && seen(t));
+    for ( const t of [...game.user.targets] ) t.setTarget(false, { releaseOthers: false });
+    for ( const t of foes ) t.object.setTarget(true, { releaseOthers: false });
+    if ( !foes.length ) return ui.notifications.warn(U("noEnemies", { name: use.name }));
+  }
   const aimed = [...(game.user.targets ?? [])].filter(token => token.actor);
   // Whom it is made on: the creature targeted, or the one the sheet it was rolled from belongs to.
   const them = on ?? aimed[0]?.actor ?? null;
@@ -465,7 +513,17 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   // Trained only, unless something gives the character this very use (a species that has it without training).
   // (Rolled as a skill of theirs that stands in for it, it is that skill's training that counts.)
   const knows = rolled.startsWith("knowledge") && actor.system.rules?.has("untrainedKnowledge");
-  if ( use?.trained && !by.trained && !knows && !grantedKeys(actor).has(use.key) ) return ui.notifications.warn(U("trainedOnly", { name: use.name }));
+  // One untrained may be let in by something of theirs: whenever they like, or so often and then only when they say so.
+  const barred = !!use?.trained && !by.trained && !knows && !grantedKeys(actor).has(use.key), ways = untrainedWays(actor, rolled, optionSpent);
+  let lent = null;
+  if ( barred && !ways.some(r => !r.per) || !fast && !by.trained && ways.some(r => r.per && r.value) ) {
+    const way = ways.find(r => r.per && (barred || r.value));
+    if ( !way ) return ui.notifications.warn(U("trainedOnly", { name: use.name }));
+    const which = await foundry.applications.api.DialogV2.wait({ window: { title: way.source }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: barred ? `<p>${escape(U("untrainedAsk", { name: use.name }))}</p>` : "",
+      buttons: [...(barred ? [] : [{ action: "usual", label: U("asUntrained"), default: true }]), { action: "lent", label: way.value ? U("asTrained", { source: way.source, bonus: way.value }) : way.source, default: barred }] });
+    if ( !which ) return;
+    if ( which === "lent" ) lent = way;
+  }
   if ( use && !mayUse(actor, use) && !game.user.isGM ) return ui.notifications.warn(U("notGiven", { name: use.name }));
   if ( use?.onlyWithRule && !SAGA.options?.[use.onlyWithRule] ) return ui.notifications.warn(U("ruleOff", { name: use.name }));
   // One made with a lightsaber in hand, and every blade held is out.
@@ -475,6 +533,9 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     if ( why ) ui.notifications.warn(why);
     if ( why && (!game.user.isGM || !them) ) return;
   }
+  // A use of a Force power goes with it: none left, it cannot be made.
+  const { unspentPower } = await import("./triggers.mjs");
+  if ( use?.spendsPower && !unspentPower(actor, use.spendsPower) ) return ui.notifications.warn(game.i18n.format("SAGA.Trigger.noPowerLeft", { name: actor.name, power: use.spendsPower }));
   if ( use ) {
     // What it needs must be to hand. (The GM may roll for a creature whose gear is not listed.)
     const missing = useChange(actor, use, "noNeeds") ? [] : missingItems(actor, use);
@@ -503,8 +564,12 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   const answered = (use?.dcFrom === "attack") ? attackOn(actor, use) : null, ally = answered ? guardedBy(actor, answered) : null;
   if ( ally && !actor.system.rules?.has("shieldsAllies") ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor)) ) return; }
   const label = (rolled === skill) ? game.i18n.localize(`SAGA.Skill.${skill}`) : U("standIn", { skill: game.i18n.localize(`SAGA.Skill.${skill}`), by: game.i18n.localize(`SAGA.Skill.${rolled}`) });
-  const message = await prompt(actor, { mod: by.total, flavor: use ? `${label}: ${use.name}` : label, targets: [`skill.${rolled}`, "skill.all", ...((skill === "initiative") && (rolled !== skill) ? ["initiative"] : [])], untrained: !by.trained, fast,
-    use: (use || call) ? useForDialog(actor, use, call, !!by.trained, them, rolled) : null });
+  const trainedNow = by.trained || (lent?.value > 0), asked = (use || call) ? useForDialog(actor, use, call, !!trainedNow, them, rolled, optionSpent) : null;
+  const message = await prompt(actor, { mod: by.total + (lent?.value ?? 0), flavor: use ? `${label}: ${use.name}` : label, targets: [`skill.${rolled}`, "skill.all", ...((skill === "initiative") && (rolled !== skill) ? ["initiative"] : [])], untrained: !trainedNow, fast,
+    use: asked });
+  if ( message && lent ) await markUsed(actor, [lent]);
+  if ( message ) await asked?.done();
+  if ( message && use?.spendsPower && actor.isOwner ) await unspentPower(actor, use.spendsPower)?.update({ "system.spent": true });
   if ( message && use && actor.isOwner ) {
     // What it costs: paid as it is made (salvaging a droid takes spare parts worth half of it).
     if ( use.price ) {
@@ -536,7 +601,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   const again = use ? repeats(actor, use) : null;
   if ( message && again?.counts && actor.isOwner ) await actor.setFlag(ID, `repeats.${again.group}`, again.times + 1);
   // The time it takes: to its character's time bank, or to the GM when it is longer (clock.mjs).
-  if ( message && use?.takesUnit && actor.isOwner ) await (await import("./clock.mjs")).spendTime(actor, use, { take20: /^20\b/.test(message.rolls?.[0]?.formula ?? "") });
+  // (Not when it was done as an action of the turn.)
+  if ( message && use?.takesUnit && !asked?.took()?.action && actor.isOwner ) await (await import("./clock.mjs")).spendTime(actor, use, { take20: /^20\b/.test(message.rolls?.[0]?.formula ?? "") });
   // How often each use is rolled is kept on the character: the panel can put the most rolled first.
   if ( message && use && actor.isOwner ) await actor.setFlag(ID, `useCounts.${use.key}`, (actor.getFlag(ID, `useCounts.${use.key}`) ?? 0) + 1);
   return message;
@@ -600,10 +666,11 @@ class SkillUsePanel extends foundry.applications.api.ApplicationV2 {
     // A player sees a trained-only use once their character is trained in the skill; the GM sees every use.
     // One that must be given shows only for a character something gives it to.
     const given = actor ? grantedKeys(actor) : new Set();
-    const uses = usesOf(lists, this.skill).filter(use => (!actor || mayUse(actor, use)) && (game.user.isGM || !actor || !use.trained || !!s?.trained || given.has(use.key)));
+    const opened = !!actor && (untrainedWays(actor, this.skill).length > 0);
+    const uses = usesOf(lists, this.skill).filter(use => (!actor || mayUse(actor, use)) && (game.user.isGM || !actor || !use.trained || !!s?.trained || given.has(use.key) || opened));
     const tag = (text, kind = "") => `<span class="tag ${kind}">${escape(text)}</span>`;
     const box = use => {
-      const blocked = !!actor && use.trained && !s?.trained && !given.has(use.key);
+      const blocked = !!actor && use.trained && !s?.trained && !given.has(use.key) && !opened;
       const missing = (actor && !useChange(actor, use, "noNeeds")) ? missingItems(actor, use) : [];
       const rows = [
         ...(use.dcs ?? []).map(r => `<li><span>${escape(r.label)}</span><b>DC ${r.dc}</b></li>`),

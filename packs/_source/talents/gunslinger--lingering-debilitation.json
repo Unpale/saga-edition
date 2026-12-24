@@ -19,18 +19,36 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Its condition becomes persistent",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Persistent condition from {source}: needs 4 hours of rest or a DC 25 Treat Injury check to remove.",
-        "modifiers": [],
-        "action": ""
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Pistols",
+        "asks": true,
+        "makesPersistent": true
+      },
+      {
+        "label": "Its condition becomes persistent",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerUnless": [
+          "targetVehicle"
+        ],
+        "triggerGroup": "Rifles",
+        "asks": true,
+        "makesPersistent": true
       }
     ],
     "grantedSkills": [],

@@ -15,12 +15,17 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "market.less",
+        "value": 2
+      }
+    ],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you buy goods on the black market, reduce the cost multiplier by 2 (for example x5 to x3), to a minimum of x1.</p><p><em>Not automated.</em></p>",
+    "description": "<p>When you buy goods on the black market, reduce the cost multiplier by 2 (for example x5 to x3), to a minimum of x1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

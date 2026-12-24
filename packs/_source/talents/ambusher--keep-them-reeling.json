@@ -42,7 +42,7 @@
       {
         "label": "",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -51,7 +51,8 @@
         "addTo": "",
         "text": "Flat-footed against attacks by {source} this turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "flatFooted": true
       }
     ],
     "grantedSkills": [],

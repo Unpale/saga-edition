@@ -41,7 +41,10 @@
         "addTo": "",
         "text": "Speed 0. Escape with a grapple check as a standard action against {source}'s Use the Force result.",
         "modifiers": [],
-        "atResult": 1
+        "atResult": 1,
+        "statuses": [
+          "immobilized"
+        ]
       },
       {
         "label": "Force Point: -10 to escape",

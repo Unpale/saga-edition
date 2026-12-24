@@ -33,16 +33,18 @@
             "value": -2,
             "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "attacked"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Any opponent that attacks you takes -2 to Will Defense until the end of your next turn. Not cumulative.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Any opponent that attacks you takes a -2 morale penalty to Will Defense until the end of your next turn. Not cumulative.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

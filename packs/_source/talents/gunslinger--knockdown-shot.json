@@ -14,29 +14,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "if this hits, the target is knocked prone, unless it is two or more sizes larger than you",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "aim"
-        ],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>If you aim before a ranged attack and hit, the target is also knocked prone, unless it is two or more sizes larger than you.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
@@ -54,7 +32,13 @@
         "text": "",
         "modifiers": [],
         "action": "",
-        "prone": true
+        "prone": true,
+        "trigger": "hit",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "triggerSize": 1
       }
     ],
     "maxUses": 1,

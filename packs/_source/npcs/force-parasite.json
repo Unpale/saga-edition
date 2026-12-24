@@ -1199,7 +1199,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, you and allies within 6 squares gain +1 to all defenses until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, you and allies within 6 squares gain +1 Force bonus to all defenses until the encounter ends. An ally has it only while within 6 squares of you. It ends if you fall unconscious or die.</p>",
         "effects": [
           {
             "label": "Allies",
@@ -1211,7 +1211,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Lasts while within 6 squares of {source}.",
+            "text": "",
             "modifiers": [
               {
                 "target": "defense.all",
@@ -1219,7 +1219,10 @@
                 "type": "force",
                 "condition": "",
                 "group": "",
-                "useSkill": ""
+                "useSkill": "",
+                "nearSquares": 6,
+                "nearWho": "ally",
+                "nearOnly": "giver"
               }
             ],
             "action": "",
@@ -1455,7 +1458,7 @@
           }
         ],
         "damage": "",
-        "halfOnMiss": false,
+        "halfOnMiss": true,
         "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
         "action": "standard",
         "actionTimes": 1,
@@ -1512,7 +1515,8 @@
         "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
         "sizeBonus": true,
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "keepNeedsHit": true
       },
       "effects": [],
       "folder": null,

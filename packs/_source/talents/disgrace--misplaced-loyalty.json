@@ -38,22 +38,7 @@
         "skillUse": "persuasion-misplaced-loyalty"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "enemies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Cannot attack {source} while one of {source}'s allies is within 6 squares of {source}.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

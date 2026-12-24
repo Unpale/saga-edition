@@ -41,7 +41,7 @@
     "effects": [
       {
         "label": "Double Attack",
-        "applies": "target",
+        "applies": "allies",
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
@@ -49,8 +49,20 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Has Double Attack with the weapon group the user chose.",
-        "modifiers": [],
+        "text": "Double Attack with the weapon group {source} names.",
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "value": -5,
+            "condition": "one more attack, with the weapon group your commander named",
+            "type": "multiattack",
+            "when": [
+              "fullAttack"
+            ],
+            "confirm": true,
+            "attacks": 1
+          }
+        ],
         "atResult": 0,
         "endsOn": "",
         "atMargin": 0,
@@ -63,7 +75,9 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "within": 99,
+        "onlyKind": "droid"
       }
     ]
   }

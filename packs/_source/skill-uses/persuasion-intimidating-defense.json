@@ -24,7 +24,7 @@
         "label": "Target is higher level than you",
         "value": 5,
         "to": "dc",
-        "auto": ""
+        "auto": "targetHigherLevel"
       }
     ],
     "take10": true,
@@ -43,7 +43,7 @@
     "opposedUse": "",
     "opposedBonus": 0,
     "retryWait": "encounter",
-    "retryPer": "target",
+    "retryPer": "use",
     "consumes": [],
     "effects": [
       {
@@ -89,8 +89,10 @@
         "blocksUse": false
       }
     ],
-    "answers": [
-      "attacked"
-    ]
+    "answers": [],
+    "effectKinds": [
+      "mindAffecting"
+    ],
+    "inSight": true
   }
 }

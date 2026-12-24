@@ -38,33 +38,7 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": [
-      {
-        "label": "+2 to a chosen defense against the target",
-        "applies": "self",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "+2 morale bonus to one defense of your choice against this target.",
-        "modifiers": [],
-        "atResult": 0,
-        "endsOn": "",
-        "atMargin": 0,
-        "atFailBy": null,
-        "cost": "",
-        "heal": "",
-        "damage": "",
-        "persistent": false,
-        "statuses": [],
-        "prone": false,
-        "attitude": 0,
-        "flatFooted": false,
-        "blocksUse": false
-      }
-    ]
+    "effects": [],
+    "inSight": true
   }
 }

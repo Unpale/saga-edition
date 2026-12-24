@@ -8,7 +8,7 @@
     "prerequisites": [],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -48,10 +48,18 @@
             "marked": true,
             "markedBy": "Lead by Example",
             "markOf": "source",
-            "dice": 1
+            "dice": 1,
+            "unless": [
+              "area"
+            ]
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter",
+        "within": 99
       },
       {
         "label": "Target",
@@ -65,13 +73,17 @@
         "addTo": "",
         "text": "Damaged by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "asks": true,
+        "uses": "1",
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter when you damage an enemy, all allies gain +1 on attack rolls and +1 die of damage on non-area attacks against it for the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter when you damage an enemy, you can give all allies a +1 circumstance bonus on attack rolls and +1 die of damage on non-area attacks against it for the rest of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -201,7 +201,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "item",
+            "per": "",
             "max": 1,
             "used": 0,
             "when": [],
@@ -220,7 +220,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "item",
+            "per": "",
             "max": 1,
             "used": 0,
             "when": [],
@@ -239,7 +239,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "item",
+            "per": "",
             "max": 1,
             "used": 0,
             "when": [],
@@ -247,11 +247,6 @@
             "skillUse": "stealth-sneak"
           },
           {
-            "target": "skill.useTheForce",
-            "value": 0,
-            "condition": "Force Blast: once per encounter, untrained check to use Force Blast; with Force Training, one free Force Blast in the suite instead",
-            "group": "",
-            "useSkill": "",
             "kind": "",
             "keep": "second",
             "rerollBonus": 0,
@@ -259,21 +254,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "encounter",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          },
-          {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "item",
+            "per": "",
             "max": 1,
             "used": 0,
             "target": "attack.melee",
@@ -291,8 +272,18 @@
             "dice": 0
           }
         ],
-        "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Felucianese.</p><p>Bonus Feat: Force Sensitivity. Breathe Underwater: cannot drown. Low-Light Vision. Natural Camouflage: may reroll Stealth checks to Sneak, keeping the better result. Force Blast: once per encounter, may make an untrained Use the Force check to use the Force Blast power; with Force Training it instead adds one Force Blast to its suite for free. Primitive. Weapon Familiarity: treats the Felucian skullblade as a simple melee weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "effects": [
+          {
+            "label": "Force Blast",
+            "applies": "self",
+            "duration": "encounter",
+            "addsPower": "Force Blast",
+            "oneUse": true,
+            "text": "One use of Force Blast, on the Force tab until it is used or the encounter ends.",
+            "modifiers": []
+          }
+        ],
+        "description": "<p>Ability modifiers: +2 Con, -2 Int. Size: Medium. Speed: 6 squares. Languages: Felucianese.</p><p>Bonus Feat: Force Sensitivity. Breathe Underwater: cannot drown. Low-Light Vision: ignores concealment (not total concealment) from darkness. Natural Camouflage: may reroll any Stealth check to Sneak, keeping the better result. Force Blast: once per encounter, may make an untrained Use the Force check to use the Force Blast power; with the Force Training feat it instead adds one Force Blast to its suite for free. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Weapon Familiarity: treats the Felucian skullblade as a simple melee weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -672,7 +663,15 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "label": "Force Point: + half your heroic level to damage",
+            "addsDamage": "floor(@heroicLevel / 2)"
+          }
+        ],
         "description": "<p>Hurls a ball of compressed air and debris that damages the target if the check beats its Reflex Defense.</p>"
       },
       "effects": [],
@@ -734,7 +733,15 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "label": "Force Point: + half your heroic level to damage",
+            "addsDamage": "floor(@heroicLevel / 2)"
+          }
+        ],
         "description": "<p>Hurls a ball of compressed air and debris that damages the target if the check beats its Reflex Defense.</p>"
       },
       "effects": [],
@@ -805,7 +812,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -819,12 +826,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -894,7 +951,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -908,12 +965,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -957,7 +1064,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,
@@ -1001,7 +1109,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,

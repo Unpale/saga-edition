@@ -17,11 +17,12 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "someone in sight rolled a natural 1 on an attack",
+        "label": "",
         "applies": "self",
         "duration": "manual",
         "action": "free",
-        "grants": "attack"
+        "grants": "attack",
+        "trigger": "anyNatural1"
       }
     ],
     "grantedSkills": [],

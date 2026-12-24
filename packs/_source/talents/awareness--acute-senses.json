@@ -33,6 +33,13 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "second",
+        "condition": "only to perceive ships with sensors; the second result stands"
       }
     ],
     "grantedSkills": [],

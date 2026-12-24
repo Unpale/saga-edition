@@ -42,14 +42,14 @@
       {
         "label": "Inhibitors overridden",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Behavioral inhibitors overridden for rounds equal to the user's Intelligence bonus.",
+        "text": "Behavioral inhibitors overridden.",
         "modifiers": [],
         "atResult": 0,
         "endsOn": "",
@@ -63,8 +63,10 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "roundsFormula": "max(1, @abilities.int.mod)"
       }
-    ]
+    ],
+    "targetKind": "droid"
   }
 }

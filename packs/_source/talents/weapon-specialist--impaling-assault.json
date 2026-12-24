@@ -28,7 +28,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Impaled until the end of {source}'s next turn.",
+        "text": "",
         "modifiers": [
           {
             "target": "speed",
@@ -38,7 +38,12 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "piercing"
+        ],
+        "triggerGroup": "@specialized"
       }
     ],
     "grantedSkills": [],

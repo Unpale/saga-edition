@@ -19,7 +19,7 @@
       {
         "target": "skill.all",
         "value": 0,
-        "condition": "Quick Skill: once per encounter, take 10 when rushed on a trained skill; or take 20 on a trained skill in half the time",
+        "condition": "Quick Skill: Take 10 when rushed",
         "group": "",
         "useSkill": "",
         "kind": "take10",
@@ -29,16 +29,19 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "encounter",
+        "per": "item",
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "unless": [
+          "untrainedSkill"
+        ]
       },
       {
         "target": "skill.all",
         "value": 0,
-        "condition": "Quick Skill: once per encounter, take 10 when rushed on a trained skill; or take 20 on a trained skill in half the time",
+        "condition": "Quick Skill: Take 20 in half the time",
         "group": "",
         "useSkill": "",
         "kind": "take20",
@@ -48,12 +51,15 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "encounter",
+        "per": "item",
         "max": 1,
         "used": 0,
         "when": [],
         "action": "",
-        "split": true
+        "split": true,
+        "unless": [
+          "untrainedSkill"
+        ]
       }
     ],
     "effects": [],

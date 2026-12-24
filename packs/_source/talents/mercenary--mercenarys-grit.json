@@ -17,18 +17,31 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Penalty into bonus",
         "applies": "self",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Debilitating condition penalties count as bonuses. Move -1 step at the end of your next turn.",
-        "modifiers": [],
-        "action": ""
+        "modifiers": [
+          {
+            "target": "attack.all",
+            "formula": "-2 * @conditionPenalty"
+          },
+          {
+            "target": "skill.all",
+            "formula": "-2 * @conditionPenalty"
+          },
+          {
+            "target": "defense.all",
+            "formula": "-2 * @conditionPenalty"
+          }
+        ]
+      },
+      {
+        "label": "The price",
+        "applies": "self",
+        "duration": "turnEnd",
+        "alongside": true,
+        "stepsAfter": -1,
+        "text": "You move -1 step on the condition track when this ends."
       }
     ],
     "grantedSkills": [],

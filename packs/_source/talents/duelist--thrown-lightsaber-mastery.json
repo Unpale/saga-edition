@@ -29,9 +29,19 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Moves at half speed (round down).",
-        "modifiers": [],
-        "action": ""
+        "text": "",
+        "modifiers": [
+          {
+            "target": "halfSpeed",
+            "value": 1
+          }
+        ],
+        "action": "",
+        "trigger": "hit",
+        "triggerWhen": [
+          "thrown",
+          "lightsaber"
+        ]
       }
     ],
     "grantedSkills": [],

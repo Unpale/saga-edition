@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -20,18 +20,24 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "Name the minion",
+        "applies": "target",
         "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Designated by {source}: when {source} activates it, enemies adjacent to you move 1 square away without provoking.",
-        "modifiers": [],
-        "action": ""
+        "action": "free",
+        "uses": "1",
+        "usesPer": "encounter",
+        "text": "Named by {source}: enemies beside you can be sent back 1 square."
+      },
+      {
+        "label": "Enemies beside it move away",
+        "applies": "self",
+        "duration": "manual",
+        "uses": "1",
+        "usesPer": "encounter",
+        "pushesAround": 1,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
     ],
     "grantedSkills": [],

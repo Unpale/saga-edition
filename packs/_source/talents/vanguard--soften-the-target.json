@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Soften the target",
         "applies": "target",
         "duration": "round",
         "steps": 0,
@@ -28,7 +28,36 @@
         "addTo": "",
         "text": "The ally {source} designated ignores its damage reduction and shield rating.",
         "modifiers": [],
-        "action": ""
+        "action": "swift",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "asks": true
+      },
+      {
+        "label": "The ally you name",
+        "applies": "allies",
+        "duration": "round",
+        "action": "free",
+        "modifiers": [
+          {
+            "target": "ignore.dr",
+            "value": 999,
+            "condition": "against the target {source} softened",
+            "marked": true,
+            "markedBy": "Soften the Target",
+            "markOf": "source"
+          },
+          {
+            "target": "ignore.shield",
+            "value": 999,
+            "condition": "against the target {source} softened",
+            "marked": true,
+            "markedBy": "Soften the Target",
+            "markOf": "source"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

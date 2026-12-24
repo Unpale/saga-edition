@@ -16,38 +16,31 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.persuasion",
-        "value": 0,
-        "type": "",
-        "condition": "your minions may reroll their intimidate checks; the second result stands",
-        "group": "",
-        "useSkill": "",
-        "kind": "reroll",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "persuasion-intimidate"
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Your minions may reroll Persuasion checks made to intimidate, accepting the second result.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>Your minions may reroll Persuasion checks made to intimidate, accepting the second result even if it is worse.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "effects": [
+      {
+        "label": "One of your minions",
+        "applies": "allies",
+        "duration": "manual",
+        "modifiers": [
+          {
+            "target": "skill.persuasion",
+            "kind": "reroll",
+            "condition": "the second result stands",
+            "skillUse": "persuasion-intimidate"
+          }
+        ]
+      }
+    ]
   },
   "effects": [],
   "folder": null,

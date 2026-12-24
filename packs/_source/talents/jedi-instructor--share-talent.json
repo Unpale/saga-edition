@@ -26,10 +26,15 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Has the talent shared by {source}.",
+        "text": "",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "lendsFrom": [
+          "Lightsaber Combat",
+          "Duelist",
+          "Lightsaber Forms"
+        ]
       }
     ],
     "grantedSkills": [],

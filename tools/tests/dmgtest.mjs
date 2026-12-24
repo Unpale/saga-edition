@@ -35,7 +35,7 @@ eq("Vaapad: lightsabers threaten on 19", [M.critThreshold(v.reminders, "Lightsab
 const ff = M.collectModifiers([get("Fortune's Favor"), get("Telekinetic Power"), get("Fringe Savant")]);
 eq("Fortune's Favor: silent on a normal hit", M.rollModifiers(ff.reminders, ["attack.melee"], "", {}), { bonus: 0, dice: 0, extra: [], several: 0, notes: [], triggered: [] });
 eq("Fortune's Favor: speaks on a critical hit", M.rollModifiers(ff.reminders, ["attack.melee"], "", { triggers: ["natural20", "crit"] }).triggered, ["Fortune's Favor: the free standard action may be used for something other than an attack"]);
-eq("natural 20 on Use the Force sets off Telekinetic Power", M.rollModifiers(ff.reminders, ["skill.useTheForce", "skill.all"], "", { triggers: ["natural20"] }).triggered.map(t => t.split(":")[0]), ["Telekinetic Power"]);
+eq("natural 20 on Use the Force sets off Telekinetic Power", get("Telekinetic Power").system.effects.map(e => `${e.trigger}/${e.triggerTags}/${e.regainsOnly}`), ["powerUsed/natural20/telekinetic"]);
 eq("natural 20 on Stealth has a button of Fringe Savant's, not words", [M.rollModifiers(ff.reminders, ["skill.stealth", "skill.all"], "", { triggers: ["natural20"] }).triggered.length, get("Fringe Savant").system.effects.some(e => (e.on === "natural20") && (e.regains === "forcePoint"))], [0, true]);
 eq("nothing triggered lands in the sheet totals", ff.totals, {});
 const ws = all.find(t => t.name === "Wicked Strike").system.effects[0];

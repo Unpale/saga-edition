@@ -55,14 +55,14 @@
       {
         "label": "DC 15: +1",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+1 Will Defense against mind-affecting and fear effects, from {source}. Lasts until the start of the next turn of {source} unless maintained (a swift action each round).",
+        "text": "+1 Will Defense against mind-affecting and fear effects, from {source}.",
         "modifiers": [
           {
             "type": "",
@@ -82,14 +82,14 @@
       {
         "label": "DC 20: +2",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+2 Will Defense against mind-affecting and fear effects, from {source}. Lasts until the start of the next turn of {source} unless maintained (a swift action each round).",
+        "text": "+2 Will Defense against mind-affecting and fear effects, from {source}.",
         "modifiers": [
           {
             "type": "",
@@ -109,14 +109,14 @@
       {
         "label": "DC 25: +5",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+5 Will Defense against mind-affecting and fear effects, from {source}. Lasts until the start of the next turn of {source} unless maintained (a swift action each round).",
+        "text": "+5 Will Defense against mind-affecting and fear effects, from {source}.",
         "modifiers": [
           {
             "type": "",
@@ -136,14 +136,14 @@
       {
         "label": "DC 30: +10",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+10 Will Defense against mind-affecting and fear effects, from {source}. Lasts until the start of the next turn of {source} unless maintained (a swift action each round).",
+        "text": "+10 Will Defense against mind-affecting and fear effects, from {source}.",
         "modifiers": [
           {
             "type": "",
@@ -159,6 +159,23 @@
           }
         ],
         "atResult": 30
+      },
+      {
+        "label": "Force Point: against everything set against Will",
+        "applies": "target",
+        "duration": "round",
+        "text": "A bonus to Will Defense against everything, from {source}.",
+        "cost": "forcePoint",
+        "insteadOf": true,
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.will",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5))) + 5 * min(1, max(0, floor((@total - 25) / 5)))"
+          }
+        ],
+        "staysChosen": true
       }
     ],
     "description": "<p>Bolsters an ally's Will Defense against mind-affecting and fear effects until your next turn begins.</p>",

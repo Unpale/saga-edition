@@ -46,7 +46,7 @@
       "gatherInformation"
     ],
     "rules": [],
-    "description": "<p>You count as trained in Gather Information and may use your Perception modifier for it, rerolling Perception where a Gather Information reroll applies. Under favorable conditions, Gather Information takes half the time.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You count as trained in Gather Information and may use your Perception modifier for it, rerolling Perception where a Gather Information reroll applies. Under favorable conditions, Gather Information takes half the time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

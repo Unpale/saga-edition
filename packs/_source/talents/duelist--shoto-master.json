@@ -27,12 +27,15 @@
         ]
       },
       {
-        "target": "defense.reflex",
-        "keep": "second",
-        "max": 1,
-        "condition": "both lightsabers: Lightsaber Defense is a free action",
+        "target": "action.switch",
+        "value": 0,
+        "action": "free",
+        "onlyFor": [
+          "Lightsaber Defense"
+        ],
         "state": [
-          "holdingTwoLightsabers"
+          "holdingTwoLightsabers",
+          "holdingLightLightsaber"
         ]
       }
     ],

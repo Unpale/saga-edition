@@ -36,7 +36,9 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "drop",
+        "within": 99
       }
     ],
     "grantedSkills": [],

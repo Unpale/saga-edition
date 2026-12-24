@@ -18,10 +18,8 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.persuasion",
-        "keep": "second",
-        "max": 1,
-        "condition": "Impose Hesitation: a 12-square cone",
+        "target": "use.cone",
+        "value": 6,
         "skillUse": "persuasion-impose-hesitation"
       }
     ],

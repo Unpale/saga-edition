@@ -59,22 +59,7 @@
         "action": ""
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Marked by {source} (Knowledge is Strength).",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

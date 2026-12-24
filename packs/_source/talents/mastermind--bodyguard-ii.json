@@ -17,32 +17,15 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "Bodyguard I",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "defense.all",
-            "value": 0,
-            "formula": "floor(@classLevel / 2)",
-            "condition": "against the redirected attack",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "target": "redirect.defense",
+        "value": 0,
+        "formula": "floor(@classLevel / 2)",
+        "type": "bodyguard"
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

@@ -15,43 +15,19 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "defense.reflex",
-        "value": 0,
-        "condition": "Duck and Cover: if this area attack misses, move 2 squares as a reaction without provoking",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "area"
-        ],
-        "action": "",
-        "state": [],
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
         "duration": "manual",
-        "label": "an area attack missed you",
+        "label": "",
         "action": "reaction",
         "grants": "move",
         "grantSquares": "2",
         "grantSafe": true,
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "trigger": "areaMissed"
       }
     ],
     "bonusTrainedSkills": 0,

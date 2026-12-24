@@ -39,50 +39,7 @@
         "skillUse": "persuasion-corporate-clout"
       }
     ],
-    "effects": [
-      {
-        "label": "Cannot attack you",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Cannot attack {source}.",
-        "modifiers": [],
-        "action": ""
-      },
-      {
-        "label": "Spares your side",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Will not attack {source} or their allies.",
-        "modifiers": [],
-        "action": ""
-      },
-      {
-        "label": "Friendly ally",
-        "applies": "target",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Friendly to {source} and fights as their ally until attacked by their side.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

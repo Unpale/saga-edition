@@ -22,11 +22,11 @@
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
-        "on": "crit",
-        "rollTarget": "attack.all",
+        "on": "",
+        "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Lasts until fully healed.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -36,7 +36,9 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "crit",
+        "endsAtFullHp": true
       }
     ],
     "grantedSkills": [],

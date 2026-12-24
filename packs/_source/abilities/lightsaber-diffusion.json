@@ -9,14 +9,15 @@
     "attack": 10,
     "defense": "reflex",
     "damage": "2d8",
-    "effect": "The damage is energy damage.",
+    "effect": "",
     "trigger": "It is hit by a lightsaber.",
     "answers": [
       "hit"
     ],
     "answersOnly": [
       "Lightsabers"
-    ]
+    ],
+    "damageType": "energy"
   },
   "flags": {
     "saga-edition": {

@@ -39,6 +39,7 @@
     "answers": [
       "foeNear"
     ],
-    "answersWithin": 2
+    "answersWithin": 2,
+    "closesIn": 1
   }
 }

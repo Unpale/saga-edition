@@ -404,7 +404,7 @@
             "target": "skill.persuasion",
             "value": 0,
             "formula": "@abilities.str.mod - @abilities.cha.mod",
-            "condition": "Intimidate only (Strength replaces Charisma)",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",

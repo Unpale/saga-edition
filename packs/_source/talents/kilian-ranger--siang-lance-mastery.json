@@ -47,7 +47,7 @@
       "Weapon Focus (Siang Lance)"
     ],
     "rules": [],
-    "description": "<p>A siang lance counts as a rifle for you, and you get +1 on attacks with it (does not stack with Weapon Focus (Rifles)). Counts as Weapon Focus (Siang Lance) for prerequisites.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A siang lance counts as a rifle for you, and you get +1 on attack rolls with it (does not stack with Weapon Focus (Rifles)). Counts as Weapon Focus (Siang Lance) for prerequisites.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -16,28 +16,13 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.melee",
+        "target": "damage.melee",
         "value": 0,
-        "condition": "if the roll also beats Fortitude: +1 die of damage",
-        "group": "",
-        "useSkill": "",
+        "dice": 1,
         "when": [
-          "allyNearTarget"
-        ],
-        "action": "",
-        "state": [],
-        "confirm": false,
-        "dice": 0
+          "allyNearTarget",
+          "beatsFortitude"
+        ]
       }
     ],
     "effects": [

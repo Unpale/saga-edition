@@ -26,7 +26,8 @@
       "drPlus": 4,
       "drAtLeast": 10,
       "speedPlus": 2,
-      "naturalDice": 1
+      "naturalDice": 1,
+      "topThreshold": 50
     },
     "modifiers": [
       {

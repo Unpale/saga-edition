@@ -23,7 +23,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "enemies",
+        "applies": "target",
         "duration": "encounter",
         "steps": 0,
         "tempHp": "",
@@ -31,7 +31,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Shaken by {source}'s reputation.",
+        "text": "",
         "modifiers": [
           {
             "target": "attack.all",
@@ -48,7 +48,13 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "strikeKinds": [
+          "mindAffecting",
+          "fear"
+        ],
+        "trigger": "foeHalf",
+        "triggerNear": 6
       }
     ],
     "grantedSkills": [],

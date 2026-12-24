@@ -17,9 +17,9 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Meditation",
         "applies": "self",
-        "duration": "manual",
+        "duration": "day",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -30,6 +30,30 @@
         "modifiers": [],
         "action": "",
         "cost": "forcePoint"
+      },
+      {
+        "label": "Negate the attack (not a natural 20)",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "needsEffect": "Meditation",
+        "asks": true,
+        "negates": true,
+        "uses": "1",
+        "usesPer": "day",
+        "usesKey": "negate"
+      },
+      {
+        "label": "Negate the attack on your vehicle (not a natural 20)",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "vehicleAttacked",
+        "needsEffect": "Meditation",
+        "asks": true,
+        "negates": true,
+        "uses": "1",
+        "usesPer": "day",
+        "usesKey": "negate"
       }
     ],
     "grantedSkills": [],

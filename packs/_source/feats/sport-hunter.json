@@ -29,7 +29,7 @@
         "used": 0,
         "target": "damage.ranged",
         "value": 0,
-        "condition": "Sport Hunter (Slugthrower Pistol, point-blank)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
@@ -41,7 +41,10 @@
         ],
         "dice": 1,
         "state": [],
-        "confirm": false
+        "confirm": false,
+        "unless": [
+          "notProficient"
+        ]
       },
       {
         "kind": "",
@@ -56,16 +59,39 @@
         "used": 0,
         "target": "attack.ranged",
         "value": 1,
-        "condition": "with a Sporting Blaster Rifle",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
           "aim"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
-        "dice": 0
+        "dice": 0,
+        "weaponNames": [
+          "Sporting Blaster Rifle"
+        ],
+        "unless": [
+          "notProficient"
+        ]
+      },
+      {
+        "target": "weapon.dieStep",
+        "value": 2,
+        "weaponNames": [
+          "Slugthrower Rifle"
+        ]
+      },
+      {
+        "target": "damage.ones",
+        "value": 2,
+        "weaponNames": [
+          "Sporting Blaster Pistol"
+        ],
+        "unless": [
+          "notProficient"
+        ]
       }
     ],
     "effects": [],

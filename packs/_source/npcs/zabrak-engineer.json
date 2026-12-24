@@ -219,6 +219,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -683,28 +693,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.mechanics",
-            "value": 0,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "kind": "take10",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "mechanics-tech-specialist"
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
@@ -974,7 +963,7 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "",
+        "action": "swift",
         "actionTimes": 1
       },
       "effects": [],

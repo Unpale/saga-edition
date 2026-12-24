@@ -26,13 +26,15 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Has the benefits of {source}'s chosen Expert Pilot or Gunner talent.",
+        "text": "",
         "modifiers": [],
         "action": "",
         "lendsFrom": [
           "Expert Pilot",
           "Gunner"
-        ]
+        ],
+        "squad": "squadron",
+        "reachesCrew": true
       }
     ],
     "grantedSkills": [],

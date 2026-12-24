@@ -18,7 +18,7 @@
       {
         "target": "skill.mechanics",
         "value": 0,
-        "condition": "repair a droid or object as a standard action (once per day per target)",
+        "condition": "once a day on each target",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -28,12 +28,13 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "day",
+        "per": "",
         "max": 1,
         "used": 0,
         "when": [],
         "action": "standard",
-        "skillUse": "mechanics-repair"
+        "skillUse": "mechanics-repair",
+        "perTarget": true
       }
     ],
     "effects": [],

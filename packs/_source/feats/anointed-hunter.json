@@ -29,16 +29,16 @@
         "used": 0,
         "target": "attack.ranged",
         "value": 1,
-        "condition": "ended your move 2 or more squares from where you started",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "competence",
         "when": [
           "thrownWeapon",
-          "moved"
+          "awayTwo"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
         "dice": 0
       }

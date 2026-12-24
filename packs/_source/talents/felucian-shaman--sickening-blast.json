@@ -19,14 +19,15 @@
       {
         "applies": "target",
         "duration": "manual",
-        "label": "One step down; Dark Side Score +1",
+        "label": "One step down; your Dark Side Score rises by 1",
         "trigger": "powerHit",
         "triggerTags": [
           "Force Blast"
         ],
         "triggerDefense": "fortitude",
         "asks": true,
-        "steps": -1
+        "steps": -1,
+        "raisesDarkSide": 1
       }
     ],
     "grantedSkills": [],

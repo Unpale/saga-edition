@@ -91,9 +91,8 @@
       "use-the-force-telepathy"
     ],
     "knows": [
-      "Understands",
-      "reads and writes Basic and Massan",
-      "cannot speak (mute)"
+      "Basic (understands, reads, writes)",
+      "Massan (understands, reads, writes)"
     ]
   },
   "effects": [],

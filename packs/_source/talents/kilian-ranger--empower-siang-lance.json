@@ -16,34 +16,25 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "damage.all",
-        "value": 0,
-        "condition": "your empowered siang lance",
-        "group": "",
-        "useSkill": "",
-        "when": [],
-        "action": "",
-        "weaponNames": [
-          "Siang Lance"
-        ],
-        "confirm": true,
-        "dice": 1,
-        "state": []
+        "label": "Empower your siang lance",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "dice": 1,
+            "weaponNames": [
+              "Siang Lance"
+            ]
+          }
+        ]
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
@@ -52,7 +43,7 @@
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "",
-    "action": "fullRound",
+    "action": "",
     "actionTimes": 1
   },
   "effects": [],

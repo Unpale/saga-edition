@@ -80,7 +80,8 @@
         "action": "",
         "uses": "1",
         "usesPer": "encounter",
-        "usesKey": "strength"
+        "usesKey": "strength",
+        "within": 12
       },
       {
         "label": "Temporary Ally",
@@ -97,7 +98,10 @@
         "action": "",
         "uses": "1",
         "usesPer": "encounter",
-        "usesKey": "allies"
+        "usesKey": "allies",
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       },
       {
         "label": "Directed Attack (allies)",
@@ -114,13 +118,14 @@
             "markedBy": "Directed Attack",
             "markOf": "source"
           }
-        ]
+        ],
+        "within": 12
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: Directed Attack (swift, allies within 12 squares deal +1d6 on hits against one target until your next turn ends), Strength in Numbers (swift, allies within 12 squares gain +5 Will, needs two allies), Temporary Allies (a Persuasion check turns an unfriendly or indifferent GM character into an ally you direct as a swift action).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each: Directed Attack (swift action, pick an enemy or vehicle; until the end of your next turn allies within 12 squares deal +1d6 damage on each hit against it). Strength in Numbers (swift action, allies in sight within 12 squares gain +5 Will Defense until the end of your next turn; you need at least two allies). Temporary Allies (a Persuasion check turns an unfriendly or indifferent GM character into an ally for the encounter; as a swift action you direct it to attack, aid someone or use a skill; mind-affecting).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

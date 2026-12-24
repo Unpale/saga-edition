@@ -39,7 +39,9 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 99,
+        "turnsRunning": 3
       }
     ],
     "grantedSkills": [],
@@ -51,7 +53,7 @@
     "forceTalent": false,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 3,
+    "actionTimes": 1,
     "shortcut": "combat"
   },
   "effects": [],

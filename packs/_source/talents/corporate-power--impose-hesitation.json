@@ -34,25 +34,14 @@
         "when": [],
         "action": "",
         "skillUse": "persuasion-impose-hesitation"
-      }
-    ],
-    "effects": [
+      },
       {
-        "label": "",
-        "applies": "enemies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Loses a swift action and cannot take full-round actions on its next turn.",
-        "modifiers": [],
-        "action": "",
-        "losesAction": "swift"
+        "target": "use.cone",
+        "value": 6,
+        "skillUse": "persuasion-impose-hesitation"
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

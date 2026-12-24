@@ -47,6 +47,18 @@
     "actionTimes": 1,
     "grantsUses": [
       "use-the-force-force-focus"
+    ],
+    "effects": [
+      {
+        "label": "Regain a spent power",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-force-focus"
+        ],
+        "regains": "power"
+      }
     ]
   },
   "effects": [],

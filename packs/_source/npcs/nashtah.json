@@ -427,15 +427,16 @@
           {
             "target": "attack.melee",
             "value": 0,
-            "formula": "",
-            "condition": "Leap Attack: after a charge of 2+ squares, six Claw attacks against one opponent",
-            "group": "",
-            "useSkill": "",
-            "type": "",
+            "attacks": 5,
             "action": "fullRound",
+            "when": [
+              "charge"
+            ],
             "weaponNames": [
               "Claw"
-            ]
+            ],
+            "confirm": true,
+            "condition": "six Claw attacks on one opponent, after a charge of 2 or more squares"
           }
         ]
       },

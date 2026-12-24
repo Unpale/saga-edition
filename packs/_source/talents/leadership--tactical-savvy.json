@@ -16,32 +16,16 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": 0,
-            "formula": "@abilities.int.mod",
-            "condition": "spending a Force Point on this attack: add to the Force Point roll",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "target": "attack.all",
+        "value": 0,
+        "kind": "forceAdds",
+        "formula": "max(0, @abilities.int.mod)",
+        "lentWithin": 99
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

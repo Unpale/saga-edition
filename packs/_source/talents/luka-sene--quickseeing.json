@@ -38,7 +38,7 @@
       {
         "target": "attack.all",
         "value": 2,
-        "condition": "against your Quickseeing target until the end of your turn",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "insight",
@@ -61,7 +61,7 @@
       {
         "label": "",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",

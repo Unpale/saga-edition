@@ -28,7 +28,21 @@
         "action": "free",
         "negates": true,
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "usesKey": "negate"
+      },
+      {
+        "label": "End one on you",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "endsKinds": [
+          "mindAffecting"
+        ],
+        "endsCount": 1,
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "negate"
       }
     ],
     "bonusTrainedSkills": 0,
@@ -38,7 +52,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "shortcut": "combat"
   },
   "effects": [],
   "folder": null,

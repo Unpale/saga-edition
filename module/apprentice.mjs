@@ -65,7 +65,7 @@ class ApprenticeWindow extends foundry.applications.api.ApplicationV2 {
     const add = data => { if ( data ) { data = foundry.utils.deepClone(data); data._id = foundry.utils.randomID(); items.push(data); } return data?._id ?? null; };
     // Its starting feats are given, not chosen from the class's list.
     const cls = foundry.utils.deepClone(this.cls);
-    Object.assign(cls.system, { levels: 1, startingFeats: [], startingFeatPicks: 0 });
+    Object.assign(cls.system, { levels: 1, startingFeats: [], conditionalFeats: [], startingFeatPicks: 0 });
     const classId = add(cls), choices = {};
     if ( sp ) {
       const species = foundry.utils.deepClone(p.species);

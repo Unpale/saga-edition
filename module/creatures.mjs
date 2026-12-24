@@ -48,8 +48,21 @@ export function mayUseForce(actor) {
   return game.user.isGM;
 }
 
+/** Powers kept going by whoever stands where the Force fails end: a power-user that walked in, or all those the field was carried to. */
+async function endsPowers(token) {
+  if ( !token?.actor || !token.parent ) return;
+  const carries = token.actor.system.rules?.has?.("nullifiesForce") && !token.actor.statuses?.has("dead");
+  const about = [token, ...(carries ? tokensNear(token, 6) : [])].map(t => t.actor).filter(Boolean);
+  for ( const actor of new Set(about) ) {
+    const kept = actor.effects.filter(e => e.flags?.[ID]?.maintains);
+    if ( !kept.length || !forceNullified(actor) ) continue;
+    for ( const e of kept ) if ( actor.effects.has(e.id) ) await e.delete({ sagaEnd: true });
+    await say(actor, C("powersEnd", { name: actor.name, powers: [...new Set(kept.map(e => e.flags[ID].power || e.name))].join(", ") }));
+  }
+}
+
 export function registerCreatures() {
-  Hooks.on("moveToken", (token, movement, options) => { if ( game.users.activeGM?.isSelf ) setTimeout(() => judgeLight(token), 600); });
+  Hooks.on("moveToken", (token, movement, options) => { if ( game.users.activeGM?.isSelf ) setTimeout(async () => { await judgeLight(token); await endsPowers(token); }, 600); });
   Hooks.on("updateCombat", async (combat, changed) => {
     if ( !game.users.activeGM?.isSelf || !(("turn" in changed) || ("round" in changed)) || !combat.started ) return;
     const token = combat.combatant?.token, actor = token?.actor;

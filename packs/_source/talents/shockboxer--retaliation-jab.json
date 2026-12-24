@@ -25,7 +25,8 @@
           "melee"
         ],
         "damage": "max(1, @abilities.str.mod)",
-        "action": "reaction"
+        "action": "reaction",
+        "triggerNear": 1
       }
     ],
     "grantedSkills": [],

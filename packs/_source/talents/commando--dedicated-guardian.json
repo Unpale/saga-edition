@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -21,7 +21,7 @@
     "effects": [
       {
         "label": "Blast Shield",
-        "applies": "allies",
+        "applies": "target",
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
@@ -29,13 +29,19 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Counts as having Evasion against area attacks until the end of {source}'s next turn (with Evasion, -1 die instead).",
+        "text": "Has Evasion against area attacks (one die less damage instead, if you have it already).",
         "modifiers": [],
-        "action": ""
+        "action": "swift",
+        "rules": [
+          "evasion"
+        ],
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "blast"
       },
       {
         "label": "Team Effort",
-        "applies": "enemies",
+        "applies": "self",
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
@@ -43,9 +49,12 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Flanked while adjacent to both {source} and the protected ally, until the end of {source}'s next turn.",
+        "text": "Any enemy adjacent to both you and the protected ally is flanked while you two stand adjacent.",
         "modifiers": [],
-        "action": ""
+        "action": "swift",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "team"
       },
       {
         "label": "Take the ally's step down the track",
@@ -57,7 +66,10 @@
         "trigger": "allyThreshold",
         "noSteps": true,
         "steps": -1,
-        "triggerAboutHas": "Harm's Way"
+        "triggerAboutHas": "Dedicated Protector",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "pain"
       }
     ],
     "grantedSkills": [],

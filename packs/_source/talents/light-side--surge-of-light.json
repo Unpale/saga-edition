@@ -21,7 +21,8 @@
         "applies": "self",
         "duration": "manual",
         "action": "swift",
-        "regains": "power"
+        "regains": "power",
+        "regainsOnly": "lightSide"
       }
     ],
     "grantedSkills": [],

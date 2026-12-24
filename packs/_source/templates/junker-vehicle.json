@@ -22,7 +22,33 @@
       "clPercent": 80,
       "abilityFloor": 10
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "skill.initiative",
+        "value": -5
+      },
+      {
+        "target": "checked",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "mechanics"
+        ]
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
     "rules": [
       "junker"
     ],

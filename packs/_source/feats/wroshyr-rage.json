@@ -27,9 +27,13 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "You entered your Rage.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "stateBegins",
+        "triggerTags": [
+          "raging"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

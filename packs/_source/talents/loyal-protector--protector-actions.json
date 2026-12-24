@@ -69,6 +69,43 @@
           }
         ],
         "action": "free"
+      },
+      {
+        "label": "Bodyguard: an adjacent follower takes it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerOtherHas": "Bodyguard",
+        "action": "reaction",
+        "redirects": "ally"
+      },
+      {
+        "label": "Diversion: a follower moves toward it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerOtherHas": "Diversion Attack",
+        "grantTo": "ally",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "diversion",
+        "asks": true
+      },
+      {
+        "label": "Diversion: a follower moves toward it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "allyAttacked",
+        "triggerOtherHas": "Diversion Attack",
+        "grantTo": "ally",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "diversion",
+        "asks": true
       }
     ],
     "grantedSkills": [],

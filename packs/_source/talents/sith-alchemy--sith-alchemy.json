@@ -29,13 +29,36 @@
           }
         ],
         "text": "While it is carried.",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "raisesDarkSide": 1,
+        "action": "fullRound"
+      },
+      {
+        "label": "Sith amulet finished (a week, 25,000 credits)",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "raisesDarkSide": 1
+      },
+      {
+        "label": "Dark armor finished (1, 2 or 3 days)",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "raisesDarkSide": 1
+      },
+      {
+        "label": "Sith weapon finished (an hour)",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "raisesDarkSide": 1
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Perform alchemical transformations, each raising your Dark Side Score by 1: create a Sith amulet, Sith armor, a Sith talisman (+1d6 Force power damage) or a Sith weapon. Each needs time, materials and a Force Point.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Each transformation costs a Force Point and raises your Dark Side Score by 1.</p><p>Sith amulet: 25,000 credits of materials and a week of work.</p><p>Sith armor: turns light, normal or heavy battle armor into dark armor of the same weight in 1, 2 or 3 days.</p><p>Sith talisman: a full-round action; while you carry it your Force powers deal +1d6 damage. Only one at a time; if it is destroyed you cannot make another for 24 hours.</p><p>Sith weapon: an hour of work on a simple or advanced melee weapon. It counts as a lightsaber for Block, Deflect and Redirect Shot in proficient hands, and a lightsaber does not ignore its DR. As a swift action its wielder can spend a Force Point, raising their Dark Side Score by 1, to add that score to the damage of their next attack with it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -65,7 +65,11 @@
         "applies": "target",
         "duration": "day",
         "text": "{source} changed its attitude: {source} has +2 on Deception and Persuasion checks against it for 24 hours.",
-        "modifiers": []
+        "modifiers": [],
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-change-attitude"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

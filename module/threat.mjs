@@ -42,7 +42,7 @@ export function squaresApart(a, b, grid) {
  */
 export function threatens({ flatFooted = false, helpless = false, rules = [], weapons = [] }) {
   const has = key => (rules instanceof Set) ? rules.has(key) : rules.includes(key);
-  if ( helpless || (flatFooted && !has("combatReflexes")) ) return false;
+  if ( helpless || has("threatensNothing") || (flatFooted && !has("combatReflexes")) ) return false;
   return has("martialArts") || weapons.some(w => w.natural || (w.held && (!w.ranged || w.opportunity)) || (has("concealedThreatens") && w.hidden && !w.ranged));
 }
 
@@ -124,7 +124,10 @@ export function threateners(token, space = null) {
   if ( !scene ) return [];
   const grid = scene.grid.size;
   const where = space ?? spaceOf(token);
-  const others = scene.tokens.filter(other => (other !== token) && other.actor && !other.hidden && !other.flags?.[ID]?.thing && (other.disposition !== token.disposition) && sameFloor(token, other))
+  const others = scene.tokens.filter(other => (other !== token) && other.actor && !other.hidden && !other.flags?.[ID]?.thing && (other.disposition !== token.disposition) && sameFloor(token, other)
+    // (Something the mover did to it keeps it from striking at the mover.)
+    && !other.actor.system.rules?.has("noOpportunities")
+    && !other.actor.effects?.some(e => e.active && e.flags?.[ID]?.noOpportunityOn && (!e.flags[ID].noOpportunityBeside || (squaresApart(spaceOf(token), spaceOf(other), grid) <= 1)) && (e.flags[ID].fromActor === token.actor?.uuid)))
     .map(other => ({ id: other.id, space: spaceOf(other), reach: Math.max(reachOf(other.actor), farOf(other.actor)), threatens: actorThreatens(other.actor) }));
   return provokedBy(where, others, grid).map(id => scene.tokens.get(id));
 }
@@ -135,10 +138,11 @@ globalThis.SAGA_threateners = (token, space) => threateners(token, space);
 /** Say who may make an attack of opportunity, and whether they still have one this round. */
 async function notice(token, by, text) {
   if ( !by.length ) return;
+  const { sacrificesOf } = await import("./attacks.mjs"), { readyNow } = await import("./triggers.mjs");
   const lines = by.map(other => {
     const entry = entryOf(other.actor);
     const left = limitOf(other.actor) - usedThisRound(entry);
-    return `<li>${escape(other.name)}${(entry && (left <= 0)) ? ` <em>${escape(T("spent"))}</em>` : ""}</li>`;
+    return `<li>${escape(other.name)}${(entry && (left <= 0)) ? ` <em>${escape(T("spent"))}</em>` : sacrificesOf(other.actor, token.actor, readyNow)}</li>`;
   });
   return foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ token }),
@@ -209,6 +213,13 @@ async function withdrew(token, movement) {
   for ( const t of token.parent.tokens ) if ( t.actor && (t.disposition !== token.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeWithdraws")) ) await tell(t.actor, token.actor, ["foeWithdraws"]);
 }
 
+/** Whether a creature keeps those beside it from withdrawing: with a weapon of the group it was chosen for in hand, where one was chosen. */
+export function holdsBack(actor) {
+  if ( !actor?.system.rules?.has("stopsWithdrawal") ) return false;
+  const low = x => String(x ?? "").trim().toLowerCase(), from = [...(actor.items ?? [])].filter(i => i.system.rules?.has?.("stopsWithdrawal"));
+  return !from.length || from.some(i => !low(i.system.weaponGroup) || (actor.itemTypes?.weapon ?? []).some(w => (w.system.natural || (w.system.carry === "held")) && [w.system.group, w.name].some(n => low(n) === low(i.system.weaponGroup))));
+}
+
 /** Wire the notices. Called once, at init. */
 export function registerThreat() {
   Hooks.on("moveToken", (token, movement, options) => {
@@ -216,7 +227,7 @@ export function registerThreat() {
     if ( !game.users.activeGM?.isSelf || options?.sagaPushed || !wentSomewhere(movement) ) return;
     const how = movement.passed.waypoints.at(-1).action;
     if ( how === "displace" ) return;
-    if ( (how === "sagaWithdraw") && !placesLeft(token, movement).some(left => threateners(token, left).some(t => t.actor.system.rules?.has("stopsWithdrawal"))) ) return withdrew(token, movement);
+    if ( (how === "sagaWithdraw") && !placesLeft(token, movement).some(left => threateners(token, left).some(t => holdsBack(t.actor))) ) return withdrew(token, movement);
     onTokenLeft(token, movement);
   });
 }

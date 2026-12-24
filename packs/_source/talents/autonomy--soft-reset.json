@@ -19,9 +19,11 @@
       {
         "applies": "self",
         "duration": "round",
-        "label": "Reset in 2 rounds",
+        "label": "At the bottom of the track: reset in 2 rounds",
         "rounds": 2,
-        "stepsAfter": 1
+        "stepsAfter": 1,
+        "trigger": "conditionStep",
+        "asks": true
       }
     ],
     "grantedSkills": [],

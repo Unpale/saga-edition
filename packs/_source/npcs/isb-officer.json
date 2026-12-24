@@ -220,6 +220,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -367,6 +377,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -936,32 +956,21 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
-        "effects": [
+        "modifiers": [
           {
-            "label": "",
-            "applies": "self",
-            "duration": "manual",
-            "steps": 1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Spent two swift actions to move +1 step on the condition track.",
-            "modifiers": [],
-            "action": "swift"
+            "target": "recover.swift",
+            "value": 1
           }
         ],
+        "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p>",
         "maxUses": 1,
         "usedCount": 0,
-        "action": "swift",
-        "actionTimes": 2,
-        "shortcut": "combat"
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,
@@ -1252,6 +1261,13 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "kind": "reroll",
+            "keep": "second",
+            "condition": "only to perceive ships with sensors; the second result stands"
           }
         ],
         "grantedSkills": [],
@@ -1361,7 +1377,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less. If you succeed it surrenders. It gets +5 if higher level than you, and the effect ends if your side attacks it.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, make a Persuasion check against the Will Defense of an opponent at half hit points or less (+5 if it is higher level than you). If you succeed it surrenders, drops its weapons and takes no hostile action; this ends if your side attacks it. Mind-affecting.</p><p>You can hail a vehicle at half hit points or less that is no more than one size larger than yours. Roll against its commander (Will Defense 10 for a nonheroic crew), with +5 if its CL is above your heroic level or your vehicle's CL.</p>",
         "effects": [
           {
             "label": "",
@@ -1375,7 +1391,11 @@
             "addTo": "",
             "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "strikeKinds": [
+              "mindAffecting"
+            ],
+            "endsWhenHurt": true
           }
         ],
         "maxUses": 1,
@@ -1526,7 +1546,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Until the end of {source}'s next turn.",
+            "text": "",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1540,21 +1560,12 @@
                 "markOf": "source"
               }
             ],
-            "action": ""
-          },
-          {
-            "label": "Target",
-            "applies": "target",
-            "duration": "turnEnd",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Under {source}'s surveillance.",
-            "modifiers": [],
-            "action": ""
+            "action": "",
+            "within": 99,
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "perception-surveillance"
+            ]
           }
         ],
         "grantedSkills": [],

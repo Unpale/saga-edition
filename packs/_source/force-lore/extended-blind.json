@@ -34,7 +34,8 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "",
-        "saysTarget": "One creature within 18 squares and in line of sight"
+        "saysTarget": "One creature within 18 squares and in line of sight",
+        "rangeTimes": 1.5
       }
     ],
     "action": "",

@@ -48,6 +48,11 @@
             "max": 1,
             "versus": "source"
           }
+        ],
+        "trigger": "attack",
+        "triggerTags": [
+          "Cleave",
+          "Great Cleave"
         ]
       }
     ],

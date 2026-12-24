@@ -27,9 +27,14 @@
         "on": "",
         "rollTarget": "",
         "group": "",
-        "addTo": "",
-        "text": "Damage reduction equal to 2 x your armor's equipment bonus to Fortitude Defense.",
-        "modifiers": [],
+        "addTo": "Armored Augmentation I",
+        "text": "",
+        "modifiers": [
+          {
+            "target": "dr",
+            "formula": "2 * @armor.fortitude"
+          }
+        ],
         "action": ""
       }
     ],

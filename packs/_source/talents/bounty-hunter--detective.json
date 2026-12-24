@@ -34,6 +34,11 @@
         "when": [],
         "action": "",
         "skillUse": "gather-information-locate-individual"
+      },
+      {
+        "target": "use.halfTime",
+        "value": 1,
+        "skillUse": "gather-information-locate-individual"
       }
     ],
     "effects": [],

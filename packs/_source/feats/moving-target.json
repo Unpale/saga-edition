@@ -29,7 +29,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "You ended your turn at least 3 squares from where you started.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -40,7 +40,11 @@
             "type": "dodge"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "turnEnd",
+        "triggerWhen": [
+          "awayThree"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

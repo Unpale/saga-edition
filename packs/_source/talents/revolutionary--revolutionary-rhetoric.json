@@ -32,29 +32,11 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "swift",
+        "action": "standard",
         "skillUse": "persuasion-revolutionary-rhetoric"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Can take only move and swift actions until the end of {source}'s next turn, or until {source} attacks you.",
-        "modifiers": [],
-        "action": "swift",
-        "blocksActions": [
-          "standard"
-        ]
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
@@ -63,12 +45,12 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "",
+    "action": "standard",
     "actionTimes": 1,
     "grantsUses": [
       "persuasion-revolutionary-rhetoric"
     ],
-    "shortcut": "combat"
+    "shortcut": ""
   },
   "effects": [],
   "folder": null,

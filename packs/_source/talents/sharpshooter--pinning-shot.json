@@ -28,9 +28,21 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Pinned: speed 2 squares, cannot double move or run.",
-        "modifiers": [],
-        "action": ""
+        "text": "No double move and no run.",
+        "modifiers": [
+          {
+            "target": "speed.cap",
+            "value": 2
+          }
+        ],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "aim"
+        ],
+        "strikeKinds": [
+          "stun"
+        ]
       }
     ],
     "grantedSkills": [],

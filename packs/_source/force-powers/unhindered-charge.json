@@ -74,6 +74,107 @@
             ]
           }
         ]
+      },
+      {
+        "label": "DC 15: move your speed",
+        "applies": "self",
+        "duration": "thisTurn",
+        "text": "Move your speed.",
+        "atResult": 15,
+        "rules": [
+          "surefooted"
+        ]
+      },
+      {
+        "label": "DC 20: move your speed +2",
+        "applies": "self",
+        "duration": "thisTurn",
+        "text": "Move your speed +2.",
+        "atResult": 20,
+        "rules": [
+          "surefooted"
+        ]
+      },
+      {
+        "label": "DC 25: move your speed +4",
+        "applies": "self",
+        "duration": "thisTurn",
+        "text": "Move your speed +4.",
+        "atResult": 25,
+        "rules": [
+          "surefooted"
+        ]
+      },
+      {
+        "label": "DC 30: move your speed +6",
+        "applies": "self",
+        "duration": "thisTurn",
+        "text": "Move your speed +6.",
+        "atResult": 30,
+        "rules": [
+          "surefooted"
+        ]
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Unhindered Charge"
+        ],
+        "needsEffect": "Unhindered Charge: DC 15",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Unhindered Charge"
+        ],
+        "needsEffect": "Unhindered Charge: DC 20",
+        "grants": "move",
+        "grantSquares": "@speed + 2",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Unhindered Charge"
+        ],
+        "needsEffect": "Unhindered Charge: DC 25",
+        "grants": "move",
+        "grantSquares": "@speed + 4",
+        "grantSafe": false
+      },
+      {
+        "label": "Move",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Unhindered Charge"
+        ],
+        "needsEffect": "Unhindered Charge: DC 30",
+        "grants": "move",
+        "grantSquares": "@speed + 6",
+        "grantSafe": false
+      },
+      {
+        "label": "Force Point: move 2 more squares",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "grants": "move",
+        "grantSquares": "2",
+        "grantSafe": false
       }
     ],
     "description": "<p>Lightsaber form power. You move toward an enemy, ignoring difficult terrain and low obstacles, for a distance set by the check. If you end within reach of that enemy you may make one lightsaber melee attack against it.</p>",

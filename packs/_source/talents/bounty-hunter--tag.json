@@ -43,7 +43,10 @@
           }
         ],
         "action": "",
-        "endsOn": "attack"
+        "endsOn": "attack",
+        "trigger": "damage",
+        "triggerOtherHas": "Hunter's Target",
+        "within": 99
       }
     ],
     "grantedSkills": [],

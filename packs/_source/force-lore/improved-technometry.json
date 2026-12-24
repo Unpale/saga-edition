@@ -17,18 +17,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Improved Technometry: activate Technometry as a full-round action to target all droids in a 6-square cone from your square",
-        "group": "",
-        "useSkill": "",
-        "onlyFor": [
-          "Technometry"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Full-round: a 6-square cone",
@@ -49,7 +38,7 @@
         "setAction": "fullRound",
         "setArea": "cone",
         "setAreaRadius": 6,
-        "setAreaWho": ""
+        "setAreaWho": "droids"
       }
     ],
     "action": "",

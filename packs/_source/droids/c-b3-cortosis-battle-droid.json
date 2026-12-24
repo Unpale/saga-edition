@@ -418,29 +418,18 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "attack.ranged",
-            "value": -5,
-            "condition": "Burst Fire (5 shots, one target)",
-            "group": "",
-            "useSkill": "",
+            "target": "attack.shape",
+            "value": 1,
+            "shape": "each",
             "when": [
               "autofire"
             ],
-            "action": "",
+            "unless": [
+              "vehicleWeapon"
+            ],
             "confirm": true,
-            "state": [],
-            "dice": 0,
-            "shots": 5
+            "shots": 5,
+            "condition": "Burst Fire (5 shots, one target)"
           },
           {
             "kind": "",
@@ -506,13 +495,24 @@
             "allyMin": 0,
             "allyWithin": 0,
             "marked": false
+          },
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "when": [
+              "autofire",
+              "vehicleWeapon"
+            ],
+            "confirm": true,
+            "shots": 5,
+            "condition": "Burst Fire (5 shots, one target)"
           }
         ],
         "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient autofire weapon in autofire mode, fire a burst at one target as a single attack: -5 on the attack (-10 with non-vehicle weapons if Strength is under 13), +2 dice of damage. Uses five shots. Does not stack with Deadeye or Rapid Shot. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient autofire weapon in autofire mode, fire a burst at one target as a single attack: -5 on the attack (-10 with non-vehicle weapons if Strength is under 13), +2 dice of damage. Uses five shots. Does not stack with Deadeye or Rapid Shot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

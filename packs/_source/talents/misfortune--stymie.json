@@ -29,12 +29,19 @@
         "text": "Stymied by {source}. Mind-affecting.",
         "modifiers": [
           {
-            "target": "skill.all",
+            "target": "skill.@picked",
             "value": -5,
-            "condition": "on checks with the skill {source} named"
+            "condition": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "uses": "1",
+        "usesPer": "round",
+        "picksSkill": true,
+        "within": 12,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
     ],
     "grantedSkills": [],

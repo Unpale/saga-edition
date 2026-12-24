@@ -213,6 +213,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1119,21 +1129,7 @@
         "description": "<p>As a standard action, move an ally in sight 1 step up the condition track. If it is at half hit points or less it also gains bonus hit points equal to its level. Once per ally per encounter; not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Step only",
-            "applies": "allies",
-            "duration": "manual",
-            "steps": 1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
-            "modifiers": [],
-            "action": ""
-          },
-          {
-            "label": "At half hit points or less",
+            "label": "",
             "applies": "allies",
             "duration": "encounter",
             "steps": 1,
@@ -1142,9 +1138,12 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Bolstered by {source}: bonus hit points equal to your character level.",
+            "text": "Bolstered by {source}.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "oncePerTarget": true,
+            "tempHalf": true,
+            "usesPer": "encounter"
           }
         ],
         "maxUses": 1,
@@ -1185,17 +1184,23 @@
         "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Take an attack on an ally beside you",
+            "label": "Shield an ally beside you",
+            "applies": "target",
+            "duration": "round",
+            "action": "swift",
+            "uses": "1",
+            "usesPer": "round",
+            "usesKey": "shield",
+            "text": "Attacks on you may target {source} instead."
+          },
+          {
+            "label": "Take this attack on the ally you shield",
             "applies": "self",
             "duration": "manual",
-            "text": "",
-            "modifiers": [],
             "trigger": "allyAttacked",
-            "within": 1,
-            "action": "swift",
-            "redirects": "me",
-            "uses": "1",
-            "usesPer": "round"
+            "triggerAboutHas": "Harm's Way",
+            "asks": true,
+            "redirects": "me"
           }
         ],
         "maxUses": 1,
@@ -1233,7 +1238,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, allies in sight gain a +1 morale bonus on attack rolls and skill checks for the rest of the encounter, or until you are unconscious or dead. They need not stay in sight. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -1245,7 +1250,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Inspired by {source}.",
+            "text": "Inspired by {source}. Ends if {source} falls unconscious or dies.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1264,7 +1269,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,

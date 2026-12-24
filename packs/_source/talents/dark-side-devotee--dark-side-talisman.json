@@ -10,36 +10,64 @@
     "repeatable": false,
     "limit": "",
     "used": false,
-    "activatable": true,
+    "activatable": false,
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "defense.@chosen",
-        "value": 2,
-        "condition": "chosen defense, against [light side] force powers",
-        "group": "",
-        "useSkill": "",
-        "type": "force",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "versusKinds": [
-          "lightSidePower"
+        "label": "Talisman: Reflex Defense",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "type": "force",
+            "versusKinds": [
+              "lightSidePower"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Talisman: Fortitude Defense",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 2,
+            "type": "force",
+            "versusKinds": [
+              "lightSidePower"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Talisman: Will Defense",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 2,
+            "type": "force",
+            "versusKinds": [
+              "lightSidePower"
+            ]
+          }
         ]
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

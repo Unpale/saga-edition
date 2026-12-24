@@ -28,7 +28,11 @@
         "addTo": "",
         "text": "Concealment while prone; ends if you stand or move.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "statuses": [
+          "concealed"
+        ],
+        "needsState": "prone"
       }
     ],
     "grantedSkills": [],

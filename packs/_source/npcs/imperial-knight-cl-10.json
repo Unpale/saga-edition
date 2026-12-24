@@ -992,7 +992,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a full-round action, spend a Force Point: you and allies within 6 squares gain +1 on attack rolls until the encounter ends. Allies must stay within 6 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a full-round action, spend a Force Point: you and allies within 6 squares gain a +1 insight bonus on attack rolls until the encounter ends. Allies lose it if they go farther than 6 squares from you, or if you are knocked unconscious or killed; coming closer later does not give it. Mind-affecting. Allied gunners within 6 squares at starship scale gain it too.</p>",
         "effects": [
           {
             "label": "Allies",
@@ -1004,7 +1004,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Lasts while within 6 squares of {source}.",
+            "text": "Lasts while within 6 squares of {source}, and until {source} falls unconscious.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1067,7 +1067,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1119,7 +1119,9 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "clearsPersistent": true
           }
         ],
         "maxUses": 1,
@@ -1187,14 +1189,7 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "attack.ranged",
-            "keep": "second",
-            "max": 1,
-            "condition": "redirected bolt: normal range penalties from your position, with the blaster's own damage"
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -1213,9 +1208,14 @@
             "triggerTags": [
               "use-the-force-deflect"
             ],
-            "grants": "rangedAttack",
+            "grants": "theirAttack",
             "uses": "1",
-            "usesPer": "round"
+            "usesPer": "round",
+            "triggerUnless": [
+              "autofire",
+              "area"
+            ],
+            "asks": true
           }
         ]
       },
@@ -1442,7 +1442,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,

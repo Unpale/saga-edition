@@ -60,7 +60,15 @@
         "text": "Use the check result of {source} for one attack roll, skill check or opposed check, or in place of one Defense.",
         "modifiers": [],
         "cost": "forcePoint",
-        "lendsResult": true
+        "lendsResult": true,
+        "insteadOf": true
+      },
+      {
+        "label": "As a swift action",
+        "applies": "self",
+        "duration": "manual",
+        "optional": true,
+        "setAction": "swift"
       }
     ],
     "description": "<p>Your Use the Force check result is lent to an ally. Before your next turn begins, the ally may use it in place of one attack roll, skill check or opposed check, or instead use it in place of one of its Defenses until your next turn begins.</p>",

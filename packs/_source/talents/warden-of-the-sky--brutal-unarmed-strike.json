@@ -18,28 +18,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "reroll",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "Brutal Unarmed Strike",
-        "group": "",
-        "useSkill": "",
+        "target": "damage.ones",
+        "value": 1,
         "when": [
           "unarmed"
-        ],
-        "action": "",
-        "state": [],
-        "confirm": false,
-        "dice": 0
+        ]
       }
     ],
     "effects": [],

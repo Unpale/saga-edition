@@ -18,9 +18,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "disarming: ignore the target's armor bonus to Reflex Defense",
+        "target": "ignore.armor",
+        "value": 1,
+        "condition": "",
         "group": "@chosen",
         "useSkill": "",
         "kind": "",

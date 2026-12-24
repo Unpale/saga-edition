@@ -35,7 +35,11 @@
             "kind": "take10"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "lightsaber"
+        ]
       }
     ],
     "grantedSkills": [],

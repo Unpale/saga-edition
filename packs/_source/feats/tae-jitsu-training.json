@@ -20,24 +20,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "Tae-Jitsu: damage dice rise one step (max d12)",
-        "group": "Unarmed",
-        "useSkill": "",
-        "on": "crit",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "target": "crit.dieStep",
+        "value": 1,
+        "when": [
+          "unarmed"
+        ]
       },
       {
         "target": "defense.reflex",
@@ -83,14 +70,14 @@
         "usesPer": "encounter"
       },
       {
-        "label": "Expertise: if it is your primary adversary",
+        "label": "Tae-Jitsu Expertise",
         "applies": "target",
         "duration": "turnEnd",
         "trigger": "crit",
         "triggerWhen": [
           "unarmed"
         ],
-        "asks": true,
+        "asks": false,
         "marksAs": "Tae-Jitsu Expertise",
         "text": "-2 on attack rolls until the end of {source}'s next turn.",
         "modifiers": [
@@ -98,7 +85,19 @@
             "target": "attack.all",
             "value": -2
           }
-        ]
+        ],
+        "triggerOtherHas": "Primary adversary",
+        "uses": "min(1, @owned.taeJitsuExpertise)",
+        "usesPer": "turn"
+      },
+      {
+        "label": "Second adversary",
+        "applies": "target",
+        "duration": "encounter",
+        "action": "free",
+        "text": "{source} gains Dodge against you.",
+        "uses": "1",
+        "usesPer": "encounter"
       }
     ],
     "bonusTrainedSkills": 0,

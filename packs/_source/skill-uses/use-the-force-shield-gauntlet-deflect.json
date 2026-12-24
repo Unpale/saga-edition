@@ -20,8 +20,8 @@
     "opposed": "",
     "dcs": [],
     "adjust": [],
-    "take10": true,
-    "take20": true,
+    "take10": false,
+    "take20": false,
     "retry": "",
     "success": "The ranged attack is negated. Against autofire you take half damage.",
     "failure": "The attack resolves normally. Against autofire you take full damage.",
@@ -38,9 +38,18 @@
     "retryWait": "round",
     "retryPer": "use",
     "consumes": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "The attack is negated",
+        "applies": "self",
+        "duration": "round",
+        "atMargin": 0,
+        "nextDamage": "autofire"
+      }
+    ],
     "answers": [
       "ranged"
-    ]
+    ],
+    "guards": true
   }
 }

@@ -16,37 +16,38 @@
         "label": "",
         "applies": "self",
         "duration": "round",
-        "text": "Extreme Effort gives +20 in place of its own bonus: do not add both.",
+        "text": "15 more than Extreme Effort's own +5, for +20 in all, on one check.",
         "modifiers": [
           {
             "target": "ability.str",
-            "value": 20,
+            "value": 15,
             "condition": "",
             "group": "",
             "useSkill": ""
           },
           {
             "target": "skill.climb",
-            "value": 20,
+            "value": 15,
             "condition": "",
             "group": "",
             "useSkill": ""
           },
           {
             "target": "skill.jump",
-            "value": 20,
+            "value": 15,
             "condition": "",
             "group": "",
             "useSkill": ""
           },
           {
             "target": "skill.swim",
-            "value": 20,
+            "value": 15,
             "condition": "",
             "group": "",
             "useSkill": ""
           }
-        ]
+        ],
+        "endsOn": "check"
       }
     ],
     "description": "<p>Use it with Extreme Effort: its bonus is +20 in place of the usual one.</p>"

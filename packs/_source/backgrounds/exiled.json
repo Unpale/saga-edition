@@ -17,28 +17,27 @@
     "language": "",
     "modifiers": [
       {
-        "target": "skill.knowledgeGalacticLore",
-        "value": 5,
-        "formula": "",
-        "type": "competence",
-        "condition": "",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
+        "target": "use.halfTime",
+        "value": 1,
         "formula": "",
         "type": "",
-        "condition": "Exiled: a course is plotted in half the time",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "skillUse": "use-computer-astrogate"
       }
     ],
-    "grantsFeats": [
-      "Skill Focus (Knowledge (Galactic Lore))"
-    ],
-    "description": "<p>A safe hyperspace course is plotted in half the usual time. You have Skill Focus (Knowledge (Galactic Lore)).</p><p>One of its relevant skills becomes a class skill.</p>"
+    "grantsFeats": [],
+    "description": "<p>You plot a safe hyperspace course in half the usual time. If you are trained in Knowledge (Galactic Lore), you have Skill Focus (Knowledge (Galactic Lore)).</p><p>One of its relevant skills becomes a class skill.</p>",
+    "conditionalFeats": [
+      {
+        "feat": "Skill Focus (Knowledge (Galactic Lore))",
+        "skill": "knowledgeGalacticLore",
+        "needsFeat": "",
+        "ability": "",
+        "atLeast": 0,
+        "bab": 0
+      }
+    ]
   }
 }

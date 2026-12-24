@@ -27,7 +27,11 @@
         "modifiers": [],
         "text": "Its behavioral inhibitor allows one forbidden action, until it is done.",
         "max": 1,
-        "usesPer": "day"
+        "usesPer": "day",
+        "uses": "1",
+        "checkSkill": "persuasion",
+        "checkDc": "@defenses.will",
+        "checkSkillAlt": "useComputer"
       }
     ]
   },

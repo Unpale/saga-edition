@@ -452,6 +452,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -613,29 +623,18 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "attack.ranged",
-            "value": -5,
-            "condition": "Burst Fire (5 shots, one target)",
-            "group": "",
-            "useSkill": "",
+            "target": "attack.shape",
+            "value": 1,
+            "shape": "each",
             "when": [
               "autofire"
             ],
-            "action": "",
+            "unless": [
+              "vehicleWeapon"
+            ],
             "confirm": true,
-            "state": [],
-            "dice": 0,
-            "shots": 5
+            "shots": 5,
+            "condition": "Burst Fire (5 shots, one target)"
           },
           {
             "kind": "",
@@ -701,13 +700,24 @@
             "allyMin": 0,
             "allyWithin": 0,
             "marked": false
+          },
+          {
+            "target": "attack.ranged",
+            "value": -5,
+            "when": [
+              "autofire",
+              "vehicleWeapon"
+            ],
+            "confirm": true,
+            "shots": 5,
+            "condition": "Burst Fire (5 shots, one target)"
           }
         ],
         "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient autofire weapon in autofire mode, fire a burst at one target as a single attack: -5 on the attack (-10 with non-vehicle weapons if Strength is under 13), +2 dice of damage. Uses five shots. Does not stack with Deadeye or Rapid Shot. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient autofire weapon in autofire mode, fire a burst at one target as a single attack: -5 on the attack (-10 with non-vehicle weapons if Strength is under 13), +2 dice of damage. Uses five shots. Does not stack with Deadeye or Rapid Shot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -959,32 +969,21 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
-        "effects": [
+        "modifiers": [
           {
-            "label": "",
-            "applies": "self",
-            "duration": "manual",
-            "steps": 1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Spent two swift actions to move +1 step on the condition track.",
-            "modifiers": [],
-            "action": "swift"
+            "target": "recover.swift",
+            "value": 1
           }
         ],
+        "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p>",
         "maxUses": 1,
         "usedCount": 0,
-        "action": "swift",
-        "actionTimes": 2,
-        "shortcut": "combat"
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,
@@ -1234,7 +1233,7 @@
         ],
         "requirements": "",
         "repeatable": false,
-        "limit": "encounter",
+        "limit": "",
         "used": false,
         "activatable": false,
         "active": false,
@@ -1263,12 +1262,14 @@
                 "type": "dodge"
               }
             ],
-            "action": ""
+            "action": "",
+            "uses": "1",
+            "grants": "attack"
           },
           {
             "label": "Double the Pain",
             "applies": "allies",
-            "duration": "manual",
+            "duration": "round",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1281,26 +1282,14 @@
                 "target": "damage.all",
                 "value": 0,
                 "formula": "@halfLevel",
-                "condition": "the attack {source} aided hits",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               }
             ],
-            "action": ""
-          },
-          {
-            "label": "Defy the Odds",
-            "applies": "self",
-            "duration": "manual",
-            "steps": 0,
-            "tempHp": "@abilities.con.value",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Bonus hit points from Defy the Odds.",
-            "modifiers": [],
-            "action": ""
+            "action": "free",
+            "uses": "1",
+            "endsOn": "damage"
           },
           {
             "label": "Defy the Odds",
@@ -1313,7 +1302,9 @@
             "group": "",
             "text": "Bonus hit points from Defy the Odds.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "uses": "1",
+            "grants": "attack"
           }
         ],
         "grantedSkills": [],

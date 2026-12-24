@@ -400,6 +400,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1143,21 +1153,7 @@
         "description": "<p>As a standard action, move an ally in sight 1 step up the condition track. If it is at half hit points or less it also gains bonus hit points equal to its level. Once per ally per encounter; not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Step only",
-            "applies": "allies",
-            "duration": "manual",
-            "steps": 1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
-            "modifiers": [],
-            "action": ""
-          },
-          {
-            "label": "At half hit points or less",
+            "label": "",
             "applies": "allies",
             "duration": "encounter",
             "steps": 1,
@@ -1166,9 +1162,12 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Bolstered by {source}: bonus hit points equal to your character level.",
+            "text": "Bolstered by {source}.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "oncePerTarget": true,
+            "tempHalf": true,
+            "usesPer": "encounter"
           }
         ],
         "maxUses": 1,

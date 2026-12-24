@@ -28,7 +28,11 @@
         "addTo": "",
         "text": "{source}'s movement provokes no attacks of opportunity from you if {source} ends it adjacent to you.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "uses": "1",
+        "usesPer": "turn",
+        "noOpportunityOn": true,
+        "noOpportunityBeside": true
       }
     ],
     "grantedSkills": [],

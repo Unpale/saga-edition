@@ -28,15 +28,17 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "target": "attack.all",
-        "value": 0,
-        "condition": "Tangle Up: half damage (minimum 1) on a hit",
+        "target": "damage.times",
+        "value": 0.5,
+        "condition": "half damage; the target loses its next move action",
         "group": "",
         "useSkill": "",
         "when": [],
         "action": "",
         "unless": [
-          "area"
+          "area",
+          "fullAttack",
+          "opportunity"
         ],
         "confirm": true,
         "state": [],

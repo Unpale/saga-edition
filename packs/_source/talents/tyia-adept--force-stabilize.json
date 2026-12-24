@@ -19,8 +19,8 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "An ally catches a second wind",
+        "applies": "self",
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
@@ -28,9 +28,14 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Takes its second wind at once, if not yet taken this encounter.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "grantTo": "ally",
+        "within": 12,
+        "grants": "secondWind",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

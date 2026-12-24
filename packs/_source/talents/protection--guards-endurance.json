@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "You start your turn beside your Ward",
         "applies": "self",
         "duration": "round",
         "steps": 0,
@@ -28,9 +28,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Guard's Endurance bonus hit points.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "turnStart",
+        "asks": true
       }
     ],
     "grantedSkills": [],

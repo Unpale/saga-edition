@@ -16,29 +16,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.all",
-        "value": 0,
-        "type": "",
-        "condition": "aboard a starship: gain a temporary Force Point that lasts until the encounter ends",
-        "group": "",
-        "useSkill": "",
-        "on": "natural20",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
     "description": "<p>When you roll a natural 20 on an attack made aboard a starship, gain a temporary Force Point that lasts until the encounter ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
@@ -52,10 +30,13 @@
       {
         "applies": "self",
         "duration": "manual",
-        "label": "Attack made aboard a starship",
+        "label": "A temporary Force Point",
         "trigger": "natural20",
-        "asks": true,
-        "regains": "forcePoint"
+        "asks": false,
+        "regains": "forcePoint",
+        "triggerWhen": [
+          "aboardStarship"
+        ]
       }
     ]
   },

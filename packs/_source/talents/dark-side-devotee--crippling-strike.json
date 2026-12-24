@@ -27,14 +27,21 @@
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
-        "on": "crit",
-        "rollTarget": "attack.all",
+        "on": "",
+        "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Speed is halved until restored to full hit points.",
-        "modifiers": [],
+        "text": "",
+        "modifiers": [
+          {
+            "target": "halfSpeed",
+            "value": 1
+          }
+        ],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "trigger": "crit",
+        "endsAtFullHp": true
       }
     ],
     "maxUses": 1,

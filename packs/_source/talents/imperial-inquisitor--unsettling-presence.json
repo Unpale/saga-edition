@@ -38,41 +38,11 @@
         "skillUse": "use-the-force-unsettling-presence"
       }
     ],
-    "effects": [
-      {
-        "label": "",
-        "applies": "enemies",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -2,
-            "condition": "while within 6 squares of {source}",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.all",
-            "value": -2,
-            "condition": "while within 6 squares of {source}",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
-      }
-    ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, spend a Force Point and make a Use the Force check. For the encounter, creatures within 6 squares whose Will Defense your result equals or beats take -2 on attack rolls and skill checks while within 6 squares.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, spend a Force Point and make a Use the Force check, compared with the Will Defense of each creature that comes within 6 squares of you during the encounter. Those you equal or beat take -2 on attack rolls and skill checks while within 6 squares of you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

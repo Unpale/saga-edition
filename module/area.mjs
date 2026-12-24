@@ -138,13 +138,13 @@ export function adjacentTo(a, b) {
  * @param {boolean} [o.beside]  Splash only: the creature is next to the primary target, not the target itself
  * @returns {{hit: boolean, share: "full"|"half"|"none", reason: string}}  reason: "", "low", "totalCover", "cover", "evasion", "beside"
  */
-export function areaOutcome({ total, natural, reflex, cover = "none", evasion = false, beside = false, coverBonus = true, minimum = AREA_MINIMUM }) {
+export function areaOutcome({ total, natural, reflex, cover = "none", evasion = false, beside = false, coverBonus = true, minimum = AREA_MINIMUM, halfOnMiss = true }) {
   // No line of effect from where the area is judged: nothing reaches the creature.
   if ( cover === "total" ) return { hit: false, share: "none", reason: "totalCover" };
   // A roll under 10 is compared with nobody. A natural 20 still hits everyone.
   if ( (natural !== 20) && (total < minimum) ) return { hit: false, share: "none", reason: "low" };
   const hit = (natural === 20) || ((natural !== 1) && (total >= reflex + (coverBonus ? (COVER_BONUS[cover] ?? 0) : 0)));
-  let step = hit ? 0 : 1;             // full on a hit, half on a miss
+  let step = hit ? 0 : halfOnMiss ? 1 : 2;   // full on a hit, half on a miss (none, where a miss does nothing)
   let reason = "";
   if ( beside ) { step += 1; reason = "beside"; }                           // next to a splash: half on a hit, none on a miss
   if ( !hit && (cover !== "none") && (step < 2) ) { step = 2; reason = "cover"; }  // cover: nothing on a miss

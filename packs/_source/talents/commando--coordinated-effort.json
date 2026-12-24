@@ -17,31 +17,21 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
+        "value": 2,
+        "formula": "",
+        "type": "",
+        "condition": "",
         "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "damage.all",
-            "value": 2,
-            "condition": "on the attack {source} aided",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "useSkill": "",
+        "target": "aid.damage",
+        "onlyFor": [
+          "Dedicated Protector"
+        ]
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

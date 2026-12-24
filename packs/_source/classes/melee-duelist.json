@@ -60,7 +60,7 @@
     "effects": [
       {
         "applies": "self",
-        "duration": "round",
+        "duration": "thisTurn",
         "action": "free",
         "uses": "floor(@classLevel / 2)",
         "usesKey": "movement",

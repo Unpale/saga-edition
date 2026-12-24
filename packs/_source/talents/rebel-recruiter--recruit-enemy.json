@@ -8,7 +8,7 @@
     "prerequisites": [],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -38,24 +38,39 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Recruited by {source}: friendly to that side and fighting for it until the encounter ends.",
-        "modifiers": [],
-        "action": ""
+        "label": "Killing blow: win it over instead",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "drop",
+        "triggerUnless": [
+          "targetDroid"
+        ],
+        "asks": true,
+        "action": "free",
+        "grants": "use",
+        "grantUse": "persuasion-recruit-enemy",
+        "uses": "1",
+        "usesPer": "encounter"
+      },
+      {
+        "label": "Won over: half the damage",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "drop",
+        "triggerUnless": [
+          "targetDroid"
+        ],
+        "asks": true,
+        "action": "free",
+        "cutTimes": 0.5,
+        "uses": "1",
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you deal killing damage to a living target, make a Persuasion check against its Will Defense (+5 if higher level). On a success it takes half damage, moves -1 step and fights for you for the encounter. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you deal enough damage to kill a living target, make a Persuasion check against its Will Defense (+5 if it is higher level than you). If you equal or beat it, the target takes half the damage instead, moves -1 step on the condition track, becomes friendly and fights for you until the encounter ends. Those who cannot be bribed, blackmailed or seduced are immune. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

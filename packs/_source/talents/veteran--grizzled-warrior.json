@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -40,12 +40,14 @@
             "type": "dodge"
           }
         ],
-        "action": ""
+        "action": "",
+        "uses": "1",
+        "grants": "attack"
       },
       {
         "label": "Double the Pain",
         "applies": "allies",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -58,26 +60,14 @@
             "target": "damage.all",
             "value": 0,
             "formula": "@halfLevel",
-            "condition": "the attack {source} aided hits",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
-      },
-      {
-        "label": "Defy the Odds",
-        "applies": "self",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "@abilities.con.value",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Bonus hit points from Defy the Odds.",
-        "modifiers": [],
-        "action": ""
+        "action": "free",
+        "uses": "1",
+        "endsOn": "damage"
       },
       {
         "label": "Defy the Odds",
@@ -90,7 +80,9 @@
         "group": "",
         "text": "Bonus hit points from Defy the Odds.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "uses": "1",
+        "grants": "attack"
       }
     ],
     "grantedSkills": [],

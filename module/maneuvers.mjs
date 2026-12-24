@@ -18,8 +18,9 @@
 import { SAGA } from "./config.mjs";
 import { takeAction } from "./turn.mjs";
 import { craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under } from "./fleet.mjs";
-import { fireWeapon, targeted } from "./gunnery.mjs";
-import { vehicleView, crewNumbers, occupantOf, systemsOf, firesFrom, isVehicle, crewCheck, settle } from "./vehicle.mjs";
+import { fireWeapon, targeted, pickWeapon, offerShots, nearer } from "./gunnery.mjs";
+import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide } from "./vehicle.mjs";
+import { relay } from "./relay.mjs";
 
 const ID = "saga-edition";
 const R = () => SAGA.vehicleRules;
@@ -39,15 +40,21 @@ const speedKey = vehicle => (vehicle.system.scale === "starship") ? "speedStarsh
 
 /**
  * Start a dogfight, attack within one, or break off: an opposed Pilot check against the other pilot.
- * @param {object} [o]  together: what a fighter group adds; extra and name: what a maneuver adds
+ * @param {object} [o]  together: what a fighter group adds; extra and name: what a maneuver adds; declared: the other pilot has had their say
  * @returns {Promise<boolean|null>}  won; null: called off
  */
-export async function dogfight(vehicle, crew, act, { together = 0, extra = 0, name = "" } = {}) {
+export async function dogfight(vehicle, crew, act, { together = 0, extra = 0, name = "", declared = false } = {}) {
   const s = vehicle.system, starting = (act === "dogfight") && !s.state.dogfight;
   const foe = starting ? targeted()[0]?.actor : (lookup(s.state.dogfightWith) ?? targeted()[0]?.actor);
   const other = (isVehicle(foe) && (foe !== vehicle)) ? foe : null;
   if ( starting && other && !SAGA.craftIs(other, "dogfight") ) { ui.notifications.warn(V("refuse.notAFighter", { name: other.name })); return null; }
   const them = other ? crewNumbers(other, occupantOf(other, "pilot")) : null;
+  // The one to be left has a maneuver for it: said first, so that it can be flown before the checks are made.
+  if ( (act === "disengage") && them && !declared && [...(them.actor?.items ?? [])].some(i => (i.type === "maneuver") && (i.system.does === "hinder") && !i.system.spent) ) {
+    await Msg().create({ speaker: speakerOf(vehicle), content: `<div class="saga-effect-card"><p>${escape(V("maneuver.leaving", { name: vehicle.name, other: other.name }))}</p><button type="button" data-saga-disengage><i class="fa-solid fa-dice-d20" inert></i> ${escape(V("maneuver.leaveNow"))}</button></div>`,
+      flags: { [ID]: { dogfight: { by: vehicle.uuid, other: other.uuid, act, declared: true, won: false }, disengage: { vehicle: vehicle.uuid, together, extra, name } } } });
+    return null;
+  }
   // A larger craft whose pilot knows how punches through those who try to pin it down.
   const penalty = !starting ? 0 : (them?.has("punchThrough") && (sizeRank(s.size) < sizeRank(other.system.size))) ? R().punchThrough : R().dogfight;
   const title = name || V(starting ? "dogfightStart" : (act === "disengage" ? "act.disengage" : "dogfightAttack"));
@@ -65,6 +72,13 @@ export async function dogfight(vehicle, crew, act, { together = 0, extra = 0, na
   }
   else won = !!(await foundry.applications.api.DialogV2.confirm({ window: { title: V("act.dogfight") }, content: `<p>${escape(V("dogfightAsk", { total: mine.total }))}</p>`, rejectClose: false }));
   const set = changes => vehicle.update(Object.fromEntries(Object.entries(changes).map(([key, value]) => [`system.state.${key}`, value])));
+  // What made it harder to leave was for this one attempt. It failed: whoever made it so has a shot.
+  const held = (act === "disengage") ? [...vehicle.effects].filter(e => e.flags?.[ID]?.hinders) : [];
+  if ( held.length ) await vehicle.deleteEmbeddedDocuments("ActiveEffect", held.map(e => e.id));
+  if ( !won ) for ( const e of held ) {
+    const by = lookup(e.flags[ID].hinders), seat = by?.system.stations.find(st => st.role === "pilot"), here = craftToken(vehicle);
+    if ( seat && here ) await offerShots(by, V("maneuver.stillThere", { name: vehicle.name, by: by.name }), [{ station: seat.id, target: here, name: e.name, opportunity: true }]);
+  }
   if ( starting ) {
     if ( won ) { await set({ dogfight: true, dogfightWith: other?.uuid ?? "" }); if ( other ) await change(other, { "system.state.dogfight": true, "system.state.dogfightWith": vehicle.uuid }); }
     await say(vehicle, V(won ? "did.dogfightOn" : "did.dogfightNo", { name: vehicle.name }));
@@ -89,18 +103,7 @@ export async function dogfight(vehicle, crew, act, { together = 0, extra = 0, na
 /*  Maneuvers                                   */
 /* -------------------------------------------- */
 
-const ATTACKS = ["attack", "strike", "attackRun"], AIMED = ["next", "hinder", "redirect", "angle", "focus", "lock", "dogfight"];
-
-/** One of the weapons fired from a seat: the only one, or the one chosen. Null: none, or called off. */
-async function pickWeapon(vehicle, station, title, spreads = false) {
-  const list = systemsOf(vehicle).filter(i => (i.system.category === "weapon") && i.system.damage && firesFrom(vehicle, i, station) && !i.flags?.[ID]?.out && (!spreads || i.system.autofire));
-  if ( !list.length ) { ui.notifications.warn(V(spreads ? "refuse.noAutofire" : "refuse.noWeapon")); return null; }
-  if ( list.length === 1 ) return list[0];
-  const id = await foundry.applications.api.DialogV2.prompt({ window: { title, icon: "fa-solid fa-crosshairs" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
-    content: `<div class="saga-roll-dialog"><div class="chips set">${list.map((i, n) => `<label class="saga-chip"><input type="radio" name="weapon" value="${i.id}"${n ? "" : " checked"}><span>${escape(i.name)}</span></label>`).join("")}</div></div>`,
-    ok: { label: V("fire.choose"), callback: (event, button) => button.form.elements.weapon.value } });
-  return list.find(i => i.id === id) ?? null;
-}
+const ATTACKS = ["attack", "strike", "attackRun"], AIMED = ["next", "hinder", "angle", "focus", "lock", "dogfight"];
 
 /** The last shot this craft fired at one target, with how far it beat the defense. */
 function lastShot(vehicle) {
@@ -112,6 +115,12 @@ function lastShot(vehicle) {
   }
   return null;
 }
+
+/** What came of a shot, from the note its damage left on the one it struck. Null: none yet. */
+const cameOf = (message, them) => game.messages.contents.slice(-40).reverse().map(x => x.flags?.[ID]).find(f => f?.undo && !f.undone && (f.undo.actor === them.uuid) && message && (f.dealt?.opts?.source?.message === message.id)) ?? null;
+
+/** Whether a hit destroyed a craft: no hit points left, and damage that reached its threshold. */
+export const destroyedBy = (message, them) => { const f = cameOf(message, them); return f?.came ? (f.came.outcome === "dead") : ((them.system.hp.value <= 0) && ((message?.flags?.[ID]?.damage?.total ?? 0) >= them.system.threshold.total)); };
 
 /** An attack pattern already flown: turned on whoever is targeted now, or given up. Either takes a swift action. */
 async function turnPattern(vehicle, crew, item, flown) {
@@ -137,8 +146,19 @@ export async function useManeuver(vehicle, crew, item, station) {
   if ( (m.does === "weave") && !st.defensive ) return refuse("maneuver.noDefensive");
   if ( (m.does === "weave") && (Math.floor(view.speed / 2) < 1) ) return refuse("maneuver.tooSlow");
   if ( (m.does === "angle") && !((view.shieldInfo?.max ?? 0) >= 5) ) return refuse("refuse.noShields");
-  const target = targeted().find(t => t.actor !== vehicle) ?? null;
-  if ( AIMED.includes(m.does) && !target ) return refuse("maneuver.noTarget");
+  let target = targeted().find(t => t.actor !== vehicle) ?? null, miss = null;
+  // The attack that missed, from a craft beside this one, and somebody else beside it to take the attack.
+  if ( m.does === "redirect" ) {
+    miss = missOn(vehicle);
+    if ( !miss ) return refuse("maneuver.noMiss");
+    const beside = around(vehicle, 1), by = miss.flags[ID].vehicleShot.vehicle;
+    if ( !beside.some(x => x.actor.uuid === by) ) { refuse("maneuver.notBeside"); if ( !game.user.isGM ) return; }
+    const others = beside.filter(x => !x.ally && (x.actor.uuid !== by) && (reflexOf(x.actor) !== null)).map(x => x.token);
+    if ( !others.length ) return refuse("maneuver.nobodyElse");
+    target = (others.length === 1) ? others[0] : await whichOf(others, item.name);
+    if ( !target ) return;
+  }
+  if ( (AIMED.includes(m.does) || m.collides) && !target ) return refuse("maneuver.noTarget");
   const weapon = ATTACKS.includes(m.does) ? await pickWeapon(vehicle, station, item.name, m.spreads) : null;
   if ( ATTACKS.includes(m.does) && !weapon ) return;
   const spend = () => item.update({ "system.spent": true });
@@ -176,41 +196,72 @@ export async function useManeuver(vehicle, crew, item, station) {
     m.special ? `<em>${escape(m.special)}</em>` : "", (!failed && (pattern || modifiers.length)) ? `<span class="hint">${escape(V(pattern ? "maneuver.holdsPattern" : "maneuverHolds"))}</span>` : "",
     ((m.check === "pilot") && (natural === 20)) ? `<span class="hint">${escape(V("maneuver.natural20"))}</span>` : ""].filter(Boolean);
   await Msg().create({ speaker: speakerOf(crew.actor), content: `<p><strong>${escape(item.name)}</strong></p>${lines.map(l => `<p>${l}</p>`).join("")}` });
+  // It flew at its target and was not up to it: they collide, and only the other one may still turn aside.
+  if ( failed && m.collides ) {
+    await vehicle.update({ "system.state.moved": true, "system.state.fullStop": false, [`flags.${ID}.noAvoid`]: { combat: game.combat?.id ?? "", round: game.combat?.round ?? 0, turn: game.combat?.turn ?? 0 } });
+    return collide(vehicle, crew, target, { lines: [V("collisionNoAvoid", { name: vehicle.name })] });
+  }
   if ( failed ) return;
-  return act(vehicle, crew, item, reached, { weapon, target, station });
+  // An action gained: the pilot's, or the craft's where the craft alone is in the turn order.
+  if ( reached?.gives && game.combat?.started ) await relay("giveAction", { actor: game.combat.getCombatantsByActor(crew.actor).length ? crew.actor.uuid : vehicle.uuid, kind: reached.gives });
+  return act(vehicle, crew, item, reached, { weapon, target, station, miss });
+}
+
+/** One of several craft, chosen by name. */
+export async function whichOf(tokens, title) {
+  const { pickFrom } = await import("./picker.mjs"), got = await pickFrom(tokens.map(t => ({ id: t.id, name: t.name, img: t.texture?.src ?? "", words: "" })), { title });
+  return got ? tokens.find(t => t.id === got.id) : null;
 }
 
 /** What the maneuver does with the result reached. */
-async function act(vehicle, crew, item, tier, { weapon, target, station }) {
+async function act(vehicle, crew, item, tier, { weapon, target, station, miss = null }) {
   const m = item.system, them = target?.actor ?? null;
   const set = changes => vehicle.update(Object.fromEntries(Object.entries(changes).map(([key, value]) => [`system.state.${key}`, value])));
   switch ( m.does ) {
-    case "attack": return fireWeapon(vehicle, weapon, vehicleView(vehicle), { from: station, strike: { name: item.name, attack: tier?.attack ?? 0, dice: tier?.dice ?? 0, ignoresShield: m.ignoresShield, spreads: m.spreads, free: true } });
+    case "attack": {
+      const shot = await fireWeapon(vehicle, weapon, vehicleView(vehicle), { from: station, strike: { name: item.name, attack: tier?.attack ?? 0, dice: tier?.dice ?? 0, ignoresShield: m.ignoresShield, spreads: m.spreads, collides: m.collides === "undestroyed", free: true } });
+      // The gunners who waited for this fire with the pilot.
+      const seats = m.gunnersToo ? vehicle.system.stations.filter(st => (st.role === "gunner") && (st.id !== station.id) && lookup(st.actor)) : [];
+      if ( shot && seats.length ) await offerShots(vehicle, V("maneuver.gunnersToo", { name: item.name }), seats.map(st => ({ station: st.id, target, name: item.name, attack: tier?.attack ?? 0, ignoresShield: m.ignoresShield })));
+      // A miss leaves the target in its way. (A hit is judged once its damage is dealt: see registerManeuvers.)
+      const roll = shot?.flags?.[ID]?.roll;
+      if ( (m.collides === "undestroyed") && (roll?.verdict?.kind === "attack") && (roll.natural !== 20) && ((roll.natural === 1) || (roll.total < roll.verdict.defense)) ) await collide(vehicle, crew, target);
+      return shot;
+    }
     case "attackRun": await set({ attackRun: true, moved: true, fullStop: false, shotDue: "free" }); return fireWeapon(vehicle, weapon, vehicleView(vehicle), { from: station });
     case "allOut": return set({ allOut: true, moved: true, fullStop: false });
     case "dogfight":
       if ( under(them, "noDogfight") ) return say(vehicle, V("refuse.slipsBy", { name: them.name }));
-      return dogfight(vehicle, crew, "dogfight", { extra: tier?.check ?? 0, name: item.name });
+      if ( !(await dogfight(vehicle, crew, "dogfight", { extra: tier?.check ?? 0, name: item.name })) ) return false;
+      // Won: it closes in at once.
+      if ( m.closesIn && craftToken(vehicle) && (craftToken(vehicle).parent === target.parent) ) {
+        const mine = craftToken(vehicle), to = nearer(mine, target, m.closesIn, mine.parent.grid.size);
+        if ( to.steps ) await relay("pushToken", { uuid: mine.uuid, x: to.x, y: to.y });
+      }
+      return true;
     case "disengage": return dogfight(vehicle, crew, "disengage", { extra: tier?.check ?? 0, name: item.name });
     case "next": return putOn(vehicle, await craftEffect({ name: `${item.name}: ${them.name}`, text: tier?.text ?? "", from: vehicle, modifiers: tier?.attack ? [{ target: "attack.ranged", value: tier.attack, versus: them.uuid }] : [],
       more: { endsOn: "attack", aimedAt: them.uuid, pushes: them.uuid } }));
     case "lock": return putOn(vehicle, await craftEffect({ name: `${item.name}: ${them.name}`, text: tier?.text ?? "", lasts: "encounter", from: vehicle, more: { lock: them.uuid },
       modifiers: [{ target: "attack.ranged", value: tier?.attack ?? 0, versus: them.uuid }, { target: "skill.pilot", value: tier?.check ?? 0, onlyFor: ["Attack in a dogfight"] }] }), { instead: "lock" });
-    case "hinder": return tier?.check ? putOn(them, await craftEffect({ name: item.name, text: tier.text, from: vehicle, modifiers: [{ target: "skill.pilot", value: -Math.abs(tier.check), onlyFor: ["Disengage"] }] })) : null;
-    case "redirect": return redirect(vehicle, item, tier, target);
+    case "hinder": return putOn(them, await craftEffect({ name: item.name, text: tier?.text ?? "", from: vehicle, more: { hinders: vehicle.uuid }, modifiers: tier?.check ? [{ target: "skill.pilot", value: -Math.abs(tier.check), onlyFor: ["Disengage"] }] : [] }));
+    case "redirect": return redirect(item, tier, target, miss);
   }
 }
 
-/** An attack that missed this craft goes on to another: the same roll, set against the new one. */
-async function redirect(vehicle, item, tier, target) {
+/** The last attack that missed this craft. One already sent on to it goes no further. */
+function missOn(vehicle) {
   const mine = craftToken(vehicle);
-  const was = game.messages.contents.slice(-20).reverse().find(x => { const f = x.flags?.[ID]; return f?.vehicleShot && (f.vehicleShot.targets?.[0]?.token === mine?.id) && (f.roll?.verdict?.kind === "attack") && (f.roll.total < f.roll.verdict.defense) && (f.roll.natural !== 20); });
-  if ( !was ) return ui.notifications.warn(V("maneuver.noMiss"));
+  return game.messages.contents.slice(-20).reverse().find(x => { const f = x.flags?.[ID]; return f?.vehicleShot && !f.vehicleShot.redirected && (f.vehicleShot.targets?.[0]?.token === mine?.id) && (f.roll?.verdict?.kind === "attack") && (f.roll.total < f.roll.verdict.defense) && (f.roll.natural !== 20); }) ?? null;
+}
+
+/** That attack goes on to another: the same roll, set against the new one. */
+async function redirect(item, tier, target, was) {
   const f = foundry.utils.deepClone(was.flags[ID]), defense = reflexOf(target.actor), total = f.roll.total + (tier?.attack ?? 0), hit = total > defense;
   const title = `${item.name}: ${f.roll.card.title}`;
   f.roll = { ...f.roll, total, name: title, natural: Math.min(f.roll.natural, 19), history: [], damageRoll: null, forced: true, check: null, area: null, verdict: { kind: "attack", name: target.name, defense: defense + (hit ? 0 : 1), target: target.actor.uuid, label: game.i18n.localize("SAGA.Defense.reflex") },
     card: { ...f.roll.card, title, crit: false, outcome: [V("maneuver.redirected", { name: target.name })] } };
-  f.vehicleShot = { ...f.vehicleShot, crit: false, extra: 0, kinds: ["hit"], targets: [{ scene: target.parent.id, token: target.id }] };
+  f.vehicleShot = { ...f.vehicleShot, redirected: true, crit: false, extra: 0, kinds: ["hit"], targets: [{ scene: target.parent.id, token: target.id }] };
   delete f.damage;
   return Msg().create({ speaker: was.speaker, content: `<p>${escape(title)}</p>`, flags: { [ID]: f } });
 }
@@ -221,7 +272,8 @@ async function afterHit(vehicle, crew, item, spend) {
   const refuse = key => ui.notifications.warn(V(key, { name: item.name }));
   if ( !last?.hit || !isVehicle(them) ) return refuse("maneuver.noHitYet");
   if ( m.does === "cripple" ) {
-    if ( !last.shot.crit && !(last.damage >= them.system.threshold.total) ) return refuse("maneuver.notHardEnough");
+    const came = cameOf(last.message, them);
+    if ( came ? !(came.came?.over || (last.shot.crit && ((came.lost ?? 0) > 0))) : (!last.shot.crit && !(last.damage >= them.system.threshold.total)) ) return refuse("maneuver.notHardEnough");
     const tier = tierAt(m.tiers, Math.max(0, last.margin));
     if ( !tier || !(await takeAction(crew.actor, m.action, { what: item.name })) ) return;
     await spend();
@@ -229,7 +281,7 @@ async function afterHit(vehicle, crew, item, spend) {
       ...(tier.speed ? [{ target: speedKey(them), value: -tier.speed }] : []), ...(tier.handling ? ["defense.reflex", "skill.initiative", "skill.pilot"].map(target => ({ target, value: -tier.handling })) : [])] }));
     return say(vehicle, `${item.name}: ${them.name}. ${tier.text}`);
   }
-  if ( them.system.hp.value > 0 ) return refuse("maneuver.notDestroyed");
+  if ( (them.system.hp.value > 0) || !destroyedBy(last.message, them) ) return refuse("maneuver.notDestroyed");
   // Everything beside the one destroyed: by how far the attack beats each one's own defense.
   const near = around(them, 1).map(x => x.token).filter(t => reflexOf(t.actor) !== null), dealt = new Map(), area = [];
   if ( !(await takeAction(crew.actor, m.action, { what: item.name })) ) return;
@@ -245,4 +297,29 @@ async function afterHit(vehicle, crew, item, spend) {
     roll: { actor: vehicle.uuid, item: null, name: item.name, total: last.total, natural: 0, verdict: null, damageKinds: [], history: [], area, damageRoll: { total: most, formula: [...dealt.values()].map(r => r.formula).join(", "), crit: false, types: ["energy"], kind: "", notes: [] },
       card: { title: item.name, sub: vehicle.name, banner: "", crit: false, lines: [], notes: [], remember: [], mod: last.total, dice: "", attack: true, areaKind: "" } },
     damage: { total: most, ignoreDR: false, kind: "", types: ["energy"], area, actor: vehicle.uuid, when: [], targets: [] } } } });
+}
+
+/** Called once, at init. */
+export function registerManeuvers() {
+  // An attack made while flying at its target has dealt its damage: the target still there, they collide.
+  const met = new Set();
+  Hooks.on("saga.shotLanded", (message, actor) => {
+    const shot = message.flags?.[ID]?.vehicleShot, vehicle = lookup(shot?.vehicle), here = craftToken(actor);
+    if ( !shot?.collides || (shot.collides.target !== actor.uuid) || !vehicle || !here || met.has(message.id) ) return;
+    met.add(message.id);
+    if ( !destroyedBy(message, actor) ) collide(vehicle, crewNumbers(vehicle, occupantOf(vehicle, "pilot")), here);
+  });
+  // A craft that said it breaks off makes its check.
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const d = message.flags?.[ID]?.disengage, button = d ? html.querySelector("[data-saga-disengage]") : null;
+    if ( !button ) return;
+    if ( d.done ) { button.disabled = true; return; }
+    button.addEventListener("click", async () => {
+      const vehicle = lookup(d.vehicle);
+      if ( !vehicle?.isOwner ) return ui.notifications.warn(V("notYours", { name: vehicle?.name ?? "" }));
+      button.disabled = true;
+      if ( message.canUserModify(game.user, "update") ) await message.setFlag(ID, "disengage", { done: true });
+      return dogfight(vehicle, crewNumbers(vehicle, occupantOf(vehicle, "pilot")), "disengage", { together: d.together, extra: d.extra, name: d.name, declared: true });
+    });
+  });
 }

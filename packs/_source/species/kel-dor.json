@@ -99,7 +99,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Wis, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kel Dor.</p><p>Keen Force Sense: may reroll Use the Force checks to Search Your Feelings or Sense Force, keeping the better result. Low-Light Vision: ignores concealment (not total) from darkness. Special Equipment: blind without protective goggles and suffocates without an antiox breath mask outside its native atmosphere; starts with both at no cost.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p>Ability modifiers: +2 Dex, +2 Wis, -2 Con. Size: Medium. Speed: 6 squares. Languages: Basic, Kel Dor.</p><p>Keen Force Sense: may reroll Use the Force checks to Search Your Feelings or Sense Force, keeping the better result. Low-Light Vision: ignores concealment (not total) from darkness. Special Equipment: outside its native atmosphere it is blind without protective goggles and begins to suffocate without an antiox breath mask; it starts with both at no cost. A new mask costs 2,000 credits (500 on Dorin) and a year of filters 200 (50 on Dorin). The mask is poisonous to other species.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

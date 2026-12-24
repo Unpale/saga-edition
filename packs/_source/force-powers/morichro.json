@@ -42,7 +42,9 @@
         "text": "",
         "modifiers": [],
         "atResult": 0,
-        "atMargin": 0
+        "atMargin": 0,
+        "needsHold": true,
+        "onlyKind": "living"
       }
     ],
     "description": "<p>Slows the vital functions of a creature you hold. Each time the check succeeds against its Fortitude Defense, on activation and on every round maintained, it moves 1 step down the condition track.</p>",

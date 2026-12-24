@@ -11,7 +11,17 @@
     ],
     "grabs": "grapple",
     "trigger": "A tentacle hits a Huge or smaller creature.",
-    "special": "Each round after, an opposed grapple check moves the creature 1 square closer to its maw."
+    "special": "Each round after, an opposed grapple check moves the creature 1 square closer to its maw.",
+    "effects": [
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Pulled toward the maw",
+        "trigger": "holdingTurnStart",
+        "pulls": 1
+      }
+    ],
+    "sizeUpTo": "huge"
   },
   "flags": {
     "saga-edition": {

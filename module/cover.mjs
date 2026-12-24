@@ -125,7 +125,7 @@ export function coverBetween({ attacker, target, grid, walls = [], creatures = [
           else { blocked = true; level = Math.max(level, 1); reasons.add("wall"); }
         }
         for ( const creature of creatures ) {
-          if ( throughRect(c, t, creature) ) { level = Math.max(level, 1); reasons.add(`creature:${creature.name ?? ""}`); }
+          if ( throughRect(c, t, creature) ) { level = Math.max(level, creature.better ? 2 : 1); reasons.add(`creature:${creature.name ?? ""}`); }
         }
         if ( blocked ) blockedLines++;
       }
@@ -187,7 +187,13 @@ export function wallCoverKind(wall) {
 const tokenRect = (token, grid) => ({ x: token.x, y: token.y, w: token.width * grid, h: token.height * grid, name: token.name });
 
 /** The barriers and creatures of a scene, on one floor, for coverBetween. */
-function sceneInputs(scene, level, exclude = []) {
+/** Squares from one space to another, a diagonal step counting as two. */
+function squaresOff(a, b, grid) {
+  const off = (p, P, q, Q) => ((p < Q - EPS) && (q < P - EPS)) ? 0 : Math.round(Math.max(p - Q, q - P) / grid) + 1;
+  return off(a.x, a.x + a.w, b.x, b.x + b.w) + off(a.y, a.y + a.h, b.y, b.y + b.h);
+}
+
+function sceneInputs(scene, level, exclude = [], sheltered = null) {
   const grid = scene.grid.size;
   // A wall listing no floor is on every floor.
   const onLevel = wall => !wall.levels?.size || !level || wall.levels.has(level);
@@ -202,7 +208,8 @@ function sceneInputs(scene, level, exclude = []) {
     for ( const [a, b, c, d] of [[x, y, X, y], [X, y, X, Y], [X, Y, x, Y], [x, Y, x, y]] ) walls.push({ a: { x: a, y: b }, b: { x: c, y: d }, kind: "low" });
   }
   const creatures = scene.tokens.filter(t => !exclude.includes(t) && t.actor && !t.hidden && !t.flags?.[ID]?.thing && (!t.level || !level || (t.level === level)))
-    .map(t => tokenRect(t, grid));
+    // (One of the target's own side, near it, may be better cover than a body is.)
+    .map(t => ({ ...tokenRect(t, grid), better: !!sheltered && (t.disposition === sheltered.disposition) && !!t.actor.system.rules?.has("betterSoftCover") && (squaresOff(tokenRect(t, grid), tokenRect(sheltered, grid), grid) <= 3) }));
   return { grid, walls, creatures };
 }
 
@@ -219,7 +226,7 @@ export const sameFloor = (a, b) => !a?.level || !b?.level || (a.level === b.leve
 export function coverForTokens(attacker, target, { melee = false } = {}) {
   const scene = attacker.parent;
   if ( !scene || (target.parent !== scene) ) return { level: "none", reasons: [], adjacent: false };
-  const { grid, walls, creatures } = sceneInputs(scene, attacker.level, [attacker, target]);
+  const { grid, walls, creatures } = sceneInputs(scene, attacker.level, [attacker, target], target);
   return coverBetween({ attacker: tokenRect(attacker, grid), target: tokenRect(target, grid), grid, walls, creatures, melee });
 }
 
@@ -266,7 +273,7 @@ export function flankedBy(attacker, target) {
   const grid = scene.grid.size;
   const stand = who => flanksFromAfar(who, target) ? sideOf(who, target, grid) : tokenRect(who, grid), a = stand(attacker), t = tokenRect(target, grid);
   return scene.tokens.some(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden && !other.flags?.[ID]?.thing
-    && (other.disposition === attacker.disposition) && !other.actor.system.helpless
+    && (other.disposition === attacker.disposition) && !other.actor.system.helpless && !other.actor.system.rules?.has("threatensNothing")
     && (!other.level || !attacker.level || (other.level === attacker.level))
     && flanks(a, stand(other), t));
 }
@@ -325,7 +332,7 @@ export function lentNear(actor, target) {
     if ( !t.actor || (t === me) || (t.actor === actor) || t.hidden || (t.disposition !== me.disposition) || t.actor.system.helpless ) continue;
     for ( const item of t.actor.items ) for ( const m of item.system.modifiers ?? [] ) {
       if ( !(m.lentWithin > 0) || (m.target !== target) || t.actor.system.suspended?.has?.(item.id) ) continue;
-      if ( (squares(box(me), box(t)) <= m.lentWithin) && inSight(t, me) ) out.push({ ...m, source: item.name });
+      if ( (squares(box(me), box(t)) <= m.lentWithin) && inSight(t, me) ) out.push({ ...m, source: item.name, giver: t.actor });
     }
   }
   return out;

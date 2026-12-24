@@ -42,7 +42,7 @@
       {
         "target": "skill.treatInjury",
         "value": 0,
-        "condition": "Able Healers: the target regains 5 more hit points (also when aiding)",
+        "condition": "Able Healers: aiding someone who restores hit points gives the target 5 more",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -58,10 +58,7 @@
         "when": [],
         "action": "",
         "onlyFor": [
-          "First Aid",
-          "Critical Care",
-          "Long-Term Care",
-          "Perform Surgery"
+          "Aid Another"
         ]
       },
       {
@@ -121,6 +118,17 @@
         "when": [],
         "action": "",
         "skillUse": "swim-swim"
+      },
+      {
+        "target": "use.heal",
+        "value": 5,
+        "unless": [
+          "onSelf"
+        ]
+      },
+      {
+        "target": "power.heal",
+        "value": 5
       }
     ],
     "effects": [

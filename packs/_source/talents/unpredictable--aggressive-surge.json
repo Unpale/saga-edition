@@ -17,21 +17,12 @@
     "modifiers": [],
     "effects": [
       {
+        "label": "",
         "applies": "self",
         "duration": "manual",
-        "label": "Charge: the movement",
         "trigger": "secondWind",
-        "grants": "move",
+        "grants": "charge",
         "grantSquares": "@speed",
-        "uses": "1",
-        "usesPer": "encounter"
-      },
-      {
-        "applies": "self",
-        "duration": "manual",
-        "label": "Charge: the attack (choose Charge)",
-        "trigger": "secondWind",
-        "grants": "meleeAttack",
         "uses": "1",
         "usesPer": "encounter"
       }

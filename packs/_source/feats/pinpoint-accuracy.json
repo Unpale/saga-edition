@@ -31,9 +31,17 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Cannot take the Recover action.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerTags": [
+          "Aiming Accuracy"
+        ],
+        "anchor": "recipient",
+        "rules": [
+          "cannotRecover"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

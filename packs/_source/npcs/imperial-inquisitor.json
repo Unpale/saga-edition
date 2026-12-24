@@ -358,6 +358,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -482,6 +492,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1399,7 +1419,9 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "cost": "forcePoint",
+            "clearsPersistent": true
           }
         ],
         "maxUses": 1,
@@ -1504,6 +1526,18 @@
         "actionTimes": 1,
         "grantsUses": [
           "use-the-force-force-focus"
+        ],
+        "effects": [
+          {
+            "label": "Regain a spent power",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "use-the-force-force-focus"
+            ],
+            "regains": "power"
+          }
         ]
       },
       "effects": [],
@@ -1556,7 +1590,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, spend a Force Point to hide up to your class level in creatures for 1 minute. Make a Use the Force check against the Will Defense of anyone who would see them; if you succeed the hidden creatures have total concealment. Ends if a hidden creature attacks.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, spend a Force Point to hide up to your class level in creatures in sight for up to 1 minute. Make a Use the Force check against the Will Defense of each opponent who comes to see any of them; if you equal or beat it, all the hidden creatures have total concealment from that opponent. It ends at once if a hidden creature attacks.</p><p>You can instead hide one vehicle you are aboard, if its size penalty is no greater than your heroic level.</p>",
         "effects": [
           {
             "label": "",
@@ -1572,7 +1606,9 @@
             "modifiers": [],
             "action": "",
             "endsOn": "attack",
-            "endsTogether": true
+            "endsTogether": true,
+            "cost": "forcePoint",
+            "marksAs": "Force Haze"
           }
         ],
         "maxUses": 1,
@@ -1610,29 +1646,18 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
+        "modifiers": [],
+        "effects": [
           {
-            "target": "skill.persuasion",
-            "value": 0,
-            "condition": "after damaging with a Force power: intimidate one damaged target as a free action",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "free",
-            "skillUse": "persuasion-intimidate"
+            "label": "Intimidate one of them",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "powerDamage",
+            "asks": true,
+            "grants": "use",
+            "grantUse": "persuasion-intimidate"
           }
         ],
-        "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
@@ -2006,7 +2031,7 @@
           }
         ],
         "damage": "",
-        "halfOnMiss": false,
+        "halfOnMiss": true,
         "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
         "action": "standard",
         "actionTimes": 1,
@@ -2063,7 +2088,8 @@
         "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
         "sizeBonus": true,
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "keepNeedsHit": true
       },
       "effects": [],
       "folder": null,
@@ -2118,7 +2144,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -2135,6 +2166,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -2210,7 +2264,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -2224,12 +2278,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -2273,7 +2377,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,
@@ -2317,7 +2422,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,

@@ -7,7 +7,7 @@
     "needs": [],
     "sensitive": false,
     "power": "",
-    "action": "standard",
+    "action": "",
     "modifiers": [],
     "effects": [
       {
@@ -29,8 +29,25 @@
             "condition": "",
             "group": "",
             "useSkill": ""
+          },
+          {
+            "value": 0,
+            "condition": "after the charge: a full attack as a standard action",
+            "target": "attack.all",
+            "when": [
+              "fullAttack"
+            ],
+            "action": "standard",
+            "confirm": true
           }
         ]
+      },
+      {
+        "label": "Move twice your speed in a straight line",
+        "applies": "self",
+        "duration": "manual",
+        "grants": "move",
+        "grantSquares": "max(2, 2 * @speed)"
       }
     ],
     "description": "<p>Move up to twice your speed (at least 2 squares) in a straight line, through obstructed ground and past allies, then make a full attack, all as one standard action. You have +5 on each attack roll and -2 to Reflex Defense until the start of your next turn. Improved Charge and Powerful Charge give their benefits as well.</p>"

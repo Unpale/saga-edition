@@ -19,15 +19,22 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "after a Block, with a lightsaber",
+        "label": "",
         "applies": "self",
         "duration": "manual",
-        "trigger": "attacked",
+        "trigger": "negatesAttack",
         "triggerWhen": [
           "melee"
         ],
         "action": "reaction",
-        "grants": "meleeAttack"
+        "grants": "meleeAttack",
+        "triggerUnless": [
+          "area"
+        ],
+        "triggerTags": [
+          "use-the-force-block"
+        ],
+        "grantGroup": "Lightsabers"
       }
     ],
     "grantedSkills": [],

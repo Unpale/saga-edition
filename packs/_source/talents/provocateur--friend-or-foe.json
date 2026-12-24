@@ -20,7 +20,7 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
+        "applies": "self",
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
@@ -28,15 +28,22 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "A ranged attack that missed {source}'s ally is redirected at you; it hits if the roll beats your Reflex Defense.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "reaction",
+        "uses": "1",
+        "usesPer": "turn",
+        "trigger": "allyMissed",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "redirects": "enemy"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a reaction when a ranged attack misses an ally in sight, pick an enemy adjacent to that ally. If the attack roll beats that enemy's Reflex Defense, the attack hits it instead.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a reaction when a ranged attack misses an ally in sight, pick an enemy adjacent to that ally. If the attack roll equals or beats that enemy's Reflex Defense, the attack hits that enemy instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

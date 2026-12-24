@@ -7,13 +7,7 @@
     "description": "<p>As a move action it makes a Persuasion check to Intimidate one enemy within 6 squares. On a success the target moves -1 step down the condition track and must move away from it at its normal speed on its next turn. Mind-affecting.</p>",
     "action": "move",
     "shortcut": "combat",
-    "modifiers": [
-      {
-        "target": "skill.persuasion",
-        "value": 0,
-        "condition": "Roar (move action): Intimidate an enemy within 6 squares; success: -1 step and it must move away on its next turn."
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Roar",
@@ -22,7 +16,12 @@
         "duration": "turnEnd",
         "anchor": "recipient",
         "steps": -1,
-        "text": "Must move away from {source} at its normal speed on its next turn."
+        "text": "Must move away from {source} at its normal speed on its next turn.",
+        "checkSkill": "persuasion",
+        "checkVersus": "will",
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
     ]
   },

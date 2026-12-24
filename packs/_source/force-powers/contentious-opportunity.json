@@ -34,7 +34,7 @@
     "damage": "",
     "halfOnMiss": false,
     "special": "Makashi talent: you gain a +2 Force bonus on attacks of opportunity, this one included, until the end of your next turn. Force Point: if the attack of opportunity hits, you may spend one as a reaction to reduce the target's speed by 2 squares until the end of its next turn.",
-    "action": "",
+    "action": "free",
     "actionTimes": 1,
     "grantsFeats": [],
     "requirements": "",
@@ -51,23 +51,16 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Makashi talent: +2 on attacks of opportunity",
+        "label": "Makashi: attacks of opportunity",
         "applies": "self",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Only with the Makashi talent: +2 Force bonus on attacks of opportunity, this one included.",
+        "atResult": 1,
+        "text": "With the Makashi talent: +2 Force bonus on attacks of opportunity.",
         "modifiers": [
           {
             "target": "attack.all",
-            "value": 2,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
+            "value": 0,
+            "formula": "2 * min(1, @owned.makashi)",
             "type": "force",
             "when": [
               "opportunity"
@@ -96,7 +89,87 @@
           }
         ],
         "cost": "forcePoint",
-        "anchor": "recipient"
+        "anchor": "recipient",
+        "trigger": "hit",
+        "triggerTags": [
+          "Contentious Opportunity"
+        ],
+        "triggerWhen": [
+          "opportunity"
+        ],
+        "action": "reaction"
+      },
+      {
+        "label": "DC 20: +1 die of damage",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 20,
+        "endsOn": "attack",
+        "text": "Your attack of opportunity deals +1 die of damage if it hits.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "dice": 1,
+            "when": [
+              "opportunity"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "DC 25: +2 dice of damage",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 25,
+        "endsOn": "attack",
+        "text": "Your attack of opportunity deals +2 dice of damage if it hits.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "dice": 2,
+            "when": [
+              "opportunity"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "DC 30: +3 dice of damage",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 30,
+        "endsOn": "attack",
+        "text": "Your attack of opportunity deals +3 dice of damage if it hits.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "dice": 3,
+            "when": [
+              "opportunity"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "DC 35: +4 dice of damage",
+        "applies": "self",
+        "duration": "round",
+        "atResult": 35,
+        "endsOn": "attack",
+        "text": "Your attack of opportunity deals +4 dice of damage if it hits.",
+        "modifiers": [
+          {
+            "target": "damage.all",
+            "value": 0,
+            "dice": 4,
+            "when": [
+              "opportunity"
+            ]
+          }
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. Used as a free action when you make an attack of opportunity: if that attack hits, it deals extra dice of damage set by the check.</p>",

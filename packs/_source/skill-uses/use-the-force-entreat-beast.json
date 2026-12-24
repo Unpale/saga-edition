@@ -38,6 +38,8 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "targetKind": "beast",
+    "attitudeAtLeast": "indifferent"
   }
 }

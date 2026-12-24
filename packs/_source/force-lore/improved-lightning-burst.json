@@ -29,11 +29,17 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "{source}'s Lightning Burst pushes you 1 square away and knocks you prone; this movement provokes no attacks of opportunity.",
+        "text": "",
         "modifiers": [],
         "atMargin": 0,
-        "alsoVersus": "fortitude",
-        "prone": true
+        "alsoVersus": "",
+        "prone": true,
+        "trigger": "powerHit",
+        "triggerTags": [
+          "Lightning Burst"
+        ],
+        "triggerDefense": "fortitude",
+        "pushes": 1
       }
     ],
     "action": "",

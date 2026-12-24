@@ -42,7 +42,8 @@
         ],
         "action": "reaction",
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "sacrifices": true
       }
     ],
     "bonusTrainedSkills": 0,

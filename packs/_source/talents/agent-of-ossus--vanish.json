@@ -49,7 +49,12 @@
         "addTo": "",
         "text": "{source} has total concealment from you until it attacks you or makes a skill check against you.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "givesConcealment": false,
+        "givesTotalConcealment": true,
+        "concealsAlso": "marked",
+        "endsWhenTried": "mine",
+        "marksAs": "Vanish"
       }
     ],
     "grantedSkills": [],

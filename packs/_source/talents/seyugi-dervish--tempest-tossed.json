@@ -30,7 +30,12 @@
           "targetGrappled"
         ],
         "pushes": 1,
-        "action": "free"
+        "action": "free",
+        "triggerTags": [
+          "Whirlwind Attack",
+          "Seyugi Cyclone",
+          "Sudden Storm"
+        ]
       }
     ],
     "grantedSkills": [],

@@ -27,7 +27,9 @@
       }
     ],
     "languages": "Ssi-Ruuvi",
-    "rules": [],
+    "rules": [
+      "noForcePoints"
+    ],
     "grantsFeats": [],
     "requirements": "",
     "repeatable": false,
@@ -43,25 +45,6 @@
         "target": "skill.useTheForce",
         "value": 0,
         "condition": "Force Blind: cannot make Use the Force checks or take Force Sensitivity",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
-        "target": "forcePoints",
-        "value": 0,
-        "condition": "Force Blind: never gains Force Points",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -124,6 +107,9 @@
     "actionTimes": 1,
     "knows": [
       "Ssi-Ruuvi"
+    ],
+    "withholdsFeats": [
+      "Force Sensitivity"
     ]
   },
   "effects": [],

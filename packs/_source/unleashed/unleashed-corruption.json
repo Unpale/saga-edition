@@ -16,10 +16,11 @@
         "label": "",
         "applies": "target",
         "duration": "round",
-        "text": "Takes half of Corruption's damage again at the start of {source}'s turn, for 5 rounds.",
+        "text": "Takes half of Corruption's damage again at the start of each of its turns, for 5 rounds.",
         "modifiers": [],
         "cost": "destinyPoint",
-        "rounds": 5
+        "rounds": 5,
+        "anchor": "recipient"
       }
     ],
     "description": "<p>A target the power damages takes the further half damage each round for 5 rounds, not for 1.</p>"

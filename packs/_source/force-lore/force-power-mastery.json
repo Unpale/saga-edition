@@ -26,7 +26,7 @@
         "useSkill": "",
         "kind": "take10",
         "onlyFor": [
-          "force power"
+          "@chosenPower"
         ]
       }
     ],

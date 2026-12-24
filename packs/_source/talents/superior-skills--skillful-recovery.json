@@ -14,33 +14,23 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.@chosen",
-        "value": 0,
-        "condition": "a failed check gives a temporary Force Point for that skill, lost at the end of the encounter",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
-        "duration": "manual",
-        "label": "After a failed check with the chosen skill",
-        "regains": "forcePoint"
+        "duration": "encounter",
+        "label": "",
+        "regains": "",
+        "trigger": "useFailure",
+        "triggerTags": [
+          "@chosenSkill"
+        ],
+        "reserveForce": 1,
+        "reserveFor": [
+          "@chosenSkill"
+        ],
+        "stackTo": 99,
+        "text": "A Force Point for a check with the chosen skill."
       }
     ],
     "grantedSkills": [],

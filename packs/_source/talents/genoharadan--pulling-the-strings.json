@@ -36,7 +36,18 @@
         "skillUse": "persuasion-pulling-the-strings"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Attack it if it is in range",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-pulling-the-strings"
+        ],
+        "grants": "attack"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

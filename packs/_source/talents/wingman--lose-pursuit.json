@@ -72,7 +72,8 @@
             ]
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 1
       }
     ],
     "grantedSkills": [],

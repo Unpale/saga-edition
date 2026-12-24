@@ -28,7 +28,8 @@
           "lightsaber"
         ],
         "asks": true,
-        "grants": "meleeAttack"
+        "grants": "meleeAttack",
+        "grantAs": "opportunity"
       }
     ],
     "grantedSkills": [],

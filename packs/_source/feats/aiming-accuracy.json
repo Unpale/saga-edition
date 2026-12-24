@@ -18,33 +18,36 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.ranged",
-        "value": 5,
-        "condition": "aimed as a full-round action, target still in sight",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "aim"
-        ],
+        "label": "Full-round aim",
+        "applies": "self",
         "action": "fullRound",
-        "confirm": true,
-        "state": [],
-        "dice": 0
+        "duration": "turnEnd",
+        "endsOn": "attack",
+        "text": "+5 on the next attack against the target aimed at, while it stays in sight.",
+        "modifiers": [
+          {
+            "target": "attack.ranged",
+            "value": 5,
+            "versus": "target",
+            "unless": [
+              "notProficient"
+            ]
+          },
+          {
+            "target": "action.aim",
+            "action": "free"
+          },
+          {
+            "target": "damage.ranged",
+            "value": 0,
+            "versus": "target"
+          }
+        ]
       }
     ],
-    "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
@@ -52,7 +55,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "shortcut": "combat"
   },
   "effects": [],
   "folder": null,

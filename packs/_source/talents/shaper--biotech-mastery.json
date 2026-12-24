@@ -32,7 +32,13 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "skillUse": "mechanics-biotech-specialist"
+      },
+      {
+        "target": "use.halfTime",
+        "value": 1,
+        "skillUse": "mechanics-biotech-specialist"
       }
     ],
     "effects": [],

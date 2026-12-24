@@ -27,12 +27,13 @@
     "effects": [
       {
         "label": "A critical hit becomes a normal hit",
-        "trigger": "attacked",
         "applies": "self",
-        "duration": "round",
+        "duration": "manual",
+        "trigger": "hurtCrit",
         "action": "reaction",
         "cost": "forcePoint",
-        "nextDamage": "half"
+        "uncountedWith": "Force Fortification",
+        "cutTimes": 0.5
       }
     ]
   },

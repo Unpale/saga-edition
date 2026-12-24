@@ -56,25 +56,6 @@
         "action": ""
       },
       {
-        "target": "secondWind",
-        "value": 0,
-        "condition": "Hardy: regain 5 + character level additional hit points",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "skill.endurance",
         "value": 0,
         "condition": "Special Equipment: suffocates without a breathing apparatus",
@@ -94,16 +75,23 @@
         "action": ""
       }
     ],
-    "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Gand (can learn to read, write and understand other languages, but speaks them only through a transliterator).</p><p>Darkvision. Hardy: whenever it catches a Second Wind, regains 5 + its character level additional hit points. Limb Regeneration: regrows a lost limb in 1d10 days, removing the persistent penalties of the loss. Special Equipment: suffocates without its breathing apparatus and cannot speak other languages without a transliterator; starts play with both. Weapon Familiarity: Gand weapons count as their base type.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "effects": [
+      {
+        "label": "Hardy",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "secondWind",
+        "heal": "5 + @level",
+        "modifiers": []
+      }
+    ],
+    "description": "<p>Ability modifiers: +2 Wis, -2 Cha. Size: Medium. Speed: 6 squares. Languages: Gand (can learn to read, write and understand other languages, but speaks them only through a transliterator).</p><p>Darkvision: ignores concealment and total concealment from darkness, but sees no colours in total darkness. Hardy: whenever it catches a second wind, regains 5 + its character level additional hit points. Limb Regeneration: regrows a lost limb in 1d10 days, removing the persistent penalties of the loss. Special Equipment: suffocates without its breathing apparatus (2,000 credits; filters 200 credits a year, 50 on Gand) and cannot speak other languages without a transliterator (100 credits); starts play with both. Weapon Familiarity: Gand weapons count as their base type, not as exotic.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
     "actionTimes": 1,
     "knows": [
-      "Gand (can learn to read",
-      "write and understand other languages",
-      "but speaks them only through a transliterator)"
+      "Gand"
     ],
     "familiarWeapons": [
       "gand"

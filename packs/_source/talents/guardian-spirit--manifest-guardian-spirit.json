@@ -36,13 +36,14 @@
             "value": 2,
             "type": "morale"
           }
-        ]
+        ],
+        "text": "While your spirit is within 12 squares. Move it up to 6 squares as a swift action, once a turn."
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point as a swift action to manifest your spirit for the encounter. While it is within 12 squares, gain +1 morale on attack rolls, +2 morale on Use the Force and +2 morale to Will Defense.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend a Force Point as a swift action to manifest your spirit in a square within 6 squares for the encounter. Creatures can move through it. While it is within 12 squares of you, gain a +1 morale bonus on attack rolls and a +2 morale bonus on Use the Force checks and to Will Defense. Once per turn you can move it up to 6 squares as a swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

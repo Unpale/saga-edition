@@ -30,12 +30,29 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "The attack is negated",
+        "applies": "self",
+        "duration": "round",
+        "nextDamage": "none",
+        "atMargin": 0
+      },
+      {
+        "applies": "self",
+        "duration": "round",
+        "cost": "forcePoint",
+        "label": "Force Point: autofire, half damage",
+        "nextDamage": "half",
+        "insteadOf": true
+      }
+    ],
     "description": "<p>Used when a ranged attack is made against you: you throw a small object into its path. If your Use the Force check equals or beats the attack roll (with all its modifiers), the attack against you is negated.</p>",
     "answers": [
       "ranged"
     ],
-    "range": 0
+    "range": 0,
+    "versusAttack": true
   },
   "effects": [],
   "folder": null,

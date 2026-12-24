@@ -16,23 +16,109 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.all",
+        "target": "skill.perception",
         "value": 0,
-        "condition": "once per encounter on a Wis, Int or Cha skill (not Use the Force): may reroll and keep the better result",
-        "group": "",
-        "useSkill": "",
         "kind": "reroll",
         "keep": "better",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "encounter",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "per": "item"
+      },
+      {
+        "target": "skill.survival",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.treatInjury",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeBureaucracy",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgePhysicalSciences",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeSocialSciences",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.deception",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.gatherInformation",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
+      },
+      {
+        "target": "skill.persuasion",
+        "value": 0,
+        "kind": "reroll",
+        "keep": "better",
+        "per": "item"
       }
     ],
     "effects": [],

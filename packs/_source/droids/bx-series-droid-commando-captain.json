@@ -992,22 +992,7 @@
             "skillUse": "knowledge-tactics-automated-strike"
           }
         ],
-        "effects": [
-          {
-            "label": "",
-            "applies": "allies",
-            "duration": "turnEnd",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Has the Double Attack feat with one weapon group chosen by {source}.",
-            "modifiers": [],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
@@ -1134,7 +1119,13 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "attack",
+            "triggerWhen": [
+              "ranged"
+            ],
+            "triggerGroup": "Pistols, Rifles",
+            "within": 6
           }
         ],
         "maxUses": 1,

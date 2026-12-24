@@ -17,8 +17,8 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Allies",
-        "applies": "allies",
+        "label": "Allies beside it",
+        "applies": "enemies",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -40,7 +40,13 @@
             "markOf": "source"
           }
         ],
-        "action": ""
+        "action": "swift",
+        "trigger": "damage",
+        "triggerWhen": [
+          "lightsaber"
+        ],
+        "nearOther": true,
+        "within": 1
       },
       {
         "label": "Target",
@@ -54,7 +60,11 @@
         "addTo": "",
         "text": "Struck by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "lightsaber"
+        ]
       }
     ],
     "grantedSkills": [],
@@ -65,7 +75,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "swift",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

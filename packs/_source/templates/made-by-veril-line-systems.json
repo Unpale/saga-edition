@@ -21,13 +21,29 @@
     "immune": [],
     "effects": [
       {
-        "label": "Push on (DC 20 Endurance)",
+        "label": "Move 1 step up",
         "applies": "self",
         "duration": "manual",
         "modifiers": [],
-        "text": "A DC 20 Endurance check: 25 more hours of run time, or 1 step up the condition track.",
+        "text": "",
         "max": 1,
-        "usesPer": "day"
+        "usesPer": "day",
+        "steps": 1,
+        "uses": "1",
+        "usesKey": "resilient",
+        "checkSkill": "endurance",
+        "checkDc": "20"
+      },
+      {
+        "label": "25 more hours of run time",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Runs 25 hours longer before it must recharge.",
+        "uses": "1",
+        "usesPer": "day",
+        "usesKey": "resilient",
+        "checkSkill": "endurance",
+        "checkDc": "20"
       }
     ]
   },

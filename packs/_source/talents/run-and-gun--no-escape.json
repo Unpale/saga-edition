@@ -28,9 +28,12 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Flat-footed against {source}.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "foeWithdraws",
+        "triggerNear": 1,
+        "flatFooted": true
       }
     ],
     "grantedSkills": [],

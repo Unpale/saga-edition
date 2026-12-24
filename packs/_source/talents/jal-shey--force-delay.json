@@ -32,41 +32,32 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": "move",
+        "action": "",
         "skillUse": "persuasion-force-delay"
       }
     ],
     "effects": [
       {
-        "label": "Move action",
+        "label": "Loses its move action",
         "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Loses its move action on its next turn.",
-        "modifiers": [],
-        "action": "move",
+        "duration": "turnEnd",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-force-delay"
+        ],
+        "asks": true,
         "losesAction": "move"
       },
       {
-        "label": "Standard action (Force Point)",
+        "label": "Loses its standard action",
         "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Loses its standard action on its next turn.",
-        "modifiers": [],
-        "action": "standard",
-        "losesAction": "standard",
-        "cost": "forcePoint"
+        "duration": "turnEnd",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-force-delay"
+        ],
+        "cost": "forcePoint",
+        "losesAction": "standard"
       }
     ],
     "grantedSkills": [],

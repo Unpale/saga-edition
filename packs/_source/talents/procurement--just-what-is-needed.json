@@ -14,33 +14,22 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "repairs restore an extra 1d8 hit points",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "mechanics-repair"
-      }
-    ],
+    "modifiers": [],
     "effects": [
+      {
+        "label": "An ally you aided made the repair",
+        "applies": "target",
+        "duration": "manual",
+        "heal": "1d8"
+      },
       {
         "label": "Extra repair",
         "applies": "target",
         "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "mechanics-repair"
+        ],
         "heal": "1d8"
       }
     ],

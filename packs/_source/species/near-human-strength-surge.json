@@ -42,7 +42,7 @@
       {
         "target": "ability.str",
         "value": 0,
-        "formula": "",
+        "formula": "max(@abilities.str.mod, 1 - @abilities.str.mod)",
         "type": "",
         "condition": "Strength Surge: reroll using a doubled Strength modifier (minimum +1)",
         "group": "",
@@ -63,7 +63,7 @@
       {
         "target": "skill.climb",
         "value": 0,
-        "formula": "",
+        "formula": "max(@abilities.str.mod, 1 - @abilities.str.mod)",
         "type": "",
         "condition": "Strength Surge: reroll using a doubled Strength modifier (minimum +1)",
         "group": "",
@@ -84,7 +84,7 @@
       {
         "target": "skill.jump",
         "value": 0,
-        "formula": "",
+        "formula": "max(@abilities.str.mod, 1 - @abilities.str.mod)",
         "type": "",
         "condition": "Strength Surge: reroll using a doubled Strength modifier (minimum +1)",
         "group": "",
@@ -105,7 +105,7 @@
       {
         "target": "skill.swim",
         "value": 0,
-        "formula": "",
+        "formula": "max(@abilities.str.mod, 1 - @abilities.str.mod)",
         "type": "",
         "condition": "Strength Surge: reroll using a doubled Strength modifier (minimum +1)",
         "group": "",

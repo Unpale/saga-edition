@@ -68,6 +68,8 @@
     ],
     "shownWhen": [
       "holdingRanged"
-    ]
+    ],
+    "reach": 6,
+    "inSight": true
   }
 }

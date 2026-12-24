@@ -11,7 +11,35 @@
     "power": "",
     "action": "",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Allies",
+        "applies": "allies",
+        "duration": "encounter",
+        "within": 999,
+        "modifiers": [
+          {
+            "value": 1,
+            "condition": "",
+            "target": "attack.all",
+            "type": "insight"
+          }
+        ]
+      },
+      {
+        "label": "Yourself",
+        "applies": "self",
+        "duration": "encounter",
+        "modifiers": [
+          {
+            "value": 1,
+            "condition": "",
+            "target": "attack.all",
+            "type": "insight"
+          }
+        ]
+      }
+    ],
     "description": "<p>Use it with Battle Meditation: its bonuses go to all allies in the same star system.</p>"
   },
   "effects": [],

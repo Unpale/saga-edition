@@ -26,9 +26,18 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Damage reduction lowered by 1 (does not stack).",
-        "modifiers": [],
-        "action": ""
+        "text": "",
+        "modifiers": [
+          {
+            "target": "dr",
+            "value": -1
+          }
+        ],
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed"
+        ]
       }
     ],
     "grantedSkills": [],

@@ -1029,7 +1029,9 @@
             "duration": "round",
             "text": "No morale or insight bonuses.",
             "modifiers": [],
-            "losesTypes": [
+            "losesTypes": [],
+            "within": 99,
+            "losesEverywhere": [
               "morale",
               "insight"
             ]
@@ -1070,7 +1072,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "",
+            "label": "Allies",
             "applies": "allies",
             "duration": "turnEnd",
             "steps": 0,
@@ -1079,18 +1081,38 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Until the end of {source}'s next turn.",
+            "text": "",
             "modifiers": [
               {
                 "target": "damage.all",
                 "value": 0,
                 "formula": "floor(@classLevel / 2)",
-                "condition": "against the damaged target",
+                "condition": "against the target {source}'s ally damaged",
                 "group": "",
-                "useSkill": ""
+                "useSkill": "",
+                "marked": true,
+                "markedBy": "Raider's Frenzy",
+                "markOf": "source"
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99,
+            "trigger": "allyDealt",
+            "uses": "1",
+            "usesPer": "round",
+            "nearDealer": true,
+            "triggerNear": 6
+          },
+          {
+            "label": "Target",
+            "applies": "target",
+            "duration": "turnEnd",
+            "text": "Damaged by an ally of {source}.",
+            "trigger": "allyDealt",
+            "uses": "1",
+            "usesPer": "round",
+            "nearDealer": true,
+            "triggerNear": 6
           }
         ],
         "grantedSkills": [],
@@ -1194,7 +1216,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 6
           }
         ],
         "maxUses": 1,

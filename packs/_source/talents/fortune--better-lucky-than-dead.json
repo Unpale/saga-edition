@@ -39,7 +39,10 @@
             "type": "luck"
           }
         ],
-        "action": ""
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerVersus": "reflex",
+        "addsToRoll": "-5"
       },
       {
         "label": "Fortitude",
@@ -62,7 +65,10 @@
             "type": "luck"
           }
         ],
-        "action": ""
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerVersus": "fortitude",
+        "addsToRoll": "-5"
       },
       {
         "label": "Will",
@@ -85,7 +91,10 @@
             "type": "luck"
           }
         ],
-        "action": ""
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerVersus": "will",
+        "addsToRoll": "-5"
       }
     ],
     "grantedSkills": [],
@@ -100,7 +109,6 @@
     "actionTimes": 1,
     "shortcut": "combat",
     "answers": [
-      "attacked",
       "power"
     ]
   },

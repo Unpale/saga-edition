@@ -18,32 +18,15 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "Bodyguard I",
-        "text": "You may make an immediate attack against the attacker if it is in range. The Bodyguard II bonus becomes {source}'s full class level.",
-        "modifiers": [
-          {
-            "target": "defense.all",
-            "value": 0,
-            "formula": "@classLevel",
-            "condition": "against the redirected attack, replacing the Bodyguard II bonus",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "target": "redirect.defense",
+        "value": 0,
+        "formula": "@classLevel",
+        "type": "bodyguard"
       }
     ],
+    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

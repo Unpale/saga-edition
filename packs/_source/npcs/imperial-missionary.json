@@ -273,6 +273,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -707,26 +717,15 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.all",
             "value": 5,
-            "condition": "once per day: untrained, as though trained",
+            "formula": "",
+            "type": "",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
+            "target": "skill.all",
             "per": "item",
-            "max": 1,
-            "used": 0,
-            "when": [
-              "untrainedSkill"
-            ],
-            "action": "",
-            "confirm": true
+            "kind": "untrained"
           }
         ],
         "grantedSkills": [],

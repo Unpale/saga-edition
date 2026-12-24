@@ -38,6 +38,14 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Feat of Strength once more",
+        "applies": "self",
+        "duration": "manual",
+        "atMargin": 0,
+        "regainsUse": "Feat of Strength"
+      }
+    ]
   }
 }

@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Hide in the Force",
         "applies": "self",
         "duration": "manual",
         "steps": 0,
@@ -27,14 +27,29 @@
         "group": "",
         "addTo": "",
         "text": "Undetectable by Sense Force and Farseeing for 1 hour. Ends on making a Use the Force check.",
-        "modifiers": [],
-        "action": ""
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 0
+          }
+        ],
+        "action": "standard",
+        "cost": "forcePoint",
+        "immune": [
+          "senseForce"
+        ],
+        "endsOn": "check"
       },
       {
         "label": "Hide from Sense Force",
         "applies": "self",
         "duration": "manual",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": 0
+          }
+        ],
         "text": "Undetectable by Sense Force and Farseeing for 1 hour. Ends on making a Use the Force check.",
         "steps": 0,
         "tempHp": "",
@@ -49,7 +64,11 @@
           "Sense Force"
         ],
         "cost": "forcePoint",
-        "asks": true
+        "asks": true,
+        "immune": [
+          "senseForce"
+        ],
+        "endsOn": "check"
       }
     ],
     "grantedSkills": [],

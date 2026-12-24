@@ -33,6 +33,16 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "target": "use.noNeeds",
+        "value": 1,
+        "onlyFor": [
+          "treat-injury-first-aid",
+          "treat-injury-treat-disease",
+          "treat-injury-treat-poison",
+          "treat-injury-treat-radiation"
+        ]
       }
     ],
     "grantedSkills": [

@@ -26,10 +26,23 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Total concealment from all targets.",
+        "text": "",
         "modifiers": [],
         "action": "",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "statuses": [
+          "totalConcealment"
+        ]
+      },
+      {
+        "label": "And your second wind",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "needsEffect": "Ride the Current",
+        "grants": "secondWind",
+        "uses": "1",
+        "usesPer": "round"
       }
     ],
     "grantedSkills": [],

@@ -30,8 +30,8 @@
         "used": 0,
         "target": "damage.melee",
         "value": 0,
-        "formula": "@abilities.str.mod",
-        "condition": "a pistol in the other hand",
+        "formula": "max(0, @abilities.str.mod)",
+        "condition": "",
         "group": "Advanced Melee Weapons",
         "useSkill": "",
         "when": [
@@ -41,8 +41,9 @@
         "state": [
           "holdingTwoWeapons"
         ],
-        "confirm": true,
-        "dice": 0
+        "confirm": false,
+        "dice": 0,
+        "holdingGroup": "Pistols"
       }
     ],
     "effects": [],

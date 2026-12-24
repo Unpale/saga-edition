@@ -50,7 +50,17 @@
         "skillUse": "use-the-force-improved-lightsaber-throw"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-improved-lightsaber-throw"
+        ],
+        "recallsWeapon": true
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

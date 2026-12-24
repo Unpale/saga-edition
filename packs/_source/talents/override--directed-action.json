@@ -17,18 +17,77 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May make a Deception, Mechanics, Persuasion, Pilot, Ride, Treat Injury or Use Computer check now as a free action, using {source}'s Intelligence modifier.",
-        "modifiers": [],
-        "action": ""
+        "label": "A droid makes a check",
+        "applies": "target",
+        "onlyKind": "droid",
+        "duration": "round",
+        "endsOn": "check",
+        "text": "May make one of these checks now, as a free action.",
+        "modifiers": [
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.cha.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.deception"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.cha.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.persuasion"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.int.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.mechanics"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.int.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.useComputer"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.dex.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.pilot"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.dex.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.ride"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.wis.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "skill.treatInjury"
+          }
+        ]
       }
     ],
     "grantedSkills": [],

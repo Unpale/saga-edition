@@ -56,7 +56,10 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "state": [
+          "notHeavyLoad"
+        ]
       },
       {
         "target": "defense.will",
@@ -79,6 +82,11 @@
         "versusKinds": [
           "useTheForce"
         ]
+      },
+      {
+        "target": "speed",
+        "value": 0,
+        "condition": "Flies no higher than 2 squares; can hover"
       }
     ],
     "effects": [],

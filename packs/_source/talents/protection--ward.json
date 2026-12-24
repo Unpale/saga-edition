@@ -17,9 +17,9 @@
     "modifiers": [],
     "effects": [
       {
-        "applies": "allies",
+        "applies": "target",
         "duration": "turnEnd",
-        "text": "{source} gives you soft cover while you stay adjacent.",
+        "text": "",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -27,7 +27,8 @@
             "condition": "",
             "type": "cover",
             "nearSquares": 1,
-            "nearWho": "ally"
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ]
       }

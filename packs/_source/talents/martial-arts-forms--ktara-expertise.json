@@ -27,7 +27,8 @@
         "action": "swift",
         "grants": "meleeAttack",
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "grantAs": "disarm"
       }
     ],
     "grantedSkills": [],

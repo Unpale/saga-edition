@@ -364,10 +364,14 @@
           {
             "label": "Tumbled past",
             "applies": "target",
-            "duration": "round",
+            "duration": "thisTurn",
             "endsOn": "attack",
             "text": "{source} tumbled past: +2 competence bonus on their next attack against this creature this turn.",
-            "modifiers": []
+            "modifiers": [],
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "acrobatics-tumble"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,
@@ -1007,7 +1011,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1157,14 +1161,7 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "attack.ranged",
-            "keep": "second",
-            "max": 1,
-            "condition": "redirected bolt: normal range penalties from your position, with the blaster's own damage"
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -1183,9 +1180,14 @@
             "triggerTags": [
               "use-the-force-deflect"
             ],
-            "grants": "rangedAttack",
+            "grants": "theirAttack",
             "uses": "1",
-            "usesPer": "round"
+            "usesPer": "round",
+            "triggerUnless": [
+              "autofire",
+              "area"
+            ],
+            "asks": true
           }
         ]
       },
@@ -1809,7 +1811,7 @@
         ],
         "form": "",
         "target": "One target within 12 squares and in line of sight",
-        "versus": "",
+        "versus": "reflex",
         "tiers": [],
         "damage": "",
         "halfOnMiss": false,
@@ -1829,8 +1831,18 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
-        "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>"
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Force Point: damage the weapon instead",
+            "cost": "forcePoint",
+            "harmsWeapon": true
+          }
+        ],
+        "description": "<p>Make a Disarm attempt at range, using your Use the Force check in place of the attack roll. If the disarm succeeds, the item either drops in the target's fighting space or flies to your hand; you need a free hand to catch it.</p>",
+        "versusBonus": 10,
+        "disarms": true
       },
       "effects": [],
       "folder": null,
@@ -1952,9 +1964,21 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: −5 to resist, +2d6 on impact",
+            "applies": "self",
+            "duration": "manual",
+            "modifiers": [],
+            "cost": "forcePoint",
+            "defensePenalty": 5,
+            "addsDamage": "2d6"
+          }
+        ],
         "description": "<p>Push a target away. Your Use the Force check is opposed by the target's Strength check. If you win, the target is pushed back 1 square, plus 1 square per 5 points by which you beat its result. A target pushed into a larger object takes 1d6 damage.</p>",
-        "sizeBonus": true
+        "sizeBonus": false,
+        "pushEvery": 5,
+        "pushDamage": "1d6"
       },
       "effects": [],
       "folder": null,
@@ -1994,12 +2018,40 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Negate the attack",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0
+          },
+          {
+            "label": "Negate the attack",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurtDrop",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0
+          }
+        ],
         "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",
-        "answers": [
-          "attacked",
-          "hurt"
-        ]
+        "answers": []
       },
       "effects": [],
       "folder": null,
@@ -2043,7 +2095,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,
@@ -2084,7 +2137,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",
@@ -2290,7 +2343,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",

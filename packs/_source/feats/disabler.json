@@ -35,12 +35,13 @@
         ]
       },
       {
-        "target": "attack.ranged",
-        "keep": "second",
-        "max": 1,
-        "condition": "an Ion Grenade's burst radius is 3 squares",
+        "target": "area.radius",
+        "value": 1,
         "weaponNames": [
           "Ion Grenade"
+        ],
+        "unless": [
+          "notProficient"
         ]
       }
     ],

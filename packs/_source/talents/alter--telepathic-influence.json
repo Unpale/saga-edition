@@ -27,7 +27,8 @@
         "grantTo": "ally",
         "within": 12,
         "regains": "forcePoint",
-        "text": "Instead of regaining your spent powers."
+        "text": "Instead of regaining your spent powers.",
+        "forgoesPowers": true
       },
       {
         "applies": "self",
@@ -41,7 +42,8 @@
         "grantTo": "ally",
         "within": 12,
         "regains": "forcePoint",
-        "text": "Instead of regaining your spent powers."
+        "text": "Instead of regaining your spent powers.",
+        "forgoesPowers": true
       }
     ],
     "grantedSkills": [],

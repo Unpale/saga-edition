@@ -8,7 +8,7 @@
     "prerequisites": [],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -17,8 +17,8 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "Telepathic Link",
+        "applies": "target",
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
@@ -28,7 +28,26 @@
         "addTo": "",
         "text": "Telepathically linked with {source} within 1 kilometer; once per encounter one of you may use a Force power of the other.",
         "modifiers": [],
-        "action": ""
+        "action": "swift",
+        "markLimit": 1
+      },
+      {
+        "label": "Use one of the linked ally's powers",
+        "applies": "self",
+        "duration": "manual",
+        "givesPower": "from",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "link"
+      },
+      {
+        "label": "Let the linked ally use one of yours",
+        "applies": "self",
+        "duration": "manual",
+        "givesPower": "ally",
+        "uses": "1",
+        "usesPer": "encounter",
+        "usesKey": "link"
       }
     ],
     "grantedSkills": [],
@@ -39,7 +58,7 @@
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "forceSensitive",
-    "action": "swift",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

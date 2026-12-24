@@ -84,7 +84,7 @@
         "target": "skill.persuasion",
         "value": 0,
         "formula": "@abilities.str.mod - @abilities.cha.mod",
-        "condition": "Intimidate: Strength modifier replaces Charisma modifier",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -133,8 +133,7 @@
       "Bite (1d8)"
     ],
     "knows": [
-      "Yuzz (spoken only",
-      "no written form)"
+      "Yuzz (spoken only)"
     ]
   },
   "effects": [],

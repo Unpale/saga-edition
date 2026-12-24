@@ -46,7 +46,10 @@
           "melee"
         ],
         "cutTimes": 0.5,
-        "asks": true
+        "asks": true,
+        "strikeKinds": [
+          "mindAffecting"
+        ]
       }
     ],
     "grantedSkills": [],

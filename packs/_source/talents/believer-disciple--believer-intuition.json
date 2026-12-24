@@ -14,29 +14,20 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
+        "label": "Add your Charisma to Reflex Defense",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "triggerVersus": "reflex",
         "action": "reaction",
-        "skillUse": "use-the-force-believer-intuition"
+        "checkSkill": "useTheForce",
+        "checkDc": "@total",
+        "addsToRoll": "-1 * max(0, @abilities.cha.mod)"
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
@@ -47,9 +38,7 @@
     "openTo": "",
     "action": "reaction",
     "actionTimes": 1,
-    "grantsUses": [
-      "use-the-force-believer-intuition"
-    ]
+    "grantsUses": []
   },
   "effects": [],
   "folder": null,

@@ -38,18 +38,17 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "target",
+        "label": "Decide its swift action",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "{source} decides what you do with your swift action on your next turn.",
-        "modifiers": [],
-        "action": "swift"
+        "trigger": "damage",
+        "triggerUnless": [
+          "area"
+        ],
+        "grants": "use",
+        "grantUse": "persuasion-manipulating-strike",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],
@@ -60,7 +59,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "swift",
+    "action": "",
     "actionTimes": 1,
     "grantsUses": [
       "persuasion-manipulating-strike"

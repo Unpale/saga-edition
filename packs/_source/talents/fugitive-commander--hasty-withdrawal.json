@@ -28,7 +28,14 @@
         "addTo": "",
         "text": "May take the Withdraw action at once as a free action.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "within": 12,
+        "grantTo": "allies",
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantSafe": true,
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

@@ -22,13 +22,20 @@
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
-        "on": "crit",
-        "rollTarget": "attack.all",
+        "on": "",
+        "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Speed halved until fully healed.",
-        "modifiers": [],
-        "action": ""
+        "text": "",
+        "modifiers": [
+          {
+            "target": "halfSpeed",
+            "value": 1
+          }
+        ],
+        "action": "",
+        "trigger": "crit",
+        "endsAtFullHp": true
       }
     ],
     "grantedSkills": [],

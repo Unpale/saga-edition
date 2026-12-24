@@ -20,12 +20,12 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you hit an opponent, give one ally in sight a damage bonus equal to its level on its next attack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you hit an opponent with a melee or ranged attack, you can as a free action give one ally in sight a damage bonus equal to its level on its next attack. If that attack misses, the bonus is lost. Not yourself.</p>",
     "effects": [
       {
-        "applies": "allies",
+        "applies": "target",
         "duration": "encounter",
-        "endsOn": "damage",
+        "endsOn": "attack",
         "modifiers": [
           {
             "target": "damage.all",
@@ -33,7 +33,9 @@
             "condition": "",
             "formula": "@recipient.level"
           }
-        ]
+        ],
+        "trigger": "hit",
+        "landsOn": "ally"
       }
     ],
     "maxUses": 1,

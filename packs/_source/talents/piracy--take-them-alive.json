@@ -28,7 +28,9 @@
         "label": "An ally's drop as stun damage",
         "trigger": "foeDrop",
         "asStun": true,
-        "applies": "self"
+        "applies": "self",
+        "nearDealer": true,
+        "triggerNear": 6
       }
     ],
     "grantedSkills": [],

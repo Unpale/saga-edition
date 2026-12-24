@@ -746,12 +746,40 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Negate the attack",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0
+          },
+          {
+            "label": "Negate the attack",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurtDrop",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0
+          }
+        ],
         "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",
-        "answers": [
-          "attacked",
-          "hurt"
-        ]
+        "answers": []
       },
       "effects": [],
       "folder": null,
@@ -792,7 +820,7 @@
         "damage": "",
         "halfOnMiss": false,
         "special": "Spend a Force Point to raise the Jump bonus by 10 and the speed by a further 2 squares. Spend a Destiny Point to gain 4 more squares of movement; you may then also use all of your movement for the round as part of a jump with no Jump check.",
-        "action": "",
+        "action": "free",
         "actionTimes": 1,
         "grantsFeats": [],
         "requirements": "",

@@ -229,7 +229,7 @@
             "used": 0,
             "target": "attack.melee",
             "value": 0,
-            "condition": "standard action, double Strength bonus to damage; with Crush one more die; damage past the threshold leaves a persistent condition (8 hours of rest or a DC 20 Treat Injury check)",
+            "condition": "Slammer (with Crush, 1 more die)",
             "group": "",
             "useSkill": "",
             "when": [
@@ -248,9 +248,30 @@
               "unarmed"
             ],
             "condition": "Strength bonus doubled"
+          },
+          {
+            "target": "damage.melee",
+            "value": 0,
+            "dice": 1,
+            "rider": true,
+            "when": [
+              "unarmed"
+            ],
+            "needsOwned": "Crush"
           }
         ],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Persistent condition",
+            "applies": "target",
+            "duration": "manual",
+            "trigger": "threshold",
+            "triggerTags": [
+              "Slammer"
+            ],
+            "makesPersistent": true
+          }
+        ],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],

@@ -49,7 +49,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "",
+        "text": "At the bottom of the track it flees for 1 minute, or until it moves up, instead of falling unconscious.",
         "modifiers": [],
         "atResult": 0,
         "endsOn": "",
@@ -68,6 +68,11 @@
     ],
     "answers": [
       "allyHurt"
-    ]
+    ],
+    "effectKinds": [
+      "mindAffecting",
+      "fear"
+    ],
+    "oncePerTurn": true
   }
 }

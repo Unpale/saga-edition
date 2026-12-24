@@ -35,11 +35,12 @@
     ],
     "effects": [
       {
-        "label": "the foe your ally damaged",
+        "label": "In place of the Seize the Moment swift action",
         "applies": "self",
         "duration": "manual",
         "action": "reaction",
-        "grants": "attack"
+        "grants": "attack",
+        "trigger": "allyDealt"
       }
     ],
     "grantedSkills": [],

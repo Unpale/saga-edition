@@ -19,9 +19,9 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "An ally gains +2",
         "applies": "allies",
-        "duration": "round",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -33,12 +33,13 @@
           {
             "target": "attack.all",
             "value": 2,
-            "condition": "next attack roll (Stolen Advantage)",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "free",
+        "endsOn": "attack"
       },
       {
         "label": "The aid fails",

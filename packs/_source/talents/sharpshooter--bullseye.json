@@ -22,22 +22,24 @@
       {
         "label": "",
         "applies": "target",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Denied Dexterity bonus to Reflex Defense against {source}'s ranged attacks.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "flatFooted": true,
+        "endsOn": "attack"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, designate a target you have Aimed at beyond point-blank range; it is denied its Dexterity bonus to Reflex against your ranged attack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, designate one target you have aimed at that is beyond point-blank range. It is denied its Dexterity bonus to Reflex Defense against your ranged attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

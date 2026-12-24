@@ -74,30 +74,14 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
-      },
-      {
-        "target": "skill.all",
-        "value": 0,
-        "condition": "Conditional Bonus Feat: Skill Focus in one trained skill among Endurance, Mechanics, Pilot, Survival, Treat Injury (add by hand)",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "item",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "unless": [
+          "untrainedSkill"
+        ]
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> -2 Con; choose +2 Strength or +2 Dexterity. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Arkanian.</p><p>Ability modifiers: +2 Strength or +2 Dexterity (chosen by its engineering; apply the chosen one by hand), -2 Constitution. Conditional Bonus Feat: gains Skill Focus in one of Endurance, Mechanics, Pilot, Survival or Treat Injury in which it is trained. Determination: once per encounter, may reroll one failed check with a trained skill, even after learning the outcome; must keep the reroll.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its choice of ability modifiers is asked when it is dropped, and can be changed on this sheet. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p>Ability modifiers: -2 Con; choose +2 Strength or +2 Dexterity. Size: Medium. Speed: 6 squares. Languages: Basic, Arkanian.</p><p>Conditional Bonus Feat: gains Skill Focus in one of Endurance, Mechanics, Pilot, Survival or Treat Injury; it must be trained in the skill chosen. Determination: once per encounter, may reroll one failed check with a trained skill, even after learning the outcome; must keep the reroll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
@@ -105,6 +89,9 @@
     "knows": [
       "Basic",
       "Arkanian"
+    ],
+    "featChoices": [
+      "Skill Focus (Endurance) | Skill Focus (Mechanics) | Skill Focus (Pilot) | Skill Focus (Survival) | Skill Focus (Treat Injury)"
     ]
   },
   "effects": [],

@@ -15,18 +15,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "applies": "self",
-        "duration": "manual",
-        "label": "with a Withdraw action",
-        "grants": "move",
-        "grantSquares": "1",
-        "uses": "1",
-        "usesPer": "turn"
+        "target": "withdraw.more",
+        "value": 1
       }
     ],
+    "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

@@ -46,7 +46,61 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "triggerUnless": [
+          "opportunity"
+        ]
+      },
+      {
+        "applies": "target",
+        "duration": "round",
+        "anchor": "recipient",
+        "text": "Struck by {source}: -5 on melee attack and damage rolls.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": -5
+          },
+          {
+            "target": "damage.melee",
+            "value": -5
+          }
+        ],
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed",
+          "opportunity"
+        ],
+        "triggerUnless": [
+          "targetDroid"
+        ]
+      },
+      {
+        "applies": "target",
+        "duration": "round",
+        "anchor": "",
+        "text": "Struck by {source}: -5 on melee attack and damage rolls.",
+        "modifiers": [
+          {
+            "target": "attack.melee",
+            "value": -5
+          },
+          {
+            "target": "damage.melee",
+            "value": -5
+          }
+        ],
+        "trigger": "damage",
+        "triggerWhen": [
+          "unarmed",
+          "opportunity",
+          "targetDroid"
+        ],
+        "triggerUnless": []
       }
     ],
     "bonusTrainedSkills": 0,

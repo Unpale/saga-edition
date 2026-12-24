@@ -38,49 +38,7 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": [
-      {
-        "label": "+2 attacks against the target",
-        "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "type": "insight",
-            "target": "attack.all",
-            "value": 2,
-            "condition": "against the Quickseeing target",
-            "group": "",
-            "useSkill": "",
-            "when": [],
-            "onlyFor": [],
-            "formula": "",
-            "dice": 0,
-            "extraDamage": "",
-            "kind": "",
-            "skillUse": ""
-          }
-        ],
-        "atResult": 0,
-        "endsOn": "",
-        "atMargin": 0,
-        "atFailBy": null,
-        "cost": "",
-        "heal": "",
-        "damage": "",
-        "persistent": false,
-        "statuses": [],
-        "prone": false,
-        "attitude": 0,
-        "flatFooted": false,
-        "blocksUse": false
-      }
-    ]
+    "effects": [],
+    "spendsPower": "Farseeing"
   }
 }

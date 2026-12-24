@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -20,18 +20,14 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Take a standard action and a move action at once, on {source}'s turn, or lose them.",
-        "modifiers": [],
-        "action": ""
+        "label": "A standard and a move action",
+        "applies": "self",
+        "duration": "manual",
+        "grantTo": "ally",
+        "givesAction": "standardMove",
+        "turnsRunning": 3,
+        "uses": "1",
+        "usesPer": "encounter"
       }
     ],
     "grantedSkills": [],
@@ -42,8 +38,9 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "",
-    "actionTimes": 1
+    "action": "swift",
+    "actionTimes": 1,
+    "shortcut": "combat"
   },
   "effects": [],
   "folder": null,

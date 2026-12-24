@@ -64,7 +64,7 @@
       {
         "label": "Droid: flees",
         "applies": "target",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -74,6 +74,45 @@
         "text": "On your next two turns you do nothing except flee from {source} at top speed.",
         "modifiers": [],
         "optional": true,
+        "onlyKind": "droid",
+        "rounds": 2,
+        "anchor": "recipient"
+      },
+      {
+        "label": "Force Point: two more pieces of information",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "cardNote": "Learns two more pieces of information."
+      },
+      {
+        "label": "Force Point: droid's senses jammed a round longer",
+        "applies": "target",
+        "duration": "turnEnd",
+        "rounds": 2,
+        "text": "Senses jammed: {source} can make Stealth checks against you even though you are aware of them.",
+        "cost": "forcePoint",
+        "onlyKind": "droid"
+      },
+      {
+        "label": "Force Point: droid loses its Dexterity bonus a round longer",
+        "applies": "target",
+        "duration": "turnEnd",
+        "rounds": 2,
+        "text": "No Dexterity bonus to Reflex Defense against the next attack from {source}.",
+        "flatFooted": true,
+        "endsOn": "attack",
+        "cost": "forcePoint",
+        "onlyKind": "droid"
+      },
+      {
+        "label": "Force Point: droid flees a round longer",
+        "applies": "target",
+        "duration": "turnEnd",
+        "rounds": 3,
+        "anchor": "recipient",
+        "text": "On your next three turns you do nothing except flee from {source} at top speed.",
+        "cost": "forcePoint",
         "onlyKind": "droid"
       }
     ],

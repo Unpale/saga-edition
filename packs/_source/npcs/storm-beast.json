@@ -382,7 +382,8 @@
         ],
         "area": "cone",
         "areaRadius": 6,
-        "areaAttack": true
+        "areaAttack": true,
+        "damageType": "sonic"
       },
       "folder": null,
       "sort": 7000

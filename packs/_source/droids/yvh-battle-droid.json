@@ -399,6 +399,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -768,7 +778,61 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "damage",
+            "triggerWhen": [
+              "unarmed"
+            ],
+            "triggerUnless": [
+              "opportunity"
+            ]
+          },
+          {
+            "applies": "target",
+            "duration": "round",
+            "anchor": "recipient",
+            "text": "Struck by {source}: -5 on melee attack and damage rolls.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": -5
+              },
+              {
+                "target": "damage.melee",
+                "value": -5
+              }
+            ],
+            "trigger": "damage",
+            "triggerWhen": [
+              "unarmed",
+              "opportunity"
+            ],
+            "triggerUnless": [
+              "targetDroid"
+            ]
+          },
+          {
+            "applies": "target",
+            "duration": "round",
+            "anchor": "",
+            "text": "Struck by {source}: -5 on melee attack and damage rolls.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": -5
+              },
+              {
+                "target": "damage.melee",
+                "value": -5
+              }
+            ],
+            "trigger": "damage",
+            "triggerWhen": [
+              "unarmed",
+              "opportunity",
+              "targetDroid"
+            ],
+            "triggerUnless": []
           }
         ],
         "bonusTrainedSkills": 0,
@@ -1156,6 +1220,13 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "kind": "reroll",
+            "keep": "second",
+            "condition": "only to perceive ships with sensors; the second result stands"
           }
         ],
         "grantedSkills": [],

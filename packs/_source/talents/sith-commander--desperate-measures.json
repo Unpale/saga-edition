@@ -19,26 +19,30 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Attack at once",
         "applies": "allies",
-        "duration": "manual",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "May make an immediate attack at -5.",
+        "text": "",
         "modifiers": [
           {
             "target": "attack.all",
             "value": -5,
-            "condition": "Desperate Measures attack",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 12,
+        "endsOn": "attack",
+        "grantTo": "allies",
+        "grants": "attack"
       }
     ],
     "grantedSkills": [],

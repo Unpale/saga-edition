@@ -91,13 +91,17 @@
         "addTo": "",
         "text": "Sized up by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "perception-sizing-up"
+        ]
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, make a Perception check against the Will Defense of a target in sight within 6 squares. On a success gain +2 on skill checks and attacks against it for the encounter.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, make a Perception check against the Will Defense of a target in sight within 6 squares. On a success gain a +2 insight bonus on skill checks and attack rolls against it for the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -16,7 +16,17 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "value": 25,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "target": "install.time"
+      }
+    ],
     "effects": [],
     "grantedSkills": [
       "mechanics"

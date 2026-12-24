@@ -63,7 +63,8 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "costsSwift": "attack"
       }
     ]
   }

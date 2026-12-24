@@ -32,13 +32,15 @@
           }
         ],
         "text": "While it is carried.",
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "raisesDarkSide": 1,
+        "action": "fullRound"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point and a full-round action to make a Sith Talisman: while carried, +1d6 on Force power damage; your Dark Side Score rises by 1 when first carried; one at a time. You can also spend a Force Point and an hour to apply the Sith Alchemical Weapon template.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend a Force Point and a full-round action to make a Sith talisman: while you carry it, your Force powers deal +1d6 damage. Your Dark Side Score rises by 1 when you first carry it. Only one can be active, and if it is destroyed you cannot make another for 24 hours.</p><p>You can also spend a Force Point and an hour to give a prepared weapon the Sith Alchemical Weapon template.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

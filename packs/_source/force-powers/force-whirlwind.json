@@ -82,7 +82,9 @@
         "atResult": 15,
         "statuses": [
           "immobilized"
-        ]
+        ],
+        "proneAfter": true,
+        "endsWhenStruck": true
       },
       {
         "label": "Force Point: -10 attacks and skills",
@@ -113,7 +115,8 @@
             "type": ""
           }
         ],
-        "cost": "forcePoint"
+        "cost": "forcePoint",
+        "staysChosen": true
       }
     ],
     "description": "<p>If the check equals or exceeds the target's Fortitude Defense, the target is caught in a vortex: immobilized until the beginning of your next turn, with -5 on attack rolls and skill checks while inside. At the end of your turn it takes Force damage set by the check result. It falls prone when the effect ends.</p>",

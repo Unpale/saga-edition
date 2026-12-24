@@ -54,7 +54,7 @@
     "effects": [
       {
         "label": "-1 to attacks",
-        "applies": "enemies",
+        "applies": "target",
         "duration": "round",
         "steps": 0,
         "tempHp": "",
@@ -72,7 +72,8 @@
             "useSkill": ""
           }
         ],
-        "atResult": 20
+        "atResult": 20,
+        "onPulse": true
       },
       {
         "label": "Force Point: +1d6 damage",

@@ -41,7 +41,10 @@
             "per": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "within": 6,
+        "endsWhenChosen": true,
+        "reachesCrew": true
       }
     ],
     "grantedSkills": [],

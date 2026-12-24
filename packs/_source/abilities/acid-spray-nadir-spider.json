@@ -16,7 +16,7 @@
     "keywords": [
       "Acid"
     ],
-    "recurs": "other",
+    "recurs": "turnStart",
     "recurrence": "2d4 acid damage at the start of each of its turns, with no attack roll, until washed off or treated.",
     "special": "Range 5 squares, one target.",
     "skills": [
@@ -27,7 +27,9 @@
         "text": "Neutralizes the acid.",
         "ends": true
       }
-    ]
+    ],
+    "damageType": "acid",
+    "againSure": true
   },
   "flags": {
     "saga-edition": {

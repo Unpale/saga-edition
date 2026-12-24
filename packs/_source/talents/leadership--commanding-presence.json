@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -40,7 +40,15 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "within": 6
       },
       {
         "label": "Lead the Assault",
@@ -71,7 +79,32 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "within": 6
+      },
+      {
+        "label": "Turn the Tide",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "grantTo": "allies",
+        "within": 99,
+        "grants": "move",
+        "grantSquares": "floor(@speed / 2)",
+        "grantMost": "max(1, @abilities.cha.mod)"
       }
     ],
     "grantedSkills": [],
@@ -82,7 +115,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "standard",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

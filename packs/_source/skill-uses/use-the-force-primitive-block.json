@@ -54,6 +54,7 @@
     ],
     "shownWhen": [
       "holdingMelee"
-    ]
+    ],
+    "guards": true
   }
 }

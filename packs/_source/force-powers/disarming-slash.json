@@ -49,10 +49,49 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "DC 20: +5 against the disarm",
+        "atResult": 20,
+        "defensePenalty": 5
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "DC 25: +2 against the disarm",
+        "atResult": 25,
+        "defensePenalty": 8
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "DC 30: +0 against the disarm",
+        "atResult": 30,
+        "defensePenalty": 10
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Force Point: its weapon can be damaged",
+        "cost": "forcePoint",
+        "harmsWeapon": true
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Shii-Cho: as a reaction",
+        "optional": true,
+        "setAction": "reaction",
+        "needsItem": "Shii-Cho"
+      }
+    ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack against an adjacent enemy; if it deals damage, you at once try to disarm that enemy using your Use the Force result as the attack roll. A disarmed weapon falls to the ground or, if you have a free hand, comes to your hand.</p>",
     "attacks": 1,
-    "range": 1
+    "range": 1,
+    "disarms": true,
+    "versusBonus": 10
   },
   "effects": [],
   "folder": null,

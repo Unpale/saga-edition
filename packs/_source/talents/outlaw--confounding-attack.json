@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -28,7 +28,9 @@
           "melee"
         ],
         "action": "reaction",
-        "grants": "attack"
+        "grants": "attack",
+        "uses": "1",
+        "usesKey": "confounding"
       },
       {
         "label": "in place of the Uncanny Instincts move",
@@ -39,7 +41,23 @@
           "ranged"
         ],
         "action": "reaction",
-        "grants": "attack"
+        "grants": "attack",
+        "uses": "1",
+        "usesKey": "confounding"
+      },
+      {
+        "label": "Change places with it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "damage",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerTags": [
+          "Confounding Attack"
+        ],
+        "asks": true,
+        "swaps": true
       }
     ],
     "grantedSkills": [],

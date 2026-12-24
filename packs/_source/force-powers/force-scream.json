@@ -75,7 +75,7 @@
         "atMargin": 0
       },
       {
-        "label": "Force Point: threshold -10",
+        "label": "Force Point: threshold -10 in all",
         "applies": "enemies",
         "duration": "turnEnd",
         "steps": 0,
@@ -84,11 +84,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Damage threshold 10 lower (in place of the 5).",
+        "text": "Damage threshold a further 5 lower: 10 in all.",
         "modifiers": [
           {
             "target": "threshold",
-            "value": -10,
+            "value": -5,
             "condition": "",
             "group": "",
             "useSkill": ""

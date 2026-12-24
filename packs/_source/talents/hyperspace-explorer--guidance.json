@@ -28,7 +28,10 @@
         "addTo": "",
         "text": "Ignores difficult terrain on its next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "rules": [
+          "surefooted"
+        ]
       }
     ],
     "grantedSkills": [],

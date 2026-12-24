@@ -41,7 +41,8 @@
           }
         ],
         "action": "",
-        "needsEffect": "Battle Meditation"
+        "needsEffect": "Battle Meditation",
+        "within": 6
       },
       {
         "applies": "self",

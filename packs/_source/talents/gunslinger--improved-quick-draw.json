@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>If you carry a pistol, you can draw it and make one attack in a surprise round even when surprised.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>If you carry a pistol, in hand or holstered, you can draw it and make one attack in a surprise round even when you are surprised. If you are not surprised, you take any one action as normal.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

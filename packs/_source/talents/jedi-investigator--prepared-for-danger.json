@@ -17,10 +17,11 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Regain another power for an unspent Farseeing",
+        "label": "Spend Farseeing, regain another power",
         "applies": "self",
         "duration": "manual",
-        "regains": "power"
+        "regains": "power",
+        "spendsPower": "Farseeing"
       }
     ],
     "grantedSkills": [],

@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "In place of the Uncanny Instincts move",
         "applies": "self",
         "duration": "turnEnd",
         "steps": 0,
@@ -38,7 +38,9 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "reaction",
+        "trigger": "hurt",
+        "asks": true
       }
     ],
     "grantedSkills": [],

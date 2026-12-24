@@ -217,6 +217,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -718,7 +728,8 @@
             "grantSquares": "floor(@speed / 2)",
             "grantSafe": true,
             "uses": "1",
-            "usesPer": "turn"
+            "usesPer": "turn",
+            "sacrifices": true
           }
         ],
         "bonusTrainedSkills": 0,
@@ -1045,32 +1056,7 @@
             "skillUse": "deception-innocuous"
           }
         ],
-        "effects": [
-          {
-            "label": "",
-            "applies": "target",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
-            "modifiers": [
-              {
-                "target": "attack.all",
-                "value": -5,
-                "condition": "against {source}",
-                "group": "",
-                "useSkill": "",
-                "versus": "source",
-                "special": ""
-              }
-            ],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
@@ -1084,7 +1070,7 @@
         "grantsUses": [
           "deception-innocuous"
         ],
-        "shortcut": "combat"
+        "shortcut": ""
       },
       "effects": [],
       "folder": null,
@@ -1134,22 +1120,7 @@
             "skillUse": "persuasion-misplaced-loyalty"
           }
         ],
-        "effects": [
-          {
-            "label": "",
-            "applies": "enemies",
-            "duration": "manual",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Cannot attack {source} while one of {source}'s allies is within 6 squares of {source}.",
-            "modifiers": [],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
@@ -1186,7 +1157,7 @@
         ],
         "requirements": "",
         "repeatable": false,
-        "limit": "encounter",
+        "limit": "",
         "used": false,
         "activatable": false,
         "active": false,
@@ -1201,7 +1172,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "",
+            "per": "encounter",
             "max": 1,
             "used": 0,
             "target": "attack.all",
@@ -1240,7 +1211,7 @@
             "dieFrom": 0,
             "dieTo": 0,
             "dieAs": 0,
-            "per": "",
+            "per": "encounter",
             "max": 1,
             "used": 0,
             "target": "damage.all",
@@ -1285,7 +1256,16 @@
             "addTo": "",
             "text": "If you attack {source}, {source} may attack you as a reaction.",
             "modifiers": [],
-            "action": "reaction"
+            "action": "free",
+            "trigger": "attack",
+            "triggerUnless": [
+              "fullAttack",
+              "opportunity"
+            ],
+            "uses": "1",
+            "usesPer": "encounter",
+            "usesKey": "false",
+            "asks": true
           },
           {
             "label": "Nonthreatening",
@@ -1299,7 +1279,21 @@
             "addTo": "",
             "text": "You can make only attacks of opportunity against {source}.",
             "modifiers": [],
-            "action": ""
+            "action": "free",
+            "trigger": "attack",
+            "triggerUnless": [
+              "fullAttack",
+              "opportunity"
+            ],
+            "uses": "1",
+            "usesPer": "encounter",
+            "usesKey": "harmless",
+            "asks": true,
+            "strikeKinds": [
+              "mindAffecting"
+            ],
+            "noAttackOn": "source",
+            "stillOpportunity": true
           },
           {
             "label": "Strike back",
@@ -1310,7 +1304,10 @@
             "action": "reaction",
             "trigger": "attacked",
             "triggerOtherHas": "False Security",
-            "grants": "attack"
+            "grants": "attack",
+            "uses": "1",
+            "usesPer": "encounter",
+            "usesKey": "strike"
           }
         ],
         "grantedSkills": [],
@@ -1371,26 +1368,6 @@
             "versusKinds": [
               "persuasion"
             ]
-          },
-          {
-            "target": "skill.deception",
-            "value": 0,
-            "condition": "after a successful feint, the target is flat-footed against you until the end of your next turn",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "deception-feint"
           }
         ],
         "effects": [
@@ -1407,7 +1384,11 @@
             "text": "",
             "modifiers": [],
             "action": "",
-            "flatFooted": true
+            "flatFooted": true,
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "deception-feint"
+            ]
           }
         ],
         "grantedSkills": [],

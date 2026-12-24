@@ -79,7 +79,8 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "stackTo": 20
       },
       {
         "label": "-5 Use the Force",
@@ -121,7 +122,8 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "stackTo": 20
       }
     ]
   }

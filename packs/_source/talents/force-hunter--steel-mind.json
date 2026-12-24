@@ -28,7 +28,11 @@
         "addTo": "",
         "text": "Cannot use the resisted Force power on {source} again this encounter.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "resisted",
+        "triggerTags": [
+          "mindAffecting"
+        ]
       }
     ],
     "grantedSkills": [],

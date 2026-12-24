@@ -1,6 +1,7 @@
 import { SAGA } from "../config.mjs";
 import { BaseItemData, automation } from "./item.mjs";
 import { vehicleView, occupantOf, crewNumbers } from "../vehicle.mjs";
+import { craftModifiers } from "../fleet.mjs";
 
 const f = foundry.data.fields;
 const int = (label, initial = 0, options = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, label, ...options });
@@ -139,6 +140,7 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
     lazy("skills", () => { const n = crewNumbers(this.parent, occupantOf(this.parent, "pilot")); return { initiative: { total: n.initiative }, pilot: { total: n.pilot } }; });
     // What of the pilot's holds for the craft: evading an area attack.
     lazy("rules", () => { const n = crewNumbers(this.parent, occupantOf(this.parent, "pilot")); if ( this.unit.kind === "troops" ) return new Set(((this.unit.strength === "advantaged") && this.unit.qualities.has("allTerrain")) ? ["surefooted"] : []); return new Set((n.has("evasion") || (n.has("vehicularEvasion") && (this.state.moved || this.state.movedLast))) ? ["evasion"] : []); });
+    lazy("craftModifiers", () => craftModifiers(this.parent));
     lazy("conditionPenalty", () => SAGA.conditionTrack[this.condition]?.penalty ?? 0);
   }
 }
@@ -187,6 +189,8 @@ export class VehicleSystemData extends BaseItemData {
       group: new f.StringField({ required: true, blank: true, initial: "Heavy Weapons", label: "SAGA.Item.WeaponGroup" }),
       // A tractor beam: a hit deals no damage, and is followed by an opposed grapple check to hold the target.
       tractor: new f.BooleanField({ label: "SAGA.VehicleSystem.tractor" }),
+      // A weapon that wears shields down and does nothing else: damage past the Shield Rating lowers it by this much (0: an ordinary weapon).
+      wearsShield: int("SAGA.VehicleSystem.wearsShield", 0, { min: 0 }),
       // A drive that sets how fast the vehicle is at starship scale (0: it does not). The best of the vehicle's own speed and its drives' counts.
       driveSpeed: int("SAGA.VehicleSystem.driveSpeed", 0, { min: 0 }),
       // A hyperdrive: its class, the multiplier of travel time (0: not a hyperdrive).

@@ -19,7 +19,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Step",
+        "label": "Paid back",
         "applies": "target",
         "duration": "manual",
         "steps": -1,
@@ -30,7 +30,11 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "needsEffect": "Retaliation",
+        "uses": "1",
+        "usesPer": "round"
       },
       {
         "label": "Ready",

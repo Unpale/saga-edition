@@ -12,45 +12,37 @@
     "repeatable": false,
     "limit": "",
     "used": false,
-    "activatable": true,
+    "activatable": false,
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "defense.reflex",
-        "value": 2,
-        "condition": "",
-        "group": "",
-        "useSkill": "",
-        "when": [],
-        "action": "",
-        "state": [
-          "holdingLightsaber"
-        ],
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>While wielding one lightsaber in one hand, your Lightsaber Defense bonus is 2 higher, to a maximum of +5. Switch this on along with Lightsaber Defense.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "description": "<p>While wielding a single lightsaber in one hand, the bonus from Lightsaber Defense is 2 higher, to a maximum of +5. It is added when you use Lightsaber Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "round",
+        "addTo": "Lightsaber Defense",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 2,
+            "state": [
+              "holdingOneSaber",
+              "notFlatFooted"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "effects": [],
   "folder": null,

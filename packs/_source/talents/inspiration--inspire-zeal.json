@@ -24,7 +24,7 @@
     "description": "<p>When an ally in sight moves an opponent down the condition track with an attack, the opponent moves 1 extra step.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "effects": [
       {
-        "label": "Extra step",
+        "label": "",
         "applies": "target",
         "duration": "manual",
         "steps": -1,
@@ -35,7 +35,9 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "allyMovesFoe",
+        "asks": false
       }
     ],
     "maxUses": 1,

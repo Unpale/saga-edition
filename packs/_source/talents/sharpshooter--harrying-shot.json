@@ -31,7 +31,15 @@
         "addTo": "",
         "text": "Cannot use a standard action to make an attack roll on its next turn.",
         "modifiers": [],
-        "action": "standard"
+        "action": "",
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged",
+          "aim"
+        ],
+        "strikeKinds": [
+          "stun"
+        ]
       }
     ],
     "grantedSkills": [],
@@ -42,9 +50,9 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "standard",
+    "action": "",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": ""
   },
   "effects": [],
   "folder": null,

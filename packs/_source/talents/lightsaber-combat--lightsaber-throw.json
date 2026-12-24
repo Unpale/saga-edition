@@ -47,6 +47,16 @@
     "actionTimes": 1,
     "grantsUses": [
       "use-the-force-lightsaber-throw"
+    ],
+    "effects": [
+      {
+        "label": "Throw your lightsaber",
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "grants": "thrownAttack",
+        "strikeWithin": 12
+      }
     ]
   },
   "effects": [],

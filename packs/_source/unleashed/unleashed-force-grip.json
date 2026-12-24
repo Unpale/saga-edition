@@ -19,7 +19,8 @@
         "text": "Force Grip goes on with no action for rounds equal to half the Charisma modifier (at least 1). Damage still calls for a check to hold it.",
         "modifiers": [],
         "cost": "destinyPoint",
-        "setMaintain": "free"
+        "setMaintain": "free",
+        "maintainFor": "max(1, floor(@abilities.cha.mod / 2))"
       }
     ],
     "description": "<p>The power keeps going with no action for a number of rounds equal to half your Charisma modifier (at least 1). Taking damage still calls for the Use the Force check that holds it.</p>"

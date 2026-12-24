@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Give up another power for the chosen one",
         "applies": "self",
         "duration": "manual",
         "steps": -1,
@@ -28,7 +28,11 @@
         "addTo": "",
         "text": "Persistent condition from Force Exertion; removed by resting 1 minute.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "regains": "power",
+        "regainsOnly": "@chosenPower",
+        "persistent": true,
+        "spendsPower": "*"
       }
     ],
     "grantedSkills": [],

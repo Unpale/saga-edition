@@ -39,7 +39,8 @@
         "target": "skill.stealth",
         "value": 5,
         "skillUse": "deception-create-a-diversion-to-hide",
-        "condition": "if you are trained in Deception"
+        "condition": "",
+        "needsTrained": "deception"
       }
     ],
     "effects": [],

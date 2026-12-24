@@ -38,12 +38,16 @@
         "value": 1,
         "formula": "",
         "type": "force",
-        "condition": "against a creature that flanks you",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "atResult": 18,
         "state": [
           "holdingLightsaber"
+        ],
+        "when": [
+          "targetFlanksMe",
+          "lightsaber"
         ]
       },
       {
@@ -51,12 +55,16 @@
         "value": 2,
         "formula": "",
         "type": "force",
-        "condition": "against a creature that flanks you",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "atResult": 23,
         "state": [
           "holdingLightsaber"
+        ],
+        "when": [
+          "targetFlanksMe",
+          "lightsaber"
         ]
       },
       {
@@ -64,12 +72,16 @@
         "value": 2,
         "formula": "",
         "type": "force",
-        "condition": "against a creature that flanks you",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "atResult": 28,
         "state": [
           "holdingLightsaber"
+        ],
+        "when": [
+          "targetFlanksMe",
+          "lightsaber"
         ]
       }
     ],

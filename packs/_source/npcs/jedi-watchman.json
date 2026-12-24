@@ -433,7 +433,8 @@
             "removes": [
               "helpless"
             ],
-            "endsOn": "attackOrCheck"
+            "endsOn": "attackOrCheck",
+            "needsEffect": "Serenity"
           }
         ],
         "anyForceTree": true
@@ -1103,7 +1104,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent that can understand you. If you succeed it moves 1 step down the condition track. It gets +5 if higher level than you. At the bottom of the track it stops attacking your side instead of falling unconscious.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent with Intelligence 3 or higher that can see, hear and understand you (+5 if it is higher level than you). If you succeed it moves 1 step down the condition track. At the bottom of the track it does not fall unconscious: it cannot attack you or your allies for the encounter unless your side attacks it or one of its allies first. Mind-affecting.</p><p>Aboard a vehicle it works on the person, usually the commander, not on the ship.</p>",
         "effects": [
           {
             "label": "",
@@ -1117,7 +1118,11 @@
             "addTo": "",
             "text": "",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "bottomAttitude": "indifferent",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           }
         ],
         "maxUses": 1,
@@ -1196,7 +1201,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1234,32 +1239,24 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Reroll Initiative",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "May reroll its Initiative check at the start of combat; the reroll stands.",
-            "modifiers": [],
-            "action": ""
+            "label": "Allies may roll Initiative again",
+            "applies": "self",
+            "duration": "manual",
+            "action": "",
+            "grantTo": "allies",
+            "within": 12,
+            "rerollsInitiative": "stands",
+            "uses": "1",
+            "usesPer": "encounter"
           },
           {
-            "label": "Not surprised",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "No longer surprised; acts normally in the surprise round.",
-            "modifiers": [],
-            "action": ""
+            "label": "Warn surprised allies",
+            "applies": "self",
+            "duration": "manual",
+            "within": 12,
+            "wakesSurprised": "max(1, @abilities.wis.mod)",
+            "uses": "1",
+            "usesPer": "encounter"
           }
         ],
         "grantedSkills": [],
@@ -1271,7 +1268,8 @@
         "forceTalent": false,
         "openTo": "",
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "shortcut": "combat"
       },
       "effects": [],
       "folder": null,
@@ -1375,14 +1373,7 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "attack.ranged",
-            "keep": "second",
-            "max": 1,
-            "condition": "redirected bolt: normal range penalties from your position, with the blaster's own damage"
-          }
-        ],
+        "modifiers": [],
         "grantedSkills": [],
         "rules": [],
         "description": "<p>Once per round, when you deflect a single blaster bolt, make an immediate ranged attack with it against another target in sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
@@ -1401,9 +1392,14 @@
             "triggerTags": [
               "use-the-force-deflect"
             ],
-            "grants": "rangedAttack",
+            "grants": "theirAttack",
             "uses": "1",
-            "usesPer": "round"
+            "usesPer": "round",
+            "triggerUnless": [
+              "autofire",
+              "area"
+            ],
+            "asks": true
           }
         ]
       },
@@ -1435,7 +1431,7 @@
         "effects": [
           {
             "label": "",
-            "applies": "allies",
+            "applies": "target",
             "duration": "manual",
             "steps": 0,
             "tempHp": "",
@@ -1443,7 +1439,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Guarded by {source} while adjacent.",
+            "text": "",
             "modifiers": [
               {
                 "target": "defense.reflex",
@@ -1451,10 +1447,14 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "type": "deflection"
+                "type": "deflection",
+                "nearSquares": 1,
+                "nearWho": "ally",
+                "nearOnly": "giver"
               }
             ],
-            "action": ""
+            "action": "",
+            "markLimit": 1
           }
         ],
         "grantedSkills": [],
@@ -1498,32 +1498,20 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Allies",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "May take one extra move action in the surprise round.",
-            "modifiers": [],
-            "action": "move"
+            "label": "Your allies: an extra move action",
+            "applies": "self",
+            "duration": "manual",
+            "grantTo": "allies",
+            "within": 99,
+            "givesAction": "move",
+            "uses": "1"
           },
           {
-            "label": "Self",
+            "label": "You: an extra move action",
             "applies": "self",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "You may take one extra move action in the surprise round.",
-            "modifiers": [],
-            "action": "move"
+            "duration": "manual",
+            "givesAction": "move",
+            "uses": "1"
           }
         ],
         "grantedSkills": [],
@@ -1534,7 +1522,7 @@
         "usedCount": 0,
         "forceTalent": false,
         "openTo": "",
-        "action": "move",
+        "action": "",
         "actionTimes": 1,
         "shortcut": "combat"
       },
@@ -1797,7 +1785,8 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
@@ -1822,7 +1811,8 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
@@ -1847,7 +1837,8 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
@@ -1872,12 +1863,20 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
             ],
             "atResult": 35
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "label": "Force Point: as a swift action",
+            "setAction": "swift"
           }
         ],
         "description": "<p>You gain damage reduction against energy damage until the beginning of your next turn. The check result sets the amount.</p>",
@@ -2135,7 +2134,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -2152,6 +2156,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -2215,22 +2242,22 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "DC 15: +1",
+            "label": "DC 15: +1 Reflex",
             "applies": "self",
-            "duration": "manual",
+            "duration": "round",
             "steps": 0,
             "tempHp": "",
             "on": "",
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "+1 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+            "text": "+1 to Reflex Defense against Force powers.",
             "modifiers": [
               {
                 "type": "",
-                "target": "defense.all",
+                "target": "defense.reflex",
                 "value": 1,
-                "condition": "one Defense of your choice",
+                "condition": "",
                 "group": "",
                 "useSkill": "",
                 "versusKinds": [
@@ -2241,22 +2268,22 @@
             "atResult": 15
           },
           {
-            "label": "DC 20: +2",
+            "label": "DC 20: +2 Reflex",
             "applies": "self",
-            "duration": "manual",
+            "duration": "round",
             "steps": 0,
             "tempHp": "",
             "on": "",
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "+2 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+            "text": "+2 to Reflex Defense against Force powers.",
             "modifiers": [
               {
                 "type": "",
-                "target": "defense.all",
+                "target": "defense.reflex",
                 "value": 2,
-                "condition": "one Defense of your choice",
+                "condition": "",
                 "group": "",
                 "useSkill": "",
                 "versusKinds": [
@@ -2267,22 +2294,22 @@
             "atResult": 20
           },
           {
-            "label": "DC 25: +5",
+            "label": "DC 25: +5 Reflex",
             "applies": "self",
-            "duration": "manual",
+            "duration": "round",
             "steps": 0,
             "tempHp": "",
             "on": "",
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "+5 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+            "text": "+5 to Reflex Defense against Force powers.",
             "modifiers": [
               {
                 "type": "",
-                "target": "defense.all",
+                "target": "defense.reflex",
                 "value": 5,
-                "condition": "one Defense of your choice",
+                "condition": "",
                 "group": "",
                 "useSkill": "",
                 "versusKinds": [
@@ -2291,6 +2318,133 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "label": "Fortitude Defense",
+            "applies": "self",
+            "duration": "round",
+            "text": "A bonus to Fortitude Defense against Force powers.",
+            "modifiers": [
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.fortitude",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              }
+            ],
+            "insteadOf": true,
+            "optional": true,
+            "staysChosen": true
+          },
+          {
+            "label": "Will Defense",
+            "applies": "self",
+            "duration": "round",
+            "text": "A bonus to Will Defense against Force powers.",
+            "modifiers": [
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.will",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              }
+            ],
+            "insteadOf": true,
+            "optional": true,
+            "staysChosen": true
+          },
+          {
+            "label": "Force Point: Reflex and Fortitude Defense",
+            "applies": "self",
+            "duration": "round",
+            "text": "A bonus to Reflex and Fortitude Defense against Force powers.",
+            "modifiers": [
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.reflex",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              },
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.fortitude",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              }
+            ],
+            "insteadOf": true,
+            "cost": "forcePoint",
+            "staysChosen": true
+          },
+          {
+            "label": "Force Point: Reflex and Will Defense",
+            "applies": "self",
+            "duration": "round",
+            "text": "A bonus to Reflex and Will Defense against Force powers.",
+            "modifiers": [
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.reflex",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              },
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.will",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              }
+            ],
+            "insteadOf": true,
+            "cost": "forcePoint",
+            "staysChosen": true
+          },
+          {
+            "label": "Force Point: Fortitude and Will Defense",
+            "applies": "self",
+            "duration": "round",
+            "text": "A bonus to Fortitude and Will Defense against Force powers.",
+            "modifiers": [
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.fortitude",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              },
+              {
+                "value": 0,
+                "condition": "",
+                "target": "defense.will",
+                "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+                "versusKinds": [
+                  "forcePower"
+                ]
+              }
+            ],
+            "insteadOf": true,
+            "cost": "forcePoint",
+            "staysChosen": true
           }
         ],
         "description": "<p>Shields you against Force powers by raising one of your Defenses, chosen when used, until your next turn begins.</p>",
@@ -2367,7 +2521,11 @@
             "addTo": "",
             "text": "Severed by {source}: cannot spend Force Points for hours equal to own Dark Side Score.",
             "modifiers": [],
-            "atResult": 25
+            "atResult": 25,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide"
           },
           {
             "label": "DC 30: no Force Points, -1 step per power",
@@ -2381,7 +2539,12 @@
             "addTo": "",
             "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -1 step each time it uses a Force power.",
             "modifiers": [],
-            "atResult": 30
+            "atResult": 30,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide",
+            "powerSteps": -1
           },
           {
             "label": "DC 35: no Force Points, -2 steps per power",
@@ -2395,7 +2558,26 @@
             "addTo": "",
             "text": "Severed by {source}: for hours equal to own Dark Side Score, cannot spend Force Points and moves -2 steps each time it uses a Force power.",
             "modifiers": [],
-            "atResult": 35
+            "atResult": 35,
+            "rules": [
+              "noForcePoints"
+            ],
+            "hoursFormula": "@target.darkSide",
+            "powerSteps": -2
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Force Point: twice as long",
+            "cost": "forcePoint",
+            "lastsTimes": 2
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "label": "Destiny Point: days, not hours",
+            "cost": "destinyPoint",
+            "lastsTimes": 24
           }
         ],
         "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>"

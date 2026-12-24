@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Apply the Sith Abomination or Chrysalis Beast template to a willing or unconscious creature using a medical lab, taking days equal to its modified CL and a Force Point. The result is domesticated toward you.</p><p><em>Not automated.</em></p>",
+    "description": "<p>Give a willing or unconscious creature the Sith Abomination or Chrysalis Beast template. It takes a medical lab, a number of days equal to its modified CL, and a Force Point at the end. The creature then counts as domesticated for you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

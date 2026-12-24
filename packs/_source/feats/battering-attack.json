@@ -21,7 +21,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "moved by Bantha Rush",
+        "label": "",
         "applies": "target",
         "duration": "manual",
         "steps": 0,
@@ -34,15 +34,14 @@
         "modifiers": [],
         "action": "",
         "prone": true,
-        "trigger": "hit",
-        "triggerWhen": [
-          "melee"
-        ],
-        "triggerUnless": [
-          "targetGrappled"
-        ],
-        "triggerSize": 1,
-        "asks": true
+        "trigger": "pushes",
+        "triggerWhen": [],
+        "triggerUnless": [],
+        "triggerSize": null,
+        "asks": false,
+        "triggerTags": [
+          "Bantha Rush"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

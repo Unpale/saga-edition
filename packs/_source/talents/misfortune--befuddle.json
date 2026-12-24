@@ -36,7 +36,23 @@
         "skillUse": "deception-befuddle"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Move through its threatened area",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "deception-befuddle"
+        ],
+        "asks": true,
+        "action": "move",
+        "grants": "move",
+        "grantSquares": "@speed",
+        "grantSafe": true,
+        "grantCostThreatened": 2
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

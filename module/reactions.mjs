@@ -56,6 +56,11 @@ function moment(flags, alias = "") {
   if ( moments.length > 8 ) moments.shift();
   import("./hud.mjs").then(h => h.refreshHud());
 }
+/** How far the enemies of whoever has the turn were as it began: { token, far: { token id: squares } }. */
+let stood = null;
+const farFrom = token => Object.fromEntries((token?.parent?.tokens ?? []).filter(t => t.actor && !t.hidden && (t !== token) && (t.disposition !== token.disposition)).map(t => [t.id, squaresApart(placeOf(token), placeOf(t), token.parent.grid.size)]));
+/** The ones among them it is farther from now. */
+export const fartherNow = (then, now) => Object.keys(now).filter(id => (id in then) && (now[id] > then[id]));
 const messageOrMoment = id => game.messages.get(id) ?? moments.find(m => m.id === id) ?? null;
 
 const starOf = (item, index) => `${item.name}.${index}`;
@@ -100,9 +105,12 @@ const aimedRoll = r => !!r?.actor && (["attack", "versus"].includes(r.verdict?.k
 const struckBy = r => { const u = r?.verdict?.target ?? r?.verdict?.on; return u ? fromUuidSync(u) : null; };
 const inAreaOf = r => (r?.area ?? []).map(x => game.scenes.get(x.scene)?.tokens.get(x.token)?.actor).filter(Boolean);
 
+/** Whether damage came of a critical hit with a vehicle's weapon. */
+const critShot = f => !!game.messages.get(f.dealt?.opts?.source?.message)?.flags?.[ID]?.vehicleShot?.crit;
+
 /** What happened in a message, for one who saw it: the kinds of thing it can be answered as. */
 function happened(message, actor) {
-  const f = message.flags?.[ID] ?? {}, r = f.roll, out = { kinds: [], far: 0, other: null, hurt: null };
+  const f = message.flags?.[ID] ?? {}, r = f.roll, out = { kinds: [], far: 0, other: null, hurt: null, farther: null };
   // An enemy's Stealth or Deception check.
   const sneak = SNEAK[skillOf(r)], sneaker = (sneak && r?.actor && (r.verdict?.kind !== "attack")) ? safe(r.actor) : null;
   // (Not for one already asked to set a check of their own against it.)
@@ -110,10 +118,10 @@ function happened(message, actor) {
   if ( sneaker && !called && (sneaker !== actor) && !friends(sneaker, actor) && tokenOf(sneaker) ) { out.kinds.push(sneak); out.other = sneaker; }
   // An enemy that moved; one's own turn over; a dogfight's turn; a ship gone into hyperspace.
   if ( f.moved ) { const them = safe(f.moved.actor); if ( them && (them !== actor) && !friends(them, actor) && !crewOf(them).includes?.(actor) ) { out.kinds.push("foeNear"); out.far = apart(them, actor); out.other = them; } return out; }
-  if ( f.turnEnded ) { const them = safe(f.turnEnded.actor); if ( them && ((them === actor) || ((them.type === "vehicle") && crewOf(them).includes(actor))) ) out.kinds.push("turnEnd"); return out; }
+  if ( f.turnEnded ) { const them = safe(f.turnEnded.actor); if ( them && ((them === actor) || ((them.type === "vehicle") && crewOf(them).includes(actor))) ) { out.kinds.push("turnEnd"); out.farther = f.turnEnded.farther ?? null; } return out; }
   if ( f.dogfight ) {
     const by = safe(f.dogfight.by), mine = rideOf(actor);
-    if ( by && mine && (f.dogfight.other === mine.uuid) && crewOf(mine).includes(actor) ) { out.other = by; out.kinds.push(...((f.dogfight.act === "disengage") ? (f.dogfight.won ? ["dogfightFoeLeaves"] : []) : (!f.dogfight.won ? ["dogfightFoeFailed"] : []))); }
+    if ( by && mine && (f.dogfight.other === mine.uuid) && crewOf(mine).includes(actor) ) { out.other = by; out.kinds.push(...((f.dogfight.act === "disengage") ? ((f.dogfight.won || f.dogfight.declared) ? ["dogfightFoeLeaves"] : []) : (!f.dogfight.won ? ["dogfightFoeFailed"] : []))); }
     return out;
   }
   if ( f.jumped ) { const ship = safe(f.jumped), mine = rideOf(actor); if ( ship && mine && (mine !== ship) && (tokenOf(mine)?.parent === tokenOf(ship)?.parent) ) { out.kinds.push("jump"); out.other = ship; } return out; }
@@ -121,13 +129,17 @@ function happened(message, actor) {
     const by = fromUuidSync(r.actor), at = struckBy(r), inArea = inAreaOf(r);
     out.other = by;
     if ( (by === actor) || (!at && !inArea.length) ) return out;
-    if ( f.power || (r.verdict?.kind === "versus") ) { if ( (at === actor) || inArea.includes(actor) ) out.kinds.push("power"); return out; }
+    if ( f.power || (r.verdict?.kind === "versus") ) {
+      if ( (at === actor) || inArea.includes(actor) ) out.kinds.push("power");
+      else if ( f.power ) { const near = [at, ...inArea].filter(a => a && friends(a, actor)); if ( near.length ) { out.kinds.push("allyPower"); out.far = Math.min(...near.map(a => apart(a, actor))); } }
+      return out;
+    }
     const weapon = by?.items?.get(r.item), ranged = weapon ? !!weapon.system.ranged : (r.when ?? []).includes("ranged") || (by?.type === "vehicle");
     const natural = r.natural ?? 0, good = !!r.verdict && (natural !== 1) && ((natural === 20) || (r.total >= r.verdict.defense));
     out.tags = [weapon?.system.group, weapon?.name, r.damageType, r.group, ...(r.tags ?? [])].filter(Boolean).map(t => String(t).toLowerCase());
     if ( inArea.includes(actor) ) out.kinds.push("area", "attacked", ...(steedOf(actor) ? ["riding"] : []));
     else if ( at === actor ) out.kinds.push("attacked", ranged ? "ranged" : "melee", ...(good ? ["hit"] : ["missed"]), ...(steedOf(actor) ? ["riding"] : []));
-    else if ( (at?.type === "vehicle") && crewOf(at).includes(actor) ) out.kinds.push("vehicle", ...(good ? [] : ["vehicleMissed"]), ...((at.system.state?.dogfightWith && (at.system.state.dogfightWith === by?.uuid)) ? ["dogfightAttacked"] : []));
+    else if ( (at?.type === "vehicle") && crewOf(at).includes(actor) ) out.kinds.push("vehicle", ...(good ? [] : ["vehicleMissed"]), ...((at.system.state?.dogfightWith && (at.system.state.dogfightWith === by?.uuid)) ? ["dogfightAttacked"] : [])), out.far = apart(by, actor);
     else if ( at && (steedOf(actor) === at) ) out.kinds.push("mount");
     else if ( at && friends(at, actor) ) { out.kinds.push("allyAttacked", ...(ranged ? ["allyRanged"] : [])); out.far = apart(at, actor); }
     else if ( at && good && !ranged && !inArea.length && friends(by, actor) && (apart(at, actor) <= 1) ) { out.kinds.push("allyHits"); out.other = at; }
@@ -143,7 +155,7 @@ function happened(message, actor) {
     else if ( (them?.type === "vehicle") && crewOf(them).includes(actor) ) out.kinds.push("vehicleHurt");
     else if ( them && (steedOf(actor) === them) && down ) out.kinds.push("mountDown");
     // What one's own vehicle did to another: past its threshold, or destroyed it.
-    else if ( (them?.type === "vehicle") && (dealer?.type === "vehicle") && crewOf(dealer).includes(actor) ) { out.other = them; out.kinds.push(...((f.dealt.amount >= (them.system.threshold?.total ?? Infinity)) ? ["vehicleHit"] : []), ...(down ? ["vehicleDestroys"] : [])); }
+    else if ( (them?.type === "vehicle") && (dealer?.type === "vehicle") && crewOf(dealer).includes(actor) ) { out.other = them; out.kinds.push(...(((f.came ? f.came.over : (f.dealt.amount >= (them.system.threshold?.total ?? Infinity))) || (critShot(f) && ((f.lost ?? 0) > 0))) ? ["vehicleHit"] : []), ...((f.came ? (f.came.outcome === "dead") : down) ? ["vehicleDestroys"] : [])); }
     else if ( them && friends(them, actor) ) { out.kinds.push("allyHurt", ...(down ? ["allyDrop"] : [])); out.far = apart(them, actor); if ( down ) out.hurt = them; }
     else if ( down && tokenOf(them) && tokenOf(actor) ) { out.kinds.push("foeDrop"); out.other = them; }
   }
@@ -162,20 +174,29 @@ function itemAnswers(message, actor) {
   const what = happened(message, actor), out = [];
   if ( !what.kinds.length ) return out;
   const only = s => [...(s.answersOnly ?? [])].map(t => String(t).toLowerCase());
-  const fits = s => (only(s).length && !only(s).some(t => (what.tags ?? []).includes(t))) ? null : [...(s.answers ?? [])].find(k => what.kinds.includes(k) && ((k === "foeNear") ? (what.far <= (s.answersWithin || 1)) : (!k.startsWith("ally") || !(s.answersWithin > 0) || (what.far <= s.answersWithin))));
+  const fits = s => (only(s).length && !only(s).some(t => (what.tags ?? []).includes(t))) ? null : [...(s.answers ?? [])].find(k => what.kinds.includes(k) && ((k === "foeNear") ? (what.far <= (s.answersWithin || 1)) : ((!k.startsWith("ally") && (k !== "vehicleMissed")) || !(s.answersWithin > 0) || (what.far <= s.answersWithin))));
   const add = (id, name, s, data, { gone = false, note = "" } = {}) => {
     const key = fits(s);
     if ( !key ) return;
+    // (Barred against whoever attacks: named by what is on the one attacked.)
+    if ( actor.effects.some(e => e.active && (e.flags?.[ID]?.fromActor === what.other?.uuid) && (e.flags[ID].barsAnswers ?? []).some(n => String(n).toLowerCase() === name.trim().toLowerCase())) ) return;
     const full = `${message.id}:item:${actor.id}:${id}`;
     offers.set(full, { message: message.id, how: "item", actor: actor.uuid, other: what.other?.uuid ?? "", ...data });
     out.push({ id: full, short: name, label: name, star: `${name}.`, group: kindOf(s, key), gone, note, tip: String(s.description ?? "").replace(/<[^>]+>/g, " ").trim().slice(0, 300), trigger: key });
   };
   for ( const item of actor.items ) {
     const s = item.system;
-    if ( !s.answers?.size || (item.type === "skillUse") ) continue;
+    if ( !s.answers?.size || (item.type === "skillUse") || (item.type === "forceTechnique") ) continue;
     const left = s.limit && (s.maxUses > 1) ? H("left", { n: Math.max(0, s.maxUses - (s.usedCount ?? 0)) }) : "";
     if ( (item.type === "maneuver") && !rideOf(actor) ) continue;
-    add(item.id, item.name, s, { item: item.id }, { gone: !!(s.spent || (s.limit && s.used)), note: left });
+    // Before the check to break off, not after it; an attack sent on once is not sent on again; and only for one it is now farther from.
+    if ( (s.does === "hinder") && !message.flags?.[ID]?.dogfight?.declared ) continue;
+    if ( (s.does === "redirect") && message.flags?.[ID]?.vehicleShot?.redirected ) continue;
+    if ( s.answersFarther && what.farther && !what.farther.length ) continue;
+    // (What a technique lets a Force power answer besides.)
+    const wider = (item.type === "forcePower") ? (actor.itemTypes.forceTechnique ?? []).find(l => l.system.answers?.size && ((l.system.power ?? "").trim().toLowerCase() === item.name.trim().toLowerCase())) : null;
+    const now = wider ? { answers: [...s.answers, ...wider.system.answers], answersWithin: wider.system.answersWithin || s.answersWithin, answersOnly: s.answersOnly, effects: s.effects, description: s.description } : s;
+    add(item.id, item.name, now, { item: item.id }, { gone: !!(s.spent || (s.limit && s.used)), note: left });
   }
   // Uses of a skill: those something of theirs gives them, and the rest that anyone with the skill (or training in it) can make.
   const given = grantedKeys(actor), seen = new Set();
@@ -199,6 +220,8 @@ async function useItem(o) {
     const { promptCheck } = await import("./rolls.mjs"), use = findUse(o.use, actor);
     if ( !use ) return null;
     const m = await rollUse(actor, o.skill, use, { prompt: promptCheck, on: (use.against === "dc") ? null : other });
+    // (What it answered is remembered with it, for whatever its success brings.)
+    if ( m?.flags?.[ID]?.roll ) { m.sagaAnswers = o.message; if ( m.canUserModify(game.user, "update") ) await m.update({ [`flags.${ID}.answers`]: o.message }); }
     // One that answers damage: made against the damage as its DC, what it does to that damage is done.
     const fix = note && [...(use.effects ?? [])].find(e => e.leavesAt || e.cutBy || ((e.cutTimes ?? null) !== null));
     const dealt = game.messages.get(note)?.flags?.[ID]?.dealt?.amount ?? 0, total = m?.flags?.[ID]?.roll?.total ?? -Infinity;
@@ -211,7 +234,15 @@ async function useItem(o) {
   if ( item.type === "maneuver" ) {
     const { aboard, crewAct } = await import("./vehicle.mjs"), on = aboard(actor), station = on?.stations?.[0];
     if ( !station ) return ui.notifications.warn(H("notAboard", { name: actor.name }));
-    if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
+    // (One that sends the attack on asks for somebody else itself.)
+    if ( other && (item.system.does !== "redirect") ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
+    // Only at one of those it is farther from now than when its turn began.
+    const ended = messageOrMoment(o.message)?.flags?.[ID]?.turnEnded, scene = tokenOf(actor)?.parent;
+    if ( item.system.answersFarther && ended?.farther && ![...game.user.targets].some(t => ended.farther.includes(t.id)) ) {
+      const { whichOf } = await import("./maneuvers.mjs"), left = ended.farther.map(id => scene?.tokens.get(id)).filter(Boolean), pick = (left.length > 1) ? await whichOf(left, item.name) : left[0];
+      if ( !pick ) return;
+      pick.object?.setTarget(true, { releaseOthers: true });
+    }
     const done = await crewAct(on.vehicle, station.id, "maneuver", { item: item.id });
     // Its Pilot check stands for the vehicle's Reflex Defense: the attack it answers is judged again.
     const r = game.messages.get(o.message)?.flags?.[ID]?.roll, set = (on.vehicle.flags?.[ID]?.maneuvers ?? []).find(x => x.id === item.id)?.reflexSet;
@@ -219,8 +250,8 @@ async function useItem(o) {
     return done;
   }
   // A creature's own attack (a tail, spikes): made at once against whoever brought it on.
-  if ( item.type === "hazard" ) { const { hazardAttack } = await import("./hazards.mjs"), t = tokenOf(other)?.object; return hazardAttack(item, { tokens: t ? [t] : [...game.user.targets] }); }
-  if ( item.type === "forcePower" ) { const { usePower } = await import("./force.mjs"); if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true }); return usePower(actor, item); }
+  if ( item.type === "hazard" ) { const { hazardAttack } = await import("./hazards.mjs"), t = tokenOf(other)?.object; if ( item.system.limit ) await item.update({ "system.used": true }); return hazardAttack(item, { tokens: t ? [t] : [...game.user.targets] }); }
+  if ( item.type === "forcePower" ) { const { usePower } = await import("./force.mjs"); if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true }); return usePower(actor, item, { answering: item.system.rebukes ? o.message : "" }); }
   const fx = [...(item.system.effects ?? [])];
   if ( !fx.length ) {
     await spendItemUse(item);
@@ -452,7 +483,12 @@ export function registerReactions() {
     if ( !(("turn" in changed) || ("round" in changed)) ) return;
     since = newest(); settled.clear();
     const was = combat.previous?.combatantId ? combat.combatants.get(combat.previous.combatantId)?.actor : null;
-    if ( combat.started && was ) moment({ turnEnded: { actor: was.uuid } }, was.name);
+    if ( combat.started && was ) {
+      const now = farFrom(tokenOf(was)), then = (stood?.token && (stood.token === tokenOf(was)?.id)) ? stood.far : null;
+      moment({ turnEnded: { actor: was.uuid, ...(then ? { farther: fartherNow(then, now) } : {}) } }, was.name);
+    }
+    const on = combat.started ? tokenOf(combat.combatant?.actor) : null;
+    stood = on ? { token: on.id, far: farFrom(on) } : null;
   });
   Hooks.on("updateToken", (doc, changed, options) => {
     if ( options?.sagaPushed || !(("x" in changed) || ("y" in changed)) || !doc.actor || !game.combats.some(c => c.started) ) return;

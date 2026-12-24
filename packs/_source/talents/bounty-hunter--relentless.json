@@ -53,11 +53,12 @@
         "label": "hurt by your Hunter's Target: no step down",
         "trigger": "hurtThreshold",
         "steps": 1,
-        "asks": true,
+        "asks": false,
         "triggerUnless": [
           "stun",
           "ion"
-        ]
+        ],
+        "triggerOtherHas": "Hunter's Target"
       },
       {
         "applies": "self",
@@ -65,10 +66,11 @@
         "label": "hurt by your Hunter's Target: no step down",
         "trigger": "hurtThreshold",
         "steps": 2,
-        "asks": true,
+        "asks": false,
         "triggerWhen": [
           "stun"
-        ]
+        ],
+        "triggerOtherHas": "Hunter's Target"
       },
       {
         "applies": "self",
@@ -76,13 +78,14 @@
         "label": "hurt by your Hunter's Target: no step down",
         "trigger": "hurtThreshold",
         "steps": 2,
-        "asks": true,
+        "asks": false,
         "triggerWhen": [
           "ion"
         ],
         "triggerUnless": [
           "stun"
-        ]
+        ],
+        "triggerOtherHas": "Hunter's Target"
       }
     ],
     "maxUses": 1,

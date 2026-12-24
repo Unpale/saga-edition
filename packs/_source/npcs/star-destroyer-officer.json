@@ -275,6 +275,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -865,49 +875,7 @@
         "grantedSkills": [],
         "rules": [],
         "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check to designate a target. You and allies who can hear you deal +1d6 damage to it until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
-        "effects": [
-          {
-            "label": "Allies",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Assaulting {source}'s designated target.",
-            "modifiers": [
-              {
-                "target": "damage.all",
-                "value": 0,
-                "type": "",
-                "condition": "against {source}'s designated target: +1d6",
-                "group": "",
-                "useSkill": "",
-                "marked": true,
-                "markedBy": "Assault Tactics",
-                "markOf": "source",
-                "extraDamage": "1d6"
-              }
-            ],
-            "action": ""
-          },
-          {
-            "label": "Target",
-            "applies": "target",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Designated by {source}.",
-            "modifiers": [],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -998,7 +966,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, allies in sight gain a +1 morale bonus on attack rolls and skill checks for the rest of the encounter, or until you are unconscious or dead. They need not stay in sight. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -1010,7 +978,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Inspired by {source}.",
+            "text": "Inspired by {source}. Ends if {source} falls unconscious or dies.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -1029,7 +997,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,

@@ -116,7 +116,10 @@
         "asks": true,
         "uses": "1",
         "usesPer": "encounter",
-        "usesKey": "bleed"
+        "usesKey": "bleed",
+        "onlyKind": "living",
+        "makesPersistent": true,
+        "persistent": true
       }
     ],
     "grantedSkills": [],

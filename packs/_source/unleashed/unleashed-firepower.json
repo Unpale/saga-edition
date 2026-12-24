@@ -7,9 +7,29 @@
     "needs": [],
     "sensitive": false,
     "power": "",
-    "action": "standard",
+    "action": "",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Up to five targets",
+        "applies": "self",
+        "duration": "thisTurn",
+        "endsOn": "attackAction",
+        "modifiers": [
+          {
+            "value": 5,
+            "condition": "up to five targets, each attacked once; no aiming",
+            "target": "attack.shape",
+            "shape": "each",
+            "when": [
+              "ranged"
+            ],
+            "action": "standard",
+            "confirm": true
+          }
+        ]
+      }
+    ],
     "description": "<p>Fire a ranged weapon at up to five targets within its range, each attacked once. Make one attack roll against the Reflex Defense of each and one damage roll for all that are hit. The weapon needs a shot for each target, and aiming does not help.</p>"
   },
   "effects": [],

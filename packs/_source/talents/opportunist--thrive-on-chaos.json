@@ -30,7 +30,25 @@
         "addTo": "",
         "text": "Thriving on chaos.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "foeDrop",
+        "triggerNear": 20
+      },
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "tempHp": "5 + @halfLevel",
+        "text": "Thriving on chaos.",
+        "triggerNear": 20,
+        "trigger": "allyDrop"
+      },
+      {
+        "applies": "self",
+        "duration": "encounter",
+        "tempHp": "5 + @halfLevel",
+        "text": "Thriving on chaos.",
+        "triggerNear": 20,
+        "trigger": "drop"
       }
     ],
     "grantedSkills": [],

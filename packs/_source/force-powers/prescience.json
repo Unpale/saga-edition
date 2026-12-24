@@ -143,6 +143,13 @@
           }
         ],
         "atResult": 25
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Force Point: one more target",
+        "cost": "forcePoint",
+        "moreTargets": "1"
       }
     ],
     "description": "<p>You read one creature's intentions. Depending on the check, you gain an insight bonus to all your defenses against attacks and effects that come from that creature, and the same insight bonus on your attack rolls against it, until the end of your next turn.</p>",

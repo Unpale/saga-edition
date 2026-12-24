@@ -14,15 +14,18 @@
     "tiers": [
       {
         "dc": 20,
-        "text": "Take one swift action at once."
+        "text": "Take one swift action at once.",
+        "gives": "swift"
       },
       {
         "dc": 25,
-        "text": "Take one move action at once."
+        "text": "Take one move action at once.",
+        "gives": "move"
       },
       {
         "dc": 30,
-        "text": "Take one standard action at once."
+        "text": "Take one standard action at once.",
+        "gives": "standard"
       }
     ],
     "special": "Use only in response to being attacked by a vehicle you are in a dogfight with. The attack is resolved first, then you act; initiative order does not change.",

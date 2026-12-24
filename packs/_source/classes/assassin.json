@@ -96,12 +96,14 @@
         "addTo": "",
         "text": "{source}'s mark, chosen at the start of the encounter.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "fromLevel": 2,
+        "markLimit": 1
       },
       {
         "label": "Give up the mark",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -113,7 +115,8 @@
         "action": "swift",
         "flatFooted": true,
         "endsOn": "attack",
-        "endsMark": "Assassin"
+        "endsMark": "Assassin",
+        "fromLevel": 2
       }
     ]
   }

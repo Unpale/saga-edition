@@ -47,6 +47,17 @@
         "endsOn": "",
         "cost": "forcePoint",
         "addsDamage": "2d6"
+      },
+      {
+        "applies": "target",
+        "duration": "manual",
+        "label": "Its condition persists",
+        "trigger": "powerThreshold",
+        "triggerTags": [
+          "Wound"
+        ],
+        "makesPersistent": true,
+        "text": "The condition is persistent until surgery with a DC 20 Treat Injury check."
       }
     ],
     "description": "<p>Deals Force damage to a creature if the check equals or beats its Fortitude Defense. A condition track step caused by this damage becomes persistent.</p>",

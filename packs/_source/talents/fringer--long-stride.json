@@ -14,12 +14,34 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "moves.flyMore",
+        "value": 2,
+        "state": [
+          "armorLightOrNone"
+        ]
+      },
+      {
+        "target": "moves.climbMore",
+        "value": 2,
+        "state": [
+          "armorLightOrNone"
+        ]
+      },
+      {
+        "target": "moves.swimMore",
+        "value": 2,
+        "state": [
+          "armorLightOrNone"
+        ]
+      }
+    ],
     "grantedSkills": [],
     "rules": [
       "longStride"
     ],
-    "description": "<p>Your speed increases by 2 squares in light armor or no armor. Natural fly, climb and swim speeds increase too.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Your speed increases by 2 squares in light armor or no armor. Natural fly, climb and swim speeds increase by 2 squares too. No benefit in medium or heavy armor.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

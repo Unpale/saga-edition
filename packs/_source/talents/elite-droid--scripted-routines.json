@@ -8,7 +8,7 @@
     "prerequisites": [],
     "requirements": "base attack bonus +5",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -38,7 +38,7 @@
         "target": "skill.all",
         "value": 0,
         "formula": "floor(@classLevel / 2)",
-        "condition": "Skill Script: one trained skill check in combat",
+        "condition": "Skill Script: in combat, a check of a standard action or less",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -52,10 +52,22 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "unless": [
+          "untrainedSkill"
+        ]
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Independent Spirit once more",
+        "applies": "self",
+        "duration": "manual",
+        "regainsUse": "Independent Spirit",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
@@ -64,7 +76,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "standard",
+    "action": "",
     "actionTimes": 1
   },
   "effects": [],

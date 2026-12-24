@@ -35,7 +35,8 @@
         "endsOn": "",
         "cost": "",
         "ignoreDR": true,
-        "saysTarget": "One target within 12 squares and in line of sight"
+        "saysTarget": "One target within 12 squares and in line of sight",
+        "rangeTimes": 2
       }
     ],
     "action": "",

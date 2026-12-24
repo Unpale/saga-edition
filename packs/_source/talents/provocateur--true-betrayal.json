@@ -39,7 +39,17 @@
         "skillUse": "persuasion-true-betrayal"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "The enemy you beat attacks",
+        "applies": "self",
+        "duration": "manual",
+        "action": "free",
+        "grantTo": "ally",
+        "grants": "attack",
+        "text": "Point at the enemy: it attacks a target you choose, in melee if adjacent or at point-blank range."
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

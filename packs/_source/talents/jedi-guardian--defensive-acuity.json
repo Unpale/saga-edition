@@ -43,7 +43,8 @@
             ]
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "defends"
       }
     ],
     "grantedSkills": [],

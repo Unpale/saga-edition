@@ -61,7 +61,7 @@
       {
         "target": "skill.persuasion",
         "value": 5,
-        "condition": "Change Attitude, not against other Zeltrons",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "species",
@@ -77,7 +77,10 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "persuasion-change-attitude"
+        "skillUse": "persuasion-change-attitude",
+        "notSpecies": [
+          "Zeltron"
+        ]
       }
     ],
     "effects": [],

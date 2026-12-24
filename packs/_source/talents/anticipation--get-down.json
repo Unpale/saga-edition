@@ -17,18 +17,17 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "The ally drops prone: -5 on the attack",
+        "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Dropped prone; the triggering ranged attack takes -5.",
-        "modifiers": [],
-        "action": ""
+        "trigger": "allyAttacked",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "action": "reaction",
+        "addsToRoll": "-5",
+        "landsOn": "about",
+        "prone": true
       }
     ],
     "grantedSkills": [],
@@ -42,9 +41,7 @@
     "action": "reaction",
     "actionTimes": 1,
     "shortcut": "combat",
-    "answers": [
-      "allyRanged"
-    ]
+    "answers": []
   },
   "effects": [],
   "folder": null,

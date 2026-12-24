@@ -31,7 +31,6 @@
       "useComputer"
     ],
     "startingFeats": [
-      "Linguist (requires Intelligence 13)",
       "Weapon Proficiency (Pistols)",
       "Weapon Proficiency (Simple Weapons)"
     ],
@@ -112,6 +111,16 @@
       "Wary Defender",
       "Weapon Finesse",
       "Wicked Strike"
+    ],
+    "conditionalFeats": [
+      {
+        "feat": "Linguist",
+        "skill": "",
+        "needsFeat": "",
+        "ability": "int",
+        "atLeast": 13,
+        "bab": 0
+      }
     ]
   },
   "effects": [],

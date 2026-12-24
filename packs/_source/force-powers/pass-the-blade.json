@@ -70,7 +70,8 @@
             "group": "",
             "useSkill": "",
             "onlyFor": [
-              "Block"
+              "Block",
+              "Primitive Block"
             ]
           }
         ],
@@ -97,7 +98,8 @@
             "group": "",
             "useSkill": "",
             "onlyFor": [
-              "Block"
+              "Block",
+              "Primitive Block"
             ]
           }
         ],
@@ -124,7 +126,8 @@
             "group": "",
             "useSkill": "",
             "onlyFor": [
-              "Block"
+              "Block",
+              "Primitive Block"
             ]
           }
         ],
@@ -144,7 +147,11 @@
         "text": "Cannot use Block or Primitive Block against the Pass the Blade attack of {source}.",
         "modifiers": [],
         "atResult": 30,
-        "endsOn": "damage"
+        "endsOn": "damage",
+        "barsAnswers": [
+          "Block",
+          "Primitive Block"
+        ]
       },
       {
         "label": "Force Point: +2d6 damage",

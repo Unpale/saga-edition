@@ -61,7 +61,12 @@
         ],
         "triggerGroup": "@chosen",
         "triggerSize": 1,
-        "asks": true
+        "asks": true,
+        "blocksActions": [
+          "standard",
+          "move",
+          "swift"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

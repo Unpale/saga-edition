@@ -40,18 +40,15 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "enemies",
+        "label": "Allies may roll Initiative again next round",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Must reroll Initiative at the start of the next round.",
-        "modifiers": [],
-        "action": ""
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "knowledge-turn-the-tide"
+        ],
+        "grantTo": "allies",
+        "rerollsInitiative": "nextRound"
       }
     ],
     "grantedSkills": [],

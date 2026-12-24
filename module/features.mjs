@@ -106,7 +106,7 @@ export async function takeGoods(actor, cls, index) {
 /* -------------------------------------------- */
 
 /** Some of those near, ticked in a list, when there are more than may be had. */
-async function chooseSome(tokens, most, title) {
+export async function chooseSome(tokens, most, title) {
   if ( tokens.length <= most ) return tokens;
   const got = await foundry.applications.api.DialogV2.prompt({ window: { title }, classes: ["saga", "saga-roll-window"], rejectClose: false,
     content: `<div class="saga-roll-dialog"><p>${esc(C("chooseUpTo", { n: most }))}</p><div class="chips">${tokens.map(t => `<label class="saga-chip"><input type="checkbox" name="${t.id}"><span>${esc(t.name)}</span></label>`).join("")}</div></div>`,

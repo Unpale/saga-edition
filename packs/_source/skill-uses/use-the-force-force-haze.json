@@ -38,7 +38,18 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Hidden from it",
+        "applies": "target",
+        "duration": "minute",
+        "atMargin": 0,
+        "givesTotalConcealment": true,
+        "concealsAlso": "marked",
+        "marksAs": "Force Haze",
+        "text": "{source}'s Force Haze hides those in it."
+      }
+    ],
     "takes": "1",
     "takesUnit": "minute"
   }

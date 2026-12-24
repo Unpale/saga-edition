@@ -29,7 +29,7 @@
       }
     ],
     "damage": "",
-    "halfOnMiss": false,
+    "halfOnMiss": true,
     "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
     "action": "standard",
     "actionTimes": 1,
@@ -87,7 +87,8 @@
     "sizeBonus": true,
     "maintain": "standard",
     "maintainHurt": true,
-    "range": 12
+    "range": 12,
+    "keepNeedsHit": true
   },
   "effects": [],
   "folder": null,

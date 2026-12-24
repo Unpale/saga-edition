@@ -22,16 +22,7 @@
     "grantedSkills": [
       "mechanics"
     ],
-    "conditionalFeats": [
-      {
-        "feat": "Skill Focus (Mechanics)",
-        "skill": "mechanics"
-      },
-      {
-        "feat": "Skill Focus (Use Computer)",
-        "skill": "useComputer"
-      }
-    ],
+    "conditionalFeats": [],
     "languages": "Binary (speaks); Basic (understands)",
     "rules": [],
     "naturalWeapons": [],
@@ -67,6 +58,9 @@
     "knows": [
       "Binary (speaks)",
       "Basic (understands)"
+    ],
+    "featChoices": [
+      "Skill Focus (Mechanics) | Skill Focus (Use Computer)"
     ]
   },
   "effects": [],

@@ -12,9 +12,17 @@
         "condition": ""
       },
       {
-        "target": "defense.reflex",
-        "value": 0,
-        "condition": "Translucent: concealment against attackers more than 6 squares away in normal light, total concealment in low light."
+        "target": "concealment",
+        "value": 1,
+        "beyond": 6,
+        "condition": "from creatures more than 6 squares away"
+      },
+      {
+        "target": "concealment",
+        "value": 2,
+        "beyond": 6,
+        "inLight": "dim",
+        "condition": "total, in poor light, from creatures more than 6 squares away"
       }
     ]
   },

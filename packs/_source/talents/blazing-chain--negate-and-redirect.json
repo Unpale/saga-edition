@@ -36,7 +36,19 @@
         "skillUse": "use-the-force-negate-and-redirect"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Turn it on an enemy",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Negate Energy"
+        ],
+        "grants": "use",
+        "grantUse": "use-the-force-negate-and-redirect"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

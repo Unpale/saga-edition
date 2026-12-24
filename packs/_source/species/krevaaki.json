@@ -78,23 +78,12 @@
         "action": ""
       },
       {
-        "target": "skill.deception",
-        "value": 0,
-        "condition": "Stoic: others take -5 on Sense Deception and Sense Influence checks against you",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "target": "checked",
+        "value": -5,
+        "onlyFor": [
+          "perception-sense-deception",
+          "perception-sense-influence"
+        ]
       },
       {
         "target": "skill.climb",
@@ -155,6 +144,11 @@
         "allyMin": 0,
         "allyWithin": 0,
         "marked": false
+      },
+      {
+        "target": "grapple",
+        "value": 2,
+        "type": "species"
       }
     ],
     "effects": [],

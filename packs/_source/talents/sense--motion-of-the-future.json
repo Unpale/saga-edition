@@ -29,16 +29,31 @@
         "group": "",
         "addTo": "",
         "text": "May force one attacker to reroll its attack or Use the Force check, keeping the second result.",
-        "modifiers": [
-          {
-            "target": "defense.all",
-            "value": 0,
-            "condition": "force one attacker to reroll, keeping the second result",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "modifiers": [],
+        "action": "swift",
+        "spendsPower": "Farseeing"
+      },
+      {
+        "label": "The attacker rolls again",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attacked",
+        "needsEffect": "Motion of the Future",
+        "makesReroll": true,
+        "rerollStands": true,
+        "uses": "1",
+        "usesPer": "round"
+      },
+      {
+        "label": "The Force user rolls again",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powered",
+        "needsEffect": "Motion of the Future",
+        "makesReroll": true,
+        "rerollStands": true,
+        "uses": "1",
+        "usesPer": "round"
       }
     ],
     "grantedSkills": [],

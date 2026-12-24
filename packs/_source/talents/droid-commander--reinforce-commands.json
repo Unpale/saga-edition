@@ -16,12 +16,29 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "bonus.gives",
+        "value": 1,
+        "type": "morale",
+        "when": [
+          "targetDroid"
+        ]
+      },
+      {
+        "target": "bonus.gives",
+        "value": 1,
+        "type": "insight",
+        "when": [
+          "targetDroid"
+        ]
+      }
+    ],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Morale and insight bonuses you grant to droid allies are 1 higher.</p><p><em>Not automated.</em></p>",
+    "description": "<p>Morale and insight bonuses you grant to droid allies are 1 higher.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

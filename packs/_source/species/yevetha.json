@@ -36,11 +36,11 @@
     "modifiers": [
       {
         "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Mechanical Aptitude: once per encounter, treat one Mechanics check as a natural 20",
+        "value": 1,
+        "condition": "Mechanical Aptitude: treat the die as a natural 20",
         "group": "",
         "useSkill": "",
-        "kind": "",
+        "kind": "asTwenty",
         "keep": "second",
         "rerollBonus": 0,
         "dropCompetence": false,
@@ -61,7 +61,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "item",
+        "per": "",
         "max": 1,
         "used": 0,
         "target": "attack.melee",
@@ -81,7 +81,7 @@
       {
         "target": "defense.will",
         "value": 2,
-        "condition": "against Persuasion to improve your attitude by a creature of another species",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "species",
@@ -97,8 +97,10 @@
         "used": 0,
         "when": [],
         "action": "",
-        "versusKinds": [
-          "persuasion"
+        "versusKinds": [],
+        "skillUse": "persuasion-change-attitude",
+        "notSpecies": [
+          "Yevetha"
         ]
       }
     ],

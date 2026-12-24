@@ -69,6 +69,51 @@
         "endsOn": "",
         "cost": "forcePoint",
         "addsDamage": "2d6"
+      },
+      {
+        "label": "DC 20: loses its swift action",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "atResult": 20,
+        "losesAction": "swift",
+        "text": "Loses its swift action on its next turn."
+      },
+      {
+        "label": "DC 25: loses its move action",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "atResult": 25,
+        "losesAction": "move",
+        "text": "Loses its move action on its next turn."
+      },
+      {
+        "label": "DC 30: loses its standard action",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "atResult": 30,
+        "losesAction": "standard",
+        "text": "Loses its standard action on its next turn."
+      },
+      {
+        "label": "DC 35: loses its standard action",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "atResult": 35,
+        "losesAction": "standard",
+        "text": "Loses its standard action on its next turn."
+      },
+      {
+        "label": "DC 35: loses its swift action",
+        "applies": "target",
+        "duration": "turnEnd",
+        "anchor": "recipient",
+        "atResult": 35,
+        "losesAction": "swift",
+        "text": "Loses its swift action on its next turn."
       }
     ],
     "description": "<p>You force a creature to relive its worst memories. The check must reach DC 20 and also equal or beat the target's Will Defense. The target then takes Force damage and loses part of its next turn; which action it loses depends on the check.</p>",

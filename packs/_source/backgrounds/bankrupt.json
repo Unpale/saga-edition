@@ -23,7 +23,8 @@
         "type": "",
         "condition": "Bankrupt: Survival also sustains you in urban or civilized surroundings",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "skillUse": "survival-basic-survival"
       }
     ],
     "grantsFeats": [],

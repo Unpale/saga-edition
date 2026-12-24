@@ -87,6 +87,13 @@ export async function passTime(how, actors, clears = new Set()) {
     const force = await newDayFor(actor, { quiet: true });
     lines.push(T(out.persistent ? "lineBlocked" : (out.healed === 1) ? "lineOne" : out.healed ? "line" : "lineNone", { name: actor.name, hp: out.healed }) + (force ? ` ${force}` : ""));
   }
+  // A living craft left alone heals by itself: half its Fortitude Defense in a day.
+  const { hasRule } = await import("./templates.mjs");
+  if ( typeof how !== "number" ) for ( const v of game.actors.filter(a => (a.type === "vehicle") && hasRule(a, "livingCraft") && (a.system.hp.value > 0) && (a.system.hp.value < a.system.hp.max)) ) {
+    const healed = Math.min(v.system.hp.max - v.system.hp.value, Math.floor(v.system.defenses.fortitude.total / 2));
+    await v.update({ "system.hp.value": v.system.hp.value + healed });
+    lines.push(T("lineCraft", { name: v.name, hp: healed }));
+  }
   const head = T((how === "day") ? "dayLater" : "toMorning", { clock: clockText(game.time.worldTime) });
   return foundry.documents.ChatMessage.implementation.create({ content: `<div class="saga-effect-card"><p><strong>${escape(head)}</strong></p>${lines.length ? `<ul>${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>` : ""}</div>` });
 }

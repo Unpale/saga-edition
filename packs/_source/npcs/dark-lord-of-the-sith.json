@@ -1171,7 +1171,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1219,7 +1219,20 @@
               "targetForce"
             ],
             "regains": "power",
-            "action": "reaction"
+            "action": "reaction",
+            "takesForce": true
+          },
+          {
+            "label": "A power damaged a Force-sensitive: regain a Force power; it loses a Force Point",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "powerDamage",
+            "regains": "power",
+            "action": "reaction",
+            "takesForce": true,
+            "triggerWhen": [
+              "targetForce"
+            ]
           }
         ],
         "grantedSkills": [],
@@ -1319,15 +1332,22 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "after a Block, with a lightsaber",
+            "label": "",
             "applies": "self",
             "duration": "manual",
-            "trigger": "attacked",
+            "trigger": "negatesAttack",
             "triggerWhen": [
               "melee"
             ],
             "action": "reaction",
-            "grants": "meleeAttack"
+            "grants": "meleeAttack",
+            "triggerUnless": [
+              "area"
+            ],
+            "triggerTags": [
+              "use-the-force-block"
+            ],
+            "grantGroup": "Lightsabers"
           }
         ],
         "grantedSkills": [],
@@ -1639,7 +1659,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1670,7 +1690,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1701,7 +1721,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1728,6 +1748,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
@@ -1811,7 +1852,8 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
@@ -1836,7 +1878,8 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
@@ -1861,7 +1904,8 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
@@ -1886,12 +1930,20 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "when": [
+                "when": [],
+                "against": [
                   "energy"
                 ]
               }
             ],
             "atResult": 35
+          },
+          {
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "label": "Force Point: as a swift action",
+            "setAction": "swift"
           }
         ],
         "description": "<p>You gain damage reduction against energy damage until the beginning of your next turn. The check result sets the amount.</p>",
@@ -2098,7 +2150,7 @@
             "atMargin": 0
           },
           {
-            "label": "Force Point: threshold -10",
+            "label": "Force Point: threshold -10 in all",
             "applies": "enemies",
             "duration": "turnEnd",
             "steps": 0,
@@ -2107,11 +2159,11 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Damage threshold 10 lower (in place of the 5).",
+            "text": "Damage threshold a further 5 lower: 10 in all.",
             "modifiers": [
               {
                 "target": "threshold",
-                "value": -10,
+                "value": -5,
                 "condition": "",
                 "group": "",
                 "useSkill": ""
@@ -2259,7 +2311,12 @@
             "addTo": "",
             "text": "Flees from {source} at top speed. Stops if wounded. A fear effect; no effect on a target whose level is at least the user's character level.",
             "modifiers": [],
-            "optional": true
+            "optional": true,
+            "endsWhenHurt": true,
+            "onlyLower": true,
+            "strikeKinds": [
+              "fear"
+            ]
           },
           {
             "label": "Feint",
@@ -2276,6 +2333,29 @@
             "endsOn": "attack",
             "flatFooted": true,
             "optional": true
+          },
+          {
+            "label": "Hallucination: you may hide",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "Distracted: {source} can use Stealth even though you are aware of them."
+          },
+          {
+            "label": "Suggestion",
+            "applies": "target",
+            "duration": "manual",
+            "optional": true,
+            "text": "A suggestion from {source} seems completely reasonable."
+          },
+          {
+            "label": "Force Point: suggestion, attitude improves",
+            "applies": "target",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "attitude": 1,
+            "text": "A suggestion from {source} seems completely reasonable.",
+            "attitudePer": 5
           }
         ],
         "description": "<p>If the check equals or exceeds the target's Will Defense, choose one: a brief hallucination lets you use Stealth even though the target is aware of you; a feint makes your next attack against it ignore its Dexterity bonus to Reflex Defense; an unpalatable suggestion seems reasonable to it; or it flees from you in terror at top speed for 1 minute.</p>",
@@ -2351,7 +2431,7 @@
         "modifiers": [],
         "effects": [
           {
-            "label": "Force Point: +2d6 damage",
+            "label": "Force Point: one size larger, +2d6 damage",
             "applies": "self",
             "duration": "manual",
             "steps": 0,
@@ -2365,12 +2445,62 @@
             "atResult": 0,
             "endsOn": "",
             "cost": "forcePoint",
-            "addsDamage": "2d6"
+            "addsDamage": "2d6",
+            "sizeMore": 1
+          },
+          {
+            "label": "Destiny Point: three sizes larger, +6d6 damage",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "destinyPoint",
+            "addsDamage": "6d6",
+            "sizeMore": 3
+          },
+          {
+            "label": "DC 15: moves Medium or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 15,
+            "movesTarget": 6,
+            "sizeUpTo": "medium"
+          },
+          {
+            "label": "DC 20: moves Large or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 20,
+            "movesTarget": 6,
+            "sizeUpTo": "large"
+          },
+          {
+            "label": "DC 25: moves Huge or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 25,
+            "movesTarget": 6,
+            "sizeUpTo": "huge"
+          },
+          {
+            "label": "DC 30: moves Gargantuan or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 30,
+            "movesTarget": 6,
+            "sizeUpTo": "gargantuan"
+          },
+          {
+            "label": "DC 35: moves Colossal or smaller",
+            "applies": "self",
+            "duration": "manual",
+            "atResult": 35,
+            "movesTarget": 6,
+            "sizeUpTo": "colossal"
           }
         ],
         "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "hurls": true
       },
       "effects": [],
       "folder": null,
@@ -2414,7 +2544,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,
@@ -2793,9 +2924,16 @@
               }
             ],
             "atResult": 30
+          },
+          {
+            "label": "Force Point: -5 to its Fortitude Defense",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "defensePenalty": 5
           }
         ],
-        "description": "<p>Weighs a target down so it moves less far and counts as carrying a heavy load until your next turn begins.</p>",
+        "description": "<p>If your Use the Force check equals or beats the target's Fortitude Defense, its speed drops by an amount set by the result and it counts as carrying a heavy load, until your next turn begins.</p>",
         "sizeBonus": true
       },
       "effects": [],
@@ -2855,6 +2993,17 @@
             "endsOn": "",
             "cost": "forcePoint",
             "addsDamage": "2d6"
+          },
+          {
+            "applies": "target",
+            "duration": "manual",
+            "label": "Its condition persists",
+            "trigger": "powerThreshold",
+            "triggerTags": [
+              "Wound"
+            ],
+            "makesPersistent": true,
+            "text": "The condition is persistent until surgery with a DC 20 Treat Injury check."
           }
         ],
         "description": "<p>Deals Force damage to a creature if the check equals or beats its Fortitude Defense. A condition track step caused by this damage becomes persistent.</p>",

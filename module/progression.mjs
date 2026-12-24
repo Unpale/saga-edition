@@ -111,7 +111,7 @@ export function buildProgression(entries, getClass, { hpMode = "rolled", species
       row.hpRule = "maximum";
       row.hp = s.hitDie;
     }
-    row.slots.startingFeat = row.newClass && !row.first && ((s.startingFeats?.size ?? s.startingFeats?.length ?? 0) > 0);
+    row.slots.startingFeat = row.newClass && !row.first && (((s.startingFeats?.size ?? s.startingFeats?.length ?? 0) > 0) || (s.conditionalFeats?.length > 0));
     row.slots.talent = (s.talents !== false) && (!!s.talentEvery || ((classLevel % 2) === 1));
     row.slots.classPick = [...(s.pickLevels ?? [])].map(Number).includes(classLevel);
     row.slots.bonusFeat = (s.bonusFeats !== false) && ((classLevel % 2) === 0);
@@ -207,7 +207,7 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
     const slots = [];
 
     if ( cls && row.first ) {
-      const startingFeats = list(s.startingFeats);
+      const startingFeats = [...list(s.startingFeats), ...(s.conditionalFeats ?? []).map(c => c.feat)];
       if ( startingFeats.length && !row.slots.startingFeatPicks ) notes.push(loc("SAGA.Progress.allStartingFeats", { feats: startingFeats.join(", ") }));
       if ( s.startingCredits ) notes.push(loc("SAGA.Progress.credits", { credits: s.startingCredits.replace("*", "×") }));
     }
@@ -224,7 +224,7 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
     }
     if ( row.slots.startingFeat ) slots.push({
       key: "startingFeat", label: loc("SAGA.Progress.slot.startingFeat"), value: choices.startingFeat,
-      options: list(s.startingFeats).map(name => ({ value: name, label: name, selected: name === choices.startingFeat }))
+      options: [...list(s.startingFeats), ...(s.conditionalFeats ?? []).map(c => c.feat)].map(name => ({ value: name, label: name, selected: name === choices.startingFeat }))
     });
     if ( row.slots.talent ) {
       const trees = new Set([...list(s.talentTrees), ...extraTrees, ...(s.anyForceTree ? catalog.filter(t => t.force).map(t => t.tree) : [])].map(t => t.toLowerCase()));

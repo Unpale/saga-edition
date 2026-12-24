@@ -5,16 +5,7 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "description": "<p>When it pins an enemy with a grapple, it deals its Bite damage to the target instead of its Claw damage.</p>",
-    "modifiers": [
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "when": [
-          "grapple"
-        ],
-        "condition": "Savage Maul: a successful Pin deals its Bite damage instead of its Claw damage."
-      }
-    ]
+    "modifiers": []
   },
   "flags": {
     "saga-edition": {

@@ -18,35 +18,19 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "turn",
-        "max": 1,
-        "used": 0,
-        "target": "attack.all",
-        "value": 0,
-        "condition": "your Hunter's Target withdraws (once per turn)",
-        "group": "",
-        "useSkill": "",
-        "when": [
-          "opportunity"
-        ],
-        "action": "",
-        "markedBy": "Hunter's Target",
-        "state": [],
-        "confirm": false,
-        "dice": 0,
-        "marked": true
+        "label": "Attack of opportunity",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "foeWithdraws",
+        "triggerOtherHas": "Hunter's Target",
+        "grants": "attack",
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

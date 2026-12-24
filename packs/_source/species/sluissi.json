@@ -106,7 +106,7 @@
         "perAlly": "",
         "unless": [],
         "state": [],
-        "confirm": true,
+        "confirm": false,
         "rider": false,
         "dice": 0,
         "within": 0,

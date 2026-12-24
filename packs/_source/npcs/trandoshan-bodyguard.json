@@ -308,7 +308,8 @@
         "conditionalFeats": [],
         "languages": "Basic, Dosh",
         "rules": [
-          "darkvision"
+          "darkvision",
+          "regrowsLimbs"
         ],
         "grantsFeats": [
           "Toughness"
@@ -534,32 +535,21 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
-        "effects": [
+        "modifiers": [
           {
-            "label": "",
-            "applies": "self",
-            "duration": "manual",
-            "steps": 1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Spent two swift actions to move +1 step on the condition track.",
-            "modifiers": [],
-            "action": "swift"
+            "target": "recover.swift",
+            "value": 1
           }
         ],
+        "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Moving +1 step up the condition track costs you two swift actions instead of three.</p>",
         "maxUses": 1,
         "usedCount": 0,
-        "action": "swift",
-        "actionTimes": 2,
-        "shortcut": "combat"
+        "action": "",
+        "actionTimes": 1
       },
       "effects": [],
       "folder": null,
@@ -853,7 +843,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 6
           }
         ],
         "grantedSkills": [],
@@ -866,7 +857,10 @@
         "openTo": "",
         "action": "swift",
         "actionTimes": 1,
-        "shortcut": "combat"
+        "shortcut": "combat",
+        "addsClassSkills": [
+          "persuasion"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -917,31 +911,7 @@
         "grantedSkills": [],
         "rules": [],
         "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
-        "effects": [
-          {
-            "label": "",
-            "applies": "enemies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Cannot attack anyone within 6 squares of {source} except {source}.",
-            "modifiers": [
-              {
-                "target": "attack.all",
-                "value": 0,
-                "type": "",
-                "condition": "you may not attack anyone within 6 squares of {source} except {source}",
-                "group": "",
-                "useSkill": ""
-              }
-            ],
-            "action": ""
-          }
-        ],
+        "effects": [],
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -983,17 +953,23 @@
         "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Take an attack on an ally beside you",
+            "label": "Shield an ally beside you",
+            "applies": "target",
+            "duration": "round",
+            "action": "swift",
+            "uses": "1",
+            "usesPer": "round",
+            "usesKey": "shield",
+            "text": "Attacks on you may target {source} instead."
+          },
+          {
+            "label": "Take this attack on the ally you shield",
             "applies": "self",
             "duration": "manual",
-            "text": "",
-            "modifiers": [],
             "trigger": "allyAttacked",
-            "within": 1,
-            "action": "swift",
-            "redirects": "me",
-            "uses": "1",
-            "usesPer": "round"
+            "triggerAboutHas": "Harm's Way",
+            "asks": true,
+            "redirects": "me"
           }
         ],
         "maxUses": 1,

@@ -21,7 +21,7 @@
     "dcs": [],
     "adjust": [],
     "take10": true,
-    "take20": true,
+    "take20": false,
     "retry": "Once per turn.",
     "success": "Long Jump in reaction to a ranged attack; landing in a square with cover from the attacker gives you the cover bonus against that attack. You always land prone.",
     "failure": "",
@@ -51,7 +51,7 @@
         "addTo": "",
         "text": "",
         "modifiers": [],
-        "atResult": 0,
+        "atResult": 1,
         "endsOn": "",
         "atMargin": null,
         "atFailBy": null,
@@ -68,6 +68,7 @@
     ],
     "answers": [
       "ranged"
-    ]
+    ],
+    "oncePerTurn": true
   }
 }

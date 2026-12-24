@@ -17,35 +17,10 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "encounter",
-        "max": 1,
-        "used": 0,
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "once per encounter: attack Fortitude Defense; a hit removes its equipment bonus to Fortitude",
-        "group": "Unarmed",
-        "useSkill": "",
-        "when": [],
-        "action": "",
-        "state": [
-          "armorLightOrNone"
-        ],
-        "confirm": true,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
-        "label": "Bonus hit points, in light or no armor",
+        "label": "Bonus hit points",
         "applies": "self",
         "duration": "manual",
         "steps": 0,
@@ -61,9 +36,10 @@
         "triggerWhen": [
           "unarmed"
         ],
-        "asks": true,
+        "asks": false,
         "uses": "1",
-        "usesPer": "round"
+        "usesPer": "round",
+        "needsState": "armorLightOrNone"
       },
       {
         "label": "Loses equipment bonus",
@@ -75,14 +51,29 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Loses any equipment bonus to Fortitude Defense this encounter.",
-        "modifiers": [],
+        "text": "",
+        "modifiers": [
+          {
+            "value": 1,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "equipment.noFortitude"
+          }
+        ],
         "action": "",
-        "uses": "1",
-        "usesPer": "encounter"
+        "uses": "",
+        "usesPer": "encounter",
+        "needsState": "armorLightOrNone",
+        "trigger": "landed",
+        "triggerTags": [
+          "Wrruushi Training"
+        ]
       },
       {
-        "label": "Expertise: 2 more steps, in light or no armor",
+        "label": "Expertise: normal damage, 2 more steps",
         "applies": "target",
         "duration": "manual",
         "trigger": "crit",
@@ -91,6 +82,19 @@
         ],
         "asks": true,
         "steps": -2,
+        "uses": "min(1, @owned.wrruushiExpertise)",
+        "usesPer": "encounter",
+        "needsState": "armorLightOrNone"
+      },
+      {
+        "label": "unarmed, against Fortitude Defense, in light or no armor",
+        "applies": "self",
+        "duration": "manual",
+        "action": "standard",
+        "grants": "meleeAttack",
+        "grantUnarmed": true,
+        "grantVersus": "fortitude",
+        "needsState": "armorLightOrNone",
         "uses": "1",
         "usesPer": "encounter"
       }
@@ -98,11 +102,12 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>In light or no armor: once per round, an unarmed hit gives bonus hit points equal to your Constitution modifier until the encounter ends (no stacking). Once per encounter, make an unarmed attack against Fortitude Defense; on a hit the target loses its equipment bonus to Fortitude for the encounter. Wrruushi Expertise: once per encounter, an unarmed crit moves the target -2 extra steps.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>In light or no armor: once per round, an unarmed hit gives bonus hit points equal to your Constitution modifier until the encounter ends (no stacking). Once per encounter, make an unarmed attack against Fortitude Defense; on a hit it deals damage and the target loses its equipment bonus to Fortitude for the encounter. Wrruushi Expertise: once per encounter, an unarmed critical hit can deal normal damage and move the target 2 more steps down the condition track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "shortcut": "combat"
   },
   "effects": [],
   "folder": null,

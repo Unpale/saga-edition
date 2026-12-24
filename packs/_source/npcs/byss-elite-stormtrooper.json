@@ -1323,7 +1323,9 @@
                 "markOf": "source"
               }
             ],
-            "action": ""
+            "action": "",
+            "trigger": "damage",
+            "within": 3
           },
           {
             "label": "Target",
@@ -1337,7 +1339,8 @@
             "addTo": "",
             "text": "Damaged by {source}.",
             "modifiers": [],
-            "action": ""
+            "action": "",
+            "trigger": "damage"
           }
         ],
         "grantedSkills": [],

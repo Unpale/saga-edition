@@ -35,7 +35,7 @@ export function sitePays(actor, item) {
 }
 
 /** Whether they can pay the Force Point something of theirs takes. */
-export const canPayForce = (actor, item = null) => ((actor?.system?.forcePoints?.value ?? 0) > 0) || sitePays(actor, item);
+export const canPayForce = (actor, item = null) => !actor?.system?.rules?.has?.("noForcePoints") && (((actor?.system?.forcePoints?.value ?? 0) > 0) || sitePays(actor, item));
 
 /**
  * Who pays for a dark side talent: their own Force Point, or the site.

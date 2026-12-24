@@ -24,9 +24,10 @@
         "duration": "manual",
         "trigger": "foeTurnStart",
         "triggerNear": 1,
-        "asks": true,
+        "asks": false,
         "damage": "max(0, @abilities.str.mod)",
-        "text": "While wielding a melee weapon."
+        "text": "",
+        "needsState": "holdingMelee"
       }
     ],
     "grantedSkills": [],

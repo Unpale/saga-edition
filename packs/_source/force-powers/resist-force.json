@@ -46,22 +46,22 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "DC 15: +1",
+        "label": "DC 15: +1 Reflex",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+1 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+        "text": "+1 to Reflex Defense against Force powers.",
         "modifiers": [
           {
             "type": "",
-            "target": "defense.all",
+            "target": "defense.reflex",
             "value": 1,
-            "condition": "one Defense of your choice",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "versusKinds": [
@@ -72,22 +72,22 @@
         "atResult": 15
       },
       {
-        "label": "DC 20: +2",
+        "label": "DC 20: +2 Reflex",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+2 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+        "text": "+2 to Reflex Defense against Force powers.",
         "modifiers": [
           {
             "type": "",
-            "target": "defense.all",
+            "target": "defense.reflex",
             "value": 2,
-            "condition": "one Defense of your choice",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "versusKinds": [
@@ -98,22 +98,22 @@
         "atResult": 20
       },
       {
-        "label": "DC 25: +5",
+        "label": "DC 25: +5 Reflex",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "+5 to one Defense of your choice against Force powers used on you. Lasts until the start of your next turn unless maintained (a swift action each round).",
+        "text": "+5 to Reflex Defense against Force powers.",
         "modifiers": [
           {
             "type": "",
-            "target": "defense.all",
+            "target": "defense.reflex",
             "value": 5,
-            "condition": "one Defense of your choice",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "versusKinds": [
@@ -122,6 +122,133 @@
           }
         ],
         "atResult": 25
+      },
+      {
+        "label": "Fortitude Defense",
+        "applies": "self",
+        "duration": "round",
+        "text": "A bonus to Fortitude Defense against Force powers.",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.fortitude",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "insteadOf": true,
+        "optional": true,
+        "staysChosen": true
+      },
+      {
+        "label": "Will Defense",
+        "applies": "self",
+        "duration": "round",
+        "text": "A bonus to Will Defense against Force powers.",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.will",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "insteadOf": true,
+        "optional": true,
+        "staysChosen": true
+      },
+      {
+        "label": "Force Point: Reflex and Fortitude Defense",
+        "applies": "self",
+        "duration": "round",
+        "text": "A bonus to Reflex and Fortitude Defense against Force powers.",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.reflex",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          },
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.fortitude",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "insteadOf": true,
+        "cost": "forcePoint",
+        "staysChosen": true
+      },
+      {
+        "label": "Force Point: Reflex and Will Defense",
+        "applies": "self",
+        "duration": "round",
+        "text": "A bonus to Reflex and Will Defense against Force powers.",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.reflex",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          },
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.will",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "insteadOf": true,
+        "cost": "forcePoint",
+        "staysChosen": true
+      },
+      {
+        "label": "Force Point: Fortitude and Will Defense",
+        "applies": "self",
+        "duration": "round",
+        "text": "A bonus to Fortitude and Will Defense against Force powers.",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.fortitude",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          },
+          {
+            "value": 0,
+            "condition": "",
+            "target": "defense.will",
+            "formula": "1 + min(1, max(0, floor((@total - 15) / 5))) + 3 * min(1, max(0, floor((@total - 20) / 5)))",
+            "versusKinds": [
+              "forcePower"
+            ]
+          }
+        ],
+        "insteadOf": true,
+        "cost": "forcePoint",
+        "staysChosen": true
       }
     ],
     "description": "<p>Shields you against Force powers by raising one of your Defenses, chosen when used, until your next turn begins.</p>",

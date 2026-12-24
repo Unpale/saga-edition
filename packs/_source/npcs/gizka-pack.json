@@ -209,16 +209,13 @@
         "description": "<p>Its Bite ignores the damage reduction of unattended, immobile objects.</p>",
         "modifiers": [
           {
-            "target": "damage.melee",
-            "value": 0,
-            "formula": "",
-            "condition": "Gnaw: against an unattended, immobile object, ignores its damage reduction",
-            "group": "",
-            "useSkill": "",
-            "type": "",
+            "target": "ignore.dr",
+            "value": 1000,
             "weaponNames": [
               "Bite"
-            ]
+            ],
+            "confirm": true,
+            "condition": "an unattended object that does not move"
           }
         ]
       },
@@ -232,34 +229,11 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>Several creatures that move and fight as one. Its melee attacks are area attacks on every square within its reach, sparing an allied pack or swarm beside it; its ranged attacks have a 1-square splash. An area attack against it deals 2 more dice of damage.</p>",
-        "modifiers": [
-          {
-            "target": "damageTaken",
-            "value": 0,
-            "formula": "",
-            "condition": "an area attack deals +2 dice of damage to it",
-            "group": "",
-            "useSkill": "",
-            "type": ""
-          },
-          {
-            "target": "attack.melee",
-            "value": 0,
-            "formula": "",
-            "condition": "an area attack against every square within reach",
-            "group": "",
-            "useSkill": "",
-            "type": ""
-          },
-          {
-            "target": "attack.ranged",
-            "value": 0,
-            "formula": "",
-            "condition": "1-square splash",
-            "group": "",
-            "useSkill": "",
-            "type": ""
-          }
+        "modifiers": [],
+        "rules": [
+          "unitMelee",
+          "unitSplash",
+          "areaHurtsMore"
         ]
       },
       "folder": null,

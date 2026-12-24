@@ -11,7 +11,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -29,9 +29,19 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "No armor bonus to Reflex Defense and flat-footed until you spend a standard action to adjust your armor.",
+        "text": "No armor bonus to Reflex Defense, and flat-footed, until it spends a standard action to adjust its armor.",
         "modifiers": [],
-        "action": "standard"
+        "action": "",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1",
+        "statuses": [
+          "flatFooted"
+        ]
       },
       {
         "label": "Blinding Fire",
@@ -53,7 +63,14 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1"
       },
       {
         "label": "Slowing Shot",
@@ -75,7 +92,14 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerUnless": [
+          "fullAttack",
+          "opportunity"
+        ],
+        "asks": true,
+        "uses": "1"
       }
     ],
     "grantedSkills": [],
@@ -86,7 +110,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "standard",
+    "action": "",
     "actionTimes": 1,
     "shortcut": "combat"
   },

@@ -19,7 +19,7 @@
       {
         "label": "it hit: no damage",
         "applies": "target",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -29,7 +29,7 @@
         "text": "You must move or withdraw away from {source} on your next turn.",
         "modifiers": [],
         "action": "",
-        "trigger": "attack",
+        "trigger": "landed",
         "triggerWhen": [
           "melee"
         ],
@@ -38,13 +38,13 @@
           "fullAttack",
           "opportunity"
         ],
-        "asks": true
+        "asks": false
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a melee attack. On a hit it deals no damage, but the target must move or withdraw away from you on its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a melee attack against one target in reach. If it hits, it deals no damage, but the target must move or withdraw away from you on its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

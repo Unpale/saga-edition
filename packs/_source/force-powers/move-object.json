@@ -58,7 +58,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Force Point: +2d6 damage",
+        "label": "Force Point: one size larger, +2d6 damage",
         "applies": "self",
         "duration": "manual",
         "steps": 0,
@@ -72,13 +72,63 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "forcePoint",
-        "addsDamage": "2d6"
+        "addsDamage": "2d6",
+        "sizeMore": 1
+      },
+      {
+        "label": "Destiny Point: three sizes larger, +6d6 damage",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "destinyPoint",
+        "addsDamage": "6d6",
+        "sizeMore": 3
+      },
+      {
+        "label": "DC 15: moves Medium or smaller",
+        "applies": "self",
+        "duration": "manual",
+        "atResult": 15,
+        "movesTarget": 6,
+        "sizeUpTo": "medium"
+      },
+      {
+        "label": "DC 20: moves Large or smaller",
+        "applies": "self",
+        "duration": "manual",
+        "atResult": 20,
+        "movesTarget": 6,
+        "sizeUpTo": "large"
+      },
+      {
+        "label": "DC 25: moves Huge or smaller",
+        "applies": "self",
+        "duration": "manual",
+        "atResult": 25,
+        "movesTarget": 6,
+        "sizeUpTo": "huge"
+      },
+      {
+        "label": "DC 30: moves Gargantuan or smaller",
+        "applies": "self",
+        "duration": "manual",
+        "atResult": 30,
+        "movesTarget": 6,
+        "sizeUpTo": "gargantuan"
+      },
+      {
+        "label": "DC 35: moves Colossal or smaller",
+        "applies": "self",
+        "duration": "manual",
+        "atResult": 35,
+        "movesTarget": 6,
+        "sizeUpTo": "colossal"
       }
     ],
     "description": "<p>Lift a target and move it up to 6 squares in any direction. The check result sets the largest size you can move; a creature that resists must also have its Will Defense exceeded. You can hurl or drop the target onto a second target in range if the check also exceeds that target's Reflex Defense; both then take the damage for your result.</p>",
     "maintain": "standard",
     "maintainHurt": true,
-    "range": 12
+    "range": 12,
+    "hurls": true
   },
   "effects": [],
   "folder": null,

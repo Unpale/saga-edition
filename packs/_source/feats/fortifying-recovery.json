@@ -27,9 +27,10 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Bonus hit points from taking the Recover action.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "recovered"
       }
     ],
     "bonusTrainedSkills": 0,

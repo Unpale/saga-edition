@@ -20,30 +20,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "may Grab targets as if one size larger; an unarmed hit while charging allows a free Grab",
-        "group": "Unarmed",
-        "useSkill": "",
-        "when": [],
-        "action": "",
-        "state": [
-          "armorLightOrNone"
-        ],
-        "confirm": false,
-        "dice": 0
-      },
-      {
         "target": "grapple",
         "value": 5,
         "state": [
@@ -52,13 +28,35 @@
       },
       {
         "target": "grapple",
-        "formula": "min(@abilities.str.mod, @abilities.dex.mod)",
+        "formula": "min(1, @owned.stavaExpertise) * min(@abilities.str.mod, @abilities.dex.mod)",
+        "state": [
+          "armorLightOrNone"
+        ]
+      },
+      {
+        "target": "grab.size",
+        "value": 1,
         "state": [
           "armorLightOrNone"
         ]
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Grab it",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerWhen": [
+          "melee",
+          "unarmed",
+          "charge"
+        ],
+        "needsState": "armorLightOrNone",
+        "action": "free",
+        "grants": "grab"
+      }
+    ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],

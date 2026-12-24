@@ -272,6 +272,16 @@
           "Wary Defender",
           "Weapon Finesse",
           "Wicked Strike"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Linguist",
+            "skill": "",
+            "needsFeat": "",
+            "ability": "int",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -360,9 +370,20 @@
             "value": 0,
             "formula": "floor(@classLevel / 2)",
             "type": "",
-            "condition": "Shaper Lore: checks concerning biotech",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "skillUse": "treat-injury-biotech-repair"
+          },
+          {
+            "target": "skill.treatInjury",
+            "value": 0,
+            "formula": "floor(@classLevel / 2)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "skillUse": "treat-injury-biotech-surgery"
           }
         ],
         "description": "<p>A Yuuzhan Vong biotech expert who builds, alters and repairs living technology with growing skill, and never gains Force Points.</p>"
@@ -463,7 +484,8 @@
         "withholdsFeats": [
           "Weapon Proficiency (Pistols)",
           "Weapon Proficiency (Rifles)",
-          "Weapon Proficiency (Heavy Weapons)"
+          "Weapon Proficiency (Heavy Weapons)",
+          "Force Sensitivity"
         ],
         "familiarWeapons": [
           "amphistaff|simple weapons"
@@ -501,7 +523,7 @@
             "condition": "only others with Biotech Specialist may aid",
             "group": "",
             "useSkill": "",
-            "kind": "take10",
+            "kind": "",
             "keep": "second",
             "rerollBonus": 0,
             "dropCompetence": false,
@@ -520,7 +542,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Modify one biotech device, armor, weapon or vehicle at a time to gain one trait. Pay a tenth of its cost or 1,000 credits, whichever is more, work a day per 1,000 credits, then make a DC 20 Mechanics check (no Take 10 or 20); failure loses the credits. Only others with this feat can assist.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Modify one biotech device, armor, weapon or vehicle at a time to gain one trait. Pay a tenth of its cost or 1,000 credits, whichever is more, work a day per 1,000 credits, then make a DC 20 Mechanics check (no Take 10 or 20); failure loses the credits. Only others with this feat can assist. One device holds only one benefit, and the same benefit is never applied twice.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -884,7 +906,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, allies in sight gain +1 on attack rolls and skill checks for the rest of the encounter. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, allies in sight gain a +1 morale bonus on attack rolls and skill checks for the rest of the encounter, or until you are unconscious or dead. They need not stay in sight. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -896,7 +918,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Inspired by {source}.",
+            "text": "Inspired by {source}. Ends if {source} falls unconscious or dies.",
             "modifiers": [
               {
                 "target": "attack.all",
@@ -915,7 +937,8 @@
                 "useSkill": ""
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 99
           }
         ],
         "maxUses": 1,

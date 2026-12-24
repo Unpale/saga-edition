@@ -122,6 +122,13 @@
         "attitude": 0,
         "flatFooted": false,
         "blocksUse": false
+      },
+      {
+        "label": "The grenade is hurled away",
+        "applies": "self",
+        "duration": "round",
+        "nextDamage": "none",
+        "atMargin": 0
       }
     ],
     "answers": [

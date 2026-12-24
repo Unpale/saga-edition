@@ -40,27 +40,43 @@
     ],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "+5 Reflex Defense against this attack",
+        "applies": "self",
         "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
+        "action": "reaction",
+        "trigger": "attacked",
+        "triggerVersus": "reflex",
+        "spendsPower": "Farseeing",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5",
+        "stackTo": 20,
         "modifiers": [
           {
-            "target": "defense.reflex",
-            "value": 5,
-            "condition": "against the triggering attack",
-            "group": "",
-            "useSkill": "",
-            "type": "force"
+            "target": "skill.useTheForce",
+            "value": -5
+          }
+        ]
+      },
+      {
+        "label": "+5 Reflex Defense for the ally against this attack",
+        "applies": "self",
+        "duration": "round",
+        "action": "reaction",
+        "trigger": "allyAttacked",
+        "triggerVersus": "reflex",
+        "spendsPower": "Farseeing",
+        "checkSkill": "useTheForce",
+        "checkDc": "@other.will",
+        "addsToRoll": "-5",
+        "stackTo": 20,
+        "modifiers": [
+          {
+            "target": "skill.useTheForce",
+            "value": -5
           }
         ],
-        "action": ""
+        "triggerNear": 12
       }
     ],
     "grantedSkills": [],
@@ -71,7 +87,7 @@
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
-    "action": "reaction",
+    "action": "",
     "actionTimes": 1,
     "grantsUses": [
       "use-the-force-visionary-defense"

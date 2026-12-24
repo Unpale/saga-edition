@@ -70,7 +70,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a swift action, spend a Force Point to rage: +2 on melee attack and melee damage rolls for 5 + Constitution modifier rounds. When it ends you move 1 step down the condition track. While raging you cannot use skills that need patience, such as Mechanics, Stealth or Use the Force. Switch this on while raging.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "description": "<p>As a swift action, spend a Force Point to rage: +2 rage bonus on melee attack and melee damage rolls for 5 + Constitution modifier rounds. When it ends you move 1 step down the condition track. While raging you cannot use skills that need patience, such as Mechanics, Stealth or Use the Force.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
@@ -81,20 +81,15 @@
       {
         "label": "Rage",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "action": "swift",
         "statuses": [
           "raging"
         ],
-        "text": "Lasts 5 + Constitution modifier rounds. No skills that need patience, such as Mechanics, Stealth or Use the Force.",
-        "cost": "forcePoint"
-      },
-      {
-        "label": "Rage ends",
-        "applies": "self",
-        "duration": "manual",
-        "action": "free",
-        "steps": -1
+        "text": "No skills that need patience, such as Mechanics, Stealth or Use the Force.",
+        "cost": "forcePoint",
+        "roundsFormula": "max(1, 5 + @abilities.con.mod)",
+        "stepsAfter": -1
       }
     ]
   },

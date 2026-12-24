@@ -10,7 +10,7 @@
     ],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -18,30 +18,24 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "once per encounter: use your chosen [Dark Side] power without raising your Dark Side Score, unless you spend a Force Point or Destiny Point on it",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "encounter",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "forcePowers",
         "value": 1
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "No Dark Side Score for it, unless a Force or Destiny Point is spent on it",
+        "applies": "self",
+        "duration": "manual",
+        "powerFor": [
+          "@chosenPower"
+        ],
+        "optional": true,
+        "sparesDarkSide": true,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

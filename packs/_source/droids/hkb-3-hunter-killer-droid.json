@@ -263,6 +263,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -1043,6 +1053,13 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "skill.useComputer",
+            "value": 0,
+            "kind": "reroll",
+            "keep": "second",
+            "condition": "only to perceive ships with sensors; the second result stands"
           }
         ],
         "grantedSkills": [],
@@ -1083,23 +1100,8 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.survival",
-            "value": 5,
-            "condition": "moving at normal speed",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
+            "target": "use.noAdjust",
+            "value": 1,
             "skillUse": "survival-track"
           }
         ],

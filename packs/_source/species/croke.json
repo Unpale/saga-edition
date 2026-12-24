@@ -58,8 +58,8 @@
       },
       {
         "target": "attack.all",
-        "value": 0,
-        "condition": "Unusual Physiology: -5 with equipment not made for its species",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -77,8 +77,8 @@
       },
       {
         "target": "skill.all",
-        "value": 0,
-        "condition": "Unusual Physiology: -5 with equipment not made for its species",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -93,6 +93,36 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "target": "ability.str",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)"
+      },
+      {
+        "target": "ability.dex",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)"
+      },
+      {
+        "target": "ability.con",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)"
+      },
+      {
+        "target": "ability.int",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)"
+      },
+      {
+        "target": "ability.wis",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)"
+      },
+      {
+        "target": "ability.cha",
+        "value": -5,
+        "condition": "equipment not made for its species (Unusual Physiology)"
       }
     ],
     "effects": [

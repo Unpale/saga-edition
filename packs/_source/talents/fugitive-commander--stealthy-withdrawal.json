@@ -36,7 +36,8 @@
             "condition": "after a Hasty Withdrawal ending in cover or concealment: as a free action",
             "group": "",
             "useSkill": "",
-            "skillUse": "stealth-sneak"
+            "skillUse": "stealth-sneak",
+            "action": "free"
           }
         ],
         "action": ""

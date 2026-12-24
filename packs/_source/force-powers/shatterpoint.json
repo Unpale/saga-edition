@@ -133,6 +133,21 @@
         ],
         "atResult": 40,
         "endsOn": "attack"
+      },
+      {
+        "label": "Force Point: ignores damage reduction",
+        "applies": "self",
+        "duration": "encounter",
+        "text": "The next attack ignores its target's damage reduction.",
+        "cost": "forcePoint",
+        "endsOn": "attack",
+        "modifiers": [
+          {
+            "value": 1000,
+            "condition": "",
+            "target": "ignore.dr"
+          }
+        ]
       }
     ],
     "description": "<p>Reveals a weak point: your next attack made before the encounter ends treats the target's damage threshold as lower if it hits.</p>",

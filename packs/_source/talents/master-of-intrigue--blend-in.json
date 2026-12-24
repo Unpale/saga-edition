@@ -28,7 +28,10 @@
         "addTo": "",
         "text": "Total concealment while adjacent to at least two other creatures, except against adjacent attackers.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "statuses": [
+          "totalConcealment"
+        ]
       }
     ],
     "grantedSkills": [],

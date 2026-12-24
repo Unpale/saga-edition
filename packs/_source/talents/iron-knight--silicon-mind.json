@@ -32,9 +32,12 @@
             "target": "defense.will",
             "value": 0,
             "formula": "max(1, @abilities.cha.mod)",
-            "condition": "against Use the Force checks",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "versusKinds": [
+              "useTheForce"
+            ]
           }
         ],
         "action": "",

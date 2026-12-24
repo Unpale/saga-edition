@@ -11,7 +11,27 @@
     "power": "",
     "action": "",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Everyone within reach",
+        "applies": "self",
+        "duration": "thisTurn",
+        "endsOn": "attackAction",
+        "grants": "meleeAttack",
+        "modifiers": [
+          {
+            "value": 0,
+            "condition": "every opponent in reach",
+            "target": "attack.shape",
+            "shape": "reach",
+            "when": [
+              "melee"
+            ],
+            "confirm": true
+          }
+        ]
+      }
+    ],
     "description": "<p>Use it when you bring an opponent to 0 hit points: make one more melee attack at once against every opponent within your reach. It works as Cleave does in all else.</p>"
   },
   "effects": [],

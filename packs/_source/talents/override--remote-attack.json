@@ -17,18 +17,34 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
-        "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "May make one melee or ranged attack now, using {source}'s Intelligence modifier on the attack roll.",
-        "modifiers": [],
-        "action": ""
+        "label": "A droid attacks",
+        "applies": "target",
+        "onlyKind": "droid",
+        "duration": "round",
+        "endsOn": "attack",
+        "grants": "attack",
+        "grantTo": "other",
+        "modifiers": [
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.str.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "attack.melee"
+          },
+          {
+            "value": 0,
+            "formula": "max(0, @abilities.int.mod - @recipient.abilities.dex.mod)",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "target": "attack.ranged"
+          }
+        ],
+        "text": ""
       }
     ],
     "grantedSkills": [],

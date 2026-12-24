@@ -30,7 +30,8 @@
         "modifiers": [
           {
             "target": "damage.melee",
-            "extraDamage": "1d6"
+            "extraDamage": "1d6",
+            "extraType": "fire"
           }
         ],
         "action": ""

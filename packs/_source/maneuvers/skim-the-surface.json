@@ -37,6 +37,8 @@
     "modifiers": [],
     "description": "<p>You dive under a large ship's shields and make one attack that ignores its Shield Rating, at a penalty set by your check.</p>",
     "does": "attack",
-    "ignoresShield": true
+    "ignoresShield": true,
+    "collides": "failed",
+    "gunnersToo": true
   }
 }

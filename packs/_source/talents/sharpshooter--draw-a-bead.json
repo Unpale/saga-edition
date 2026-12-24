@@ -52,7 +52,10 @@
         "addTo": "",
         "text": "Designated by {source}: their damaging ranged hits add their Dexterity bonus. Ends when unconscious, dead or out of their sight.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "markLimit": 1,
+        "uses": "1",
+        "usesPer": "round"
       }
     ],
     "grantedSkills": [],

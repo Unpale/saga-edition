@@ -29,7 +29,7 @@
         "used": 0,
         "target": "attack.melee",
         "value": 2,
-        "condition": "Tool Frenzy attack (-2 Reflex until your next turn)",
+        "condition": "Tool Frenzy",
         "group": "",
         "useSkill": "",
         "when": [
@@ -62,7 +62,11 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "free",
+        "trigger": "attack",
+        "triggerTags": [
+          "Tool Frenzy"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

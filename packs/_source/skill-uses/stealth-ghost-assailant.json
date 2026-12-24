@@ -42,7 +42,7 @@
       {
         "label": "Flat-footed against you",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",

@@ -183,7 +183,8 @@
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack that deals extra dice of damage, set by the check, if it hits.</p>",
     "attacks": 1,
-    "range": 1
+    "range": 1,
+    "notDarkWith": "Juyo"
   },
   "effects": [],
   "folder": null,

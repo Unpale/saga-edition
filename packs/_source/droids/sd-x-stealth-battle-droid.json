@@ -402,6 +402,16 @@
           "Vehicular Combat",
           "Vehicular Surge",
           "Wilderness First Aid"
+        ],
+        "conditionalFeats": [
+          {
+            "feat": "Shake It Off",
+            "skill": "endurance",
+            "needsFeat": "",
+            "ability": "con",
+            "atLeast": 13,
+            "bab": 0
+          }
         ]
       },
       "effects": [],
@@ -432,33 +442,36 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
+        "modifiers": [],
+        "effects": [
           {
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "target": "attack.ranged",
-            "value": 5,
-            "condition": "aimed as a full-round action, target still in sight",
-            "group": "",
-            "useSkill": "",
-            "when": [
-              "aim"
-            ],
+            "label": "Full-round aim",
+            "applies": "self",
             "action": "fullRound",
-            "confirm": true,
-            "state": [],
-            "dice": 0
+            "duration": "turnEnd",
+            "endsOn": "attack",
+            "text": "+5 on the next attack against the target aimed at, while it stays in sight.",
+            "modifiers": [
+              {
+                "target": "attack.ranged",
+                "value": 5,
+                "versus": "target",
+                "unless": [
+                  "notProficient"
+                ]
+              },
+              {
+                "target": "action.aim",
+                "action": "free"
+              },
+              {
+                "target": "damage.ranged",
+                "value": 0,
+                "versus": "target"
+              }
+            ]
           }
         ],
-        "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
@@ -466,7 +479,8 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "shortcut": "combat"
       },
       "effects": [],
       "folder": null,
@@ -1133,17 +1147,23 @@
         "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
         "effects": [
           {
-            "label": "Take an attack on an ally beside you",
+            "label": "Shield an ally beside you",
+            "applies": "target",
+            "duration": "round",
+            "action": "swift",
+            "uses": "1",
+            "usesPer": "round",
+            "usesKey": "shield",
+            "text": "Attacks on you may target {source} instead."
+          },
+          {
+            "label": "Take this attack on the ally you shield",
             "applies": "self",
             "duration": "manual",
-            "text": "",
-            "modifiers": [],
             "trigger": "allyAttacked",
-            "within": 1,
-            "action": "swift",
-            "redirects": "me",
-            "uses": "1",
-            "usesPer": "round"
+            "triggerAboutHas": "Harm's Way",
+            "asks": true,
+            "redirects": "me"
           }
         ],
         "maxUses": 1,

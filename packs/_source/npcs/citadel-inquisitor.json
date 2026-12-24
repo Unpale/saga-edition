@@ -485,10 +485,14 @@
           {
             "label": "Tumbled past",
             "applies": "target",
-            "duration": "round",
+            "duration": "thisTurn",
             "endsOn": "attack",
             "text": "{source} tumbled past: +2 competence bonus on their next attack against this creature this turn.",
-            "modifiers": []
+            "modifiers": [],
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "acrobatics-tumble"
+            ]
           }
         ],
         "bonusTrainedSkills": 0,
@@ -1199,7 +1203,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, you and allies within 6 squares gain +1 to all defenses until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, you and allies within 6 squares gain +1 Force bonus to all defenses until the encounter ends. An ally has it only while within 6 squares of you. It ends if you fall unconscious or die.</p>",
         "effects": [
           {
             "label": "Allies",
@@ -1211,7 +1215,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "Lasts while within 6 squares of {source}.",
+            "text": "",
             "modifiers": [
               {
                 "target": "defense.all",
@@ -1219,7 +1223,10 @@
                 "type": "force",
                 "condition": "",
                 "group": "",
-                "useSkill": ""
+                "useSkill": "",
+                "nearSquares": 6,
+                "nearWho": "ally",
+                "nearOnly": "giver"
               }
             ],
             "action": "",
@@ -1274,7 +1281,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since your last turn. Against autofire or Force lightning, success halves the damage instead.</p>",
+        "description": "<p>As a reaction with an ignited lightsaber, negate a ranged attack you are aware of with a Use the Force check against the attack roll. Take a cumulative -5 for each Block or Deflect since the beginning of your last turn. Not while flat-footed. Spend a Force Point to protect an adjacent character.</p><p>Against autofire or Force Lightning, success means half damage on a hit and none on a miss. Attacks by Colossal (Frigate) or larger vehicles cannot be deflected, unless made with a point-defense weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1335,7 +1342,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, spend a Force Point to hide up to your class level in creatures for 1 minute. Make a Use the Force check against the Will Defense of anyone who would see them; if you succeed the hidden creatures have total concealment. Ends if a hidden creature attacks.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, spend a Force Point to hide up to your class level in creatures in sight for up to 1 minute. Make a Use the Force check against the Will Defense of each opponent who comes to see any of them; if you equal or beat it, all the hidden creatures have total concealment from that opponent. It ends at once if a hidden creature attacks.</p><p>You can instead hide one vehicle you are aboard, if its size penalty is no greater than your heroic level.</p>",
         "effects": [
           {
             "label": "",
@@ -1351,7 +1358,9 @@
             "modifiers": [],
             "action": "",
             "endsOn": "attack",
-            "endsTogether": true
+            "endsTogether": true,
+            "cost": "forcePoint",
+            "marksAs": "Force Haze"
           }
         ],
         "maxUses": 1,
@@ -1748,7 +1757,7 @@
           {
             "label": "DC 15: +2 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1779,7 +1788,7 @@
           {
             "label": "DC 20: +4 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1810,7 +1819,7 @@
           {
             "label": "DC 25: +6 melee attack and damage",
             "applies": "self",
-            "duration": "round",
+            "duration": "thisTurn",
             "steps": 0,
             "tempHp": "",
             "on": "",
@@ -1837,6 +1846,27 @@
               }
             ],
             "atResult": 25
+          },
+          {
+            "applies": "self",
+            "duration": "encounter",
+            "cost": "forcePoint",
+            "label": "Force Point: until the end of the encounter",
+            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "modifiers": [
+              {
+                "target": "attack.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              },
+              {
+                "target": "damage.melee",
+                "value": 0,
+                "formula": "min(6, 2 * floor((@total - 10) / 5))",
+                "type": "rage"
+              }
+            ]
           }
         ],
         "description": "<p>You fly into a rage that adds a rage bonus to your melee attack rolls and melee damage rolls until the end of your turn. The check result sets the size of the bonus.</p>",
@@ -1881,7 +1911,7 @@
           }
         ],
         "damage": "",
-        "halfOnMiss": false,
+        "halfOnMiss": true,
         "special": "Spend a Force Point to deal +2d6 damage. Maintain as a standard action each round with a new Use the Force check to keep damaging the target. If you take damage while maintaining it, make a Use the Force check (DC 15 + damage taken) or it ends. Targets larger than Medium add to Fortitude Defense against this power: Large +5, Huge +10, Gargantuan +20, Colossal +50.",
         "action": "standard",
         "actionTimes": 1,
@@ -1938,7 +1968,8 @@
         "description": "<p>Choke or crush a target. The fixed DC reached sets the damage; the full effect applies only if the check also equals or exceeds the target's Fortitude Defense. Otherwise the target takes half damage, acts normally and the power cannot be maintained.</p>",
         "sizeBonus": true,
         "maintain": "standard",
-        "maintainHurt": true
+        "maintainHurt": true,
+        "keepNeedsHit": true
       },
       "effects": [],
       "folder": null,
@@ -2131,12 +2162,40 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Negate the attack",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0
+          },
+          {
+            "label": "Negate the attack",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurtDrop",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0
+          }
+        ],
         "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",
-        "answers": [
-          "attacked",
-          "hurt"
-        ]
+        "answers": []
       },
       "effects": [],
       "folder": null,
@@ -2180,7 +2239,8 @@
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
-        ]
+        ],
+        "rebukes": true
       },
       "effects": [],
       "folder": null,

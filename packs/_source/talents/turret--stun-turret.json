@@ -19,18 +19,18 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
         "applies": "self",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "Blaster Turret I",
-        "text": "Turret may deal stun damage instead of normal damage.",
-        "modifiers": [],
-        "action": ""
+        "duration": "manual",
+        "label": "Stun shot",
+        "action": "free",
+        "needsEffect": "Blaster Turret I",
+        "uses": "1",
+        "usesPer": "round",
+        "strikes": "3d6",
+        "strikeVersus": "reflex",
+        "strikeAttack": "@bab + @abilities.int.mod",
+        "strikeWithin": 60,
+        "damageKind": "stun"
       }
     ],
     "grantedSkills": [],

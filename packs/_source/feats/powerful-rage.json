@@ -10,7 +10,7 @@
     "repeatable": false,
     "limit": "",
     "used": false,
-    "activatable": true,
+    "activatable": false,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
@@ -33,7 +33,10 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "state": [
+          "raging"
+        ]
       },
       {
         "target": "skill.climb",
@@ -52,7 +55,10 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "state": [
+          "raging"
+        ]
       },
       {
         "target": "skill.jump",
@@ -71,7 +77,10 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "state": [
+          "raging"
+        ]
       },
       {
         "target": "skill.swim",
@@ -90,14 +99,17 @@
         "max": 1,
         "used": 0,
         "when": [],
-        "action": ""
+        "action": "",
+        "state": [
+          "raging"
+        ]
       }
     ],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+4 on Strength checks and Strength-based skill checks while raging. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab.</em></p>",
+    "description": "<p>+4 on Strength checks and Strength-based skill checks while raging.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

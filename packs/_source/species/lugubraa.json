@@ -94,7 +94,7 @@
         "useSkill": "",
         "when": [],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
         "dice": 0
       },

@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>A creature it damages with a melee attack is attacked at +11 against its Will Defense at the start of its next turn. On a hit, that creature must include its nearest ally in an attack during that turn.</p>",
+    "description": "<p>A creature it damages with a melee attack is attacked at +11 against its Will Defense at the start of each of its turns. On a hit, that creature must include its nearest ally in an attack during that turn; on a miss it acts as it likes. A miss by 5 or more ends the madness. Mind-affecting.</p>",
     "attack": 11,
     "defense": "will",
     "onDamage": [
@@ -12,7 +12,15 @@
     ],
     "effect": "Must include its nearest ally in an attack this turn.",
     "trigger": "It damages a creature with a melee attack.",
-    "waits": true
+    "waits": true,
+    "kinds": [
+      "mindAffecting"
+    ],
+    "keywords": [
+      "Mind-Affecting"
+    ],
+    "recurs": "turnStart",
+    "endsOnMissBy": 5
   },
   "flags": {
     "saga-edition": {

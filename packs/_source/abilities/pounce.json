@@ -14,15 +14,26 @@
         "group": "",
         "useSkill": "",
         "type": ""
+      }
+    ],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Attack after the jump",
+        "grants": "meleeAttack"
       },
       {
-        "target": "attack.melee",
-        "value": 0,
-        "formula": "",
-        "condition": "Pounce: after jumping next to an enemy, attacks at once; on a hit may Trip it as a free action without provoking",
-        "group": "",
-        "useSkill": "",
-        "type": ""
+        "applies": "target",
+        "duration": "manual",
+        "label": "Trip",
+        "trigger": "hit",
+        "triggerTags": [
+          "pounce"
+        ],
+        "trips": 0,
+        "freeTrip": true,
+        "asks": true
       }
     ]
   },

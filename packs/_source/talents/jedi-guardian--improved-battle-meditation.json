@@ -16,7 +16,23 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "action.effect",
+        "action": "swift",
+        "onlyFor": [
+          "Battle Meditation"
+        ]
+      },
+      {
+        "target": "effect.within",
+        "value": 6,
+        "onlyFor": [
+          "Battle Meditation",
+          "Defensive Circle"
+        ]
+      }
+    ],
     "effects": [
       {
         "label": "",
@@ -38,7 +54,8 @@
             "useSkill": ""
           }
         ],
-        "action": ""
+        "action": "free",
+        "within": 12
       }
     ],
     "grantedSkills": [],

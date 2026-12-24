@@ -18,12 +18,16 @@
     "modifiers": [
       {
         "target": "skill.all",
-        "value": 0,
+        "value": 1,
         "formula": "",
         "type": "",
-        "condition": "Orphaned: a Force Point on an untrained skill check adds +1d6 more",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "forcePlus",
+        "onlyFor": [
+          "untrained"
+        ]
       }
     ],
     "grantsFeats": [],
