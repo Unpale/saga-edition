@@ -10940,6 +10940,17 @@
         "crystalField": "Crystal Field",
         "breathingNebula": "Breathing Nebula",
         "twinWorlds": "Twin Worlds"
+      },
+      "brightness": "Brightness (%)",
+      "move": {
+        "title": "Move the Backdrop",
+        "on": "Drag the world and its suns on the map. Press Move the Backdrop again when they stand right.",
+        "off": "The backdrop stays where it is."
+      },
+      "handle": {
+        "world": "World",
+        "sun1": "First sun",
+        "sun2": "Second sun"
       }
     }
   }

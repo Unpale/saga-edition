@@ -4,8 +4,9 @@ import fs from "node:fs";
 const root = process.argv[2];
 const at = file => pathToFileURL(`${root}/module/${file}`);
 const { seedOf, rng, rgbOf, lightFrom, textureSize, driftAt, WORLD_KINDS } = await import(at("backdrop-parts.mjs"));
-const { registerBackdrop, backdrops, cleanBackdrop, backdropOf, optionsFor, fieldShown, makeBackdrop, GROUPS } = await import(at("backdrop.mjs"));
-const { registerLooks, worldFields, worldOf } = await import(at("backdrop-looks.mjs"));
+globalThis.Hooks ??= { on() {} };
+const { registerBackdrop, backdrops, cleanBackdrop, backdropOf, optionsFor, fieldShown, makeBackdrop, GROUPS, brightnessOf, handlesOf, movedValue, moveHandle, shownAt, hasHandles } = await import(at("backdrop.mjs"));
+const { registerLooks, worldFields, worldOf, worldHandles } = await import(at("backdrop-looks.mjs"));
 let pass = 0, fail = 0;
 const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
 const near = (n, a, b, by = 1e-6) => eq(n, a.map((v, i) => Math.abs(v - b[i]) < by), a.map(() => true));
@@ -51,9 +52,9 @@ eq("every group has its name", GROUPS.filter(g => typeof worded(`SAGA.Backdrop.g
 let threw = false; try { registerBackdrop("bad", { label: "x" }); } catch ( err ) { threw = true; }
 eq("a look must be able to make", threw, true);
 
-eq("no flag, no backdrop", backdropOf({ flags: {} }), { kind: "", seed: 1, options: {} });
+eq("no flag, no backdrop", backdropOf({ flags: {} }), { kind: "", seed: 1, options: {}, brightness: 100 });
 eq("an unknown look is none", cleanBackdrop({ kind: "nowhere", seed: 5 }).kind, "");
-eq("a flag read whole", backdropOf({ flags: { "saga-edition": { backdrop: { kind: "comet", seed: "12.7", options: { a: 1 } } } } }), { kind: "comet", seed: 12, options: { a: 1 } });
+eq("a flag read whole", backdropOf({ flags: { "saga-edition": { backdrop: { kind: "comet", seed: "12.7", options: { a: 1 } } } } }), { kind: "comet", seed: 12, options: { a: 1 }, brightness: 100 });
 
 // A look's options: every field a value of its kind, within its limits.
 const def = { fields: [{ key: "size", type: "range", min: 2, max: 600, initial: 45 }, { key: "air", type: "bool", initial: true }, { key: "tint", type: "tint", initial: "#6aa8ff" },
@@ -82,5 +83,23 @@ eq("a look is handed what it needs", [!!made, got.width, got.height, got.seed, g
 eq("no look, nothing built", makeBackdrop({ kind: "" }, { width: 1, height: 1, PIXI: {} }), null);
 registerBackdrop("empty", { label: "x", make: () => ({}) });
 eq("nothing to show, nothing built", makeBackdrop({ kind: "empty" }, { width: 1, height: 1, PIXI: {} }), null);
+
+// Brightness: 100 as made, never brighter, never black.
+eq("brightness held to its limits", [brightnessOf(undefined), brightnessOf("55"), brightnessOf(3), brightnessOf(400), brightnessOf("dim")], [100, 55, 10, 100, 100]);
+eq("stored with the backdrop", backdropOf({ flags: { "saga-edition": { backdrop: { kind: "comet", brightness: 40 } } } }).brightness, 40);
+
+// Handles: from the stored hundredths to pixels and back.
+const wdef = { fields: worldFields({ x: 50, y: 50, sun1x: -20, sun1y: 10 }), handles: worldHandles() }, wo = optionsFor(wdef, {});
+const hs = handlesOf(wdef, wo, 4000, 3000);
+eq("the world and its one sun", hs.map(h => [h.id, h.x, h.y]), [["world", 2000, 1500], ["sun1", -800, 300]]);
+eq("the second sun's handle only with two suns", handlesOf(wdef, { ...wo, suns: "2" }, 4000, 3000).map(h => h.id), ["world", "sun1", "sun2"]);
+eq("dragged a tenth of the side", movedValue(50, 400, 4000, { min: -300, max: 400, step: 1 }), 60);
+eq("in the field's steps", movedValue(50, 410, 4000, { step: 5 }), 60);
+eq("never past its limits", [movedValue(390, 4000, 4000, { min: -300, max: 400 }), movedValue(-290, -4000, 4000, { min: -300, max: 400 })], [400, -300]);
+const dragged = moveHandle(wdef, wo, hs[1], 1200, -300, 4000, 3000);
+eq("only that handle's place changes", [dragged.sun1x, dragged.sun1y, dragged.x, dragged.y, wo.sun1x], [10, 0, 50, 50, -20]);
+eq("there and back", handlesOf(wdef, dragged, 4000, 3000)[1].x, 400);
+eq("a handle off the map is shown at its edge", [shownAt(-800, 300, { x: 0, y: 0, width: 4000, height: 3000 }, 50), shownAt(2000, 1500, { x: 0, y: 0, width: 4000, height: 3000 }, 50)], [{ x: 50, y: 300 }, { x: 2000, y: 1500 }]);
+eq("which looks can be moved by hand", [hasHandles({ kind: "planet" }), hasHandles({ kind: "lowOrbit" }), hasHandles({ kind: "comet" }), hasHandles({ kind: "" })], [true, true, false, false]);
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

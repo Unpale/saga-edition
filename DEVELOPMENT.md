@@ -2046,3 +2046,16 @@ with `worldOf()` (in `backdrop-looks.mjs`).
 choose a look, save. To look at the looks outside Foundry, serve the system folder and load a page that imports
 `module/backdrop.mjs`, calls `registerLooks(registerBackdrop)` and `makeBackdrop(data, { width, height, PIXI, renderer })`
 with PIXI 7 from Foundry's own `node_modules`.
+
+**Brightness.** The flag also carries `brightness` (10 to 100, hundredths; `brightnessOf` holds it there): a black veil over the
+whole backdrop, so it works for any look, with a slider in the tab and in the preview. It only dims.
+
+**Moving it by hand.** A look may name parts that can be dragged: `handles: [{ id, x, y, label, when? }]`, `x` and `y` being the keys
+of two range fields holding a place in hundredths of the map (`worldHandles()` gives the world and its suns; every look built on
+`worldFields()` has them). The GM Tools entry "Move the Backdrop" (`addTool`, shown only while the viewed scene has such a look)
+switches the handles on and off for that GM; `addTool` makes plain buttons, so the same press does both and a notice says which.
+The handles are faint rings in `canvas.controls`, the only things that take the pointer, and the press does not reach the map
+(`stopPropagation`, as doors do). A drag works by how far the pointer went, not where it is, so a handle shown at the map's edge
+for a sun far outside moves without a jump. While dragging, the look is rebuilt locally a few times a second with the place as
+it stands (`draw(over)`); on release there is one `setBackdrop`. A look with the same seed keeps its clock through a redraw.
+The sums are `handlesOf`, `movedValue`, `moveHandle`, `shownAt`, `hasHandles`, tested in `bkd.mjs`.

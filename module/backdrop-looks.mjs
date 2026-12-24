@@ -33,6 +33,12 @@ export function worldFields(d = {}) {
   ];
 }
 
+/** What of such a look can be dragged into place on the map: the world, and each sun it has. */
+export function worldHandles() {
+  return [{ id: "world", x: "x", y: "y", label: T("handle.world") }, { id: "sun1", x: "sun1x", y: "sun1y", label: T("handle.sun1") },
+    { id: "sun2", x: "sun2x", y: "sun2y", label: T("handle.sun2"), when: { key: "suns", is: 2 } }];
+}
+
 /** Where the world and the suns stand in pixels, and how each sun's light falls on the world. */
 export function worldOf(o, width, height) {
   const world = { x: width * o.x / 100, y: height * o.y / 100, radius: Math.max(4, height * o.size / 200) };
@@ -741,5 +747,5 @@ const LOOKS = {
 
 /** Give every look of the system to the framework. */
 export function registerLooks(register) {
-  for ( const [key, def] of Object.entries(LOOKS) ) register(key, { label: T(`looks.${key}`), ...def });
+  for ( const [key, def] of Object.entries(LOOKS) ) register(key, { label: T(`looks.${key}`), ...(def.fields?.some(f => f.key === "sun1x") ? { handles: worldHandles() } : {}), ...def });
 }
