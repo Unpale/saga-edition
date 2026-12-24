@@ -10857,6 +10857,10 @@
       "dice": "+{n} dice",
       "die": "+1 die",
       "rounds": "{n} rounds"
+    },
+    "Theme": {
+      "name": "Foundry in the System's Look",
+      "hint": "The sidebar, the chat, the hotbar, the tools beside the map and every other window wear the look of the sheets. Only on this computer."
     }
   }
 }

@@ -100,6 +100,7 @@ import { registerUnleashed } from "./module/unleashed.mjs";
 import { registerFollowers } from "./module/followers.mjs";
 import { registerApprentices } from "./module/apprentice.mjs";
 import { registerHolocrons } from "./module/holocron.mjs";
+import { registerTheme } from "./module/theme.mjs";
 import { applyDamageTo } from "./module/damage.mjs";
 import { VehicleData, VehicleSystemData } from "./module/data/vehicle.mjs";
 import { SagaVehicleSheet } from "./module/sheets/vehicle-sheet.mjs";
@@ -234,6 +235,7 @@ Hooks.once("init", () => {
   registerDice();
   registerGamble();
   registerSounds();
+  registerTheme();
   registerSoundMenu();
   registerToolbar();
   registerSenses();
