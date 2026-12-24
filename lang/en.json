@@ -10857,6 +10857,44 @@
       "dice": "+{n} dice",
       "die": "+1 die",
       "rounds": "{n} rounds"
+    },
+    "Loot": {
+      "spoils": "Spoils",
+      "title": "On {name}",
+      "for": "Taken by",
+      "holds": "Into a Hold",
+      "nobody": "No character of yours",
+      "players": "Open to the players",
+      "weapons": "Weapons",
+      "armor": "Armor",
+      "gear": "Gear",
+      "take": "Take",
+      "takeOne": "Take {name}",
+      "howMany": "How many: {name}",
+      "everything": "Take Everything",
+      "empty": "Nothing left to take.",
+      "noPurse": "Credits go to a character",
+      "shots": "{left}/{full} shots",
+      "unlicensed": "Unlicensed",
+      "licence": "Licence",
+      "licences": {
+        "unknown": "Not recorded",
+        "held": "Held",
+        "none": "None (carried unlicensed)"
+      },
+      "thing": "{n} thing",
+      "things": "{n} things",
+      "nothing": "Nothing left",
+      "away": "Out of reach",
+      "noDead": "No dead enemies on this map.",
+      "show": "Show the Players",
+      "noneShown": "None of them is open to the players.",
+      "open": "Loot",
+      "notOpen": "There is nothing for you to take there.",
+      "gone": "That is no longer there.",
+      "history": "Taken from {name}",
+      "lost": "Taken by {name}",
+      "told": "{who} took from {name}: {what}."
     }
   }
 }

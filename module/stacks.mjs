@@ -47,7 +47,9 @@ export function stacksWith(existing, incoming) {
   return STACKING.includes(existing.type) && (existing.type === incoming.type) && !!existing.system?.stackable && !!incoming.system?.stackable
     && (existing.name.trim().toLowerCase() === incoming.name.trim().toLowerCase())
     // (What lies on the floor is a line of its own.)
-    && ((existing.system?.carry === "dropped") === (incoming.system?.carry === "dropped"));
+    && ((existing.system?.carry === "dropped") === (incoming.system?.carry === "dropped"))
+    // (Nor does what is carried without a licence join what is not.)
+    && ((existing.system?.licence === "none") === (incoming.system?.licence === "none"));
 }
 
 /** A count changed by a step, never under nothing. */
