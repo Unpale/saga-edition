@@ -420,11 +420,22 @@ a fight, sounds for each scenery, saved presets, a random scenery.
 - **Mission briefing table.** A holographic display of a picture the GM chooses (a base, a planet, a ship), with markers
   the GM drops on it while the plan is talked through.
 - **Galaxy map with a route.** The GM clicks the destination; the astrogation check is rolled, and the route is drawn
-  with the time the journey takes. A failed check shows where the ship really came out.
+  with the time the journey takes (travel is never instant). Where the ship really comes out, and whatever happens on
+  the way, is the GM's to say: the map offers no events of its own.
 - **Start-of-session screen.** Shown when a session begins: what the party did last time (enemies defeated, critical
   hits, Force Points spent, credits earned, experience awarded), gathered by itself during that session.
 - **Looting the dead.** On any dead enemy's token: take what it was carrying, by what is on its sheet. A weapon taken
   this way brings no licence with it: whoever takes one of a kind they hold no licence for carries it unlicensed.
+- **Planet arrival card.** When the party arrives at a world, the players see a card with its facts: gravity, atmosphere,
+  climate. Those facts then hold for scenes on that world by themselves, through the gravity and atmosphere rules already
+  built. Goes with the galaxy map and uses the planet's picture.
+- **Sensor scan card.** Scanning a ship with Use Computer gives a card of what the scan found, exactly as the rules for
+  using sensors have it (read the rule first: what each result reveals, the action, the range, what hinders it).
+- **The ship's sheet as the crew's display.** In a space fight the vehicle sheet must be enough for the whole crew:
+  shields, hull, condition and who sits at which station at a glance. Go through it with that in mind and improve it
+  where it falls short; no separate panel.
+
+Not wanted: events offered on a hyperspace route; a special action for boarding (done by hand).
 
 ## The Force
 
