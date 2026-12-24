@@ -1,0 +1,605 @@
+/*
+ * The whole of Foundry in the system's look (module/theme.mjs, STYLE.md).
+ *
+ * Everything here applies only under body.saga-theme, the class the client setting "Foundry in the System's Look" puts on the
+ * body: with the setting off, not one rule of this file matches.
+ *
+ * Two layers:
+ *   variables.saga   Foundry's own CSS variables, set to the system's colours. It comes after Foundry's two theme layers
+ *                    (variables.base, variables.themes), so it holds whichever of Foundry's colour schemes a user picked,
+ *                    and before every rule of Foundry's, so wherever Foundry sets a variable for one particular part, that still wins.
+ *   system.theme     The shapes: lines, corners, type. A sub-layer of the system's layer: it beats Foundry's own rules
+ *                    whatever their selectors, loses to every rule in saga.css and hud.css, and loses to any module's styles.
+ *
+ * This file is listed in system.json with "layer": null so that these two layers are the top-level ones.
+ * Windows of the system itself (.saga, .saga-dialog) have their look from saga.css; the parts written for window contents skip them.
+ */
+
+/* ================================================================================================================
+   1. Variables
+   ================================================================================================================ */
+@layer variables.saga {
+
+  /* The system's own colours and type (the table in STYLE.md), for every part of the program and for modules to use. */
+  body.saga-theme {
+    --saga-hull: #18202c; --saga-panel: #222c3b; --saga-well: #10161f; --saga-line: #36435a; --saga-edge: #647590;
+    --saga-text: #e9e4d4; --saga-dim: #9eabbf; --saga-amber: #f0a83a; --saga-cyan: #6ad3e6; --saga-alert: #f07a66; --saga-ok: #5fb3a1;
+    --saga-display: "Saga Credit", "Bruno Ace", "Signika", sans-serif; --saga-body: "Saga Credit", "Signika", "Segoe UI", sans-serif; --ctl: 26px;
+    /* What lies on the map rather than in a window: the same faces, a little of the map showing through. */
+    --saga-glass: color-mix(in srgb, var(--saga-well) 90%, transparent);
+    --saga-glass-hull: color-mix(in srgb, var(--saga-hull) 95%, transparent);
+    --saga-tint: color-mix(in srgb, var(--saga-amber) 12%, var(--saga-panel));
+    --saga-bracket: var(--saga-edge);
+
+    /* Foundry's palette. Its "cool" colours are its dark faces, "warm" its accent, "light" its text on dark. */
+    --color-cool-5: var(--saga-well);
+    --color-cool-5-25: color-mix(in srgb, var(--saga-well) 25%, transparent);
+    --color-cool-5-50: color-mix(in srgb, var(--saga-well) 50%, transparent);
+    --color-cool-5-75: color-mix(in srgb, var(--saga-well) 75%, transparent);
+    --color-cool-5-90: color-mix(in srgb, var(--saga-well) 90%, transparent);
+    --color-cool-4: var(--saga-panel);
+    --color-cool-3: var(--saga-edge);
+    --color-warm-1: var(--saga-amber);
+    --color-warm-2: var(--saga-amber);
+    --color-warm-3: color-mix(in srgb, var(--saga-amber) 45%, var(--saga-well));
+    --color-light-1: #f5f1e4;
+    --color-light-2: var(--saga-text);
+    --color-light-3: #d6d3c8;
+    --color-light-4: #b9c2d0;
+    --color-light-5: var(--saga-dim);
+    --color-light-6: var(--saga-edge);
+
+    --color-level-info: var(--saga-cyan);
+    --color-level-info-bg: var(--saga-hull);
+    --color-level-info-border: var(--saga-cyan);
+    --color-level-success: var(--saga-ok);
+    --color-level-success-bg: var(--saga-hull);
+    --color-level-success-border: var(--saga-ok);
+    --color-level-warning: var(--saga-amber);
+    --color-level-warning-bg: var(--saga-hull);
+    --color-level-warning-border: var(--saga-amber);
+    --color-level-error: var(--saga-alert);
+    --color-level-error-bg: var(--saga-hull);
+    --color-level-error-border: var(--saga-alert);
+
+    --color-scrollbar: var(--saga-edge);
+    --color-scrollbar-track: transparent;
+    --color-shadow-primary: var(--saga-amber);
+    --color-shadow-highlight: var(--saga-amber);
+    --color-text-hyperlink: var(--saga-amber);
+    --color-text-accent: var(--saga-amber);
+
+    /* Type: headings in the display face, small; everything else in the body face. No serif, no fantasy faces. */
+    --font-serif: var(--saga-body);
+    --font-blockquote: var(--saga-body);
+    --font-h1: var(--saga-display); --font-h2: var(--saga-display); --font-h3: var(--saga-body);
+    --font-h4: var(--saga-body); --font-h5: var(--saga-body); --font-h6: var(--saga-body);
+    --font-h1-size: 1.375rem; --font-h2-size: 1.0625rem; --font-h3-size: 1rem;
+    --font-h4-size: 0.875rem; --font-h5-size: 0.8125rem; --font-h6-size: 0.75rem;
+
+    --input-height: var(--ctl);
+  }
+
+  /* The system's own windows keep the measures they were drawn with. */
+  body.saga-theme :is(.application.saga, .saga-dialog) { --input-height: 2rem; }
+  body.saga-theme :is(.application.saga, .saga-dialog) :is(a.button, button, kbd) { --button-size: 2em; }
+
+  /* What Foundry's two colour schemes set, set once for both: the look is dark whichever was picked. */
+  body.saga-theme, body.saga-theme .themed {
+    --color-scheme: dark;
+    --color-text-emphatic: var(--color-light-1);
+    --color-text-primary: var(--saga-text);
+    --color-text-secondary: var(--color-light-3);
+    --color-text-subtle: var(--saga-dim);
+    --color-text-selection: var(--saga-well);
+    --color-text-selection-bg: var(--saga-amber);
+    --hr-border: 0;
+    --hr-gradient: linear-gradient(90deg, var(--saga-line), transparent);
+    --fa-inverse: var(--saga-well);
+    --chat-input-border: none;
+    --table-background-color: transparent;
+    --table-header-bg-color: var(--saga-well);
+    --table-header-border-color: var(--saga-line);
+    --table-header-text-color: var(--saga-dim);
+    --table-row-color-even: transparent;
+    --table-row-color-odd: transparent;
+    --table-row-color-highlight: var(--saga-tint);
+    --content-link-background: var(--saga-panel);
+    --content-link-border-color: var(--saga-line);
+    --content-link-icon-color: var(--saga-dim);
+    --content-link-text-color: var(--saga-text);
+    --sidebar-background: var(--saga-glass-hull);
+    --sidebar-separator: 1px solid var(--saga-line);
+    --sidebar-entry-hover-bg: color-mix(in srgb, var(--saga-amber) 9%, transparent);
+    --sidebar-folder-color: var(--saga-panel);
+  }
+  @media (prefers-reduced-transparency) {
+    body.saga-theme, body.saga-theme .themed { --saga-glass: var(--saga-well); --saga-glass-hull: var(--saga-hull); --sidebar-background: var(--saga-hull); }
+  }
+
+  /* Windows */
+  body.saga-theme :is(.application, .window-app) {
+    --background: var(--saga-hull);
+    --color-header-background: var(--saga-well);
+    --color-border: var(--saga-line);
+    --color-tabs-border: var(--saga-line);
+    --color-fieldset-border: var(--saga-line);
+    --color-form-hint: var(--saga-dim);
+    --color-form-hint-hover: var(--saga-dim);
+    --color-form-label: var(--saga-text);
+    --color-form-label-hover: var(--saga-text);
+    --color-select-option-bg: var(--saga-well);
+    --color-data-border: var(--saga-line);
+    --color-data-background: var(--saga-well);
+  }
+
+  /* Fields: a sunken box with the edge colour, amber when typed in. */
+  body.saga-theme :is(input, select, textarea, code-mirror, formula-input, color-picker, file-picker, document-tags, string-tags, search, label.icon) {
+    --input-background-color: var(--saga-well);
+    --input-border-color: var(--saga-edge);
+    --input-box-shadow: none;
+    --input-text-color: var(--saga-text);
+    --input-placeholder-color: var(--saga-dim);
+    --input-focus-outline-color: var(--saga-amber);
+  }
+  body.saga-theme :is(input, select, textarea, code-mirror, formula-input, color-picker, file-picker, document-tags, string-tags):disabled,
+  body.saga-theme input[readonly], body.saga-theme :is(search, label.icon):has(> input:disabled) {
+    --input-background-color: var(--saga-hull);
+    --input-border-color: var(--saga-line);
+    --input-text-color: var(--saga-dim);
+  }
+  body.saga-theme :is(input[type="checkbox"], input[type="radio"]) {
+    --checkbox-checked-color: var(--saga-amber);
+    --checkbox-disabled-color: var(--saga-line);
+    --checkbox-background-color: var(--saga-line);
+    --checkbox-checkmark-color: #1a1205;
+  }
+  body.saga-theme input[type="range"] {
+    --range-track-color: var(--saga-well);
+    --range-track-border-color: var(--saga-edge);
+    --range-thumb-background-color: var(--saga-amber);
+    --range-thumb-border-color: var(--saga-well);
+  }
+  body.saga-theme :is(code, code.block) { --color-code-bg: var(--saga-well); --color-code-border: var(--saga-line); }
+  body.saga-theme section.secret { --color-secret-bg: color-mix(in srgb, var(--saga-amber) 7%, transparent); --color-revealed-bg: color-mix(in srgb, var(--saga-ok) 9%, transparent); --color-secret-border: var(--saga-amber); }
+
+  /* Buttons */
+  body.saga-theme :is(a.button, button, kbd) {
+    --button-size: var(--ctl);
+    --button-background-color: var(--saga-panel);
+    --button-border-color: var(--saga-line);
+    --button-text-color: var(--saga-text);
+    --button-focus-outline-color: var(--saga-amber);
+    --button-hover-background-color: var(--saga-tint);
+    --button-hover-border-color: var(--saga-line);
+    --button-hover-text-color: var(--color-light-1);
+  }
+  body.saga-theme :is(a.button, button, kbd)[disabled] {
+    --button-background-color: var(--saga-hull);
+    --button-border-color: var(--saga-line);
+    --button-text-color: var(--saga-dim);
+    --button-hover-background-color: var(--saga-hull);
+    --button-hover-border-color: var(--saga-line);
+    --button-hover-text-color: var(--saga-dim);
+  }
+  body.saga-theme :is(a.button, button).bright {
+    --button-background-color: var(--saga-amber);
+    --button-border-color: var(--saga-amber);
+    --button-text-color: #1a1205;
+    --button-hover-background-color: #f6b955;
+    --button-hover-border-color: #f6b955;
+    --button-hover-text-color: #1a1205;
+  }
+  body.saga-theme :is(a.button, button).bright:disabled {
+    --button-background-color: var(--saga-panel); --button-border-color: var(--saga-line); --button-text-color: var(--saga-dim);
+    --button-hover-background-color: var(--saga-panel); --button-hover-border-color: var(--saga-line); --button-hover-text-color: var(--saga-dim);
+  }
+
+  /* Editors */
+  body.saga-theme :is(.prosemirror, prose-mirror, #prosemirror-dropdown, .menu-dialog.prosemirror) {
+    --menu-background: var(--saga-well);
+    --dropdown-background: var(--saga-hull);
+    --dropdown-border: var(--saga-line);
+    --dialog-background: var(--saga-hull);
+    --dialog-border: var(--saga-line);
+    --color-control-hover: var(--saga-tint);
+    --color-form-label-hover: var(--saga-text);
+    --button-text-color: var(--saga-text);
+  }
+  body.saga-theme code-mirror {
+    --input-focus-text-color: var(--saga-text);
+    --gutter-background-color: var(--saga-hull);
+    --gutter-border-color: var(--saga-line);
+    --gutter-text-color: var(--saga-dim);
+    --active-line-color: color-mix(in srgb, var(--saga-panel) 60%, transparent);
+    --tooltip-background-color: var(--saga-hull);
+    --tooltip-text-color: var(--saga-text);
+    --syntax-code-bg-color: var(--saga-well);
+  }
+
+  /* Small things that float */
+  body.saga-theme #autocomplete {
+    --background-color: var(--saga-hull);
+    --border-color: var(--saga-line);
+    --active-background-color: var(--saga-tint);
+    --active-color: var(--color-light-1);
+  }
+  body.saga-theme #context-menu {
+    --background-color: var(--saga-hull);
+    --border-color: var(--saga-line);
+    --text-color: var(--saga-text);
+    --hover-text-color: var(--color-light-1);
+    --group-separator: var(--saga-line);
+    --hover-entry-border: transparent;
+    --hover-entry-background: var(--saga-tint);
+  }
+  body.saga-theme .compendium-directory { --header-mask: linear-gradient(black, transparent); --header-border: none; }
+
+  /* The buttons on the map: the tools on the left, the sidebar's tabs, the chat's and the hotbar's keys. */
+  body.saga-theme :is(.ui-control, .placeable-hud, #measurement .waypoint-label) {
+    --control-bg-color: var(--saga-glass);
+    --control-border-color: var(--saga-line);
+    --control-icon-color: var(--saga-text);
+    --control-hover-bg-color: var(--saga-well);
+    --control-hover-border-color: var(--saga-edge);
+    --control-hover-icon-color: var(--color-light-1);
+    --control-active-bg-color: var(--saga-well);
+    --control-active-border-color: var(--saga-amber);
+    --control-active-icon-color: var(--saga-amber);
+    --control-button-border-color: var(--saga-edge);
+    --control-button-hover-bg-color: var(--saga-tint);
+    --control-button-hover-border-color: var(--saga-amber);
+    --toggle-bg-color: var(--saga-glass);
+    --toggle-border-color: var(--saga-edge);
+    --toggle-active-bg-color: color-mix(in srgb, var(--saga-amber) 24%, var(--saga-well));
+    --toggle-active-border-color: var(--saga-amber);
+  }
+  body.saga-theme :is(.placeable-hud, #measurement .waypoint-label) {
+    --control-icon-color: var(--saga-text); --control-hover-icon-color: var(--color-light-1); --control-active-icon-color: var(--saga-amber);
+  }
+  body.saga-theme #hotbar {
+    --slot-color: var(--saga-glass);
+    --key-bg-color-empty: var(--saga-well);
+    --key-bg-color-full: var(--saga-well);
+    --key-text-color: var(--saga-dim);
+    --page-control-color: var(--saga-well);
+  }
+  body.saga-theme #chat-message {
+    --text-color: var(--saga-text);
+    --placeholder-color: var(--saga-dim);
+    --background-color: var(--saga-well);
+    --border-color: var(--saga-edge);
+  }
+  body.saga-theme #players {
+    --background-color: var(--saga-glass);
+    --border-color: var(--saga-line);
+    --text-color: var(--saga-dim);
+    --player-name-color: var(--saga-text);
+    --player-name-idle-color: var(--saga-dim);
+    --player-name-self-color: var(--color-light-1);
+    --color-rating-good: var(--saga-ok);
+    --color-rating-fair: var(--saga-amber);
+    --color-rating-poor: var(--saga-alert);
+  }
+  body.saga-theme #players button { --button-text-color: var(--saga-dim); --button-hover-text-color: var(--saga-amber); }
+  body.saga-theme .combat-tracker {
+    --active-input-bg-color: var(--saga-well);
+    --entry-hover-bg: color-mix(in srgb, var(--saga-amber) 7%, transparent);
+    --entry-active-bg: color-mix(in srgb, var(--saga-amber) 13%, transparent);
+    --token-effect-filter: none;
+  }
+  body.saga-theme :is(#token-hud, #measurement) { --hud-icon-filter: none; }
+  body.saga-theme #camera-views { --av-background-color: var(--saga-glass-hull); --av-border-color: var(--saga-line); }
+
+  /* A chat message nothing has dressed (the system dresses every one of its own, see "The chat card" in STYLE.md). */
+  body.saga-theme .chat-message {
+    --chat-message-background: var(--saga-hull);
+    --chat-message-border-color: var(--saga-line);
+    --color-whisper-background: var(--saga-hull); --color-whisper-border: var(--saga-amber);
+    --color-blind-background: var(--saga-hull); --color-blind-border: var(--saga-amber);
+    --color-emote-background: var(--saga-panel); --color-emote-border: var(--saga-line);
+  }
+
+  /* Windows of the older kind, as modules still open them: Foundry gives them a second, older set of variables. */
+  body.saga-theme.game .app {
+    --color-text-light-highlight: var(--color-light-1); --color-text-light-heading: var(--saga-text); --color-text-light-primary: var(--saga-text);
+    --color-text-dark-primary: var(--saga-text); --color-text-dark-secondary: var(--saga-dim); --color-text-dark-header: var(--saga-text); --color-text-dark-inactive: var(--saga-dim);
+    --color-text-primary: var(--saga-text); --color-text-emphatic: var(--color-light-1);
+    --color-text-hyperlink: var(--saga-amber); --color-text-selection: var(--saga-well); --color-text-selection-bg: var(--saga-amber);
+    --color-text-light-0: var(--color-light-1); --color-text-light-1: var(--color-light-1); --color-text-light-2: var(--saga-text); --color-text-light-3: var(--saga-text);
+    --color-text-light-4: var(--color-light-4); --color-text-light-5: var(--saga-dim); --color-text-light-6: var(--saga-dim); --color-text-light-7: var(--saga-dim);
+    --color-text-dark-1: var(--color-light-1); --color-text-dark-2: var(--saga-text); --color-text-dark-3: var(--saga-text); --color-text-dark-4: var(--color-light-4);
+    --color-text-dark-5: var(--saga-dim); --color-text-dark-6: var(--saga-dim);
+    --color-border-light-1: var(--saga-edge); --color-border-light-2: var(--saga-edge); --color-border-dark-1: var(--saga-line); --color-border-dark-2: var(--saga-line);
+    --color-border-dark-3: var(--saga-line); --color-border-dark-4: var(--saga-line); --color-border-dark-5: var(--saga-edge);
+    --color-border-light-highlight: var(--saga-edge); --color-border-light-primary: var(--saga-edge); --color-border-light-secondary: var(--saga-line); --color-border-light-tertiary: var(--saga-line);
+    --color-border-dark: var(--saga-line); --color-border-dark-primary: var(--saga-edge); --color-border-dark-secondary: var(--saga-line); --color-border-dark-tertiary: var(--saga-line);
+    --color-border-highlight: var(--saga-amber); --color-border-highlight-alt: var(--saga-amber);
+    --color-shadow-primary: var(--saga-amber); --color-shadow-highlight: var(--saga-amber); --color-shadow-dark: #000;
+    --color-underline-inactive: var(--saga-line); --color-underline-active: var(--saga-amber); --color-underline-header: var(--saga-line);
+    --color-bg-btn-minor-inactive: var(--saga-panel); --color-bg-btn-minor-active: var(--saga-tint);
+    --color-select-option-bg: var(--saga-well); --color-checkbox-checked: var(--saga-amber);
+    --color-scrollbar: var(--saga-edge);
+    --form-field-height: var(--ctl);
+    --background-parchment: var(--saga-hull);
+  }
+}
+
+/* ================================================================================================================
+   2. Shapes
+   ================================================================================================================ */
+@layer system.theme {
+
+  /* ---------- Everywhere ---------- */
+  body.saga-theme { scrollbar-color: var(--saga-edge) transparent; }
+  body.saga-theme ::selection { background: var(--saga-amber); color: var(--saga-well); }
+  body.saga-theme :is(button, a.button, input, select, textarea, [tabindex], summary):focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 2px; box-shadow: none; }
+  body.saga-theme :is(input[type="text"], input[type="number"], input[type="password"], input[type="search"], input[type="date"], input[type="time"], input[type="datetime-local"], select, textarea):focus {
+    outline: 0; border-color: var(--saga-amber); box-shadow: 0 0 0 1px var(--saga-amber); }
+  @media (prefers-reduced-motion: reduce) { body.saga-theme *, body.saga-theme *::before, body.saga-theme *::after { transition-duration: 0s; animation: none; } }
+
+  /* ---------- Windows ---------- */
+  /* The frame is the same for every window, the system's included: one hull, one line. */
+  body.saga-theme .application { box-shadow: 0 6px 22px #000b; }
+  body.saga-theme .application .window-content { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.saga-theme .application .window-resize-handle { filter: none; background: linear-gradient(135deg, transparent 50%, var(--saga-edge) 50% 58%, transparent 58% 72%, var(--saga-edge) 72% 80%, transparent 80%); opacity: 0.8; }
+
+  body.saga-theme .application:not(.saga, .saga-dialog) > .window-header { border-bottom: 1px solid var(--saga-line); color: var(--saga-text); }
+  body.saga-theme .application:not(.saga, .saga-dialog) > .window-header .window-title { font-family: var(--saga-body); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--saga-text); }
+  body.saga-theme .application:not(.saga, .saga-dialog) > .window-header .window-icon { color: var(--saga-dim); }
+  body.saga-theme .application > .window-header button.header-control { --button-text-color: var(--saga-dim); --button-hover-text-color: var(--saga-amber); --button-hover-background-color: transparent; --button-border-color: transparent; --button-hover-border-color: transparent; --button-background-color: transparent; border-radius: 2px; }
+  body.saga-theme .application:not(.saga, .saga-dialog) > .window-content { color: var(--saga-text); font-family: var(--saga-body); font-size: 13px; }
+
+  /* What follows is for the contents of windows that are not the system's own. */
+  /* Heading: a group's legend, a divider. Display face, small, an amber tick in front and a line fading out behind. */
+  body.saga-theme .application:not(.saga, .saga-dialog) :is(legend, h1.divider, h2.divider, h3.divider, h4.divider),
+  body.saga-theme #sidebar :is(h4.divider, h3.divider) {
+    display: flex; align-items: center; gap: 8px; width: 100%; margin: 10px 0 4px; padding: 0; border: 0; background: none;
+    font-family: var(--saga-display); font-size: 11px; font-weight: 400; letter-spacing: 0.16em; line-height: 1.3; text-transform: uppercase; text-align: left; color: var(--saga-dim); text-shadow: none; }
+  body.saga-theme .application:not(.saga, .saga-dialog) :is(legend, h1.divider, h2.divider, h3.divider, h4.divider)::before,
+  body.saga-theme #sidebar :is(h4.divider, h3.divider)::before { content: ""; flex: none; width: 3px; height: 10px; border: 0; background: var(--saga-amber); }
+  body.saga-theme .application:not(.saga, .saga-dialog) :is(legend, h1.divider, h2.divider, h3.divider, h4.divider)::after,
+  body.saga-theme #sidebar :is(h4.divider, h3.divider)::after { content: ""; flex: 1; height: 1px; min-width: 10px; border: 0; background: linear-gradient(90deg, var(--saga-line), transparent); }
+  body.saga-theme .application:not(.saga, .saga-dialog) fieldset { border: 0; border-radius: 0; padding: 0 0 4px; margin: 0; background: none; }
+  body.saga-theme .application:not(.saga, .saga-dialog) .window-content :is(h1, h2, h3, h4):not(.divider) { letter-spacing: 0.03em; border-color: var(--saga-line); color: var(--saga-text); }
+
+  /* Field */
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar) :is(input[type="text"], input[type="number"], input[type="password"], input[type="search"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="file"], select, textarea) {
+    border-radius: 2px; font-family: var(--saga-body); }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) textarea { font-size: 13px; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) :is(.hint, p.notes) { color: var(--saga-dim); font-size: 12px; opacity: 1; }
+  body.saga-theme .application:not(.saga, .saga-dialog) .form-group > label { color: var(--saga-text); }
+
+  /* Tick box and radio: a square (a circle) with the edge colour; amber with a dark tick (a dark centre) when on. */
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input:is([type="checkbox"], [type="radio"]) {
+    position: relative; flex: none; width: 15px; height: 15px; margin: 0 2px; border: 1px solid var(--saga-edge); border-radius: 0; background: var(--saga-well); vertical-align: middle; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input[type="radio"] { border-radius: 50%; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input:is([type="checkbox"], [type="radio"])::before { content: none; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input:is([type="checkbox"], [type="radio"])::after {
+    content: ""; position: absolute; inset: 0; margin: auto; width: 4px; height: 8px; border: solid transparent; border-width: 0 2px 2px 0; border-radius: 0; transform: translateY(-1px) rotate(45deg); }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input[type="radio"]::after { width: 5px; height: 5px; border: 0; border-radius: 50%; transform: none; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input:is([type="checkbox"], [type="radio"]):checked { border-color: var(--saga-amber); background: var(--saga-amber); }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input[type="checkbox"]:checked::after { border-color: #1a1205; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input[type="radio"]:checked::after { background: #1a1205; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input[type="checkbox"]:indeterminate::after { width: 7px; height: 0; border-width: 0 0 2px 0; border-color: var(--saga-amber); transform: none; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input:is([type="checkbox"], [type="radio"]):disabled { border-style: dashed; border-color: var(--saga-line); opacity: 0.7; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar, #context-menu) input:is([type="checkbox"], [type="radio"]):focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 2px; }
+
+  /* Range: a thin sunken track, an amber grip. */
+  body.saga-theme input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 0; }
+  body.saga-theme input[type="range"]::-moz-range-track { height: 4px; border-radius: 0; }
+  body.saga-theme input[type="range"]::-webkit-slider-thumb { width: 8px; height: 16px; margin-top: -7px; border-radius: 1px; }
+  body.saga-theme input[type="range"]::-moz-range-thumb { width: 8px; height: 16px; border-radius: 1px; }
+  body.saga-theme input[type="range"]:focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 2px; }
+
+  /* Button: in a window, a bracket chip (STYLE.md, "Chip"). Not the small tools that Foundry draws without a face. */
+  body.saga-theme :where(.application:not(.saga, .saga-dialog) .window-content, .window-app .window-content, #sidebar-content, .sidebar-popout .window-content)
+    :is(button, a.button):where(:not(.inline-control, .ui-control, .plain, .header-control, .create-button, .combatant-control, [data-action="tab"], prose-mirror *, .prosemirror *, code-mirror *, .chat-message *, .hotbar-page-control)) {
+    --bracket: var(--saga-bracket); --face: var(--button-background-color);
+    border: 1px solid var(--saga-line); border-radius: 0;
+    background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, var(--face);
+    background-origin: border-box; color: var(--button-text-color); font-family: var(--saga-body); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; text-shadow: none; box-shadow: none; transition: none; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog) .window-content, .window-app .window-content, #sidebar-content, .sidebar-popout .window-content)
+    :is(button, a.button):where(:not(.inline-control, .ui-control, .plain, .header-control, .create-button, .combatant-control, [data-action="tab"], prose-mirror *, .prosemirror *, code-mirror *, .chat-message *, .hotbar-page-control)):is(:hover, .active):not(:disabled) {
+    --bracket: var(--saga-amber); --face: var(--saga-tint); color: var(--color-light-1); border-color: var(--saga-line); outline: 0; box-shadow: none; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog) .window-content, .window-app .window-content, #sidebar-content, .sidebar-popout .window-content)
+    :is(button, a.button):where(:not(.inline-control, .ui-control, .plain, .header-control, .create-button, .combatant-control, [data-action="tab"], prose-mirror *, .prosemirror *, code-mirror *, .chat-message *, .hotbar-page-control)).active:not(:disabled) { border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar) :is(button, a.button):disabled { --bracket: var(--saga-line); border-style: dashed; cursor: default; }
+  body.saga-theme :where(.application:not(.saga, .saga-dialog), .window-app, #sidebar) :is(button, a.button) > i { color: inherit; }
+
+  /* The small tools without a face: dim, amber when pointed at or on. */
+  body.saga-theme .inline-control { --button-text-color: var(--saga-dim); --button-hover-text-color: var(--saga-amber); --button-hover-background-color: transparent; border-radius: 2px; }
+  body.saga-theme .inline-control.active { --button-text-color: var(--saga-amber); outline: 0; box-shadow: none; }
+  body.saga-theme button.plain { --button-hover-text-color: var(--saga-amber); }
+  body.saga-theme .directory .folder-header button.create-button { border: 0; background: none; color: var(--saga-dim); box-shadow: none; }
+  body.saga-theme .directory .folder-header button.create-button:hover { color: var(--saga-amber); }
+
+  /* Primary button: the one a window is for. Amber, notched, display face (STYLE.md, "Primary button"). */
+  body.saga-theme .application:not(.saga, .saga-dialog) .window-content .form-footer button:is([type="submit"]:not(.dialog-form *), .bright, .default, [autofocus]):not(:disabled, .reset-defaults),
+  body.saga-theme .window-app .window-content :is(.dialog-buttons button.default, .form-footer button[type="submit"]):not(:disabled) {
+    min-height: 32px; padding: 0 14px; gap: 10px; border: 0; border-radius: 0; background: var(--saga-amber); color: #1a1205;
+    font-family: var(--saga-display); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  body.saga-theme .application:not(.saga, .saga-dialog) .window-content .form-footer button:is([type="submit"]:not(.dialog-form *), .bright, .default, [autofocus]):not(:disabled, .reset-defaults):hover,
+  body.saga-theme .window-app .window-content :is(.dialog-buttons button.default, .form-footer button[type="submit"]):not(:disabled):hover { background: var(--saga-amber); color: #1a1205; filter: brightness(1.12); }
+  body.saga-theme .application:not(.saga, .saga-dialog) .window-content .form-footer button:is([type="submit"]:not(.dialog-form *), .bright, .default, [autofocus]):focus-visible,
+  body.saga-theme .window-app .window-content :is(.dialog-buttons button.default, .form-footer button[type="submit"]):focus-visible { clip-path: none; }
+  body.saga-theme .application:not(.saga, .saga-dialog) .window-content .form-footer button:is([type="submit"]:not(.dialog-form *), .bright, .default, [autofocus]):not(:disabled, .reset-defaults)::after {
+    content: ""; flex: none; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); opacity: 0.7; }
+  body.saga-theme .application:not(.saga, .saga-dialog) .form-footer { gap: 8px; }
+  body.saga-theme .application:not(.saga, .saga-dialog) .form-footer button { min-height: 32px; }
+
+  /* Tabs across a window: a sunken strip, the open one underlined in amber. */
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) { gap: 0; border-top: 0; border-bottom: 1px solid var(--saga-line); }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) > :is(a, .item, button) {
+    padding: 8px 10px 6px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--saga-dim); font-family: var(--saga-body); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-shadow: none; box-shadow: none; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) > :is(a, .item, button) > i { margin-right: 5px; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) > :is(a, .item, button):hover { color: var(--saga-amber); text-shadow: none; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) nav.tabs:not(.vertical) > :is(a, .item, button).active { color: var(--saga-text); border-bottom-color: var(--saga-amber); text-shadow: none; }
+  /* Tabs down the side (settings, modules). */
+  body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button) { border: 0; border-left: 2px solid transparent; border-radius: 0; background: none; color: var(--saga-dim); font-size: 13px; font-weight: 600; text-shadow: none; box-shadow: none; outline: 0; }
+  body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button):hover { color: var(--saga-amber); }
+  body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical > :is(a, button).active { border-left-color: var(--saga-amber); background: linear-gradient(90deg, color-mix(in srgb, var(--saga-amber) 12%, transparent), transparent); color: var(--saga-text); }
+  body.saga-theme .application:not(.saga, .saga-dialog) nav.tabs.vertical .count { color: var(--saga-dim); font-size: 11px; }
+
+  /* Tables: small upper-case column names on a sunken strip, a faint line between rows. */
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app, .journal-page-content) table { border: 0; border-collapse: collapse; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app, .journal-page-content) :is(th, thead td) { padding: 4px 6px; border: 0; border-bottom: 1px solid var(--saga-line); background: var(--saga-well); color: var(--saga-dim); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-shadow: none; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app, .journal-page-content) tbody td { padding: 3px 6px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--saga-line) 55%, transparent); }
+
+  /* Tags, links, keys */
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) .tag { border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-well); color: var(--saga-dim); box-shadow: none; }
+  body.saga-theme :is(a.content-link, a.inline-roll) { border-radius: 2px; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) :is(a.content-link, a.inline-roll):hover { border-color: var(--saga-amber); color: var(--color-light-1); text-shadow: none; }
+  body.saga-theme :is(.application:not(.saga, .saga-dialog), .window-app) .window-content a[href]:not(.button, .content-link) { color: var(--saga-amber); }
+  body.saga-theme kbd { border: 1px solid var(--saga-edge); border-radius: 2px; background: var(--saga-well); color: var(--saga-text); box-shadow: none; font-size: 11px; }
+
+  /* ---------- Windows of the older kind ---------- */
+  body.saga-theme .window-app { border: 1px solid var(--saga-line); box-shadow: 0 6px 22px #000b; color: var(--saga-text); font-family: var(--saga-body); }
+  body.saga-theme .window-app > .window-header { border: 0; border-bottom: 1px solid var(--saga-line); background: var(--saga-well); color: var(--saga-text); }
+  body.saga-theme .window-app > .window-header .window-title { font-family: var(--saga-body); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+  body.saga-theme .window-app > .window-header a.header-button { color: var(--saga-dim); text-shadow: none; }
+  body.saga-theme .window-app > .window-header a.header-button:hover { color: var(--saga-amber); text-shadow: none; }
+  body.saga-theme .window-app > .window-content { background: var(--saga-hull); color: var(--saga-text); font-size: 13px; }
+  body.saga-theme .window-app .window-content :is(input[type="text"], input[type="number"], input[type="password"], input[type="search"], select, textarea) { height: var(--ctl); border: 1px solid var(--saga-edge); background: var(--saga-well); color: var(--saga-text); }
+  body.saga-theme .window-app .window-content textarea { height: auto; }
+  body.saga-theme .window-app .window-content :is(label, .form-group > label) { color: var(--saga-text); }
+  body.saga-theme .window-app .window-content :is(button, a.button) { min-height: var(--ctl); }
+
+  /* ---------- The settings and module windows ---------- */
+  body.saga-theme .category-browser > .window-content > aside { border-right: 1px solid var(--saga-line); background: var(--saga-well); }
+  body.saga-theme .category-browser .form-group { border-color: color-mix(in srgb, var(--saga-line) 55%, transparent); }
+  body.saga-theme #module-management .package-list li.package { border-color: color-mix(in srgb, var(--saga-line) 55%, transparent); }
+
+  /* The file browser: the picked file has an amber bar, not a filled row. */
+  body.saga-theme #file-picker ul.directory > li { border-color: color-mix(in srgb, var(--saga-line) 55%, transparent); }
+  body.saga-theme #file-picker ul.directory > li:hover { color: var(--saga-amber); }
+  body.saga-theme #file-picker ul.directory > li.picked { background: var(--saga-tint); box-shadow: inset 3px 0 0 var(--saga-amber); color: var(--color-light-1); }
+  body.saga-theme #file-picker ul.tiles li.picked { outline: 2px solid var(--saga-amber); box-shadow: none; }
+
+  /* ---------- The sidebar ---------- */
+  body.saga-theme #sidebar-content { border-left: 1px solid var(--saga-line); font-family: var(--saga-body); color: var(--saga-text); }
+  body.saga-theme #sidebar > nav.tabs button.ui-control[aria-pressed="true"] { box-shadow: inset 2px 0 0 var(--saga-amber); }
+  body.saga-theme :is(.ui-control, .placeable-hud .control-icon) { border-radius: 2px; }
+  body.saga-theme .split-button .ui-control:first-child { border-start-start-radius: 2px; border-end-start-radius: 2px; }
+  body.saga-theme .split-button .ui-control:last-child { border-start-end-radius: 2px; border-end-end-radius: 2px; }
+  body.saga-theme .notification-pip { background: var(--saga-amber); box-shadow: 0 0 0 2px var(--saga-well); }
+
+  /* A list of things: folders are panel rows, a name turns amber when pointed at. */
+  body.saga-theme .directory .directory-item.folder > .folder-header { border-top: 1px solid var(--saga-line); border-bottom: 1px solid var(--saga-line); color: var(--saga-text); text-shadow: none; }
+  body.saga-theme .directory .directory-item.folder > .folder-header .folder-name { font-family: var(--saga-body); font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+  body.saga-theme .directory .directory-item.entry { border-color: color-mix(in srgb, var(--saga-line) 45%, transparent); }
+  body.saga-theme .directory .directory-item.entry > .entry-name:hover, body.saga-theme .directory .directory-item.entry:hover > .entry-name { color: var(--saga-amber); text-shadow: none; }
+  body.saga-theme .directory .directory-item .thumbnail { border: 0; border-right: 1px solid var(--saga-line); border-radius: 0; }
+  body.saga-theme .directory .directory-item.entry.active, body.saga-theme .directory .directory-item.entry.context { box-shadow: inset 2px 0 0 var(--saga-amber); }
+  body.saga-theme .directory .directory-header search { gap: 2px; }
+  body.saga-theme .compendium-directory .directory-item.compendium .compendium-footer { color: var(--saga-dim); }
+  body.saga-theme #sidebar .directory-footer, body.saga-theme #sidebar .directory-header { border-color: var(--saga-line); }
+
+  /* The settings tab */
+  body.saga-theme #settings .info .title { font-family: var(--saga-display); font-size: 15px; letter-spacing: 0.08em; color: var(--saga-text); }
+  body.saga-theme #settings .info .subtitle { color: var(--saga-dim); }
+  body.saga-theme #settings .info :is(.build, .system, .modules) { border-color: color-mix(in srgb, var(--saga-line) 55%, transparent); }
+  body.saga-theme #settings .info .value { font-family: var(--saga-display); font-size: 11px; color: var(--saga-cyan); }
+
+  /* Chat: the log is a dark well for the cards, the line where one types is a field. */
+  body.saga-theme #chat-message { border: 1px solid var(--saga-edge); border-radius: 2px; font-family: var(--saga-body); }
+  body.saga-theme #chat-message:focus-within { border-color: var(--saga-amber); box-shadow: 0 0 0 1px var(--saga-amber); outline: 0; }
+  body.saga-theme .chat-message { border-radius: 0; box-shadow: none; }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) { border: 1px solid var(--saga-line); color: var(--saga-text); }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) .message-header { color: var(--saga-dim); }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) .message-header .message-sender { color: var(--saga-text); }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) :is(.dice-formula, .dice-total) { border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-well); box-shadow: none; color: var(--saga-text); }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) .dice-total { font-family: var(--saga-display); font-weight: 400; color: var(--saga-cyan); }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) .message-content button { border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-panel); color: var(--saga-text); font-size: 12px; font-weight: 600; }
+  body.saga-theme .chat-message:not(.saga-card-message, .saga-note-message) .message-content button:hover { border-color: var(--saga-amber); }
+
+  /* The fight's list: the one whose turn it is has an amber bar and an amber name. */
+  body.saga-theme .combat-tracker-header .encounter-title { font-family: var(--saga-display); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saga-text); }
+  body.saga-theme .combat-tracker-header .encounters .inline-control.active { border: 1px solid var(--saga-amber); border-radius: 2px; color: var(--saga-amber); outline: 0; box-shadow: none; }
+  body.saga-theme .combat-tracker .combatant { border-top: 1px solid transparent; border-bottom: 1px solid color-mix(in srgb, var(--saga-line) 45%, transparent); border-left: 0; border-right: 0; border-radius: 0; }
+  body.saga-theme .combat-tracker .combatant.active { border-color: color-mix(in srgb, var(--saga-amber) 45%, var(--saga-line)); box-shadow: inset 3px 0 0 var(--saga-amber); }
+  body.saga-theme .combat-tracker .combatant.active .token-name .name { color: var(--saga-amber); }
+  body.saga-theme .combat-tracker .combatant .token-image { border: 1px solid var(--saga-line); border-radius: 0; }
+  body.saga-theme .combat-tracker .combatant.defeated .token-name .name { color: var(--saga-alert); }
+  body.saga-theme .combat-tracker .combatant .token-initiative :is(input, span) { border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-well); font-family: var(--saga-display); font-size: 12px; color: var(--saga-cyan); }
+  body.saga-theme .combat-tracker .combatant .token-resource { font-family: var(--saga-display); font-size: 12px; color: var(--saga-text); }
+  body.saga-theme .combat-sidebar .combat-controls { border-top: 1px solid var(--saga-line); }
+  body.saga-theme .combat-tracker .combatant-control.active { color: var(--saga-amber); }
+
+  /* Playlists */
+  body.saga-theme .playlists-sidebar .global-control { border-color: var(--saga-line); }
+  body.saga-theme .playlists-sidebar .sound.playing > header label, body.saga-theme .playlists-sidebar .playlist.playing > header label { color: var(--saga-amber); }
+
+  /* ---------- On the map ---------- */
+  /* Places */
+  body.saga-theme #scene-navigation .scene.ui-control { border-radius: 0; font-family: var(--saga-body); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+  body.saga-theme #scene-navigation .scene.ui-control.view { border-color: var(--saga-amber); color: var(--color-light-1); }
+  body.saga-theme #scene-navigation .scene.ui-control.active { box-shadow: inset 3px 0 0 var(--saga-amber); }
+  body.saga-theme #scene-navigation .scene-player { border-radius: 0; font-size: 10px; }
+
+  /* The hotbar: ten sunken keys, their number in the corner. */
+  body.saga-theme #hotbar .slot { border: 1px solid var(--saga-line); border-radius: 2px; box-shadow: none; }
+  body.saga-theme #hotbar .slot.full { border-color: var(--saga-edge); }
+  body.saga-theme #hotbar .slot:hover { border-color: var(--saga-amber); box-shadow: none; }
+  body.saga-theme #hotbar .slot .key { border-radius: 0; font-family: var(--saga-display); font-size: 10px; font-weight: 400; }
+  body.saga-theme #hotbar .slot .slot-icon { border-radius: 1px; }
+  body.saga-theme #hotbar .hotbar-page-number { font-family: var(--saga-display); font-size: 11px; color: var(--saga-dim); }
+
+  /* Who is at the table */
+  body.saga-theme #players :is(#players-active, #players-inactive) { border-radius: 2px; }
+  body.saga-theme #players .player-name { font-family: var(--saga-body); font-size: 12px; }
+  body.saga-theme #players #performance-stats { font-family: var(--saga-body); font-size: 11px; letter-spacing: 0.04em; color: var(--saga-dim); }
+
+  /* Paused: a band across the map, two slow arcs, the word in the display face. Foundry's own picture is left out; another one set in its place is kept. */
+  body.saga-theme #pause { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--saga-well) 88%, transparent) 22% 78%, transparent); border-top: 1px solid color-mix(in srgb, var(--saga-amber) 40%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--saga-amber) 40%, transparent); border-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--saga-amber) 55%, transparent) 30% 70%, transparent) 1; }
+  body.saga-theme #pause img[src$="ui/pause.svg"] { visibility: hidden; }
+  body.saga-theme #pause:has(img[src$="ui/pause.svg"])::before, body.saga-theme #pause:has(img[src$="ui/pause.svg"])::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px solid transparent; }
+  body.saga-theme #pause:has(img[src$="ui/pause.svg"])::before { width: 84px; height: 84px; margin: -66px 0 0 -42px; border-top-color: var(--saga-amber); border-bottom-color: var(--saga-amber); animation: saga-theme-turn 9s linear infinite; }
+  body.saga-theme #pause:has(img[src$="ui/pause.svg"])::after { width: 60px; height: 60px; margin: -54px 0 0 -30px; border-width: 1px; border-left-color: var(--saga-cyan); border-right-color: var(--saga-cyan); animation: saga-theme-turn 6s linear infinite reverse; }
+  body.saga-theme #pause figcaption { font-family: var(--saga-display); font-size: 20px; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase; color: var(--saga-amber); text-shadow: 0 0 12px color-mix(in srgb, var(--saga-amber) 35%, transparent); }
+  @media (prefers-reduced-motion: reduce) { body.saga-theme #pause::before, body.saga-theme #pause::after { animation: none; } }
+
+  /* Notices: a hull-coloured strip, its kind in a bar on the left and in its mark. */
+  body.saga-theme .notification { border: 1px solid var(--saga-line); border-left: 3px solid var(--border-color); border-radius: 0; color: var(--saga-text); font-family: var(--saga-body); font-size: 13px; text-shadow: none; }
+  body.saga-theme #notifications > .notification { box-shadow: 0 4px 14px #000a; }
+  body.saga-theme .notification::before { color: var(--border-color); }
+  body.saga-theme #notifications > .notification::after { color: var(--saga-dim); }
+  body.saga-theme .notification.progress { background: linear-gradient(90deg, color-mix(in srgb, var(--border-color) 22%, var(--saga-hull)) var(--pct), var(--border-color) calc(var(--pct) + 2px), var(--saga-well) calc(var(--pct) + 2px)); }
+
+  /* Menus and tips */
+  body.saga-theme #context-menu { border-radius: 2px; box-shadow: 0 6px 18px #000a; font-family: var(--saga-body); }
+  body.saga-theme #context-menu li.context-item { border-width: 0; border-left: 2px solid transparent; padding: 7px 10px 7px 8px; }
+  body.saga-theme #context-menu li.context-item:hover { border-left-color: var(--saga-amber); }
+  body.saga-theme #context-menu li.context-item > i { color: var(--saga-dim); }
+  body.saga-theme #context-menu li.context-item:hover > i { color: var(--saga-amber); }
+  body.saga-theme :is(#tooltip, .locked-tooltip) { padding: 5px 10px; border: 1px solid var(--saga-line); border-radius: 2px; background: var(--saga-well); color: var(--saga-text); font-family: var(--saga-body); font-size: 12px; box-shadow: 0 4px 12px #000a; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.saga-theme .locked-tooltip { border-color: var(--saga-amber); }
+  body.saga-theme #autocomplete { border-radius: 2px; }
+  body.saga-theme #menu { border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-hull); color: var(--saga-text); }
+  body.saga-theme #menu .menu-item h2 { font-family: var(--saga-display); letter-spacing: 0.1em; }
+  body.saga-theme #menu .menu-item:hover { color: var(--saga-amber); text-shadow: none; }
+
+  /* ---------- Reading a journal ---------- */
+  body.saga-theme .journal-sheet .journal-sidebar { border-color: var(--saga-line); background: var(--saga-well); }
+  body.saga-theme .journal-sheet .journal-sidebar .toc li.page.active > .page-heading, body.saga-theme .journal-sheet .journal-sidebar .toc li.active > .page-heading { color: var(--saga-amber); box-shadow: inset 2px 0 0 var(--saga-amber); }
+  body.saga-theme .journal-sheet .journal-sidebar .toc li.category { border-color: var(--saga-line); }
+  body.saga-theme .journal-sheet .journal-sidebar .toc li.category strong { display: flex; align-items: center; gap: 8px; font-family: var(--saga-display); font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--saga-dim); }
+  body.saga-theme .journal-sheet.expanded .journal-sidebar .toc li.category strong::before { content: ""; flex: none; width: 3px; height: 10px; background: var(--saga-amber); }
+  body.saga-theme .journal-sheet .journal-sidebar .toc .page-index { font-family: var(--saga-display); font-size: 11px; color: var(--saga-dim); }
+  body.saga-theme .journal-sheet .journal-header input.title { border: 0; border-bottom: 1px solid var(--saga-line); border-radius: 0; background: none; box-shadow: none; font-family: var(--saga-display); font-size: 20px; letter-spacing: 0.04em; color: var(--saga-text); }
+  body.saga-theme .journal-sheet .journal-header input.title:focus { border-bottom-color: var(--saga-amber); box-shadow: none; }
+  body.saga-theme .journal-page-header :is(h1, h2, h3, h4) { margin: 14px 0 8px; padding: 0 0 6px; border: 0; background: linear-gradient(var(--saga-amber), var(--saga-amber)) left bottom / 40px 2px no-repeat; font-family: var(--saga-display); font-size: 18px; letter-spacing: 0.05em; color: var(--saga-text); }
+  body.saga-theme .journal-page-content { font-family: var(--saga-body); font-size: 14px; line-height: 1.55; color: var(--saga-text); }
+  body.saga-theme .journal-page-content h1 { margin: 16px 0 8px; padding: 0 0 5px; border: 0; border-bottom: 1px solid var(--saga-line); font-size: 17px; letter-spacing: 0.05em; }
+  body.saga-theme .journal-page-content :is(h1, h2) { font-family: var(--saga-display); font-weight: 400; }
+  body.saga-theme .journal-page-content h2 { margin: 14px 0 6px; padding: 0; border: 0; font-size: 14px; letter-spacing: 0.08em; color: var(--saga-text); }
+  body.saga-theme .journal-page-content :is(h3, h4, h5, h6) { margin: 12px 0 4px; padding: 0; border: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--saga-dim); }
+  body.saga-theme .journal-page-content h3 { font-size: 12px; color: var(--saga-text); }
+  body.saga-theme .journal-page-content blockquote { margin: 10px 0; padding: 6px 12px; border: 0; border-left: 2px solid var(--saga-cyan); background: var(--saga-well); color: var(--saga-text); font-style: normal; }
+  body.saga-theme .journal-page-content section.secret { border: 1px dashed color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); border-radius: 0; }
+  body.saga-theme .journal-page-content a[href]:not(.content-link) { color: var(--saga-amber); }
+  body.saga-theme .journal-page-content :is(a.content-link, a.inline-roll):hover { border-color: var(--saga-amber); text-shadow: none; }
+}
+
+@keyframes saga-theme-turn { to { transform: rotate(360deg); } }

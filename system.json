@@ -18,7 +18,11 @@
     "styles/briefing.css",
     "styles/loot.css",
     "styles/session.css",
-    "styles/crew-display.css"
+    "styles/crew-display.css",
+    {
+      "src": "styles/theme.css",
+      "layer": null
+    }
   ],
   "languages": [
     {

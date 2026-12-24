@@ -2133,3 +2133,32 @@ in a fight, with everyone on the same sheet:
   their character. Characters seated before this are lent the craft the next time they are seated.
 - Anything fitted that is `activatable` has an On/Off lamp in the Systems tab (`toggleSystem`).
 - To look at it without the game: `node zzdemo/build.mjs <app> zzdemo/x.html [gm|player|setup] crew [calm|hit]` renders the templates with sample data.
+## The whole of Foundry in the system's look
+
+The rest of the program (sidebar and its tabs, chat, the fight's list, the tools beside the map, places, hotbar, players, pause, notices,
+menus, tips, ordinary windows and dialogs of both kinds, forms, the settings and module windows, the file browser, a journal being read)
+wears the look of the sheets. A setting of each computer, "Foundry in the System's Look", on by default, turns it off.
+
+- **Files.** `styles/theme.css` (all of the look), `module/theme.mjs` (the setting and the class), `tools/tests/theme.mjs`.
+- **How it is switched.** `module/theme.mjs` puts the class `saga-theme` on the body: once when the file is read, from what the browser
+  kept for the setting (so the interface is drawn in the look from its first frame), and again from the setting itself in `registerTheme()`
+  and whenever it changes. Every selector in `theme.css` begins with `body.saga-theme`; the test checks that none does not.
+- **Two layers, and why the file is listed with `"layer": null`.** Foundry puts a system's stylesheets in its layer `system` unless the
+  manifest says otherwise; `null` has it loaded with no layer, so the file can name top-level layers itself:
+  - `variables.saga` sets Foundry's own variables: its palette (`--color-cool-*` are its dark faces, `--color-warm-*` its accent,
+    `--color-light-*` its text) and everything its two colour schemes set from it. It comes after Foundry's `variables.themes`, so the look
+    holds whether a user chose Foundry's dark or light scheme, and before all of Foundry's rules, so a variable Foundry sets for one part
+    (the size of a tool's button, say) still wins. The system's own colours (`--saga-*`, `--ctl`) are declared here on the body as well,
+    with the values of `saga.css` (the test compares them), so modules can use them.
+  - `system.theme` holds the shapes. As a sub-layer of `system` it beats every rule of Foundry's whatever the selectors, and loses to
+    every rule of `saga.css` and `hud.css` and to any module's styles. No `!important` anywhere.
+- **The system's own windows** (`.saga`, `.saga-dialog`) are skipped by everything written for a window's contents
+  (`.application:not(.saga, .saga-dialog)`), and keep Foundry's control heights (`--input-height`, `--button-size`). What they share
+  with every other window: the frame's hull and line, the shadow, the corner grip, quiet header buttons.
+- **Parts**, by STYLE.md: a window's buttons are bracket chips, its footer's submit button is the primary button, legends and dividers
+  are headings, fields and tick boxes are the sheet's; the map's buttons are sunken keys, amber when on; a notice has its kind in a bar and
+  a mark; the pause mark is two slow arcs (Foundry's own picture is left out, another picture set in its place is kept).
+- **Out of reach.** The join, setup and licence pages load neither the system's styles nor its code. Foundry 14 has no loading bar of its
+  own any more (`#loading` is empty markup); loading shows as a progress notice, which is styled.
+- **To test.** `node tools/tests/theme.mjs "$PWD"`. In the game: Configure Settings, the system's tab, untick and tick
+  "Foundry in the System's Look"; the change is immediate. Try it with Foundry's own colour scheme set to light as well.
