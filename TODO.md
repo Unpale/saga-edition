@@ -408,7 +408,12 @@ Build first, and show in the game before the rest: the stars, one planet from a 
 - **Strange and rare.** Crystal field scattering starlight; a nebula that pulses as if breathing; twin worlds joined by
   a bridge of glowing gas.
 
-Not wanted: a fleet engagement in the far distance.
+- **Centre the map on a ship.** A GM action: pick a ship, and everything on the map is shifted so that ship sits in the
+  middle again. When the heroes run for it, the fight goes on without the GM moving the whole battle by hand.
+
+Not wanted: a fleet engagement in the far distance; light from the scenery on the ships, explosions lighting the
+surroundings, lasting wreckage, depth when panning, engine trails, a drifting battle, arrival streaks, slow changes over
+a fight, sounds for each scenery, saved presets, a random scenery.
 
 ## The Force
 
