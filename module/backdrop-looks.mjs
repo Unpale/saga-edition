@@ -125,10 +125,10 @@ void main(){
   float gap = smoothstep(0.34, 0.42, n1(t * 6.0 + 40.0)) * (1.0 - 0.85 * smoothstep(0.02, 0.0, abs(t - 0.62)));
   float dens = clamp((0.25 + 1.1 * b) * gap, 0.0, 1.0) * smoothstep(0.0, 0.03, t) * smoothstep(1.0, 0.9, t);
   float a = atan(q.y, q.x) + uFlow * uTime / (r * sqrt(r));
-  float fine = 0.75 + 0.5 * gnoise(vec2(a * r * 55.0, r * 240.0 / max(1.0, uPx * 0.6))) * smoothstep(3.5, 1.0, uPx);
+  float fine = 0.82 + (0.3 * gnoise(vec2(a * r * 2.5, r * 110.0)) + 0.12 * gnoise(vec2(a * r * 9.0, r * 47.0))) * smoothstep(3.0, 1.0, uPx);
   vec2 lq = normalize(vec2(uL.x, uL.y / uSquash) + vec2(1e-5)); lq = rot(-uAngle) * lq;
   float behind = dot(q, -lq), off = abs(q.x * lq.y - q.y * lq.x);
-  float shadow = smoothstep(0.0, 0.15, behind) * smoothstep(1.03, 0.93, off);
+  float shadow = smoothstep(0.0, 0.15, behind) * smoothstep(1.1, 0.86, off);
   float glow = 0.35 + 0.65 * max(0.0, 0.5 + 0.5 * dot(normalize(q), lq));
   vec3 col = mix(uTintA, uTintB, n1(t * 17.0 + 90.0)) * uSun * dens * fine * glow * (1.0 - 0.94 * shadow);
   float alpha = clamp(dens * 0.85, 0.0, 0.9);
@@ -242,9 +242,9 @@ void main(){
     vec3 L = uLoops[i]; vec2 foot = vec2(cos(L.x), sin(L.x)); vec2 mid = foot * (1.0 + L.y * 0.2);
     vec2 d = v - mid; d = vec2(dot(d, foot), dot(d, vec2(-foot.y, foot.x)));
     float around = atan(d.y, d.x), e = abs(length(d / vec2(L.y, L.z)) - 1.0 + 0.22 * gnoise(vec2(around * 1.3, L.x * 5.0 + uTime * 0.05)));
-    float thick = 0.13 + 0.05 * gnoise(vec2(around * 1.5, uTime * 0.15 + L.x));
+    float thick = 0.26 + 0.08 * gnoise(vec2(around * 1.5, uTime * 0.15 + L.x));
     float strands = 0.7 + 0.3 * gnoise(vec2(around * 1.7 - uTime * 0.2, L.x * 9.0));
-    corona += vec3(1.0, 0.40, 0.10) * (exp(-pow(e / thick, 2.0)) * strands * 0.45 + 0.10 * exp(-e * 2.0)) * step(1.0, r) * smoothstep(0.0, 0.015, h);
+    corona += vec3(1.0, 0.40, 0.10) * (exp(-pow(e / thick, 2.0)) * strands * 0.34 + 0.08 * exp(-e * 2.0)) * step(1.0, r) * smoothstep(0.0, 0.015, h);
   }
   /* the flare: a burst on the edge, then a front of light crossing the map */
   vec2 at = vec2(cos(uFlare.x), sin(uFlare.x)); float t = uFlare.y, dist = length(v - at);
@@ -378,7 +378,7 @@ const LOOKS = {
   lowOrbit: { group: "huge", fields: worldFields({ kind: "ocean", size: 330, x: 30, y: 160, sun1x: -150, sun1y: 95, sun1z: -6, airTint: "#5fa2ff" }), make(ctx) {
     const stage = new Stage(ctx);
     stage.add(stars(stage, { density: 0.26, bright: 0.8 }));
-    addWorld(stage, ctx.options, { planet: { airThick: 0.02, cloudSpeed: 0.0005, lights: 1.4, limb: 0.35 } });
+    addWorld(stage, ctx.options, { planet: { airThick: 0.02, cloudSpeed: 0.0005, lights: 1.0, limb: 0.35 } });
     return stage.done();
   } },
 
@@ -442,11 +442,11 @@ const LOOKS = {
   emissionNebula: { group: "cloud", make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("emission"), S = stage.short, A = [stage.width / S, stage.height / S];
     stage.add(stars(stage, { density: 0.3 }));
-    stage.add(cloud(stage, { scale: 1.5, warp: 1.3, lo: 0.3, hi: 0.9, gain: 0.62, sharp: 1.3, hue: 0.8, dust: 0.75, dustScale: 1.3, dustLo: 0.5, veil: 0.25,
+    stage.add(cloud(stage, { scale: 1.5, warp: 1.0, lo: 0.3, hi: 0.95, gain: 0.46, sharp: 1.3, hue: 0.8, dust: 0.75, dustScale: 1.3, dustLo: 0.5, veil: 0.25,
       c0: [0.30, 0.03, 0.05], c1: [0.75, 0.12, 0.10], c2: [1.0, 0.62, 0.30], c3: [0.85, 0.5, 0.16], flow: 0.8 }));
     stage.add(cloud(stage, { salt: "veil", scale: 3.2, warp: 1.0, ridge: 0.6, lo: 0.45, hi: 1.0, gain: 0.2, sharp: 2, hue: 0.3, c0: [0.3, 0.05, 0.1], c1: [0.6, 0.2, 0.3], c2: [0.9, 0.75, 0.65], c3: [0.2, 0.3, 0.5], most: 1024, flow: 1.2 }));
     // Pillars of cold dust standing against the brightest of the glow.
-    stage.add(cloud(stage, { salt: "heart", shape: { kind: "blob", x: A[0] * 0.5, y: A[1] * 0.5, rx: 0.5, ry: 0.36 }, scale: 2.2, warp: 0.9, lo: 0.15, hi: 1.0, gain: 0.4, cut: 0.7, hue: 0.4, c0: [0.4, 0.08, 0.04], c1: [0.9, 0.35, 0.12], c2: [1.0, 0.85, 0.6], c3: [0.9, 0.6, 0.3], most: 1024, flow: 0.8 }));
+    stage.add(cloud(stage, { salt: "heart", shape: { kind: "blob", x: A[0] * 0.5, y: A[1] * 0.5, rx: 0.5, ry: 0.36 }, scale: 2.2, warp: 0.9, lo: 0.15, hi: 1.0, gain: 0.3, cut: 0.7, hue: 0.4, c0: [0.4, 0.08, 0.04], c1: [0.9, 0.35, 0.12], c2: [1.0, 0.85, 0.6], c3: [0.9, 0.6, 0.3], most: 1024, flow: 0.8 }));
     const up = r.range(-0.35, 0.35) - Math.PI / 2, u = [Math.cos(up), Math.sin(up)], cols = new Float32Array(24), n = 3 + r.int(3);
     for ( let i = 0; i < n; i++ ) { const x = A[0] * (0.2 + 0.6 * (i + r.range(0.1, 0.9)) / n), tall = r.range(0.35, 0.75) * A[1]; cols.set([x - u[0] * 0.1, A[1] + 0.1, tall + 0.14, r.range(0.05, 0.10)], i * 4); }
     const [tw, th] = textureSize(stage.width, stage.height, 2048);

@@ -506,7 +506,7 @@ void main(){
   /* towns: clusters of small lights near the coasts and in the lowlands */
   float region = smoothstep(0.52, 0.66, fbm3d(q * 3.1 + uSeed + 31.0));
   float town = smoothstep(0.62, 0.8, vnoise3(q * 60.0 * uFine + uSeed)) * smoothstep(0.45, 0.9, vnoise3(q * 210.0 * uFine));
-  lights = region * town * ground_ * (1.0 - ice) * (1.0 - smoothstep(uSea + 0.10, uSea + 0.2, h));
+  lights = region * (town + 0.16 * vnoise3(q * 24.0 * uFine + uSeed)) * ground_ * (1.0 - ice) * (1.0 - smoothstep(uSea + 0.10, uSea + 0.2, h));
   relief *= ground_;
 #else
   /* a giant of gas: bands, eddies, one great storm; the storm is given by where it shows on the disc */
@@ -516,13 +516,14 @@ void main(){
   float e = length(away / vec2(uStorm.z * 1.7, uStorm.z));
   float inStorm = exp(-e * e * 1.2) * uStorm.w;
   away = rot(inStorm * 4.5) * away;
-  s.y = sq.y + away.y; float lon = lon0 + away.x;
-  float wave = fbm3d(vec3(lon * 1.2, s.y * 5.0, 3.0) + uSeed);
-  float y = s.y + 0.04 * (wave - 0.5) + 0.010 * sin(lon * 9.0 + s.y * 40.0);
+  s.y = clamp(sq.y + away.y, -1.0, 1.0); float lon = lon0 + away.x, across = sqrt(max(0.0, 1.0 - s.y * s.y));
+  s.x = sin(lon) * across; s.z = cos(lon) * across;       /* by place, not by longitude: nothing gathers at the poles */
+  float wave = fbm3d(vec3(s.x * 1.4, s.y * 5.0, s.z * 1.4) + uSeed);
+  float y = s.y + 0.04 * (wave - 0.5) + 0.010 * sin(s.x * 9.0 + s.y * 40.0);
   float band = fbm3d(vec3(0.0, y * uBands, 0.0) + uSeed * 3.0);
-  float fine = land(vec3(lon * 2.0, y * uBands * 4.0, 1.0) + uSeed);
-  float eddy = land(vec3(lon * 9.0 + 4.0 * wave, y * 30.0, 5.0) + uSeed);
-  float curl = land(vec3(lon * 26.0 + 9.0 * eddy, y * 70.0 + 3.0 * wave, 2.0) + uSeed);
+  float fine = land(vec3(s.x * 2.2, y * uBands * 4.0, s.z * 2.2) + uSeed);
+  float eddy = land(vec3(s.x * 8.0 + 4.0 * wave, y * 30.0, s.z * 8.0) + uSeed);
+  float curl = land(vec3(s.x * 22.0 + 9.0 * eddy, y * 70.0 + 3.0 * wave, s.z * 22.0) + uSeed);
   float v = clamp((band - 0.5) * 3.2 + 0.5 + 0.30 * (fine - 0.5) + 0.34 * (eddy - 0.5) + 0.2 * (curl - 0.5), 0.0, 1.0);
   col = v < 0.33 ? mix(uA, uB, v / 0.33) : v < 0.66 ? mix(uB, uC, (v - 0.33) / 0.33) : mix(uC, uD, (v - 0.66) / 0.34);
   col = mix(col, mix(uA, vec3(0.75, 0.38, 0.25), 0.55), inStorm * (0.55 + 0.45 * eddy));
@@ -587,7 +588,7 @@ void main(){
       float c = texture2D(uSkin, cuv).r, c2 = texture2D(uSkin, cuv * 2.3 + vec2(0.31 - uTime * uCloudSpeed * 0.6, 0.17)).r;
       sky = smoothstep(0.50, 0.78, c * 0.72 + c2 * 0.36) * uClouds;
     }
-    vec3 lightsOn = vec3(1.0, 0.78, 0.45) * (uPicture > 0.5 ? 0.0 : t.a) * uLights * (1.0 - smoothstep(0.02, 0.22, daylight)) * (1.0 - 0.85 * sky);
+    vec3 lightsOn = vec3(1.0, 0.6, 0.26) * (uPicture > 0.5 ? 0.0 : t.a) * uLights * (1.0 - smoothstep(0.02, 0.22, daylight)) * (1.0 - 0.85 * sky);
     ground = mix(ground, vec3(0.94, 0.95, 0.97), sky);
     float limb = mix(1.0, 0.45 + 0.55 * pow(z, 0.45), uLimb);
     col = ground * (day * limb + uAmbient) + lightsOn;

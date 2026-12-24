@@ -160,12 +160,14 @@ function draw() {
     if ( (live !== mine) || holder.destroyed ) return;
     try {
       const k = Math.min(1, STILL_MOST / Math.max(rect.width, rect.height)), hold = new PIXI.Container();
-      const texture = PIXI.RenderTexture.create({ width: Math.ceil(rect.width * k), height: Math.ceil(rect.height * k), resolution: 1, scaleMode: PIXI.SCALE_MODES.LINEAR });
+      const texture = PIXI.RenderTexture.create({ width: Math.ceil(rect.width * k), height: Math.ceil(rect.height * k), resolution: 1, scaleMode: PIXI.SCALE_MODES.LINEAR, mipmap: PIXI.MIPMAP_MODES.ON });
       made.view.mask = null;
       holder.removeChild(made.view);
       hold.addChild(made.view); hold.scale.set(k);
       canvas.app.renderer.render(hold, { renderTexture: texture, clear: true });
       hold.removeChild(made.view); hold.destroy();
+      // Smaller copies of the picture, so that it does not sparkle when the map is seen from far off.
+      try { const gl = canvas.app.renderer.gl; canvas.app.renderer.texture.bind(texture.baseTexture, 0); gl.generateMipmap(gl.TEXTURE_2D); } catch ( err ) { /* it only sparkles a little */ }
       const picture = new PIXI.Sprite(texture);
       picture.width = rect.width; picture.height = rect.height;
       holder.addChildAt(picture, 0);
