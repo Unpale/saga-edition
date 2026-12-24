@@ -1,0 +1,11 @@
+/* Location caption (module/caption.mjs): one line over the map, like the place captions of films. No box: a close dark edge and a soft shade keep it readable on any map. */
+#saga-caption { position: fixed; z-index: var(--z-index-ui, 60); left: 0; right: 0; bottom: max(118px, 15vh); padding: 0 8vw; pointer-events: none; text-align: center;
+  color: #e9e4d4; font: 400 clamp(18px, 1.7vw, 34px)/1.5 "Saga Credit", "Bruno Ace", "Signika", sans-serif; letter-spacing: 0.16em; text-wrap: balance; overflow-wrap: anywhere;
+  text-shadow: 0 0 1px #05080d, 0 0 2px #05080d, 0 1px 3px #05080d, 0 0 7px #05080d, 0 0 16px #05080de6, 0 0 30px #05080dcc, 0 0 60px #05080d99;
+  animation: saga-caption-in var(--in) ease-out var(--before) both, saga-caption-out var(--out) ease-in var(--leave) forwards; }
+/* The letters come to rest as they appear. */
+#saga-caption span { animation: saga-caption-settle calc(var(--in) + 900ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--before) both; }
+@keyframes saga-caption-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes saga-caption-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes saga-caption-settle { from { letter-spacing: 0.24em; } to { letter-spacing: 0.16em; } }
+@media (prefers-reduced-motion: reduce) { #saga-caption span { animation: none; } #saga-caption { animation-duration: 1ms; } }

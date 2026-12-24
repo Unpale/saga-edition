@@ -3680,7 +3680,7 @@
       "goesDead": "Sparks, and the {name} goes dead."
     },
     "Attitude": {
-      "label": "How it stands toward everyone (the GM's; players never see it)",
+      "label": "How it stands toward everyone (players see it only on the Contacts page)",
       "everyone": "everyone",
       "noteTitle": "Attitude",
       "note": "{name} should turn from {from} to {to} toward {who}.",
@@ -10857,6 +10857,40 @@
       "dice": "+{n} dice",
       "die": "+1 die",
       "rounds": "{n} rounds"
+    },
+    "Caption": {
+      "title": "Location Caption",
+      "label": "Place and time of day",
+      "example": "The Docking Bay, Late Evening"
+    },
+    "Contacts": {
+      "title": "Contacts",
+      "add": "Add to the party's contacts",
+      "isOne": "One of the party's contacts: open the page",
+      "met": "First met",
+      "metAt": "First met: {place}",
+      "toward": "toward {names}",
+      "hidden": "Hidden from the players",
+      "remove": "Remove",
+      "removeAsk": "Take {name} off the page?",
+      "sheet": "Open the sheet of {name}",
+      "none": "Nobody yet.",
+      "noneGM": "Nobody yet. Right-click the token of somebody the party has met to add them."
+    },
+    "Briefing": {
+      "title": "Mission Briefing",
+      "choose": "Choose a picture",
+      "change": "Another picture",
+      "next": "The next marker",
+      "show": "Show everyone",
+      "close": "Close for everyone",
+      "kind": {
+        "plain": "Marker",
+        "entry": "Entry",
+        "objective": "Objective",
+        "danger": "Danger",
+        "exit": "Exit"
+      }
     }
   }
 }

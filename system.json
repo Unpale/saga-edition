@@ -12,7 +12,10 @@
   ],
   "styles": [
     "styles/saga.css",
-    "styles/hud.css"
+    "styles/hud.css",
+    "styles/caption.css",
+    "styles/contacts.css",
+    "styles/briefing.css"
   ],
   "languages": [
     {
