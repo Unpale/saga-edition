@@ -184,7 +184,7 @@ async function onIssue({ depot: id, actor: uuid, cart }, user) {
     if ( !goods ) return false;
     const mark = kind === "m" ? { issued: { org: orgId, mission: mission.id } } : {}, flagged = d => { d.flags = { ...(d.flags ?? {}), [ID]: { ...(d.flags?.[ID] ?? {}), ...mark } }; return d; };
     if ( goods.items.length ) await actor.createEmbeddedDocuments("Item", goods.items.map(flagged), { sagaNoStack: kind === "m" });
-    for ( const c of goods.crafts ) { const d = flagged(c.toObject()); delete d._id; delete d.folder; await foundry.documents.Actor.implementation.create({ ...d, ownership: { ...actor.ownership } }); }
+    for ( const c of goods.crafts ) { const d = flagged(c); delete d._id; delete d.folder; await foundry.documents.Actor.implementation.create({ ...d, ownership: { ...actor.ownership } }); }
     if ( kind === "m" ) { mission.spent += gear; mission.spentShips += ships; for ( const l of lines ) mission.issued.push({ name: l.product.name.replace(/ \(used\)$/, ""), craft: !!l.product.actor, n: l.n, to: uuid }); }
     else org.members.find(m => m.uuid === uuid).order = null;
     await card(T(kind === "m" ? "issued" : "ordered", { name: actor.name }), lines.map(l => `${l.n} × ${l.product.name}`).join(", "), { by: org.name });

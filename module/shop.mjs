@@ -340,7 +340,7 @@ export async function goodsOf(lines) {
     if ( !l.product.uuid ) { items.push({ name: l.product.name, type: "equipment", img: l.product.img, system: { category: l.product.shelf, cost: l.product.price, availability: l.product.av ?? [], quantity: l.n, description: l.product.text ? `<p>${escape(l.product.text)}</p>` : "" } }); continue; }
     const source = await fromUuid(l.product.uuid);
     if ( !source ) { ui.notifications.warn(T("gone", { name: l.product.name })); return null; }
-    if ( source.documentName === "Actor" ) { for ( let i = 0; i < l.n; i++ ) crafts.push(source); continue; }
+    if ( source.documentName === "Actor" ) { for ( let i = 0; i < l.n; i++ ) { const data = source.toObject(); if ( l.product.used ) data.system.used = true; crafts.push(data); } continue; }
     let data = ["droidSystem", "vehicleSystem"].includes(source.type) ? loosePart(l.product, source, l.size) : source.toObject();
     delete data._id; delete data.folder; delete data.ownership;
     if ( data.type === "upgrade" ) data.system = { ...data.system, fittedTo: "" };
@@ -373,7 +373,7 @@ export async function checkout(actor, v, cart) {
   await actor.update({ "system.credits": have - total }, { sagaWhy: T("boughtAt", { name: v.name }), sagaPartyName: v.keeper || v.name, sagaLines: slip });
   if ( items.length ) await actor.createEmbeddedDocuments("Item", items);
   if ( whole.length ) await actor.createEmbeddedDocuments("Item", whole, { keepId: true, sagaNoStack: true });
-  if ( crafts.length ) { const { makeActor } = await import("./workstation.mjs"); for ( const c of crafts ) await makeActor(c.toObject()); }
+  if ( crafts.length ) { const { makeActor } = await import("./workstation.mjs"); for ( const c of crafts ) await makeActor(c); }
   // The receipt is between the buyer and the GM.
   await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), whisper: foundry.documents.ChatMessage.implementation.getWhisperRecipients("GM").map(u => u.id),
     content: `<div class="saga-receipt"><p class="head"><i class="fa-solid fa-receipt" inert></i> <strong>${escape(v.name)}</strong></p><ul>${slip.map(l => `<li><span>${escape(l.text)}</span><span>${escape(cr(l.amount))}</span></li>`).join("")}</ul><p class="foot">${escape(T("paidLeft", { total: cr(total), left: cr(have - total) }))}</p></div>` });
