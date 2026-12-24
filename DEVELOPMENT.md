@@ -1981,7 +1981,7 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 
 - Equipment `wear` ("body", "head"): such a thing counts only while `carry` is "worn" (`onBody` in data/actor.mjs); blank counts while carried, as before. One thing on the head, and none with armor or an upgrade whose `helmet` is set.
 - `unarmed.mjs`: `bareDamage(actor)` by size, and for a droid by its best `appendage`. Empty: it has nothing to strike with. The sheets show it beside the attack.
-- Areas (`area.mjs`) count squares as the rules' pictures do: 1 for the first diagonal, 2 for the second (`steps`). `rangetest.mjs` holds the drawn cones row by row. An option with a `shape` for autofire needs that setting (`sprays`), and only one shape is taken at a time.
+- Areas (`area.mjs`) count squares as the rules' pictures do: 1 for the first diagonal, 2 for the second (`steps`). `rangetest.mjs` holds the drawn cones row by row. A cone is placed in two clicks (`placement.mjs`): the corner it opens from (`pickCorner`: one of a token's space, or any), then the way it points (`coneWay`, never back over that space). An option with a `shape` for autofire needs that setting (`sprays`), and only one shape is taken at a time.
 - A reroll from a card (`rerollCheck`) keeps what was added to the roll since (a Force Point's die) and judges an area again.
 - Force powers `needsSight`, `needsHearing`: `canReach` (force.mjs) leaves out of areas and choices whoever is out of sight or deaf; one aimed at all the same is named on the card.
 - A ready-made weapon's own fire-link: `linkAdds` (dice), `linkCounted` (its printed damage has them in it), switched by `linkOff` like a fitted one. Missiles whose printed damage is above that of their kind alone have it counted.

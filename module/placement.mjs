@@ -2,14 +2,14 @@
  * Placing an area on the map.
  *
  * The squares the area would cover are lit up and follow the pointer: a burst or an autofire spray
- * snaps to the corners of squares, a cone swings round the corner of the attacker's space nearest the
- * pointer. A click sets it; Escape or a right-click calls it off. The squares stay lit for a few
+ * snaps to the corners of squares; a cone opens from the corner clicked first, one of the attacker's space, and
+ * swings round it with the pointer. A click sets it; Escape or a right-click calls it off. The squares stay lit for a few
  * seconds afterwards so the table can see where it landed.
  *
  * The shapes themselves are worked out in module/area.mjs. This file only draws and listens.
  */
 
-import { areaSquares, directionTo } from "./area.mjs";
+import { areaSquares, coneWay } from "./area.mjs";
 
 const LAYER = "saga-area";
 const COLOR = 0xE0A030;
@@ -39,52 +39,34 @@ function cornersOf(token) {
   return [{ x: token.x, y: token.y }, { x: token.x + w, y: token.y }, { x: token.x, y: token.y + h }, { x: token.x + w, y: token.y + h }];
 }
 
-/**
- * Let the user place an area.
- * @param {object} o
- * @param {"burst"|"autofire"|"cone"} o.kind
- * @param {number} o.radius           Radius of a burst, or length of a cone, in squares
- * @param {TokenDocument} [o.token]   The attacker's token: a cone starts from one of its corners
- * @param {string} [o.hint]           What to tell the user while they choose
- * @returns {Promise<object|null>}    The area ({ kind, radius, centre } or { kind, radius, origin, direction }), or null if called off
- */
-export function placeArea({ kind, radius, token = null, hint = "" }) {
-  if ( !canvas?.ready ) return Promise.resolve(null);
+/** The corner a cone opens from, marked on the map: every one that may be taken faintly, the one pointed at in full. */
+function markCorner(at, among = []) {
+  const g = new PIXI.Graphics(), r = canvas.grid.size * 0.09;
+  for ( const c of among ) g.beginFill(COLOR, 0.25).drawCircle(c.x, c.y, r).endFill();
+  g.lineStyle(2, COLOR, 0.95).beginFill(COLOR, 0.35).drawCircle(at.x, at.y, r * 1.7).endFill();
+  g.eventMode = "none";
+  return canvas.interface.addChild(g);
+}
+
+/** Follow the pointer until a click settles it (`at` of where it is), or Escape or a right-click calls it off (null). */
+function pointed({ at, show, done, hint }) {
   if ( hint ) ui.notifications.info(hint);
   const stage = canvas.stage;
-  clearTimeout(clearTimer);
-
-  /** The area as it would be with the pointer here. */
-  const areaAt = point => {
-    if ( kind === "cone" ) {
-      // From the corner of the attacker's space nearest the pointer, towards the pointer.
-      const origin = cornersOf(token).reduce((best, c) => (Math.hypot(c.x - point.x, c.y - point.y) < Math.hypot(best.x - point.x, best.y - point.y)) ? c : best);
-      return { kind, radius, origin, direction: directionTo(origin, point) };
-    }
-    // (A square with an odd number of squares to a side is centred on one of them.)
-    const corner = canvas.grid.getSnappedPoint({ x: point.x, y: point.y }, { mode: CONST.GRID_SNAPPING_MODES[((kind === "square") && (Math.round(radius * 2) % 2)) ? "CENTER" : "VERTEX"] });
-    return { kind, radius, centre: { x: corner.x, y: corner.y } };
-  };
-
   return new Promise(resolve => {
-    let current = null;
     const finish = result => {
       stage.off("pointermove", onMove);
       stage.off("pointerdowncapture", onDown);
       window.removeEventListener("keydown", onKey, true);
-      if ( result ) clearArea(LINGER); else clearArea();
+      done(result);
       resolve(result);
     };
-    const onMove = event => {
-      current = areaAt(event.getLocalPosition(stage));
-      showArea(current);
-    };
+    const onMove = event => show(at(event.getLocalPosition(stage)));
     const onDown = event => {
       event.stopPropagation();
       if ( event.button === 2 ) return finish(null);
-      current = areaAt(event.getLocalPosition(stage));
-      showArea(current);
-      finish(current);
+      const got = at(event.getLocalPosition(stage));
+      show(got);
+      finish(got);
     };
     const onKey = event => {
       if ( event.key !== "Escape" ) return;
@@ -96,4 +78,43 @@ export function placeArea({ kind, radius, token = null, hint = "" }) {
     stage.on("pointerdowncapture", onDown);
     window.addEventListener("keydown", onKey, true);
   });
+}
+
+/** Let the user pick the corner a cone opens from: one of a token's space, or with no token any on the map. */
+export function pickCorner({ token = null, hint = "" } = {}) {
+  if ( !canvas?.ready ) return Promise.resolve(null);
+  const among = token ? cornersOf(token) : [];
+  let mark = null;
+  const off = () => { mark?.destroy(); mark = null; };
+  return pointed({ hint, done: off, show: c => { off(); mark = markCorner(c, among); },
+    at: p => among.length ? among.reduce((best, c) => (Math.hypot(c.x - p.x, c.y - p.y) < Math.hypot(best.x - p.x, best.y - p.y)) ? c : best)
+      : (({ x, y }) => ({ x, y }))(canvas.grid.getSnappedPoint({ x: p.x, y: p.y }, { mode: CONST.GRID_SNAPPING_MODES.VERTEX })) });
+}
+
+/**
+ * Let the user place an area. A cone takes two clicks: the corner it opens from, then the way it points.
+ * @param {object} o
+ * @param {"burst"|"autofire"|"square"|"cone"} o.kind
+ * @param {number} o.radius           Radius of a burst, or length of a cone, in squares
+ * @param {TokenDocument} [o.token]   The attacker's token: a cone starts from one of its corners
+ * @param {{x,y}} [o.origin]          The corner a cone opens from, where it was picked already
+ * @param {string} [o.hint]           What to tell the user while they choose
+ * @returns {Promise<object|null>}    The area ({ kind, radius, centre } or { kind, radius, origin, direction }), or null if called off
+ */
+export async function placeArea({ kind, radius, token = null, origin = null, hint = "" }) {
+  if ( !canvas?.ready ) return null;
+  const cone = kind === "cone", size = canvas.grid.size;
+  const space = (cone && !origin && token) ? { x: token.x, y: token.y, w: token.width * size, h: token.height * size } : null;
+  if ( cone && !origin && !(origin = await pickCorner({ token, hint: game.i18n.localize("SAGA.Area.pick.corner") })) ) return null;
+  clearTimeout(clearTimer);
+  const mark = cone ? markCorner(origin) : null;
+
+  /** The area as it would be with the pointer here. */
+  const areaAt = point => {
+    if ( cone ) return { kind, radius, origin, direction: coneWay(origin, point, space, size) };
+    // (A square with an odd number of squares to a side is centred on one of them.)
+    const corner = canvas.grid.getSnappedPoint({ x: point.x, y: point.y }, { mode: CONST.GRID_SNAPPING_MODES[((kind === "square") && (Math.round(radius * 2) % 2)) ? "CENTER" : "VERTEX"] });
+    return { kind, radius, centre: { x: corner.x, y: corner.y } };
+  };
+  return pointed({ hint, at: areaAt, show: showArea, done: result => { mark?.destroy(); if ( result ) clearArea(LINGER); else clearArea(); } });
 }

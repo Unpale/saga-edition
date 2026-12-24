@@ -1649,13 +1649,14 @@ async function placeShot(actor, item, firing, option = null) {
     }
     if ( option.shape === "line" ) return (await (await import("./ground.mjs")).placeLine({ length: size, token: from, hint: pick("line") })) ?? false;
     if ( (option.shape === "cone") && from ) return (await placeArea({ kind: "cone", radius: size, token: from, hint: pick("cone") })) ?? false;
-    // (From a square pointed out first: in sight, and within point-blank range.)
+    // (From a corner pointed out first: of a square in sight, and within point-blank range.)
     if ( (option.shape === "coneAway") && from ) {
-      const at = await placeArea({ kind: "square", radius: 0.5, token: from, hint: pick("coneFrom") }), g = from.parent.grid.size, limits = bandsOf(s, rangeLimits(s, SAGA.weaponRanges));
+      const { pickCorner } = await import("./placement.mjs"), at = await pickCorner({ hint: pick("coneFrom") }), g = from.parent.grid.size, limits = bandsOf(s, rangeLimits(s, SAGA.weaponRanges));
       if ( !at ) return false;
-      const far = squaresBetween(middleOf(from), at.centre) > (limits?.[0] ?? Infinity), blind = CONFIG.Canvas.polygonBackends.sight.testCollision(middleOf(from), at.centre, { type: "sight", mode: "any" });
-      if ( far || blind ) { ui.notifications.warn(game.i18n.format("SAGA.Area.coneFar", { n: limits?.[0] ?? 0 })); if ( !game.user.isGM ) return false; }
-      const swept = await placeArea({ kind: "cone", radius: size, token: { parent: from.parent, x: at.centre.x - (g / 2), y: at.centre.y - (g / 2), width: 1, height: 1 }, hint: pick("cone") });
+      const mine = middleOf(from), open = [[-1, -1], [0, -1], [-1, 0], [0, 0]].map(([i, j]) => ({ x: at.x + ((i + 0.5) * g), y: at.y + ((j + 0.5) * g) }))
+        .some(p => (squaresBetween(mine, p) <= (limits?.[0] ?? Infinity)) && !CONFIG.Canvas.polygonBackends.sight.testCollision(mine, p, { type: "sight", mode: "any" }));
+      if ( !open ) { ui.notifications.warn(game.i18n.format("SAGA.Area.coneFar", { n: limits?.[0] ?? 0 })); if ( !game.user.isGM ) return false; }
+      const swept = await placeArea({ kind: "cone", radius: size, origin: at, hint: pick("cone") });
       return swept ? { ...swept, sprays: true } : false;
     }
     if ( option.shape === "single" ) return (await placeArea({ kind: "square", radius: 0.5, token: from, hint: pick("single") })) ?? false;

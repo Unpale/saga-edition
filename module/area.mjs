@@ -117,9 +117,11 @@ export function areaSquares(area, grid) {
   return out;
 }
 
-/** The direction, 0 to 7, from one point towards another, to the nearest 45 degrees. */
-export function directionTo(from, to) {
-  return ((Math.round(Math.atan2(to.y - from.y, to.x - from.x) / (Math.PI / 4)) % 8) + 8) % 8;
+/** The way a cone from this corner points, 0 to 7, for a pointer here: never back over the space it comes out of. */
+export function coneWay(origin, to, space, grid) {
+  const aim = Math.atan2(to.y - origin.y, to.x - origin.x), off = d => { const o = Math.abs(aim - (d * Math.PI / 4)) % (2 * Math.PI); return Math.min(o, (2 * Math.PI) - o); };
+  const ways = [0, 1, 2, 3, 4, 5, 6, 7].filter(d => !space || !inCone(space, origin, d, 1, grid));
+  return ways.reduce((best, d) => (off(d) < off(best) - 1e-9) ? d : best);
 }
 
 /** Do two spaces touch or overlap? Used for those next to the primary target of a splash. */

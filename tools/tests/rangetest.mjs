@@ -37,7 +37,11 @@ const rows = (d, list) => list.map(y => Array.from({ length: 8 }, (_, x) => A.in
 eq("the diagonal cone as drawn", rows(1, [0, 1, 2, 3, 4, 5, 6]), ["######..", "#####...", "#####...", "####....", "###.....", "#.......", "........"]);
 eq("the straight cone as drawn", rows(0, [0, 1, 2, 3, 4]), ["######..", ".####...", "..###...", "...#....", "........"]);
 eq("and its other side", rows(0, [-1, -2, -3, -4, -5]), ["######..", ".####...", "..###...", "...#....", "........"]);
-eq("direction to", [A.directionTo(at(0, 0), at(5, 0)), A.directionTo(at(0, 0), at(5, 5)), A.directionTo(at(0, 0), at(0, 5)), A.directionTo(at(0, 0), at(-5, 0)), A.directionTo(at(0, 0), at(1, -5))], [0, 1, 2, 4, 6]);
+// From the corner of a space, swung round it: never back over the space, however it is pointed.
+const own = sq(0, 0), ne = at(1, 0), way = (x, y, s = own) => A.coneWay(ne, { x: x * G, y: y * G }, s, G);
+eq("a cone follows the pointer", [way(9, 0), way(9, -8), way(1, -9), way(9, 8)], [0, 7, 6, 1]);
+eq("not over the space it comes out of", [way(-9, 9), way(-8, 8.5)].map(d => A.inCone(own, ne, d, 6, G)), [false, false]);
+eq("anywhere from a corner on its own", way(-8, 8, null), 3);
 // splash
 eq("splash 1: all eight neighbours", count({ kind: "splash", primarySpace: sq(5, 5), radius: 1 }), 9);
 eq("splash 2", count({ kind: "splash", primarySpace: sq(5, 5), radius: 2 }), 21);
