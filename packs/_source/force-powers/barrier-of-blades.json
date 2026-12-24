@@ -83,6 +83,25 @@
         "atResult": 0,
         "endsOn": "",
         "cost": "forcePoint"
+      },
+      {
+        "label": "Shien: send the bolt on",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "missed",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "autofire",
+          "area"
+        ],
+        "needsEffect": "Barrier of Blades",
+        "needsItem": "Shien",
+        "asks": true,
+        "grants": "theirAttack",
+        "uses": "1",
+        "usesPer": "round"
       }
     ],
     "description": "<p>You spin your lightsaber into a defensive screen. Until the start of your next turn you may use the result of this Use the Force check in place of your Reflex Defense against ranged attacks that are not area attacks.</p>",

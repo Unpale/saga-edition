@@ -8,7 +8,20 @@
     "attack": null,
     "defense": "",
     "damage": "2d6",
-    "trigger": "Both of its Claws hit the same enemy in one turn."
+    "trigger": "Both of its Claws hit the same enemy in one turn.",
+    "effects": [
+      {
+        "label": "Rend",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hitAgain",
+        "triggerTags": [
+          "Claw",
+          "Claws"
+        ],
+        "damage": "2d6"
+      }
+    ]
   },
   "flags": {
     "saga-edition": {

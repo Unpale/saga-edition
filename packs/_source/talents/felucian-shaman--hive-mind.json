@@ -36,9 +36,12 @@
         "skillUse": "use-the-force-telepathy"
       },
       {
-        "target": "skill.useTheForce",
-        "condition": "a willing target on the same planet: no roll needed",
-        "skillUse": "use-the-force-telepathy"
+        "target": "use.sure",
+        "value": 1,
+        "skillUse": "use-the-force-telepathy",
+        "unless": [
+          "unwilling"
+        ]
       }
     ],
     "effects": [],

@@ -394,6 +394,15 @@ The sheet's switch beside Attacks (`system.twoWeapons`) is only the starting sta
 the penalty into the sheet's numbers. A weapon's own attack and damage lines are tied to that weapon (`ownLines`
 in actor.mjs).
 
+### Uses, givers and numbers of allies
+
+- An effect with `uses` of its own, on an item whose modifiers share the item's limit (`per: "item"`), is counted apart: it neither spends the item's use nor is stopped by it (`countsApart` in `effects.mjs`: a species' rage beside its skill used untrained).
+- A modifier lent to allies with `nearWho: "ally", nearOnly: "giver", nearSquares: 6` holds only while the giver is that near. `effect.within` on the giver widens both the reach of the effect and that distance.
+- `grantMost` also caps an effect that simply applies to allies or enemies: picked by name when more are near.
+- `initiative` carries `surpriseRound` when the fight opens with one. `lorePaid` is told when a Force Point goes into a technique or a secret.
+- `use.sure` (a use that cannot fail) knows whom it is made on, so `unless: ["unwilling"]` works; its card says Success.
+- A hazard's `againDamage` is the damage it deals only from its first return on (a spirit that has entered a body).
+
 ### What an attack sets off (`triggers.mjs`)
 
 An effect with a `trigger` goes by itself when that happens: `attack`, `hit`, `miss`, `crit`, `natural20`, `damage`, `threshold`, `drop` for its owner's weapon

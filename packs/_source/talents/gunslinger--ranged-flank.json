@@ -23,7 +23,9 @@
         "action": "swift",
         "flanksFrom": true,
         "text": "Flanked at range by {source}.",
-        "markLimit": 1
+        "markLimit": 1,
+        "within": 6,
+        "needsState": "holdingRanged"
       }
     ],
     "grantedSkills": [],

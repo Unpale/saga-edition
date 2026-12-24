@@ -116,6 +116,9 @@
     ],
     "givesGear": [
       "Light Pressure Suit"
+    ],
+    "needsWorn": [
+      "Light Pressure Suit: suffocating"
     ]
   },
   "effects": [],

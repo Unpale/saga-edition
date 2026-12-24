@@ -20,18 +20,11 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
+        "label": "Put them down",
         "applies": "target",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": "",
+        "trigger": "throws",
+        "placesBeyond": 1,
         "prone": true
       }
     ],
@@ -40,7 +33,7 @@
     "rules": [
       "throw"
     ],
-    "description": "<p>When you Trip a foe with a grapple attack, place it Prone in any unoccupied space up to 1 square beyond your reach and deal your unarmed damage as bludgeoning damage. It is no longer grappled.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you Trip a foe with a grapple attack, place it Prone in any unoccupied space up to 1 square beyond your reach and deal your unarmed damage as bludgeoning damage. It is no longer grappled.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

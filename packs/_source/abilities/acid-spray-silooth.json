@@ -15,7 +15,8 @@
     "keywords": [
       "Acid"
     ],
-    "effect": "Coated in acid."
+    "effect": "Coated in acid.",
+    "setsHazard": "Acid"
   },
   "flags": {
     "saga-edition": {

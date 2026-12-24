@@ -28,7 +28,8 @@
         "addTo": "",
         "text": "May move through the space of the target you damaged; this can still provoke attacks of opportunity.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage"
       }
     ],
     "grantedSkills": [],

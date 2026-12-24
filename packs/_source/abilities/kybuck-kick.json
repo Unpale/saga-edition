@@ -12,13 +12,36 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "Kybuck Kick: during a move of its speed; leaving the target's reach does not provoke",
+        "condition": "Kybuck Kick",
         "group": "",
         "useSkill": "",
         "weaponNames": [
           "Kick"
         ],
         "action": "standard"
+      }
+    ],
+    "effects": [
+      {
+        "label": "Move its speed",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "attack",
+        "triggerTags": [
+          "Kybuck Kick"
+        ],
+        "grants": "move",
+        "grantSquares": "@speed"
+      },
+      {
+        "label": "No opportunity as it goes",
+        "applies": "target",
+        "duration": "thisTurn",
+        "trigger": "attack",
+        "triggerTags": [
+          "Kybuck Kick"
+        ],
+        "noOpportunityOn": true
       }
     ]
   },

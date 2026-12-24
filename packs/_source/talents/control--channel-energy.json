@@ -27,7 +27,10 @@
         "cost": "forcePoint",
         "action": "reaction",
         "grants": "power",
-        "text": "Only when it negated damage from an energy weapon."
+        "text": "Only when it negated damage from an energy weapon.",
+        "triggerWhen": [
+          "energy"
+        ]
       }
     ],
     "grantedSkills": [],

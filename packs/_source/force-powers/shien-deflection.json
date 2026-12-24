@@ -178,7 +178,9 @@
               "Deflect"
             ]
           }
-        ]
+        ],
+        "needsItem": "Shien",
+        "atResult": 1
       }
     ],
     "description": "<p>Lightsaber form power. Used as a reaction when an enemy makes a ranged attack against you that is not an area attack. You may halve that attack's damage, then move toward the attacker; if you end within reach of it you may make one lightsaber melee attack against it. The check sets how far you can move.</p>",

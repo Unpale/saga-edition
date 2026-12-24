@@ -55,7 +55,8 @@
         "strikeKinds": [
           "mindAffecting"
         ],
-        "endsWhenHurt": true
+        "endsWhenHurt": true,
+        "noAttackOn": "source"
       }
     ],
     "grantedSkills": [],

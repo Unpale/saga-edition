@@ -26,12 +26,16 @@
     "actionTimes": 1,
     "effects": [
       {
-        "label": "Attack in a surprise round, though surprised",
+        "label": "Draw a pistol and make one attack",
         "applies": "self",
         "duration": "manual",
-        "grants": "rangedAttack",
-        "uses": "1",
-        "usesPer": "encounter"
+        "grants": "",
+        "uses": "",
+        "usesPer": "",
+        "trigger": "surprised",
+        "actsSurprised": true,
+        "asks": true,
+        "text": "Only with a pistol in hand or in a holster: one attack and nothing else in the surprise round."
       }
     ]
   },

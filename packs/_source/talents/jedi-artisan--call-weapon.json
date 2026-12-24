@@ -36,7 +36,19 @@
         "skillUse": "use-the-force-move-light-object"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "The lightsaber is in your hand",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "use-the-force-move-light-object"
+        ],
+        "asks": true,
+        "recallsWeapon": true
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

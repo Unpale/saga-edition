@@ -161,7 +161,9 @@
               "Makashi Riposte"
             ]
           }
-        ]
+        ],
+        "needsItem": "Ataru",
+        "atResult": 1
       },
       {
         "label": "DC 35: no penalty",

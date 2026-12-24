@@ -88,7 +88,7 @@ export const lingers = h => ["turnStart", "ownerTurn", "initiative", "forcePoint
 
 /** What a hazard is when it comes back: with no attack roll, against another defense, with neither damage nor steps, where it says so. */
 export function whenBack(h) {
-  const out = { ...h, attack: h.againSure ? null : (h.againAttack ?? h.attack), defense: h.againDefense || h.defense };
+  const out = { ...h, attack: h.againSure ? null : (h.againAttack ?? h.attack), defense: h.againDefense || h.defense, damage: h.againDamage || h.damage };
   return h.againHarmless ? { ...out, damage: "", steps: 0, prone: false, grabs: "", setsHazard: "", harmless: true } : out;
 }
 /** What a miss does to one that stays: "ends" it, leaves it to "stay" (or to come back for one it has not hit yet), or nothing (""). */

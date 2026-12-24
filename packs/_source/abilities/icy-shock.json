@@ -10,7 +10,21 @@
     "damage": "5",
     "steps": -1,
     "trigger": "Its natural weapon deals damage above the target's damage threshold.",
-    "special": "Arctic creatures are immune."
+    "special": "Arctic creatures are immune.",
+    "effects": [
+      {
+        "label": "Icy Shock",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "threshold",
+        "triggerWhen": [
+          "natural",
+          "melee"
+        ],
+        "damage": "5",
+        "steps": -1
+      }
+    ]
   },
   "flags": {
     "saga-edition": {

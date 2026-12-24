@@ -66,6 +66,8 @@
         "blocksUse": false,
         "costsSwift": "attack"
       }
-    ]
+    ],
+    "everyEnemy": true,
+    "inSight": true
   }
 }

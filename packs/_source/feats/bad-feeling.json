@@ -15,41 +15,36 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.initiative",
-        "value": 0,
-        "condition": "surprise round: always gain a move action, even if surprised; if not surprised, it is extra",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
+        "label": "A move action, though surprised",
         "applies": "self",
         "duration": "manual",
-        "label": "Surprise round: a move action",
+        "trigger": "surprised",
+        "asks": true,
+        "actsSurprised": true,
         "grants": "move",
         "grantSquares": "@speed",
-        "uses": "1"
+        "text": "Only this move in the surprise round."
+      },
+      {
+        "label": "A move action besides",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "initiative",
+        "triggerWhen": [
+          "surpriseRound"
+        ],
+        "asks": true,
+        "grants": "move",
+        "grantSquares": "@speed"
       }
     ],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You can always take a move action in the surprise round, even if surprised. If not surprised, it is in addition to your other actions that round.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You can always take a move action in the surprise round, even if surprised. If not surprised, it is in addition to your other actions that round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

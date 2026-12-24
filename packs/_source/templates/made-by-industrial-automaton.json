@@ -14,7 +14,7 @@
         "droid"
       ],
       "kind": "droid",
-      "summary": "Familiar to technicians: trained in Mechanics, it adds its Intelligence bonus (a"
+      "summary": "Familiar to technicians: trained in Mechanics, it adds its Intelligence bonus (at least 1) when it aids a Mechanics check"
     },
     "modifiers": [
       {
@@ -23,7 +23,8 @@
         "formula": "max(1, @abilities.int.mod)",
         "onlyFor": [
           "mechanics"
-        ]
+        ],
+        "needsTrained": "mechanics"
       }
     ],
     "rules": [],

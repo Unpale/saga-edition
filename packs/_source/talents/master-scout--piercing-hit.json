@@ -70,7 +70,8 @@
           "opportunity"
         ],
         "asks": true,
-        "uses": "1"
+        "uses": "1",
+        "allConcealed": "concealment"
       },
       {
         "label": "Slowing Shot",

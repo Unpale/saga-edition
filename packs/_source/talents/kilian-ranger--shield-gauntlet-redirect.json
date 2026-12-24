@@ -33,7 +33,8 @@
           "autofire",
           "area"
         ],
-        "asks": true
+        "asks": true,
+        "strikeWithin": 6
       }
     ],
     "grantedSkills": [],

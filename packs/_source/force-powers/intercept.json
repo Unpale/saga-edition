@@ -43,7 +43,7 @@
         "duration": "round",
         "cost": "forcePoint",
         "label": "Force Point: autofire, half damage",
-        "nextDamage": "half",
+        "nextDamage": "autofire",
         "insteadOf": true
       }
     ],

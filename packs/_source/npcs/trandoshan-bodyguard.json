@@ -844,7 +844,11 @@
               }
             ],
             "action": "",
-            "within": 6
+            "within": 6,
+            "strikeKinds": [
+              "mindAffecting",
+              "fear"
+            ]
           }
         ],
         "grantedSkills": [],

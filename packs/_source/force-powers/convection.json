@@ -180,6 +180,50 @@
         ],
         "needsEffect": "Convection",
         "setsHazard": "Fire"
+      },
+      {
+        "label": "Burned by the heat",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "needsEffect": "Force Point: burns & DC 15:",
+        "damage": "1d6"
+      },
+      {
+        "label": "Burned by the heat",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "needsEffect": "Force Point: burns & DC 20:",
+        "damage": "2d6"
+      },
+      {
+        "label": "Burned by the heat",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "needsEffect": "Force Point: burns & DC 25:",
+        "damage": "3d6"
+      },
+      {
+        "label": "Burned by the heat",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "unarmed"
+        ],
+        "needsEffect": "Force Point: burns & DC 30:",
+        "damage": "4d6"
       }
     ],
     "description": "<p>Your skin burns hot. Until the start of your next turn your unarmed melee attacks deal extra fire damage set by the check, and any target that takes that fire damage catches fire.</p>",

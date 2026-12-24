@@ -1600,6 +1600,40 @@
             "checkSkill": "useTheForce",
             "checkDc": "@damage",
             "cutTimes": 0
+          },
+          {
+            "label": "Negate it and regain its damage (Force Point)",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0,
+            "cost": "forcePoint",
+            "heal": "@damage"
+          },
+          {
+            "label": "Negate it and regain its damage (Force Point)",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurtDrop",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0,
+            "cost": "forcePoint",
+            "heal": "@damage"
           }
         ],
         "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",
@@ -1884,7 +1918,8 @@
             "endsOn": "",
             "heal": "2 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "DC 20: heals 3 x its level",
@@ -1902,7 +1937,8 @@
             "endsOn": "",
             "heal": "3 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "DC 25: heals 4 x its level",
@@ -1920,7 +1956,8 @@
             "endsOn": "",
             "heal": "4 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "Destiny Point: +5 steps",
@@ -2030,7 +2067,8 @@
             "endsOn": "",
             "heal": "2 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "DC 20: heals 3 x its level",
@@ -2048,7 +2086,8 @@
             "endsOn": "",
             "heal": "3 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "DC 25: heals 4 x its level",
@@ -2066,7 +2105,8 @@
             "endsOn": "",
             "heal": "4 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "Destiny Point: +5 steps",

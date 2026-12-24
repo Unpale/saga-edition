@@ -1233,7 +1233,9 @@
             "strikeKinds": [
               "mindAffecting"
             ],
-            "endsWhenHurt": true
+            "endsWhenHurt": true,
+            "noAttackOn": "side",
+            "endsWhenTried": "side"
           }
         ],
         "maxUses": 1,
@@ -1491,7 +1493,10 @@
             "action": "reaction",
             "checkSkill": "persuasion",
             "checkDc": "@other.will + 5 * min(1, max(0, @other.level - @level))",
-            "addsToRoll": "-5"
+            "addsToRoll": "-5",
+            "strikeKinds": [
+              "mindAffecting"
+            ]
           }
         ],
         "grantedSkills": [],

@@ -26,7 +26,8 @@
         "onlyKind": "vehicle",
         "steps": -1,
         "atResult": 20,
-        "alsoVersus": "fortitude"
+        "alsoVersus": "fortitude",
+        "whenKept": "first"
       }
     ],
     "action": "",

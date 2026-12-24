@@ -33,6 +33,13 @@
         ],
         "regains": "power",
         "action": "free"
+      },
+      {
+        "label": "Return a Force power",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerDrop",
+        "regains": "power"
       }
     ],
     "grantedSkills": [],

@@ -45,9 +45,13 @@
         "applies": "self",
         "duration": "manual",
         "action": "free",
-        "grantTo": "ally",
+        "grantTo": "other",
         "grants": "attack",
-        "text": "Point at the enemy: it attacks a target you choose, in melee if adjacent or at point-blank range."
+        "text": "It attacks a target you choose, in melee if adjacent or at point-blank range.",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion-true-betrayal"
+        ]
       }
     ],
     "grantedSkills": [],

@@ -29,7 +29,7 @@ export function standing(roll) {
   const v = roll.verdict, total = roll.total ?? 0, natural = roll.natural ?? 0;
   if ( v?.kind === "attack" ) return { good: (natural !== 1) && ((natural === 20) || (total >= v.defense)), by: total - v.defense, name: v.name, defense: v.defense, label: v.label };
   if ( v?.kind === "versus" ) return { good: total >= v.defense, by: total - v.defense, name: v.name, defense: v.defense, label: v.label };
-  if ( v?.kind === "dc" ) return { good: total >= v.dc, by: total - v.dc, dc: v.dc };
+  if ( v?.kind === "dc" ) return { good: !!v.sure || (total >= v.dc), by: total - v.dc, dc: v.dc };
   return { good: null };
 }
 

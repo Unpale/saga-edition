@@ -14,34 +14,13 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
-    "effects": [
+    "modifiers": [
       {
-        "label": "Suppressed",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "attack.all",
-            "value": -5,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": "",
-        "trigger": "useSuccess",
-        "triggerTags": [
-          "hinder"
-        ]
-      },
+        "target": "aid.hinder",
+        "value": 5
+      }
+    ],
+    "effects": [
       {
         "label": "Autofire area",
         "applies": "target",

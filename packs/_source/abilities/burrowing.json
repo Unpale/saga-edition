@@ -8,25 +8,8 @@
     "requirements": "Subterranean",
     "modifiers": [
       {
-        "target": "speed",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "Burrowing: typically 3 squares underground, through soil but not solid rock",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "target": "moves.burrow",
+        "value": 3
       }
     ]
   },

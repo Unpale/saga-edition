@@ -45,6 +45,14 @@
         "endsOn": "attack",
         "uses": "1",
         "usesPer": "turn"
+      },
+      {
+        "addTo": "Droid Commander",
+        "applies": "target",
+        "duration": "encounter",
+        "rules": [
+          "heuristicProcessor"
+        ]
       }
     ],
     "grantedSkills": [],

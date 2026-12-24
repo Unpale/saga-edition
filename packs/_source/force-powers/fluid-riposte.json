@@ -64,10 +64,13 @@
         "triggerTags": [
           "Fluid Riposte"
         ],
-        "needsEffect": "Half damage from the attack",
+        "needsEffect": "",
         "grants": "move",
         "grantSquares": "4",
-        "grantSafe": true
+        "grantSafe": true,
+        "triggerWhen": [
+          "melee"
+        ]
       },
       {
         "applies": "self",
@@ -78,6 +81,13 @@
         "reserveForce": 1,
         "reserveFor": [
           "Djem So"
+        ],
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Fluid Riposte"
+        ],
+        "triggerWhen": [
+          "melee"
         ]
       }
     ],

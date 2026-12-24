@@ -33,7 +33,8 @@
         "triggerWhen": [
           "opportunity"
         ],
-        "asks": true
+        "asks": true,
+        "stopsMove": true
       }
     ],
     "grantedSkills": [],

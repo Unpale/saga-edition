@@ -63,7 +63,7 @@
     "grantsFeats": [],
     "requirements": "",
     "repeatable": false,
-    "limit": "encounter",
+    "limit": "",
     "used": false,
     "activatable": false,
     "active": false,
@@ -128,7 +128,9 @@
             "target": "ignore.threshold",
             "value": 5
           }
-        ]
+        ],
+        "uses": "1",
+        "usesPer": "encounter"
       },
       {
         "label": "Second wind while unconscious",

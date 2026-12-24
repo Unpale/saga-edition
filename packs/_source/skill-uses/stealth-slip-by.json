@@ -45,7 +45,8 @@
         "duration": "thisTurn",
         "atResult": 1,
         "lendsResult": true,
-        "text": "Against one attack of opportunity for leaving a threatened square, if higher than Reflex Defense."
+        "text": "Against one attack of opportunity for leaving a threatened square, if higher than Reflex Defense.",
+        "lendsDefense": "reflex"
       }
     ],
     "answers": [

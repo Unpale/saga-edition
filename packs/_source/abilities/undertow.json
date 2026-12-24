@@ -16,8 +16,15 @@
         "dc": 15,
         "requires": "",
         "text": "A standard action. Climbs out of the ground.",
-        "ends": true
+        "ends": true,
+        "action": "standard"
       }
+    ],
+    "versusAttackRoll": "fortitude",
+    "blocksActions": [
+      "standard",
+      "move",
+      "swift"
     ]
   },
   "flags": {

@@ -24,12 +24,6 @@
         "restoresShield": 10,
         "uses": "1",
         "usesPer": "encounter"
-      },
-      {
-        "label": "Restore the shield",
-        "applies": "self",
-        "duration": "manual",
-        "restoresShield": 10
       }
     ],
     "grantedSkills": [],

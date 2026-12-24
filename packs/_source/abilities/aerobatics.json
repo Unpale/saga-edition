@@ -15,7 +15,7 @@
         "value": 5,
         "formula": "",
         "type": "",
-        "condition": "Aerobatics: counts as trained when it tumbles in flight (if it is not trained already)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -28,7 +28,9 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
+        "when": [
+          "untrainedSkill"
+        ],
         "action": "",
         "skillUse": "acrobatics-tumble"
       }

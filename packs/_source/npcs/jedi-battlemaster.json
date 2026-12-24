@@ -970,7 +970,10 @@
                 "type": "insight",
                 "condition": "",
                 "group": "",
-                "useSkill": ""
+                "useSkill": "",
+                "nearSquares": 6,
+                "nearWho": "ally",
+                "nearOnly": "giver"
               }
             ],
             "action": "",
@@ -1083,7 +1086,10 @@
                 "condition": "",
                 "group": "",
                 "useSkill": "",
-                "type": "insight"
+                "type": "insight",
+                "nearSquares": 6,
+                "nearWho": "ally",
+                "nearOnly": "giver"
               }
             ],
             "action": "",

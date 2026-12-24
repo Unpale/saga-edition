@@ -224,9 +224,9 @@ function autoHolds(auto, actor, them) {
 }
 
 /** What something of a character's changes about one use of a skill: "dc", "failBy", "noNeeds", "repeat". */
-export function useChange(actor, use, what) {
+export function useChange(actor, use, what, facts = []) {
   const tags = [use.name, use.key, ...(use.tags ?? [])].map(t => String(t).toLowerCase());
-  return (actor.system.modifiers?.totals?.[`use.${what}`] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], [`use.${what}`], "", { when: [`use:${use.key}`, ...([...(use.skills ?? [])].some(key => actor.system.skills?.[key]?.trained) ? [] : ["untrainedSkill"])], tags }).bonus;
+  return (actor.system.modifiers?.totals?.[`use.${what}`] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], [`use.${what}`], "", { when: [`use:${use.key}`, ...facts, ...([...(use.skills ?? [])].some(key => actor.system.skills?.[key]?.trained) ? [] : ["untrainedSkill"])], tags }).bonus;
 }
 
 /**
@@ -322,7 +322,7 @@ export function missingItems(actor, use) {
  */
 function useForDialog(actor, use, call = null, trained = false, them = null, skill = "", spent = () => false) {
   const missing = (use && !useChange(actor, use, "noNeeds")) ? missingItems(actor, use) : [];
-  const change = what => use ? useChange(actor, use, what) : 0;
+  const change = what => use ? useChange(actor, use, what, (what === "sure") ? factsAbout(actor, them, { trained }) : []) : 0;
   const minutes = change("minutes"), spanNow = !use ? "" : minutes ? U("takesMinutes", { n: minutes }) : (use.time && change("halfTime")) ? U("halfTime", { time: use.time }) : use.time;
   // Rounds since it died, where the use is for the newly dead.
   const deadFor = (use?.deadWithin && them?.statuses?.has("dead") && Number.isFinite(them.system.downAt)) ? Math.max(0, Math.round((game.time.worldTime - them.system.downAt) / (CONFIG.time.roundTime || 6))) : null;

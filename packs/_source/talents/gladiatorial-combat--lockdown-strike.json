@@ -26,7 +26,8 @@
         "asks": true,
         "applies": "target",
         "duration": "round",
-        "text": "Its movement ended when {source} hit it."
+        "text": "Its movement ended when {source} hit it.",
+        "stopsMove": true
       }
     ],
     "grantedSkills": [],

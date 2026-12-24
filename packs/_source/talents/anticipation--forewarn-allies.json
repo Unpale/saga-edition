@@ -19,7 +19,7 @@
       {
         "label": "",
         "applies": "allies",
-        "duration": "manual",
+        "duration": "encounter",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -34,7 +34,10 @@
             "type": "insight",
             "when": [
               "opportunity"
-            ]
+            ],
+            "nearSquares": 12,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           },
           {
             "target": "damage.all",
@@ -42,11 +45,16 @@
             "type": "insight",
             "when": [
               "opportunity"
-            ]
+            ],
+            "nearSquares": 12,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ],
         "action": "",
-        "within": 12
+        "within": 12,
+        "trigger": "initiative",
+        "asks": true
       }
     ],
     "grantedSkills": [],

@@ -48,7 +48,8 @@
         "triggerTags": [
           "deception-deceive-deceptive-information"
         ],
-        "grants": "attack"
+        "grants": "attack",
+        "needsItem": "Quick Draw"
       }
     ],
     "grantedSkills": [],

@@ -381,7 +381,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     if ( bared ) chosen.push(game.i18n.format("SAGA.Roll.bared", { name: aimedAt.name, bonus: bared }));
     // Flanked by one who knows how, or pressed from three sides: as good as flat-footed to this attacker.
     const pressed = (versusKey === "reflex") && !their.rules?.has("noFlank") && ((actor.system.rules?.has("flankersFlat") && context.when.includes("flanking"))
-      || (actor.system.rules?.has("crowdFlat") && ((choices?.allies?.counts?.allyNearTarget ?? choices?.allies?.allyNearTarget ?? 0) >= 2)));
+      || (actor.system.rules?.has("crowdFlat") && context.when.includes("adjacent") && ((choices?.allies?.counts?.allyNearTarget ?? choices?.allies?.allyNearTarget ?? 0) >= 2)));
     const open = !!shed("dex");
     const denied = (versusKey === "reflex") && (pressed || open || context.when.includes("targetUnaware") || context.when.includes("targetFlatFooted"))
       && (pressed || open || !their.rules?.has("uncannyDodge") || !!their.helpless);
@@ -1379,7 +1379,7 @@ export async function applyToCard(message, actor, force, gift = false) {
     if ( hit && !was && them ) logEvent(actor, "attack", [them]);
   }
   else if ( v?.kind === "versus" ) lines.push(game.i18n.format(total >= v.defense ? "SAGA.Roll.beats" : "SAGA.Roll.fails", { name: v.name, defense: v.label }));
-  else if ( v?.kind === "dc" ) lines.push(game.i18n.format(total >= v.dc ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: v.dc, why: "" }));
+  else if ( v?.kind === "dc" ) lines.push(game.i18n.format((v.sure || (total >= v.dc)) ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: v.dc, why: "" }));
   // What the result switches on is worked out again from the new total.
   if ( r.gains ) { const gained = await applyGains(actor, r.gains, total); if ( gained?.text ) lines.push(gained.text); }
   const again = r.power ? message.flags[ID].power?.ctx : null;

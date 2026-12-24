@@ -40,7 +40,7 @@
       },
       {
         "label": "The ally you name",
-        "applies": "allies",
+        "applies": "target",
         "duration": "round",
         "action": "free",
         "endsOn": "attack",
@@ -53,7 +53,16 @@
             "markedBy": "Mark the Target",
             "markOf": "source"
           }
-        ]
+        ],
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "triggerUnless": [
+          "area"
+        ],
+        "asks": true,
+        "landsOn": "ally"
       }
     ],
     "grantedSkills": [],

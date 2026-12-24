@@ -37,7 +37,7 @@
       },
       {
         "label": "The ally you name",
-        "applies": "allies",
+        "applies": "target",
         "duration": "round",
         "action": "free",
         "modifiers": [
@@ -57,7 +57,13 @@
             "markedBy": "Soften the Target",
             "markOf": "source"
           }
-        ]
+        ],
+        "trigger": "damage",
+        "triggerWhen": [
+          "ranged"
+        ],
+        "asks": true,
+        "landsOn": "ally"
       }
     ],
     "grantedSkills": [],

@@ -42,7 +42,12 @@
         "duration": "manual",
         "label": "Attack an enemy your search revealed",
         "grants": "attack",
-        "action": "free"
+        "action": "free",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "perception-search"
+        ],
+        "asks": true
       }
     ],
     "grantedSkills": [],

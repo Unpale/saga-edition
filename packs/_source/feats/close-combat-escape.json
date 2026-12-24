@@ -44,7 +44,14 @@
         "duration": "manual",
         "label": "attack the grappler just escaped",
         "action": "swift",
-        "grants": "meleeAttack"
+        "grants": "meleeAttack",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "acrobatics-escape-bonds",
+          "acrobatics-escape-artist"
+        ],
+        "needsState": "",
+        "asks": true
       }
     ],
     "bonusTrainedSkills": 0,

@@ -12,7 +12,7 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "Trample (standard action, adjacent target): a miss still deals half damage",
+        "condition": "Trample",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -30,6 +30,20 @@
           "targetSmaller"
         ],
         "action": ""
+      }
+    ],
+    "effects": [
+      {
+        "label": "A miss still deals half",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "miss",
+        "triggerWhen": [
+          "natural",
+          "targetSmaller"
+        ],
+        "asks": true,
+        "halfOnMiss": true
       }
     ]
   },

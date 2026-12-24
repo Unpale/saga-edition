@@ -511,6 +511,8 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
           if ( (o.def.cost === "forcePoint") && !(await spendForcePoint(actor, { ask: false, tags: ["force power"] })) ) continue;
           if ( o.def.alsoDestiny || (o.def.cost === "destinyPoint") ) await actor.update({ "system.destinyPoints.value": destiny - 1 });
           bought.push(o);
+          // (A Force Point put into a technique or a secret: whoever has something that answers that.)
+          if ( (o.def.cost === "forcePoint") && ["forceTechnique", "forceSecret"].includes(o.from.type) ) import("./triggers.mjs").then(T => T.tell(actor, null, ["lorePaid"], { tags: [o.from.name] }));
           // (A talent's own count of uses is kept as anywhere.)
           if ( ["talent", "feat", "class"].includes(o.from.type) ) { await spendItemUse(o.from); const n = usesOf(actor, o.from, o.index); if ( n ) await o.from.setFlag(ID, `uses.${n.key}`, { n: n.used + 1, per: o.def.usesPer || "encounter" }); if ( o.def.action ) await takeAction(actor, o.def.action, { what: o.from.name }); }
         }

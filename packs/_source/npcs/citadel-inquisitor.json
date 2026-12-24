@@ -1360,7 +1360,8 @@
             "endsOn": "attack",
             "endsTogether": true,
             "cost": "forcePoint",
-            "marksAs": "Force Haze"
+            "marksAs": "Force Haze",
+            "grantMost": "@classLevel"
           }
         ],
         "maxUses": 1,
@@ -2192,6 +2193,40 @@
             "checkSkill": "useTheForce",
             "checkDc": "@damage",
             "cutTimes": 0
+          },
+          {
+            "label": "Negate it and regain its damage (Force Point)",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurt",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0,
+            "cost": "forcePoint",
+            "heal": "@damage"
+          },
+          {
+            "label": "Negate it and regain its damage (Force Point)",
+            "applies": "self",
+            "duration": "manual",
+            "action": "reaction",
+            "trigger": "hurtDrop",
+            "triggerWhen": [
+              "energy"
+            ],
+            "needsState": "notFlatFooted",
+            "spendsPower": "Negate Energy",
+            "checkSkill": "useTheForce",
+            "checkDc": "@damage",
+            "cutTimes": 0,
+            "cost": "forcePoint",
+            "heal": "@damage"
           }
         ],
         "description": "<p>Cancel one attack against you that deals energy damage. If your check result equals or exceeds the damage the attack dealt, the attack is negated and you take nothing; otherwise you take the damage as normal.</p>",

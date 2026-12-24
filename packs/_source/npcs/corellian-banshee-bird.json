@@ -235,7 +235,8 @@
         "keywords": [
           "Mind-Affecting"
         ],
-        "special": "A creature is affected by only one such wail per turn. If it would reach the bottom of the condition track, it instead falls prone and can take no actions."
+        "special": "A creature is affected by only one such wail per turn. If it would reach the bottom of the condition track, it instead falls prone and can take no actions.",
+        "bottomStatus": "prone"
       },
       "folder": null,
       "sort": 5000

@@ -7,26 +7,8 @@
     "description": "<p>When it aids another, the bonus it gives is +4 instead of +2.</p>",
     "modifiers": [
       {
-        "target": "skill.all",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "Aid Another: gives +4 instead of +2",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "aid-another"
+        "target": "aid.given",
+        "value": 2
       }
     ]
   },

@@ -63,7 +63,10 @@
         "state": [
           "armorLightOrNone"
         ],
-        "condition": "K'thri Expertise: one unarmed attack of a full attack"
+        "condition": "K'thri Expertise: one unarmed attack of a full attack",
+        "when": [
+          "fullAttack"
+        ]
       }
     ],
     "effects": [

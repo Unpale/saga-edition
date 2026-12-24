@@ -19,7 +19,7 @@
       {
         "label": "+1 die",
         "applies": "self",
-        "duration": "manual",
+        "duration": "encounter",
         "steps": -1,
         "tempHp": "",
         "on": "",
@@ -40,7 +40,7 @@
       {
         "label": "+2 dice",
         "applies": "self",
-        "duration": "manual",
+        "duration": "encounter",
         "steps": -2,
         "tempHp": "",
         "on": "",

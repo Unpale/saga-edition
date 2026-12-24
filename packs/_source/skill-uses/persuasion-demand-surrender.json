@@ -13,7 +13,7 @@
     "actionTimes": 1,
     "time": "",
     "needs": [],
-    "only": "",
+    "only": "Target has half its hit points or fewer",
     "against": "defense",
     "dc": 0,
     "defense": "will",
@@ -74,7 +74,9 @@
         "strikeKinds": [
           "mindAffecting"
         ],
-        "endsWhenHurt": true
+        "endsWhenHurt": true,
+        "noAttackOn": "side",
+        "endsWhenTried": "side"
       }
     ],
     "effectKinds": [

@@ -193,6 +193,14 @@
         "label": "One more enemy beside the target",
         "hurtsWithin": 1,
         "cost": "forcePoint"
+      },
+      {
+        "label": "Shii-Cho: at the end of a charge",
+        "applies": "self",
+        "duration": "manual",
+        "needsItem": "Shii-Cho",
+        "optional": true,
+        "atCharge": true
       }
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack against a primary enemy. If it hits, the primary takes normal damage and a second enemy in your reach takes a smaller amount set by the check.</p>",

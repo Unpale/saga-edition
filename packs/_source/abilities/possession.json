@@ -8,7 +8,13 @@
     "action": "standard",
     "attack": 9,
     "defense": "reflex",
-    "effect": "The Derriphan enters its body."
+    "effect": "The Derriphan enters its body.",
+    "recurs": "ownerTurn",
+    "recurrence": "On each of its turns, against Will Defense.",
+    "againDefense": "will",
+    "againDamage": "3d8",
+    "halfOnMiss": true,
+    "damageType": "force"
   },
   "flags": {
     "saga-edition": {

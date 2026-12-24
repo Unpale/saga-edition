@@ -21,7 +21,7 @@
     "effects": [
       {
         "applies": "self",
-        "duration": "round",
+        "duration": "thisTurn",
         "label": "For this charge",
         "text": "Blocks cost the next one nothing; Riposte has the bonus of the charge.",
         "modifiers": [

@@ -753,8 +753,16 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     // (Something else of its user's may make it reach farther.)
     const far = def.within + rollModifiers(actor.system.modifiers?.reminders ?? [], ["effect.within"], "", { tags: [item.name, def.label ?? ""].map(t => t.trim().toLowerCase()).filter(Boolean) }).bonus;
     around = (await import("./triggers.mjs")).nearTo((def.nearOther && tokens?.[0]?.actor) ? tokens[0].actor : actor, far, def.applies);
+    // (What holds only while its giver is near reaches as much farther.)
+    if ( far > def.within ) def = { ...def, modifiers: [...(def.modifiers ?? [])].map(m => (m.nearOnly === "giver") ? { ...plain(m), nearSquares: m.nearSquares + far - def.within } : m) };
   }
   let aimedAt = (around ?? tokens ?? [...game.user.targets]).filter(token => token.actor);
+  // No more than so many of them: picked by name when there are more.
+  if ( def.grantMost && !def.grantTo && ["allies", "enemies"].includes(def.applies) && !free ) {
+    const S = await import("./allies.mjs");
+    aimedAt = await S.pickSome(aimedAt, S.mostOf(actor, item, def.grantMost), def.label || item.name);
+    if ( !aimedAt?.length ) return;
+  }
   // Those aboard a craft in its place.
   if ( def.reachesCrew ) { const { listenersOf, aimAt } = await import("./triggers.mjs"); aimedAt = aimedAt.flatMap(t => (t.actor.type === "vehicle") ? listenersOf({ actor: t.actor }).map(aimAt) : [t]); }
   // Only those below half their hit points.
@@ -864,7 +872,8 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
       if ( have < 1 ) return ui.notifications.warn(game.i18n.localize("SAGA.Effect.noDestiny"));
       await actor.update({ "system.destinyPoints.value": have - 1 });
     }
-    if ( (def.cost === "forcePoint") && (trigger || ["talent", "feat", "class", "species"].includes(item.type)) ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor, { uncounted: !!def.uncountedWith && actor.items.some(i => i.name === def.uncountedWith), item })) ) return;
+    if ( (def.cost === "forcePoint") && (trigger || ["talent", "feat", "class", "species", "upgrade", "weapon"].includes(item.type)) ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor, { uncounted: !!def.uncountedWith && actor.items.some(i => i.name === def.uncountedWith), item })) ) return;
+      if ( ["forceTechnique", "forceSecret"].includes(item.type) ) import("./triggers.mjs").then(T => T.tell(actor, null, ["lorePaid"], { tags: [item.name] }));
       // (One for each of the amount chosen.)
       for ( let n = 1; def.costEach && (n < amount); n++ ) if ( !(await spendForcePoint(actor, { item })) ) { amount = n; break; }
       // What its dice come to, for an effect whose amounts read it.
@@ -875,7 +884,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
       } }
     // (Its check failed, and that does not count as its use.)
     if ( failed && def.keepsUse ) return false;
-    await spendItemUse(item);
+    if ( !countsApart(item, def) ) await spendItemUse(item);
     // (A d20 rolled now and kept: its number is part of its name.)
     if ( def.keepsDie ) { const n = await (await import("./minddeeds.mjs")).keepDie(actor, item); vars = { ...vars, keptDie: n }; def = { ...def, label: [def.label, n].filter(Boolean).join(": ") }; }
     await (await import("./example.mjs")).noteUse(actor, item);
@@ -1113,6 +1122,9 @@ export async function applyGains(actor, spec, total) {
 /* -------------------------------------------- */
 /*  Uses per encounter and per day              */
 /* -------------------------------------------- */
+
+/** Whether an effect's own count of uses is all that counts for it: its item's limit is then for the options among its modifiers (a rage beside a skill used untrained). */
+export const countsApart = (item, def) => !!def?.uses && [...(item?.system?.modifiers ?? [])].some(m => m.per === "item");
 
 /** Spend one of an item's own uses. It is Used once none are left. */
 export async function spendItemUse(item) {

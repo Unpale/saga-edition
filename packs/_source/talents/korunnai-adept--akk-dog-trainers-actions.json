@@ -46,7 +46,7 @@
       },
       {
         "label": "Paired Maul",
-        "applies": "allies",
+        "applies": "target",
         "duration": "manual",
         "steps": 0,
         "tempHp": "",
@@ -69,7 +69,10 @@
           }
         ],
         "action": "free",
-        "endsOn": "attack"
+        "endsOn": "attack",
+        "trigger": "hit",
+        "asks": true,
+        "landsOn": "ally"
       },
       {
         "label": "Paired Maul: target",
@@ -83,7 +86,9 @@
         "addTo": "",
         "text": "Hit by {source}.",
         "modifiers": [],
-        "action": "free"
+        "action": "free",
+        "trigger": "hit",
+        "asks": true
       }
     ],
     "grantedSkills": [],

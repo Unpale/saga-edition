@@ -47,7 +47,10 @@
             "when": [],
             "action": "",
             "type": "force",
-            "skillUse": "acrobatics-escape-bonds"
+            "skillUse": "acrobatics-escape-bonds",
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           },
           {
             "target": "skill.acrobatics",
@@ -68,7 +71,10 @@
             "when": [],
             "action": "",
             "type": "force",
-            "skillUse": "acrobatics-escape-artist"
+            "skillUse": "acrobatics-escape-artist",
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           },
           {
             "target": "grapple",
@@ -91,7 +97,10 @@
             "type": "force",
             "onlyFor": [
               "break free"
-            ]
+            ],
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ],
         "action": "",

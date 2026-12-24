@@ -92,6 +92,42 @@
         "cost": "forcePoint",
         "label": "Force Point: as a reaction while falling",
         "setAction": "reaction"
+      },
+      {
+        "label": "Rise or sink",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Levitate"
+        ],
+        "needsEffect": "Levitate: DC 15",
+        "grants": "move",
+        "grantSquares": "2"
+      },
+      {
+        "label": "Rise or sink",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Levitate"
+        ],
+        "needsEffect": "Levitate: DC 20",
+        "grants": "move",
+        "grantSquares": "4"
+      },
+      {
+        "label": "Rise or sink",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Levitate"
+        ],
+        "needsEffect": "Levitate: DC 25",
+        "grants": "move",
+        "grantSquares": "6"
       }
     ],
     "description": "<p>Lets you float straight up or down. You may move up to the fly speed as part of activating it, then step 1 square onto an adjacent horizontal surface as a free action. If you are not standing on or holding a solid surface at the start of your next turn, you fall.</p>",

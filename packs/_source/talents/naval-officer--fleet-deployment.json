@@ -25,7 +25,8 @@
         "action": "fullRound",
         "grantTo": "allies",
         "grants": "move",
-        "onVehicle": true
+        "onVehicle": true,
+        "grantMost": "@classLevel"
       }
     ],
     "grantedSkills": [],

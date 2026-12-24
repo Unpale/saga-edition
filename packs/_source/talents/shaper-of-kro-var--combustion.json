@@ -25,7 +25,11 @@
         ],
         "cost": "forcePoint",
         "action": "swift",
-        "addsDamage": "1d6"
+        "addsDamage": "1d6",
+        "needs": [
+          "damaging",
+          "single"
+        ]
       },
       {
         "applies": "target",

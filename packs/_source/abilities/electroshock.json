@@ -15,7 +15,8 @@
       "Area",
       "Energy"
     ],
-    "special": "Only in or under water."
+    "special": "Only in or under water.",
+    "damageType": "energy"
   },
   "flags": {
     "saga-edition": {

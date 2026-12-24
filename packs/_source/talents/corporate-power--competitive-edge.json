@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "You and the allies you target",
+        "label": "You and your allies",
         "applies": "allies",
         "duration": "encounter",
         "steps": 0,
@@ -28,10 +28,17 @@
         "addTo": "",
         "text": "Has the benefits of the Quick Draw feat this encounter.",
         "modifiers": [],
-        "action": "free",
+        "action": "",
         "rules": [
           "quickDraw"
-        ]
+        ],
+        "trigger": "initiative",
+        "triggerUnless": [
+          "surpriseRound"
+        ],
+        "asks": true,
+        "within": 999,
+        "grantMost": "max(1, @abilities.cha.mod)"
       },
       {
         "label": "Self",
@@ -45,7 +52,7 @@
         "addTo": "",
         "text": "You have the benefits of the Quick Draw feat this encounter.",
         "modifiers": [],
-        "action": "free",
+        "action": "",
         "rules": [
           "quickDraw"
         ],

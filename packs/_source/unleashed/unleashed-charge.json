@@ -40,6 +40,9 @@
             "action": "standard",
             "confirm": true
           }
+        ],
+        "rules": [
+          "surefooted"
         ]
       },
       {

@@ -18,7 +18,18 @@
       "clPlus": -2,
       "thresholdPercent": -25
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "checked",
+        "value": -5,
+        "skillUse": "mechanics-repair"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": -5,
+        "skillUse": "mechanics-repair"
+      }
+    ],
     "rules": [
       "antiquated"
     ],

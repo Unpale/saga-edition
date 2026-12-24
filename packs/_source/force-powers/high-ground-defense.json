@@ -65,14 +65,15 @@
           {
             "target": "damage.all",
             "value": 0,
-            "condition": "With the Sokan talent",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "",
             "when": [
               "opportunity"
             ],
-            "dice": 1
+            "dice": 1,
+            "needsOwned": "Sokan"
           }
         ],
         "atResult": 15
@@ -103,14 +104,15 @@
           {
             "target": "damage.all",
             "value": 0,
-            "condition": "With the Sokan talent",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "",
             "when": [
               "opportunity"
             ],
-            "dice": 1
+            "dice": 1,
+            "needsOwned": "Sokan"
           }
         ],
         "atResult": 20
@@ -141,14 +143,15 @@
           {
             "target": "damage.all",
             "value": 0,
-            "condition": "With the Sokan talent",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "",
             "when": [
               "opportunity"
             ],
-            "dice": 1
+            "dice": 1,
+            "needsOwned": "Sokan"
           }
         ],
         "atResult": 25
@@ -179,14 +182,15 @@
           {
             "target": "damage.all",
             "value": 0,
-            "condition": "With the Sokan talent",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "",
             "when": [
               "opportunity"
             ],
-            "dice": 1
+            "dice": 1,
+            "needsOwned": "Sokan"
           }
         ],
         "atResult": 30
@@ -219,6 +223,18 @@
         "grants": "move",
         "grantSquares": "1",
         "grantSafe": true
+      },
+      {
+        "label": "It moved next to you",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "foeMoves",
+        "triggerNear": 1,
+        "needsEffect": "High Ground Defense: DC",
+        "asks": true,
+        "grants": "meleeAttack",
+        "grantAs": "opportunity",
+        "text": "While on a low object or in difficult terrain."
       }
     ],
     "description": "<p>Lightsaber form power. Until the start of your next turn, while you stand on a low object or in difficult terrain, any creature that moves adjacent to you provokes an attack of opportunity from you. Higher checks add a Force bonus on your attacks of opportunity.</p>",

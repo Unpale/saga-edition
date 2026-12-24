@@ -20,7 +20,7 @@ import { wentSomewhere, squaresOf as squaresTaken } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { travelOf } from "./attacks.mjs";
-import { usesOf, useEffect, answersDamage, startFor, spendItemUse, EFFECT_DURATIONS } from "./effects.mjs";
+import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, EFFECT_DURATIONS } from "./effects.mjs";
 import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
@@ -126,7 +126,7 @@ export const aimAt = actor => { const doc = tokenOf(actor); return { actor, docu
 function ready(actor, item, index) {
   const def = item.system.effects[index], s = item.system;
   // (What follows from an effect already in place, "To Me!", was paid for when that one was used.)
-  if ( (s.activatable && !s.active) || (s.limit && s.used && !def.needsEffect) ) return false;
+  if ( (s.activatable && !s.active) || (s.limit && s.used && !def.needsEffect && !countsApart(item, def)) ) return false;
   if ( (def.fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < def.fromLevel) ) return false;
   if ( def.cost && !canPayForce(actor, item) ) return false;
   if ( (def.redirects === "mount") && !mountFor(actor, def) ) return false;
@@ -164,7 +164,7 @@ const weaponsFor = (actor, item, def) => { const want = String((def.grantGroup =
 const onFirstTurn = actor => { const c = game.combat, e = c?.started ? turnOf(actor) : null; return !!e && ((c.round <= 1) || ((c.round === 2) && c.getFlag(ID, "surprise") && (c.combatants.find(x => x.actor === actor)?.getFlag(ID, "aware") === false))); };
 
 /** Whether something is only used up: it would answer if any of its uses were left. */
-const spentOut = (actor, item, index) => { const s = item.system, count = usesOf(actor, item, index); return ((s.limit && s.used) || (count && (count.left <= 0))) && !(s.activatable && !s.active) && !((s.effects[index].fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < s.effects[index].fromLevel)); };
+const spentOut = (actor, item, index) => { const s = item.system, count = usesOf(actor, item, index); return ((s.limit && s.used && !countsApart(item, s.effects[index])) || (count && (count.left <= 0))) && !(s.activatable && !s.active) && !((s.effects[index].fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < s.effects[index].fromLevel)); };
 
 /** Everything of a creature's that an event sets off: { item, index, def }. With `spent`, what is used up too, marked `gone`. */
 function answering(actor, ev, { spent = false } = {}) {
@@ -1118,7 +1118,7 @@ export function registerTriggers() {
   onRelay("tellCheck", async ({ actor, others, keys, about }) => { const a = fromUuidSync(actor); for ( const u of (others?.length ? others : [null]) ) await tell(a, u ? fromUuidSync(u) : null, keys, about); });
   // Each turn: what it begins or ends for whoever's it is, for their enemies near, and what runs on from turn to turn.
   Hooks.on("preUpdateCombatant", (entry, changed, options) => { if ( ("initiative" in changed) && (entry.initiative === null) && (changed.initiative !== null) ) options.sagaFirst = true; });
-  Hooks.on("updateCombatant", (entry, changed, options) => { if ( options.sagaFirst && game.users.activeGM?.isSelf && entry.actor ) tell(entry.actor, null, ["initiative"]); });
+  Hooks.on("updateCombatant", (entry, changed, options) => { if ( options.sagaFirst && game.users.activeGM?.isSelf && entry.actor ) tell(entry.actor, null, ["initiative"], { when: entry.parent?.getFlag(ID, "surprise") ? ["surpriseRound"] : [] }); });
   Hooks.on("combatTurnChange", async (combat, was, is) => {
     // (Only going forward: stepping back begins nothing.)
     if ( !game.users.activeGM?.isSelf || (((is.round ?? 0) * 1000) + (is.turn ?? 0) <= ((was?.round ?? 0) * 1000) + (was?.turn ?? -1)) ) return;

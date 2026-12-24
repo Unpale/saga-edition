@@ -33,7 +33,7 @@
           "standard",
           "move"
         ],
-        "trigger": "hit",
+        "trigger": "landed",
         "triggerTags": [
           "Wrruushi Expertise"
         ]

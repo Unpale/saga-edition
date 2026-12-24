@@ -143,9 +143,12 @@
           {
             "target": "defense.will",
             "value": 10,
-            "condition": "against Persuasion to alter your view of the Killiks",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "versusKinds": [
+              "persuasion"
+            ]
           }
         ],
         "action": "",

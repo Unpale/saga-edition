@@ -30,10 +30,15 @@
         "addTo": "",
         "text": "Keeps its Dexterity bonus to Reflex Defense during the surprise round.",
         "modifiers": [],
-        "action": "free",
+        "action": "",
         "rules": [
           "uncannyDodge"
-        ]
+        ],
+        "trigger": "initiative",
+        "triggerWhen": [
+          "surpriseRound"
+        ],
+        "asks": true
       }
     ],
     "grantedSkills": [],

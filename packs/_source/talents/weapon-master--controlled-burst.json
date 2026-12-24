@@ -28,7 +28,10 @@
         "target": "attack.ranged",
         "value": 3,
         "rider": true,
-        "goesWith": "Burst Fire"
+        "goesWith": "Burst Fire",
+        "when": [
+          "vehicleWeapon"
+        ]
       },
       {
         "target": "attack.ranged",
@@ -50,7 +53,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "effects": []
   },
   "effects": [],
   "folder": null,

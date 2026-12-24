@@ -37,7 +37,10 @@
             "condition": "",
             "group": "",
             "useSkill": "",
-            "type": "insight"
+            "type": "insight",
+            "nearSquares": 6,
+            "nearWho": "ally",
+            "nearOnly": "giver"
           }
         ],
         "action": "",

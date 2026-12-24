@@ -38,7 +38,23 @@
         "skillUse": "persuasion-recruit-enemy"
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "An ally's killing blow: win it over instead",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "foeDrop",
+        "triggerUnless": [
+          "targetDroid"
+        ],
+        "asks": true,
+        "action": "free",
+        "grants": "use",
+        "grantUse": "persuasion-recruit-enemy",
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

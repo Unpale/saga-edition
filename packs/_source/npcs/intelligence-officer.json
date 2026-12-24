@@ -957,7 +957,9 @@
             "strikeKinds": [
               "mindAffecting"
             ],
-            "endsWhenHurt": true
+            "endsWhenHurt": true,
+            "noAttackOn": "side",
+            "endsWhenTried": "side"
           }
         ],
         "maxUses": 1,

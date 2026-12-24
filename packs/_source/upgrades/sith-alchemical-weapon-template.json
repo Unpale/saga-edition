@@ -83,7 +83,7 @@
         "applies": "self",
         "duration": "encounter",
         "steps": 0,
-        "text": "Costs a Force Point and raises the Dark Side Score by 1. The next attack with the Sith weapon deals extra damage equal to the Dark Side Score.",
+        "text": "The next attack with the Sith weapon deals extra damage equal to the Dark Side Score.",
         "modifiers": [
           {
             "target": "damage.melee",
@@ -94,7 +94,9 @@
             "formula": "@darkSide"
           }
         ],
-        "endsOn": "attack"
+        "endsOn": "attack",
+        "cost": "forcePoint",
+        "raisesDarkSide": 1
       }
     ],
     "rules": [],

@@ -15,7 +15,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 2,
+        "nearSquares": 24,
+        "nearWho": "ally",
+        "nearSame": true
+      }
+    ],
     "effects": [
       {
         "label": "Link an ally",
@@ -30,19 +38,6 @@
         "text": "Linked to {source}'s sensors: aware of what {source} perceives, may aid their Perception without line of sight.",
         "modifiers": [],
         "action": ""
-      },
-      {
-        "label": "Linked with an ally who also has Sensor Link",
-        "applies": "self",
-        "duration": "manual",
-        "action": "free",
-        "text": "Sharing sensors both ways: +2 on Perception checks.",
-        "modifiers": [
-          {
-            "target": "skill.perception",
-            "value": 2
-          }
-        ]
       }
     ],
     "bonusTrainedSkills": 0,

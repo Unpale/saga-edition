@@ -53,7 +53,7 @@
       {
         "label": "Sokan talent: +5 Reflex against attacks of opportunity",
         "applies": "self",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -73,7 +73,9 @@
               "opportunity"
             ]
           }
-        ]
+        ],
+        "needsItem": "Sokan",
+        "atResult": 1
       },
       {
         "label": "DC 15: move your speed",

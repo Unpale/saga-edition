@@ -1187,7 +1187,8 @@
             "endsOn": "",
             "heal": "2 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "DC 20: heals 3 x its level",
@@ -1205,7 +1206,8 @@
             "endsOn": "",
             "heal": "3 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "DC 25: heals 4 x its level",
@@ -1223,7 +1225,8 @@
             "endsOn": "",
             "heal": "4 * @target.level",
             "cost": "",
-            "userDamage": "floor(@healed / 2)"
+            "userDamage": "floor(@healed / 2)",
+            "onlyKind": "living"
           },
           {
             "label": "Destiny Point: +5 steps",

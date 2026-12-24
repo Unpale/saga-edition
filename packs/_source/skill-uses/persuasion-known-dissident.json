@@ -74,7 +74,8 @@
         "strikeKinds": [
           "mindAffecting"
         ],
-        "endsWhenHurt": true
+        "endsWhenHurt": true,
+        "noAttackOn": "source"
       }
     ],
     "effectKinds": [

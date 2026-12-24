@@ -1726,6 +1726,8 @@ export class HazardData extends BaseItemData {
       againDefense: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.againDefense",
         choices: { "": "SAGA.Hazard.sameDefense", reflex: "SAGA.Defense.reflex", fortitude: "SAGA.Defense.fortitude", will: "SAGA.Defense.will" } }),
       againHarmless: new f.BooleanField({ label: "SAGA.Hazard.field.againHarmless" }),
+      // (Damage it deals only once it is back: a spirit that is inside hurts from its next turn on.)
+      againDamage: text("SAGA.Hazard.field.againDamage"),
       againDarkSide: int("SAGA.Hazard.field.againDarkSide", 0, { min: 0 }),
       // A hit puts another hazard on the creature too, by name, as if that one had hit.
       setsHazard: text("SAGA.Hazard.field.setsHazard"),

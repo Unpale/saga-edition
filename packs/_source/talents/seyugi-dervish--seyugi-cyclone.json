@@ -27,6 +27,24 @@
         "costsForce": true,
         "confirm": true,
         "condition": "everyone in reach, for a Force Point"
+      },
+      {
+        "target": "attack.shape",
+        "keep": "second",
+        "max": 1,
+        "shape": "reach",
+        "when": [
+          "melee"
+        ],
+        "action": "standard",
+        "costsForce": true,
+        "confirm": true,
+        "condition": "everyone in reach, for a Force Point",
+        "weaponNames": [
+          "Combat Gloves",
+          "Stunning Gauntlet",
+          "Shockboxing Gloves"
+        ]
       }
     ],
     "effects": [],

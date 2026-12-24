@@ -24,8 +24,8 @@
         "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
-        "on": "crit",
-        "rollTarget": "attack.all",
+        "on": "",
+        "rollTarget": "",
         "group": "",
         "addTo": "",
         "text": "Cannot move on its next turn.",
@@ -34,7 +34,8 @@
         "statuses": [
           "immobilized"
         ],
-        "anchor": "recipient"
+        "anchor": "recipient",
+        "trigger": "crit"
       }
     ],
     "grantedSkills": [],

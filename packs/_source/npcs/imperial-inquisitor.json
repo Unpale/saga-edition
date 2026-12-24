@@ -1608,7 +1608,8 @@
             "endsOn": "attack",
             "endsTogether": true,
             "cost": "forcePoint",
-            "marksAs": "Force Haze"
+            "marksAs": "Force Haze",
+            "grantMost": "@classLevel"
           }
         ],
         "maxUses": 1,

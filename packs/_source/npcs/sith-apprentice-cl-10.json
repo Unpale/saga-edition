@@ -1275,7 +1275,9 @@
             "strikeKinds": [
               "mindAffecting"
             ],
-            "endsWhenHurt": true
+            "endsWhenHurt": true,
+            "noAttackOn": "side",
+            "endsWhenTried": "side"
           }
         ],
         "maxUses": 1,
@@ -1562,6 +1564,16 @@
             "action": "standard",
             "grants": "thrownAttack",
             "strikeWithin": 12
+          },
+          {
+            "label": "The lightsaber is back in your hand",
+            "applies": "self",
+            "duration": "manual",
+            "trigger": "useSuccess",
+            "triggerTags": [
+              "use-the-force-lightsaber-throw"
+            ],
+            "recallsWeapon": true
           }
         ]
       },

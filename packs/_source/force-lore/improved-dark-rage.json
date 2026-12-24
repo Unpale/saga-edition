@@ -29,7 +29,17 @@
         ]
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Use Dark Rage in the surprise round",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "surprised",
+        "actsSurprised": true,
+        "asks": true,
+        "text": "Dark Rage alone in the surprise round."
+      }
+    ],
     "action": "",
     "actionTimes": 1,
     "description": "<p>While under Dark Rage you may still use skills and perform tasks that need patience and concentration. You can always activate Dark Rage in the surprise round, even when you are surprised.</p>",

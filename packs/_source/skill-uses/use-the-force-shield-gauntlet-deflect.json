@@ -12,7 +12,9 @@
     "action": "reaction",
     "actionTimes": 1,
     "time": "",
-    "needs": [],
+    "needs": [
+      "Shield Gauntlet"
+    ],
     "only": "",
     "against": "dc",
     "dc": 0,

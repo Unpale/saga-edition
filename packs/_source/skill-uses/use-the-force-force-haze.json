@@ -9,9 +9,9 @@
     ],
     "key": "use-the-force-force-haze",
     "trained": false,
-    "action": "standard",
+    "action": "",
     "actionTimes": 1,
-    "time": "1 minute",
+    "time": "",
     "needs": [],
     "only": "",
     "against": "defense",
@@ -50,7 +50,7 @@
         "text": "{source}'s Force Haze hides those in it."
       }
     ],
-    "takes": "1",
-    "takesUnit": "minute"
+    "takes": "",
+    "takesUnit": ""
   }
 }

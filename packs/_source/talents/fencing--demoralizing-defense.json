@@ -49,7 +49,9 @@
         "asks": true,
         "strikeKinds": [
           "mindAffecting"
-        ]
+        ],
+        "oncePerTarget": true,
+        "usesPer": "round"
       }
     ],
     "grantedSkills": [],

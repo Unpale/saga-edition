@@ -35,7 +35,8 @@
         "grantSquares": "floor(@speed / 2)",
         "grantSafe": true,
         "uses": "1",
-        "usesPer": "turn"
+        "usesPer": "turn",
+        "grantMost": "max(1, @abilities.cha.mod)"
       }
     ],
     "grantedSkills": [],

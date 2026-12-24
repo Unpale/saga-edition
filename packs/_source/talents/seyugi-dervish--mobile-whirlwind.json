@@ -24,7 +24,15 @@
         "label": "After a Whirlwind Attack",
         "grants": "move",
         "grantSquares": "@speed",
-        "action": "free"
+        "action": "free",
+        "trigger": "attack",
+        "triggerTags": [
+          "Whirlwind Attack",
+          "Seyugi Cyclone",
+          "Sudden Storm"
+        ],
+        "uses": "1",
+        "usesPer": "turn"
       }
     ],
     "grantedSkills": [],

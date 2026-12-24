@@ -81,6 +81,12 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "everyEnemy": true,
+    "reach": 6,
+    "effectKinds": [
+      "mindAffecting",
+      "fear"
     ]
   }
 }

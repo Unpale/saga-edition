@@ -51,11 +51,14 @@
             "value": -1,
             "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "nearSquares": 12,
+            "nearWho": "any",
+            "nearOnly": "giver"
           }
         ],
         "action": "free",
-        "within": 12
+        "within": 999
       }
     ],
     "grantedSkills": [],

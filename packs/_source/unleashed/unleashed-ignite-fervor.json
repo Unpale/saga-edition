@@ -17,7 +17,7 @@
         "applies": "allies",
         "duration": "encounter",
         "within": 999,
-        "endsOn": "damage",
+        "endsOn": "attack",
         "modifiers": [
           {
             "value": 0,

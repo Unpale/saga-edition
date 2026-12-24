@@ -108,7 +108,10 @@
         ],
         "needsEffect": "DC 15: push",
         "triggerSize": 1,
-        "pushes": 1
+        "pushes": 1,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Follow it",
@@ -122,7 +125,10 @@
         "triggerSize": 1,
         "grants": "move",
         "grantSquares": "1",
-        "grantSafe": true
+        "grantSafe": true,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Push it 2 squares",
@@ -134,7 +140,10 @@
         ],
         "needsEffect": "DC 20: push",
         "triggerSize": 1,
-        "pushes": 2
+        "pushes": 2,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Follow it",
@@ -148,7 +157,10 @@
         "triggerSize": 1,
         "grants": "move",
         "grantSquares": "2",
-        "grantSafe": true
+        "grantSafe": true,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Push it 3 squares",
@@ -160,7 +172,10 @@
         ],
         "needsEffect": "DC 25: push",
         "triggerSize": 1,
-        "pushes": 3
+        "pushes": 3,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Follow it",
@@ -174,7 +189,10 @@
         "triggerSize": 1,
         "grants": "move",
         "grantSquares": "3",
-        "grantSafe": true
+        "grantSafe": true,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Push it 4 squares",
@@ -186,7 +204,10 @@
         ],
         "needsEffect": "DC 30: push",
         "triggerSize": 1,
-        "pushes": 4
+        "pushes": 4,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "label": "Follow it",
@@ -200,7 +221,10 @@
         "triggerSize": 1,
         "grants": "move",
         "grantSquares": "4",
-        "grantSafe": true
+        "grantSafe": true,
+        "triggerUnless": [
+          "targetGrappled"
+        ]
       },
       {
         "applies": "self",

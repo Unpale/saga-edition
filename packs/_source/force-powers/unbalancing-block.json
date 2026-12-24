@@ -72,7 +72,9 @@
               "lightsaber"
             ]
           }
-        ]
+        ],
+        "needsItem": "Trakata",
+        "atResult": 1
       }
     ],
     "description": "<p>Lightsaber form power. Used as a reaction when an adjacent enemy makes a melee attack against you. If your check equals or exceeds the incoming attack roll, that attack deals half damage on a hit. If your check also equals or exceeds the attacker's Will Defense, the attacker is flat-footed until the end of your next turn.</p>",

@@ -47,6 +47,36 @@
         "uses": "1",
         "usesPer": "round",
         "usesKey": "again"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Haggle",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion"
+        ],
+        "asks": true,
+        "grants": "use",
+        "grantUse": "persuasion-haggle",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "again"
+      },
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Bribe",
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "persuasion"
+        ],
+        "asks": true,
+        "grants": "use",
+        "grantUse": "persuasion-bribery",
+        "uses": "1",
+        "usesPer": "round",
+        "usesKey": "again"
       }
     ],
     "grantedSkills": [],

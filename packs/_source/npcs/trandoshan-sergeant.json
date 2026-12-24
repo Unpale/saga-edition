@@ -1353,7 +1353,10 @@
             "target": "attack.ranged",
             "value": 3,
             "rider": true,
-            "goesWith": "Burst Fire"
+            "goesWith": "Burst Fire",
+            "when": [
+              "vehicleWeapon"
+            ]
           },
           {
             "target": "attack.ranged",
