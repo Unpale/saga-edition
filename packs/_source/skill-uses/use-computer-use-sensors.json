@@ -1,0 +1,71 @@
+{
+  "_id": "sagaK556b7fa74f9",
+  "name": "Use Sensors",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-use-sensors",
+    "trained": false,
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "defense": "",
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "failure": "",
+    "common": false,
+    "action": "standard",
+    "only": "Operating a starship's sensors",
+    "against": "opposed",
+    "dc": 0,
+    "opposed": "Stealth, if the target is hiding",
+    "opposedSkill": "stealth",
+    "dcs": [
+      {
+        "label": "Colossal target",
+        "dc": -15
+      },
+      {
+        "label": "Gargantuan target",
+        "dc": -10
+      },
+      {
+        "label": "Huge target",
+        "dc": -5
+      },
+      {
+        "label": "Large target",
+        "dc": 0
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Every 10 squares to the target at starship scale",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Target is powered down",
+        "value": -5,
+        "to": "check"
+      },
+      {
+        "label": "Target is cloaked",
+        "value": -10,
+        "to": "check"
+      },
+      {
+        "label": "Target has a sensor mask",
+        "value": 10,
+        "to": "dc"
+      }
+    ],
+    "success": "You find the target.",
+    "tiers": [],
+    "description": "<p>Find another craft with the ship's sensors. Against a target that is hiding, the check is set against its Stealth check; otherwise the DC goes by the target's size. On a starship-scale map the check takes -5 for every 10 squares to the target, and -5 against a target that is powered down or gives off no energy. Obstacles, cloaks, jammers and sensor masks make it harder.</p>"
+  }
+}

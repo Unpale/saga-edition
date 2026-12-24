@@ -6,6 +6,7 @@ import * as Cargo from "../cargo.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
 import { isUnit, isTroops, attrition } from "../battalion.mjs";
 import { isRefit, refitsOn, hostOf, hostsFor, askHost, moveRefit, countOf, systemCost } from "../refit.mjs";
+import { percentOf, vitalsOf, vitalsDelta, recentDeltas, deltaText, isMine, DELTA_LASTS } from "./vehicle-display.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -44,6 +45,8 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       addSpeed: SagaVehicleSheet.#addSpeed,
       removeSpeed: SagaVehicleSheet.#removeSpeed,
       releaseHold: SagaVehicleSheet.#releaseHold,
+      setupStations: SagaVehicleSheet.#setupStations,
+      toggleSystem: SagaVehicleSheet.#toggleSystem,
       openPort: SagaVehicleSheet.#openPort,
       openLoan: SagaVehicleSheet.#openLoan
     }
@@ -116,6 +119,13 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     if ( context.troops ) context.readouts.splice(2, 0, { label: "SAGA.Defense.will", value: view.will });
     if ( context.unit ) for ( const r of context.readouts ) delete r.tip;
     context.shield = view.shieldInfo;
+    // The crew's display: the shields as a gauge of their own, bonus hit points, and the stations being set up or not.
+    context.shieldPercent = percentOf(view.shieldInfo?.current, view.shieldInfo?.max);
+    context.tempHp = system.hp.temp ?? 0;
+    context.setup = (this.#setup || !system.stations.length) && this.isEditable && !isTroops(vehicle);
+    // What sensors make of it: the make a search reads, and the Stealth result it hides with.
+    const flags = vehicle.flags?.["saga-edition"] ?? {};
+    context.profile = { make: flags.make ?? "", makeDefault: vehicle.name, unknownMake: !!flags.unknownMake, hiding: flags.hiding || null };
     context.abilities = ["str", "dex", "int"].map(key => ({ key, label: `SAGA.AbilityAbbr.${key}`, value: system.abilities[key].value, mod: signed(view[key]) }));
     // How it is being flown: what the pilot has set, said in a word each.
     const st = system.state;
@@ -141,7 +151,10 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     context.orders = shipOrders(vehicle, view);
     context.effects = [...vehicle.effects].filter(e => e.active && e.flags?.["saga-edition"]).map(e => ({ id: e.id, name: e.name, tip: e.description, fixed: !!(e.flags["saga-edition"].tactic || e.flags["saga-edition"].tacticTurn) }));
     for ( const m of (vehicle.flags?.["saga-edition"]?.maneuvers ?? []) ) context.effects.push({ id: "", name: m.targetName && ["angle", "focus"].includes(m.does) ? `${m.name}: ${m.targetName}` : m.name, tip: "", fixed: true });
-    context.stations = system.stations.map(station => stationView(vehicle, station, view));
+    if ( flags.hiding > 0 ) context.states.push(game.i18n.format("SAGA.Bridge.sheet.hidingState", { total: flags.hiding }));
+    // A station is the viewer's own when one of their characters sits in it.
+    const own = game.actors.filter(a => a.isOwner).map(a => a.uuid);
+    context.stations = system.stations.map(station => ({ ...stationView(vehicle, station, view), mine: isMine(station.actor, own, game.user.isGM) }));
     const stationChoices = { "": V("pilotStation"), ...Object.fromEntries(system.stations.filter(s => s.role !== "passenger").map(s => [s.id, s.label?.trim() || V(`roles.${s.role}`)])) };
     context.systems = SAGA.vehicleSystemCategories.map(category => ({
       category, label: `SAGA.VehicleSystem.categories.${category}`,
@@ -153,7 +166,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
           facts: [w ? `${signed(w.attack.total)}` : "", w ? w.damageText : "", s.shieldRating ? `${V("shieldShort")} ${s.shieldCurrent} / ${s.shieldRating}` : "",
             s.armorBonus ? `${V("armorShort")} +${s.armorBonus}` : "", s.battery > 1 ? `${V("batteryShort")} ${s.battery}` : "", s.emplacementPoints ? `${s.emplacementPoints * (refit ? countOf(item) : 1)} EP` : ""].filter(Boolean).join(" · "),
           ammo: (s.ammoCapacity > 0) ? { left: s.ammoLeft, capacity: s.ammoCapacity, type: s.ammoType } : null,
-          isShield: s.shieldRating > 0, active: s.active, stock: s.stock, out: !!item.flags?.["saga-edition"]?.out };
+          isShield: s.shieldRating > 0, switchable: !!s.activatable && !(s.shieldRating > 0), active: s.active, stock: s.stock, out: !!item.flags?.["saga-edition"]?.out };
       })
     }));
     // What has been added to the stock design: the emplacement points it takes against those the design leaves spare, and what it cost.
@@ -178,10 +191,57 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     return context;
   }
 
+  /** Whether the stations show their set-up (role, name, cover, removing one) or only what the crew does from them. */
+  #setup = false;
+  /** The vitals as last drawn, the changes to them not yet faded, and what keeps the sheet up to date while it is open. */
+  #seen = null;
+  #changes = [];
+  #listening = [];
+  #fading = null;
+
+  /** While it is open the sheet follows what it shows of others: the round of the fight (shots left), and the people in its stations. @override */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    const again = () => { if ( this.rendered ) this.render(); };
+    const crew = actor => { if ( this.actor.system.stations.some(st => st.actor === actor.uuid) ) again(); };
+    this.#listening = [["updateCombat", again], ["deleteCombat", again], ["updateActor", crew]].map(([hook, fn]) => [hook, Hooks.on(hook, fn)]);
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+    for ( const [hook, id] of this.#listening ) Hooks.off(hook, id);
+    this.#listening = [];
+    clearTimeout(this.#fading);
+    this.#seen = null;
+    this.#changes = [];
+  }
+
+  /** What has just changed of hull, shields and condition is written beside it for a few seconds. */
+  #showChanges(context) {
+    for ( const el of this.element.querySelectorAll(".vital-delta") ) el.remove();
+    const now = Date.now(), vitals = vitalsOf({ hp: this.actor.system.hp, shield: context.shield, condition: this.actor.system.condition });
+    this.#changes = recentDeltas([...this.#changes, ...vitalsDelta(this.#seen, vitals).map(d => ({ ...d, at: now }))], now);
+    this.#seen = vitals;
+    for ( const d of this.#changes ) {
+      const box = this.element.querySelector(`[data-vital="${d.key === "shieldState" ? "shield" : d.key}"]`), at = (d.key === "condition") ? box?.querySelector(".eyebrow") : box?.querySelector(".hp-fields");
+      if ( !at ) continue;
+      const mark = document.createElement("b");
+      mark.className = `vital-delta ${d.worse ? "worse" : "better"}`;
+      mark.style.animationDelay = `-${now - d.at}ms`;
+      mark.textContent = (d.key === "shieldState") ? game.i18n.localize(d.by > 0 ? "SAGA.Vehicle.shieldsUp" : "SAGA.Vehicle.shieldsDown")
+        : (d.key === "condition") ? game.i18n.format(d.worse ? "SAGA.Bridge.sheet.stepsDown" : "SAGA.Bridge.sheet.stepsUp", { n: Math.abs(d.by) }) : deltaText(d.by);
+      if ( d.key === "condition" ) at.append(mark); else at.prepend(mark);
+    }
+    clearTimeout(this.#fading);
+    if ( this.#changes.length ) this.#fading = setTimeout(() => { for ( const el of this.element?.querySelectorAll(".vital-delta") ?? [] ) el.remove(); }, DELTA_LASTS - Math.min(...this.#changes.map(d => now - d.at)));
+  }
+
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
     this.#cargoRender();
+    this.#showChanges(context);
     // A station's own fields, and the station a weapon is fired from: saved field by field.
     for ( const input of this.element.querySelectorAll("[data-station-field]") ) {
       input.addEventListener("change", event => {
@@ -344,6 +404,11 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     const up = !item.system.active;
     return item.update({ "system.active": up, ...((up && !item.system.shieldCurrent) ? { "system.shieldCurrent": item.system.shieldRating } : {}) });
   }
+
+  static #setupStations() { this.#setup = !this.#setup; return this.render(); }
+
+  /** Switch on or off something fitted that works only while it is on (a cloak). */
+  static #toggleSystem(event, target) { const item = this.#item(target); return item?.update({ "system.active": !item.system.active }); }
 
   static #addSpeed() { return this.actor.update({ "system.speeds": [...(this.actor.system.toObject().speeds ?? []), { mode: "walk", squares: 0 }] }); }
   static #removeSpeed(event, target) { const list = [...(this.actor.system.toObject().speeds ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.speeds": list }); }

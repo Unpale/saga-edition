@@ -53,9 +53,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Sensor mask: +10 to the DC of Use Computer checks made to detect the ship",
+        "target": "sensorDc",
+        "value": 10,
+        "condition": "",
         "group": "",
         "useSkill": ""
       }

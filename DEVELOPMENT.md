@@ -1988,3 +1988,45 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - Damage that is of a type only in part: a modifier's `extraDamage` with `extraType`, or `extraTypeDice` (so many of the weapon's own dice). The card's damage has `typed: [{ type, amount }]`, which `applyDamageTo` halves and reduces by itself (`shareOf`).
 - What an area of a craft does (`SAGA.auraDoes`): `shelters`, `breaksObjects`, `halfMines`, `churns`, `drifts`, `temptsFire`, `whileShielded`.
 - The data was filled in by `node tools/worn-sight-links.cjs --write` (only what is empty).
+
+## Sensors, and the ship's sheet as the crew's display
+
+**Sensors** (`module/scan.mjs`, tests `tools/tests/scn.mjs`). Two actions of the system operator, both Use Computer through `crewCheck`, reached from
+`crewAct` by one line that hands `useSensors`, `searchShip`, `identifyShip` and `starshipStealth` to `sensorAct`. With no craft targeted the first two
+roll the plain check they always did.
+
+- **Use Sensors** (standard): finds the targeted craft. The number to reach is `detectNeed`: the Stealth result the target hides with, else the DC of its
+  size (`SENSOR_RULES.sizeDc`); plus the target's total on the modifier target `sensorDc`; plus 5 when it is powered down. The check takes
+  `rangePenalty` (-5 for every 10 squares, starship scale only; the step is `SAGA.vehicleRules.sensors`).
+- **Search Starship** (move; `identifyShip` is the same as a reaction, once for each craft in a fight and within 30 squares, kept in
+  `flags.saga-edition.identified`): range penalty only. `searchFinds`: 10 its size and whether its shields are raised, 15 its make and how many weapon
+  systems. What it reads is `tellsOf(target)`: `system.size`, `vehicleView().shieldInfo.up`, `flags.saga-edition.make` (else the actor's name),
+  `flags.saga-edition.unknownMake`, and `weaponSystems` (each system's quantity; upgrades of a weapon do not count).
+- **Hiding** (`starshipStealth`, the pilot's, no action): Stealth with `stealthParts` (size, the craft's Dexterity, -5 untrained in Pilot); the result is
+  kept in `flags.saga-edition.hiding` until the pilot stops hiding or it is cleared on the sheet (Details, "Sensor Profile").
+- **Content.** Everything fitted works through modifiers: `sensorDc` on the craft looked for (Sensor Mask 10; a cloak 10, now `activatable`, so only
+  while switched on in the Systems tab), and `skill.useComputer` with `skillUse: "use-computer-use-sensors"` on the craft looking (Sensor Enhancement
+  Package +5, a hibridium cloak -10 on its own sensors, the effects of a Jamming Suite and Array). The uses `use-computer-use-sensors` and
+  `use-computer-search-starship` are in `skill-uses`. Packs to build: `skill-uses`, `vehicle-systems`, `vehicles`.
+- **The card** is a message with `flags.saga-edition.scan` ({ kind, roll, total, need, parts, finds }) drawn by `drawScan` from the check's own card as
+  it stands (`totalOf`), and drawn again when that card changes: a reroll or a Force Point on the check changes what the scan found. The number to
+  reach and its parts are shown to the GM alone; a search shows everyone the four boxes, filled as far as the result goes.
+- **Readings of the rules.** A better sensor package, jammers and what hides a craft count on Use Sensors, not on Search Starship (which the rule gives the
+  range penalty alone). Powered down is counted on the number to reach, not taken off the check, so the roller is not told. A Medium craft's DC is a
+  Medium target's (5). Not built: an obstacle's penalty, and a dust cloud's shorter range step (the GM changes `SAGA.vehicleRules.sensors` or reads the
+  card's total).
+- The words of the two new station actions live under `SAGA.Bridge.elsewhere` and are copied to `SAGA.Vehicle.act` and `actTip` at `i18nInit`.
+
+**The sheet as the crew's display** (`module/sheets/vehicle-display.mjs`, `styles/crew-display.css`, the vehicle templates). What a crew reads off the sheet
+in a fight, with everyone on the same sheet:
+
+- Shields are a gauge of their own under the hull's (current, maximum, a bar, "Raised" or "Lowered"); bonus hit points are named under the hull.
+- What changes of hull, shields and condition is written beside the figure for eight seconds (`vitalsDelta`, `recentDeltas`, `#showChanges`), on every
+  screen with the sheet open: each works it out from the update it receives.
+- A station's card leads with the post, then who holds it. A station held by one of the viewer's own characters is marked "Your Station". Each action
+  shows what it takes. Role, name, cover and removing a station are behind "Set Up Stations" (always open on a craft with no stations yet).
+- While open, the sheet is drawn again when the fight's round or turn changes (shots left) and when someone in its stations changes.
+- Whoever sits in a station has the craft while aboard: `lend` (battalion.mjs) is now called for every vehicle from `tidyFlag`, so a player needs only
+  their character. Characters seated before this are lent the craft the next time they are seated.
+- Anything fitted that is `activatable` has an On/Off lamp in the Systems tab (`toggleSystem`).
+- To look at it without the game: `node zzdemo/build.mjs <app> zzdemo/x.html [gm|player|setup] crew [calm|hit]` renders the templates with sample data.

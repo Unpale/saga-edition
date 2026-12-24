@@ -1,0 +1,53 @@
+/*
+ * The vehicle sheet as the crew's display, and the card of a sensor scan.
+ * Parts and colours are those of STYLE.md; nothing here is a new kind of thing.
+ */
+
+/* ---------- Shields: a gauge of their own under the hull's ---------- */
+.saga.sheet.vehicle .vehicle-header .hp.shields .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.saga.sheet.vehicle .vehicle-header .hp.shields .eyebrow .tag { letter-spacing: 0.04em; text-transform: none; font-family: var(--saga-body); }
+.saga.sheet.vehicle .vehicle-header .hp.shields.is-up .eyebrow .tag { border-color: var(--saga-cyan); color: var(--saga-cyan); }
+/* (Read-outs, not fields: the system operator changes them from the station.) */
+.saga.sheet.vehicle .vehicle-header .shield-figures b:is(.now, .most) { min-width: 3.6rem; height: 30px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--saga-line); background: var(--saga-well); font-family: var(--saga-display); font-size: 16px; font-weight: 400; color: var(--saga-cyan); }
+.saga.sheet.vehicle .vehicle-header .shield-figures b.most { color: var(--saga-text); }
+.saga.sheet.vehicle .vehicle-header .hp.shields .hp-bar > span { background: var(--saga-cyan); }
+/* Lowered: what the generator holds is still read, but it stops nothing. */
+.saga.sheet.vehicle .vehicle-header .hp.shields:not(.is-up) .shield-figures b:is(.now, .most) { color: var(--saga-dim); }
+.saga.sheet.vehicle .vehicle-header .hp.shields:not(.is-up) .hp-bar > span { background: repeating-linear-gradient(135deg, var(--saga-edge) 0 3px, transparent 3px 6px); }
+.saga.sheet.vehicle .vehicle-header .bonus-hp { font-size: 12px; color: var(--saga-cyan); }
+
+/* (What is on the craft goes across the sheet, not in the picture's column.) */
+.saga.sheet.vehicle .vehicle-header .effect-chips { grid-column: 1 / -1; }
+
+/* ---------- What has just changed, beside its figure ---------- */
+.saga.sheet.vehicle .vital-delta { margin: 0 6px; padding: 1px 6px; border: 1px solid currentColor; font-family: var(--saga-display); font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
+  text-transform: none; white-space: nowrap; animation: saga-vital-delta 8s linear forwards; }
+.saga.sheet.vehicle .vital-delta.worse { color: var(--saga-alert); }
+.saga.sheet.vehicle .vital-delta.better { color: var(--saga-ok); }
+.saga.sheet.vehicle .condition .eyebrow { display: inline-flex; align-items: center; }
+@keyframes saga-vital-delta { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .saga.sheet.vehicle .vital-delta { animation: none; } }
+
+/* ---------- Stations: the post first, then who holds it ---------- */
+.saga.sheet.vehicle .station .who .post { font-family: var(--saga-display); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saga-dim); line-height: 1.5;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saga.sheet.vehicle .station .who .post small { margin-left: 6px; font-family: var(--saga-body); font-size: 11px; letter-spacing: 0.04em; text-transform: none; }
+/* A station with nobody in it is as plain as the rest; the viewer's own is the one that stands out. */
+.saga.sheet.vehicle .station.is-manned { border-color: var(--saga-line); }
+.saga.sheet.vehicle .station:not(.is-manned) { border-style: dashed; border-color: var(--saga-line); }
+.saga.sheet.vehicle .station.is-mine { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 7%, transparent); box-shadow: inset 3px 0 0 var(--saga-amber); }
+.saga.sheet.vehicle .station.is-mine .who .post { color: var(--saga-amber); }
+.saga.sheet.sheet.sheet.vehicle .station .tag.yours { flex: none; border-color: var(--saga-amber); color: var(--saga-amber); white-space: nowrap; }
+.saga.sheet.vehicle .block-head button.add.is-on { color: var(--saga-amber); }
+/* What an action takes, behind its name. */
+.saga.sheet.vehicle .station-actions .turn-slot .saga-action-wrap { flex: none; color: var(--saga-dim); font-size: 11px; }
+
+/* ---------- A sensor scan's card ---------- */
+.saga-card.saga-scan .saga-scan-cells { grid-template-columns: 1fr 1fr; }
+.saga-card.saga-scan .sc-cell .sc-fig { font-size: 13px; color: var(--saga-cyan); overflow: hidden; text-overflow: ellipsis; }
+.saga-card.saga-scan .sc-cell.is-unread { border-style: dashed; }
+.saga-card.saga-scan .sc-cell.is-unread .sc-fig { color: var(--saga-dim); }
+.saga-card.saga-scan .saga-scan-next { margin: 0; padding: 0 10px 8px; font-size: 11px; color: var(--saga-dim); }
+.saga-card.saga-scan .sc-verdict small { white-space: nowrap; }
+.saga-card.saga-scan .sc-cell .sc-l { letter-spacing: 0.08em; }

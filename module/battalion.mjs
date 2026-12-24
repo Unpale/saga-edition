@@ -537,7 +537,7 @@ async function turnsPass(combat) {
 export function registerBattalions() {
   onRelay("unitBreaks", breakUp);
   onRelay("unitsJoin", join);
-  onRelay("unitLent", async ({ unit, actor, on }) => { const u = await fromUuid(unit), a = await fromUuid(actor); return (isUnit(u) && a) ? lend(u, a, on && u.system.stations.some(st => st.actor === actor)) : null; });
+  onRelay("unitLent", async ({ unit, actor, on }) => { const u = await fromUuid(unit), a = await fromUuid(actor); return ((u?.type === "vehicle") && a) ? lend(u, a, on && u.system.stations.some(st => st.actor === actor)) : null; });
   Hooks.on("updateCombat", (combat, changed) => { if ( game.users.activeGM?.isSelf && (("turn" in changed) || ("round" in changed)) ) turnsPass(combat); });
   Hooks.on("deleteCombat", async combat => { if ( !game.users.activeGM?.isSelf ) return;
     for ( const v of craftIn(combat) ) for ( const key of ["orders", "crashed", "helped"] ) if ( v.flags?.[ID]?.[key] !== undefined ) await v.unsetFlag(ID, key); });
