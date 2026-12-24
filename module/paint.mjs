@@ -75,5 +75,14 @@ const square = p => ({ i: Math.floor(p.i), j: Math.floor(p.j) });
 /** A straight line one square wide, from a first click to a second. */
 export const paintLine = ({ min, max, say, hint }) => paint({ drag: true, say, hint, shape: (at, from) => from ? lineSquares(square(from), square(at), min, max) : [square(at)] });
 
+/** Where shells fall: a block of n by n squares, and the square within it that was picked. shift: where that square goes with the pointer here. */
+export async function paintStrike({ n, hint, shift = null }) {
+  const { squareAt, middleOf } = await import("./artillery.mjs");
+  let last = null;
+  const squares = await paint({ hint, shape: at => { last = shift ? shift(at) : squareAt(at); return blockSquares(middleOf(last, n), n); } });
+  clearArea();  // (The strike's own marker takes over.)
+  return squares && last;
+}
+
 /** A block of n by n squares under the pointer. */
 export const paintBlock = ({ n, hint }) => paint({ hint, shape: at => blockSquares(at, n) });

@@ -1379,7 +1379,7 @@ export class HazardData extends BaseItemData {
       scales: new f.BooleanField({ label: "SAGA.Hazard.field.scales" }),
       // Set by somebody: what they have for explosives or mines then counts (the charge.* modifiers).
       explosive: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.explosive",
-        choices: { "": "SAGA.Hazard.explosiveKind.none", charge: "SAGA.Hazard.explosiveKind.charge", mine: "SAGA.Hazard.explosiveKind.mine" } }),
+        choices: { "": "SAGA.Hazard.explosiveKind.none", charge: "SAGA.Hazard.explosiveKind.charge", mine: "SAGA.Hazard.explosiveKind.mine", strike: "SAGA.Hazard.explosiveKind.strike" } }),
       // Steps down the condition track on a hit (a negative number), and whether they are persistent.
       steps: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, max: 0, label: "SAGA.Hazard.field.steps" }),
       persistent: new f.BooleanField({ label: "SAGA.Hazard.field.persistent" }),
@@ -2016,6 +2016,8 @@ export class EquipmentData extends BaseItemData {
       // A container holds other gear: a backpack, a utility belt, a crate.
       // Carried by the handful: one line in the gear with a count, and one more of it adds to that line.
       stackable: new f.BooleanField({ label: "SAGA.Item.Stackable" }),
+      // Something to be used and nothing else (an artillery strike): once somebody has it, only the GM changes it, and it is neither modified nor sold.
+      useOnly: new f.BooleanField({ label: "SAGA.Item.UseOnly" }),
       // What several are called ("Medpacs", "Doses of Sith Poison"): empty, the name is used with a count.
       plural: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Plural" }),
       isContainer: new f.BooleanField({ label: "SAGA.Item.IsContainer" }),

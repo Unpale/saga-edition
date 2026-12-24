@@ -1818,3 +1818,20 @@ lost powers (a window in the game settings, setting `lostPowers`). The figures a
 - **Instructive Bond** uses `theyPay` on an effect: `offerPaid` (effects.mjs) sends a card and the receiver pays the Force Point and the reaction. "defense.@chosen" lets them pick which.
 - **Add your knowledge** needs the rule `makesHolocrons` (the Holocron Loremaster secret). `keeperData` makes the gatekeeper: `bodily` says which talents and feats it loses.
 - **Making one** ends in `finishHolocron`: the active destiny is fulfilled with its reward emptied, and put back as it was if the GM closes the question.
+
+## Artillery
+
+`artillery.mjs`: strikes by guns off the map. The figures are `SAGA.artillery` and `SAGA.rangePenalties`; words under `SAGA.Artillery`. Test: `tools/tests/art.mjs`.
+
+- A strike is stackable equipment naming a hazard whose `explosive` is `strike`. That hazard has the damage, the side of the square (`areaRadius`), the rounds it takes
+  (`fuse`) and the attack bonus. Another gun is another pair of these; nothing is written in code. `setExplosive` hands such a hazard on to `callStrike`.
+- The check is the skill use `knowledge-tactics-artillery`, given by the gear (`grantsUses`). Its `needs` may hold alternatives: "Rangefinder | Electrobinoculars".
+- What is under way lies on the scene (`flags.saga-edition.strikes`, listed at the top of the file). The GM's client puts strikes down and lands them: in a fight on the
+  turn of whoever called it, otherwise by the clock, which is started. A check raised later is judged again.
+- A strike off the mark goes where the GM points, or by chance if they never say. It attacks at its plain bonus.
+- The blast is `hazardAttack` with `at.core`, the square it lands on: whoever is outside of it is `beside` (half on a hit, nothing on a miss).
+- A strike called by one of the GM's own characters is hidden from the players until shown. The GM's menu is a click on the marker.
+- The orbital strike of the organizations' special orders is a separate thing (`missions.mjs`).
+
+**Only to be used** (`system.useOnly` on equipment): once somebody has it, a player can use it, move it or throw it away, but not change, count up, modify, sell or
+salvage it (`changesUseOnly` in `stacks.mjs`, checked before every update). The GM can. More of the same joining the stack passes `sagaStack`.

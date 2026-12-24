@@ -55,7 +55,23 @@ export function stepCount(count, by) {
   return Math.max(0, (Number(count) || 0) + by);
 }
 
+/**
+ * What a player may not change on something that is only to be used: all of it but where it is, and a count going down.
+ * @param {object} changes   The update, nested
+ * @param {number} count     How many there are
+ * @param {boolean} joined   More of the same joins the line (options.sagaStack)
+ */
+export function changesUseOnly(changes, count, joined = false) {
+  if ( ("name" in changes) || ("img" in changes) || ("type" in changes) ) return true;
+  return Object.entries(changes.system ?? {}).some(([key, value]) => (key === "quantity") ? (!joined && (value > count)) : !["carry", "container"].includes(key));
+}
+
 export function registerStacks() {
+  Hooks.on("preUpdateItem", (item, changes, options, userId) => {
+    if ( !item.parent || !item.system?.useOnly || game.users.get(userId)?.isGM || !changesUseOnly(changes, item.system.quantity ?? 0, !!options?.sagaStack) ) return;
+    ui.notifications.warn(game.i18n.format("SAGA.Item.useOnlyRefused", { name: item.name }));
+    return false;
+  });
   // Before a piece of equipment is added to a character: if a stack of it is there already, the stack grows
   // and no new line is made.
   Hooks.on("preCreateItem", (item, data, options) => {
@@ -63,7 +79,7 @@ export function registerStacks() {
     if ( !actor || !STACKING.includes(item.type) || !item.system.stackable || options?.sagaNoStack ) return;
     const stack = actor.items.find(other => (other.id !== item.id) && stacksWith(other, item));
     if ( !stack ) return;
-    stack.update({ "system.quantity": (stack.system.quantity ?? 0) + Math.max(1, item.system.quantity ?? 1) });
+    stack.update({ "system.quantity": (stack.system.quantity ?? 0) + Math.max(1, item.system.quantity ?? 1) }, { sagaStack: true });
     ui.notifications.info(game.i18n.format("SAGA.Stack.added", { name: stack.name, count: (stack.system.quantity ?? 0) + Math.max(1, item.system.quantity ?? 1) }));
     return false;
   });
@@ -74,6 +90,6 @@ globalThis.Hooks?.on("updateItem", async (item, changed, options, userId) => {
   if ( (userId !== game.user.id) || !item.parent?.items || !item.system?.stackable || (changed.system?.carry === undefined) || (item.system.carry === "dropped") ) return;
   const home = item.parent.items.find(i => (i !== item) && stacksWith(i, item));
   if ( !home ) return;
-  await home.update({ "system.quantity": (home.system.quantity ?? 0) + (item.system.quantity ?? 0) });
+  await home.update({ "system.quantity": (home.system.quantity ?? 0) + (item.system.quantity ?? 0) }, { sagaStack: true });
   await item.delete();
 });

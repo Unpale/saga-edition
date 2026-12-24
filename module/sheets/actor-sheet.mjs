@@ -575,7 +575,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         const label = cost.action === "none" ? C("notInFight") : (cost.action ? ((cost.times > 1) ? game.i18n.format("SAGA.Action.several", { times: cost.times, action: one }) : one) : C("free"));
         options[key] = `${options[key]} \u2013 ${label}`;
       }
-      row.carryOptions = options;
+      row.carryOptions = row.item.system.useOnly ? null : options;
       // A container that is gone leaves its contents merely carried.
       if ( !(row.carryValue in options) ) row.carryValue = "carried";
       row.away = ["stowed", "dropped"].includes(s.carry);
@@ -897,8 +897,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         modes: (item.type === "weapon") ? modeView(item) : null,
         broken: !!item.system.broken,
         // A stack has its count on the row, with a step either way.
-        stack: (["equipment", "weapon"].includes(item.type) && item.system.stackable) ? { count: item.system.quantity ?? 0, none: !(item.system.quantity > 0) } : null,
-        workshop: gear,
+        stack: (["equipment", "weapon"].includes(item.type) && item.system.stackable) ? { count: item.system.quantity ?? 0, none: !(item.system.quantity > 0), fixed: !!item.system.useOnly && !game.user.isGM } : null,
+        // (Something only to be used is not altered by whoever carries it.)
+        workshop: gear && !item.system.useOnly, fixed: !!item.system.useOnly && !game.user.isGM,
         img: item.img,
         expanded,
         spent: !!item.system.spent,

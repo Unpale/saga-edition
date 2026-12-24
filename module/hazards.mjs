@@ -68,7 +68,7 @@ export function judgeHazard(h, target, roll, damage = 0) {
   const defense = defenseAgainst(h, target);
   // Over an area it goes as any area attack: cover, Evasion, and a roll under 10 against nobody.
   if ( h.area && (h.defense === "reflex") ) {
-    const o = areaOutcome({ ...roll, reflex: defense, cover: target.cover ?? "none", evasion: !!target.evasion });
+    const o = areaOutcome({ ...roll, reflex: defense, cover: target.cover ?? "none", evasion: !!target.evasion, beside: !!target.beside });
     return { immune: false, hit: o.hit, defense, amount: (o.hit || h.halfOnMiss) ? shareOf(damage, o.share) : 0, steps: o.hit ? (h.steps ?? 0) : 0, reason: o.reason };
   }
   const hit = (roll.natural === 20) || ((roll.natural !== 1) && (roll.total >= defense));
@@ -91,6 +91,7 @@ export const lingers = h => ["turnStart", "ownerTurn", "initiative", "minute", "
 export const plain = doc => ({ sounds: doc.flags?.[ID]?.sounds ?? doc.sounds ?? null, name: doc.name, img: doc.img ?? "icons/svg/hazard.svg", uuid: doc.uuid ?? "", owner: doc.parent?.uuid ?? doc.owner ?? "", ownerName: doc.parent?.name ?? doc.ownerName ?? "", system: (doc.system?.toObject?.() ?? foundry.utils.deepClone(doc.system)) });
 const targetOf = (actor, { area = "", cover = "none" } = {}) => ({ cover: ((cover !== "none") && actor.system.rules?.has("areaCover")) ? "total" : cover, evasion: !!actor.system.rules?.has("evasion"), defenses: actor.system.defenses, droid: !!(actor.system.noConstitution || actor.system.hasDroidSystems), vehicle: actor.type === "vehicle", immune: actor.system.immune ?? [],
   guards: (defense, kinds) => rollModifiers(actor.system.modifiers?.reminders ?? [], [`defense.${defense}`], "", { skipPlain: true, kinds, when: area ? ["area"] : [] }).bonus });
+const touches = (a, b) => (a.x + a.w > b.x + 1) && (a.x < b.x + b.w - 1) && (a.y + a.h > b.y + 1) && (a.y < b.y + b.h - 1);
 const carried = actor => actor.effects.filter(e => e.flags?.[ID]?.hazard);
 
 /** Do to one creature what a hazard did to it. */
@@ -185,7 +186,8 @@ export async function placeHazard(h, shape, from = null) {
  * @param {Token[]} [o.tokens]   Whom it attacks, when not the user's targets
  * @param {boolean} [o.again]    It comes back for a creature it has hit before
  * @param {object} [o.at]        Where it already lies: { scene, level, area, ground, near, breach, also }. also: a token it hits wherever it is; ground: what becomes of the ground; near: what it does to the
- *                               structure it was put against ({ point, times, ignoreDR }); breach: past the damage threshold of walls and doors
+ *                               structure it was put against ({ point, times, ignoreDR }); breach: past the damage threshold of walls and doors; core: the square it
+ *                               lands on, outside of which everyone takes a share less
  */
 export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null, trap = false } = {}) {
   const hazard = source.system?.toObject || source.uuid ? plain(source) : foundry.utils.deepClone(source);
@@ -227,7 +229,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   // (Breakable walls in the area it fills take its damage.)
   if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(at?.scene ?? canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR, near: at?.near ?? null, breach: !!at?.breach }); }
   const those = aimed.map(t => ({ scene: t.parent.id, token: t.id, name: t.name })), hurt = (h.area && damage && !again) ? await groupDice(those, h.damage) : those;
-  const rows = aimed.map((t, i) => { const { entry, ...j } = judgeHazard(h, targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), roll, (damage?.total ?? 0) + (hurt[i].more ?? 0)); return { ...hurt[i], ...j, by: entry ? immunityText(entry) : "" }; });
+  const rows = aimed.map((t, i) => { const { entry, ...j } = judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), beside: !!at?.core && !touches(spaceOf(t), at.core) }, roll, (damage?.total ?? 0) + (hurt[i].more ?? 0)); return { ...hurt[i], ...j, by: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);
   if ( mine ) for ( const [i, r] of rows.entries() ) await applyOne(aimed[i].actor, hazard, r);

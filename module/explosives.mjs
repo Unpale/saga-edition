@@ -117,6 +117,8 @@ async function askSet({ hazard, actor, most, token }) {
  * @param {object} o     { actor: who sets it, item: the gear it is, at: a point already picked }
  */
 export async function setExplosive(hazard, { actor = null, item = null, at = null } = {}) {
+  // (Shells from guns far away are called in, not put down.)
+  if ( hazard.system.explosive === "strike" ) return (await import("./artillery.mjs")).callStrike(hazard, { actor, item });
   const token = tokenOf(actor), gm = game.user.isGM, mine = hazard.system.explosive === "mine";
   if ( !canvas?.ready ) return;
   if ( !token && !gm ) return refuse(X("noToken", { name: actor?.name ?? "" }));

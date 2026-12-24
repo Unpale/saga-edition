@@ -1,0 +1,47 @@
+{
+  "_id": "sagaKartillery01",
+  "name": "Call In Artillery",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgeTactics"
+    ],
+    "key": "knowledge-tactics-artillery",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [
+      "Comlink | Helmet Package",
+      "Rangefinder | Electrobinoculars",
+      "Datapad | Portable Computer"
+    ],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The strike lands on the square. Every 2 points over the DC give +1 on its attack.",
+    "failure": "The strike lands off the mark, by a square for each point the check missed by.",
+    "tiers": [],
+    "description": "<p>Call an artillery strike down on a square you can see. It lands some rounds later, by the kind of gun. Another one on the same square is a standard action, and may use the same check.</p>",
+    "common": false,
+    "granted": true,
+    "shortcut": "",
+    "dcFrom": "",
+    "dcFormula": "",
+    "opposedSkill": "",
+    "opposedUse": "",
+    "opposedBonus": 0,
+    "retryWait": "",
+    "retryPer": "target",
+    "consumes": [],
+    "effects": []
+  }
+}

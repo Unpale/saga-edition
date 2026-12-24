@@ -286,11 +286,14 @@ function targetFacts(actor, use, them) {
 }
 
 /** What a character lacks for a use: the items it needs, by name. */
-function missingItems(actor, use) {
+/** Something a use needs, in words: "Rangefinder or Electrobinoculars". */
+const needText = name => name.split("|").map(one => one.trim()).join(` ${U("or")} `);
+export function missingItems(actor, use) {
   // (What is used up by a use counts only while one is left.)
   const used = [...(use.consumes ?? [])].map(n => String(n).toLowerCase());
   const have = actor.items.filter(item => !used.some(n => item.name.toLowerCase().includes(n)) || ((item.system.quantity ?? 1) > 0)).map(item => item.name.toLowerCase());
-  return [...(use.needs ?? [])].filter(name => !have.some(owned => owned.includes(name.toLowerCase())));
+  // ("Rangefinder | Electrobinoculars": either will do.)
+  return [...(use.needs ?? [])].filter(name => !name.split("|").some(one => have.some(owned => owned.includes(one.trim().toLowerCase())))).map(needText);
 }
 
 /**
@@ -603,7 +606,7 @@ class SkillUsePanel extends foundry.applications.api.ApplicationV2 {
       ].join("");
       return `<article class="use-box${blocked ? " blocked" : ""}${(this.explainAll || this.unfolded.has(use.key)) ? " open" : ""}" data-use="${escape(use.key)}" data-search="${escape(`${use.name} ${strip(use.description)}`.toLowerCase())}">
         <header data-info data-tooltip="${escape(U("panel.explain"))}"><h4><i class="fa-solid fa-chevron-right fold" inert></i> ${escape(use.name)}</h4><span class="when">${use.action ? actionIcon(use.action) : ""}${use.time ? `<small data-tooltip="${escape(use.time)}">${escape(use.time)}</small>` : ""}</span></header>
-        <div class="tags">${tag(againstText(use), "against")}${use.trained ? tag(U("panel.trained"), blocked ? "bad" : "") : ""}${[...(use.needs ?? [])].map(name => tag(U("panel.needs", { name }), missing.includes(name) ? "bad" : "")).join("")}
+        <div class="tags">${tag(againstText(use), "against")}${use.trained ? tag(U("panel.trained"), blocked ? "bad" : "") : ""}${[...(use.needs ?? [])].map(needText).map(name => tag(U("panel.needs", { name }), missing.includes(name) ? "bad" : "")).join("")}
           ${use.take10 === false ? tag(U("panel.no10")) : ""}${use.take20 === false ? tag(U("panel.no20")) : ""}</div>
         <div class="more">
           <p class="what">${escape(strip(use.description))}</p>

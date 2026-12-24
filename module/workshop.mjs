@@ -522,7 +522,7 @@ const open = new Map();
 
 /** Open the workshop for one of a character's items. */
 export function openWorkshop(actor, item, { onPlan = null } = {}) {
-  if ( !actor || !item || !HOSTS.includes(item.type) ) return null;
+  if ( !actor || !item || !HOSTS.includes(item.type) || item.system.useOnly ) return null;
   if ( !actor.isOwner ) { ui.notifications.warn("SAGA.Roll.notYours", { localize: true }); return null; }
   let app = open.get(item.id);
   if ( !app || !app.rendered ) { app = new Workshop({ actor, item, onPlan }); open.set(item.id, app); }

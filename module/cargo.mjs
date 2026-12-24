@@ -200,7 +200,7 @@ async function place(to, data, gone, item, left = null) {
   const first = data[0], craft = isCraft(to), from = item.parent;
   const pile = (craft && first.system.stackable && (data.length === 1)) ? cargoOf(to).find(i => (i.id !== item.id) && i.system.stackable && (i.type === first.type) && (i.name.trim().toLowerCase() === first.name.trim().toLowerCase())
     && ((i.flags?.[ID]?.hold ?? "") === (first.flags?.[ID]?.hold ?? "")) && (boxOf(i) === (first.system.container ?? ""))) : null;
-  if ( pile ) await pile.update({ "system.quantity": (pile.system.quantity ?? 0) + (first.system.quantity ?? 1) });
+  if ( pile ) await pile.update({ "system.quantity": (pile.system.quantity ?? 0) + (first.system.quantity ?? 1) }, { sagaStack: true });
   else await to.createEmbeddedDocuments("Item", data, { keepId: true, sagaNoStack: craft });
   if ( left !== null ) await item.update({ "system.quantity": left });
   const there = gone.filter(id => from.items.has(id));

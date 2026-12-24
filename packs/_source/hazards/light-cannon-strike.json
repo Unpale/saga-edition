@@ -1,0 +1,42 @@
+{
+  "_id": "sagaHzStr1Ltcann",
+  "name": "Light Cannon Strike",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial"
+    ],
+    "environment": "",
+    "trigger": "Called in from guns off the map; lands 4 rounds later.",
+    "attack": 5,
+    "defense": "reflex",
+    "damage": "8d10 * 2",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "",
+    "recurrence": "",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "description": "<p>Shells from guns far behind the lines. They fall 4 rounds after they are called in, on a block of 4 by 4 squares. Whoever stands in the target square takes full damage on a hit and half on a miss; the rest of the block takes half on a hit and none on a miss.</p>",
+    "kinds": [],
+    "grade": null,
+    "damageType": "slashing",
+    "area": "square",
+    "areaRadius": 4,
+    "explosive": "strike",
+    "fuse": 4
+  }
+}

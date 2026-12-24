@@ -74,6 +74,7 @@ import { registerCrawl } from "./module/crawl.mjs";
 import { registerConsoles } from "./module/consoles.mjs";
 import { registerLocks } from "./module/locks.mjs";
 import { registerExplosives } from "./module/explosives.mjs";
+import { registerArtillery } from "./module/artillery.mjs";
 import { registerMissiles } from "./module/missiles.mjs";
 import { registerCargo } from "./module/cargo.mjs";
 import { registerStation } from "./module/station.mjs";
@@ -172,6 +173,7 @@ Hooks.once("init", () => {
   registerLocks();
   registerCargo();
   registerExplosives();
+  registerArtillery();
   registerMissiles();
   registerStation();
   registerUnleashed();

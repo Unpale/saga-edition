@@ -22,7 +22,7 @@ const { ItemSheetV2 } = foundry.applications.sheets;
  * Only where a field is shown: nothing reads this to decide what an item does.
  */
 const SECTIONS = {
-  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix"],
+  basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "fit", "slots", "only", "scratchBuilt", "prefix"],
   damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius"],
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "reloadAction", "generator", "onGenerator"],
@@ -144,6 +144,10 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     form: { submitOnChange: true },
     actions: { addRow: SagaItemSheet.#addRow, deleteRow: SagaItemSheet.#deleteRow, openWorkshop: SagaItemSheet.#openWorkshop, useHazard: SagaItemSheet.#useHazard, showPane: SagaItemSheet.#showPane, toggleEdit: SagaItemSheet.#toggleEdit, reloadWeapon: SagaItemSheet.#reloadWeapon, setMode: SagaItemSheet.#setMode, addHistory: SagaItemSheet.#addHistory, deleteHistory: SagaItemSheet.#deleteHistory }
   };
+
+  /* -------------------------------------------- */
+  /** What is only to be used is the GM's to change, once somebody has it. */
+  get isEditable() { return super.isEditable && (game.user.isGM || !this.item.parent || !this.item.system.useOnly); }
 
   /* -------------------------------------------- */
   /*  The modifier and effect editor              */
@@ -626,7 +630,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     for ( const entry of context.fields ) { const key = sectionOf(entry.name); if ( !grouped.has(key) ) grouped.set(key, []); grouped.get(key).push(entry); }
     context.sections = [...Object.keys(SECTIONS), "details"].filter(key => grouped.has(key)).map(key => ({ key, label: `SAGA.Sheet.section.${key}`, fields: grouped.get(key) }));
     // Gear: its nickname, the name its upgrades give it, and the way into the workshop.
-    context.gear = ["weapon", "armor", "equipment"].includes(item.type) ? { ...namesOf(item), owned: !!item.parent } : null;
+    context.gear = ["weapon", "armor", "equipment"].includes(item.type) ? { ...namesOf(item), owned: !!item.parent, fixed: !!item.system.useOnly } : null;
     context.display = displayOf(item, context.fields, context.gear);
     context.canEdit = this.isEditable;
     context.ammo = (item.type === "weapon") ? ammoView(item.parent ?? null, item) : null;

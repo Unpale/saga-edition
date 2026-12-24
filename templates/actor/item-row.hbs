@@ -33,7 +33,7 @@
     {{/if}}
     <img src="{{img}}" alt="">
     <a class="item-name" data-action="toggleItem" data-tooltip="{{localize 'SAGA.Item.toggle'}}">{{name}}{{#if aka}} <small class="aka">{{aka}}</small>{{/if}}<i class="fa-solid fa-chevron-down" inert></i></a>
-    {{#if stack}}<span class="stack{{#if stack.none}} none{{/if}}" data-tooltip="{{localize 'SAGA.Stack.tip'}}"><a data-action="stackStep" data-by="-1"><i class="fa-solid fa-minus" inert></i></a><b>{{stack.count}}</b><a data-action="stackStep" data-by="1"><i class="fa-solid fa-plus" inert></i></a></span>{{/if}}
+    {{#if stack}}<span class="stack{{#if stack.none}} none{{/if}}" data-tooltip="{{localize 'SAGA.Stack.tip'}}">{{#unless stack.fixed}}<a data-action="stackStep" data-by="-1"><i class="fa-solid fa-minus" inert></i></a>{{/unless}}<b>{{stack.count}}</b>{{#unless stack.fixed}}<a data-action="stackStep" data-by="1"><i class="fa-solid fa-plus" inert></i></a>{{/unless}}</span>{{/if}}
     {{#if broken}}<span class="tag warn" data-tooltip="{{localize 'SAGA.Upgrade.brokenTip'}}">{{localize "SAGA.Item.Broken"}}</span>{{/if}}
     {{#if attune}}<button type="button" class="roll" data-action="attuneBlade">{{localize "SAGA.Blade.attune"}} {{{sagaAction "fullRound"}}}</button>{{/if}}{{#if blade}}<button type="button" class="roll blade{{#if blade.lit}} is-lit{{/if}}" data-action="switchBlade" aria-pressed="{{blade.lit}}" style="--blade:{{blade.color}}"><i inert></i>{{#if blade.lit}}{{localize "SAGA.Blade.putOut"}} {{{sagaAction "free"}}}{{else}}{{localize "SAGA.Blade.light"}} {{{sagaAction "swift"}}}{{/if}}</button>{{/if}}
     <span class="tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</span>
@@ -45,7 +45,7 @@
     {{#if classLevels}}<span class="stepper-value" data-tooltip="{{localize 'SAGA.Item.Levels'}}">{{levels}}</span>{{/if}}
     <span class="item-controls">
       {{#if workshop}}<a data-action="openWorkshop" data-tooltip="{{localize 'SAGA.Workshop.open'}}"><i class="fa-solid fa-wrench" inert></i></a>{{/if}}
-      <a data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen-to-square" inert></i></a>
+      {{#unless fixed}}<a data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen-to-square" inert></i></a>{{/unless}}
       <a data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </span>
   </div>

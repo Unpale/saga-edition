@@ -13,7 +13,7 @@
       </div>
       {{/if}}
     </div>
-    {{#if gear}}<button type="button" class="wrench" data-action="openWorkshop" data-tooltip="{{localize (ifThen gear.owned 'SAGA.Workshop.open' 'SAGA.Workshop.needsOwner')}}"><i class="fa-solid fa-wrench" inert></i></button>{{/if}}
+    {{#if (ifThen gear.fixed false gear)}}<button type="button" class="wrench" data-action="openWorkshop" data-tooltip="{{localize (ifThen gear.owned 'SAGA.Workshop.open' 'SAGA.Workshop.needsOwner')}}"><i class="fa-solid fa-wrench" inert></i></button>{{/if}}
     {{#if isHazard}}<button type="button" class="wrench" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}"><i class="fa-solid fa-triangle-exclamation" inert></i></button>{{/if}}
     {{#if canEdit}}<button type="button" class="cog" data-action="toggleEdit" data-tooltip="{{localize 'SAGA.Sheet.editTip'}}"><i class="fa-solid fa-gear" inert></i></button>{{/if}}
     {{#if item.system.action}}<span class="header-action">{{{sagaAction item.system.action item.system.actionTimes}}}</span>{{/if}}

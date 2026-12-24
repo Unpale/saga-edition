@@ -225,7 +225,7 @@ export async function startActor(actor) {
 export async function startFrom(item) {
   const W = station();
   if ( !W || !item ) return null;
-  if ( !HOSTS.includes(item.type) ) return warn(S("notThis", { name: item.name }));
+  if ( !HOSTS.includes(item.type) || item.system.useOnly ) return warn(S("notThis", { name: item.name }));
   if ( item.parent === W ) { if ( item.getFlag(ID, "held") ) return null; await item.update({ [`flags.${ID}.new`]: new foundry.data.operators.ForcedDeletion() }); return open(item, "own"); }
   if ( item.parent && !item.parent.isOwner ) return warn(S("notYours", { name: item.name }));
   if ( !item.parent && !game.user.isGM ) return warn(S("notYours", { name: item.name }));

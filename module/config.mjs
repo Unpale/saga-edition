@@ -215,6 +215,8 @@ SAGA.consoleBacktrail = 25;
 SAGA.consoleFind = { general: { dc: 15, takes: "1", unit: "minute" }, specific: { dc: 20, takes: "10", unit: "minute" }, private: { dc: 25, takes: "1", unit: "hour" }, secret: { dc: 30, takes: "32", unit: "hour" } };
 /** A system wipe: how many rounds it takes when the GM does not say. */
 SAGA.consoleWipe = 10;
+/** An artillery strike called in: the check, and the points over it that are worth +1 on its attack. */
+SAGA.artillery = { dc: 15, per: 2 };
 /** Explosives: the check to set a detonator, and to disarm one; a harder one to disarm is set at so much less than that. Failed by so much, it goes off.
  *  What a check to place one does to the structure it lies against. The longest a timer runs (seconds), how far a trigger reaches (squares), the tools to disarm one. */
 SAGA.charges = { set: 10, disarm: 15, easier: 5, setBoom: 10, disarmBoom: 5, disarmChoices: [15, 20, 25, 30], longest: 3600, reach: 30, kit: "Security Kit",

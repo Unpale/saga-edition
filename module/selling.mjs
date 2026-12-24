@@ -12,7 +12,7 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /** What can be sold: gear of a price, not an upgrade fitted to something. */
 const SELLABLE = ["weapon", "armor", "equipment", "upgrade"];
-export const sellable = item => !!item && SELLABLE.includes(item.type) && ((Number(item.system.cost) || 0) > 0) && !item.system.fittedTo;
+export const sellable = item => !!item && SELLABLE.includes(item.type) && ((Number(item.system.cost) || 0) > 0) && !item.system.fittedTo && !item.system.useOnly;
 
 /** What so many of it fetch, in whole credits. */
 export function saleOf(item, count = 1) {

@@ -620,7 +620,9 @@
       "BuildCost": "What the parts to build it cost",
       "GrowsCrystals": "Grows lightsaber crystals",
       "Practice": "Shown under Force Practice",
-      "Clearance": "Security clearance"
+      "Clearance": "Security clearance",
+      "UseOnly": "Only to be used (its owner cannot change, modify or sell it)",
+      "useOnlyRefused": "{name} can be used, not changed."
     },
     "Tab": {
       "followers": "Followers",
@@ -4409,7 +4411,8 @@
       "explosiveKind": {
         "none": "no",
         "charge": "an explosive",
-        "mine": "a mine"
+        "mine": "a mine",
+        "strike": "an artillery strike"
       },
       "noTargets": "Target or select who {name} attacks.",
       "unknown": "There is no hazard called {name}.",
@@ -6111,7 +6114,8 @@
       "ruleOff": "{name} is an optional rule the GM has not switched on.",
       "takesUnit": "Unit",
       "takesNone": "None (an action, or the GM says)",
-      "shownWhen": "On the combat block only while"
+      "shownWhen": "On the combat block only while",
+      "or": "or"
     },
     "Load": {
       "state": {
@@ -9369,6 +9373,38 @@
         "found": "No longer lost",
         "refused": "{name} is lost. Only a holocron can teach it."
       }
+    },
+    "Artillery": {
+      "title": "Artillery",
+      "pick": "Choose the square the shells should hit. Escape calls it off.",
+      "noneLeft": "No {name} left.",
+      "noToken": "{name} has no token on this map to see the target from.",
+      "unseen": "{name} cannot see that square.",
+      "onItsWay": "{name} on its way. It lands in {rounds}.",
+      "roundOne": "1 round",
+      "rounds": "{n} rounds",
+      "offByOne": "The aim is off by 1 square. Say which way, or let chance decide.",
+      "offBy": "The aim is off by {n} squares. Say which way, or let chance decide.",
+      "find": "Choose where it lands",
+      "pickOff": "{n} squares off the mark: point which way. Escape calls it off.",
+      "over": "That strike is no longer off the mark, or has landed.",
+      "lands": "Lands in {rounds}",
+      "damage": "{damage} damage",
+      "check": "Called with {total} against {dc}",
+      "offFound": "{n} squares off the mark",
+      "offOpen": "{n} squares off the mark, direction still open",
+      "guns": "Distance to the guns",
+      "band": {
+        "pointBlank": "Close",
+        "short": "Short",
+        "medium": "Medium",
+        "long": "Long"
+      },
+      "show": "Show the players",
+      "hide": "Hide from the players",
+      "landNow": "Land it now",
+      "callOff": "Call it off",
+      "again": "Fire on the same square again"
     }
   }
 }
