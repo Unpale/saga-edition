@@ -180,3 +180,4 @@
 }
 .application.saga.saga-galaxy .window-content button.saga-chip.on { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); color: #ffe2b0; box-shadow: inset 3px 0 0 var(--saga-amber); }
 .saga-galaxy .chart:has(.tools) { padding-top: 50px; }
+.saga-galaxy .deck > * { flex: none; }
