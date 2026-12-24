@@ -61,7 +61,7 @@ Things decided on but not built yet.
   of their own.
 - **Aid Another** is a use of every skill: 10 or more gives the creature targeted +2 on its next check of that
   skill. What a talent or feat changes about it (a larger bonus for some allies, no roll needed) is a note on that
-  roll. Aiding an attack and suppressing an enemy are attacks and are not built.
+  roll.
 - **Retries.** A failure is remembered where the use says when it may be tried again; a player is refused, the GM is
   told and may go on. A day is ended by the sheet's New day button, or by the clock.
 - **What a use needs** must be owned (the GM may roll without); what it uses up is counted (First Aid, Critical Care).
