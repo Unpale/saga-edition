@@ -219,7 +219,7 @@ export class Stage {
       },
       destroy() {
         for ( const p of stage.tickers ) p.destroy?.();
-        stage.view.destroy({ children: true });
+        if ( !stage.view.destroyed ) stage.view.destroy({ children: true });
         for ( const t of stage.trash ) t.destroy(true);
         stage.timed.length = stage.tickers.length = stage.trash.length = 0;
       }
@@ -248,19 +248,21 @@ vec3 tint(float h){
 }
 vec3 layer(vec2 p, float cell, float seed, float rad, float bright){
   p = rot(seed) * p;                                 /* each layer lies at its own angle, so their squares never line up */
-  vec2 g = p / cell, id = floor(g), f = fract(g), k = id + seed;
-  float here = dens(rot(-seed) * ((id + 0.5) * cell));
+  vec2 g = p / cell; float shove = hash21(vec2(floor(g.y), seed * 7.0));
+  g.x += shove;                                      /* every row is pushed along by its own amount: no columns either */
+  vec2 id = floor(g), f = fract(g), k = id + seed;
+  float here = dens(rot(-seed) * ((id + vec2(0.5 - shove, 0.5)) * cell));
   /* from far away the stars of a layer are finer than the screen: they become an even haze of the same light */
-  float haze = smoothstep(0.10, 0.34, 0.8 * uPx / cell);
+  float haze = smoothstep(0.05, 0.16, 0.8 * uPx / cell);
   vec3 mist = vec3(0.93, 0.95, 1.0) * bright * min(here, 1.0) * 0.36 * 3.14159 * rad * rad / (cell * cell);
   if ( hash21(k * 1.31 + 7.7) > here ) return mist * haze;
   vec2 h = hash22(k);
   float mag = hash21(k + 41.3); mag = mag * mag * mag;
   float r = rad * (0.6 + 0.9 * mag), rr = max(r, 0.8 * uPx);
-  float m = min(0.22, 2.2 * rr / cell);
+  float m = min(0.22, 1.7 * rr / cell);
   vec2 c = mix(vec2(m), vec2(1.0 - m), h), dv = (f - c) * cell;
   /* a star too near the edge of its square fades instead of being cut; from far away the finest ones merge into a haze */
-  float room = min(min(c.x, 1.0 - c.x), min(c.y, 1.0 - c.y)) * cell / (2.2 * rr);
+  float room = min(min(c.x, 1.0 - c.x), min(c.y, 1.0 - c.y)) * cell / (1.7 * rr);
   float I = bright * (0.16 + 0.84 * mag) * (r * r) / (rr * rr) * smoothstep(0.35, 1.0, room);
   float tw = 1.0 + uTwinkle * 0.32 * sin(uTime * (0.7 + 2.3 * h.x) + h.y * 40.0);
   return mix(tint(hash21(k + 5.9)) * I * tw * exp(-dot(dv, dv) / (rr * rr)), mist, haze);
@@ -577,6 +579,7 @@ void main(){
     vec3 warm = vec3(1.0, 0.5, 0.26);
     vec3 day = uC1 * lit(d1, wrap) * mix(vec3(1.0), warm, uAir * 0.55 * exp(-d1 * d1 / 0.01))
              + uC2 * lit(d2, wrap) * mix(vec3(1.0), warm, uAir * 0.55 * exp(-d2 * d2 / 0.01));
+    day = min(day, vec3(1.25));
     float daylight = clamp(dot(day, vec3(0.4)), 0.0, 1.0);
     float sky = 0.0;
     if ( uClouds > 0.0 ) {
@@ -591,7 +594,7 @@ void main(){
     if ( uAir > 0.0 ) {
       vec3 airLight = uC1 * smoothstep(-0.28, 0.45, d1) + uC2 * smoothstep(-0.28, 0.45, d2);
       float fres = pow(1.0 - z, 2.6);
-      col = mix(col, uAirTint * airLight, clamp(fres * 0.85 * uAir, 0.0, 1.0)) + uAirTint * airLight * 0.10 * uAir;
+      col = mix(col, uAirTint * airLight, clamp(fres * 0.6 * uAir, 0.0, 1.0)) + uAirTint * airLight * 0.07 * uAir;
     }
   }
   vec3 halo = vec3(0.0);
@@ -601,7 +604,7 @@ void main(){
     float back1 = max(0.0, -uL1.z) * pow(max(0.0, dot(p / r, normalize(uL1.xy + vec2(1e-5)))), 3.0);
     float back2 = max(0.0, -uL2.z) * pow(max(0.0, dot(p / r, normalize(uL2.xy + vec2(1e-5)))), 3.0);
     vec3 airLight = uC1 * (smoothstep(-0.3, 0.5, dot(nl, l1)) + 2.2 * back1) + uC2 * (smoothstep(-0.3, 0.5, dot(nl, l2)) + 2.2 * back2);
-    halo = uAirTint * airLight * (0.75 * exp(-hgt * 5.0) + 0.25 * exp(-hgt * 1.6)) * (1.0 - smoothstep(0.7, 1.0, hgt)) * uAir * uReady * (1.0 - cover);
+    halo = uAirTint * airLight * (0.5 * exp(-hgt * 5.0) + 0.2 * exp(-hgt * 1.6)) * (1.0 - smoothstep(0.7, 1.0, hgt)) * uAir * uReady * (1.0 - cover);
   }
   gl_FragColor = vec4(col * cover + halo + grain(gl_FragCoord.xy) * step(0.001, cover + halo.b + halo.r), cover);
 }`;
@@ -667,6 +670,7 @@ export function planet(stage, { radius = 300, x = 0, y = 0, picture = "", kind =
   if ( picture ) {
     // A picture that is not square shows its middle; until it has loaded there is nothing to show.
     const fit = () => {
+      if ( mesh.destroyed || !mesh.shader ) return;       // the look was taken down before its picture came
       const w = texture.width, h = texture.height, s = Math.min(w, h) || 1;
       mesh.shader.uniforms.uTexRect = [(w - s) / 2 / w, (h - s) / 2 / h, s / w, s / h];
       mesh.shader.uniforms.uReady = ready;
@@ -930,7 +934,7 @@ precision highp float;
 varying vec2 vUv; varying vec4 vTint;
 void main(){
   float r2 = dot(vUv, vUv); if ( r2 > 1.0 ) discard;
-  float g = exp(-r2 * 26.0) + 0.22 * exp(-sqrt(r2) * 5.0) * (1.0 - r2);
+  float g = exp(-r2 * 16.0) + 0.32 * exp(-sqrt(r2) * 4.0) * (1.0 - r2);
   gl_FragColor = vec4(mix(vTint.rgb, vec3(1.0), 0.6 * exp(-r2 * 60.0)) * g * vTint.a, 0.0);
 }`;
 

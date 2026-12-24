@@ -241,10 +241,10 @@ void main(){
   for ( int i = 0; i < 3; i++ ) {
     vec3 L = uLoops[i]; vec2 foot = vec2(cos(L.x), sin(L.x)); vec2 mid = foot * (1.0 + L.y * 0.2);
     vec2 d = v - mid; d = vec2(dot(d, foot), dot(d, vec2(-foot.y, foot.x)));
-    float e = abs(length(d / vec2(L.y, L.z)) - 1.0), around = atan(d.y, d.x);
-    float thick = 0.22 + 0.12 * gnoise(vec2(around * 2.0, uTime * 0.2 + L.x));
-    float strands = 0.45 + 0.55 * gnoise(vec2(around * 5.0 - uTime * 0.25, e * 9.0 + L.x * 9.0));
-    corona += vec3(1.0, 0.40, 0.10) * (exp(-pow(e / thick, 2.0)) * strands * 0.5 + 0.12 * exp(-e * 2.5)) * step(1.0, r) * smoothstep(0.0, 0.02, h);
+    float around = atan(d.y, d.x), e = abs(length(d / vec2(L.y, L.z)) - 1.0 + 0.22 * gnoise(vec2(around * 1.3, L.x * 5.0 + uTime * 0.05)));
+    float thick = 0.13 + 0.05 * gnoise(vec2(around * 1.5, uTime * 0.15 + L.x));
+    float strands = 0.7 + 0.3 * gnoise(vec2(around * 1.7 - uTime * 0.2, L.x * 9.0));
+    corona += vec3(1.0, 0.40, 0.10) * (exp(-pow(e / thick, 2.0)) * strands * 0.45 + 0.10 * exp(-e * 2.0)) * step(1.0, r) * smoothstep(0.0, 0.015, h);
   }
   /* the flare: a burst on the edge, then a front of light crossing the map */
   vec2 at = vec2(cos(uFlare.x), sin(uFlare.x)); float t = uFlare.y, dist = length(v - at);
@@ -385,7 +385,7 @@ const LOOKS = {
   gasGiant: { group: "huge", fields: worldFields({ kind: "gas", size: 300, x: 72, y: 142, sun1x: 250, sun1y: 60, sun1z: -4, airTint: "#e8b98a", clouds: false }), make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("giant"), S = stage.short, W = stage.width, H = stage.height;
     stage.add(stars(stage, { density: 0.26, bright: 0.8 }));
-    const { world, suns } = addWorld(stage, ctx.options, { planet: { airThick: 0.014, limb: 0.5, bands: 7.5 } });
+    const { world, suns } = addWorld(stage, ctx.options, { planet: { airThick: 0.014, limb: 0.5, bands: 15 } });
     // A small moon between us and the giant.
     const moon = { x: W * r.range(0.12, 0.3), y: H * r.range(0.14, 0.3), radius: S * r.range(0.018, 0.03) };
     stage.add(planet(stage, { ...moon, kind: "rocky", suns: suns.map(s => ({ ...s, dir: lightFrom(moon, s, Math.hypot(W, H)) })), salt: "moon", most: 256 }));
@@ -446,7 +446,7 @@ const LOOKS = {
       c0: [0.30, 0.03, 0.05], c1: [0.75, 0.12, 0.10], c2: [1.0, 0.62, 0.30], c3: [0.85, 0.5, 0.16], flow: 0.8 }));
     stage.add(cloud(stage, { salt: "veil", scale: 3.2, warp: 1.0, ridge: 0.6, lo: 0.45, hi: 1.0, gain: 0.2, sharp: 2, hue: 0.3, c0: [0.3, 0.05, 0.1], c1: [0.6, 0.2, 0.3], c2: [0.9, 0.75, 0.65], c3: [0.2, 0.3, 0.5], most: 1024, flow: 1.2 }));
     // Pillars of cold dust standing against the brightest of the glow.
-    stage.add(cloud(stage, { salt: "heart", shape: { kind: "blob", x: A[0] * 0.5, y: A[1] * 0.5, rx: 0.5, ry: 0.36 }, scale: 2.2, warp: 0.9, lo: 0.15, hi: 1.0, gain: 0.5, cut: 0.7, hue: 0.4, c0: [0.4, 0.08, 0.04], c1: [0.9, 0.35, 0.12], c2: [1.0, 0.85, 0.6], c3: [0.9, 0.6, 0.3], most: 1024, flow: 0.8 }));
+    stage.add(cloud(stage, { salt: "heart", shape: { kind: "blob", x: A[0] * 0.5, y: A[1] * 0.5, rx: 0.5, ry: 0.36 }, scale: 2.2, warp: 0.9, lo: 0.15, hi: 1.0, gain: 0.4, cut: 0.7, hue: 0.4, c0: [0.4, 0.08, 0.04], c1: [0.9, 0.35, 0.12], c2: [1.0, 0.85, 0.6], c3: [0.9, 0.6, 0.3], most: 1024, flow: 0.8 }));
     const up = r.range(-0.35, 0.35) - Math.PI / 2, u = [Math.cos(up), Math.sin(up)], cols = new Float32Array(24), n = 3 + r.int(3);
     for ( let i = 0; i < n; i++ ) { const x = A[0] * (0.2 + 0.6 * (i + r.range(0.1, 0.9)) / n), tall = r.range(0.35, 0.75) * A[1]; cols.set([x - u[0] * 0.1, A[1] + 0.1, tall + 0.14, r.range(0.05, 0.10)], i * 4); }
     const [tw, th] = textureSize(stage.width, stage.height, 2048);
@@ -620,13 +620,13 @@ const LOOKS = {
     stage.add(swarm(stage, atlas, ships, { suns: light, ambient: 0.035, gloss: 0.3, shine: 24 }));
     // Running lights on the dock's frame, a beacon on the station's hub, the lit ports of the ships at rest.
     const turn = (o, x, y) => ({ x: o.x + (Math.cos(o.angle) * x - Math.sin(o.angle) * y) * o.size, y: o.y + (Math.sin(o.angle) * x + Math.cos(o.angle) * y) * o.size });
-    for ( let i = 0; i < 7; i++ ) for ( const s of [-1, 1] ) lamps.push({ ...turn(dock, -0.84 + i * 0.28, s * 0.52), size: 2.2, tint: s < 0 ? [1, 0.25, 0.2] : [0.3, 1, 0.45], power: 0.9, blink: { every: 2.2, at: i / 7, on: 0.18 } });
-    for ( let i = 0; i < 14; i++ ) lamps.push({ ...turn(dock, r.range(-0.7, 0.5), r.range(-0.12, 0.12)), size: 1.5, tint: [1, 0.85, 0.6], power: 0.55, shimmer: { every: r.range(3, 9), at: r(), depth: 0.3 } });
-    lamps.push({ x: ring.x, y: ring.y, size: 3, tint: [1, 1, 1], power: 1, blink: { every: 3, at: 0, on: 0.08 } });
-    for ( const s of ships.slice(2) ) { lamps.push({ ...turn(s, 0.8, 0), size: 1.6, tint: [1, 0.3, 0.25], power: 0.8, blink: { every: 1.6, at: r(), on: 0.2 } }); lamps.push({ ...turn(s, -0.8, 0), size: 1.6, tint: [0.6, 0.8, 1], power: 0.6 }); }
+    for ( let i = 0; i < 7; i++ ) for ( const s of [-1, 1] ) lamps.push({ ...turn(dock, -0.84 + i * 0.28, s * 0.52), size: 4, tint: s < 0 ? [1, 0.25, 0.2] : [0.3, 1, 0.45], power: 0.9, blink: { every: 2.2, at: i / 7, on: 0.18 } });
+    for ( let i = 0; i < 14; i++ ) lamps.push({ ...turn(dock, r.range(-0.7, 0.5), r.range(-0.12, 0.12)), size: 2.6, tint: [1, 0.85, 0.6], power: 0.6, shimmer: { every: r.range(3, 9), at: r(), depth: 0.3 } });
+    lamps.push({ x: ring.x, y: ring.y, size: 6, tint: [1, 1, 1], power: 1, blink: { every: 3, at: 0, on: 0.08 } });
+    for ( const s of ships.slice(2) ) { lamps.push({ ...turn(s, 0.8, 0), size: 3, tint: [1, 0.3, 0.25], power: 0.8, blink: { every: 1.6, at: r(), on: 0.2 } }); lamps.push({ ...turn(s, -0.8, 0), size: 3, tint: [0.6, 0.8, 1], power: 0.6 }); }
     // Traffic: lighters coming in along two lanes and leaving along a third.
     const lane = (from, to, n, speed, tint) => { const dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy);
-      for ( let i = 0; i < n; i++ ) lamps.push({ x: from.x, y: from.y, size: 1.7, tint, power: 0.85, lane: { dx: dx / len * speed, dy: dy / len * speed, length: len, start: len * (i + r.range(0, 0.5)) / n } }); };
+      for ( let i = 0; i < n; i++ ) lamps.push({ x: from.x, y: from.y, size: 3.4, tint, power: 0.85, lane: { dx: dx / len * speed, dy: dy / len * speed, length: len, start: len * (i + r.range(0, 0.5)) / n } }); };
     lane({ x: W * 1.05, y: H * r.range(0.5, 0.9) }, { x: ring.x + ring.size * 0.9, y: ring.y + ring.size * 0.3 }, 6, 26, [0.75, 0.88, 1]);
     lane({ x: ring.x - ring.size * 0.9, y: ring.y }, { x: dock.x + dock.size * 0.9, y: dock.y - dock.size * 0.6 }, 4, 18, [1, 0.9, 0.7]);
     lane({ x: dock.x, y: dock.y - dock.size * 0.7 }, { x: W * r.range(0.3, 0.7), y: -H * 0.05 }, 5, 30, [0.75, 0.88, 1]);
@@ -641,14 +641,14 @@ const LOOKS = {
     stage.add(cloud(stage, { scale: 1.8, lo: 0.35, hi: 1.0, gain: 0.08, hue: 0.5, c0: [0.05, 0.1, 0.2], c1: [0.15, 0.25, 0.4], c2: [0.5, 0.6, 0.7], c3: [0.3, 0.15, 0.3], most: 1024, flow: 0.4 }));
     const atlas = hardwareAtlas(stage, [mineParts()], { size: 256, panel: 0.4 });
     // Laid in rows by someone, and since then a little out of true.
-    const step = S / 7.5, lean = r.range(-0.4, 0.4), mines = [], lamps = [], wave = r.range(0, TAU), c = Math.cos(lean), s = Math.sin(lean);
-    for ( let gy = -8; gy <= 8; gy++ ) for ( let gx = -10; gx <= 10; gx++ ) {
+    const step = S / 11, lean = r.range(-0.4, 0.4), mines = [], lamps = [], wave = r.range(0, TAU), c = Math.cos(lean), s = Math.sin(lean);
+    for ( let gy = -13; gy <= 13; gy++ ) for ( let gx = -16; gx <= 16; gx++ ) {
       const ox = (gx + (gy % 2 ? 0.5 : 0)) * step + r.range(-0.2, 0.2) * step, oy = gy * step * 0.9 + r.range(-0.2, 0.2) * step;
       const x = W / 2 + ox * c - oy * s, y = H / 2 + ox * s + oy * c;
       if ( (x < -20) || (y < -20) || (x > W + 20) || (y > H + 20) || r.chance(0.12) ) continue;
       const vx = r.range(-0.15, 0.15), vy = r.range(-0.15, 0.15);
       mines.push({ x, y, vx, vy, size: r.range(15, 21), angle: r.range(0, TAU), spin: r.range(0.01, 0.05) * r.sign(), cell: 0, tint: [0.42, 0.44, 0.48] });
-      lamps.push({ x, y, vx, vy, size: 3, tint: [1, 0.16, 0.12], power: 1, blink: { every: 2.6, at: ((Math.cos(wave) * gx + Math.sin(wave) * gy) * 0.09 + 20) % 1, on: 0.14 } });
+      lamps.push({ x, y, vx, vy, size: 5.5, tint: [1, 0.16, 0.12], power: 1, blink: { every: 3.2, at: ((Math.cos(wave) * gx + Math.sin(wave) * gy) * 0.19 + 20) % 1, on: 0.3 } });
     }
     stage.add(swarm(stage, atlas, mines, { suns, ambient: 0.05, gloss: 0.5, shine: 18, margin: 30 }));
     stage.add(points(stage, lamps, { margin: 30 }));
@@ -702,7 +702,7 @@ const LOOKS = {
     rockField(stage, rockAtlas(stage, { crystals: true }), { suns, heading: r.range(0, TAU), tint: glass, speed: 0.6, count: 0.9, gloss: 1.5, shine: 14, ambient: 0.10, sizes: [[7, 15], [16, 40], [46, 100]] });
     // Starlight thrown back by faces too small to see.
     const glints = [];
-    for ( let i = 0; i < 260 * (W * H / 12e6); i++ ) glints.push({ x: r.range(0, W), y: r.range(0, H), vx: r.range(-2, 2), vy: r.range(-2, 2), size: r.range(1.2, 2.6), tint: r.pick([[0.7, 0.95, 1], [1, 0.8, 1], [1, 1, 0.85], [0.8, 1, 0.9]]), power: r.range(0.5, 1), shimmer: { every: r.range(1.2, 6), at: r(), depth: 1 } });
+    for ( let i = 0; i < 260 * (W * H / 12e6); i++ ) glints.push({ x: r.range(0, W), y: r.range(0, H), vx: r.range(-2, 2), vy: r.range(-2, 2), size: r.range(2, 4.5), tint: r.pick([[0.7, 0.95, 1], [1, 0.8, 1], [1, 1, 0.85], [0.8, 1, 0.9]]), power: r.range(0.5, 1), shimmer: { every: r.range(1.2, 6), at: r(), depth: 1 } });
     stage.add(points(stage, glints));
     return stage.done();
   } },
@@ -711,9 +711,9 @@ const LOOKS = {
     const stage = new Stage(ctx), r = stage.rand("breath"), S = stage.short;
     const c = { x: stage.width * r.range(0.4, 0.6), y: stage.height * r.range(0.4, 0.6) }, centre = [c.x / stage.width, c.y / stage.height], rate = TAU / r.range(8, 11);
     stage.add(stars(stage, { density: 0.3 }));
-    stage.add(cloud(stage, { salt: "outer", shape: { kind: "blob", x: c.x / S, y: c.y / S, rx: 0.7, ry: 0.58, angle: r.range(0, 3) }, scale: 1.7, warp: 1.2, lo: 0.25, hi: 1.0, gain: 0.5, hue: 0.5, dust: 0.5, dustLo: 0.55,
+    stage.add(cloud(stage, { salt: "outer", shape: { kind: "blob", x: c.x / S, y: c.y / S, rx: 0.7, ry: 0.58, angle: r.range(0, 3) }, scale: 1.7, warp: 1.2, lo: 0.2, hi: 1.0, gain: 0.7, hue: 0.5, dust: 0.5, dustLo: 0.55,
       c0: [0.03, 0.14, 0.22], c1: [0.08, 0.42, 0.5], c2: [0.5, 0.85, 0.85], c3: [0.35, 0.12, 0.45], flow: 1.2, breath: 0.22, breathRate: rate, breathWave: 5, centre }));
-    stage.add(cloud(stage, { salt: "inner", shape: { kind: "blob", x: c.x / S, y: c.y / S, rx: 0.3, ry: 0.26, angle: r.range(0, 3) }, scale: 2.6, warp: 1.0, ridge: 0.45, lo: 0.3, hi: 1.0, sharp: 1.5, gain: 0.36, hue: 0.4,
+    stage.add(cloud(stage, { salt: "inner", shape: { kind: "blob", x: c.x / S, y: c.y / S, rx: 0.3, ry: 0.26, angle: r.range(0, 3) }, scale: 2.6, warp: 1.0, ridge: 0.45, lo: 0.25, hi: 1.0, sharp: 1.4, gain: 0.5, hue: 0.4,
       c0: [0.3, 0.05, 0.3], c1: [0.75, 0.2, 0.6], c2: [1.0, 0.82, 0.9], c3: [0.3, 0.5, 0.9], most: 1024, flow: 1.6, breath: 0.4, breathRate: rate, breathWave: 7, centre }));
     const heart = sun(stage, { radius: 4, tint: [1, 0.8, 0.95], power: 0.8, reach: 30 });
     stage.add({ view: heart, tick: (dt, t) => { heart.shader.uniforms.uPower = 0.7 + 0.35 * Math.sin(t * rate); } }, c);
@@ -731,7 +731,7 @@ const LOOKS = {
     const light = suns.map(s => ({ ...s, dir: lightFrom(twin, s, reach) }));
     const bridge = { kind: "bridge", ax: world.x / S, ay: world.y / S, bx: twin.x / S, by: twin.y / S, width: world.radius / S * 0.42 };
     stage.add(cloud(stage, { salt: "glow", shape: { ...bridge, width: bridge.width * 2.2 }, scale: 3, lo: 0.2, hi: 1.0, gain: 0.16, c0: [0.2, 0.1, 0.05], c1: [0.5, 0.25, 0.12], c2: [0.9, 0.6, 0.35], c3: [0.4, 0.2, 0.4], most: 1024, flow: 1 }));
-    stage.add(cloud(stage, { salt: "bridge", shape: bridge, scale: 5.5, warp: 0.7, ridge: 0.75, lo: 0.25, hi: 0.85, sharp: 1.5, gain: 0.7, hue: 0.4, edge: 0.3,
+    stage.add(cloud(stage, { salt: "bridge", shape: bridge, scale: 6.0, warp: 0.8, ridge: 0.6, lo: 0.22, hi: 1.0, sharp: 1.5, gain: 0.5, hue: 0.4, edge: 0.3, cut: 0.6,
       c0: [0.5, 0.18, 0.06], c1: [1.0, 0.55, 0.2], c2: [1.0, 0.92, 0.75], c3: [0.8, 0.4, 0.5], flow: 2.5 }));
     stage.add(planet(stage, { ...world, picture: o.picture, kind: o.kind, air: o.air, airTint: rgbOf(o.airTint), clouds: o.clouds, suns }));
     stage.add(planet(stage, { ...twin, kind: r.pick(["desert", "rocky", "ice"]), suns: light, salt: "twin" }));
