@@ -1988,3 +1988,16 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - Damage that is of a type only in part: a modifier's `extraDamage` with `extraType`, or `extraTypeDice` (so many of the weapon's own dice). The card's damage has `typed: [{ type, amount }]`, which `applyDamageTo` halves and reduces by itself (`shareOf`).
 - What an area of a craft does (`SAGA.auraDoes`): `shelters`, `breaksObjects`, `halfMines`, `churns`, `drifts`, `temptsFire`, `whileShielded`.
 - The data was filled in by `node tools/worn-sight-links.cjs --write` (only what is empty).
+
+### Around the table: location caption, contacts, mission briefing (test `tbl.mjs`)
+
+- **Location caption** (`caption.mjs`, `styles/caption.css`). `flags.saga-edition.caption` on a scene, a field in its configuration (Basics, under the name). `comesUp` decides on `canvasReady`: for a
+  player any scene other than the one drawn before (the same one drawn again is not coming up); for the GM only the active scene. A scene activated while it is on the screen
+  already comes up through `updateScene`. `captionOf(scene)` is what others read.
+- **Contacts** (`contacts.mjs`, `contacts-window.mjs`, `styles/contacts.css`). World setting `contacts` ({ list }), written by the GM's client. A contact holds the token's uuid, and the actor's when
+  the token is linked: an unlinked token is a person of its own, with its own attitude. Name, portrait and attitude are read live (`contactView`); when the token, its scene or
+  the actor is deleted, the active GM's client puts what was last known in `name`, `img` and `last`. `feelings` sums up `attitudeOf` toward everyone and toward each player's
+  character. Added by the button on a token's HUD (not for the players' own characters, nor for vehicles). Hook `saga.contactsChanged`.
+- **Mission briefing** (`briefing.mjs`, `briefing-window.mjs`, `styles/briefing.css`). World setting `briefing` ({ shown, img, marks }): its `onChange` is what reaches every client, and whoever joins later
+  finds it as it stands. `shown` is a new id each time it is put up, so a player who closed theirs is not shown it again by the next marker (`followed`). Places are 0 to 1 of the
+  picture. `drawTable` and `handleTable` need nothing of Foundry but its translations; the picture becomes light in one SVG filter (`LIGHT`). Another picture clears the markers.

@@ -82,6 +82,14 @@ of an item and the Sounds section of an actor, under chips from the widest to th
 the GM), what the heroes want in the display face at its foot, the score, the portraits, and the story beside them. Players press nothing until the GM calls for a roll.
 People play over voice: a player's screen never asks them to type what they have just said.
 
+**Location caption** (`#saga-caption`). One line in the display face over the lower part of the map for a few seconds: no box, only a close dark edge and a soft shade.
+
+**Contacts** (`.saga-contacts`). A card for each person: portrait, name, where they were met. An attitude is five small steps from Hostile to Helpful with theirs lit, in
+the tones of the console's attitudes (alert, dim, text, cyan, amber), always with its word.
+
+**Holographic table** (`.saga-briefing`). A picture as blue light over a dark table: its dark parts let the table through, its outlines are brighter, fine scan lines, a rare
+flicker, one lens below. A marker on it is a sign in thin lines with its number in it and its word below; each kind has a shape of its own, and only danger has the alert colour.
+
 **Chip** (`.saga-chip`). Every choice is a chip: a tick, one of a few, an amount. A square box 26px high with two
 corner brackets (top left, bottom right), panel face, faint line border, 12px text, optional dim `small` for a
 figure (`−5`, `2 swift`). This is the **bracket chip**; attack, damage and Use buttons on a sheet share its shape.

@@ -1,0 +1,33 @@
+/* Contacts (module/contacts-window.mjs): a card for everybody the party has met. */
+.application.saga.saga-contacts .window-content { padding: 12px; overflow-y: auto; container-type: inline-size; }
+.saga-contacts ul.contacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.saga-contacts .contact { display: flex; gap: 12px; min-width: 0; margin: 0; padding: 10px; background: var(--saga-well); border: 1px solid var(--saga-line); }
+.saga-contacts .contact.kept { border-style: dashed; border-color: var(--saga-edge); }
+.saga-contacts .contact.found { border-color: var(--saga-amber); }
+/* The portrait, a small screen: lit a little from the side. */
+#saga-contacts .window-content .face { flex: none; align-self: flex-start; display: block; width: 88px; height: 110px; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--saga-line); border-radius: 0; background: var(--saga-hull); box-shadow: none; overflow: hidden; clip-path: none; }
+#saga-contacts .window-content .face::before, #saga-contacts .window-content .face::after { content: none; }
+#saga-contacts .window-content button.face { cursor: pointer; }
+#saga-contacts .window-content button.face:hover { border-color: var(--saga-amber); }
+#saga-contacts .window-content button.face:focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 2px; }
+.saga-contacts .face img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: top; }
+.saga-contacts .kept .face img { filter: grayscale(1) brightness(0.7); }
+.saga-contacts .about { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.saga-contacts .about p { margin: 0; overflow-wrap: anywhere; }
+.saga-contacts .name { font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--saga-text); overflow-wrap: anywhere; }
+.saga-contacts p.met { font-size: 13px; line-height: 1.35; color: var(--saga-dim); }
+.saga-contacts label.met { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.saga-contacts label.met span { flex: none; color: var(--saga-dim); }
+.saga-contacts label.met input { flex: 1; min-width: 0; }
+/* How they feel: five steps from Hostile to Helpful with theirs lit, and always the word. */
+.saga-contacts .feels { --tone: var(--saga-text); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: auto; font-size: 13px; }
+.saga-contacts .feels.also { margin-top: 0; font-size: 12px; }
+.saga-contacts .feels.a0 { --tone: var(--saga-alert); } .saga-contacts .feels.a1 { --tone: var(--saga-dim); } .saga-contacts .feels.a3 { --tone: var(--saga-cyan); } .saga-contacts .feels.a4 { --tone: var(--saga-amber); }
+.saga-contacts .feels b { font-weight: 600; color: var(--tone); }
+.saga-contacts .feels small { font-size: 12px; color: var(--saga-dim); }
+.saga-contacts .steps { display: inline-flex; gap: 3px; }
+.saga-contacts .steps i { width: 13px; height: 5px; background: var(--saga-line); }
+.saga-contacts .steps i.on { background: var(--tone); }
+.saga-contacts .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.saga-contacts button.saga-chip.on { --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
+.saga-contacts .none { margin: 0; padding: 28px 16px; color: var(--saga-dim); text-align: center; }

@@ -1,0 +1,47 @@
+/* Mission briefing (module/briefing-window.mjs): a picture as a faint blue projection over a dark table, with the markers on it. */
+.application.saga.saga-briefing .window-content { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; background: radial-gradient(ellipse 75% 60% at 50% 58%, #13273a, #0c131c 62%, #080c12); }
+.saga-briefing svg.light { position: absolute; }
+.saga-briefing .table { flex: 1; min-height: 0; margin: 18px 26px 0; display: grid; place-items: center; container-type: size; }
+.saga-briefing .holo { --ratio: 1.5; position: relative; aspect-ratio: var(--ratio); width: min(100cqw, calc(100cqh * var(--ratio))); opacity: 0; user-select: none; touch-action: none; }
+.saga-briefing .holo.on { opacity: 1; animation: saga-holo-up 0.9s ease-out; }
+.saga-briefing .holo[tabindex] { cursor: crosshair; }
+.saga-briefing .holo:focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 4px; }
+/* The picture fades into the air at its edges. */
+.saga-briefing .pic, .saga-briefing .scan { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; -webkit-user-drag: none;
+  mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }
+.saga-briefing .pic { object-fit: fill; filter: url(#saga-hologram); opacity: 0.78; animation: saga-holo-flicker 7.3s linear infinite; will-change: opacity; }
+/* Fine lines across it, and a slow band of light that travels down. */
+.saga-briefing .scan { overflow: hidden; background: repeating-linear-gradient(#07101980 0 1px, transparent 1px 3px); }
+.saga-briefing .scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(transparent, #7fd8f50d 60%, #a9e8ff14 85%, transparent); animation: saga-holo-band 9s linear infinite; }
+@keyframes saga-holo-up { 0% { opacity: 0; clip-path: inset(100% 0 0 0); } 25% { opacity: 0.7; } 35% { opacity: 0.35; } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes saga-holo-flicker { 0%, 41%, 43.5%, 78%, 100% { opacity: 0.78; } 42% { opacity: 0.68; } 42.8% { opacity: 0.82; } 79% { opacity: 0.72; } }
+@keyframes saga-holo-band { from { transform: translateY(-100%); } to { transform: translateY(560%); } }
+
+/* A marker: a sign in thin lines with its number, and its word below. */
+.saga-briefing .marks { position: absolute; inset: 0; }
+#saga-briefing .window-content .mark { --tone: #d9f6ff; position: absolute; display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; margin: -20px 0 0 -20px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; clip-path: none; color: var(--tone);
+  font: 13px/1 var(--saga-display); transition: left 0.35s ease-out, top 0.35s ease-out; animation: saga-mark-in 0.45s ease-out; }
+#saga-briefing .window-content .mark::before, #saga-briefing .window-content .mark::after { content: none; }
+#saga-briefing .window-content button.mark { cursor: grab; }
+#saga-briefing .window-content button.mark:hover { --tone: #ffe2b0; background: none; color: var(--tone); }
+#saga-briefing .window-content button.mark:focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 3px; }
+#saga-briefing .window-content .mark.danger { --tone: #ffa392; }
+#saga-briefing .window-content .mark.held { cursor: grabbing; transition: none; z-index: 1; }
+.saga-briefing .mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #07111bd9; stroke: var(--tone); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tone) 60%, transparent)); }
+.saga-briefing .mark b { position: relative; font-weight: 400; }
+.saga-briefing .mark.danger b { top: 4px; } .saga-briefing .mark.entry b { top: -2px; } .saga-briefing .mark.exit b { top: 2px; }
+.saga-briefing .mark span { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); padding: 2px 6px; background: #07111bd9; font: 600 12px/1.2 var(--saga-body); letter-spacing: 0.04em; white-space: nowrap; }
+@keyframes saga-mark-in { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
+
+/* The table's edge with the lens the light comes from. */
+.saga-briefing .projector { flex: none; position: relative; height: 34px; margin: 0 26px; }
+.saga-briefing .projector::before { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 26px; clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); background: linear-gradient(#5cc4e808, #7fd8f533); }
+.saga-briefing .projector i { position: absolute; left: 50%; bottom: 3px; width: 26%; height: 9px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #dff7ff 0 12%, #6ad3e6 26%, #1d4a5e 52%, #232d39 56%, #3d4a5a 78%, #171e27); }
+.saga-briefing .dark :is(.table, .projector) { visibility: hidden; }
+
+.saga-briefing .controls { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 14px; background: var(--saga-hull); border-top: 1px solid var(--saga-line); }
+.saga-briefing .controls .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.saga-briefing .controls .show { margin-left: auto; }
+.saga-briefing .kind svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+.saga-briefing button.saga-chip.on { --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
+@media (prefers-reduced-motion: reduce) { .saga-briefing :is(.holo, .pic, .scan, .mark)::after, .saga-briefing :is(.holo, .holo.on, .pic, .mark) { animation: none !important; transition: none !important; } }
