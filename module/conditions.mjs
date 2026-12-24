@@ -69,6 +69,8 @@ async function onSqueeze(effect, on) {
 
 /** Wire the conditions. Called once, at init. */
 export function registerConditions() {
+  // Foundry 14 keeps only the latest change to an unlinked token that starts without a record of its own, so it gets an empty one.
+  Hooks.on("preCreateToken", token => { if ( !token.actorLink && token.actorId && !token._source.delta ) token.updateSource({ delta: { system: {} } }); });
   Hooks.on("createActiveEffect", effect => onSqueeze(effect, true));
   Hooks.on("deleteActiveEffect", effect => onSqueeze(effect, false));
   // An immobilized creature does not move itself. The GM moves it when something else does.

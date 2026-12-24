@@ -27,6 +27,7 @@ import { craftTotals, craftRoll, craftRules, craftWhen, craftToken, around, wing
 import { tractorPull } from "./gunnery.mjs";
 import { fireWeapon, rollShotDamage, tractorGrapple, secondPass, openBroadside, focusedFire, endInFocus, answerHit, ruleItem, ruleReady, crewWeapons, targeted } from "./gunnery.mjs";
 import { dogfight, useManeuver } from "./maneuvers.mjs";
+import { isUnit, isTroops, troopView, troopWeapon, troopStation, unitAct, lend, bombard, unitOrders } from "./battalion.mjs";
 
 const ID = "saga-edition";
 const R = () => SAGA.vehicleRules;
@@ -221,6 +222,8 @@ export function groupDamage(vehicle, weapon) {
  */
 export function crewNumbers(vehicle, actor) {
   const s = vehicle.system;
+  // Whoever has no hero over them: the battalion's own people.
+  if ( isTroops(vehicle) && !actor ) return troopView(vehicle).pilot;
   const size = SAGA.vehicleSizes[s.size] ?? SAGA.vehicleSizes.large;
   const totals = craftTotals(vehicle), dex = abilityMod(s.abilities.dex.value + (totals["score.dex"] ?? 0)), lent = craftRules(vehicle);
   let n;
@@ -245,6 +248,11 @@ export function crewNumbers(vehicle, actor) {
     n = { actor: null, name: V(`qualities.${quality}`), generic: true, bab: q.attack, level: 0, condition: penalty, misc: 0,
       trained: () => quality !== "untrained", skill: () => q.check + penalty, has: rule => !!q[rule] || lent.includes(rule), proficient: () => true, vehicleReflex: 0 };
   }
+  // Four craft fly as one: a hero in one of them does no better than the rest.
+  if ( n.actor && (s.unit?.kind === "vehicles") ) {
+    const q = SAGA.crewQuality[s.quality] ?? SAGA.crewQuality.normal, own = n.skill, usual = q.check + occupantPenalty(s.condition);
+    n.bab = Math.min(n.bab, q.attack); n.level = 0; n.skill = key => Math.min(own(key), usual);
+  }
   const handling = size.reflex + dex;
   n.handling = handling;
   // Unified Squadron: one more for each friend near who flies as they do.
@@ -258,6 +266,7 @@ export function crewNumbers(vehicle, actor) {
 
 /** Every number the vehicle shows, with the crew as they sit now. solo: without its fighter group. */
 export function vehicleView(vehicle, { solo = false } = {}) {
+  if ( isTroops(vehicle) ) return troopView(vehicle);
   const s = vehicle.system, mods = craftTotals(vehicle), numbers = fittedNumbers(vehicle), size = SAGA.vehicleSizes[s.size] ?? SAGA.vehicleSizes.large;
   const score = key => s.abilities[key].value + (mods[`score.${key}`] ?? 0);
   const str = abilityMod(score("str")), dex = abilityMod(score("dex")), int = abilityMod(score("int"));
@@ -333,6 +342,7 @@ export function shotsLeft(weapon, always = false) {
 
 /** A weapon system's numbers as it would be fired now, from the station it belongs to. */
 export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = null) {
+  if ( isTroops(vehicle) ) return troopWeapon(vehicle, weapon, view);
   const s = vehicle.system, w = weapon.system;
   // Fired from the seat it was asked from, where that seat is one of the weapon's.
   const station = (from && firesFrom(vehicle, weapon, from) ? from : null) ?? stationOf(vehicle, w.station) ?? stationByRole(vehicle, "pilot") ?? null;
@@ -402,12 +412,13 @@ export async function editStation(vehicle, id, changes) {
 async function tidyFlag(vehicle, actor) {
   if ( !actor?.isOwner ) return;
   const still = vehicle.system.stations.some(st => st.actor === actor.uuid);
+  if ( isUnit(vehicle) ) await lend(vehicle, actor, still);
   if ( still ) { if ( actor.flags?.[ID]?.vehicle !== vehicle.uuid ) await actor.setFlag(ID, "vehicle", vehicle.uuid); }
   else if ( actor.flags?.[ID]?.vehicle === vehicle.uuid ) await actor.unsetFlag(ID, "vehicle");
 }
 
 /** Put a character in a station, or empty it (actor: null). Taking a seat in another vehicle leaves the first. */
-export async function seat(vehicle, id, actor) {
+export async function seat(vehicle, id, actor, { free = false } = {}) {
   if ( !vehicle.isOwner ) return ui.notifications.warn(V("notYours", { name: vehicle.name }));
   const station = stationOf(vehicle, id);
   if ( !station ) return;
@@ -417,6 +428,12 @@ export async function seat(vehicle, id, actor) {
     const other = aboard(actor);
     if ( other && (other.vehicle !== vehicle) ) {
       for ( const st of other.stations ) await editStation(other.vehicle, st.id, { actor: "" });
+    }
+    if ( isUnit(vehicle) ) {
+      if ( vehicle.system.unit.disbanded ) return ui.notifications.warn(game.i18n.localize("SAGA.Unit.blocked.disbanded"));
+      // Joining a battalion takes a move action; one hero has one place in it, and may change it from round to round.
+      if ( (other?.vehicle !== vehicle) && !free && !(await takeAction(actor, "move", { what: game.i18n.format("SAGA.Unit.joins", { name: vehicle.name }) })) ) return;
+      if ( isTroops(vehicle) && (other?.vehicle === vehicle) ) for ( const st of other.stations ) if ( st.id !== id ) await editStation(vehicle, st.id, { actor: "" });
     }
   }
   await editStation(vehicle, id, { actor: actor?.uuid ?? "" });
@@ -445,7 +462,8 @@ export async function editGroup(leader, member, { remove = false } = {}) {
 /* -------------------------------------------- */
 
 /** One station as the vehicle sheet and the occupant's own sheet show it. */
-export function stationView(vehicle, station, view = vehicleView(vehicle)) {
+export function stationView(vehicle, station, view = vehicleView(vehicle), { own = false } = {}) {
+  if ( isTroops(vehicle) ) return troopStation(vehicle, station, view, { own });
   const s = vehicle.system, kind = SAGA.vehicleKinds[s.kind] ?? {};
   const actor = lookup(station.actor);
   const crew = crewNumbers(vehicle, isVehicle(actor) ? null : actor);
@@ -497,7 +515,8 @@ function toRepair(vehicle) {
 
 /** What a whole ship can do at a word from the bridge: its Tactical Fire or Battlefield Effect, Focused Fire, all batteries at once. */
 export function shipOrders(vehicle, view = vehicleView(vehicle)) {
-  const on = tacticOn(vehicle), out = [];
+  if ( isTroops(vehicle) ) return [];
+  const on = tacticOn(vehicle), out = unitOrders(vehicle, view);
   for ( const item of systemsOf(vehicle).filter(i => i.system.category === "tactic") ) {
     out.push({ act: "tactic", item: item.id, label: item.name, icon: "fa-tower-observation", on: on?.item === item, action: "standard", tip: `${escape(plainText(item.system.description))}` });
   }
@@ -510,6 +529,7 @@ export function shipOrders(vehicle, view = vehicleView(vehicle)) {
 export async function shipOrder(vehicle, act, id = "") {
   if ( !vehicle.isOwner ) return ui.notifications.warn(V("notYours", { name: vehicle.name }));
   if ( act === "broadside" ) return openBroadside(vehicle);
+  if ( ["disband", "reform"].includes(act) ) return unitAct(vehicle, null, act);
   const view = vehicleView(vehicle);
   if ( act === "focusedFire" && vehicle.flags?.[ID]?.focus ) return clearSquares(vehicle);
   const item = vehicle.items.get(id);
@@ -518,6 +538,7 @@ export async function shipOrder(vehicle, act, id = "") {
   const combat = game.combat?.started ? game.combat : null;
   if ( combat && systemsOf(vehicle).some(i => (i.flags?.[ID]?.fired?.combat === combat.id) && (i.flags[ID].fired.round === combat.round) && i.flags[ID].fired.n) ) return ui.notifications.warn(V("refuse.hasFired"));
   if ( act === "focusedFire" ) return focusedFire(vehicle);
+  if ( act === "bombard" ) return bombard(vehicle);
   if ( !item ) return;
   // Where the commander chooses what those near it have of it.
   const choices = (item.system.aura.choose === "commander") ? tacticOptions(item) : [];
@@ -548,7 +569,7 @@ export function aboardContext(actor) {
   return {
     uuid: at.vehicle.uuid, name: at.vehicle.name, img: at.vehicle.img,
     penalty: occupantPenalty(s.condition),
-    stations: at.stations.map(st => ({ ...stationView(at.vehicle, st, view), orders: (st.role === "commander") ? shipOrders(at.vehicle, view) : [] })),
+    stations: at.stations.map(st => ({ ...stationView(at.vehicle, st, view, { own: true }), orders: ((st.role === "commander") || (isUnit(at.vehicle) && (st.role === "pilot"))) ? shipOrders(at.vehicle, view) : [] })),
     line: V("aboardLine", { reflex: view.reflex, hp: s.hp.value, max: s.hp.max, speed: view.speed })
   };
 }
@@ -661,6 +682,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   if ( !vehicle.isOwner ) return ui.notifications.warn(V("notYours", { name: vehicle.name }));
   const station = stationOf(vehicle, stationId);
   if ( !station ) return;
+  if ( isTroops(vehicle) ) return unitAct(vehicle, station, act, { weapon });
   const s = vehicle.system, view = vehicleView(vehicle);
   const actor = lookup(station.actor);
   const crew = crewNumbers(vehicle, isVehicle(actor) ? null : actor);
@@ -1017,6 +1039,8 @@ export function registerVehicle({ applyDamageTo }) {
   // A new vehicle has a pilot's station, and a token of its fighting space that stands for the one vehicle.
   Hooks.on("preCreateActor", (actor, data) => {
     if ( !isVehicle(actor) ) return;
+    // A battalion comes with its stations and its token as it was made.
+    if ( data.system?.unit?.kind ) return;
     const side = data.system?.space?.character ?? SAGA.vehicleSizes[data.system?.size ?? "large"]?.space ?? 2;
     const changes = { prototypeToken: { actorLink: true, width: data.prototypeToken?.width ?? side, height: data.prototypeToken?.height ?? side } };
     if ( !data.system?.stations?.length ) changes.system = { stations: [{ id: newId(), role: "pilot", label: "", actor: "", cover: "" }] };
@@ -1064,7 +1088,7 @@ export function registerVehicle({ applyDamageTo }) {
     if ( ended ) { await endInFocus(craftToken(ended)); if ( tacticOn(ended)?.ending ) await stopTactic(ended); }
     const now = combat.combatant?.actor;
     if ( !now ) return;
-    for ( const vehicle of game.actors.filter(isVehicle) ) {
+    for ( const vehicle of new Set([...game.actors, ...combat.combatants.map(c => c.actor)].filter(a => isVehicle(a) && !isTroops(a))) ) {
       if ( (now !== vehicle) && (occupantOf(vehicle, "pilot") !== now) ) continue;
       const st = vehicle.system.state;
       await vehicle.update({ "system.state": { movedLast: st.moved, moved: false, allOutLast: st.allOut, allOut: false, attackRun: false, defensive: "", gunnersHindered: false, speedBoost: 0, shotDue: "" } });

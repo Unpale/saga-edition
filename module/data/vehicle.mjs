@@ -57,7 +57,7 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       // it gives when that differs from the rest of the vehicle.
       stations: new f.ArrayField(new f.SchemaField({
         id: new f.StringField({ required: true, blank: false }),
-        role: choice("SAGA.Vehicle.role", SAGA.crewRoles, "SAGA.Vehicle.roles", "pilot"),
+        role: choice("SAGA.Vehicle.role", [...new Set([...SAGA.crewRoles, ...SAGA.unitRoles])], "SAGA.Vehicle.roles", "pilot"),
         label: text("SAGA.Vehicle.stationName"),
         actor: new f.StringField({ required: true, blank: true, initial: "" }),
         cover: choice("SAGA.Vehicle.cover", ["", ...Object.keys(SAGA.crewCover)], "SAGA.Vehicle.covers")
@@ -91,12 +91,29 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
         benefit: choice("SAGA.Vehicle.group.benefit", ["battery", "checks"], "SAGA.Vehicle.group.benefits", "battery"),
         leader: new f.StringField({ required: true, blank: true, initial: "" })
       }),
+      // A battalion: many of one creature ("troops") or four of one vehicle ("vehicles"). Troops keep the numbers of the creature here;
+      // a vehicle unit's are the vehicle's. See module/battalion.mjs.
+      unit: new f.SchemaField({
+        kind: choice("SAGA.Unit.kind", ["", "troops", "vehicles"], "SAGA.Unit.kinds"),
+        base: text("SAGA.Unit.base"),
+        strength: choice("SAGA.Unit.strength", Object.keys(SAGA.unit.hpTimes), "SAGA.Unit.strengths", "standard"),
+        qualities: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.unitQualities.map(k => [k, `SAGA.Unit.quality.${k}`])) }), { label: "SAGA.Unit.qualities" }),
+        officer: choice("SAGA.Unit.officer", SAGA.unitRoles, "SAGA.Vehicle.roles", "firstOfficer"),
+        flies: new f.BooleanField({ label: "SAGA.Unit.flies" }), droid: new f.BooleanField({ label: "SAGA.Unit.droid" }),
+        ...Object.fromEntries(["reflex", "flatFooted", "fortitude", "will"].map(k => [k, int(`SAGA.Unit.${k}`, 10)])),
+        ...Object.fromEntries(["initiative", "perception", "knowledgeTactics", "treatInjury", "ride", "bab", "grapple"].map(k => [k, int(`SAGA.Unit.${k}`)])),
+        tacticsTrained: new f.BooleanField({ label: "SAGA.Unit.tacticsTrained" }),
+        // Riding beasts never trained for war: the Ride check their riders make each turn (0: none).
+        mountDc: int("SAGA.Unit.mountDc", 0, { min: 0 }),
+        // How many of its attrition numbers it has already fallen below, and whether it has broken up.
+        lost: int("SAGA.Unit.lost", 0, { min: 0, max: 3 }), disbanded: new f.BooleanField()
+      }),
       notes: new f.HTMLField()
     };
   }
 
   /** Vehicles are affected by ion damage as droids are. */
-  get noConstitution() { return true; }
+  get noConstitution() { return (this.unit?.kind !== "troops") || this.unit.droid; }
   get hasDroidSystems() { return false; }
 
   /** @override */
@@ -108,14 +125,14 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
     // What the rest of the system reads from an actor. Each is worked out when read, since it depends on the
     // crew, who are other actors and may not be ready when this one is prepared.
     const lazy = (name, get) => Object.defineProperty(this, name, { get, configurable: true, enumerable: false });
-    lazy("defenses", () => { const v = view(); return { reflex: { total: v.reflex, dexBonus: v.dexBonus }, fortitude: { total: v.fortitude }, will: { total: v.fortitude } }; });
+    lazy("defenses", () => { const v = view(); return { reflex: { total: v.reflex, dexBonus: v.dexBonus }, fortitude: { total: v.fortitude }, will: { total: v.will ?? v.fortitude } }; });
     lazy("threshold", () => ({ total: view().threshold }));
     lazy("dr", () => view().dr);
     lazy("reductions", () => { const v = view(); return v.dr ? [{ value: v.dr, bypass: [], source: "" }] : []; });
     lazy("shield", () => view().shield);
     lazy("skills", () => { const n = crewNumbers(this.parent, occupantOf(this.parent, "pilot")); return { initiative: { total: n.initiative }, pilot: { total: n.pilot } }; });
     // What of the pilot's holds for the craft: evading an area attack.
-    lazy("rules", () => { const n = crewNumbers(this.parent, occupantOf(this.parent, "pilot")); return new Set((n.has("evasion") || (n.has("vehicularEvasion") && (this.state.moved || this.state.movedLast))) ? ["evasion"] : []); });
+    lazy("rules", () => { const n = crewNumbers(this.parent, occupantOf(this.parent, "pilot")); if ( this.unit.kind === "troops" ) return new Set(((this.unit.strength === "advantaged") && this.unit.qualities.has("allTerrain")) ? ["surefooted"] : []); return new Set((n.has("evasion") || (n.has("vehicularEvasion") && (this.state.moved || this.state.movedLast))) ? ["evasion"] : []); });
     lazy("conditionPenalty", () => SAGA.conditionTrack[this.condition]?.penalty ?? 0);
   }
 }

@@ -2,6 +2,33 @@
 
 Things decided on but not built yet.
 
+## Rule sets to add
+
+- **Padawans.** From level 8 a character trains an apprentice: nonheroic, defended by the master's level within 12 squares, not killed
+  by a blow past its threshold, able to pass an attack on to a willing master beside it, earning the master's experience. The master has
+  the Education destiny's 24-hour bonus each time it gains a level. At level 7 it waits for its trials and is then rebuilt as a knight.
+- **Holocrons.** A Use the Force bonus that stands in for Knowledge about Jedi or Sith lore, lost powers the GM opens, and one Force
+  power or Force talent swapped for another in downtime; a gatekeeper that acts in a fight.
+- **Dark side sites.** Minor, major and extreme: +1, +2 or +5 to activate dark side powers for whoever is dark enough, dark side talents
+  without their Force Point for a Dark Side point, and a cost on every Force or Destiny Point a Force-sensitive spends there.
+- **Heirloom items.** Gear present when the Legacy destiny is fulfilled (or its owner dies pursuing a destiny) keeps one of four benefits;
+  an heirloom lightsaber can be attuned to by another.
+- **Artillery.** Field guns, howitzers, light and heavy cannons and the ion, stun and thermal mortar shells: indirect fire that lands
+  rounds later.
+- **Simple droids.** A droid as equipment with a few orders that take swift actions, and the shorter way of counting damage to it.
+- **Ship upkeep.** Docking, fuel, supplies, servicing after twenty jumps, financing and loans, and what breaks when a ship is disabled.
+
+## Helpers for the GM
+
+- **Fringe life.** Generators for jobs, allies and contacts, and docking bays; bounties; crimes, sentencing.
+- **New worlds.** Generators for planets and beasts, and the steps for designing a hazard.
+- **War stories.** A mission generator, and victory points for how the heroes' missions sway a battle.
+
+## Optional dark side rules
+
+- A Wisdom check to resist a Dark Side point; talking somebody back from the dark side; borrowing a dark side power or talent for a Force
+  Point; atonement that takes a day and works once a level.
+
 ## Walls
 
 - **Breakable walls.** Only a wall the GM says what it is can break: one of the rules' barriers (bars, permacrete, hull, wooden,

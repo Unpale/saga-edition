@@ -46,7 +46,7 @@ function paint({ shape, drag = false, say = null, hint = "" }) {
     };
     const finish = result => {
       stage.off("pointermove", draw);
-      stage.off("pointerdown", onDown);
+      stage.off("pointerdowncapture", onDown);
       window.removeEventListener("keydown", onKey, true);
       label.remove();
       if ( note ) ui.notifications.remove?.(note);
@@ -54,6 +54,7 @@ function paint({ shape, drag = false, say = null, hint = "" }) {
       resolve(result);
     };
     const onDown = event => {
+      event.stopPropagation();
       if ( event.button === 2 ) return finish(null);
       if ( drag && !from ) { from = at(event); draw(event); return; }
       finish(draw(event));
@@ -64,7 +65,7 @@ function paint({ shape, drag = false, say = null, hint = "" }) {
       finish(null);
     };
     stage.on("pointermove", draw);
-    stage.on("pointerdown", onDown);
+    stage.on("pointerdowncapture", onDown);  // Before the token under the pointer takes the click for itself.
     window.addEventListener("keydown", onKey, true);
   });
 }

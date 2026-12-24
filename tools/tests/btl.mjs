@@ -1,0 +1,35 @@
+// Battalions: how one is worn down, brought back and made one with another.
+import { pathToFileURL } from "node:url"; import path from "node:path";
+const sys = process.argv[2];
+globalThis.foundry ??= { utils: {}, data: { fields: {} }, abstract: {} };
+const b = await import(pathToFileURL(path.join(sys, "module/battalion.mjs")));
+const d = await import(pathToFileURL(path.join(sys, "module/damage.mjs")));
+const { SAGA } = await import(pathToFileURL(path.join(sys, "module/config.mjs")));
+let bad = 0, n = 0; const eq = (name, got, want) => { n++; if ( JSON.stringify(got) !== JSON.stringify(want) ) { bad++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
+eq("attrition of 82 and 84", [b.attrition(82), b.attrition(84)], [[62, 42, 22], [63, 42, 21]]);
+eq("below, not at", [b.marksBelow(62, 82), b.marksBelow(61, 82), b.marksBelow(21, 82)], [0, 1, 3]);
+eq("a medic stops at the next number", [b.healTo(60, 82), b.healTo(62, 82), b.healTo(20, 82)], [62, 82, 22]);
+eq("hit points", ["standard", "advantaged", "disadvantaged"].map(k => b.unitHp(21, k)), [84, 105, 63]);
+eq("challenge level", [b.unitCl(2, "standard", 3), b.unitCl(2, "advantaged", 3), b.unitCl(2, "disadvantaged")], [8, 11, 6]);
+eq("speed", [6, 11, 12, 15, 16, 40].map(b.marchSpeed), [1, 1, 2, 2, 3, 3]);
+const at = (i, j, w = 0.5) => ({ i, j, w, h: w });
+eq("squares: the same, beside, two off", [b.squaresBetween(at(3, 3), at(3.5, 3.5)), b.squaresBetween(at(3.5, 3), at(4, 3)), b.squaresBetween(at(3, 3), at(5.5, 4))], [0, 1, 2]);
+eq("a ship of two squares", [b.squaresBetween(at(3, 3, 2), at(4, 4)), b.squaresBetween(at(3, 3, 2), at(5, 5))], [0, 1]);
+eq("worn once", b.wornBy({ hp: 50, max: 82, lost: 0, condition: 0, bottom: 5 }), { lost: 1, condition: 1, more: 1 });
+eq("two at once, after a threshold step", b.wornBy({ hp: 30, max: 82, lost: 0, condition: 1, bottom: 5 }), { lost: 2, condition: 3, more: 2 });
+eq("healed and hurt again: not twice", b.wornBy({ hp: 60, max: 82, lost: 1, condition: 1, bottom: 5 }), { lost: 1, condition: 1, more: 0 });
+eq("nothing left", b.wornBy({ hp: 0, max: 82, lost: 1, condition: 1, bottom: 5 }).condition, 5);
+eq("joined", [b.joinedHp(0, 30, 82), b.joinedHp(60, 60, 82), b.joinedHp(0, 10, 82, true)], [30, 82, 82]);
+eq("help waits for the right attack", [b.waiting([{ value: 2, on: "" }, { value: 2, on: "x" }], "x").value, b.waiting([{ value: 2, on: "" }, { value: 2, on: "x" }], "y"), b.waiting(undefined, "y").value], [4, { value: 2, left: [{ value: 2, on: "x" }] }, 0]);
+const hit = o => d.resolveDamage({ dr: 15, hp: 82, threshold: 63, condition: 0, ...o });
+eq("damage reduction, then half", [hit({ amount: 45, massed: true }).taken, hit({ amount: 45 }).taken, hit({ amount: 46, massed: true }).taken], [15, 30, 15]);
+eq("a craft is hurt as before", hit({ amount: 90 }).steps, 1);
+eq("every role's orders are said", SAGA.unitRoles.every(r => Array.isArray(SAGA.unitActions[r])), true);
+const lang = JSON.parse((await import("node:fs")).readFileSync(path.join(sys, "lang/en.json"), "utf8")).SAGA;
+for ( const a of Object.values(SAGA.unitActions).flat() ) eq(`words of ${a.id}`, [!!lang.Unit.act[a.id], !!lang.Unit.actTip[a.id]], [true, true]);
+for ( const q of SAGA.unitQualities ) eq(`words of ${q}`, [!!lang.Unit.quality[q], !!lang.Unit.qualityTip[q]], [true, true]);
+// Every key the code asks for is there.
+const src = (await import("node:fs")).readFileSync(path.join(sys, "module/battalion.mjs"), "utf8") + (await import("node:fs")).readFileSync(path.join(sys, "module/battalion-window.mjs"), "utf8");
+for ( const [, key] of src.matchAll(/\bU\("([\w.]+)"/g) ) eq(`said: ${key}`, typeof key.split(".").reduce((o, k) => o?.[k], lang.Unit), "string");
+for ( const [, key] of src.matchAll(/\bV\("([\w.]+)"/g) ) eq(`said: ${key}`, typeof key.split(".").reduce((o, k) => o?.[k], lang.Vehicle), "string");
+console.log(bad ? `${bad} of ${n} failed` : `battalions: ${n} checks passed`); process.exit(bad ? 1 : 0);

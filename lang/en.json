@@ -2873,7 +2873,8 @@
       "changed": "Changed",
       "breakdown": "Breakdown",
       "condition": "Condition {step}",
-      "added": "Added"
+      "added": "Added",
+      "whole": "not halved"
     },
     "AttackDialog": {
       "weapon": "Weapon",
@@ -4713,7 +4714,8 @@
         "starfighter": "Starfighter",
         "spaceTransport": "Space transport",
         "capitalShip": "Capital ship",
-        "spaceStation": "Space station"
+        "spaceStation": "Space station",
+        "battalion": "Battalion"
       },
       "scale": "Scale",
       "scales": {
@@ -4732,7 +4734,8 @@
         "starfighter": "Can dogfight and strafe.",
         "spaceTransport": "",
         "capitalShip": "−20 to attacks against targets smaller than Colossal, except with point-defense weapons.",
-        "spaceStation": "−20 to attacks against targets smaller than Colossal, except with point-defense weapons."
+        "spaceStation": "−20 to attacks against targets smaller than Colossal, except with point-defense weapons.",
+        "battalion": "Fights at starship scale. Half damage from everything but area attacks."
       },
       "sizes": {
         "none": "Any",
@@ -4794,7 +4797,11 @@
         "commander": "Commander",
         "systemOperator": "System operator",
         "engineer": "Engineer",
-        "passenger": "Passenger"
+        "passenger": "Passenger",
+        "firstOfficer": "First officer",
+        "attackLeader": "Attack leader",
+        "commsOfficer": "Communications officer",
+        "medic": "Medic"
       },
       "stationName": "Name of the station",
       "tab": {
@@ -4894,7 +4901,8 @@
         "aidAttackSensors": "Aid an attack",
         "regulatePower": "Regulate power",
         "evade": "Dodge a hit",
-        "astrogate": "Astrogate"
+        "astrogate": "Astrogate",
+        "bombard": "Orbital bombardment"
       },
       "actTip": {
         "closeScrape": "A reaction to a critical hit on the vehicle: a Pilot check against the attack roll makes it an ordinary hit.",
@@ -4929,7 +4937,8 @@
         "aidAttackSensors": "A Use Computer check against DC 10: one crew member gains +2 on their next attack.",
         "regulatePower": "Three swift actions, in one turn or over consecutive turns. Mechanics check, DC 20: the vehicle moves one step up the condition track.",
         "evade": "Once a round, as a reaction: a Pilot check against the attack roll turns a weapon hit aside.",
-        "astrogate": "Plot a jump through hyperspace: a Use Computer check. On a success the ship arrives in 1d6 days times its hyperdrive class."
+        "astrogate": "Plot a jump through hyperspace: a Use Computer check. On a success the ship arrives in 1d6 days times its hyperdrive class.",
+        "bombard": "One weapon at one square of the battlefield, against a Reflex Defense of 10. Every battalion in it takes the damage, or half on a miss. The ship makes no other attacks until its next turn."
       },
       "cost": {
         "reaction": "Reaction",
@@ -5293,7 +5302,12 @@
         "missile": "Missile or torpedo",
         "pointDefense": "Point-defense",
         "tractorBeam": "Tractor beam",
-        "turbolaser": "Turbolaser"
+        "turbolaser": "Turbolaser",
+        "troopHeavy": "Battalion: heavy weapons",
+        "troopRifle": "Battalion: rifles",
+        "troopPistol": "Battalion: pistols and simple weapons",
+        "troopThrown": "Battalion: thrown weapons",
+        "troopMelee": "Battalion: melee weapons"
       },
       "rangesCharacter": "Ranges of its own, character scale (\"150/300/750/1500\")",
       "rangesStarship": "Ranges of its own, starship scale (\"1/2/5/10\")",
@@ -9009,6 +9023,182 @@
         "grievous": "Grievous infraction"
       },
       "ledWith": "with {names}"
+    },
+    "Unit": {
+      "make": "Raise a battalion",
+      "makeTroops": "Raise a Battalion",
+      "makeCraft": "Four as One",
+      "raise": "Raise it",
+      "nameBattalion": "{name} Battalion",
+      "nameSquadron": "{name} Squadron",
+      "namePlatoon": "{name} Platoon",
+      "kind": "Unit",
+      "kinds": {
+        "none": "Single craft",
+        "troops": "Troops",
+        "vehicles": "Four vehicles"
+      },
+      "base": "Made of",
+      "strength": "Strength",
+      "strengths": {
+        "standard": "Standard",
+        "advantaged": "Advantaged",
+        "disadvantaged": "Disadvantaged"
+      },
+      "hpTimes": "hit points ×{n}",
+      "qualities": "Qualities",
+      "quality": {
+        "allTerrain": "All-terrain",
+        "antiairUnit": "Antiair",
+        "antiarmorUnit": "Antiarmor",
+        "dedicatedOfficer": "Dedicated officer",
+        "mobileUnit": "Mobile",
+        "reinforcements": "Reinforcements",
+        "superiorFormation": "Superior formation",
+        "superiorTraining": "Superior training",
+        "superiorWeapons": "Superior weapons",
+        "vehicleContingent": "Vehicle contingent"
+      },
+      "qualityTip": {
+        "allTerrain": "Difficult terrain does not slow it.",
+        "antiairUnit": "+2 to attacks and one more die of damage against flyers.",
+        "antiarmorUnit": "+2 to attacks and one more die of damage against battalions and vehicles on the ground.",
+        "dedicatedOfficer": "One of its roles is always filled, with a full turn's actions of its own.",
+        "mobileUnit": "A hard march covers five times its speed.",
+        "reinforcements": "Joined with another broken battalion, it is back at full hit points.",
+        "superiorFormation": "+2 to Reflex Defense.",
+        "superiorTraining": "+5 to every skill check.",
+        "superiorWeapons": "One more die of damage with all its weapons.",
+        "vehicleContingent": "Once a turn, a vehicle's weapon fires along with its attack."
+      },
+      "officer": "Dedicated officer",
+      "flies": "In the air",
+      "droid": "Droids",
+      "reflex": "Reflex Defense",
+      "flatFooted": "Flat-footed",
+      "fortitude": "Fortitude Defense",
+      "will": "Will Defense",
+      "initiative": "Initiative",
+      "perception": "Perception",
+      "knowledgeTactics": "Knowledge (Tactics)",
+      "treatInjury": "Treat Injury",
+      "ride": "Ride",
+      "tacticsTrained": "Trained in Tactics",
+      "bab": "Base attack bonus",
+      "grapple": "Grapple",
+      "mountDc": "Ride check each turn (DC)",
+      "lost": "Attrition passed",
+      "attrition": "Attrition",
+      "weapons": "Weapons",
+      "moves": "On the Move",
+      "chooseMount": "Choose a mount",
+      "chooseVehicle": "Choose a vehicle",
+      "combatTrained": "Trained for combat",
+      "onFoot": "On foot",
+      "shield": "Shields",
+      "noGuns": "{name} has no weapon to lend.",
+      "tooLarge": "{name} is not a size that fights as a unit: only Large to Gargantuan vehicles are.",
+      "numbers": "The Troops",
+      "speedStarship": "Speed",
+      "act": {
+        "initiative": "Initiative",
+        "move": "Advance",
+        "hardMarch": "Hard march",
+        "charge": "Charge",
+        "aidTactics": "Coordinate",
+        "tactics": "Tactical knowledge",
+        "reform": "Take in survivors",
+        "disband": "Disband",
+        "defend": "Fight defensively",
+        "aidFire": "Covering fire",
+        "suppress": "Suppress",
+        "medical": "Tend the wounded"
+      },
+      "actTip": {
+        "initiative": "A trained Knowledge (Tactics) counts in its place, the battalion's or its commander's.",
+        "move": "The battalion moves up to its speed.",
+        "hardMarch": "Up to {n} squares. Flat-footed until the commander's next turn, and no attacks until that turn ends.",
+        "charge": "Move up to speed and attack at +2. −2 to Reflex Defense, and no other attacks, until the commander's next turn.",
+        "aidTactics": "Knowledge (Tactics) DC 10: a friendly battalion or vehicle beside it has +2 on its next attack.",
+        "tactics": "Knowledge (Tactics) DC 20: another officer has one more standard action.",
+        "reform": "The remains of a friendly battalion beside this one join it.",
+        "disband": "The battalion breaks up. The heroes in it stay on the field.",
+        "defend": "+5 to Reflex Defense and no attacks until the attack leader's next turn.",
+        "aidFire": "A friend beside it has +2 on its next attack against your target.",
+        "suppress": "Your target has −2 on its next attack.",
+        "medical": "Treat Injury DC 20: 5 hit points back, up to the next attrition number."
+      },
+      "blocked": {
+        "disbanded": "It has broken up.",
+        "broken": "It is broken: all it can do is disband.",
+        "balked": "The mounts are out of hand this turn.",
+        "march": "No attacks on a hard march.",
+        "charge": "It has already charged.",
+        "defend": "It is fighting defensively."
+      },
+      "did": {
+        "move": "{name} advances, up to {n} squares.",
+        "hardMarch": "{name} marches hard, up to {n} squares.",
+        "charge": "{name} charges, up to {n} squares.",
+        "defend": "{name} digs in: +{n} to Reflex Defense.",
+        "aided": "{name} has +{n} on its next attack.",
+        "tactics": "{name} has one more standard action.",
+        "medical": "{name} regains {n} hit points.",
+        "aidFire": "{name} is pinned: +{n} for a friend's next attack on it.",
+        "suppress": "{name} keeps its head down: −{n} on its next attack.",
+        "noUse": "The fire comes to nothing."
+      },
+      "commanderDid": "The commander has already ordered this: {what}.",
+      "nobodyBeside": "No friendly battalion or vehicle is beside it.",
+      "nobodyElse": "There is no other officer in the battalion.",
+      "aimFirst": "Target an enemy first.",
+      "noWeapon": "It has no weapon to attack with.",
+      "whomToAid": "Who Has the Opening?",
+      "choose": "Choose",
+      "ownOfficer": "Its own officer",
+      "ownPeople": "Its own people",
+      "commanderFills": "{name} gives the orders",
+      "contingentShort": "once a turn, with its attack",
+      "contingentMay": "The vehicle with them can fire too: {what}.",
+      "contingentUsed": "The vehicle with them has already fired this turn.",
+      "attack": "Attack",
+      "outOfReach": "out of reach",
+      "rangeTo": "Squares to {name}: {n}",
+      "autofireTip": "Everything in the target's square, on the ground or in the air as the target is.",
+      "tooFar": "{name} is out of reach of this weapon.",
+      "meleeFar": "Close combat reaches only the square the battalion is in.",
+      "meleeGround": "Close combat is between battalions on the ground.",
+      "areaSquare": "Hits everything of its kind in the square.",
+      "disbandAsk": "Break up {name}? It is out of the battle unless another battalion takes in its people.",
+      "breaks": "{name} breaks up.",
+      "breaksHeroes": "{name} breaks up. Left on the field: {names}.",
+      "harm": "The heroes take {n} damage",
+      "joinWith": "Join {name}",
+      "joined": "{a} and {b} fight on as {name}, with {hp} of {max} hit points.",
+      "advantagedAsk": "One of the two is far better than the other. Does {name} become an advantaged battalion?",
+      "joins": "Joining {name}",
+      "mustDisband": "{name} is broken and must disband this turn.",
+      "mountsHeld": "The mounts of {name} are in hand (DC {dc})",
+      "mountsBalk": "The mounts of {name} balk: no actions this turn (DC {dc})",
+      "crowdedGround": "A square holds {n} battalions on the ground.",
+      "crowdedAir": "A square holds {n} battalions in the air.",
+      "bombardPaint": "Choose the square to bombard.",
+      "bombardHit": "The square is hit: everyone in it takes full damage.",
+      "bombardMiss": "Off the mark: everyone in the square takes half.",
+      "crash": "{name} comes down on {names}",
+      "crashApply": "{n} damage to those below",
+      "halved": "Halved: it was not an area attack.",
+      "notHalved": "A perfect hit: not halved.",
+      "wears": "Attrition wears it down the condition track for good (steps: {n}).",
+      "tooMany": "One person's attack does nothing to {name}. Join a battalion to fight it.",
+      "states": {
+        "march": "Hard march",
+        "charge": "Charging",
+        "defend": "On the defensive",
+        "balked": "Mounts out of hand",
+        "disbanded": "Broken up"
+      },
+      "stationsHint": "Drag a hero onto a place to have them join. The Commander also gives the orders where nobody else does."
     }
   }
 }

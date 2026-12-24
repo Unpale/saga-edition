@@ -1538,6 +1538,27 @@ modifier whose target begins with `against.` sits on the one attacked and counts
 
 ---
 
+### Mass combat (`battalion.mjs`, `battalion-window.mjs`)
+
+A battalion is a `vehicle` actor with `system.unit.kind` set: `troops` (made from a creature) or `vehicles` (made from a craft up to
+`SAGA.massedSizes`). It is made with "Raise a Battalion", in the right-click menu of the Actors tab and the compendiums; `troopsOf` and
+`craftOf` turn the choices into the actor's data, and everything stays an editable field on the sheet afterwards.
+
+- **Numbers.** Rules values are in `SAGA.unit`. `crewNumbers`, `vehicleView`, `weaponView` and `stationView` in `vehicle.mjs` branch to
+  `troopView`, `troopWeapon` and `troopStation`. Tokens are half a square wide; distance goes by whole squares (`unitDistance`).
+- **Damage.** In `applyDamageTo`: damage reduction first, then half unless it was an area attack or a natural 20 (`whole`). `wornBy` gives
+  the persistent steps for each attrition mark crossed (`unit.lost` counts them). At 0 hit points `unitDown` breaks the unit up.
+- **Heroes** take a role as they take a station. `lend` gives their players ownership of the unit while they hold it (`flags.lent`).
+- **Orders** are in `flags.orders` and run out in `turnsPass`; help from and against others is in `flags.helped`.
+- Whatever changes the other side runs through the relay: `unitBreaks`, `unitsJoin`, `unitLent`.
+- Readings of the rules: damage reduction comes before the halving; a battalion of vehicles gets the same rise in CL as one of troops;
+  strength is chosen for troops only.
+- Tests: `tools/tests/btl.mjs`.
+
+**Unlinked tokens.** Foundry 14 (build 369) keeps only the latest change to an unlinked token whose `delta` was null when it was placed,
+until the scene is read from disk again. `preCreateToken` in `conditions.mjs` therefore gives each one an empty record. It has to happen
+at creation: adding it by a later update does not work.
+
 ## 15. Sheets
 
 ### Character sheet (`sheets/actor-sheet.mjs`, `templates/actor/*.hbs`)

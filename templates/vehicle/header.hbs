@@ -4,17 +4,22 @@
   <div class="identity">
     <input class="name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize 'SAGA.Name'}}">
     <div class="traits">
+      {{#if troops}}
+      <label>{{localize "SAGA.Unit.strength"}}
+        <select name="system.unit.strength">{{selectOptions unit.strengths selected=system.unit.strength localize=true}}</select></label>
+      {{else}}
       <label>{{localize "SAGA.Vehicle.kind"}}
         <select name="system.kind">{{selectOptions kinds selected=system.kind localize=true}}</select></label>
       <label>{{localize "SAGA.Size.label"}}
         <select name="system.size">{{selectOptions sizes selected=system.size localize=true}}</select></label>
-      {{#if isStarship}}
+      {{/if}}
+      {{#if isStarship}}{{#unless unit}}
       <label data-tooltip="{{localize 'SAGA.Vehicle.scaleTip'}}">{{localize "SAGA.Vehicle.scale"}}
         <select name="system.scale">{{selectOptions scales selected=system.scale localize=true}}</select></label>
-      {{/if}}
+      {{/unless}}{{/if}}
       <label>{{localize "SAGA.Vehicle.cl"}} <input type="number" name="system.cl" value="{{system.cl}}" min="0"></label>
     </div>
-    <p class="hint">{{kindRule}}</p>
+    {{#if unit.tags.length}}<div class="unit-tags">{{#each unit.tags}}<span class="tag" data-tooltip="{{tip}}">{{label}}</span>{{/each}}</div>{{else}}{{#if kindRule}}<p class="hint">{{kindRule}}</p>{{/if}}{{/if}}
   </div>
 
   <div class="vitals">
@@ -26,6 +31,7 @@
         <input type="number" name="system.hp.max" value="{{system.hp.max}}" aria-label="{{localize 'SAGA.HPMax'}}">
       </span>
       <span class="hp-bar"><span style="width: {{hpPercent}}%"></span></span>
+      {{#if unit}}<span class="attrition"><span class="eyebrow">{{localize "SAGA.Unit.attrition"}}</span>{{#each unit.marks}}<b class="{{#if passed}}passed{{/if}}">{{n}}</b>{{/each}}</span>{{/if}}
       {{#if shield}}
       <span class="hp-extras">
         <span class="shield-line{{#if shield.up}} is-up{{/if}}"><i class="fa-solid fa-shield" inert></i> {{localize "SAGA.Vehicle.shieldShort"}} {{shield.current}} / {{shield.max}}

@@ -1354,6 +1354,9 @@ export const weaponOf = (actor, id) => actor?.items?.get(id) ?? ((id === UNARMED
 
 /** Roll a weapon's attack. */
 export function rollWeaponAttack(actor, item, { asClub = false, fast = false, thrown = false, granted = null } = {}) {
+  // Somebody on their own can do nothing to a battalion. (The GM is told, and goes on.)
+  const massed = [...(game.user?.targets ?? [])].find(t => t.actor?.system.unit?.kind);
+  if ( massed ) { ui.notifications.warn(game.i18n.format("SAGA.Unit.tooMany", { name: massed.document.name })); if ( !game.user.isGM ) return null; }
   // Every attack with it is a grab (a garrote).
   if ( (item?.system?.grabsWith === "always") && !granted ) return import("./grapple.mjs").then(m => m.grab(actor, { weapon: item }));
   // A stripping that went badly leaves it not working until it is fixed.
@@ -2173,7 +2176,7 @@ function onRenderChatMessage(message, html) {
     // (A vehicle weapon's shot says more of itself: who fired, from what craft, and what its hit does besides.)
     const shot = flags.vehicleShot;
     if ( shot?.negated ) return ui.notifications.info("SAGA.Vehicle.fire.negated", { localize: true });
-    await applyDamageTo(actor, amount, { afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, ...o, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
+    await applyDamageTo(actor, amount, { afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, ...o, whole: !!shot && (shot.critTimes === 1) && !!flags.roll?.damageRoll?.crit, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
       ...(shot ? { attackers: [shot.vehicle], extraStep: shot.extraStep ?? 0, ignoreShield: !!shot.ignoresShield, drainsShield: shot.drains ?? 0 } : {}) });
     if ( shot ) Hooks.callAll("saga.shotLanded", message, actor);
     if ( ((actor.system.hp?.value ?? 0) + (actor.system.hp?.temp ?? 0)) < was ) { const { ridersAfterDamage } = await import("./hazards.mjs"); await ridersAfterDamage(flags.roll, actor); }
@@ -2199,7 +2202,7 @@ function onRenderChatMessage(message, html) {
           if ( !actor?.isOwner ) continue;
           // In an area each creature has its own cover from the blast.
           const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
-          if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
+          if ( t.amount > 0 ) await dealTo(actor, t.amount, { inArea: true, ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
           if ( (t.amount > 0) && damage.actor ) { const dealer = fromUuidSync(damage.actor); if ( dealer ) await logEvent(dealer, "damage", [actor]); }
           done++;
         }
@@ -2213,7 +2216,7 @@ function onRenderChatMessage(message, html) {
         const actor = t ? game.scenes.get(t.scene)?.tokens.get(t.token)?.actor : null;
         if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
         const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
-        if ( t.amount > 0 ) await dealTo(actor, t.amount, { ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
+        if ( t.amount > 0 ) await dealTo(actor, t.amount, { inArea: true, ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
         const dealer = damage.actor ? fromUuidSync(damage.actor) : null;
         if ( dealer && (t.amount > 0) ) await logEvent(dealer, "damage", [actor]);
       });

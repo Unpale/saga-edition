@@ -9,6 +9,7 @@ import { takeAction } from "./turn.mjs";
 import { SAGA } from "./config.mjs";
 import { leaderOf } from "./leading.mjs";
 import { angledShield, under } from "./fleet.mjs";
+import { isUnit, wornBy, unitDown } from "./battalion.mjs";
 
 /**
  * Work out what one hit does to a creature.
@@ -30,16 +31,17 @@ import { angledShield, under } from "./fleet.mjs";
  *                              creature is knocked out (not killed); if the full damage meets the threshold
  *                              it moves 2 steps down the track.
  * @param {boolean} [o.droid]   The creature is a droid: immune to stun, and the one ion's further effects are for.
+ * @param {boolean} [o.massed]  A battalion hit by anything but an area attack: what gets past its damage reduction is halved.
  * @param {boolean} [o.immune]  It is immune to stun damage (a droid is, unless said otherwise)
  *                              Other creatures take the halved ion damage and nothing more.
  */
-export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, threshold, condition, bottom = 5, kind = "", droid = false, cyber = false, immune = droid, afterHalf = 0, notHalved = false, killTimes = 1 }) {
+export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, threshold, condition, bottom = 5, kind = "", droid = false, cyber = false, immune = droid, afterHalf = 0, notHalved = false, killTimes = 1, massed = false }) {
   if ( (kind === "stun") || (kind === "ion") ) {
     if ( (kind === "stun") && immune ) {
       return { reduced: 0, taken: 0, fromTemp: 0, hp, temp, condition, steps: 0, overThreshold: false, outcome: "immune" };
     }
     const cut = ignoreDR ? 0 : Math.min(Math.max(0, dr), Math.max(0, amount));
-    const full = Math.max(0, amount - cut);
+    const full = Math.floor(Math.max(0, amount - cut) / (massed ? 2 : 1));
     const half = (notHalved ? full : Math.floor(full / 2)) + (full > 0 ? afterHalf : 0);
     const offTemp = Math.min(Math.max(0, temp), half);
     const left = Math.max(0, hp - (half - offTemp));
@@ -54,7 +56,7 @@ export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, 
       overThreshold: over, outcome: result };
   }
   const reduced = ignoreDR ? 0 : Math.min(Math.max(0, dr), Math.max(0, amount));
-  const taken = Math.max(0, amount - reduced);
+  const taken = Math.floor(Math.max(0, amount - reduced) / (massed ? 2 : 1));
   const fromTemp = Math.min(Math.max(0, temp), taken);
   const newHp = Math.max(0, hp - (taken - fromTemp));
   const overThreshold = (taken > 0) && (taken >= threshold);
@@ -115,7 +117,7 @@ export function lostTo(before, hp) {
 }
 
 /** Apply damage to an actor and say in chat what happened. */
-export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false } = {}) {
+export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
   // The round it happens in, noted before anything it brings about.
@@ -123,7 +125,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
-  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold } };
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole } };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
     if ( again.stun ) { kind = "stun"; types = ["stun"]; }
@@ -143,6 +145,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   }
   // How the creature stood before this: what undoing the damage puts back.
   const before = { actor: actor.uuid, hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
+    ...(isUnit(actor) ? { unit: { lost: s.unit.lost, disbanded: s.unit.disbanded, persistent: s.conditionPersistent } } : {}),
     statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
   // The threshold the hit is measured against: what it was before the hit changed anything.
   // Something on the creature halves the next damage it takes, or brings it to nothing: used up by this damage.
@@ -201,8 +204,13 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const r = resolveDamage({
     kind, droid: !!(s.noConstitution || s.hasDroidSystems), immune: !!(s.noConstitution || s.hasDroidSystems) || !!immuneTo(s.immune, ["stun"]), cyber: !!(s.ionVulnerable ?? s.cybernetic),
     amount, ignoreDR, dr: Math.max(0, (firm ? firm : s.reductions ? applicableDR(s.reductions, types, when) : (s.dr ?? 0)) - lessDR), temp: s.hp.temp ?? 0, hp: s.hp.value, threshold: noThreshold ? Infinity : thresholdWas,
-    condition: s.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1, afterHalf, notHalved, killTimes: s.modifiers?.totals?.["threshold.killTimes"] || 1
+    condition: s.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1, afterHalf, notHalved, killTimes: s.modifiers?.totals?.["threshold.killTimes"] || 1,
+    // Half of anything but an area attack is lost on a battalion; a natural 20 is not.
+    massed: isUnit(actor) && !inArea && !whole
   });
+  // Its hit points falling below an attrition number wear it down for good.
+  const worn = isUnit(actor) ? wornBy({ hp: r.hp, max: s.hp.max, lost: s.unit.lost, condition: r.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1 }) : null;
+  if ( worn ) { r.condition = worn.condition; r.steps = worn.condition - s.condition; }
   // A coup de grace: a creature it brings to 0 hit points, or one that was unconscious or disabled, dies.
   if ( (when ?? []).includes("coupDeGrace") && (r.taken > 0) && ((r.hp === 0) || s.helpless || actor.statuses?.has("unconscious")) && (actor.type !== "vehicle") ) Object.assign(r, { outcome: "dead", condition: CONFIG.SAGA.conditionTrack.length - 1, steps: CONFIG.SAGA.conditionTrack.length - 1 - s.condition });
   // Answered so: one step of it at most; or the bottom of the track is not reached by it.
@@ -222,7 +230,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Optional rule: an attack meant to maim does not kill. What would have, leaves the target crippled and alive.
   const maimed = maim && (r.outcome === "dead");
   if ( maimed ) r.outcome = "down";
-  await actor.update({ "system.hp.value": r.hp, "system.hp.temp": r.temp, "system.condition": r.condition }, { sagaDamage: true });
+  await actor.update({ "system.hp.value": r.hp, "system.hp.temp": r.temp, "system.condition": r.condition, ...(worn ? { "system.unit.lost": worn.lost, ...(r.steps ? { "system.conditionPersistent": true } : {}) } : {}) }, { sagaDamage: true });
   const t = (key, data) => game.i18n.format(`SAGA.Damage.${key}`, data);
   const lines = [t(r.outcome === "immune" ? "immune" : (kind ? `taken${kind === "stun" ? "Stun" : "Ion"}` : "taken"), { name: actor.name, taken: r.taken })];
   if ( shielded?.absorbed ) lines.unshift(t("shield", { absorbed: shielded.absorbed, rating: shielded.rating }));
@@ -232,14 +240,19 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( ignoreDR && (s.dr > 0) ) lines.push(t("ignoredDR", { dr: s.dr }));
   else if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
   if ( r.fromTemp ) lines.push(t("fromTemp", { fromTemp: r.fromTemp }));
-  if ( r.outcome === "immune" ) { /* nothing more to say */ }
+  if ( isUnit(actor) && !inArea && (r.taken > 0) ) lines.push(game.i18n.localize(whole ? "SAGA.Unit.notHalved" : "SAGA.Unit.halved"));
+  if ( worn?.more && (r.hp > 0) ) lines.push(game.i18n.format("SAGA.Unit.wears", { n: worn.more }));
+  if ( worn && !r.outcome && r.overThreshold ) lines.push(t("threshold", { threshold: thresholdWas }));
+  if ( (r.outcome === "immune") || worn ) { /* nothing more to say */ }
   else if ( r.outcome ) lines.push(t(r.outcome, { threshold: thresholdWas }));
   else if ( kind && r.steps ) lines.push(t("thresholdTwo", { threshold: thresholdWas }));
   else if ( r.steps ) lines.push(t("threshold", { threshold: thresholdWas }));
   // Down: unconscious (or disabled) and prone, from now. Dead: marked so, and out of the fight.
   const down = ["down", "stunned", "disabled"].includes(r.outcome);
   // A vehicle is not knocked out or killed: it is disabled or destroyed, and those aboard may be hurt with it.
-  if ( (actor.type === "vehicle") && (down || (r.outcome === "dead")) ) Hooks.callAll("saga.vehicleDown", actor, { ...r, threshold: thresholdWas });
+  if ( worn && (r.hp <= 0) && !s.unit.disbanded ) await unitDown(actor, r);
+  else if ( worn ) { /* a battalion is not knocked out: it breaks up */ }
+  else if ( (actor.type === "vehicle") && (down || (r.outcome === "dead")) ) Hooks.callAll("saga.vehicleDown", actor, { ...r, threshold: thresholdWas });
   else if ( down || (r.outcome === "dead") ) {
     await actor.update({ "system.downAt": game.time.worldTime, "system.wakeTries": 0, "system.downBy": kind === "stun" ? "stun" : "" });
     if ( !actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: true });
@@ -305,7 +318,9 @@ export async function undoDamage(message, { quiet = false } = {}) {
   const actor = was ? fromUuidSync(was.actor) : null;
   if ( !was || message.flags["saga-edition"].undone ) return;
   if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
-  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy }, { sagaQuiet: true });
+  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy,
+    ...(was.unit ? { "system.unit.lost": was.unit.lost, "system.unit.disbanded": was.unit.disbanded, "system.conditionPersistent": was.unit.persistent } : {}) }, { sagaQuiet: true });
+  if ( was.unit && !was.unit.disbanded ) await game.combat?.combatants.find(c => (c.actor === actor) && c.defeated && c.isOwner)?.update({ defeated: false });
   for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) });
   if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": was.shield.rating });
   for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });

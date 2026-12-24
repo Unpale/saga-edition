@@ -27,6 +27,7 @@ import { registerConditions } from "./module/conditions.mjs";
 import { registerDroid } from "./module/droid.mjs";
 import { registerVehicle } from "./module/vehicle.mjs";
 import { registerFleet } from "./module/fleet.mjs";
+import { registerBattalions } from "./module/battalion.mjs";
 import { registerGunnery } from "./module/gunnery.mjs";
 import { registerForce } from "./module/force.mjs";
 import { registerSkillUses } from "./module/skilluse.mjs";
@@ -140,6 +141,7 @@ Hooks.once("init", () => {
   registerDroid();
   registerVehicle({ applyDamageTo });
   registerFleet();
+  registerBattalions();
   registerGunnery();
   registerForce();
   registerSkillUses();

@@ -815,7 +815,9 @@ SAGA.vehicleSizes = {
 /** Kinds of vehicle. starship: it has a starship scale. dogfight: it can dogfight and strafe. pilotless: gunners run it. */
 SAGA.vehicleKinds = {
   speeder: {}, speederBike: {}, tracked: {}, walker: {}, wheeled: {}, emplacement: { pilotless: true }, airspeeder: { starship: true, dogfight: true, flies: true },
-  starfighter: { starship: true, dogfight: true, flies: true }, spaceTransport: { starship: true, flies: true }, capitalShip: { starship: true }, spaceStation: { starship: true }
+  starfighter: { starship: true, dogfight: true, flies: true }, spaceTransport: { starship: true, flies: true }, capitalShip: { starship: true }, spaceStation: { starship: true },
+  // (Hundreds of one kind of creature. Made from a creature, never chosen for a craft.)
+  battalion: { starship: true, pilotless: true }
 };
 /** Every kind a craft is: its main kind, and those it counts as besides (an airspeeder that is also a speeder). */
 SAGA.craftKinds = actor => [actor?.system?.kind, ...(actor?.system?.kinds ?? [])].filter(Boolean);
@@ -831,8 +833,37 @@ SAGA.vehicleRanges = {
   missile: { character: [450, 900, 2250, 4500], starship: [3, 6, 15, 30] },
   pointDefense: { character: [150, 300, 750, 1500], starship: [1, 2, 5, 10] },
   tractorBeam: { character: [150, 300, 750, 1500], starship: [1, 2, 5, 10] },
-  turbolaser: { character: [600, 1200, 3000, 6000], starship: [4, 8, 20, 40] }
+  turbolaser: { character: [600, 1200, 3000, 6000], starship: [4, 8, 20, 40] },
+  // What the troops of a battalion carry. 0 is the square they stand in.
+  troopHeavy: { character: [0, 1, 3, 4], starship: [0, 1, 3, 4] }, troopRifle: { character: [0, 1, 2, 3], starship: [0, 1, 2, 3] }, troopPistol: { character: [0, 0, 0, 1], starship: [0, 0, 0, 1] },
+  troopThrown: { character: [0], starship: [0] }, troopMelee: { character: [0], starship: [0] }
 };
+/**
+ * Battalions (module/battalion.mjs). hpTimes: hit points by strength. cl: what one adds to the challenge level of what it is made of; weakCl: a
+ * disadvantaged one besides. speeds: starship-scale speed for a character-scale one. perSquare: how many share a square on the ground, and in the air.
+ * range: what a weapon's range is worth to troops. muchBetter: apart by so many challenge levels, two that join may make a stronger one.
+ */
+SAGA.unit = {
+  hpTimes: { standard: 4, advantaged: 5, disadvantaged: 3 }, cl: 6, weakCl: -2, dr: 15, threshold: 50, grapple: 20, times: 2, speeds: [{ upTo: 11, speed: 1 }, { upTo: 15, speed: 2 }, { upTo: Infinity, speed: 3 }],
+  march: 4, mobile: 5, charge: 2, chargeReflex: -2, defend: 5, aid: 2, heals: 5, formation: 2, trained: 5, suited: 2, perSquare: 2, muchBetter: 4, contingentCl: 2, mount: { dc: 20, twoHanded: 25 },
+  range: { heavy: "troopHeavy", rifle: "troopRifle", pistol: "troopPistol", simple: "troopPistol", thrown: "troopThrown" }
+};
+/** The sizes of vehicle that fight four to a unit. A Colossal one fights by itself; anything bigger is part of the battlefield. */
+SAGA.massedSizes = ["large", "huge", "gargantuan"];
+SAGA.unitQualities = ["allTerrain", "antiairUnit", "antiarmorUnit", "dedicatedOfficer", "mobileUnit", "reinforcements", "superiorFormation", "superiorTraining", "superiorWeapons", "vehicleContingent"];
+SAGA.unitRoles = ["commander", "firstOfficer", "attackLeader", "commsOfficer", "medic"];
+/** What each of them can order, in the shape of SAGA.crewActions. */
+SAGA.unitActions = (() => {
+  const orders = [
+    { id: "move", kind: "move", icon: "fa-arrows-up-down-left-right" }, { id: "hardMarch", kind: "fullRound", icon: "fa-forward-fast" }, { id: "charge", kind: "standard", icon: "fa-person-running" },
+    { id: "aidTactics", kind: "standard", icon: "fa-handshake-angle" }, { id: "tactics", kind: "swift", times: 3, icon: "fa-chess-knight" }, { id: "reform", kind: "reaction", icon: "fa-people-group" }, { id: "disband", kind: "swift", icon: "fa-people-arrows" }
+  ];
+  return {
+    commander: [{ id: "initiative", kind: "free", icon: "fa-dice-d20" }, ...orders], firstOfficer: orders,
+    attackLeader: [{ id: "defend", kind: "standard", icon: "fa-shield-halved" }, { id: "aidFire", kind: "standard", icon: "fa-handshake-angle" }, { id: "suppress", kind: "standard", icon: "fa-burst" }],
+    commsOfficer: [], medic: [{ id: "medical", kind: "swift", times: 3, icon: "fa-kit-medical" }]
+  };
+})();
 SAGA.vehicleRangePenalties = [0, -2, -5, -10];
 /** A generic crew: what it attacks with in place of a base attack bonus, and what it adds to checks made to run the vehicle. */
 SAGA.crewQuality = {

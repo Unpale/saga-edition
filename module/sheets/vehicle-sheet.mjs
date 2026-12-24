@@ -3,6 +3,7 @@ import { SAGA } from "../config.mjs";
 import { browseCompendium } from "../browse.mjs";
 import * as Cargo from "../cargo.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
+import { isUnit, isTroops, attrition } from "../battalion.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -75,7 +76,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     const view = vehicleView(vehicle);
     const choices = (keys, prefix) => Object.fromEntries(keys.map(key => [key, `${prefix}.${key || "none"}`]));
     Object.assign(context, { actor: vehicle, system, view, editable: this.isEditable });
-    context.kinds = choices(Object.keys(SAGA.vehicleKinds), "SAGA.Vehicle.kinds");
+    context.kinds = choices(Object.keys(SAGA.vehicleKinds).filter(k => k !== "battalion"), "SAGA.Vehicle.kinds");
     context.sizes = choices(Object.keys(SAGA.vehicleSizes), "SAGA.Vehicle.sizes");
     context.scales = choices(["character", "starship"], "SAGA.Vehicle.scales");
     context.covers = choices(Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers");
@@ -83,7 +84,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     context.qualities = choices(Object.keys(SAGA.crewQuality), "SAGA.Vehicle.qualities");
     context.roles = choices(SAGA.crewRoles, "SAGA.Vehicle.roles");
     context.isStarship = SAGA.craftIs(this.actor, "starship");
-    context.kindChoices = Object.fromEntries(Object.keys(SAGA.vehicleKinds).filter(k => k !== system.kind).map(k => [k, game.i18n.localize(`SAGA.Vehicle.kinds.${k}`)]));
+    context.kindChoices = Object.fromEntries(Object.keys(SAGA.vehicleKinds).filter(k => (k !== system.kind) && (k !== "battalion")).map(k => [k, game.i18n.localize(`SAGA.Vehicle.kinds.${k}`)]));
     context.alsoKinds = [...(system.kinds ?? [])];
     context.speedModes = Object.fromEntries(SAGA.vehicleSpeedModes.map(m => [m, game.i18n.localize(`SAGA.Vehicle.speedModes.${m}`)]));
     context.otherSpeeds = (system.speeds ?? []).map((s, i) => ({ ...s, i }));
@@ -98,6 +99,18 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       { label: "SAGA.Vehicle.grapple", value: signed(view.grapple) },
       { label: "SAGA.Vehicle.initiative", value: signed(view.pilot.initiative) }
     ];
+    // A battalion: what it is made of, its attrition, and the numbers of its people.
+    const unit = system.unit, U = key => game.i18n.localize(`SAGA.Unit.${key}`);
+    context.troops = isTroops(vehicle);
+    context.unit = isUnit(vehicle) ? {
+      base: unit.base, strengths: choices(Object.keys(SAGA.unit.hpTimes), "SAGA.Unit.strengths"), advantaged: context.troops && (unit.strength === "advantaged"),
+      marks: attrition(system.hp.max).map((n, i) => ({ n, passed: i < unit.lost })),
+      qualityChoices: Object.fromEntries(SAGA.unitQualities.map(k => [k, U(`quality.${k}`)])), qualities: [...unit.qualities], tags: (context.troops && (unit.strength === "advantaged")) ? [...unit.qualities].map(k => ({ label: U(`quality.${k}`), tip: U(`qualityTip.${k}`) })) : [],
+      officers: Object.fromEntries(SAGA.unitRoles.filter(r => r !== "commander").map(r => [r, V(`roles.${r}`)])),
+      numbers: ["reflex", "flatFooted", "fortitude", "will", "bab", "grapple", "initiative", "perception", "knowledgeTactics", "treatInjury", "ride", "mountDc"].map(key => ({ key, label: `SAGA.Unit.${key}`, value: unit[key] }))
+    } : null;
+    if ( context.troops ) context.readouts.splice(2, 0, { label: "SAGA.Defense.will", value: view.will });
+    if ( context.unit ) for ( const r of context.readouts ) delete r.tip;
     context.shield = view.shieldInfo;
     context.abilities = ["str", "dex", "int"].map(key => ({ key, label: `SAGA.AbilityAbbr.${key}`, value: system.abilities[key].value, mod: signed(view[key]) }));
     // How it is being flown: what the pilot has set, said in a word each.
@@ -107,6 +120,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       st.defensive && `defensive.${st.defensive}`, st.dogfight && "dogfight", st.gunnersHindered && "gunnersHindered", (st.speedBoost > 0) && "speedBoost",
       view.held && "held", system.group.leader && "inGroup", view.group.length && "leadsGroup", system.conditionPersistent && "persistent"
     ].filter(Boolean).map(key => V(`state.${key}`));
+    if ( context.unit ) { const o = vehicle.flags?.["saga-edition"]?.orders ?? {}; context.states.push(...["march", "charge", "defend", "balked"].filter(k => o[k]).map(k => U(`states.${k}`)), ...(unit.disbanded ? [U("states.disbanded")] : [])); }
     context.held = view.held ? view.holder.name : "";
     // The fighter group this craft leads: only craft that can dogfight form one.
     context.group = SAGA.craftIs(this.actor, "dogfight") ? {
@@ -150,6 +164,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
     context.tab = context.tabs?.[partId];
+    if ( context.troops && context.tabs?.cargo ) context.tabs.cargo.cssClass = `${context.tabs.cargo.cssClass ?? ""} is-hidden`;
     return context;
   }
 

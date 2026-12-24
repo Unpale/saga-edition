@@ -293,6 +293,8 @@ export function registerTemplates() {
   // The right-click menu of a creature, in the sidebar and in a compendium.
   Hooks.on("getActorContextOptions", (app, options) => {
     const actorOf = async li => { const id = li.dataset.entryId; return app.collection?.get?.(id) ?? (app.collection?.getDocument ? await app.collection.getDocument(id) : null); };
+    // A battalion is made of creatures, or of vehicles from Large to Gargantuan; not of a battalion, nor of anything bigger.
+    const mayMass = (app, li) => { const id = li.dataset.entryId, e = app.collection?.get?.(id) ?? app.collection?.index?.get?.(id), size = foundry.utils.getProperty(e ?? {}, "system.size"); return e && ((e.type === "vehicle") ? (!foundry.utils.getProperty(e, "system.unit.kind") && (!size || SAGA.massedSizes.includes(size))) : ["character", "npc"].includes(e.type)); };
     const kindIn = li => { const id = li.dataset.entryId, a = app.collection?.get?.(id); if ( a ) return kindOf(a); const e = app.collection?.index?.get?.(id);
       return (e?.type === "vehicle") ? "vehicle" : (foundry.utils.getProperty(e ?? {}, `flags.${ID}.listed.kind`) === "beast") ? "beast" : "character"; };
     const entry = (label, icon, when, run) => ({ label, icon: `fa-solid ${icon}`, visible: li => game.user.isGM && when(kindIn(li)), onClick: async (event, li) => run(await actorOf(li)) });
@@ -300,6 +302,7 @@ export function registerTemplates() {
       entry(T("makeSquad"), "fa-people-group", k => ["character", "droid"].includes(k), a => a && unitFor(a, "squad")),
       entry(T("makePack"), "fa-paw", k => k === "beast", a => a && unitFor(a, "pack")),
       entry(T("makeSwarm"), "fa-bugs", k => k === "beast", a => a && unitFor(a, "swarm")),
+      { label: game.i18n.localize("SAGA.Unit.make"), icon: "fa-solid fa-person-military-rifle", visible: li => game.user.isGM && !!mayMass(app, li), onClick: async (event, li) => { const a = await actorOf(li), { openBattalionMaker } = await import("./battalion-window.mjs"); return a && openBattalionMaker(a); } },
       entry(T("apply"), "fa-wand-magic-sparkles", () => true, a => a && chooseTemplate(a, "")));
   });
   // The token's right-click panel: with three or more tokens of this creature selected, make them one.

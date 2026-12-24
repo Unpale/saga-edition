@@ -3646,7 +3646,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-console .feed { margin: 0; padding: 0; list-style: none; font-size: 12px; }
 .saga-console .feed li { margin: 0; padding: 4px 0; border-bottom: 1px solid var(--saga-line); }
 .saga-console .feed li.none { border: 0; color: var(--saga-dim); }
-.saga-console button.saga-chip.on, .saga-console-settings button.saga-chip.on, #saga-stationpanel button.saga-chip.on, .saga-encounter button.saga-chip.on, .saga-dice button.saga-chip.on, .saga-sounds button.saga-chip.on, .saga-scene button.saga-chip.on, .saga-gamble button.saga-chip.on, .saga-org button.saga-chip.on {
+.saga-console button.saga-chip.on, .saga-muster button.saga-chip.on, .saga-console-settings button.saga-chip.on, #saga-stationpanel button.saga-chip.on, .saga-encounter button.saga-chip.on, .saga-dice button.saga-chip.on, .saga-sounds button.saga-chip.on, .saga-scene button.saga-chip.on, .saga-gamble button.saga-chip.on, .saga-org button.saga-chip.on {
   --bracket: var(--saga-amber); --face: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: color-mix(in srgb, var(--saga-amber) 70%, var(--saga-text)); }
 
 #saga-stationpanel { position: fixed; z-index: 70; width: 292px; max-height: calc(100vh - 40px); padding: 8px 12px 12px; overflow-y: auto; background: var(--saga-hull); border: 1px solid var(--saga-line); border-radius: 3px; color: var(--saga-text); font-family: var(--saga-body); font-size: 12px; pointer-events: auto; }
@@ -4230,3 +4230,21 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 #saga-org .window-content :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 1px; }
 @container (width < 700px) { .saga-org .org.many { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .saga-org .roster { flex-flow: row wrap; border-right: 0; } #saga-org .window-content button.one { width: auto; } .saga-org .fields { grid-template-columns: 1fr; } .saga-org .gains li { grid-template-columns: minmax(0, 1fr) auto; } .saga-org .gains span { grid-column: 1 / -1; order: 3; } }
 .saga.sheet .byline .org b { color: var(--saga-cyan); }
+
+/* Battalions: the attrition numbers under the hit points, and the window one is raised in. */
+.saga .attrition { display: flex; align-items: baseline; gap: 8px; }
+.saga .attrition b { font-family: var(--saga-display); font-size: 12px; font-weight: 400; color: var(--saga-text); }
+.saga .attrition b.passed { color: var(--saga-alert); text-decoration: line-through; }
+.saga .unit-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.saga.vehicle nav.tabs .is-hidden { display: none; }
+.saga-muster .muster { display: flex; flex-direction: column; gap: 8px; }
+.saga-muster .muster header { display: flex; align-items: center; gap: 10px; }
+.saga-muster .muster header img { width: 48px; height: 48px; object-fit: cover; object-position: top; border: 1px solid var(--saga-line); flex: none; }
+.saga-muster .muster header input { flex: 1; }
+.saga-muster .muster h4 { margin: 4px 0 0; }
+.saga-muster .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin-top: 4px; }
+.saga-muster .readouts .readout:last-child { grid-column: span 2; }
+.saga-muster .primary { align-self: flex-end; width: auto; }
+.saga-muster .readouts .readout { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: var(--saga-well); border: 1px solid var(--saga-line); text-align: center; }
+.saga-muster .readouts .value { font-family: var(--saga-display); font-size: 15px; color: var(--saga-cyan); }
+.saga-muster .readouts .eyebrow { font-size: 11px; color: var(--saga-dim); }

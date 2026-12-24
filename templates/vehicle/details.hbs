@@ -1,4 +1,20 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  {{#if troops}}
+  <div class="block-head"><h3>{{localize "SAGA.Unit.numbers"}}</h3></div>
+  <div class="vehicle-grid">
+    {{#each unit.numbers}}<label>{{localize label}} <input type="number" name="system.unit.{{key}}" value="{{value}}"></label>{{/each}}
+    <label>{{localize "SAGA.Unit.tacticsTrained"}} <input type="checkbox" name="system.unit.tacticsTrained" {{checked system.unit.tacticsTrained}}></label>
+    {{#each abilities}}<label>{{localize label}} <input type="number" name="system.abilities.{{key}}.value" value="{{value}}" min="0"> <span class="unit">{{mod}}</span></label>{{/each}}
+    <label>{{localize "SAGA.DR.label"}} <input type="number" name="system.damageReduction" value="{{system.damageReduction}}" min="0"></label>
+    <label>{{localize "SAGA.Unit.speedStarship"}} <input type="number" name="system.speed.starship" value="{{system.speed.starship}}" min="0"></label>
+    <label>{{localize "SAGA.Unit.flies"}} <input type="checkbox" name="system.unit.flies" {{checked system.unit.flies}}></label>
+    <label>{{localize "SAGA.Unit.droid"}} <input type="checkbox" name="system.unit.droid" {{checked system.unit.droid}}></label>
+    {{#if unit.advantaged}}
+    <label>{{localize "SAGA.Unit.officer"}} <select name="system.unit.officer">{{selectOptions unit.officers selected=system.unit.officer}}</select></label>
+    <label class="wide">{{localize "SAGA.Unit.qualities"}} <multi-select name="system.unit.qualities">{{selectOptions unit.qualityChoices selected=unit.qualities}}</multi-select></label>
+    {{/if}}
+  </div>
+  {{else}}
   <div class="block-head"><h3>{{localize "SAGA.Vehicle.own"}}</h3></div>
   <div class="vehicle-grid">
     {{#each abilities}}
@@ -49,4 +65,5 @@
     <label>{{localize "SAGA.Item.Availability"}} <input type="text" name="system.availability" value="{{system.availability}}"></label>
     <label>{{localize "SAGA.Item.Cost"}} <input type="text" name="system.cost" value="{{system.cost}}"></label>
   </div>
+  {{/if}}
 </section>

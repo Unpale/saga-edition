@@ -5,8 +5,8 @@
   {{/if}}
   <div class="block-head">
     <h3>{{localize "SAGA.Vehicle.stations"}}</h3>
-    <span class="hint">{{localize "SAGA.Vehicle.stationsHint"}}</span>
-    <button type="button" class="add" data-action="addStation"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Vehicle.addStation"}}</button>
+    <span class="hint">{{#if troops}}{{localize "SAGA.Unit.stationsHint"}}{{else}}{{localize "SAGA.Vehicle.stationsHint"}}{{/if}}</span>
+    {{#unless troops}}<button type="button" class="add" data-action="addStation"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Vehicle.addStation"}}</button>{{/unless}}
   </div>
   <div class="station-grid">
     {{#each stations}}
@@ -19,16 +19,16 @@
         {{/if}}
         <div class="who">
           <strong>{{#if occupant}}{{occupant.name}}{{else}}{{genericName}}{{/if}}</strong>
-          <span class="hint">{{#if summary}}{{summary}} · {{/if}}{{coverLabel}}</span>
+          <span class="hint">{{#if @root.troops}}{{roleLabel}}{{else}}{{#if summary}}{{summary}} · {{/if}}{{coverLabel}}{{/if}}</span>
         </div>
         {{#if occupant}}<button type="button" class="icon" data-action="unseat" data-tooltip="{{localize 'SAGA.Vehicle.unseat'}}"><i class="fa-solid fa-right-from-bracket" inert></i></button>{{/if}}
-        <button type="button" class="icon" data-action="removeStation" data-tooltip="{{localize 'SAGA.Vehicle.removeStation'}}"><i class="fa-solid fa-trash" inert></i></button>
+        {{#unless @root.troops}}<button type="button" class="icon" data-action="removeStation" data-tooltip="{{localize 'SAGA.Vehicle.removeStation'}}"><i class="fa-solid fa-trash" inert></i></button>{{/unless}}
       </header>
-      <div class="station-fields">
+      {{#unless @root.troops}}<div class="station-fields">
         <select data-station-field="role" aria-label="{{localize 'SAGA.Vehicle.role'}}">{{selectOptions ../roles selected=role localize=true}}</select>
         <input type="text" data-station-field="label" value="{{label}}" placeholder="{{localize 'SAGA.Vehicle.stationName'}}">
         <select data-station-field="cover" aria-label="{{localize 'SAGA.Vehicle.cover'}}">{{selectOptions ../stationCovers selected=coverStored localize=true}}</select>
-      </div>
+      </div>{{/unless}}
       {{> saga.stationActions this}}
     </article>
     {{/each}}

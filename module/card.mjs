@@ -75,7 +75,7 @@ export function drawCard(message, html) {
   const checkCell = c.damageOnly ? "" : `<div class="sc-cell"><span class="sc-l">${C(c.attack ? "attack" : "check")}</span><b class="sc-n">${r.total}</b>${full && dieText ? `<small>${esc(dieText)}</small>` : ""}</div>`;
   const kinds = r.damageKinds ?? [];
   const labels = { normal: "rollDamage", second: "rollSecond", crit: "rollCrit" };
-  const typeText = d ? [...(d.types ?? []).filter(type => !String(type).startsWith("tag:")).map(type => game.i18n.localize(`SAGA.DamageType.${type}`)), ...(d.crit ? [C("doubled")] : [])].join(", ") : "";
+  const typeText = d ? [...(d.types ?? []).filter(type => !String(type).startsWith("tag:")).map(type => game.i18n.localize(`SAGA.DamageType.${type}`)), ...(d.whole ? [C("whole")] : d.crit ? [C("doubled")] : [])].join(", ") : "";
   const damageCell = d
     ? `<div class="sc-cell"><span class="sc-l">${C("damage")}</span><b class="sc-n dm">${d.total}</b><small>${esc([full ? d.formula : "", typeText].filter(Boolean).join(" · "))}</small></div>`
     : (kinds.length ? `<div class="sc-cell sc-todo"><span class="sc-l">${C("damage")}</span>${mine
