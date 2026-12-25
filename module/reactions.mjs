@@ -377,7 +377,7 @@ function said(message, trigger, actor, other) {
 export function waiting(combat) {
   const out = [];
   for ( const message of [...game.messages.contents.slice(-20), ...moments].sort((a, b) => a.timestamp - b.timestamp).reverse() ) {
-    if ( (message.timestamp <= since) || !message.visible ) continue;
+    if ( (message.timestamp <= since) || !message.visible || (message.isContentVisible === false) ) continue;
     const roll = message.flags?.[ID]?.roll, t = message.flags?.[ID]?.triggers;
     if ( answerable(message) ) for ( const { actor, offers: list } of answersBy(message) ) {
       const id = `${message.id}~${actor.id}`;
@@ -501,8 +501,13 @@ function showTray(message, html, on) {
   if ( on ) { const tray = trayOf(message); if ( tray ) (html.querySelector(".saga-card") ?? html.querySelector(".message-content")?.lastElementChild)?.after(tray); }
 }
 
+/** Whether this viewer may see what a message came to (not a blind roll, not a whisper they are no part of). */
+export const mayOpen = message => !!message && (message.isContentVisible !== false);
+
 /** Open or close the list of a message, wherever it is on the screen. */
 export function toggleTray(message) {
+  // (Rolled out of this viewer's sight, a blind roll: its answers are not opened either.)
+  if ( !mayOpen(message) ) return;
   const on = !open.has(message.id);
   if ( on ) open.add(message.id); else open.delete(message.id);
   for ( const html of document.querySelectorAll(`[data-message-id="${message.id}"]`) ) showTray(message, html, on);
@@ -512,9 +517,11 @@ const messageOf = args => { const el = args.find(x => (x instanceof Element) || 
 
 /** Called once, at init. */
 export function registerReactions() {
-  const entry = { label: "SAGA.Hud.showReactions", icon: '<i class="fa-solid fa-reply"></i>', visible: (...args) => { const m = messageOf(args); return !!m && !open.has(m.id) && (answersOn(m).length > 0); }, onClick: (...args) => toggleTray(messageOf(args)) };
+  const entry = { label: "SAGA.Hud.showReactions", icon: '<i class="fa-solid fa-reply"></i>', visible: (...args) => { const m = messageOf(args); return !!m && mayOpen(m) && !open.has(m.id) && (answersOn(m).length > 0); }, onClick: (...args) => toggleTray(messageOf(args)) };
   Hooks.on("getChatMessageContextOptions", (app, options) => { if ( !options.includes(entry) ) options.unshift(entry); });
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+    if ( message.isContentVisible === false ) return;
     html.querySelector("[data-saga-tray]")?.addEventListener("click", () => toggleTray(message));
     if ( open.has(message.id) ) showTray(message, html, true);
     // A card with many buttons shows the first of them, and the rest folded.

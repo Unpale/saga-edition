@@ -936,7 +936,8 @@ function callResults(id) {
   const out = new Map();
   for ( const message of game.messages ) {
     const r = message.flags?.[ID]?.roll;
-    if ( r?.call === id ) out.set(r.actor, r.total);
+    // (A roll its viewer may not see, a blind one, is known to be made and no more.)
+    if ( r?.call === id ) out.set(r.actor, (message.isContentVisible === false) ? null : r.total);
   }
   return out;
 }
@@ -950,15 +951,15 @@ function renderCall(message, html) {
   const skillName = key => game.i18n.localize(`SAGA.Skill.${key}`);
   const title = `${skillName(call.skill)}${call.alt ? ` ${U("call.or")} ${skillName(call.alt)}` : ""}${call.useName ? `: ${call.useName}` : ""}`;
   // With no DC the rolls are set against each other: the highest is marked.
-  const best = (call.dc === null && results.size > 1) ? Math.max(...results.values()) : null;
+  const seen = [...results.values()].filter(n => n !== null), best = (call.dc === null && seen.length > 1) ? Math.max(...seen) : null;
   const rows = call.actors.map(a => {
     const total = results.get(a.uuid);
     const actor = fromUuidSync(a.uuid);
-    const rolled = total !== undefined;
-    const verdict = !rolled ? "" : seesDc ? (total >= call.dc ? U("call.pass") : U("call.fail")) : (best !== null && total === best) ? U("call.highest") : "";
-    const good = rolled && seesDc ? total >= call.dc : null;
+    const rolled = total !== undefined, unseen = total === null;
+    const verdict = (!rolled || unseen) ? "" : seesDc ? (total >= call.dc ? U("call.pass") : U("call.fail")) : (best !== null && total === best) ? U("call.highest") : "";
+    const good = rolled && !unseen && seesDc ? total >= call.dc : null;
     return `<div class="sc-row"><b>${escape(a.name)}</b>
-      ${rolled ? `<span class="sc-fig">${total}</span>${verdict ? `<span class="${good === null ? "" : good ? "good" : "bad"}">${escape(verdict)}</span>` : ""}`
+      ${rolled ? `<span class="sc-fig">${unseen ? "?" : total}</span>${verdict ? `<span class="${good === null ? "" : good ? "good" : "bad"}">${escape(verdict)}</span>` : ""}`
         : (actor?.isOwner ? (call.alt ? [call.skill, call.alt].map(key => `<button type="button" class="sc-roll" data-saga-call-roll="${escape(a.uuid)}" data-skill="${key}">${escape(skillName(key))}</button>`).join("") : `<button type="button" class="sc-roll" data-saga-call-roll="${escape(a.uuid)}">${escape(U("call.roll"))}</button>`) : `<span class="sc-wait">${escape(U("call.waiting"))}</span>`)}</div>`;
   }).join("");
   html.classList.remove("saga-note-message");

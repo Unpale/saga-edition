@@ -97,7 +97,9 @@ async function nameMachine(actor, use) {
   const was = signatureMachineOf(actor), list = (await machinesFor(actor)).filter(a => a !== was);
   if ( !list.length ) return void ui.notifications.warn(T("noMachine", { name: actor.name }));
   const named = t => t ? game.i18n.localize(`SAGA.Yard.trait.${t}`) : "";
-  const got = await pick(list.map(a => ({ id: a.id, name: a.name, img: a.img, words: named(a.getFlag(ID, "trait")) })), use.name), machine = got ? game.actors.get(got.id) : null;
+  // (The search window orders by name: what the character built says so in its line, and "built" typed there finds it.)
+  const { builderOf } = await import("./yard.mjs"), mine = a => (builderOf(a).uuid === actor.uuid) ? T("builtByYou") : "";
+  const got = await pick(list.map(a => ({ id: a.id, name: a.name, img: a.img, first: !!mine(a), words: [mine(a), named(a.getFlag(ID, "trait"))].filter(Boolean).join(" \u00b7 ") })), use.name), machine = got ? game.actors.get(got.id) : null;
   if ( !machine ) return;
   const { traitsOn } = await import("./techtraits.mjs");
   const gear = gearOf(actor).filter(i => i.system.signature), losing = [...gear.flatMap(i => traitsOn(i, { set: true }).filter(u => u.system.off).map(u => u.name)), ...(was?.getFlag(ID, "traitSpare") ? [named(was.getFlag(ID, "traitSpare"))] : [])];

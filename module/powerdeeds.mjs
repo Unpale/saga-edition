@@ -262,6 +262,8 @@ export function registerPowerDeeds() {
     message.update({ [`flags.${ID}.roll.area`]: null, [`flags.${ID}.roll.missHalf`]: false, ...(message.flags[ID].damage ? { [`flags.${ID}.damage.area`]: null } : {}) });
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+    if ( message.isContentVisible === false ) return;
     const f = message.flags?.[ID], buttons = [];
     if ( !f ) return;
     const add = (owner, label, click) => { if ( fromUuidSync(owner ?? "")?.isOwner ) buttons.push({ label, click }); };

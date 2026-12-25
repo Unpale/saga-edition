@@ -18,6 +18,7 @@ import { addTool } from "./toolbar.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { FRIENDLY, accessResult } from "./slicing.mjs";
 import { changeCredits } from "./ledger.mjs";
+import { takenData } from "./loot-rules.mjs";
 
 const ID = "saga-edition";
 const T = (key, data) => data ? game.i18n.format(`SAGA.Chip.${key}`, data) : game.i18n.localize(`SAGA.Chip.${key}`);
@@ -162,6 +163,25 @@ export async function cashChip(item, asked = Infinity) {
 }
 const busy = new Set();
 
+/** A chip changes hands: it leaves the one for the other, with all that is on it. (Copied, as other gear is by a drop on a sheet, it would be the credits twice.) */
+async function hand({ item: uuid, to: toUuid }, user) {
+  const item = await fromUuid(uuid), to = await fromUuid(toUuid), from = item?.parent;
+  if ( !isChip(item) || !isPerson(from) || !isPerson(to) || (from === to) || !from.testUserPermission(user, "OWNER") || busy.has(uuid) ) return false;
+  busy.add(uuid);
+  try {
+    await to.createEmbeddedDocuments("Item", [takenData(item.toObject(), { id: foundry.utils.randomID() })], { keepId: true, sagaNoStack: true });
+    await item.delete();
+    return true;
+  }
+  finally { busy.delete(uuid); }
+}
+/** Hand a chip to somebody: done here for one's own people, by the GM's client for anybody else's. @returns {Promise<boolean>} */
+export async function handChip(item, to) {
+  const { name } = item, data = { item: item.uuid, to: to.uuid }, done = to.isOwner ? await hand(data, game.user) : await relay("chipHand", data);
+  if ( done ) ui.notifications.info(T("handed", { name, who: to.name }));
+  return done;
+}
+
 /** The bank looks at a chip that is used: a forged one that fails is gone. @returns {Promise<boolean>} whether it is accepted */
 async function holdsUp(item) {
   const forged = item.flags?.[ID]?.chipForged, fate = forged ? forgeFate(forged.margin) : "good", actor = item.parent;
@@ -298,7 +318,7 @@ const windowClass = () => Win ??= class ChipWindow extends foundry.applications.
       else if ( right || gm ) { body = `<div class="cash">${amount(T("draw"), s.credits)}</div>`; }
       if ( isLoaded(item) && !right ) body = `<h4>${esc(T("security"))}</h4><ol class="steps">${[0, 1, 2, FRIENDLY].map(n => `<li class="${(n < at) ? "past" : (n === at) ? "now" : ""}">${esc(game.i18n.localize(`SAGA.Console.attitude.${n}`))}</li>`).join("")}</ol><p class="hint warn">${esc(T("sliceSays"))}</p>${body}`;
       if ( isLoaded(item) ) foot = right ? button("cash", "cash") : button("slice", "slice") + (gm ? `<button type="button" class="saga-chip" data-do="cash">${esc(T("cash"))}</button>` : "");
-      foot += `<div class="more">${turn("add", "add")}${isLoaded(item) ? turn("forge", "forge") : ""}${gm ? turn("change", "change") : ""}</div>`;
+      foot += `<div class="more"><button type="button" class="saga-chip" data-do="hand">${esc(T("hand"))}</button>${turn("add", "add")}${isLoaded(item) ? turn("forge", "forge") : ""}${gm ? turn("change", "change") : ""}</div>`;
     }
     return `${head}<div class="body">${tiles.length ? `<div class="tiles n${tiles.length}">${tiles.join("")}</div>` : ""}${body}</div><footer class="form-footer">${foot}</footer>`;
   }
@@ -326,6 +346,11 @@ const windowClass = () => Win ??= class ChipWindow extends foundry.applications.
       return;
     }
     if ( this.busy ) return;
+    if ( what === "hand" ) {
+      const { pickFrom } = await import("./picker.mjs"), got = await pickFrom(people().filter(p => p.id !== this.actor.uuid), { title: T("handTo") }), to = got ? await fromUuid(got.id) : null;
+      if ( to && await handChip(this.item, to) ) this.close();
+      return;
+    }
     const who = this.locked ? this.who : null;
     if ( who && !who.name && ["load", "forge", "make", "change"].includes(what) ) return ui.notifications.warn(T("whom"));
     this.busy = true;
@@ -415,8 +440,22 @@ export function registerChips() {
     type: new foundry.data.fields.NumberField({ required: false, nullable: true, integer: true, min: 1, initial: null }) });
   addTool("sagaChips", { title: "SAGA.Chip.titles.make", icon: "fa-solid fa-credit-card", gm: true, open: () => openChips({ mode: "make" }) });
   onRelay("chipNote", chipNote);
+  onRelay("chipHand", hand);
+  // Dropped on somebody's sheet out of another's, a chip is handed over.
+  Hooks.on("dropActorSheetData", (actor, sheet, data) => {
+    const item = (data?.type === "Item") && data.uuid ? fromUuidSync(data.uuid) : null;
+    if ( !isChip(item) || !isPerson(item.parent) || !isPerson(actor) || (item.parent === actor) ) return;
+    if ( item.isOwner && actor.isOwner ) handChip(item, actor);
+    return false;
+  });
   Hooks.on("preCreateChatMessage", message => {
     if ( message.flags?.[ID]?.roll?.call === FORGING ) message.updateSource({ blind: true, whisper: game.users.filter(u => u.isGM).map(u => u.id) });
+  });
+  // What came of it is not on the card of one who may not see it. (Afterwards: the roll's card is drawn by another.)
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const roll = message.flags?.[ID]?.roll;
+    if ( (roll?.call !== FORGING) || message.isContentVisible ) return;
+    queueMicrotask(() => { const box = html.querySelector(".message-content"); if ( box ) box.innerHTML = `<div class="saga-card"><header class="sc-head"><b>${esc(roll.card?.title ?? message.flavor)}</b></header><p class="hint">${esc(T("unseen"))}</p></div>`; });
   });
   Hooks.on("renderActorSheetV2", onActorSheet);
   Hooks.on("renderItemSheetV2", onItemSheet);

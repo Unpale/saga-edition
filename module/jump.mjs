@@ -19,12 +19,22 @@
  * lasts, and out of it to the arrival. "Into Hyperspace" goes to the world's tunnel scene, and makes one where there is none.
  * Tokens are not moved from scene to scene: the GM places the ship or the crew at the destination.
  *
+ * A journey the party plots begins by itself: when an Astrogate check is settled (module/galaxy.mjs, the one place every plot passes),
+ * `plotted` has the active GM's client take everyone into the ship in hyperspace, whatever the check came to. There play goes on.
+ * The GM ends it: on a scene in hyperspace the window is "Leave Hyperspace", and the arrival is followed by the destination's
+ * location caption (module/caption.mjs). The window's own jump is for when nobody plots: an NPC's ship, the GM's choice.
+ *
  *     flags.saga-edition.jumpFrom on a scene: the scene the last jump to it started from (offered first for the way back).
- *     flags.saga-edition.jumpTunnel on a scene: it is the one "Into Hyperspace" made.
+ *     flags.saga-edition.jumpTunnel on a scene: it is the ship in hyperspace, where a plotted jump and "Into Hyperspace" lead: the one
+ *         made for it, or the scene the GM ticked in its settings ("The ship in hyperspace"; one in the world at a time).
+ *     flags.saga-edition.jumpTest on a ship, for trying it in a world others are in: { to: scene id, only: [user ids] } sends a
+ *         plotted jump of that ship to that scene and takes only those users.
  */
 import { addTool } from "./toolbar.mjs";
 import * as backdrops from "./backdrop.mjs";
 import { hear } from "./sounds.mjs";
+import { relay, onRelay } from "./relay.mjs";
+import { captionWaits, captionText, showCaption } from "./caption.mjs";
 
 const ID = "saga-edition";
 
@@ -101,7 +111,12 @@ export function scatter(count, random = Math.random) {
 /**
  * Whether this client goes along: everyone does when everyone is brought; otherwise those who look at the scene it starts from.
  */
-export const goes = ({ from, everyone }, viewed) => !!everyone || (!!from && (viewed === from));
+export const goes = ({ from, everyone, only = null }, viewed, me = "") => Array.isArray(only) ? only.includes(me) : (!!everyone || (!!from && (viewed === from)));
+
+/**
+ * Whether a ship that plots a jump takes the party along: the ship of the star chart, where the chart has one; else a ship players own or crew.
+ */
+export const ours = ({ chartShip = "", ship = "", playerOwned = false }) => chartShip ? (chartShip === ship) : !!playerOwned;
 
 /**
  * The destination that is offered first.
@@ -120,10 +135,12 @@ export function suggest(scenes, here, bound = "") {
   return "";
 }
 
-/** The scene "Into Hyperspace" goes to: the one made for it, else any that has the tunnel for its backdrop. Not the one the jump starts from. */
+/**
+ * The ship in hyperspace, where a plotted jump and "Into Hyperspace" lead: the scene that is marked as it (made for it, or ticked by the GM).
+ * A scene that only has the tunnel for its backdrop is not taken for it. Not the scene the jump starts from.
+ */
 export function tunnelOf(scenes, here) {
-  const found = scenes.filter(s => s.tunnel && (s.id !== here));
-  return (found.find(s => s.made) ?? found[0])?.id ?? "";
+  return scenes.find(s => s.made && (s.id !== here))?.id ?? "";
 }
 
 /* -------------------------------------------- */
@@ -171,20 +188,21 @@ function drawing(parent, calm) {
  * @param {() => number} o.age                     milliseconds since it began
  * @param {() => boolean} o.ready                  whether the destination's map is there
  * @param {boolean} [o.calm]
+ * @param {(over: boolean) => void} [o.done]       called when it ends: true when it played to its end
  * @returns {{stop: () => void}}
  */
-export function play({ parent, size, age, ready, calm = false }) {
+export function play({ parent, size, age, ready, calm = false, done = null }) {
   let d = null, arrived = null, frame = 0, stopped = false;
   const cover = sheet();
   cover.style.background = calm ? "#02040C" : "#A9C6F2";
-  const stop = () => { stopped = true; cancelAnimationFrame(frame); if ( d && !d.box.destroyed ) d.box.destroy({ children: true }); cover.style.opacity = "0"; if ( running?.stop === stop ) running = null; };
+  const stop = (over = false) => { if ( stopped ) return; stopped = true; cancelAnimationFrame(frame); if ( d && !d.box.destroyed ) d.box.destroy({ children: true }); cover.style.opacity = "0"; if ( running?.stop === stop ) running = null; done?.(over === true); };
   const step = () => {
     if ( stopped ) return;
     frame = requestAnimationFrame(step);
     const a = age();
     arrived ??= arrival(a, ready(), calm);
     const m = moment(a, calm, arrived);
-    if ( m.over ) return stop();
+    if ( m.over ) return stop(true);
     // The sheet: for the calm, the dimming itself; otherwise the light once it has opened over everything.
     cover.style.opacity = String(calm ? Math.max(0, m.veil) : (m.light > 0.5) ? ((m.light - 0.5) * 2) ** 1.5 : 0);
     if ( calm ) return;
@@ -224,9 +242,12 @@ const listed = () => game.scenes.map(s => ({ id: s.id, name: s.name, world: s.fl
 /** A jump was set off: whoever goes along sees it, and is at the destination when it is over. */
 function shown(data = {}) {
   const { from, to, at, everyone } = data, there = game.scenes.get(to);
-  if ( !there || !Number.isFinite(at) || !goes(data, canvas?.scene?.id ?? "") ) return;
+  if ( !there || !Number.isFinite(at) || !goes(data, canvas?.scene?.id ?? "", game.user.id) ) return;
   running?.stop();
+  // The destination's location caption waits for the arrival, and is shown once when it has played.
+  captionWaits(to);
   running = play({
+    done: () => { captionWaits(""); if ( canvas?.ready && (canvas.scene?.id === to) ) showCaption(captionText(there)); },
     calm: matchMedia("(prefers-reduced-motion: reduce)").matches,
     parent: () => (canvas?.ready && canvas.overlay && !canvas.overlay.destroyed) ? canvas.overlay : null,
     size: () => canvas.app.renderer.screen,
@@ -248,32 +269,67 @@ function shown(data = {}) {
  * @param {Scene} to                 the destination
  * @param {object} [o]
  * @param {boolean} [o.everyone]     the destination becomes the active scene, and every user goes; else only those who look at `from`
+ * @param {string[]} [o.only]        only these users go, wherever they look (for trying it out)
  */
-export async function jump(from, to, { everyone = true } = {}) {
+export async function jump(from, to, { everyone = true, only = null } = {}) {
   if ( !game.user.isGM || !from || !to || (from === to) ) return;
   // Everybody has the destination's pictures by the time the light covers the map.
   game.scenes.preload(to.id, { broadcast: true });
   if ( to.flags?.[ID]?.jumpFrom !== from.id ) await to.setFlag(ID, "jumpFrom", from.id);
-  const data = { from: from.id, to: to.id, everyone: !!everyone, at: game.time.serverTime + LEAD };
+  if ( Array.isArray(only) ) everyone = false;
+  const data = { from: from.id, to: to.id, everyone: !!everyone, ...(Array.isArray(only) ? { only } : {}), at: game.time.serverTime + LEAD };
   game.socket.emit(`system.${ID}`, { op: "jump", data });
   shown(data);
   // The party travels: the destination is the scene of play from the moment nobody sees the change. (One that is active already: all are called to it.)
   if ( everyone ) setTimeout(() => to.active ? to.pullUsers(game.users) : to.activate(), LEAD + TIMES.blind);
 }
 
-/** The scene in hyperspace: the world's own, or a new one the size of the scene the jump starts from. */
+/** The scene in hyperspace: the world's own, or a new one the size of the scene the jump starts from (the GMs are told they may choose another). */
 async function tunnelScene(from) {
   const id = tunnelOf(listed(), from.id);
   if ( id ) return game.scenes.get(id);
   const { width, height, padding, grid } = from.toObject();
-  return foundry.documents.Scene.implementation.create({ name: J("inHyperspace"), width, height, padding, grid, navigation: true, environment: { globalLight: { enabled: true } },
+  foundry.documents.ChatMessage.implementation.create({ whisper: game.users.filter(u => u.isGM).map(u => u.id), speaker: { alias: J("title") }, content: `<p>${esc(J("made", { name: J("inHyperspace") }))}</p>` });
+  return foundry.documents.Scene.implementation.create({ name: J("inHyperspace"), width, height, padding, grid, navigation: true, tokenVision: false, environment: { globalLight: { enabled: true } },
     flags: { [ID]: { jumpTunnel: true, backdrop: { kind: "hyperspace", seed: Math.floor(Math.random() * 1e9), options: {}, brightness: 100 } } } });
 }
 
-/** The GM's window: where to, who goes, and the button. */
+/** Whether a scene is in hyperspace: the ship in hyperspace, or any scene with the tunnel round it. */
+const inHyperspace = scene => !!scene?.flags?.[ID]?.jumpTunnel || isTunnel(scene);
+
+/**
+ * An Astrogate check was settled for this ship (any client): the party's ship jumps at once, by the active GM's client.
+ * Nothing when the party is in hyperspace already (the same plot checked again), or the ship is not the party's.
+ */
+export async function plotted(ship) {
+  if ( !ship ) return;
+  let chartShip = "";
+  try { chartShip = (await import("./galaxy.mjs")).stateNow().ship ?? ""; } catch ( err ) { chartShip = ""; }
+  const test = ship.flags?.[ID]?.jumpTest ?? null;
+  const crewed = (ship.system?.stations ?? []).some(st => st.actor && fromUuidSync(st.actor)?.hasPlayerOwner);
+  if ( !test && !ours({ chartShip, ship: ship.uuid, playerOwned: ship.hasPlayerOwner || crewed }) ) return;
+  // (With no GM connected there is nobody to carry it out: nothing happens, and nothing is said.)
+  if ( !game.users.activeGM ) return;
+  return relay("jumpAway", { ship: ship.uuid });
+}
+
+/** On the active GM's client: everyone into the ship in hyperspace. */
+async function away({ ship } = {}) {
+  const craft = ship ? await fromUuid(ship) : null, test = craft?.flags?.[ID]?.jumpTest ?? null;
+  // (Where the party is: the active scene; when it is tried out, the scene the first of those users looks at.)
+  const from = (test ? game.scenes.get(game.users.get(test.only?.[0])?.viewedScene) : null) ?? game.scenes.active ?? canvas?.scene;
+  if ( !from || inHyperspace(from) ) return false;
+  const to = (test ? game.scenes.get(test.to) : null) ?? await tunnelScene(from);
+  if ( !to || (to === from) ) return false;
+  await jump(from, to, { everyone: true, only: test?.only ?? null });
+  return true;
+}
+
+/** The GM's window: where to, who goes, and the button. On a scene in hyperspace it is the way out. */
 export async function openJump() {
   const from = canvas?.scene;
   if ( !game.user.isGM || !canvas?.ready || !from ) return;
+  const out = inHyperspace(from);
   const scenes = listed(), others = scenes.filter(s => s.id !== from.id);
   let bound = "";
   try { bound = (await import("./galaxy.mjs")).stateNow().course?.to ?? ""; } catch ( err ) { bound = ""; }
@@ -282,8 +338,8 @@ export async function openJump() {
   const content = `<div class="saga-attack saga-jump"><h4>${esc(J("where"))}</h4>
     <button type="button" class="saga-jump-to" data-pick style="display:flex;align-items:center;gap:8px;width:100%;height:auto;min-height:36px;justify-content:flex-start">${row()}</button>
     <div class="chips"><label class="saga-chip"><input type="checkbox" name="everyone" checked><span>${esc(J("everyone"))}</span></label></div>
-    <p class="hint">${esc(J("tokens"))}</p></div>`;
-  const did = await foundry.applications.api.DialogV2.wait({ window: { title: J("title"), icon: "fa-solid fa-shuttle-space" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content,
+    <p class="hint">${esc(out ? J("tokens") : `${J("plotted")} ${J("tokens")}`)}</p></div>`;
+  const did = await foundry.applications.api.DialogV2.wait({ window: { title: J(out ? "leave" : "title"), icon: "fa-solid fa-shuttle-space" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content,
     render: (event, dialog) => {
       const pick = dialog.element.querySelector("[data-pick]"), goButton = dialog.element.querySelector("button[data-action=go]");
       const show = () => { pick.innerHTML = row(); for ( const img of pick.querySelectorAll("img") ) Object.assign(img.style, { width: "54px", height: "30px", objectFit: "cover", border: "0", borderRadius: "2px" }); if ( goButton ) goButton.disabled = !to; };
@@ -294,8 +350,8 @@ export async function openJump() {
         if ( chosen ) { to = chosen.id; show(); }
       });
     },
-    buttons: [{ action: "go", label: J("go"), icon: "fa-solid fa-angles-right", default: true, callback: (event, button) => ({ how: "go", everyone: button.form.elements.everyone.checked }) },
-      ...(isTunnel(from) ? [] : [{ action: "tunnel", label: J("into"), icon: "fa-solid fa-shuttle-space", callback: (event, button) => ({ how: "tunnel", everyone: button.form.elements.everyone.checked }) }])] });
+    buttons: [{ action: "go", label: J(out ? "leave" : "go"), icon: "fa-solid fa-angles-right", default: true, callback: (event, button) => ({ how: "go", everyone: button.form.elements.everyone.checked }) },
+      ...(out ? [] : [{ action: "tunnel", label: J("into"), icon: "fa-solid fa-shuttle-space", callback: (event, button) => ({ how: "tunnel", everyone: button.form.elements.everyone.checked }) }])] });
   if ( !did?.how ) return;
   const there = (did.how === "tunnel") ? await tunnelScene(from) : game.scenes.get(to);
   if ( !there ) return ui.notifications.warn(J("choose"));
@@ -305,6 +361,24 @@ export async function openJump() {
 /** Called at init. */
 export function registerJump() {
   addTool("sagaJump", { title: "SAGA.Jump.title", icon: "fa-solid fa-shuttle-space", open: () => openJump(), gm: true });
+  onRelay("jumpAway", away);
+  // The ship in hyperspace: a tick in a scene's settings, under the location caption.
+  Hooks.on("renderSceneConfig", (app, html) => {
+    const root = (html instanceof HTMLElement) ? html : html?.[0], tab = root?.querySelector('.tab[data-tab="basics"]') ?? root?.querySelector("form") ?? root;
+    if ( !tab || root.querySelector(".saga-scene-hyperspace") ) return;
+    const box = document.createElement("fieldset"), id = `${app.id}-hyperspace`, after = root.querySelector(".saga-scene-caption") ?? tab.querySelector(":scope > fieldset");
+    box.className = "saga-scene-hyperspace";
+    box.innerHTML = `<legend>${esc(J("shipLegend"))}</legend><div class="form-group"><label for="${id}">${esc(J("ship"))}</label><div class="form-fields"><input type="checkbox" id="${id}" name="flags.${ID}.jumpTunnel"></div></div>`;
+    box.querySelector("input").checked = !!app.document.flags?.[ID]?.jumpTunnel;
+    if ( after ) after.after(box); else tab.append(box);
+  });
+  // One scene in the world is the ship in hyperspace: ticking one unticks the other, and gives it the tunnel round it if it has no backdrop.
+  // (On the client of whoever ticked it.)
+  Hooks.on("updateScene", (scene, changed, options, userId) => {
+    if ( (userId !== game.user.id) || !game.user.isGM || (changed.flags?.[ID]?.jumpTunnel !== true) ) return;
+    for ( const other of game.scenes ) if ( (other !== scene) && other.flags?.[ID]?.jumpTunnel ) other.update({ [`flags.${ID}.jumpTunnel`]: false });
+    if ( !backdrops.backdropOf(scene)?.kind ) backdrops.setBackdrop(scene, { kind: "hyperspace", seed: Math.floor(Math.random() * 1e9), options: {}, brightness: 100 });
+  });
   Hooks.once("ready", () => {
     game.socket.on(`system.${ID}`, ({ op, data } = {}) => { if ( op === "jump" ) shown(data); });
     // A jump used to change a scene's backdrop and keep what it had: that is gone. What was kept is dropped; the backdrop a scene has now stays.

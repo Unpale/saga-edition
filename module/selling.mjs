@@ -13,6 +13,8 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 /** What can be sold: gear of a price, not an upgrade fitted to something. */
 const SELLABLE = ["weapon", "armor", "equipment", "upgrade"];
 export const sellable = item => !!item && SELLABLE.includes(item.type) && (((Number(item.system.cost) || 0) > 0) || (chartedWorth(item) > 0)) && !item.system.fittedTo && !item.system.useOnly;
+/** What is still on a credit chip (chips.mjs): sold with it, that would be lost, so such a chip is not sold. */
+export const stillOn = item => item?.system?.holdsCredits ? Math.max(0, Number(item.system.credits) || 0) : 0;
 /** A route the party charted themselves (navdata.mjs) fetches what the GM says it is worth, no more and no less; nothing while the GM has said nothing. */
 export const chartedWorth = item => (item?.flags?.[ID]?.nav?.source === "mapped") ? Math.max(0, Math.floor(Number(item.flags[ID].nav.worth) || 0)) : 0;
 
@@ -47,12 +49,13 @@ async function howMany(item) {
 /** Sell so many of it, once its owner is sure: a stack asks how many, anything else whether. */
 export async function sell(actor, item, count = null) {
   if ( !game.user.isGM && (await import("./shop.mjs")).locked() ) return ui.notifications.warn(L("closed"));
+  if ( stillOn(item) ) return ui.notifications.warn(L("loaded", { name: item.name, amount: money(stillOn(item)) }));
   if ( count === null ) {
     if ( (item.system.quantity ?? 1) > 1 ) count = await howMany(item);
     else count = (await foundry.applications.api.DialogV2.confirm({ window: { title: L("title"), icon: "fa-solid fa-coins" }, rejectClose: false,
       content: `<p>${esc(L("ask", { what: item.name, price: money(saleOf(item, 1)) }))}</p>` })) ? 1 : null;
   }
-  if ( !count || !actor.items.has(item.id) ) return;
+  if ( !count || !actor.items.has(item.id) || stillOn(item) ) return;
   const price = saleOf(item, count), what = named(item, count);
   const { changeCredits } = await import("./ledger.mjs");
   await changeCredits(actor, price, L("why", { what }));

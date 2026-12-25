@@ -15,7 +15,7 @@ const P = (key, data) => data ? game.i18n.format(`SAGA.Picker.${key}`, data) : g
 export function searchList(list, query) {
   const q = String(query ?? "").trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
   const hay = e => e.hay ?? `${e.name} ${e.words ?? ""}`.toLowerCase();
-  return list.filter(e => words.every(w => hay(e).includes(w))).sort((a, b) => (Number(!a.name.toLowerCase().startsWith(q)) - Number(!b.name.toLowerCase().startsWith(q))) || a.name.localeCompare(b.name));
+  return list.filter(e => words.every(w => hay(e).includes(w))).sort((a, b) => (Number(!!b.first) - Number(!!a.first)) || (Number(!a.name.toLowerCase().startsWith(q)) - Number(!b.name.toLowerCase().startsWith(q))) || a.name.localeCompare(b.name));
 }
 
 class Picker extends foundry.applications.api.ApplicationV2 {

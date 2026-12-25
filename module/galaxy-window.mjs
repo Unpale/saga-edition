@@ -8,6 +8,7 @@ import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, vis
 
 import { LANES } from "./galaxy-grid.mjs";
 import { lanesOf } from "./navdata.mjs";
+import { systemsBar, drawSystems, systemsClick, systemsInput, systemsDrawn, registerSystems, pointWorld, shownPoints } from "./galaxy-systems.mjs";
 import { groundOf, groundHTML, groundTools, groundAct, groundClick, groundStyle, spotFor, markTier, groundView, territoryOf } from "./galaxy-chart.mjs";
 
 const ID = "saga-edition";
@@ -103,7 +104,8 @@ export function chartHTML(data, ui, env) {
       <div class="facts">${tile(facts.gravity, G("fact.gravity"))}${tile(facts.atmosphere, G("fact.atmosphere"))}${tile(facts.climate, G("fact.climate"))}</div>
       ${(gm && sel.hazard) ? `<div class="saga-known"><span>${esc(G("airIs", { hazard: sel.hazard.name }))}</span></div>` : ""}
       ${days.length ? `<div class="saga-known">${days.map((n, i) => `<span>${esc(G(i ? "day" : "arrivedDay", { n }))}</span>`).join("")}</div>` : `<p class="hint">${esc(G("unvisited"))}</p>`}
-      ${(recourse || (gm && ui.edit)) ? `<div class="chips">${recourse ? `<button type="button" class="saga-chip" data-act="course"><span>${esc(G("setCourse", { name: sel.name }))}</span></button>` : ""}
+      ${(recourse || gm) ? `<div class="chips">${recourse ? `<button type="button" class="saga-chip" data-act="course"><span>${esc(G("setCourse", { name: sel.name }))}</span></button>` : ""}
+        ${gm ? `<button type="button" class="saga-chip${shownPoints().includes(sel.name) ? " on" : ""}" data-act="sysPointSel" aria-pressed="${shownPoints().includes(sel.name)}"><span>${esc(G("sys.point"))}</span></button>` : ""}
         ${(gm && ui.edit) ? `<button type="button" class="saga-chip" data-act="world"><span>${esc(G("edit.world"))}</span></button>${(away && !jumping) ? `<button type="button" class="saga-chip" data-act="here"><span>${esc(G("edit.here"))}</span></button>` : ""}` : ""}</div>` : ""}`;
   }
   else if ( !data.worlds.length ) survey = `<p class="hint">${esc(G(gm ? "emptyGM" : "empty"))}</p>`;
@@ -117,7 +119,7 @@ export function chartHTML(data, ui, env) {
     <button type="button" class="saga-chip${ui.edit ? " on" : ""}" data-act="edit" aria-pressed="${!!ui.edit}"><span><i class="fa-solid fa-compass-drafting" inert></i> ${esc(G("edit.title"))}</span></button></div>` : "";
 
   return `<div class="galaxy${data.map.img ? "" : " bare"}">
-    <div class="chart">${plateHTML(data, ui, now)}${tools}${gm ? groundTools(data, ui) : ""}${ui.adding ? `<p class="prompt">${esc(G("edit.where"))}</p>` : ""}</div>
+    <div class="chart">${plateHTML(data, ui, now)}<canvas class="systems" aria-hidden="true"></canvas><div class="sysrings"></div>${systemsBar(data, ui, gm)}${tools}${gm ? groundTools(data, ui) : ""}${ui.adding ? `<p class="prompt">${esc(G("edit.where"))}</p>` : ""}</div>
     <aside class="deck"><div class="pos"><span class="cap">${esc(G("position"))}</span>${position}</div>${ship}${leg}${survey}${main ? `<footer>${main}</footer>` : ""}</aside>
   </div>`;
 }
@@ -153,15 +155,20 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     content.innerHTML = result;
     content.onclick = event => this.#click(event);
     content.onpointerdown = event => this.#grab(event);
+    content.oninput = event => systemsInput(this, event);
     // The wheel, or a pinch on a touchpad, zooms about the pointer.
     content.onwheel = event => {
       const chart = event.target.closest(".chart");
-      if ( !chart ) return;
+      if ( !chart || event.target.closest(".sysbar") ) return;
       event.preventDefault();
       this.#zoom(this.view.k * Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0015)), event);
     };
     this.#show();
+    systemsDrawn(this);
   }
+
+  /** The view changed from outside (a glide to a system). */
+  look(view) { this.#show(view); }
 
   /** The view put on the chart as it is drawn now. */
   #show(view = this.view) {
@@ -169,7 +176,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     if ( !plate ) return;
     plate.style.setProperty("--k", 1);
     const fit = { w: plate.offsetWidth, h: plate.offsetHeight }, room = { w: chart.clientWidth, h: chart.clientHeight };
-    this.view = panWithin(view, fit, room);
+    this.view = panWithin(view, fit, room); this.fit = fit;
     plate.style.setProperty("--k", this.view.k);
     plate.style.setProperty("--fit", `${fit.w}px`); plate.style.setProperty("--fith", `${fit.h}px`);
     plate.dataset.tier = (this.view.k < 1.7) ? 0 : (this.view.k < 3.4) ? 1 : 2;
@@ -177,6 +184,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomOut"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomIn"]').disabled = this.view.k >= 8;
+    drawSystems(this);
   }
 
   /** Zoom to a size about where a pointer is (about the middle with none). */
@@ -191,6 +199,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
   async #click(event) {
     const plate = event.target.closest(".plate"), b = event.target.closest("button"), ui = this.ui;
     if ( this.dragged ) { this.dragged = false; return; }
+    if ( await systemsClick(this, event) ) return;
     if ( await groundClick(this, event) ) return;
     if ( await groundAct(this, b?.dataset.act) ) return;
     // A new world, where the GM points.
@@ -214,6 +223,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
         img.onerror = () => save({ ...stateNow(), map: { img: path, w: 16, h: 10 } });
         img.src = path;
       } }).render({ force: true });
+      case "sysPointSel": return sel ? pointWorld(sel.id) : null;
       case "world": return sel ? this.#world(sel, false) : null;
       case "here": return sel ? save({ ...data, at: sel.id, course: null }) : null;
       case "ship": return this.#ship(data);
@@ -236,7 +246,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
   /** A drag on the chart moves the view; in cartography a drag that starts on a world's mark moves that world instead. */
   #pan(event) {
     const chart = event.target.closest(".chart");
-    if ( !chart || event.target.closest(".tools, .zoom") ) return;
+    if ( !chart || event.target.closest(".tools, .zoom, .sysbar, .sysring") ) return;
     const touches = this.#touches, from = { ...this.view }, start = { x: event.clientX, y: event.clientY };
     touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
     let moved = false, spread = 0;
@@ -362,6 +372,8 @@ export function openGalaxy({ edit = false } = {}) {
 
 /** The chart changed, or the clock moved: an open window shows it. */
 export function redraw() { if ( open?.rendered ) open.render(); }
+/** The chart, if this user has it open. */
+export const chartOpen = () => open?.rendered ? open : null;
 
 /** Its button in the game settings, for the GM: the window in cartography. */
 class GalaxySetup extends foundry.applications.api.ApplicationV2 {
@@ -372,6 +384,7 @@ class GalaxySetup extends foundry.applications.api.ApplicationV2 {
 export function registerGalaxyMenu() {
   game.settings.registerMenu(ID, "galaxySetup", { name: "SAGA.Galaxy.title", label: "SAGA.Galaxy.menu", hint: "SAGA.Galaxy.menuHint", icon: "fa-solid fa-compass-drafting", type: GalaxySetup, restricted: true });
   Hooks.on("updateWorldTime", () => redraw());
+  registerSystems();
 }
 
 /* -------------------------------------------- */

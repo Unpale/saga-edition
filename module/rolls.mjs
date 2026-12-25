@@ -563,13 +563,15 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   const buttons = [];
   // A grab or an attempt to disarm deals no damage, unless something of the attacker's says what damage it then does.
   const harmless = attack && ["grapple", "disarm"].some(key => context.when.includes(key) && !reminders.some(r => String(r.target ?? "").startsWith("damage.") && (r.when ?? []).includes(key) && r.when.every(k => context.when.includes(k)) && (!r.group || (group && (r.group.trim().toLowerCase() === group.trim().toLowerCase())))));
-  if ( item && !helping && !harmless ) {
+  // (Or an option taken for this attack says that a hit with it deals none: a field of the option's own line.)
+  const gentle = attack && reminders.some(r => r.item && (choices?.sources ?? []).includes(r.source) && actor.items.get(r.item)?.system.modifiers?.[r.index]?.noDamage);
+  if ( item && !helping && !harmless && !gentle ) {
     buttons.push(`<button type="button" data-saga-damage="normal">${game.i18n.localize("SAGA.Roll.rollDamage")}</button>`);
     // A double weapon's other end has damage of its own. (An attack made with that end deals that, and has no button for the first.)
     if ( item.system.damage2 && !asClub && !choices?.secondEnd ) buttons.push(`<button type="button" data-saga-damage="second">${game.i18n.localize("SAGA.Roll.rollDamageSecond")}</button>`);
     if ( crit && !area ) buttons.push(`<button type="button" data-saga-damage="crit">${game.i18n.localize("SAGA.Roll.rollCritDamage")}</button>`);
   }
-  const damageKinds = (item && !helping && !harmless) ? ["normal", ...((item.system.damage2 && !asClub && !choices?.secondEnd) ? ["second"] : []), ...((crit && !area) ? ["crit"] : [])] : [];
+  const damageKinds = (item && !helping && !harmless && !gentle) ? ["normal", ...((item.system.damage2 && !asClub && !choices?.secondEnd) ? ["second"] : []), ...((crit && !area) ? ["crit"] : [])] : [];
   // A Force Point is spent after seeing the roll: a button on the card, for a character that has Force Points.
   if ( actor.system.forcePoints ) buttons.push(forceButton());
   offers.forEach((offer, i) => buttons.push(`<button type="button" data-saga-offer="${i}">${escape(offer.label)}</button>`));
@@ -588,7 +590,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   const made = await roll.toMessage({
     speaker: speakerFor(actor),
     flavor: escape(flavor),
-    flags: { [ID]: { roll: { actor: actor.uuid, round: fight ? `${fight.id}.${fight.round}` : "", turn: fight ? `${fight.id}.${fight.round}.${fight.turn}` : attack ? turnKey() : "", critRange: attack ? critRange : null, item: item?.id ?? null, itemFrom: item?.flags?.[ID]?.borrowed ?? "", targets, group, weaponNames: choices?.weaponNames ?? [], tags: choices?.tags ?? [], offers, asClub, aimed, stun, thrown, secondEnd: !!choices?.secondEnd && !!item?.system.damage2 && !asClub, when: [...(choices?.when ?? []), ...run, ...(beatBy5 ? ["beatBy5"] : []), ...(beatsFort ? ["beatsFortitude"] : [])], sources: choices?.sources ?? [...new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean))], distance: choices?.distance ?? null, allies: choices?.allies ?? null, damageType: choices?.damageType ?? "", area: struck?.targets ?? null,
+    flags: { [ID]: { roll: { actor: actor.uuid, round: fight ? `${fight.id}.${fight.round}` : "", turn: fight ? `${fight.id}.${fight.round}.${fight.turn}` : attack ? turnKey() : "", critRange: attack ? critRange : null, ...(gentle ? { noDamage: true } : {}), item: item?.id ?? null, itemFrom: item?.flags?.[ID]?.borrowed ?? "", targets, group, weaponNames: choices?.weaponNames ?? [], tags: choices?.tags ?? [], offers, asClub, aimed, stun, thrown, secondEnd: !!choices?.secondEnd && !!item?.system.damage2 && !asClub, when: [...(choices?.when ?? []), ...run, ...(beatBy5 ? ["beatBy5"] : []), ...(beatsFort ? ["beatsFortitude"] : [])], sources: choices?.sources ?? [...new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean))], distance: choices?.distance ?? null, allies: choices?.allies ?? null, damageType: choices?.damageType ?? "", area: struck?.targets ?? null,
       name: flavor, total: roll.total, natural, verdict, gains: choices?.gains ?? null, fixedDamage: choices?.fixedDamage ?? null, call: choices?.call ?? null, areaIn: area ?? null, damageKinds, initiative, maim: !!choices?.maim, forceDie: choices?.forceDie ?? null, power: choices?.power ?? null, ship: choices?.ship ?? null,
       // What an effect used up by this attack said of its damage: the damage roll from this card still has it.
       carried,
@@ -2321,6 +2323,8 @@ function coverFieldset(covers, kind, bare = false) {
 
 /** Roll a weapon's damage. A critical hit doubles it. */
 export async function rollWeaponDamage(actor, item, { crit = false, asClub = false, aimed = false, area = null, stun = false, second = false, damageType = "", thrown = false, when = [], sources = [], distance = null, allies = null, maim = false, carried = [], into = null, tags = [], fixed = null } = {}) {
+  // (An attack made so as to deal no damage has none to roll.)
+  if ( into?.flags?.[ID]?.roll?.noDamage ) return null;
   const context = { ...rollContext(actor), tags, when: [...(aimed ? ["aim"] : []), ...when], sources: new Set(sources), riders: new Set(sources), distance, allies };
   // An option chosen in place of what other items add to the damage: their lines are left out of it.
   const reminders0 = actor.system.modifiers.reminders, instead = new Set(reminders0.filter(r => sources.includes(r.source) && r.insteadOf?.length).flatMap(r => r.insteadOf.map(n => String(n).trim().toLowerCase())));

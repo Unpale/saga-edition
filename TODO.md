@@ -24,8 +24,6 @@ Things decided on but not built yet.
 
 - Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.
 - The opening crawl has been run with one player, not with several on separate computers.
-- A craft's maker is not kept, so the rule that one maker's stock craft have five spare emplacement points is
-  applied only to the craft named for it.
 - Craft and droids already in a world keep the escape pods and spare points they had: only the compendium was
   given the new figures.
 - Nothing stops an item's owner, a droid or a craft being used while it is on a project; hired workers on a
@@ -294,11 +292,6 @@ Things decided on but not built yet.
 - **Placed devices.** A force cage, a man trap and a shield cage are put down on the map from their Use button: crossing a
   cage's edge shocks, coming into a trap holds. Taking one down is deleting its region. A plasma bridge is words.
 
-## Cybernetics and implants
-
-- **No more advanced cybernetics for a body part** after one was rejected there: body parts are not tracked.
-- **The Natural Weapon bio-implant** grows a weapon of 1d6, slashing or piercing; bludgeoning, which it also may be, is not offered.
-
 ## Backgrounds and destinies
 
 - **Two world settings.** "Destinies" (on by default) and "Optional rule: backgrounds" (off by default): a world may
@@ -328,9 +321,6 @@ Things decided on but not built yet.
 
 - **Fitting a system.** Each kind of system has a button for its check on the droid tab (a processor has two): it
   is rolled by a character trained in the skill, the droid itself at -5. Nothing is fitted or removed by the roll.
-- **Maintenance checks.** Running hours are not counted: the droid tab says the rule (a recharge every 100 hours, then an
-  Endurance check each hour, DC 10 + the hours over) and has the check, at the DC the GM says. Failing moves the droid -1
-  persistent step, which a recharge takes off.
 - **Restraining bolt.** Switching it on holds the droid still. Attaching or removing it, and a heuristic droid
   working its own loose, are skill uses.
 - **Reprogramming, memory wipes and moving a memory to a new chassis** are skill uses against the droid's Will
@@ -353,7 +343,7 @@ Things decided on but not built yet.
 - **Starship maneuvers.** 27 in their compendium, kept on the Starship tab and used from a seat. What each does is a field, and it is
   done: attacks and runs are made at once with their bonus, dogfights started and left, shields angled, a gunner's hits hamper the
   target until an engineer repairs them. Still words: where the craft moves. The reaction maneuvers are offered at their moment. A Force Point does
-  not buy one back; Combat Thrusters letting a space transport's pilot use them is not checked; a generic crew has none.
+  not buy one back; Combat Thrusters letting a space transport's pilot use them is not checked.
 - **A whole ship.** Fire all batteries, Focused Fire, Tactical Fire and Battlefield Effects are orders at the top of the Crew tab and
   at the commander's seat. In words only: Smoker's concealment (a line on the Stealth check says when it is had).
 - **Talents and feats aboard.** Those that bear on a vehicle count by themselves or are offered when they can be used. In words only:
@@ -363,7 +353,6 @@ Things decided on but not built yet.
   the Colossal size bonus, the trained pilot's +2 left out, a droid's size or Hardened Systems left out of its threshold).
   Craft with a named ace keep a generic crew, so their blocks' attacks and initiative run higher.
 - **Fighter groups.** Each weapon deals the worst damage of that weapon among the group's craft. Its craft share the leader's space.
-- **Force Points on a generic crew's rolls.** An empty station's rolls are plain: a generic crew has none.
 - **Vehicles compendium.** 451 craft: 119 planetary vehicles and 332 starships, each built from its statistics
   block, with its weapons, shields and hyperdrive as systems and a station for each crew member who fires. The
   block's own figures are kept on the actor (`flags.saga-edition.listed`); 407 agree with what the system works
@@ -381,73 +370,6 @@ Things decided on but not built yet.
     named (12), cover (7), armor (4). Left at the default, with a note.
   - **Other ways of moving** are a list on the craft (7 have one: climbing walkers, walking wheel bikes and droid fighters);
     "immobile in firing mode" is words. **Vehicle templates (7), weaknesses and immunities**: no field.
-## Space backdrops
-
-Animated backdrops for starship scenes, drawn by code (no image files shipped). Set up in the scene's settings: one
-choice of look, with a seed so a scene always looks the same. Each player may switch the animation to a still picture.
-Scenery only at first; tying a nebula or an asteroid field to the hazard zones comes afterwards.
-Build first, and show in the game before the rest: the stars, one planet from a picture, and the jump.
-
-- **A planet from the GM's picture.** The GM picks a flat picture of the planet (it does not turn), its size and its
-  place on the map, then the world's details: atmosphere and its colour, clouds, the nearby sun or suns and where they
-  are. Day and night follow by themselves from where the suns are: the shadow on the far side, the atmosphere glowing on
-  the lit edge, both lights counted with two suns. Pictures stay in the GM's own world; the system ships only planets
-  made by code (rocky, desert, ice, ocean, jungle, gas).
-- **Quiet and vast.** Deep field (layers of stars, the band of the galaxy, one star pulsing); galactic rim (half stars,
-  half void, one far spiral galaxy); binary sunrise over a planet's edge.
-- **Close to something huge.** Low orbit (cloud bands, city lights on the night side); gas giant (striped storms, a great
-  oval storm, lightning inside); ring plane (ice and rock streaming past, the planet's shadow across them); shattered moon.
-- **Colour and cloud.** Emission nebula (pillars of red and gold gas); blue reflection nebula; dark nebula; supernova remnant.
-- **Dangerous places.** Asteroid field (rocks tumbling at several depths); ion storm (lightning, the map flashing);
-  black hole (bright ring, the stars behind it bent); pulsar (a sweeping beam); comet crossing over minutes.
-- **Signs of others.** Battle graveyard (dead hulks, sparks, debris); shipyard or station with running lights and
-  traffic; mined approach (blinking red points).
-- **In motion.** Hyperspace tunnel as a backdrop for scenes in transit; atmospheric entry; solar flare.
-- **The jump moment.** An effect the GM sets off from GM Tools: the stars stretch into lines, then the scene arrives.
-  A jump can change the backdrop in the same move (from the tunnel to a planet's orbit), so arriving is one click.
-- **Strange and rare.** Crystal field scattering starlight; a nebula that pulses as if breathing; twin worlds joined by
-  a bridge of glowing gas.
-
-- **Centre the map on a ship.** A GM action: pick a ship, and everything on the map is shifted so that ship sits in the
-  middle again. When the heroes run for it, the fight goes on without the GM moving the whole battle by hand.
-
-Not wanted: a fleet engagement in the far distance; light from the scenery on the ships, explosions lighting the
-surroundings, lasting wreckage, depth when panning, engine trails, a drifting battle, arrival streaks, slow changes over
-a fight, sounds for each scenery, saved presets, a random scenery.
-
-## Around the table
-
-- **Mission briefing table.** A holographic display of a picture the GM chooses (a base, a planet, a ship), with markers
-  the GM drops on it while the plan is talked through.
-- **Galaxy map with a route.** The GM clicks the destination; the astrogation check is rolled, and the route is drawn
-  with the time the journey takes (travel is never instant). Every world the party has arrived at stays marked, with the
-  date of the visit. Where the ship really comes out, and whatever happens on
-  the way, is the GM's to say: the map offers no events of its own.
-- **Start-of-session screen.** Shown when a session begins: what the party did last time (enemies defeated, critical
-  hits, Force Points spent, credits earned, experience awarded), gathered by itself during that session. Beside it,
-  news: two or three headlines the GM types before the session, shown as a news feed. The look of this screen matters
-  most: design it with care before building.
-- **Location caption.** One text field in a scene's settings (the place, the time of day): when the scene comes up, the
-  line fades in at the bottom for a few seconds.
-- **Contacts page.** A page the party shares: the people they have met, each with a portrait, where they were met and
-  how they feel about the party (the attitude already tracked). The GM adds somebody with one click from their token.
-- **End of a fight.** First find out what already happens when a fight ends (uses per encounter reset, and the rest);
-  then fill what is missing, and open the looting of the defeated from there.
-- **The whole of Foundry in the system's look.** Style the rest of the program (sidebar, chat, windows, dialogs, hotbar,
-  scene controls, settings) to the system's sci-fi look, by STYLE.md; with a switch to turn it off.
-- **Looting the dead.** On any dead enemy's token: take what it was carrying, by what is on its sheet. A weapon taken
-  this way brings no licence with it: whoever takes one of a kind they hold no licence for carries it unlicensed.
-- **Planet arrival card.** When the party arrives at a world, the players see a card with its facts: gravity, atmosphere,
-  climate. Those facts then hold for scenes on that world by themselves, through the gravity and atmosphere rules already
-  built. Goes with the galaxy map and uses the planet's picture.
-- **Sensor scan card.** Scanning a ship with Use Computer gives a card of what the scan found, exactly as the rules for
-  using sensors have it (read the rule first: what each result reveals, the action, the range, what hinders it).
-- **The ship's sheet as the crew's display.** In a space fight the vehicle sheet must be enough for the whole crew:
-  shields, hull, condition and who sits at which station at a glance. Go through it with that in mind and improve it
-  where it falls short; no separate panel.
-
-Not wanted: events offered on a hyperspace route; a special action for boarding (done by hand).
-
 ## The Force
 
 - **Force powers.** 89 powers. Using one rolls Use the Force, sets it against the target's defense where the

@@ -43,7 +43,8 @@
         "confirm": true,
         "state": [],
         "dice": 0,
-        "replaces": true
+        "replaces": true,
+        "noDamage": true
       }
     ],
     "effects": [

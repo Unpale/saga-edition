@@ -1400,6 +1400,8 @@ export function registerTriggers() {
     }
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+    if ( message.isContentVisible === false ) return;
     const t = message.flags?.[ID]?.triggers;
     for ( const button of html.querySelectorAll("[data-saga-trigger]") ) {
       const o = t?.list?.[Number(button.dataset.sagaTrigger)], actor = t ? fromUuidSync(t.actor) : null, item = (o?.from ? fromUuidSync(o.from) : actor)?.items?.get(o?.item);

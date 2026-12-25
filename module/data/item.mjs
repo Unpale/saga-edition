@@ -248,6 +248,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   differentTargets: new f.BooleanField(),
   // It holds only if the roll it is on comes to at least this much (an attack that must reach a set Reflex Defense to ignore cover). 0: always.
   minTotal: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+  // An option of an attack: taken, a hit with that attack deals no damage (its card offers none).
+  noDamage: new f.BooleanField(),
   // Here because its item is an heirloom (heirloom.mjs): said of every roll, not only those with this weapon, and all such lines of an item share their uses.
   heirloom: new f.BooleanField(),
   // Using it raises the Dark Side Score by this much.

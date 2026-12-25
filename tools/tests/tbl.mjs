@@ -61,11 +61,28 @@ eq("one without markers takes no room", turn("b"), ["b", [2, 3], []]);
 eq("what was kept before there was a list", B.turnTo({ shown: "", img: "a", marks: [1] }, "b"), { img: "b", marks: [], kept: [{ img: "a", marks: [1] }] });
 for ( let i = 0; i < 40; i++ ) { turn(`p${i}`); b.marks = [i]; }
 eq("the oldest are forgotten", [b.kept.length, b.kept[0].img, b.kept.at(-1).img], [B.KEEP, `p${39 - B.KEEP}`, "p38"]);
+const plan = { title: "Raid ", id: "j", img: "a", marks: [{ id: "m", n: 1, kind: "", x: 0.5, y: 0.5 }], kept: [], open: false };
+eq("nothing but the content counts as a change", [B.sameTable(plan, { ...plan, title: "Raid", id: "k", out: "z" }), B.sameTable(plan, { ...plan, marks: [] }), B.sameTable(plan, { ...plan, kept: [{ img: "b", marks: plan.marks }] }), B.sameTable({ title: "", img: "", marks: [], kept: [] }, null)], [true, false, false, true]);
+const up = { shown: "s", open: true, img: "a", marks: [{ id: "g", n: 1, kind: "", x: 0, y: 0 }] }, ann = { by: "u1", who: "Ann" }, bob = { by: "u2", who: "Bob" };
+const one = B.theirDeed(up, ann, { do: "place", img: "a", id: "p", kind: "exit", x: 0.5, y: 0.5 }), both = { ...up, marks: one };
+eq("a player's own marker, with a number of its own", one[1], { id: "p", n: 1, kind: "exit", x: 0.5, y: 0.5, by: "u1", who: "Ann" });
+eq("theirs to move and take off", [B.theirDeed(both, ann, { do: "move", img: "a", id: "p", x: 1, y: 0 })[1].x, B.theirDeed(both, ann, { do: "drop", img: "a", id: "p" }).length], [1, 1]);
+eq("nobody else's, and not the GM's", [B.theirDeed(both, bob, { do: "drop", img: "a", id: "p" }), B.theirDeed(both, bob, { do: "move", img: "a", id: "g", x: 1, y: 1 }), B.theirDeed(both, bob, { do: "place", img: "a", id: "g", x: 1, y: 1 })], [null, null, null]);
+eq("only while they may, on what is up, and nothing else", [{ open: false }, { shown: "" }, { img: "b" }].map(x => B.theirDeed({ ...both, ...x }, ann, { do: "drop", img: "a", id: "p" })).concat(B.theirDeed(both, ann, { do: "clear", img: "a", id: "p" })), [null, null, null, null]);
+eq("the GM's keep their own count", B.placeMark(one, { id: "h", x: 0, y: 0 }).at(-1).n, 2);
+eq("whether players may mark is saved too", B.sameTable(plan, { ...plan, open: true }), false);
+eq("a pale colour stays, a dark one is lifted, none is grey", [B.toneOf("#f2f0c8"), B.toneOf("#101040") !== "#101040", B.toneOf(undefined), B.toneOf("red")], ["#f2f0c8", true, "#aab4c0", "#aab4c0"]);
+eq("a title of its own", [B.freeTitle("Raid", []), B.freeTitle("Raid", ["Raid"]), B.freeTitle("Raid", ["Raid", "Raid 2"]), B.freeTitle("Raid 2", ["Raid", "Raid 2"])], ["Raid", "Raid 2", "Raid 3", "Raid 3"]);
+const desk = { ...plan, out: "s1" }, talk = { ...plan, marks: [] };
+eq("still up, the desk waits", B.backOnDesk(desk, { ...talk, shown: "s1" }), desk);
+eq("taken down, it is back with what the talk made of it", B.backOnDesk(desk, { ...talk, shown: "", was: "s1" }), { ...talk, out: "" });
+eq("another put up in its place", B.backOnDesk(desk, { title: "x", shown: "s2", was: "" }, { ...talk, shown: "s1" }), { ...talk, out: "" });
+eq("nobody knows what became of it", B.backOnDesk(desk, { title: "x", shown: "s2", was: "" }), { ...plan, out: "" });
 eq("what a change means", [B.followed("x", ""), B.followed("x", "x"), B.followed("y", "x"), B.followed("", "x"), B.followed("", "")], ["open", "draw", "open", "close", "draw"]);
 eq("every kind has a sign of its own", new Set(["", ...B.KINDS].map(BW.signSVG)).size, 5);
 
 // Words
-for ( const [key, files] of Object.entries({ Caption: ["caption"], Contacts: ["contacts", "contacts-window"], Briefing: ["briefing", "briefing-window"] }) ) {
+for ( const [key, files] of Object.entries({ Caption: ["caption"], Contacts: ["contacts", "contacts-window"], Briefing: ["briefing", "briefing-window", "briefing-list"] }) ) {
   const code = files.map(f => fs.readFileSync(path.join(sys, `module/${f}.mjs`), "utf8")).join("\n");
   const asked = [...code.matchAll(/\b[TL]\("([\w.]+)"/g)].map(m => m[1]).concat([...code.matchAll(/T\([^()"]*\? "(\w+)" : "(\w+)"/g)].flatMap(m => [m[1], m[2]]));
   eq(`the words of ${key}`, [asked.length > 1, asked.filter(k => typeof at(`SAGA.${key}.${k}`) !== "string")], [true, []]);

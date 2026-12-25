@@ -270,6 +270,8 @@ export function registerDeeds() {
   onRelay("dropItem", async ({ item }) => (await fromUuid(item))?.update({ "system.carry": "dropped" }));
   // A disarm attempt that hit: its card offers to knock the weapon away.
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+    if ( message.isContentVisible === false ) return;
     const r = message.flags?.[ID]?.roll;
     if ( !r?.when?.includes("disarm") || (r.verdict?.kind !== "attack") || !(r.total >= r.verdict.defense) || !r.verdict.target ) return;
     const them = fromUuidSync(r.verdict.target), held = (them?.itemTypes?.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural);

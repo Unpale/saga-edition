@@ -189,6 +189,7 @@
         <input type="number" min="0" step="1" data-path="{{path}}.darkSide" data-dtype="Number" value="{{m.darkSide}}"></label>
       <label><span>{{localize "SAGA.Edit.minTotal"}}</span>
         <input type="number" min="0" step="1" data-path="{{path}}.minTotal" data-dtype="Number" value="{{m.minTotal}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.noDamage" data-dtype="Boolean" {{checked m.noDamage}}><span>{{localize "SAGA.Edit.noDamage"}}</span></label>
     </div>
     {{#if m.attacks}}
     <div class="mod-line">

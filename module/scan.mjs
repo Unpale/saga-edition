@@ -342,6 +342,8 @@ function totalOf(scan) {
 
 /** A scan's card. */
 export function drawScan(message, html) {
+  // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+  if ( message.isContentVisible === false ) return;
   const scan = message.flags?.[ID]?.scan, body = html.querySelector(".message-content");
   if ( !scan || !body ) return;
   if ( scan.kind === "station" ) {

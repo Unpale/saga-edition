@@ -73,3 +73,38 @@
 .saga-galaxy .ground-words .tn { transform: translate(-50%, -50%); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(226, 234, 250, 0.82); text-shadow: 0 0 3px #01030a, 0 0 2px #01030a; white-space: nowrap; }
 .saga-galaxy .plate:not([data-tier="1"], [data-tier="2"]) .ground-words .tn.t1 { display: none; }
 .application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .chart .zoom button.wide { width: auto; padding: 0 9px; font-size: 11px; }
+/* Every system: the points' canvas, the rings, and the bar with the search. */
+.saga-galaxy .chart canvas.systems { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.saga-galaxy .chart .sysrings { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.saga-galaxy .chart .sysring { position: absolute; width: 0; height: 0; padding: 0; margin: 0; border: 0; background: none; pointer-events: none; overflow: visible; }
+.saga-galaxy .chart button.sysring { pointer-events: auto; cursor: pointer; width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.saga-galaxy .chart .sysring i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(127, 227, 255, 0.95); border-radius: 50%; box-shadow: 0 0 10px rgba(127, 227, 255, 0.55), inset 0 0 8px rgba(127, 227, 255, 0.25); }
+.saga-galaxy .chart .sysring i::after { content: ""; position: absolute; inset: -7px; border: 1px dashed rgba(127, 227, 255, 0.5); border-radius: 50%; animation: saga-sys-turn 24s linear infinite; }
+.saga-galaxy .chart .sysring.new i::before { content: ""; position: absolute; inset: 0; border: 2px solid rgba(127, 227, 255, 0.9); border-radius: 50%; animation: saga-sys-pulse 1.3s ease-out 2; }
+.saga-galaxy .chart .sysring.own i { border-color: rgba(255, 200, 110, 0.95); box-shadow: 0 0 10px rgba(255, 200, 110, 0.45); }
+.saga-galaxy .chart .sysring.own i::after { border-color: rgba(255, 200, 110, 0.4); }
+.saga-galaxy .chart .sysring.own.new i::before { border-color: rgba(255, 200, 110, 0.9); }
+.saga-galaxy .chart .sysring span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 22px); white-space: nowrap; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #dff6ff; text-shadow: 0 0 4px #01030a, 0 0 2px #01030a; }
+.saga-galaxy .chart .sysring.own span { color: #ffe2b0; }
+@keyframes saga-sys-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes saga-sys-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .saga-galaxy .chart .sysring i::after, .saga-galaxy .chart .sysring.new i::before { animation: none; } }
+.saga-galaxy .chart .sysbar { position: absolute; left: 12px; top: 38px; width: 236px; display: flex; flex-direction: column; gap: 5px; z-index: 3; cursor: default; }
+.application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .sysbar input[type="search"] { width: 100%; height: 28px; padding: 0 9px; border: 1px solid rgba(140, 180, 230, 0.4); border-radius: 2px; background: rgba(6, 12, 22, 0.86); color: #e6eefc; font-size: 13px; }
+.saga-galaxy .chart .sysbar .sysres { list-style: none; margin: 0; padding: 2px; max-height: 250px; overflow-y: auto; border: 1px solid rgba(140, 180, 230, 0.35); background: rgba(6, 12, 22, 0.94); }
+.saga-galaxy .chart .sysbar .sysres li { display: flex; align-items: center; gap: 4px; }
+.saga-galaxy .chart .sysbar .sysres li.none { padding: 6px 8px; font-size: 12px; opacity: 0.75; }
+.application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .sysbar .sysres li > button { flex: 1; min-width: 0; height: auto; min-height: 26px; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: baseline; padding: 3px 7px; border: 0; background: none; color: #e6eefc; text-align: left; font-size: 12.5px; line-height: 1.25; }
+.application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .sysbar .sysres li > button:hover, .application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .sysbar .sysres li > button:focus-visible { background: rgba(127, 190, 255, 0.16); }
+.saga-galaxy .chart .sysbar .sysres li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saga-galaxy .chart .sysbar .sysres li small { grid-column: 1; opacity: 0.7; font-size: 11px; }
+.saga-galaxy .chart .sysbar .sysres li span { grid-column: 2; grid-row: 1; opacity: 0.72; font-size: 11px; white-space: nowrap; }
+.saga-galaxy .chart .sysbar .sysres .pick { padding: 0 6px; }
+.saga-galaxy .chart .sysbar .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.saga-galaxy .chart .sysbar .onair { margin: 0; padding: 5px 8px; border: 1px solid rgba(255, 190, 90, 0.7); background: rgba(60, 36, 6, 0.86); color: #ffdca6; font-size: 12px; line-height: 1.3; }
+.saga-galaxy .chart .sysbar .sysfocus { padding: 7px 9px; border: 1px solid rgba(140, 180, 230, 0.35); background: rgba(6, 12, 22, 0.9); display: flex; flex-direction: column; gap: 5px; }
+.saga-galaxy .chart .sysbar .sysfocus .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.saga-galaxy .chart .sysbar .sysfocus .top b { font-size: 14px; letter-spacing: 0.04em; }
+.application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .sysbar .sysfocus .top button { width: 22px; height: 22px; padding: 0; border: 0; background: none; color: inherit; }
+.saga-galaxy .chart .sysbar .sysfocus p { margin: 0; font-size: 12px; opacity: 0.85; }
+.saga-galaxy .chart .sysbar [hidden] { display: none; }

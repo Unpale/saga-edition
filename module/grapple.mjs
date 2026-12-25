@@ -30,6 +30,8 @@ const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Grapple.${key}`, data) : game.i18n.localize(`SAGA.Grapple.${key}`);
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
 const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
+/** A card that carries dice is posted as its user's own rolls are (blind, private) just now. */
+const rolledAs = () => ({ messageMode: game.settings.get("core", "messageMode") });
 
 /* -------------------------------------------- */
 /*  Pure parts                                  */
@@ -442,7 +444,7 @@ export async function pull(actor, token, squares = 0, { strength = false, into =
     if ( (x !== doc.x) || (y !== doc.y) ) await relay("pushToken", { uuid: doc.uuid, x, y });
   }
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [a, d],
-    content: `<p>${escape(G(won ? "pulled" : "notPulled", { name: doc.name, mine: a.total, theirs: d.total }))}</p>` });
+    content: `<p>${escape(G(won ? "pulled" : "notPulled", { name: doc.name, mine: a.total, theirs: d.total }))}</p>` }, rolledAs());
 }
 
 /**
@@ -463,7 +465,7 @@ export async function shove(actor, token, per = 5) {
     await relay("pushToken", { uuid: doc.uuid, x: doc.x + dx * g * n, y: doc.y + dy * g * n });
   }
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), rolls: [d],
-    content: `<p>${escape(G(n > 0 ? "shoved" : "notShoved", { name: doc.name, n, mine: a, theirs: d.total }))}</p>` });
+    content: `<p>${escape(G(n > 0 ? "shoved" : "notShoved", { name: doc.name, n, mine: a, theirs: d.total }))}</p>` }, rolledAs());
 }
 
 /** What the sheet shows of grabbing and grappling for a creature. */

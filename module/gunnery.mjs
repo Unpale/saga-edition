@@ -632,6 +632,8 @@ export async function fireAll(vehicle, plan) {
 
 /** A broadside's card: its rows by target, each with its own Apply. */
 function drawBroadside(message, html) {
+  // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+  if ( message.isContentVisible === false ) return;
   const b = message.flags?.[ID]?.broadside, body = html.querySelector(".message-content");
   if ( !b || !body ) return;
   const gm = game.user.isGM, C = key => game.i18n.localize(`SAGA.Card.${key}`), vehicle = lookup(b.vehicle);

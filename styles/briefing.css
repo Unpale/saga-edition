@@ -31,6 +31,12 @@
 .saga-briefing .mark b { position: relative; font-weight: 400; }
 .saga-briefing .mark.danger b { top: 4px; } .saga-briefing .mark.entry b { top: -2px; } .saga-briefing .mark.exit b { top: 2px; }
 .saga-briefing .mark span { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); padding: 2px 6px; background: #07111bd9; font: 600 12px/1.2 var(--saga-body); letter-spacing: 0.04em; white-space: nowrap; }
+/* A player's: the sign is filled with their own light, where the GM's is an outline, and their name stands below it. */
+.saga-briefing .mark.theirs svg { fill: color-mix(in srgb, var(--tone) 92%, transparent); stroke: #07111b; stroke-width: 2; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 70%, transparent)); }
+.saga-briefing .mark.theirs b { color: #07111b; }
+#saga-briefing .window-content button.mark.theirs:hover { color: #07111b; }
+.saga-briefing .mark.theirs span { max-width: 180px; overflow: hidden; text-overflow: ellipsis; color: var(--tone); border-bottom: 1px solid var(--tone); }
+.saga-briefing .controls[hidden] { display: none; }
 @keyframes saga-mark-in { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
 
 /* The table's edge with the lens the light comes from. */
@@ -38,6 +44,33 @@
 .saga-briefing .projector::before { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 26px; clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); background: linear-gradient(#5cc4e808, #7fd8f533); }
 .saga-briefing .projector i { position: absolute; left: 50%; bottom: 3px; width: 26%; height: 9px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #dff7ff 0 12%, #6ad3e6 26%, #1d4a5e 52%, #232d39 56%, #3d4a5a 78%, #171e27); }
 .saga-briefing .dark :is(.table, .projector) { visibility: hidden; }
+
+.saga-briefing .nopic { max-width: 46ch; margin: 0; color: var(--saga-dim); text-align: center; overflow-wrap: anywhere; }
+.saga-briefing .nopic:not([hidden]) { grid-area: 1 / 1; z-index: 1; }
+.saga-briefing .holo { grid-area: 1 / 1; }
+.saga-briefing .holo:not(.on) .marks { visibility: hidden; }
+
+/* Above the table: its title and what is saved; below that, what the players see when it is something else. */
+.saga-briefing .bar, .saga-briefing .also:not([hidden]) { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; background: var(--saga-hull); border-bottom: 1px solid var(--saga-line); }
+.saga-briefing .bar input { flex: 1; min-width: 180px; }
+.saga-briefing .also p { flex: 1; margin: 0; }
+.saga-briefing button.saga-chip:disabled, .saga-briefing .bar button:disabled { opacity: 0.45; cursor: default; }
+
+/* The saved ones (module/briefing-list.mjs). */
+.application.saga.saga-briefings .window-content { padding: 12px; overflow-y: auto; }
+.saga-briefings .seek { position: sticky; top: -12px; z-index: 1; margin: -12px -12px 0; padding: 12px 12px 10px; background: var(--saga-hull); }
+.saga-briefings .seek input { width: 100%; }
+.saga-briefings ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.saga-briefings .plan { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px; background: var(--saga-well); border: 1px solid var(--saga-line); }
+.saga-briefings :is(.plan, .none)[hidden] { display: none; }
+#saga-briefings .plan:hover { background: var(--saga-well); }
+.saga-briefings .plan.on { border-color: var(--saga-amber); }
+.saga-briefings .thumb { flex: none; width: 112px; height: 70px; border: 1px solid var(--saga-line); background: var(--saga-hull); }
+.saga-briefings .thumb img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.saga-briefings .about { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.saga-briefings .about b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.saga-briefings .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.saga-briefings .none { margin: 0; padding: 28px 16px; color: var(--saga-dim); text-align: center; }
 
 .saga-briefing .controls { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 14px; background: var(--saga-hull); border-top: 1px solid var(--saga-line); }
 .saga-briefing .controls .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }

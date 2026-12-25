@@ -107,5 +107,21 @@ const src = fs.readFileSync(path.join(sys, "module/galaxy-chart.mjs"), "utf8"), 
 for ( const [, k] of src.matchAll(/\bG\("([\w.]+)"/g) ) t(typeof word(k) === "string", `words ${k}`);
 for ( const k of ["grid.first", "grid.second", "grid.cornerOne", "grid.cornerTwo", "grid.placed", "grid.placedNone"] ) t(typeof word(k) === "string", `words ${k}`);
 t(JSON.parse(fs.readFileSync(path.join(sys, "system.json"), "utf8")).styles.includes("styles/galaxy-chart.css"), "the stylesheet is listed");
+
+// The gazetteer: every system inside its square, none twice, every known world that has a square among them; set out the same every time.
+const GZ = await import(pathToFileURL(path.join(sys, "module/galaxy-gazetteer.mjs"))), gz = GZ.gazetteer();
+t(gz.length > 2000 && GZ.listed().every(r => r.length === 3 && r[0] && /^[A-X]\d{1,2}$/.test(r[1]) && "dcliemouwh".includes(r[2])), `the listing: ${gz.length} systems, a name, a square and a region each`);
+t(new Set(gz.map(e => e.name.toLowerCase())).size === gz.length, "no system twice");
+{ const out = gz.filter(e => { const s = X.parseSquare(e.square); return !s || !(e.x >= s.col - 1 && e.x <= s.col && e.y >= s.row - 1 && e.y <= s.row); }).map(e => e.name); t(out.length === 0, `every system inside its square (${out.slice(0, 5).join(", ")})`); }
+{ const got = new Set(gz.flatMap(e => e.known)), lost = WORLDS.filter(w => X.squareOfWorld(w) && !got.has(w.slug)).map(w => w.name), twice = gz.flatMap(e => e.known).length - got.size; t(lost.length === 0 && twice === 0 && got.size >= 100, `the known worlds that have a square are each one system (${got.size}; missing: ${lost.join(", ")})`); }
+t(gz.every(e => ["deepCore", ...X.REGION_ORDER, "unknown", "wildSpace"].includes(e.region)) && gz.find(e => e.name === "Mon Calamari").also.includes("Dac") && gz.find(e => e.name === "Tatooine").approx === false && gz.find(e => e.name === "Abafar").approx === true, "each has a region; a system is found by its known world's name; a place read off a map is not approximate");
+{ let close = 0; const by = new Map(); for ( const e of gz ) { if ( !by.has(e.square) ) by.set(e.square, []); by.get(e.square).push(e); } for ( const l of by.values() ) for ( let i = 0; i < l.length; i++ ) for ( let j = i + 1; j < l.length; j++ ) if ( Math.hypot(l[i].x - l[j].x, l[i].y - l[j].y) < 0.03 ) close++; t(close === 0, "no two systems of a square on one spot"); }
+{ const a = GZ.setOut("O-9", [{ name: "Aa", region: "innerRim" }, { name: "Bb", region: "innerRim" }]), b = GZ.setOut("O-9", [{ name: "Bb", region: "innerRim" }, { name: "Aa", region: "innerRim" }]); t(same([...a].sort(), [...b].sort()) && a.get("Aa").x > 14 && a.get("Aa").x < 15 && a.get("Aa").y > 8 && a.get("Aa").y < 9, "set out by the names, whatever the order they come in"); }
+const SY = await import(pathToFileURL(path.join(sys, "module/galaxy-systems.mjs")));
+t(same(SY.found(["tatooine", "atoo", "naboo", "too"], "too"), [3, 0, 1]) && SY.found(["a"], "  ").length === 0 && SY.found(gz.map(e => e.name.toLowerCase()), "a", 40).length === 40, "search: names that begin with it first, then those that hold it, never more than asked");
+t(same(SY.centredOn({ x: 0.5, y: 0.5 }, 3, { w: 800, h: 700 }), { k: 3, x: -0, y: -0 }) && SY.centredOn({ x: 0.75, y: 0.5 }, 2, { w: 800, h: 700 }).x === -400, "the view that puts a place in the middle");
+t(same(SY.uncrowded([{ x: 0, y: 0, w: 40, h: 12 }, { x: 20, y: 4, w: 40, h: 12 }, { x: 100, y: 0, w: 30, h: 12 }]), [0, 2]), "names are kept only where they touch no other");
+t(SY.toggled([], { name: "A" }).length === 1 && SY.toggled([{ name: "A" }, { name: "B" }], { name: "A" })[0].name === "B", "a highlight is added, or taken away if it was there");
+
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);

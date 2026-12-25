@@ -118,6 +118,8 @@ const mineWith = test => (canvas?.ready ? canvas.scene.tokens.contents : []).fil
 
 /** On a roll's card: a die kept for it, a defense lent against it, a flying target's answer to a power. */
 function cardButtons(message, html) {
+  // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
+  if ( message.isContentVisible === false ) return;
   const f = message.flags?.[ID] ?? {}, r = f.roll;
   if ( !r?.actor || !game.messages.contents.slice(-12).includes(message) ) return;
   const out = [], roller = fromUuidSync(r.actor), at = tokenOf(roller), v = r.verdict;

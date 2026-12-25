@@ -43,7 +43,7 @@ export class PasteWindow extends foundry.applications.api.ApplicationV2 {
     const b = this.block, missing = lacks(b), sign = n => (n > 0 ? `+${n}` : String(n));
     const kindWord = kind => P(`kind.${kind}`);
     const found = this.built.matches.filter(m => m.name), lost = this.built.matches.filter(m => !m.name && !m.natural), natural = this.built.matches.filter(m => m.natural);
-    const match = m => `<li class="${m.name ? "" : "lost"}"><span class="k">${escape(kindWord(m.kind))}</span><span class="t">${escape(m.text)}</span><i class="fa-solid fa-arrow-right" inert></i>
+    const match = m => `<li class="${(m.name || m.natural) ? "" : "lost"}"><span class="k">${escape(kindWord(m.kind))}</span><span class="t">${escape(m.text)}</span><i class="fa-solid fa-arrow-right" inert></i>
       <span class="n">${m.name ? escape(m.name) : m.natural ? escape(P("natural")) : escape(P("notFound"))}</span>
       <button type="button" class="icon" data-do="pick" data-key="${escape(m.key)}" data-tooltip="${escape(P("pick"))}" aria-label="${escape(P("pick"))}"><i class="fa-solid fa-magnifying-glass" inert></i></button>
       ${m.picked ? `<button type="button" class="icon" data-do="unpick" data-key="${escape(m.key)}" data-tooltip="${escape(P("unpick"))}" aria-label="${escape(P("unpick"))}"><i class="fa-solid fa-rotate-left" inert></i></button>` : ""}</li>`;

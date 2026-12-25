@@ -320,7 +320,8 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
       said: { cl: h.cl ? H("cl", { cl: h.cl }) : "", ignores, onHit: does.join("; "), onMiss: h.missEffect ?? "", recurs: h.recurrence ?? "", special: h.special ?? "" },
       skills: (h.skills ?? []).map(s => ({ label: `${game.i18n.localize(`SAGA.Skill.${s.skill}`)} ${H("dc", { dc: s.dc })}`, tip: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean).join(" ") })),
       join: (h.recurs === "initiative") && !!game.combat && !again } } }
-  });
+  // (Posted as its user's own rolls are: blind or private when that is the way they roll now.)
+  }, { messageMode: game.settings.get("core", "messageMode") });
 }
 
 /** A suggested skill against a hazard: a check by the character the user is acting for, which ends the hazard where it says so. */

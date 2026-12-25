@@ -2001,8 +2001,13 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
   the actor is deleted, the active GM's client puts what was last known in `name`, `img` and `last`. `feelings` sums up `attitudeOf` toward everyone and toward each player's
   character. Shown to the GM alone (`cardHTML`). Added by the button on a token's HUD (not for the players' own characters, nor for vehicles). The
   search (`foundBy`) goes by name and place and only hides cards, so typing is not interrupted. Hook `saga.contactsChanged`.
-- **Mission briefing** (`briefing.mjs`, `briefing-window.mjs`, `styles/briefing.css`). World setting `briefing` ({ shown, img, marks, kept }): its `onChange` is what reaches every client, and whoever joins later
-  finds it as it stands. `shown` is a new id each time it is put up, so a player who closed theirs is not shown it again by the next marker (`followed`). Places are 0 to 1 of the
+- **Mission briefing** (`briefing.mjs`, `briefing-window.mjs`, `styles/briefing.css`). What is on everybody's screen is the world setting `briefingShown`
+  ({ shown, title, id, img, marks, kept, open }): its `onChange` is what reaches every client, and whoever joins later finds it as it stands. What a GM prepares is on their desk, the client setting `briefingDesk`,
+  and reaches nobody; `out` ties it to what it was put up as, and `backOnDesk` returns it when it is taken down. The old setting `briefing` is only read, as the first content of an empty desk.
+  Saved ones are journal entries (flag `briefing`, in a folder of their own, ownership none): documents are written one at a time instead of one setting growing with each, travel with a world export and go into
+  a compendium like any journal. The flag is what counts; the image page only lets the entry be looked at. Nothing is saved but by the GM's press (`saveTable`, `unsaved`).
+  While `open` is set, players put down markers of their own (`by`: their user id) through the relay `briefing`; `theirDeed` says what they may. The colour is not stored: it is the user's of the moment, made
+  readable by `toneOf`, and grey for one who has left the world. `shown` is a new id each time it is put up, so a player who closed theirs is not shown it again by the next marker (`followed`). Places are 0 to 1 of the
   picture. `drawTable` and `handleTable` need nothing of Foundry but its translations; the picture becomes light in one SVG filter (`LIGHT`). Each picture has its own markers: `turnTo` puts
   the one in view away in `kept` (by path, the `KEEP` latest) and brings the other with its own.
 ## Looting and the end of a fight
@@ -2320,6 +2325,13 @@ The picture is made once per client, the same every time. Change the values toge
 territory's extent found by its colour, its edge followed and thinned; neighbours share the very same points along a border; a territory in several regions is several entries of one name; one the map shows only as a cloud has no
 outline); `territoryAt`, `middleOf`. An optional layer of the chart with no effect in the rules: the "Territories" key beside the zoom keys (`groundView`, `ui.territories`, each viewer's own, off at first) draws the outlines as fine
 lines with the names inside (the `big` ones at the whole view, the rest from the middle view on), and a world's record names the territory it lies in (`territoryOf`, read-only). They are drawn as tinted zones with crisp edges, their names in spaced capitals along their curves (each letter set out from the name's middle by `--fit`, the plate's fitted width, so a name keeps its
+**Every system** (galaxy-gazetteer.mjs, galaxy-systems.mjs). The gazetteer is every named system a map of the galaxy lists with its grid square (2,032: the listing the first map's site publishes, plus the known worlds it lacks), packed one line a system (name|square|region letter) and loaded only
+when the chart asks (`systems()`); a system stands inside its square by its name (`setOut`: a cell of its own, in the square's share of its region where one is free; `approx`), a known world where the chart puts it (`ALSO`: systems the listing names otherwise). Three levels of
+showing, kept apart: the worlds on the chart (the `galaxy` setting, what players always see); "Every System", the GM's own (`ui.every`); "Show Everything to the Players" and the highlights ("Point It Out"), which live only in memory and go over the system's socket
+(`galaxyShown`, `galaxyAsk` from a player who came later, `galaxyOver` from a GM's client that has just started): nothing of them is ever saved, the full map ends when the GM closes the chart, and a reload of the GM ends both. The points and their names are drawn on one
+canvas over the chart (`drawSystems`, after every change of the view; names only where a square is 64 px wide and they touch nothing: `uncrowded`); rings are a handful of elements. Search (`found`: names that begin with what is typed, then those that hold it) fills its list
+without drawing the window again. "Put It on the Chart" (`putOnChart`) makes a known world with its rules facts, any other a plain place (name, place, region, lanes of its square) the GM may fill in later; "Set Course" from a system puts it on the chart first. Players have
+the search over what they may see and nothing else.
 size at every view), the lanes bold with their names along them, on a creamy middle and a blue-white disc on black. HoloNet access is the world setting `holonetOpen`, which only the GM changes for one jump in the plot window.
 A route the party charted is sold only for the worth the GM gives its card (`nav.worth`; `chartedWorth` in selling.mjs).
 
@@ -2522,6 +2534,20 @@ where there is none. Tokens are never moved between scenes.
   asked for: only that sheet, dark, down and up again (`CALM`).
 - The sound (the moment `jump`, see below) plays at the start on every client that goes.
 - A jump no longer changes a backdrop. The flag `backdropKept` it used to keep is dropped from every scene by the active GM's client at ready.
+- **A plotted jump starts by itself.** `astrogate` in `galaxy.mjs` (the one function every plot passes: the chart, the ship's sheet, a handed-on
+  plot) calls `plotted(ship)` once, when its first check is settled, whatever it came to. For the party's ship (`ours`: the chart's ship,
+  or with none on the chart one that players own or crew) the active GM's client (relay `jumpAway`) takes everyone to the ship in hyperspace,
+  unless the party is in hyperspace already (`inHyperspace`: the same plot checked again does nothing). With no GM connected nothing happens.
+- **The ship in hyperspace** is the scene with the flag `jumpTunnel`: ticked by the GM in the scene's settings (Basics > Hyperspace >
+  "The ship in hyperspace": the deck plan; one in the world, the tick takes it off the other and gives the scene the tunnel backdrop if it has
+  none), or the plain "In Hyperspace" scene made when none is ticked (no token vision, global light; the GMs get a whisper saying where to choose).
+  A scene that merely has the tunnel backdrop is never taken for it (`tunnelOf`).
+- **Leaving** is the GM's: on a scene in hyperspace the window is "Leave Hyperspace" (same destination pick; first offered a scene on the
+  course's destination world). When the arrival has played, the destination's location caption shows, once: `shown` holds it back with
+  `captionWaits(to)` and shows `captionText(scene)` from `play`'s `done`.
+- `caption.mjs`: `flags.captionTime` (scene settings > Basics > Location Caption > "Show the day and time", there only while the game clock
+  is in use) puts the calendar's day and time before the line: `withTime`, "Day 14 · 08:30 · Mos Eisley Spaceport".
+- For trying it in a world others are in: the flag `jumpTest: { only: [user ids], to?: scene id }` on a ship takes only those users.
 
 **Centre the map on a ship** (`module/centre.mjs`): GM Tools > Centre the Map on a Ship takes the one ship that is selected, or the only
 ship on the scene, or asks with the search window. `shiftFor` gives the shift in whole squares that brings the ship's middle nearest the

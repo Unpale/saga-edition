@@ -46,6 +46,18 @@ function stateOf(actor) {
   return out;
 }
 
+/**
+ * A message whose content its viewer may not see (a blind roll, a whisper they are not in): its title and nothing of what it came to.
+ * Who rolled is the message's own header. Marked on the element, so that whatever else adds to cards can leave this one alone.
+ */
+export const hiddenFrom = message => message.isContentVisible === false;
+function drawHidden(html, body, title) {
+  html.classList.add("saga-card-message", "saga-card-hidden");
+  html.dataset.sagaHidden = "1";
+  body.innerHTML = `<div class="saga-card"><header class="sc-head"><b>${esc(title)}</b></header><p class="sc-quiet">${esc(game.i18n.localize("SAGA.Card.hidden"))}</p></div>`;
+  return true;
+}
+
 /** Draw the card into a rendered message. Returns false when the message is not one of ours. */
 export function drawCard(message, html) {
   const flags = message.flags?.[ID];
@@ -53,6 +65,7 @@ export function drawCard(message, html) {
   if ( !r?.card ) return false;
   const body = html.querySelector(".message-content");
   if ( !body ) return false;
+  if ( hiddenFrom(message) ) return drawHidden(html, body, r.card.title ?? "");
   const c = r.card, d = r.damageRoll ?? null, dmg = flags.damage ?? null;
   const actor = r.actor ? fromUuidSync(r.actor) : null;
   const gm = game.user.isGM, mine = !!actor?.isOwner, full = gm || mine;
@@ -163,6 +176,7 @@ export function drawHazard(message, html) {
   const k = message.flags?.[ID]?.hazardCard;
   const body = html.querySelector(".message-content");
   if ( !k || !body ) return false;
+  if ( hiddenFrom(message) ) return drawHidden(html, body, k.hazard?.name ?? "");
   const gm = game.user.isGM;
   const H = (key, data) => data ? game.i18n.format(`SAGA.Hazard.${key}`, data) : game.i18n.localize(`SAGA.Hazard.${key}`);
   const a = k.attack, dm = k.damage, said = k.said ?? {};

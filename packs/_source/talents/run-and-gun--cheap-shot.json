@@ -27,7 +27,8 @@
         "grants": "attack",
         "uses": "1",
         "usesPer": "encounter",
-        "triggerPointBlank": true
+        "triggerPointBlank": true,
+        "grantAs": "opportunity"
       }
     ],
     "grantedSkills": [],

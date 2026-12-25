@@ -412,6 +412,8 @@ export async function astrogate(ship, crew, view, { skill = "useComputer", prese
   const one = await crewCheck(ship, crew, { ...check, title: V("act.astrogate") });
   if ( !one ) return;
   await spend();
+  // The check is made: the ship jumps at once, whatever came of it (module/jump.mjs). Where it comes out is the GM's to say.
+  (await import("./jump.mjs")).plotted(ship);
   if ( one.pass ) return jump(false);
   // An error: the same check again may catch it before the jump.
   const second = await crewCheck(ship, crew, { ...check, title: V("astro.recheck") }) ?? one;
